@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo azul solo mientras arranca: enlaza con la animación de las cartas. -->
+    <style name="Arranque" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/azul_logo</item>
+    </style>
+    <color name="azul_logo">#2F5EA8</color>
+</resources>

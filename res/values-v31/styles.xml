@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: pantalla de arranque solo azul, sin el icono; la animación de las cartas hace de logo. -->
+    <style name="Arranque" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/azul_logo</item>
+        <item name="android:windowSplashScreenBackground">@color/azul_logo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/vacio</item>
+    </style>
+</resources>

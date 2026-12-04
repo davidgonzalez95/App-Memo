@@ -1,0 +1,25 @@
+# Compilación
+out/
+*.apk
+*.aab
+*.idsig
+*.dex
+*.class
+gen/
+
+# Firma (nunca al repo)
+*.keystore
+*.jks
+firma.env
+*.env
+
+# Datos personales y pesados
+*.colpkg
+*.apkg
+*.wav
+
+# Varios
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

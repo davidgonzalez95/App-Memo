@@ -1,0 +1,809 @@
+package com.memo.tarjetas;
+
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Un módulo de examen entero, como en papel: Teil 1, 2, 3… con las Aufgaben numeradas seguidas,
+ * el Beispiel, el tiempo oficial y, en Hören, las escuchas que permite el examen. Se corrige al
+ * entregar, con la explicación de cada respuesta. En el examen completo, los módulos van seguidos.
+ */
+public class ExamenActivity extends Activity {
+    Ajustes aj;
+    ArrayList<String> ids;
+    int pos = 0;
+    final ArrayList<int[]> resultados = new ArrayList<>();   // {nota, aprobado?} por módulo
+
+    Examen.Modelo m;
+    Examen.Tipo tipo;
+    int[][] resp;               // respuesta elegida por Teil e Aufgabe (-1 sin contestar)
+    String[][] respTxt;         // respuestas escritas (formularios)
+    String[] escrito;           // Schreiben: texto de cada Teil
+    boolean[][] revisado;       // Schreiben: lista de revisión marcada
+    boolean entregado, guardado;
+    long fin;
+    final Map<String, Integer> oidas = new HashMap<>();
+    String sonando;             // id del audio que suena ahora
+    android.media.MediaPlayer reproductor; // audio grabado (res/raw/hoeren_<id>.ogg)
+
+    LinearLayout contenido, abajo, pestanas;
+    ScrollView scroll;
+    TextView tTitulo, tReloj;
+    final List<View> secciones = new ArrayList<>();
+
+    TextToSpeech tts;
+    boolean ttsListo;
+    final List<Voice> voces = new ArrayList<>();
+    final Map<String, Integer> hablantes = new HashMap<>();
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        UI.aplicaTema(this);
+        UI.barras(this);
+        Examen.carga(this);
+        aj = Col.get(this).aj;
+        ids = getIntent().getStringArrayListExtra("ids");
+        if (ids == null || ids.isEmpty()) { finish(); return; }
+
+        LinearLayout raiz = UI.columna(this);
+        raiz.setBackgroundColor(UI.BLANCO);
+        LinearLayout cab = UI.fila(this);
+        cab.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 16), UI.dp(this, 6));
+        View atras = UI.icono(this, "atras");
+        atras.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { salir(); } });
+        cab.addView(atras);
+        tTitulo = UI.negrita(this, "", 16, UI.TINTA);
+        tTitulo.setSingleLine(true);
+        tTitulo.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        cab.addView(tTitulo, UI.lpPeso(1));
+        tReloj = UI.texto(this, "", 15, UI.GRIS);
+        tReloj.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        cab.addView(tReloj);
+        raiz.addView(cab);
+        // Teil 1, Teil 2… para saltar a cada parte.
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        pestanas = UI.fila(this);
+        pestanas.setPadding(UI.dp(this, 16), 0, UI.dp(this, 16), UI.dp(this, 10));
+        hs.addView(pestanas);
+        raiz.addView(hs);
+        raiz.addView(UI.linea(this));
+
+        scroll = new ScrollView(this);
+        contenido = UI.columna(this);
+        contenido.setPadding(UI.dp(this, 20), UI.dp(this, 6), UI.dp(this, 20), UI.dp(this, 32));
+        scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        abajo = UI.columna(this);
+        abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
+        raiz.addView(UI.linea(this));
+        raiz.addView(abajo);
+        setContentView(raiz);
+
+        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+            @Override public void onInit(int st) {
+                ttsListo = st == TextToSpeech.SUCCESS;
+                if (!ttsListo) return;
+                tts.setLanguage(Locale.GERMAN);
+                buscaVoces();
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onError(String id) { acabaAudio(id); }
+                    @Override public void onDone(String id) { acabaAudio(id); }
+                });
+            }
+        });
+        abre();
+    }
+
+    // ------------------------------------------------------------------ módulo
+
+    void abre() {
+        m = Examen.modelo(ids.get(pos));
+        if (m == null) { finish(); return; }
+        tipo = Examen.tipo(m.examen);
+        resp = new int[m.teile.size()][];
+        respTxt = new String[m.teile.size()][];
+        escrito = new String[m.teile.size()];
+        revisado = new boolean[m.teile.size()][];
+        for (int i = 0; i < m.teile.size(); i++) {
+            Examen.Teil t = m.teile.get(i);
+            resp[i] = new int[t.items.size()];
+            respTxt[i] = new String[t.items.size()];
+            java.util.Arrays.fill(resp[i], -1);
+            escrito[i] = aj.texto("exTexto_" + m.id + "_" + i, "");
+            if (t.escribir != null) revisado[i] = new boolean[t.escribir.revision == null ? 0 : t.escribir.revision.length];
+        }
+        entregado = false;
+        guardado = false;
+        oidas.clear();
+        hablantes.clear();
+        calla();
+        Examen.Modulo mo = Examen.modulo(m.examen, m.nivel, m.modulo);
+        String nombre = (tipo == null ? "" : corto(tipo.nombre) + " " + m.nivel + " · ") + (mo == null ? m.modulo : mo.nombre);
+        tTitulo.setText(ids.size() > 1 ? nombre + " · " + (pos + 1) + "/" + ids.size() : nombre);
+        fin = System.currentTimeMillis() + m.minutos * 60000L;
+        tReloj.removeCallbacks(reloj);
+        reloj.run();
+        pinta();
+        scroll.scrollTo(0, 0);
+    }
+
+    static String corto(String n) { return n.startsWith("Goethe") ? "Goethe" : n.startsWith("telc") ? "telc" : n; }
+
+    final Runnable reloj = new Runnable() {
+        @Override public void run() {
+            if (!UI.viva(ExamenActivity.this) || entregado) return;
+            long q = Math.max(0, fin - System.currentTimeMillis()) / 1000;
+            tReloj.setText(String.format(Locale.ROOT, "%d:%02d", q / 60, q % 60));
+            tReloj.setTextColor(q < 300 ? UI.ROJO : UI.GRIS);
+            if (q > 0) tReloj.postDelayed(this, 1000);
+            else {
+                android.widget.Toast.makeText(ExamenActivity.this, "Se acabó el tiempo", android.widget.Toast.LENGTH_LONG).show();
+                entrega();
+            }
+        }
+    };
+
+    // ------------------------------------------------------------------ pantalla
+
+    void pinta() {
+        contenido.removeAllViews();
+        secciones.clear();
+        int n = 1;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            Examen.Teil t = m.teile.get(ti);
+            LinearLayout sec = UI.columna(this);
+            secciones.add(sec);
+            contenido.addView(sec);
+            TextView h = UI.negrita(this, t.titulo + (t.items.isEmpty() ? "" : "  ·  Aufgaben " + n + "–" + (n + t.items.size() - 1)), 18, UI.TINTA);
+            sec.addView(h);
+            UI.margen(h, this, 0, ti == 0 ? 12 : 30, 0, 6);
+            if (entregado && !t.items.isEmpty()) {
+                int a = 0;
+                for (int k = 0; k < t.items.size(); k++) if (bien(ti, k)) a++;
+                TextView r = UI.texto(this, a + " de " + t.items.size() + " correctas", 13.5f, a * 10 >= t.items.size() * 6 ? UI.VERDE : UI.ROJO);
+                sec.addView(r);
+                UI.margen(r, this, 0, 0, 0, 6);
+            }
+            sec.addView(UI.texto(this, t.consigna, 14.5f, UI.GRIS));
+            if (t.audio != null) sec.addView(botonAudio(t.audio));
+            if (t.bilder != null) sec.addView(rejilla(t.bilder));
+            if (t.texto != null) { View c = caja(t.texto); sec.addView(c); UI.margen(c, this, 0, 12, 0, 0); }
+            if (t.beispiel != null) sec.addView(beispiel(t));
+            for (int k = 0; k < t.items.size(); k++) { pintaItem(sec, t, ti, k, n); n++; }
+            if (t.escribir != null) pintaEscribir(sec, t, ti);
+        }
+        if (entregado && hayAudio()) {
+            TextView tr = UI.titulo(this, "Transcripción");
+            contenido.addView(tr);
+            UI.margen(tr, this, 0, 30, 0, 8);
+            contenido.addView(caja(transcripcion()));
+        }
+        pintaPestanas();
+        pintaAbajo();
+    }
+
+    void pintaPestanas() {
+        pestanas.removeAllViews();
+        for (int i = 0; i < m.teile.size(); i++) {
+            final int k = i;
+            TextView c = UI.texto(this, m.teile.get(i).titulo, 13.5f, UI.TINTA);
+            c.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 16, this));
+            c.setPadding(UI.dp(this, 12), UI.dp(this, 6), UI.dp(this, 12), UI.dp(this, 6));
+            UI.pulsable(c);
+            c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (k < secciones.size()) scroll.smoothScrollTo(0, secciones.get(k).getTop());
+            } });
+            pestanas.addView(c);
+            if (i > 0) UI.margen(c, this, 8, 0, 0, 0);
+        }
+    }
+
+    void pintaItem(LinearLayout sec, final Examen.Teil t, final int ti, final int k, int numero) {
+        final Examen.Item q = t.items.get(k);
+        if (q.audio != null) sec.addView(botonAudio(q.audio));
+        TextView p = UI.texto(this, numero + "   " + q.p, 16, UI.TINTA);
+        p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        sec.addView(p);
+        UI.margen(p, this, 0, q.audio != null ? 10 : 20, 0, 8);
+        if (q.r != null) {
+            // Formulario: se escribe la respuesta.
+            final EditText e = UI.campo(this, "Escribe la respuesta");
+            e.setText(respTxt[ti][k] == null ? "" : respTxt[ti][k]);
+            e.setEnabled(!entregado);
+            if (entregado) e.setBackground(UI.borde(bien(ti, k) ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, bien(ti, k) ? UI.VERDE : UI.ROJO, 10, this));
+            e.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int a, int b, int d) { }
+                @Override public void onTextChanged(CharSequence s, int a, int b, int d) { }
+                @Override public void afterTextChanged(Editable s) { respTxt[ti][k] = s.toString(); }
+            });
+            sec.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            if (entregado) {
+                TextView ex = UI.texto(this, "Respuesta: " + q.r[0] + (q.exp == null || q.exp.isEmpty() ? "" : ". " + q.exp), 13.5f, UI.GRIS);
+                ex.setPadding(UI.dp(this, 12), UI.dp(this, 8), UI.dp(this, 12), UI.dp(this, 8));
+                ex.setBackground(UI.redondo(UI.PAPEL, 8, this));
+                sec.addView(ex, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(ex, this, 0, 8, 0, 0);
+                ex.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            }
+            return;
+        }
+        boolean dibujos = q.img && t.bilder == null;
+        boolean letras = true;   // a, b, c… X: fichas pequeñas en fila, como en la hoja de respuestas
+        for (String x : q.o) if (x.length() > 2) letras = false;
+        LinearLayout fila = null;
+        for (int o = 0; o < q.o.length; o++) {
+            final int op = o;
+            int fondo = UI.BLANCO, borde = UI.BORDE;
+            if (entregado) {
+                if (o == q.c) { fondo = UI.VERDE_SUAVE; borde = UI.VERDE; }
+                else if (o == resp[ti][k]) { fondo = UI.ROJO_SUAVE; borde = UI.ROJO; }
+            } else if (o == resp[ti][k]) { fondo = UI.AZUL_SUAVE; borde = UI.AZUL; }
+            View.OnClickListener al = entregado ? null : new View.OnClickListener() {
+                @Override public void onClick(View v) { resp[ti][k] = op; pintaSinSaltar(); }
+            };
+            if (dibujos) {
+                // Opciones con dibujo: fichas en fila con la letra y el dibujo.
+                if (fila == null || fila.getChildCount() == 4) {
+                    fila = UI.fila(this);
+                    sec.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    UI.margen(fila, this, 0, 6, 0, 0);
+                    fila.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+                }
+                String letra = t.bilder != null ? q.o[o] : String.valueOf((char) ('a' + o));
+                String dibujo = t.bilder != null ? (q.o[o].length() == 1 && q.o[o].charAt(0) >= 'a' && q.o[o].charAt(0) - 'a' < t.bilder.length ? t.bilder[q.o[o].charAt(0) - 'a'] : "") : q.o[o];
+                boolean soloTexto = dibujo.isEmpty() || Character.isLetterOrDigit(dibujo.charAt(0));
+                LinearLayout f = UI.columna(this);
+                f.setGravity(Gravity.CENTER);
+                f.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 8));
+                f.setBackground(UI.borde(fondo, borde, 10, this));
+                f.addView(UI.texto(this, letra, 13, UI.GRIS));
+                if (soloTexto) {
+                    TextView d = UI.texto(this, dibujo, 15, UI.TINTA);
+                    d.setGravity(Gravity.CENTER);
+                    f.addView(d);
+                } else f.addView(dibujo(dibujo));
+                if (al != null) { UI.pulsable(f); f.setOnClickListener(al); }
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (fila.getChildCount() > 0) lp.leftMargin = UI.dp(this, 8);
+                fila.addView(f, lp);
+            } else {
+                TextView v = UI.texto(this, (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 15, UI.TINTA);
+                v.setPadding(UI.dp(this, 14), UI.dp(this, 11), UI.dp(this, 14), UI.dp(this, 11));
+                v.setBackground(UI.borde(fondo, borde, 10, this));
+                if (al != null) { UI.pulsable(v); v.setOnClickListener(al); }
+                if (letras) {
+                    if (fila == null || fila.getChildCount() == 6) {
+                        fila = UI.fila(this);
+                        sec.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                        UI.margen(fila, this, 0, 6, 0, 0);
+                        fila.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+                    }
+                    v.setGravity(Gravity.CENTER);
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    if (fila.getChildCount() > 0) lp.leftMargin = UI.dp(this, 6);
+                    fila.addView(v, lp);
+                } else {
+                    sec.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    UI.margen(v, this, 0, 6, 0, 0);
+                    v.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+                }
+            }
+        }
+        if (entregado && q.exp != null && !q.exp.isEmpty()) {
+            TextView e = UI.texto(this, q.exp, 13.5f, UI.GRIS);
+            e.setPadding(UI.dp(this, 12), UI.dp(this, 8), UI.dp(this, 12), UI.dp(this, 8));
+            e.setBackground(UI.redondo(UI.PAPEL, 8, this));
+            sec.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(e, this, 0, 8, 0, 0);
+            e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        }
+    }
+
+    /** Separa "🍎🍌 Äpfel" en los dibujos (emojis del JSON) y el texto. */
+    static List<String> emojis(String s, StringBuilder resto) {
+        List<String> out = new ArrayList<>();
+        StringBuilder k = null;
+        boolean une = false;
+        for (int i = 0; i < s.length(); ) {
+            int cp = s.codePointAt(i);
+            i += Character.charCount(cp);
+            if (cp == 0xFE0F) continue;
+            if (cp == 0x200D) { une = true; continue; }
+            boolean pict = cp >= 0x2190 && !Character.isLetterOrDigit(cp) && cp != 0x2013 && cp != 0x2014;
+            if (pict) {
+                if (une && k != null) k.append('_').append(Integer.toHexString(cp));
+                else { k = new StringBuilder(Integer.toHexString(cp)); out.add(null); }
+                out.set(out.size() - 1, k.toString());
+            } else { resto.appendCodePoint(cp); k = null; }
+            une = false;
+        }
+        return out;
+    }
+
+    /** Texto de una opción sin los emojis (para el Beispiel y la transcripción). */
+    static String rotulo(String s) { StringBuilder r = new StringBuilder(); emojis(s, r); return r.toString().trim(); }
+
+    /** Dibujo de línea en blanco y negro (res/drawable/dib_<código>.png), sobre papel, con su rótulo debajo si lo hay. */
+    /** Dibujo de examen (res/drawable/dib_<código>.png) en un recuadro de tinta, como en la hoja del examen; debajo, el texto si lo hay. */
+    View dibujo(String s) {
+        StringBuilder resto = new StringBuilder();
+        List<String> ks = emojis(s, resto);
+        LinearLayout c = UI.columna(this);
+        c.setGravity(Gravity.CENTER);
+        List<Integer> ids = new ArrayList<>();
+        if (ks.size() > 1) {
+            int id = getResources().getIdentifier("dib_" + android.text.TextUtils.join("_", ks), "drawable", getPackageName());
+            if (id != 0) ids.add(id);
+        }
+        if (ids.isEmpty()) for (String k : ks) {
+            int id = getResources().getIdentifier("dib_" + k, "drawable", getPackageName());
+            if (id != 0) ids.add(id);
+            else c.addView(UI.texto(this, new String(Character.toChars(Integer.parseInt(k.split("_")[0], 16))), 28, UI.TINTA));
+        }
+        for (int id : ids) {
+            android.widget.ImageView iv = new android.widget.ImageView(this);
+            iv.setImageResource(id);
+            iv.setAdjustViewBounds(true);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            int p = UI.dp(this, 1);
+            iv.setPadding(p, p, p, p);
+            iv.setBackground(UI.borde(0xFFFFFFFF, 0xFF1A1A1A, 2, this));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = UI.dp(this, 4);
+            c.addView(iv, lp);
+        }
+        String txt = resto.toString().trim();
+        if (!txt.isEmpty()) {
+            TextView t = UI.texto(this, txt, 13, UI.TINTA);
+            t.setGravity(Gravity.CENTER);
+            c.addView(t);
+            UI.margen(t, this, 0, 4, 0, 0);
+        }
+        return c;
+    }
+
+    View beispiel(Examen.Teil t) {
+        Examen.Item q = t.beispiel;
+        String sol = q.r != null ? q.r[0] : q.o != null && q.c < q.o.length ? q.o[q.c] : "";
+        if (t.bilder != null && sol.length() == 1 && sol.charAt(0) - 'a' < t.bilder.length) sol = sol + "  " + rotulo(t.bilder[sol.charAt(0) - 'a']);
+        else if (q.o != null && q.o.length == 3) sol = (char) ('a' + q.c) + "   " + (rotulo(sol).isEmpty() ? sol : rotulo(sol));
+        else if (!rotulo(sol).isEmpty()) sol = rotulo(sol);
+        TextView v = UI.texto(this, "Beispiel\n0   " + q.p + "\n→ " + sol, 14, UI.GRIS);
+        v.setPadding(UI.dp(this, 14), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 10));
+        v.setBackground(UI.borde(UI.BLANCO, UI.LINEA, 10, this));
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = UI.dp(this, 14);
+        return v;
+    }
+
+    View rejilla(String[] bilder) {
+        LinearLayout col = UI.columna(this);
+        LinearLayout fila = null;
+        for (int i = 0; i < bilder.length; i++) {
+            if (i % 3 == 0) {
+                fila = UI.fila(this);
+                col.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(fila, this, 0, 8, 0, 0);
+                fila.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            }
+            LinearLayout f = UI.columna(this);
+            f.setGravity(Gravity.CENTER);
+            f.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 8));
+            f.setBackground(UI.borde(UI.PAPEL, UI.LINEA, 10, this));
+            f.addView(UI.texto(this, String.valueOf((char) ('a' + i)), 13, UI.GRIS));
+            f.addView(dibujo(bilder[i]));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i % 3 > 0) lp.leftMargin = UI.dp(this, 8);
+            fila.addView(f, lp);
+        }
+        col.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) col.getLayoutParams()).topMargin = UI.dp(this, 6);
+        return col;
+    }
+
+    void pintaEscribir(LinearLayout sec, Examen.Teil t, final int ti) {
+        final Examen.Escribir w = t.escribir;
+        if (w.puntos != null) {
+            StringBuilder sb = new StringBuilder();
+            for (String s : w.puntos) { if (sb.length() > 0) sb.append('\n'); sb.append("•  ").append(s); }
+            View c = caja(sb.toString());
+            sec.addView(c);
+            UI.margen(c, this, 0, 12, 0, 0);
+        }
+        if (w.min > 0) {
+            TextView pal = UI.texto(this, "Schreiben Sie " + w.min + "–" + w.max + " Wörter.", 13.5f, UI.GRIS);
+            sec.addView(pal);
+            UI.margen(pal, this, 0, 8, 0, 0);
+        }
+        final EditText e = new EditText(this);
+        e.setTextSize(15 * UI.ESCALA);
+        e.setTextColor(UI.TINTA);
+        e.setHintTextColor(UI.GRIS);
+        e.setHint("Escribe aquí…");
+        e.setGravity(Gravity.TOP | Gravity.START);
+        e.setMinLines(w.max > 0 && w.max <= 40 ? 5 : 9);
+        e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
+        e.setPadding(UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12));
+        e.setText(escrito[ti]);
+        e.setEnabled(!entregado);
+        sec.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(e, this, 0, 10, 0, 0);
+        e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        final TextView cuenta = UI.texto(this, "", 13, UI.GRIS);
+        cuenta.setGravity(Gravity.END);
+        sec.addView(cuenta, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(cuenta, this, 0, 6, 0, 0);
+        cuenta.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        final Runnable cuenta2 = new Runnable() { @Override public void run() {
+            int n = Examen.palabras(escrito[ti]);
+            cuenta.setText(n + (n == 1 ? " palabra" : " palabras"));
+            cuenta.setTextColor(w.min == 0 || n == 0 ? UI.GRIS : n >= w.min && n <= w.max ? UI.VERDE : UI.NARANJA);
+        } };
+        cuenta2.run();
+        e.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int d) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int d) { }
+            @Override public void afterTextChanged(Editable s) {
+                escrito[ti] = s.toString();
+                aj.pon("exTexto_" + m.id + "_" + ti, escrito[ti]);
+                cuenta2.run();
+            }
+        });
+        if (!entregado) return;
+        TextView tm = UI.titulo(this, "Respuesta modelo");
+        sec.addView(tm);
+        UI.margen(tm, this, 0, 20, 0, 8);
+        sec.addView(caja(w.modelo + "\n\n(" + Examen.palabras(w.modelo) + " palabras)"));
+        if (w.revision == null) return;
+        TextView tr = UI.titulo(this, "Revisa tu texto");
+        sec.addView(tr);
+        UI.margen(tr, this, 0, 20, 0, 4);
+        for (int i = 0; i < w.revision.length; i++) {
+            final int k = i;
+            LinearLayout f = UI.fila(this);
+            f.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 10));
+            TextView marca = UI.negrita(this, revisado[ti][i] ? "✓" : "", 14, UI.BLANCO);
+            marca.setGravity(Gravity.CENTER);
+            marca.setBackground(revisado[ti][i] ? UI.redondo(UI.VERDE, 6, this) : UI.borde(UI.BLANCO, UI.BORDE, 6, this));
+            f.addView(marca, new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22)));
+            TextView tx = UI.texto(this, w.revision[i], 15, UI.TINTA);
+            f.addView(tx, UI.lpPeso(1));
+            UI.margen(tx, this, 12, 0, 0, 0);
+            if (!guardado) {
+                UI.pulsable(f);
+                f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { revisado[ti][k] = !revisado[ti][k]; pintaSinSaltar(); } });
+            }
+            sec.addView(f);
+        }
+    }
+
+    void pintaAbajo() {
+        abajo.removeAllViews();
+        if (!entregado) {
+            int total = m.numItems(), hechas = 0;
+            for (int ti = 0; ti < resp.length; ti++) for (int k = 0; k < resp[ti].length; k++) if (contestada(ti, k)) hechas++;
+            if (total > 0) {
+                TextView p = UI.texto(this, hechas + " de " + total + " respondidas", 13, UI.GRIS);
+                p.setGravity(Gravity.CENTER);
+                abajo.addView(p);
+                UI.margen(p, this, 0, 0, 0, 8);
+            }
+            TextView b = UI.boton(this, "Entregar", total == 0 || hechas == total);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { confirmaEntrega(); } });
+            ancho(b);
+            return;
+        }
+        if (m.escribir() && !guardado) {
+            TextView b = UI.boton(this, "Guardar autoevaluación", true);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                // Autoevaluación de los textos y, si hay formulario, sus respuestas corregidas.
+                int si = correctas(), n = m.numItems();
+                for (boolean[] r : revisado) if (r != null) for (boolean x : r) { n++; if (x) si++; }
+                apunta(Math.round(100f * si / Math.max(1, n)));
+                pintaSinSaltar();
+            } });
+            ancho(b);
+            return;
+        }
+        int pct = resultados.isEmpty() ? 0 : resultados.get(resultados.size() - 1)[0];
+        boolean ok = tipo == null || pct >= tipo.aprobado;
+        String detalle = m.escribir() ? "Autoevaluación: " + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
+        TextView r = UI.negrita(this, detalle + (ok ? " · aprobado" : " · no aprobado"), 15, ok ? UI.VERDE : UI.ROJO);
+        r.setGravity(Gravity.CENTER);
+        abajo.addView(r);
+        UI.margen(r, this, 0, 0, 0, 10);
+        boolean hayMas = pos + 1 < ids.size();
+        TextView b = UI.boton(this, hayMas ? "Siguiente módulo" : ids.size() > 1 ? "Ver resultado" : "Hecho", true);
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            if (pos + 1 < ids.size()) { pos++; abre(); }
+            else if (ids.size() > 1) resumen();
+            else finish();
+        } });
+        ancho(b);
+        if (ids.size() == 1) {
+            TextView rep = UI.boton(this, "Repetir", false);
+            rep.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abre(); } });
+            ancho(rep);
+            UI.margen(rep, this, 0, 8, 0, 0);
+        }
+    }
+
+    boolean bien(int ti, int k) {
+        Examen.Item q = m.teile.get(ti).items.get(k);
+        return q.r != null ? q.vale(respTxt[ti][k]) : resp[ti][k] == q.c;
+    }
+
+    boolean contestada(int ti, int k) {
+        return m.teile.get(ti).items.get(k).r != null ? respTxt[ti][k] != null && !respTxt[ti][k].trim().isEmpty() : resp[ti][k] >= 0;
+    }
+
+    int correctas() {
+        int a = 0;
+        for (int ti = 0; ti < m.teile.size(); ti++)
+            for (int k = 0; k < m.teile.get(ti).items.size(); k++) if (bien(ti, k)) a++;
+        return a;
+    }
+
+    void confirmaEntrega() {
+        int total = m.numItems(), hechas = 0;
+        for (int ti = 0; ti < resp.length; ti++) for (int k = 0; k < resp[ti].length; k++) if (contestada(ti, k)) hechas++;
+        if (total > 0 && hechas < total)
+            Hoja.confirma(this, "¿Entregar ya?", "Te faltan " + (total - hechas) + " respuestas. Las que dejes en blanco cuentan como fallo.", "Entregar", false,
+                    new Runnable() { @Override public void run() { entrega(); } });
+        else entrega();
+    }
+
+    void entrega() {
+        if (entregado) return;
+        entregado = true;
+        calla();
+        tReloj.removeCallbacks(reloj);
+        long usado = Math.max(0, m.minutos * 60L - Math.max(0, fin - System.currentTimeMillis()) / 1000);
+        tReloj.setText(usado / 60 + " min");
+        tReloj.setTextColor(UI.GRIS);
+        if (!m.escribir()) apunta(Math.round(100f * correctas() / Math.max(1, m.numItems())));
+        pinta();
+        scroll.post(new Runnable() { @Override public void run() { scroll.smoothScrollTo(0, 0); } });
+    }
+
+    void apunta(int pct) {
+        guardado = true;
+        Examen.guarda(aj, m.id, pct);
+        resultados.add(new int[]{pct});
+    }
+
+    void resumen() {
+        calla();
+        tTitulo.setText("Examen completo");
+        tReloj.setText("");
+        pestanas.removeAllViews();
+        contenido.removeAllViews();
+        abajo.removeAllViews();
+        TextView t = UI.negrita(this, "Resultado", 22, UI.TINTA);
+        contenido.addView(t);
+        UI.margen(t, this, 0, 16, 0, 12);
+        int suma = 0;
+        for (int i = 0; i < ids.size() && i < resultados.size(); i++) {
+            Examen.Modelo s = Examen.modelo(ids.get(i));
+            Examen.Modulo mo = Examen.modulo(s.examen, s.nivel, s.modulo);
+            int pct = resultados.get(i)[0];
+            suma += pct;
+            LinearLayout f = UI.fila(this);
+            f.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 14));
+            LinearLayout iz = UI.columna(this);
+            iz.addView(UI.texto(this, mo == null ? s.modulo : mo.nombre, 16, UI.TINTA));
+            iz.addView(UI.texto(this, s.titulo, 13, UI.GRIS));
+            f.addView(iz, UI.lpPeso(1));
+            f.addView(UI.negrita(this, pct + " %", 15, tipo == null || pct >= tipo.aprobado ? UI.VERDE : UI.ROJO));
+            contenido.addView(f);
+            contenido.addView(UI.linea(this));
+        }
+        if (!resultados.isEmpty()) {
+            int media = Math.round(suma / (float) resultados.size());
+            TextView r = UI.texto(this, "Media: " + media + " %. Para aprobar hace falta al menos un " + (tipo == null ? 60 : tipo.aprobado) + " %.", 14, UI.GRIS);
+            contenido.addView(r);
+            UI.margen(r, this, 0, 14, 0, 0);
+        }
+        TextView b = UI.boton(this, "Hecho", true);
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
+        ancho(b);
+    }
+
+    void salir() {
+        if (entregado || m == null) { finish(); return; }
+        Hoja.confirma(this, "¿Salir del examen?", "Se perderán las respuestas de este módulo.", "Salir", true, new Runnable() { @Override public void run() { finish(); } });
+    }
+
+    @Override public void onBackPressed() { salir(); }
+
+    // ------------------------------------------------------------------ audio
+
+    boolean hayAudio() {
+        for (Examen.Teil t : m.teile) { if (t.audio != null) return true; for (Examen.Item q : t.items) if (q.audio != null) return true; }
+        return false;
+    }
+
+    String transcripcion() {
+        StringBuilder sb = new StringBuilder();
+        for (Examen.Teil t : m.teile) {
+            List<Examen.Audio> l = new ArrayList<>();
+            if (t.audio != null) l.add(t.audio);
+            for (Examen.Item q : t.items) if (q.audio != null) l.add(q.audio);
+            for (Examen.Audio a : l) {
+                if (sb.length() > 0) sb.append("\n\n");
+                sb.append(t.titulo).append(a.titulo != null ? " · " + a.titulo : "").append('\n');
+                for (String[] x : a.lineas) {
+                    boolean dialogo = a.lineas.size() > 1;
+                    sb.append(dialogo ? (x[0].startsWith("F") ? "Mujer: " : x[0].startsWith("M") ? "Hombre: " : "") : "").append(x[1]).append('\n');
+                }
+            }
+        }
+        return sb.toString().trim();
+    }
+
+    View botonAudio(final Examen.Audio a) {
+        int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0;
+        int quedan = a.veces - usadas;
+        boolean suena = a.id.equals(sonando);
+        String nombre = a.titulo != null ? a.titulo : "Audio";
+        String txt = suena ? "■  Escuchando " + nombre.toLowerCase(Locale.ROOT)
+                : entregado ? "▶  " + nombre
+                : quedan > 0 ? "▶  " + nombre
+                : nombre;
+        TextView b = UI.boton(this, txt, false);
+        if (!entregado && quedan <= 0 && !suena) b.setTextColor(UI.GRIS);
+        else {
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (a.id.equals(sonando)) { calla(); pintaSinSaltar(); return; }
+                escucha(a);
+            } });
+        }
+        b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ((LinearLayout.LayoutParams) b.getLayoutParams()).topMargin = UI.dp(this, 14);
+        return b;
+    }
+
+    /** Voces alemanas del móvil, primero las que no necesitan internet. */
+    void buscaVoces() {
+        voces.clear();
+        try {
+            java.util.Set<Voice> vs = tts.getVoices();
+            if (vs != null) for (Voice v : vs)
+                if (v.getLocale() != null && "de".equals(v.getLocale().getLanguage()) && !v.isNetworkConnectionRequired()) voces.add(v);
+            java.util.Collections.sort(voces, new java.util.Comparator<Voice>() {
+                @Override public int compare(Voice x, Voice y) { return x.getName().compareTo(y.getName()); }
+            });
+        } catch (Exception e) { /* sin lista de voces: se usa la de siempre */ }
+    }
+
+    /** Cada persona del audio con su voz: otra voz del móvil si hay, y un tono de hombre o de mujer. */
+    void ponVoz(String quien) {
+        Integer k = hablantes.get(quien);
+        if (k == null) { k = hablantes.size(); hablantes.put(quien, k); }
+        if (!voces.isEmpty()) tts.setVoice(voces.get(k % voces.size()));
+        else tts.setLanguage(Locale.GERMAN);
+        int n = 1;
+        try { n = Integer.parseInt(quien.substring(1)); } catch (Exception e) { /* nada */ }
+        float tono = quien.startsWith("M") ? 0.86f - 0.06f * ((n - 1) % 3) : quien.startsWith("F") ? 1.1f + 0.07f * ((n - 1) % 3) : 1f;
+        tts.setPitch(tono);
+        tts.setSpeechRate(quien.startsWith("N") ? 0.95f : 0.92f + 0.04f * (n % 3));
+    }
+
+    /** Audio grabado con voces reales para este Hören (0 si no hay). */
+    int grabado(Examen.Audio a) {
+        return getResources().getIdentifier("hoeren_" + a.id.replace('-', '_'), "raw", getPackageName());
+    }
+
+    void escucha(Examen.Audio a) {
+        int res = grabado(a);
+        if (res != 0) {
+            int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0;
+            if (!entregado && usadas >= a.veces) return;
+            calla();
+            final String id = a.id;
+            reproductor = android.media.MediaPlayer.create(this, res);
+            if (reproductor != null) {
+                if (!entregado) oidas.put(a.id, usadas + 1);
+                sonando = id;
+                reproductor.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() {
+                    @Override public void onCompletion(android.media.MediaPlayer mp) { suelta(); acabaAudio("fin:" + id); }
+                });
+                reproductor.start();
+                pantallaEncendida(true);
+                pintaSinSaltar();
+                return;
+            }
+        }
+        if (!ttsListo) { android.widget.Toast.makeText(this, "La voz del móvil aún no está lista", android.widget.Toast.LENGTH_SHORT).show(); return; }
+        int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0;
+        if (!entregado && usadas >= a.veces) return;
+        calla();
+        if (!entregado) oidas.put(a.id, usadas + 1);
+        sonando = a.id;
+        for (int i = 0; i < a.lineas.size(); i++) {
+            String[] x = a.lineas.get(i);
+            ponVoz(x[0]);
+            tts.speak(x[1], TextToSpeech.QUEUE_ADD, null, "l" + i);
+            tts.playSilentUtterance(550, TextToSpeech.QUEUE_ADD, i == a.lineas.size() - 1 ? "fin:" + a.id : "p" + i);
+        }
+        pantallaEncendida(true);
+        pintaSinSaltar();
+    }
+
+    void acabaAudio(final String id) {
+        if (id == null || !id.startsWith("fin:")) return;
+        runOnUiThread(new Runnable() { @Override public void run() {
+            if (id.substring(4).equals(sonando)) { sonando = null; pantallaEncendida(false); if (UI.viva(ExamenActivity.this)) pintaSinSaltar(); }
+        } });
+    }
+
+    void calla() { sonando = null; suelta(); if (tts != null) tts.stop(); pantallaEncendida(false); }
+
+    /** Mientras suena un Hören la pantalla no se apaga: al apagarse, Android pausa la app y el audio se cortaba a mitad. */
+    void pantallaEncendida(boolean si) {
+        if (si) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    void suelta() {
+        if (reproductor == null) return;
+        try { reproductor.stop(); } catch (Exception e) { /* ya parado */ }
+        reproductor.release();
+        reproductor = null;
+    }
+
+    // ------------------------------------------------------------------ ayudas
+
+    void pintaSinSaltar() {
+        final int y = scroll.getScrollY();
+        pinta();
+        scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); } });
+    }
+
+    View caja(String texto) {
+        TextView t = UI.texto(this, texto, 15, UI.TINTA);
+        t.setLineSpacing(UI.dp(this, 3), 1.1f);
+        t.setTextIsSelectable(true);
+        t.setPadding(UI.dp(this, 16), UI.dp(this, 14), UI.dp(this, 16), UI.dp(this, 14));
+        t.setBackground(UI.borde(UI.PAPEL, UI.LINEA, 12, this));
+        t.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return t;
+    }
+
+    void ancho(TextView b) {
+        abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    @Override protected void onPause() { super.onPause(); if (sonando != null) { calla(); pintaSinSaltar(); } }
+
+    @Override protected void onDestroy() {
+        suelta();
+        if (tts != null) tts.shutdown();
+        if (tReloj != null) tReloj.removeCallbacks(reloj);
+        super.onDestroy();
+    }
+}

@@ -1,0 +1,353 @@
+package com.memo.tarjetas;
+
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import java.util.zip.ZipOutputStream;
+
+/** Importa un .apkg o .colpkg de AnkiDroid con su progreso y su multimedia. */
+public class Importa {
+
+    public interface Avance { void paso(String que); }
+
+    /** Devuelve un resumen para el usuario. Lanza excepcion con un mensaje claro si no se puede. */
+    public static String importa(Context ctx, Uri uri, boolean sustituir, Avance av) throws Exception {
+        File tmp = new File(ctx.getCacheDir(), "import.zip");
+        av.paso("Copiando el archivo…");
+        try (InputStream in = ctx.getContentResolver().openInputStream(uri); OutputStream out = new FileOutputStream(tmp)) {
+            copia(in, out);
+        }
+        ZipFile zip;
+        try {
+            zip = new ZipFile(tmp);
+        } catch (Exception e) {
+            throw new Exception("El archivo no es un .apkg ni un .colpkg válido.");
+        }
+        ZipEntry e = zip.getEntry("collection.anki21");
+        if (e == null) e = zip.getEntry("collection.anki2");
+        if (e == null) {
+            zip.close();
+            if (tieneEntrada(tmp, "collection.anki21b"))
+                throw new Exception("Este archivo usa el formato nuevo comprimido. En AnkiDroid, al exportar, marca \"Compatibilidad con versiones antiguas de Anki\" y vuelve a exportar.");
+            throw new Exception("No encuentro la colección dentro del archivo.");
+        }
+        File base = new File(ctx.getCacheDir(), "import.anki2");
+        av.paso("Leyendo tus tarjetas…");
+        try (InputStream in = zip.getInputStream(e); OutputStream out = new FileOutputStream(base)) {
+            copia(in, out);
+        }
+        // Algunos exportes antiguos traen collection.anki2 de relleno: comprobamos que haya notas.
+        SQLiteDatabase imp = SQLiteDatabase.openDatabase(base.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+        int notas = cuenta(imp, "SELECT count() FROM notes");
+        int cartas = cuenta(imp, "SELECT count() FROM cards");
+        int repasos = cuenta(imp, "SELECT count() FROM revlog");
+        imp.close();
+        if (notas == 0) {
+            zip.close();
+            throw new Exception("La colección del archivo está vacía.");
+        }
+
+        // Multimedia
+        av.paso("Copiando audio e imágenes…");
+        int media = 0;
+        ZipEntry me = zip.getEntry("media");
+        File dir = Col.carpetaMedia(ctx);
+        if (me != null) {
+            String json;
+            try (InputStream in = zip.getInputStream(me)) { json = new String(lee(in), "UTF-8"); }
+            if (json.trim().startsWith("{")) {
+                JSONObject mapa = new JSONObject(json);
+                Iterator<String> it = mapa.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    ZipEntry f = zip.getEntry(k);
+                    if (f == null) continue;
+                    String nombre = mapa.getString(k).replace("/", "_");
+                    try (InputStream in = zip.getInputStream(f); OutputStream out = new FileOutputStream(new File(dir, nombre))) {
+                        copia(in, out);
+                    }
+                    media++;
+                    if (media % 200 == 0) av.paso("Copiando audio e imágenes… " + media);
+                }
+            }
+        }
+        zip.close();
+        tmp.delete();
+
+        av.paso("Guardando…");
+        Col col = Col.get(ctx);
+        File destino = Col.fichero(ctx);
+        if (sustituir || col.vacia()) {
+            compruebaColeccion(base);   // antes de tocar la tuya
+            File antes = new File(destino.getPath() + ".antes");
+            synchronized (col) {
+                col.cierra();
+                antes.delete();
+                if (destino.exists() && !destino.renameTo(antes)) throw new Exception("No he podido apartar tu colección actual.");
+                new File(destino.getPath() + "-journal").delete();
+                new File(destino.getPath() + "-wal").delete();
+                if (!base.renameTo(destino)) {
+                    try (InputStream in = new java.io.FileInputStream(base); OutputStream out = new FileOutputStream(destino)) { copia(in, out); }
+                    base.delete();
+                }
+                col.abre();
+                if (col.vacia() && antes.exists()) {   // la nueva no abre: se vuelve a la de antes
+                    destino.delete();
+                    antes.renameTo(destino);
+                    col.abre();
+                    throw new Exception("La colección del archivo está dañada. Se mantiene la tuya.");
+                }
+            }
+        } else {
+            int[] nuevas = mezcla(col, base);
+            base.delete();
+            try { Correcciones.aplica(col); } catch (Exception x) { /* nada */ }
+            if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
+            ajustesDeAnki(col);
+            if (nuevas[0] == 0 && nuevas[1] == 0)
+                return "Ya tenías todas esas tarjetas: no se ha añadido nada nuevo. Copiados " + media + " archivos de audio e imagen.";
+            return "Añadidas " + nuevas[0] + " notas y " + nuevas[1] + " tarjetas nuevas (de " + notas + " notas del archivo), con " + media + " archivos de audio e imagen.";
+        }
+        if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
+        ajustesDeAnki(col);
+        return notas + " notas, " + cartas + " tarjetas, " + repasos + " repasos y " + media + " archivos de audio e imagen.";
+    }
+
+    static void compruebaColeccion(File f) throws Exception {
+        SQLiteDatabase t = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READONLY);
+        try (Cursor c = t.rawQuery("PRAGMA quick_check", null)) {
+            if (!c.moveToFirst() || !"ok".equalsIgnoreCase(c.getString(0))) throw new Exception("El archivo está dañado.");
+        } finally { t.close(); }
+    }
+
+    /** Añade un mazo exportado a la coleccion que ya hay, sin pisar lo que existe. */
+    private static int[] mezcla(Col col, File base) throws Exception {
+        SQLiteDatabase db = col.db;
+        int n0 = cuenta(db, "SELECT count() FROM notes"), c0 = cuenta(db, "SELECT count() FROM cards");
+        db.execSQL("ATTACH DATABASE '" + base.getPath().replace("'", "''") + "' AS imp");
+        db.beginTransaction();
+        try {
+            if (!col.esquemaNuevo) {
+                Cursor c = db.rawQuery("SELECT decks, models, dconf FROM imp.col", null);
+                c.moveToFirst();
+                JSONObject dI = new JSONObject(c.getString(0)), mI = new JSONObject(c.getString(1)), cI = new JSONObject(c.getString(2));
+                c.close();
+                c = db.rawQuery("SELECT decks, models, dconf FROM col", null);
+                c.moveToFirst();
+                JSONObject d = new JSONObject(c.getString(0)), m = new JSONObject(c.getString(1)), cf = new JSONObject(c.getString(2));
+                c.close();
+                junta(d, dI); junta(m, mI); junta(cf, cI);
+                android.content.ContentValues v = new android.content.ContentValues();
+                v.put("decks", d.toString()); v.put("models", m.toString()); v.put("dconf", cf.toString());
+                db.update("col", v, null, null);
+            } else {
+                for (String t : new String[]{"decks", "notetypes", "fields", "templates", "deck_config"}) {
+                    db.execSQL("INSERT OR IGNORE INTO " + t + " SELECT * FROM imp." + t);
+                }
+            }
+            db.execSQL("INSERT OR IGNORE INTO notes SELECT * FROM imp.notes");
+            db.execSQL("INSERT OR IGNORE INTO cards SELECT * FROM imp.cards");
+            db.execSQL("INSERT OR IGNORE INTO revlog SELECT * FROM imp.revlog");
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+            db.execSQL("DETACH DATABASE imp");
+        }
+        col.carga();
+        return new int[]{cuenta(db, "SELECT count() FROM notes") - n0, cuenta(db, "SELECT count() FROM cards") - c0};
+    }
+
+    /** Copia las opciones del mazo de AnkiDroid (pasos, limites) a los ajustes de la app. */
+    private static void ajustesDeAnki(Col col) {
+        if (col.esquemaNuevo) return;
+        try (Cursor c = col.db.rawQuery("SELECT dconf FROM col", null)) {
+            c.moveToFirst();
+            JSONObject todos = new JSONObject(c.getString(0));
+            JSONObject o = todos.has("1") ? todos.getJSONObject("1") : todos.getJSONObject(todos.keys().next());
+            JSONObject n = o.getJSONObject("new"), r = o.getJSONObject("rev"), l = o.getJSONObject("lapse");
+            col.aj.pon("nuevas", n.optInt("perDay", 20));
+            col.aj.pon("repasos", r.optInt("perDay", 200));
+            col.aj.pon("pasos", pasos(n.optJSONArray("delays")));
+            col.aj.pon("pasosRe", pasos(l.optJSONArray("delays")));
+            org.json.JSONArray ints = n.optJSONArray("ints");
+            if (ints != null) { col.aj.pon("graduar", ints.optInt(0, 1)); col.aj.pon("facil", ints.optInt(1, 4)); }
+            col.aj.pon("minLapso", l.optInt("minInt", 1));
+            col.aj.pon("multLapso", (int) Math.round(l.optDouble("mult", 0) * 100));
+        } catch (Exception e) { /* se quedan los de siempre */ }
+    }
+
+    private static String pasos(org.json.JSONArray a) {
+        if (a == null || a.length() == 0) return "10";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < a.length(); i++) { if (i > 0) sb.append(' '); sb.append(Math.round(a.optDouble(i))); }
+        return sb.toString();
+    }
+
+    private static void junta(JSONObject a, JSONObject b) throws Exception {
+        Iterator<String> it = b.keys();
+        while (it.hasNext()) {
+            String k = it.next();
+            if (!a.has(k)) a.put(k, b.get(k));
+        }
+    }
+
+    /** Copia de seguridad en formato .colpkg (se puede volver a importar aqui o en AnkiDroid).
+     *  El indice "media" va al principio: si algo corta la copia, lo que se haya escrito sigue sirviendo. */
+    public static String exporta(Context ctx, Uri uri, Avance av) throws Exception {
+        Col col = Col.get(ctx);
+        av.paso("Preparando tus tarjetas…");
+        File copiaCol = instantanea(ctx, col);
+        File[] fs = Col.carpetaMedia(ctx).listFiles();
+        if (fs == null) fs = new File[0];
+        java.util.Arrays.sort(fs);
+        JSONObject mapa = new JSONObject();
+        for (int i = 0; i < fs.length; i++) mapa.put(String.valueOf(i), fs[i].getName());
+        try (OutputStream os = abreSalida(ctx, uri); ZipOutputStream z = new ZipOutputStream(new java.io.BufferedOutputStream(os, 1 << 16))) {
+            z.putNextEntry(new ZipEntry("media"));
+            z.write(mapa.toString().getBytes("UTF-8"));
+            z.closeEntry();
+            z.putNextEntry(new ZipEntry("collection.anki2"));
+            try (InputStream in = new java.io.FileInputStream(copiaCol)) { copia(in, z); }
+            finally { copiaCol.delete(); }
+            z.closeEntry();
+            for (int i = 0; i < fs.length; i++) {
+                if (i % 100 == 0) av.paso("Copiando audio e imágenes… " + i + " de " + fs.length);
+                z.putNextEntry(new ZipEntry(String.valueOf(i)));
+                try (InputStream in = new java.io.FileInputStream(fs[i])) { copia(in, z); }
+                z.closeEntry();
+            }
+            av.paso("Terminando…");
+            z.finish();
+        }
+        return "Tus tarjetas, su progreso y " + fs.length + " archivos de audio e imagen.";
+    }
+
+    static OutputStream abreSalida(Context ctx, Uri uri) throws Exception {
+        OutputStream os = null;
+        try { os = ctx.getContentResolver().openOutputStream(uri, "wt"); } catch (Exception e) { /* algunos proveedores no aceptan "wt" */ }
+        if (os == null) os = ctx.getContentResolver().openOutputStream(uri);
+        if (os == null) throw new Exception("No se puede escribir en ese sitio.");
+        return os;
+    }
+
+    /** Copia coherente de la colección (sin cambios a medio escribir). */
+    static File instantanea(Context ctx, Col col) throws Exception {
+        File out = new File(ctx.getCacheDir(), "export.anki2");
+        out.delete();
+        synchronized (col) {
+            if (col.db == null) throw new Exception("No hay ninguna colección que exportar.");
+            try { col.db.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close(); } catch (Exception e) { /* sin WAL */ }
+            try (InputStream in = new java.io.FileInputStream(Col.fichero(ctx)); OutputStream o = new FileOutputStream(out)) { copia(in, o); }
+        }
+        return out;
+    }
+
+    /** Exporta un mazo (con sus submazos) como .apkg: notas, tarjetas, progreso y su multimedia. */
+    public static int exportaMazo(Context ctx, Col col, Col.Deck d, Uri uri) throws Exception {
+        File f = instantanea(ctx, col);
+        java.util.List<Long> ids = col.idsSubarbol(d);
+        String lista = Col.enLista(ids);
+        java.util.Set<String> usados = new java.util.HashSet<>();
+        int cartas;
+        SQLiteDatabase db = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+        try {
+            db.beginTransaction();
+            try {
+                db.execSQL("DELETE FROM cards WHERE did NOT IN " + lista + " AND odid NOT IN " + lista);
+                db.execSQL("DELETE FROM notes WHERE id NOT IN (SELECT nid FROM cards)");
+                db.execSQL("DELETE FROM revlog WHERE cid NOT IN (SELECT id FROM cards)");
+                try { db.execSQL("DELETE FROM graves"); } catch (Exception e) { /* nada */ }
+                if (col.esquemaNuevo) {
+                    // Se conservan el mazo, sus submazos y sus padres (para que el nombre completo exista).
+                    java.util.List<Long> keep = new java.util.ArrayList<>(ids);
+                    for (Col.Deck p = d.padre; p != null; p = p.padre) keep.add(p.id);
+                    keep.add(1L);
+                    db.execSQL("DELETE FROM decks WHERE id NOT IN " + Col.enLista(keep));
+                } else {
+                    Cursor c = db.rawQuery("SELECT decks FROM col", null);
+                    c.moveToFirst();
+                    JSONObject todos = new JSONObject(c.getString(0)), quedan = new JSONObject();
+                    c.close();
+                    java.util.Set<String> keep = new java.util.HashSet<>();
+                    for (Long i : ids) keep.add(String.valueOf(i));
+                    for (Col.Deck p = d.padre; p != null; p = p.padre) keep.add(String.valueOf(p.id));
+                    keep.add("1");
+                    Iterator<String> it = todos.keys();
+                    while (it.hasNext()) { String k = it.next(); if (keep.contains(k)) quedan.put(k, todos.get(k)); }
+                    android.content.ContentValues v = new android.content.ContentValues();
+                    v.put("decks", quedan.toString());
+                    db.update("col", v, null, null);
+                }
+                db.setTransactionSuccessful();
+            } finally { db.endTransaction(); }
+            cartas = cuenta(db, "SELECT count() FROM cards");
+            java.util.regex.Pattern pm = java.util.regex.Pattern.compile("(?:src=[\"']?([^\"'>]+)|\\[sound:([^\\]]+)\\])");
+            try (Cursor c = db.rawQuery("SELECT flds FROM notes", null)) {
+                while (c.moveToNext()) {
+                    java.util.regex.Matcher m = pm.matcher(c.getString(0));
+                    while (m.find()) usados.add(m.group(1) != null ? m.group(1) : m.group(2));
+                }
+            }
+            db.execSQL("VACUUM");
+        } finally { db.close(); }
+        if (cartas == 0) { f.delete(); throw new Exception("El mazo no tiene tarjetas."); }
+        try (OutputStream os = abreSalida(ctx, uri); ZipOutputStream z = new ZipOutputStream(os)) {
+            z.putNextEntry(new ZipEntry("collection.anki2"));
+            try (InputStream in = new java.io.FileInputStream(f)) { copia(in, z); }
+            z.closeEntry();
+            JSONObject mapa = new JSONObject();
+            int i = 0;
+            File dir = Col.carpetaMedia(ctx);
+            for (String n : usados) {
+                File m = new File(dir, n);
+                if (!m.isFile()) continue;
+                z.putNextEntry(new ZipEntry(String.valueOf(i)));
+                try (InputStream in = new java.io.FileInputStream(m)) { copia(in, z); }
+                z.closeEntry();
+                mapa.put(String.valueOf(i), n);
+                i++;
+            }
+            z.putNextEntry(new ZipEntry("media"));
+            z.write(mapa.toString().getBytes("UTF-8"));
+            z.closeEntry();
+        } finally { f.delete(); }
+        return cartas;
+    }
+
+    private static boolean tieneEntrada(File f, String nombre) {
+        try (ZipFile z = new ZipFile(f)) {
+            Enumeration<? extends ZipEntry> en = z.entries();
+            while (en.hasMoreElements()) if (en.nextElement().getName().equals(nombre)) return true;
+        } catch (Exception e) { /* nada */ }
+        return false;
+    }
+
+    private static int cuenta(SQLiteDatabase db, String sql) {
+        try (Cursor c = db.rawQuery(sql, null)) { return c.moveToFirst() ? c.getInt(0) : 0; }
+        catch (Exception e) { return 0; }
+    }
+
+    static void copia(InputStream in, OutputStream out) throws java.io.IOException {
+        byte[] b = new byte[64 * 1024];
+        int n;
+        while ((n = in.read(b)) > 0) out.write(b, 0, n);
+    }
+
+    static byte[] lee(InputStream in) throws java.io.IOException {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        copia(in, o);
+        return o.toByteArray();
+    }
+}
