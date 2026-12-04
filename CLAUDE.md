@@ -27,7 +27,7 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - `res/drawable/`: iconos de ajustes en XML, dibujos `dib_*.png`. `res/values-v31/` + `sdk/recursos-android12.jar`: arranque de Android 12+ sin icono (aapt compila contra ese jar; javac contra android-23).
 
 ## Scripts (se ejecutan en la nube, no en la app)
-- `contenido2.py` regenera `res/raw/examenes.json` a partir de `goethe_a1/a2/b1/b2/c1.py`, `telc_b1.py`, `telc_resto.py`. `contenido.py` y `examenes-contenido.py` son versiones antiguas.
+- `contenido2.py` regenera `res/raw/examenes.json` a partir de `goethe_a1/a2/b1/b2/c1.py`, `telc_b1.py`, `telc_resto.py`. `contenido.py` es la versión antigua, pero no se borra: `contenido2.py` saca de él los ejercicios del telc B1 antiguo.
 - `hoeren.py`: graba los Hören con voces Piper (thorsten-high, kerstin-medium, pavoque-low, eva_k-x-low; karlsson-low desde B1). Necesita red a HuggingFace.
 - `mazos_limpios.py`: convierte su `.colpkg` en mazos limpios. `fotos_mazo.py`, `fotos_de.py`: bajan fotos de Wikipedia/Commons.
 - `dibujos/` (JS), `dibujos_vocab/` (Python): dibujos. `herramientas/sonidos/`: generadores del sonido de entrada.

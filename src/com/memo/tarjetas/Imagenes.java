@@ -140,7 +140,8 @@ public class Imagenes {
                 @Override public void run() {
                     try {
                         byte[] b = baja(foto[0]);
-                        final Bitmap bm = BitmapFactory.decodeByteArray(b, 0, b.length);
+                        final Bitmap bm = miniatura(b, lado);
+                        if (bm == null) return;
                         a.runOnUiThread(new Runnable() { @Override public void run() { im.setImageBitmap(bm); } });
                     } catch (Exception e) { /* se queda gris */ }
                 }
@@ -616,6 +617,18 @@ public class Imagenes {
             if (!n.equals(campos[i])) { campos[i] = n; cambio = true; }
         }
         if (cambio) col.guardaCampos(nid, campos);
+    }
+
+    /** Decodifica una foto descargada reducida al lado de la miniatura (sin cargarla entera en memoria). */
+    static Bitmap miniatura(byte[] b, int lado) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeByteArray(b, 0, b.length, o);
+        int menor = Math.min(o.outWidth, o.outHeight), s = 1;
+        while (menor / (s * 2) >= lado) s *= 2;
+        o = new BitmapFactory.Options();
+        o.inSampleSize = s;
+        return BitmapFactory.decodeByteArray(b, 0, b.length, o);
     }
 
     /** Carga una imagen de la carpeta de multimedia reducida a un ancho maximo. */
