@@ -10,8 +10,7 @@ javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath
 dalvik-exchange --dex --output=out/classes.dex out/classes
 (cd out && aapt add memo.unsigned.apk classes.dex >/dev/null)
 zipalign -f 4 out/memo.unsigned.apk out/memo.aligned.apk
-# Firma: la clave (memo.keystore) y su contraseña NO están en el repo.
-# Pon memo.keystore en esta carpeta y la contraseña en firma.env (KS_PASS=...) o en la variable KS_PASS.
+# La llave (memo.keystore) y su contraseña (firma.env) están en el repo privado.
 [ -f firma.env ] && . ./firma.env
 if [ ! -f memo.keystore ]; then
   echo "Falta memo.keystore. Cópiala aquí: sin ella el APK no se puede instalar encima de la app actual." >&2
