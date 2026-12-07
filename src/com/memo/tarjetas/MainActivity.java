@@ -24,7 +24,7 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
 
-    static final int IMPORTAR = 1, EXPORTAR = 2, EXPORTAR_MAZO = 3;
+    static final int IMPORTAR = 1, EXPORTAR = 2, EXPORTAR_MAZO = 3, EXPORTAR_SIN_MEDIA = 4;
     Col.Deck mazoExport;
     static final String[] PESTANAS = {"Mazos", "Examen", "Tarjetas", "Progreso"};
     static final int AJUSTES = 4;   // pantalla aparte: se abre con el engranaje del inicio
@@ -1615,6 +1615,15 @@ public class MainActivity extends Activity {
                 startActivityForResult(i, EXPORTAR);
             }
         });
+        boton(t, "Exportar sin audio ni imágenes", ".colpkg ligero: tarjetas y progreso, sin la multimedia", new Runnable() {
+            @Override public void run() {
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("application/octet-stream");
+                i.putExtra(Intent.EXTRA_TITLE, UI.APP + "-" + new SimpleDateFormat("yyyyMMdd", Locale.ROOT).format(new Date()) + "-sin-multimedia.colpkg");
+                startActivityForResult(i, EXPORTAR_SIN_MEDIA);
+            }
+        });
         boton(t, "Borrar todo", null, new Runnable() {
             @Override public void run() {
                 Hoja.confirma(MainActivity.this, "¿Borrar la colección?", "Se borran de este móvil todas las tarjetas, el progreso y la multimedia. Tu AnkiDroid no se toca.", "Borrar todo", true, new Runnable() {
@@ -1630,7 +1639,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 2.7", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 2.8", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
@@ -1747,7 +1756,8 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (res != RESULT_OK || data == null || data.getData() == null) return;
         if (req == IMPORTAR) preguntaImportar(data.getData());
-        else if (req == EXPORTAR) exporta(data.getData());
+        else if (req == EXPORTAR) exporta(data.getData(), true);
+        else if (req == EXPORTAR_SIN_MEDIA) exporta(data.getData(), false);
         else if (req == EXPORTAR_MAZO && mazoExport != null) exportaMazo(mazoExport, data.getData());
     }
 
@@ -1850,7 +1860,7 @@ public class MainActivity extends Activity {
         }).start();
     }
 
-    void exporta(final Uri uri) {
+    void exporta(final Uri uri, final boolean conMedia) {
         final Hoja h = new Hoja(this, "Exportando");
         final TextView estado = UI.texto(this, "Empezando…", 14.5f, UI.GRIS);
         h.anade(estado);
@@ -1872,7 +1882,7 @@ public class MainActivity extends Activity {
                         @Override public void paso(final String que) {
                             runOnUiThread(new Runnable() { @Override public void run() { estado.setText(que); } });
                         }
-                    });
+                    }, conMedia);
                 } catch (Throwable e) {
                     err = e.getMessage() == null ? e.toString() : e.getMessage();
                 }
