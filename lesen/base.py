@@ -26,3 +26,9 @@ def ab(p,a,b,c,exp,semilla):
         o=[b,a]; k=1-k
         exp=exp.replace("La a ","La §").replace("La b ","La a ").replace("La §","La b ")
     return it(p,o,k,exp)
+
+def baraja(p,o,c,exp,semilla):
+    """Opción múltiple con el orden de las opciones barajado de forma fija.
+    Las explicaciones no deben nombrar letras (a/b/c): se refieren a las opciones por su contenido."""
+    k=o[c]; n=o[:]; _random.Random(semilla).shuffle(n)
+    return it(p,n,n.index(k),exp)
