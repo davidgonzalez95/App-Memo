@@ -205,11 +205,14 @@ public class Importa {
 
     /** Copia de seguridad en formato .colpkg (se puede volver a importar aqui o en AnkiDroid).
      *  El indice "media" va al principio: si algo corta la copia, lo que se haya escrito sigue sirviendo. */
-    public static String exporta(Context ctx, Uri uri, Avance av) throws Exception {
+    public static String exporta(Context ctx, Uri uri, Avance av) throws Exception { return exporta(ctx, uri, av, true); }
+
+    /** conMedia = false: solo la colección (tarjetas, progreso y referencias a la multimedia), sin los archivos. Pesa pocos MB. */
+    public static String exporta(Context ctx, Uri uri, Avance av, boolean conMedia) throws Exception {
         Col col = Col.get(ctx);
         av.paso("Preparando tus tarjetas…");
         File copiaCol = instantanea(ctx, col);
-        File[] fs = Col.carpetaMedia(ctx).listFiles();
+        File[] fs = conMedia ? Col.carpetaMedia(ctx).listFiles() : null;
         if (fs == null) fs = new File[0];
         java.util.Arrays.sort(fs);
         JSONObject mapa = new JSONObject();
@@ -231,6 +234,7 @@ public class Importa {
             av.paso("Terminando…");
             z.finish();
         }
+        if (!conMedia) return "Tus tarjetas y su progreso, sin audio ni imágenes.";
         return "Tus tarjetas, su progreso y " + fs.length + " archivos de audio e imagen.";
     }
 
