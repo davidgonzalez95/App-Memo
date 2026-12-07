@@ -101,9 +101,11 @@ public class Hoja {
             t.setSingleLine(true);
             f.addView(t);
             TextView d = UI.texto(a, detalle, 14, UI.GRIS);
-            d.setSingleLine(true);
+            // maxLines en vez de singleLine: con singleLine + gravity END Android mide mal y corta la última letra.
+            d.setMaxLines(1);
             d.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            d.setGravity(android.view.Gravity.END);
+            d.setGravity(android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL);
+            d.setPadding(0, 0, UI.dp(a, 2), 0);
             f.addView(d, UI.lpPeso(1));
             UI.margen(d, a, 16, 0, 0, 0);
         }

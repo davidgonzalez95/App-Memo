@@ -449,8 +449,13 @@ public class MainActivity extends Activity {
         return v;
     }
 
-    void eligeModelo(String examen, String nivel, Examen.Modulo mo) {
+    void eligeModelo(final String examen, final String nivel, final Examen.Modulo mo) {
         Hoja h = new Hoja(this, mo.nombre + " · " + mo.minutos + " min");
+        // Modo prueba (tocar palabra → traducción). ExamenActivity lee "exPrueba" al abrir el examen.
+        h.opcion("Modo prueba", col.aj.si("exPrueba", false) ? "activado" : "desactivado", new Runnable() { @Override public void run() {
+            col.aj.pon("exPrueba", !col.aj.si("exPrueba", false));
+            eligeModelo(examen, nivel, mo);
+        } });
         for (final Examen.Modelo e : Examen.de(examen, nivel, mo.id)) {
             int n = Examen.nota(col.aj, e.id);
             h.opcion(e.titulo, n < 0 ? "sin hacer" : "mejor nota " + n + " %", new Runnable() { @Override public void run() {
@@ -1639,7 +1644,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 2.9", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 3.0", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
