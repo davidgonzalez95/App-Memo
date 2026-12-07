@@ -50,6 +50,9 @@ examenes=[
   "B1":{"modulos":[M("lesen","Leseverstehen","3 Teile · 20 Aufgaben",60),M("sprach","Sprachbausteine","2 Teile · 20 Aufgaben",30),M("hoeren","Hörverstehen","3 Teile · 20 Aufgaben",30),M("schreiben","Schriftlicher Ausdruck","Una carta de dos a elegir",30)]}}}]
 telc=[telc_lesen,telc_sprach,telc_hoeren]+[x for x in telc if x['modulo']=='schreiben']
 sets=SETS_A1+SETS+SETS_B1+SETS_B2+SETS_C1+telc+TELC_RESTO
+sys.path.insert(0,D+'/lesen')
+from todos import LESEN
+sets=sets+[x for x in LESEN if x['id'] not in {s['id'] for s in sets}]
 
 # Barajar opciones de texto (B1–C1) para que la correcta no caiga siempre en la misma letra.
 import random as _r

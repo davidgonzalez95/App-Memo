@@ -10185,6 +10185,6409 @@
      }
     }
    ]
+  },
+  {
+   "id": "goethe-a1-lesen-2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 2",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Tom,\n\nwie geht es dir? Ich bin jetzt seit zwei Wochen in Wien. Meine Arbeit im Krankenhaus ist interessant, aber ich muss oft am Abend arbeiten. Meine Wohnung ist klein, aber sie liegt sehr zentral. Am Wochenende fahre ich oft mit dem Fahrrad an die Donau. Nächsten Monat kommt meine Schwester. Kommst du auch einmal?\n\nLiebe Grüße\nSabine\n\n\nText 2\n\nLiebe Frau Klein,\n\nich kann am Dienstag leider nicht zum Kurs kommen. Mein Sohn ist krank und ich muss zu Hause bleiben. Am Donnerstag komme ich wieder. Können Sie mir bitte die Hausaufgaben schicken?\n\nViele Grüße\nAhmed Karimi",
+     "beispiel": {
+      "p": "Sabine wohnt jetzt in Wien.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Sabine arbeitet nur am Vormittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«ich muss oft am Abend arbeiten»."
+      },
+      {
+       "p": "Sabines Wohnung ist groß.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Meine Wohnung ist klein»."
+      },
+      {
+       "p": "Am Wochenende fährt Sabine Fahrrad.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Wochenende fahre ich oft mit dem Fahrrad an die Donau»."
+      },
+      {
+       "p": "Herr Karimi ist krank.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El enfermo es su hijo, no él. Trampa típica: misma palabra, otra persona."
+      },
+      {
+       "p": "Herr Karimi möchte die Hausaufgaben bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Können Sie mir bitte die Hausaufgaben schicken?»"
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Samstagabend ins Theater gehen.",
+       "o": [
+        "www.kinderbuehne-ulm.de\nTheater für Kinder: Sa und So um 15 Uhr",
+        "www.stadttheater-ulm.de\nSpielplan: Di–So, Beginn 19.30 Uhr. Karten online."
+       ],
+       "c": 1,
+       "exp": "El teatro de la ciudad tiene función martes a domingo a las 19:30. La a es por la tarde y para niños."
+      },
+      {
+       "p": "Sie brauchen am Sonntag Medikamente.",
+       "o": [
+        "www.apotheke-am-markt.de\nMo–Fr 8–18.30 Uhr, Sa 8–13 Uhr",
+        "www.notdienst-apotheken.de\nWelche Apotheke hat heute Notdienst? Auch am Wochenende."
+       ],
+       "c": 1,
+       "exp": "El domingo solo abren las farmacias de guardia (Notdienst). La a cierra el sábado a las 13 h."
+      },
+      {
+       "p": "Sie möchten ein Zimmer für eine Nacht in Köln.",
+       "o": [
+        "www.hotel-dom.de\nEinzelzimmer ab 79 € pro Nacht, Frühstück inklusive",
+        "www.koeln-wohnung.de\nWohnungen ab 6 Monaten, möbliert"
+       ],
+       "c": 0,
+       "exp": "Una noche = hotel. La b solo alquila pisos a partir de seis meses."
+      },
+      {
+       "p": "Sie möchten Ihren Kindern das Schwimmen beibringen lassen.",
+       "o": [
+        "www.schwimmschule-delfin.de\nKurse für Kinder ab 5 Jahren, samstags",
+        "www.aqua-fitness.de\nWassergymnastik für Erwachsene, Mo und Mi"
+       ],
+       "c": 0,
+       "exp": "Cursos para niños. La b es gimnasia acuática para adultos."
+      },
+      {
+       "p": "Sie suchen eine Arbeit als Koch.",
+       "o": [
+        "www.kochschule-hamburg.de\nKochkurse für Anfänger, 4 Abende, 120 €",
+        "www.restaurant-adler.de\nWir suchen: Koch/Köchin, Vollzeit. Bewerbung per E-Mail."
+       ],
+       "c": 1,
+       "exp": "El restaurante busca cocinero. La a es una escuela de cocina: allí pagas tú."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Kino:\n„Heute keine Vorstellung um 20 Uhr. Der Film beginnt erst um 21.30 Uhr.“\n\nDer Film beginnt heute später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 21:30 en vez de a las 20:00."
+      },
+      {
+       "p": "An der Tür der Post:\n„Ab 1. März neue Öffnungszeiten: Mo–Fr 9–17 Uhr. Samstag geschlossen.“\n\nSie können am Samstag Pakete in der Post abgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los sábados cierra."
+      },
+      {
+       "p": "Im Hotel:\n„Frühstück im Restaurant im ersten Stock von 6.30 bis 10 Uhr.“\n\nDas Frühstück gibt es im Erdgeschoss.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el primer piso, no en la planta baja (Erdgeschoss)."
+      },
+      {
+       "p": "Auf dem Parkplatz:\n„Parken nur für Kunden. Maximal 2 Stunden.“\n\nKunden dürfen hier zwei Stunden parken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Maximal 2 Stunden» para clientes."
+      },
+      {
+       "p": "In der Schule:\n„Liebe Eltern, am Freitag ist kein Unterricht. Die Lehrer haben eine Konferenz.“\n\nDie Kinder haben am Freitag frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«kein Unterricht» = no hay clase."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 3",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Mama,\n\nich bin jetzt im Urlaub in Spanien. Das Wetter ist sehr schön, es ist jeden Tag warm. Unser Hotel ist direkt am Meer. Am Morgen gehen wir schwimmen und am Nachmittag machen wir Ausflüge. Gestern waren wir in Barcelona. Die Stadt ist toll, aber sehr voll. Am Freitag fliegen wir zurück. Wir kommen um 22 Uhr in Frankfurt an.\n\nBis bald\nJulia\n\n\nText 2\n\nHallo Herr Braun,\n\ndie Heizung in meiner Wohnung funktioniert nicht. Es ist sehr kalt. Können Sie heute noch kommen? Ich bin bis 14 Uhr zu Hause. Danach bin ich bei der Arbeit. Meine Telefonnummer: 0176 3344521.\n\nDanke!\nMaria Lopez",
+     "beispiel": {
+      "p": "Julia ist in Spanien.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Das Hotel liegt in Barcelona.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El hotel está junto al mar; a Barcelona fueron de excursión."
+      },
+      {
+       "p": "Julia geht am Nachmittag schwimmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se bañan por la mañana; por la tarde hacen excursiones."
+      },
+      {
+       "p": "Julia kommt am Freitag nach Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Freitag fliegen wir zurück»."
+      },
+      {
+       "p": "In Marias Wohnung ist es warm.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La calefacción no funciona: «Es ist sehr kalt»."
+      },
+      {
+       "p": "Maria ist am Nachmittag nicht zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Está en casa hasta las 14 h y después trabaja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Deutsch lernen. Sie haben nur am Wochenende Zeit.",
+       "o": [
+        "www.deutsch-am-samstag.de\nIntensivkurse jeden Samstag, 9–15 Uhr",
+        "www.sprachschule-berlin.de\nDeutschkurse: Montag bis Freitag, 18–21 Uhr"
+       ],
+       "c": 0,
+       "exp": "Solo el fin de semana: cursos los sábados. La b es entre semana."
+      },
+      {
+       "p": "Sie suchen eine billige Waschmaschine.",
+       "o": [
+        "www.elektro-meier.de\nNeue Waschmaschinen ab 499 €",
+        "www.flohmarkt-online.de\nGebrauchte Waschmaschine, 2 Jahre alt, 80 €"
+       ],
+       "c": 1,
+       "exp": "«billig»: la usada cuesta 80 €."
+      },
+      {
+       "p": "Sie möchten heute Abend Pizza nach Hause bestellen.",
+       "o": [
+        "www.pizza-roma.de\nLieferservice täglich 17–23 Uhr",
+        "www.cafe-roma.de\nKaffee und Kuchen, täglich 8–18 Uhr"
+       ],
+       "c": 0,
+       "exp": "Reparto a domicilio por la noche."
+      },
+      {
+       "p": "Sie möchten wissen, wie das Wetter morgen in München wird.",
+       "o": [
+        "www.muenchen.de\nMuseen, Restaurants, Hotels in München",
+        "www.wetter-heute.de\nDas Wetter für morgen in Ihrer Stadt"
+       ],
+       "c": 1,
+       "exp": "Previsión del tiempo para mañana."
+      },
+      {
+       "p": "Ihr Auto ist kaputt. Sie brauchen Hilfe.",
+       "o": [
+        "www.autohaus-kurz.de\nNeue und gebrauchte Autos kaufen",
+        "www.autowerkstatt-kurz.de\nReparaturen für alle Autos. Mo–Sa 7–19 Uhr"
+       ],
+       "c": 1,
+       "exp": "Taller (Werkstatt) = reparación. El Autohaus vende coches."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür der Arztpraxis:\n„Die Praxis ist vom 1. bis 15. August geschlossen. Vertretung: Dr. Weiß, Gartenstraße 3.“\n\nIm August können Sie zu Dr. Weiß gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dr. Weiß es el sustituto (Vertretung)."
+      },
+      {
+       "p": "Im Supermarkt:\n„Heute alle Getränke 20 % billiger!“\n\nWasser kostet heute weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todas las bebidas tienen un 20 % de descuento."
+      },
+      {
+       "p": "Am Bahnhof:\n„Toiletten im Moment geschlossen. Bitte benutzen Sie die Toiletten im Restaurant gegenüber.“\n\nDie Toiletten im Bahnhof sind offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Están cerradas; hay que ir al restaurante de enfrente."
+      },
+      {
+       "p": "Im Schwimmbad:\n„Kinder unter 8 Jahren nur mit Erwachsenen!“\n\nEin Kind mit 6 Jahren darf allein schwimmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Menores de 8 solo con un adulto."
+      },
+      {
+       "p": "An der Bushaltestelle:\n„Linie 12 fährt wegen Bauarbeiten bis Freitag nicht. Bitte nehmen Sie die Linie 14.“\n\nDiese Woche können Sie die Linie 14 nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La 14 sustituye a la 12 hasta el viernes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 4",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Peter,\n\ndanke für deine Einladung! Ich komme gern am Samstag zu deiner Party. Aber ich kann erst um 21 Uhr da sein, denn ich arbeite bis 20 Uhr. Soll ich etwas mitbringen? Ich kann einen Kuchen backen. Meine Freundin Lisa möchte auch gern kommen. Ist das okay?\n\nBis Samstag!\nMarco\n\n\nText 2\n\nLiebe Nachbarn,\n\nam Sonntag feiern wir den Geburtstag von unserer Tochter. Es kommen zwanzig Kinder. Es wird vielleicht ein bisschen laut. Die Party ist von 14 bis 18 Uhr im Garten. Bitte entschuldigen Sie!\n\nFamilie Schulz, 2. Stock",
+     "beispiel": {
+      "p": "Marco geht zu Peters Party.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Marco arbeitet am Samstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«ich arbeite bis 20 Uhr»."
+      },
+      {
+       "p": "Marco kommt um 20 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Llega a las 21 h; a las 20 h termina de trabajar."
+      },
+      {
+       "p": "Marco möchte einen Kuchen mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Ich kann einen Kuchen backen»."
+      },
+      {
+       "p": "Die Party von Familie Schulz ist am Samstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Es el domingo."
+      },
+      {
+       "p": "Die Kinder feiern im Garten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«im Garten»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Montag Ihre Haare schneiden lassen.",
+       "o": [
+        "Salon Haarmonie\nMo–Fr 8–20 Uhr, bitte Termin vereinbaren",
+        "Friseur Schön\nDi–Sa 9–18 Uhr, ohne Termin"
+       ],
+       "c": 0,
+       "exp": "El lunes solo abre Haarmonie; Friseur Schön abre de martes a sábado."
+      },
+      {
+       "p": "Sie möchten ein Fahrrad für einen Tag mieten.",
+       "o": [
+        "www.radverleih-bonn.de\nFahrräder pro Tag 12 €, pro Woche 50 €",
+        "www.fahrrad-shop.de\nFahrräder kaufen – große Auswahl"
+       ],
+       "c": 0,
+       "exp": "Alquilar (mieten) = Verleih."
+      },
+      {
+       "p": "Sie möchten eine Wohnung in der Stadt kaufen.",
+       "o": [
+        "www.immo-stadt.de\nWohnungen kaufen in der Innenstadt",
+        "www.studenten-wg.de\nZimmer in WGs mieten"
+       ],
+       "c": 0,
+       "exp": "Comprar piso en el centro."
+      },
+      {
+       "p": "Sie suchen einen Arzt für Ihre Zähne.",
+       "o": [
+        "Dr. Bauer, Zahnarzt\nTermine: Tel. 31 55 10",
+        "Dr. Lang, Augenarzt\nTermine: Tel. 31 22 40"
+       ],
+       "c": 0,
+       "exp": "Zahnarzt = dentista. Augenarzt = oculista."
+      },
+      {
+       "p": "Sie möchten mit dem Schiff nach Helgoland fahren.",
+       "o": [
+        "www.helgoland-hotels.de\nÜbernachten auf Helgoland",
+        "www.helgoland-faehre.de\nTäglich ab Cuxhaven, Abfahrt 10.30 Uhr"
+       ],
+       "c": 1,
+       "exp": "El ferry (Fähre) sale todos los días a las 10:30."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Eingang vom Museum:\n„Fotografieren verboten!“\n\nIm Museum dürfen Sie Fotos machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«verboten» = prohibido."
+      },
+      {
+       "p": "In der Bibliothek:\n„Bücher bitte bis 18 Uhr zurückgeben. Danach in den Kasten an der Tür.“\n\nSie können Bücher auch nach 18 Uhr zurückgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Después de las 18 h, en el buzón de la puerta."
+      },
+      {
+       "p": "An der Tür vom Restaurant:\n„Wir suchen eine Kellnerin / einen Kellner. Bitte fragen Sie an der Bar.“\n\nDas Restaurant sucht einen Koch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Busca camarero/a (Kellner), no cocinero."
+      },
+      {
+       "p": "Im Zug:\n„Nächster Halt: Mannheim Hauptbahnhof. Ausstieg in Fahrtrichtung rechts.“\n\nDer Zug hält gleich in Mannheim.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Nächster Halt: Mannheim»."
+      },
+      {
+       "p": "Am Kaufhaus:\n„Sonntag, 12. Mai: verkaufsoffen von 13 bis 18 Uhr.“\n\nDas Kaufhaus ist am 12. Mai den ganzen Tag geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo de 13 a 18 h, no todo el día."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 5",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLieber Herr Wagner,\n\nvielen Dank für Ihre E-Mail. Sie möchten einen Termin für ein Gespräch. Ich habe am Mittwoch um 10 Uhr oder am Donnerstag um 15 Uhr Zeit. Mein Büro ist im dritten Stock, Zimmer 312. Bitte bringen Sie Ihren Pass mit.\n\nMit freundlichen Grüßen\nAnna Becker\n\n\nText 2\n\nHi Lena,\n\nich bin heute nicht in der Uni. Ich habe Kopfschmerzen und bleibe im Bett. Kannst du mir dein Heft geben? Ich möchte morgen alles lesen. Ich wohne jetzt nicht mehr in der Bergstraße, meine neue Adresse ist Lindenweg 7.\n\nDanke!\nKai",
+     "beispiel": {
+      "p": "Herr Wagner möchte einen Termin.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Frau Becker hat am Mittwoch am Nachmittag Zeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El miércoles a las 10 (mañana); por la tarde es el jueves."
+      },
+      {
+       "p": "Das Büro von Frau Becker ist im dritten Stock.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«im dritten Stock, Zimmer 312»."
+      },
+      {
+       "p": "Herr Wagner soll ein Foto mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene que llevar el pasaporte."
+      },
+      {
+       "p": "Kai ist heute krank.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le duele la cabeza y se queda en la cama."
+      },
+      {
+       "p": "Kai wohnt in der Bergstraße.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Ya no: su nueva dirección es Lindenweg 7."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Abend tanzen gehen.",
+       "o": [
+        "Club Nachtwerk\nDo–Sa ab 22 Uhr, Musik aus den 80ern",
+        "Tanzschule Walzer\nKurse für Kinder, Mo–Fr 15–17 Uhr"
+       ],
+       "c": 0,
+       "exp": "Salir a bailar por la noche. La b son clases para niños por la tarde."
+      },
+      {
+       "p": "Sie möchten Ihren Hund für eine Woche abgeben, weil Sie in Urlaub fahren.",
+       "o": [
+        "www.tierarzt-mayer.de\nTierarzt: Sprechstunde Mo–Fr 9–12 Uhr",
+        "www.tierhotel-pfote.de\nWir passen auf Ihren Hund auf – auch für mehrere Tage."
+       ],
+       "c": 1,
+       "exp": "Residencia canina (Tierhotel)."
+      },
+      {
+       "p": "Sie suchen ein Geschenk für ein Baby.",
+       "o": [
+        "www.spielzeug-welt.de\nSpielzeug für Kinder ab 6 Jahren",
+        "www.babyland.de\nKleidung und Spielzeug für Babys"
+       ],
+       "c": 1,
+       "exp": "Para bebés. La a es desde los 6 años."
+      },
+      {
+       "p": "Sie möchten am Sonntag frühstücken gehen.",
+       "o": [
+        "Café Sonne\nSonntags Frühstück 9–14 Uhr",
+        "Bäckerei Krone\nMo–Sa 6–18 Uhr, Brot und Brötchen"
+       ],
+       "c": 0,
+       "exp": "El café sirve desayunos los domingos; la panadería cierra el domingo."
+      },
+      {
+       "p": "Sie möchten Englisch lernen, aber Sie wohnen auf dem Land und haben kein Auto.",
+       "o": [
+        "www.englisch-online.de\nLernen Sie Englisch zu Hause am Computer",
+        "Sprachschule City\nEnglischkurse im Zentrum, Hauptstraße 5"
+       ],
+       "c": 0,
+       "exp": "Sin coche y en el campo: curso online."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Hotel:\n„Rezeption von 22 bis 6 Uhr nicht besetzt. Bitte klingeln.“\n\nIn der Nacht ist niemand an der Rezeption.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«nicht besetzt» = no hay nadie."
+      },
+      {
+       "p": "Im Kaufhaus:\n„Kasse 3 geschlossen. Bitte zahlen Sie an Kasse 4 oder 5.“\n\nSie können an Kasse 3 bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La caja 3 está cerrada."
+      },
+      {
+       "p": "An der Tür:\n„Bin gleich zurück! – 10 Minuten. Frau Ott“\n\nFrau Ott kommt in zehn Minuten wieder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«gleich zurück – 10 Minuten»."
+      },
+      {
+       "p": "Im Park:\n„Hunde bitte an die Leine!“\n\nHunde dürfen hier frei laufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tienen que ir atados (an die Leine)."
+      },
+      {
+       "p": "Am Kiosk:\n„Wir verkaufen auch Briefmarken.“\n\nAm Kiosk können Sie Briefmarken kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Venden también sellos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 6",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Paula,\n\nich habe eine neue Arbeit! Ich arbeite jetzt in einem Büro in der Stadt. Ich fahre jeden Tag mit der U-Bahn, das dauert zwanzig Minuten. Meine Kollegen sind sehr nett. Mittags essen wir zusammen in der Kantine. Am Freitag habe ich schon um 13 Uhr frei. Möchtest du am Freitagnachmittag mit mir einkaufen gehen?\n\nViele Grüße\nSvenja\n\n\nText 2\n\nHallo Jan,\n\nOma hat angerufen. Sie kommt morgen nicht mit dem Zug, sondern mit dem Bus. Der Bus kommt um 16.15 Uhr am Busbahnhof an. Kannst du sie bitte abholen? Ich habe keine Zeit, ich muss bis 17 Uhr arbeiten.\n\nPapa",
+     "beispiel": {
+      "p": "Svenja hat eine neue Arbeit.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Svenja fährt mit dem Auto zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Va en metro (U-Bahn)."
+      },
+      {
+       "p": "Svenja isst mittags mit den Kollegen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Mittags essen wir zusammen in der Kantine»."
+      },
+      {
+       "p": "Svenja arbeitet am Freitag bis zum Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El viernes sale a las 13 h."
+      },
+      {
+       "p": "Oma kommt mit dem Zug.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«nicht mit dem Zug, sondern mit dem Bus»."
+      },
+      {
+       "p": "Jan soll Oma vom Busbahnhof abholen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Kannst du sie bitte abholen?»"
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Wohnung streichen und suchen Farbe.",
+       "o": [
+        "Baumarkt Hammer\nFarben, Werkzeug, Holz – Mo–Sa 8–20 Uhr",
+        "Möbelhaus Wohnwelt\nSofas, Tische, Betten"
+       ],
+       "c": 0,
+       "exp": "Pintura en la tienda de bricolaje (Baumarkt)."
+      },
+      {
+       "p": "Sie möchten in Ihrer Freizeit Fußball spielen.",
+       "o": [
+        "Sportbar Anstoß\nAlle Fußballspiele live im Fernsehen",
+        "FC Blau-Weiß\nWir suchen Spieler für unsere Freizeitmannschaft. Training Di 19 Uhr."
+       ],
+       "c": 1,
+       "exp": "Jugar, no verlo en la tele."
+      },
+      {
+       "p": "Sie suchen einen Babysitter für Freitagabend.",
+       "o": [
+        "Studentin Lea, 22\nIch passe abends und am Wochenende auf Ihre Kinder auf.",
+        "Kita Sonnenschein\nBetreuung für Kinder von 1 bis 6 Jahren, Mo–Fr 7–16 Uhr"
+       ],
+       "c": 0,
+       "exp": "Viernes por la noche. La guardería cierra a las 16 h."
+      },
+      {
+       "p": "Sie wollen am Wochenende nach Paris fliegen.",
+       "o": [
+        "www.paris-bus.de\nMit dem Bus nach Paris, ab 39 €",
+        "www.billigflug.de\nFlüge in ganz Europa ab 29 €"
+       ],
+       "c": 1,
+       "exp": "Volar = vuelo. La a es en autobús."
+      },
+      {
+       "p": "Sie möchten Brot kaufen. Es ist Sonntag, 9 Uhr.",
+       "o": [
+        "Bäckerei Fuchs\nMo–Sa 6–18 Uhr",
+        "Bäckerei am Bahnhof\nTäglich 6–20 Uhr"
+       ],
+       "c": 1,
+       "exp": "Abre todos los días (täglich), también el domingo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Treppenhaus:\n„Am Montag kommt der Techniker. Bitte lassen Sie die Kellertür offen.“\n\nDie Kellertür soll am Montag zu sein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene que estar abierta (offen)."
+      },
+      {
+       "p": "Im Café:\n„Heute: Kuchen des Tages – nur 2,50 €“\n\nDer Kuchen kostet heute 2,50 €.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tarta del día a 2,50 €."
+      },
+      {
+       "p": "An der Tankstelle:\n„Waschanlage defekt“\n\nSie können Ihr Auto hier heute waschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El túnel de lavado está averiado (defekt)."
+      },
+      {
+       "p": "In der Sprachschule:\n„Anmeldung für die neuen Kurse im Büro, Zimmer 2, Mo–Do 9–12 Uhr.“\n\nSie können sich am Freitag für einen Kurs anmelden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo de lunes a jueves."
+      },
+      {
+       "p": "Am Bahnhof:\n„Der ICE nach Berlin hat heute circa 15 Minuten Verspätung.“\n\nDer Zug nach Berlin kommt später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Verspätung = retraso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 7",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo zusammen,\n\nich verkaufe meinen Tisch und vier Stühle. Der Tisch ist aus Holz und zwei Jahre alt. Er ist 1,60 Meter lang. Preis: 150 Euro. Ich ziehe am Ende vom Monat nach München und meine neue Küche ist sehr klein. Sie können die Möbel am Samstag ansehen. Bitte rufen Sie am Abend an: 0151 2299 334.\n\nKarin\n\n\nText 2\n\nLieber Ben,\n\nich bin heute bis 19 Uhr im Büro. Das Essen ist im Kühlschrank. Du musst es nur warm machen. Bitte mach auch deine Hausaufgaben! Um 18 Uhr hast du Fußballtraining. Deine Sporttasche steht im Flur.\n\nMama",
+     "beispiel": {
+      "p": "Karin verkauft Möbel.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Der Tisch ist neu.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene dos años."
+      },
+      {
+       "p": "Karin zieht in eine andere Stadt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se muda a Múnich."
+      },
+      {
+       "p": "Sie können Karin am Vormittag anrufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Bitte rufen Sie am Abend an»."
+      },
+      {
+       "p": "Ben muss das Essen kochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo calentarlo: «nur warm machen»."
+      },
+      {
+       "p": "Ben hat am Abend Training.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entreno a las 18 h."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie suchen eine Arbeit für den Sommer.",
+       "o": [
+        "Firma Kraft GmbH\nBuchhalter/in, unbefristet, ab sofort",
+        "Eisdiele Venezia\nAushilfe für Juni bis August gesucht"
+       ],
+       "c": 1,
+       "exp": "Trabajo de verano: junio a agosto. La a es indefinido."
+      },
+      {
+       "p": "Sie möchten am Samstag auf einen Markt gehen und Obst kaufen.",
+       "o": [
+        "Supermarkt Frisch\nMo–Fr 8–20 Uhr",
+        "Wochenmarkt am Rathaus\nObst, Gemüse, Käse – Mi und Sa 7–13 Uhr"
+       ],
+       "c": 1,
+       "exp": "Mercado también el sábado; el súper cierra el fin de semana."
+      },
+      {
+       "p": "Ihr Computer ist kaputt.",
+       "o": [
+        "Computerschule Klick\nKurse für Anfänger",
+        "PC-Doktor\nWir reparieren Computer und Laptops"
+       ],
+       "c": 1,
+       "exp": "Reparación. La a son cursos."
+      },
+      {
+       "p": "Sie möchten am Abend mit Freunden essen. Sie essen kein Fleisch.",
+       "o": [
+        "Restaurant Grün\nVegetarische Küche, täglich 12–22 Uhr",
+        "Steakhaus Texas\nSteaks und Burger, ab 17 Uhr"
+       ],
+       "c": 0,
+       "exp": "Vegetariano."
+      },
+      {
+       "p": "Sie möchten eine Stadtführung in Dresden machen.",
+       "o": [
+        "www.dresden-touren.de\nStadtführungen täglich 11 Uhr, Treffpunkt: Frauenkirche",
+        "www.dresden-hotels.de\nHotels in Dresden günstig buchen"
+       ],
+       "c": 0,
+       "exp": "Visita guiada (Stadtführung)."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür der Wohnung:\n„Bitte keine Werbung einwerfen!“\n\nHier soll man keine Werbung in den Briefkasten werfen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«keine Werbung» = sin publicidad."
+      },
+      {
+       "p": "Im Krankenhaus:\n„Besuchszeiten: täglich 14–19 Uhr.“\n\nSie können am Vormittag Patienten besuchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo de 14 a 19 h."
+      },
+      {
+       "p": "Im Fitnessstudio:\n„Neu: Yoga am Dienstag um 19 Uhr, Raum 2.“\n\nEs gibt jetzt einen Yoga-Kurs.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Neu: Yoga»."
+      },
+      {
+       "p": "An der Bushaltestelle:\n„Fahrkartenautomat kaputt. Tickets beim Fahrer.“\n\nSie können keine Fahrkarte kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sí puede: al conductor."
+      },
+      {
+       "p": "Im Kaufhaus:\n„Damenmode 1. Stock · Herrenmode 2. Stock · Kinder 3. Stock“\n\nHosen für Männer finden Sie im ersten Stock.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Moda de hombre en el 2.º piso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 8",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Frau Hoffmann,\n\nmein Name ist Elif Yilmaz. Ich komme aus der Türkei und wohne seit einem Monat in Stuttgart. Ich möchte im Chor von der Volkshochschule singen. Ich singe gern, aber ich kann keine Noten lesen. Ist das ein Problem? Ich habe am Montag und am Mittwoch Zeit.\n\nMit freundlichen Grüßen\nElif Yilmaz\n\n\nText 2\n\nHallo Thomas,\n\nich habe zwei Karten für das Konzert am Freitag. Meine Frau ist krank und kann nicht mitkommen. Möchtest du mitkommen? Das Konzert beginnt um 20 Uhr. Wir können uns um 19.30 Uhr vor der Stadthalle treffen. Die Karte ist ein Geschenk!\n\nGruß\nMichael",
+     "beispiel": {
+      "p": "Elif wohnt in Stuttgart.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Elif wohnt schon lange in Deutschland.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hace un mes."
+      },
+      {
+       "p": "Elif kann Noten lesen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«ich kann keine Noten lesen»."
+      },
+      {
+       "p": "Elif hat am Montag Zeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lunes y miércoles."
+      },
+      {
+       "p": "Michael geht mit seiner Frau ins Konzert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Su mujer está enferma; invita a Thomas."
+      },
+      {
+       "p": "Thomas muss für die Karte nichts bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Die Karte ist ein Geschenk»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Kleidung reinigen lassen.",
+       "o": [
+        "Textilreinigung Blitz\nHemden, Anzüge, Mäntel – fertig in 24 Stunden",
+        "Modehaus Klein\nNeue Herbstmode eingetroffen"
+       ],
+       "c": 0,
+       "exp": "Tintorería (Reinigung)."
+      },
+      {
+       "p": "Sie suchen einen Parkplatz in der Innenstadt.",
+       "o": [
+        "Autovermietung Mobil\nAutos mieten ab 35 € pro Tag",
+        "Parkhaus Zentrum\n24 Stunden geöffnet, 2 € pro Stunde"
+       ],
+       "c": 1,
+       "exp": "Aparcamiento (Parkhaus)."
+      },
+      {
+       "p": "Sie möchten Zeitungen aus Ihrem Heimatland lesen.",
+       "o": [
+        "Stadtbibliothek\nZeitungen in 20 Sprachen, Lesesaal 1. Stock",
+        "Buchhandlung Seite 1\nKinderbücher und Romane"
+       ],
+       "c": 0,
+       "exp": "Prensa en 20 idiomas."
+      },
+      {
+       "p": "Sie möchten nach dem Kurs einen Kaffee trinken. Es ist 21 Uhr.",
+       "o": [
+        "Bistro Mond\nTäglich 16–1 Uhr",
+        "Café Morgen\nTäglich 7–17 Uhr"
+       ],
+       "c": 0,
+       "exp": "A las 21 h solo está abierto el bistró."
+      },
+      {
+       "p": "Sie haben eine Katze. Sie ist krank.",
+       "o": [
+        "Tierarztpraxis Dr. Roth\nHunde, Katzen, Vögel – Mo–Fr 8–18 Uhr",
+        "Tierpension Miau\nWir nehmen Ihre Katze im Urlaub"
+       ],
+       "c": 0,
+       "exp": "Gato enfermo = veterinario."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Fahrstuhl:\n„Maximal 6 Personen.“\n\nIm Fahrstuhl dürfen acht Personen fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Máximo seis."
+      },
+      {
+       "p": "Am Gleis:\n„Bitte nicht rauchen.“\n\nAm Gleis darf man nicht rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Prohibido fumar."
+      },
+      {
+       "p": "An der Tür vom Büro:\n„Heute Sprechstunde nur bis 12 Uhr.“\n\nSie können heute um 14 Uhr ins Büro kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hasta las 12 h."
+      },
+      {
+       "p": "Am Schwarzen Brett in der Uni:\n„Suche Zimmer in WG, ab 1. Oktober. Tel. 0172 4433221.“\n\nJemand vermietet ein Zimmer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Alguien busca habitación, no la alquila."
+      },
+      {
+       "p": "Im Supermarkt:\n„Pfandflaschen hier zurückgeben →“\n\nHier können Sie Flaschen zurückbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Devolución de botellas con depósito."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 9",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Sara,\n\nich habe am Sonntag Geburtstag und mache ein Picknick im Stadtpark. Ich lade dich und deinen Bruder ein. Wir treffen uns um 12 Uhr am See. Bitte bring etwas zu trinken mit. Ich mache Salat und Brot. Wenn es regnet, feiern wir in meiner Wohnung.\n\nBis Sonntag!\nNina\n\n\nText 2\n\nSehr geehrte Damen und Herren,\n\nich habe im Internet eine Jacke bestellt. Die Jacke ist zu klein. Ich brauche Größe 40, nicht 38. Kann ich die Jacke zurückschicken? Bitte schicken Sie mir dann eine neue Jacke in Größe 40.\n\nMit freundlichen Grüßen\nPetra Schmid",
+     "beispiel": {
+      "p": "Nina hat am Sonntag Geburtstag.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Das Picknick ist am Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 12 h."
+      },
+      {
+       "p": "Sara soll Getränke mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«bring etwas zu trinken mit»."
+      },
+      {
+       "p": "Bei Regen gibt es kein Fest.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo celebran en su piso."
+      },
+      {
+       "p": "Petra hat eine Jacke im Geschäft gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La pidió por internet."
+      },
+      {
+       "p": "Petra möchte eine größere Jacke.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Necesita la 40, no la 38."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten im Sommer in einem See schwimmen.",
+       "o": [
+        "Badesee Weiher\nBaden im See, Kiosk, Liegewiese",
+        "Freibad Sonnenwiese\nSchwimmbecken, Rutsche, Mai–September"
+       ],
+       "c": 0,
+       "exp": "Bañarse en un lago (See)."
+      },
+      {
+       "p": "Sie möchten Ihre Eltern in Polen anrufen. Es soll billig sein.",
+       "o": [
+        "Handyshop Smart\nNeue Smartphones ab 199 €",
+        "Telefonladen Global\nGünstig ins Ausland telefonieren – Polen 1 Cent/Minute"
+       ],
+       "c": 1,
+       "exp": "Llamadas baratas al extranjero."
+      },
+      {
+       "p": "Sie brauchen ein Passfoto.",
+       "o": [
+        "Kamera-Shop\nKameras und Zubehör",
+        "Fotostudio Linse\nPassbilder sofort, 12 €"
+       ],
+       "c": 1,
+       "exp": "Fotos de pasaporte."
+      },
+      {
+       "p": "Sie wollen mit Ihrer Familie am Wochenende Tiere ansehen.",
+       "o": [
+        "Zoohandlung Bello\nFutter für Hund und Katze",
+        "Zoo Leipzig\nTäglich 9–18 Uhr, Kinder bis 6 Jahre frei"
+       ],
+       "c": 1,
+       "exp": "Ver animales: zoo. La a es una tienda de piensos."
+      },
+      {
+       "p": "Sie möchten Möbel in Ihre neue Wohnung bringen lassen.",
+       "o": [
+        "Möbel Outlet\nGünstige Sofas und Schränke",
+        "Umzugsfirma Stark\nWir transportieren Ihre Möbel – auch am Samstag"
+       ],
+       "c": 1,
+       "exp": "Transporte (Umzug)."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür der Apotheke:\n„Heute Notdienst: Rosen-Apotheke, Marktplatz 4.“\n\nDie Rosen-Apotheke ist heute geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tiene la guardia hoy."
+      },
+      {
+       "p": "Im Restaurant:\n„Bitte warten. Wir bringen Sie zu Ihrem Tisch.“\n\nSie können sich gleich an einen Tisch setzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay que esperar a que te lleven."
+      },
+      {
+       "p": "Im Hausflur:\n„Wasser am Dienstag von 8 bis 12 Uhr abgestellt.“\n\nAm Dienstagvormittag gibt es kein Wasser.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cortado de 8 a 12."
+      },
+      {
+       "p": "Am Eingang:\n„Eingang um die Ecke →“\n\nDer Eingang ist hier.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está a la vuelta de la esquina."
+      },
+      {
+       "p": "An der Kasse im Kino:\n„Studenten 6 € – bitte Ausweis zeigen.“\n\nStudenten zahlen weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Precio reducido con carné."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 10",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Frau Neumann,\n\nich bin die Mutter von Leon aus der Klasse 2b. Leon hat morgen einen Termin beim Arzt. Er kommt deshalb erst um 10 Uhr in die Schule. Sein Vater bringt ihn. Am Nachmittag holt ihn seine Oma ab.\n\nViele Grüße\nKatrin Becker\n\n\nText 2\n\nHallo Moritz,\n\nwir fahren am Wochenende in die Berge. Wir wollen wandern. Willst du mitkommen? Wir fahren am Samstag um 7 Uhr mit dem Auto und kommen am Sonntagabend zurück. Wir schlafen in einer Hütte. Das kostet 25 Euro pro Nacht. Du brauchst gute Schuhe!\n\nLukas",
+     "beispiel": {
+      "p": "Leon geht in die Klasse 2b.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Leon kommt morgen später in die Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Llega a las 10 por el médico."
+      },
+      {
+       "p": "Die Mutter bringt Leon zur Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo lleva su padre."
+      },
+      {
+       "p": "Leons Oma holt ihn ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Nachmittag holt ihn seine Oma ab»."
+      },
+      {
+       "p": "Lukas fährt mit dem Zug in die Berge.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Van en coche."
+      },
+      {
+       "p": "Moritz muss für die Hütte bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "25 € por noche."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten ein Buch auf Deutsch für Anfänger.",
+       "o": [
+        "Buchhandlung Lesezeichen\nLeichte Lektüren für Deutschlerner A1–B1",
+        "Antiquariat Alt\nAlte Bücher und Landkarten"
+       ],
+       "c": 0,
+       "exp": "Lecturas fáciles para A1."
+      },
+      {
+       "p": "Sie möchten am Freitagabend Bowling spielen.",
+       "o": [
+        "Sportgeschäft Ball\nBowlingkugeln und Schuhe kaufen",
+        "Bowlingcenter Strike\nMo–Do 16–23 Uhr, Fr–Sa 14–2 Uhr"
+       ],
+       "c": 1,
+       "exp": "Jugar a los bolos el viernes."
+      },
+      {
+       "p": "Sie suchen eine Wohnung mit drei Zimmern.",
+       "o": [
+        "Mietwohnung, 3 Zimmer, Balkon, 80 m², 890 €",
+        "Mietwohnung, 2 Zimmer, 55 m², 620 €"
+       ],
+       "c": 0,
+       "exp": "Tres habitaciones."
+      },
+      {
+       "p": "Sie möchten Ihr Fahrrad reparieren lassen.",
+       "o": [
+        "Fahrradtouren Rhein\nGeführte Touren am Wochenende",
+        "Fahrradwerkstatt Kette\nReparatur in einem Tag"
+       ],
+       "c": 1,
+       "exp": "Taller de bicis."
+      },
+      {
+       "p": "Sie brauchen am Abend ein Taxi zum Flughafen.",
+       "o": [
+        "Taxi-Zentrale\nTag und Nacht: Tel. 22 22 22",
+        "Flughafenbus\nAbfahrt alle 30 Minuten, 6–20 Uhr"
+       ],
+       "c": 0,
+       "exp": "Taxi día y noche. El bus deja de circular a las 20 h y no es taxi."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Zug:\n„Wagen 9: Ruhebereich. Bitte nicht telefonieren.“\n\nIn Wagen 9 dürfen Sie telefonieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Zona de silencio."
+      },
+      {
+       "p": "An der Tür vom Kindergarten:\n„Bitte Hausschuhe für die Kinder mitbringen!“\n\nDie Kinder brauchen Hausschuhe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Zapatillas de casa."
+      },
+      {
+       "p": "Im Kaufhaus:\n„Toiletten im 2. Stock.“\n\nDie Toiletten sind im Erdgeschoss.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el 2.º piso."
+      },
+      {
+       "p": "Am Theater:\n„Die Vorstellung heute ist ausverkauft.“\n\nEs gibt heute keine Karten mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«ausverkauft» = agotado."
+      },
+      {
+       "p": "An der Rezeption:\n„Check-out bis 11 Uhr.“\n\nSie müssen das Zimmer bis 11 Uhr verlassen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Salida hasta las 11."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 11",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Anja,\n\nich bin endlich in meiner neuen Wohnung! Sie hat zwei Zimmer, eine Küche und ein kleines Bad. Leider gibt es keinen Balkon. Die Wohnung ist im fünften Stock und das Haus hat keinen Aufzug. Das ist nicht so schön. Aber die Miete ist billig und der Supermarkt ist direkt gegenüber.\n\nLiebe Grüße\nClara\n\n\nText 2\n\nLiebe Kolleginnen und Kollegen,\n\nam Freitag hat Herr Krüger seinen letzten Arbeitstag. Wir möchten ihm ein Geschenk kaufen. Bitte geben Sie bis Mittwoch 5 Euro bei Frau Lang in Zimmer 108. Am Freitag um 15 Uhr gibt es Kaffee und Kuchen im Konferenzraum.\n\nGabi Roth",
+     "beispiel": {
+      "p": "Clara hat eine neue Wohnung.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Die Wohnung hat einen Balkon.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Leider gibt es keinen Balkon»."
+      },
+      {
+       "p": "Clara muss die Treppe nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No hay ascensor (Aufzug)."
+      },
+      {
+       "p": "Der Supermarkt ist weit weg.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está justo enfrente."
+      },
+      {
+       "p": "Die Kollegen sollen das Geld bis Freitag geben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta el miércoles."
+      },
+      {
+       "p": "Am Freitag gibt es Kaffee und Kuchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 15 h en la sala de reuniones."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihrem Kind ein Musikinstrument kaufen.",
+       "o": [
+        "Musikhaus Ton\nGitarren, Klaviere, Flöten",
+        "Musikschule Ton\nUnterricht für Kinder ab 6"
+       ],
+       "c": 0,
+       "exp": "Comprar instrumento: tienda."
+      },
+      {
+       "p": "Sie möchten Ihr Deutsch mit anderen Leuten sprechen üben.",
+       "o": [
+        "Sprachcafé International\nJeden Donnerstag 18 Uhr: Deutsch sprechen, Leute kennenlernen",
+        "Online-Wörterbuch\nÜber 200 000 Wörter"
+       ],
+       "c": 0,
+       "exp": "Practicar hablando: el Sprachcafé."
+      },
+      {
+       "p": "Sie suchen am Wochenende eine Arbeit.",
+       "o": [
+        "Büro Plus\nSekretärin Mo–Fr, 8–16 Uhr",
+        "Bäckerei Korn\nVerkäufer/in für Samstag und Sonntag"
+       ],
+       "c": 1,
+       "exp": "Fin de semana."
+      },
+      {
+       "p": "Sie möchten ein Zimmer für eine Familie mit zwei Kindern.",
+       "o": [
+        "Hotel Single\nNur Einzelzimmer",
+        "Jugendherberge\nFamilienzimmer für 4 Personen, 89 €"
+       ],
+       "c": 1,
+       "exp": "Habitación familiar para cuatro."
+      },
+      {
+       "p": "Sie wollen Ihren Müll loswerden: alte Elektrogeräte.",
+       "o": [
+        "Wertstoffhof Nord\nAnnahme von Elektrogeräten, Holz, Metall",
+        "Second-Hand-Laden\nKleidung und Bücher"
+       ],
+       "c": 0,
+       "exp": "Punto limpio para aparatos eléctricos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Bus:\n„Kinder bis 6 Jahre fahren kostenlos.“\n\nEin Kind mit 4 Jahren braucht keine Fahrkarte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta 6 años gratis."
+      },
+      {
+       "p": "An der Tür des Arztes:\n„Bitte nur mit Termin!“\n\nSie können ohne Termin zum Arzt gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo con cita."
+      },
+      {
+       "p": "Im Hotel:\n„WLAN kostenlos, Passwort an der Rezeption.“\n\nIm Hotel kostet das Internet Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gratis."
+      },
+      {
+       "p": "Im Supermarkt:\n„Wir suchen Aushilfen! Fragen Sie an der Information.“\n\nDer Supermarkt sucht Mitarbeiter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Busca ayudantes."
+      },
+      {
+       "p": "Auf der Straße:\n„Baustelle – Gehweg gesperrt. Bitte andere Straßenseite benutzen.“\n\nSie sollen auf der anderen Seite gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La acera está cortada."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 12",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Grüße aus Berlin!\n\nIch mache hier einen Deutschkurs. Der Kurs ist jeden Tag von 9 bis 13 Uhr. In meiner Klasse sind zwölf Leute aus acht Ländern. Unser Lehrer heißt Herr Fischer, er ist sehr lustig. Am Nachmittag besuche ich Museen oder gehe spazieren. Am Wochenende fahre ich nach Potsdam.\n\nBis bald\nDein Hiroshi\n\n\nText 2\n\nHallo Frau Weber,\n\nhier ist Ihre Nachbarin, Frau Kim. Ich bin ab Montag eine Woche im Urlaub. Können Sie meine Blumen gießen? Der Schlüssel liegt in Ihrem Briefkasten. Vielen Dank!\n\nSu-Min Kim",
+     "beispiel": {
+      "p": "Hiroshi macht einen Deutschkurs.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Der Kurs ist am Nachmittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "De 9 a 13 h."
+      },
+      {
+       "p": "Im Kurs sind Leute aus zwölf Ländern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Doce personas de ocho países."
+      },
+      {
+       "p": "Hiroshi fährt am Wochenende nach Potsdam.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Wochenende fahre ich nach Potsdam»."
+      },
+      {
+       "p": "Frau Kim ist eine Woche nicht zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una semana de vacaciones."
+      },
+      {
+       "p": "Frau Weber soll den Schlüssel bei Frau Kim holen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La llave ya está en el buzón de Frau Weber."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Wohnung putzen lassen.",
+       "o": [
+        "Putzfee\nWir reinigen Wohnungen und Büros",
+        "Haushaltswaren Meier\nBesen, Eimer und Putzmittel"
+       ],
+       "c": 0,
+       "exp": "Que la limpien: servicio de limpieza."
+      },
+      {
+       "p": "Sie möchten einen Erste-Hilfe-Kurs für den Führerschein machen.",
+       "o": [
+        "Fahrschule Gas\nFahrstunden ab 55 €",
+        "Rotes Kreuz\nErste-Hilfe-Kurs, jeden Samstag 9–17 Uhr"
+       ],
+       "c": 1,
+       "exp": "Curso de primeros auxilios."
+      },
+      {
+       "p": "Sie wollen günstig neue Kleidung für Kinder.",
+       "o": [
+        "Kindermode Luxus\nMarken für Kinder",
+        "Kinderflohmarkt\nSonntag in der Schulturnhalle"
+       ],
+       "c": 1,
+       "exp": "Barato = mercadillo."
+      },
+      {
+       "p": "Sie möchten am Dienstag ein Fußballspiel im Stadion sehen.",
+       "o": [
+        "www.fussball-tv.de\nFußball live im Internet",
+        "www.fc-karten.de\nTickets für alle Heimspiele"
+       ],
+       "c": 1,
+       "exp": "En el estadio = entradas."
+      },
+      {
+       "p": "Sie möchten Brötchen nach Hause bekommen.",
+       "o": [
+        "Bäckerei Schmidt\nGroße Auswahl, Hauptstraße 8",
+        "Bäckerei Frühauf\nWir bringen Ihnen jeden Morgen frische Brötchen."
+       ],
+       "c": 1,
+       "exp": "Reparto a domicilio."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "In der Bibliothek:\n„Bitte leise sein!“\n\nIn der Bibliothek darf man laut sprechen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay que estar en silencio."
+      },
+      {
+       "p": "An der Tankstelle:\n„Wir haben 24 Stunden geöffnet.“\n\nDie Tankstelle ist auch in der Nacht offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "24 horas."
+      },
+      {
+       "p": "Im Park:\n„Grillen nur auf der Wiese am See erlaubt.“\n\nSie dürfen überall im Park grillen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo en el prado del lago."
+      },
+      {
+       "p": "In der Praxis:\n„Neue Patienten bitte Formular ausfüllen.“\n\nNeue Patienten müssen ein Formular ausfüllen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Rellenar formulario."
+      },
+      {
+       "p": "Im Zug:\n„Fahrräder nur in Wagen 1.“\n\nSie können Ihr Fahrrad in jeden Wagen mitnehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo en el vagón 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 13",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLieber Opa,\n\ndanke für das Geld zu meinem Geburtstag! Ich kaufe mir davon neue Fußballschuhe. Meine alten Schuhe sind zu klein. Am Samstag spielt meine Mannschaft gegen Bremen. Kommst du mit Oma zum Spiel? Es beginnt um 15 Uhr. Mama holt euch um 14 Uhr ab.\n\nDein Felix\n\n\nText 2\n\nHallo Frau Albers,\n\nich bin Ihr neuer Nachbar aus der Wohnung 4. Ich heiße Daniel Ruiz. Ich habe heute ein Paket für Sie angenommen. Ich bin heute Abend ab 18 Uhr zu Hause. Sie können es dann gern abholen.\n\nViele Grüße\nDaniel Ruiz",
+     "beispiel": {
+      "p": "Felix hat Geld bekommen.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Felix kauft sich ein neues Fahrrad.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Botas de fútbol."
+      },
+      {
+       "p": "Felix' alte Schuhe sind zu groß.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Son pequeñas."
+      },
+      {
+       "p": "Das Spiel beginnt um 14 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 15 h; a las 14 h los recoge mamá."
+      },
+      {
+       "p": "Daniel hat ein Paket für Frau Albers.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo recogió por ella."
+      },
+      {
+       "p": "Frau Albers kann das Paket am Abend holen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A partir de las 18 h."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten im Urlaub ein Auto mieten.",
+       "o": [
+        "Autoschule Rapid\nFührerschein in 6 Wochen",
+        "Autovermietung Rapid\nAutos ab 29 € pro Tag, auch am Flughafen"
+       ],
+       "c": 1,
+       "exp": "Alquiler de coches."
+      },
+      {
+       "p": "Sie haben Zahnschmerzen. Es ist Samstag.",
+       "o": [
+        "Zahnärztlicher Notdienst\nWochenende: Tel. 01805 98 67 00",
+        "Zahnarzt Dr. Hell\nMo–Fr 8–17 Uhr"
+       ],
+       "c": 0,
+       "exp": "Fin de semana: urgencias."
+      },
+      {
+       "p": "Sie möchten Ihren Geburtstag in einem Restaurant feiern. Sie sind 30 Personen.",
+       "o": [
+        "Restaurant Linde\nGroßer Saal für Feiern bis 80 Personen",
+        "Imbiss Ecke\nDöner und Pizza zum Mitnehmen"
+       ],
+       "c": 0,
+       "exp": "Salón para 80."
+      },
+      {
+       "p": "Sie wollen in der Stadt einen Kochkurs machen.",
+       "o": [
+        "Kochstudio Löffel\nKochkurse jeden Mittwoch 18 Uhr",
+        "Kochbuch-Shop\nKochbücher aus aller Welt"
+       ],
+       "c": 0,
+       "exp": "Curso de cocina."
+      },
+      {
+       "p": "Sie möchten Ihr altes Sofa verschenken.",
+       "o": [
+        "www.verschenken-hier.de\nSie geben Dinge kostenlos weiter",
+        "www.sofa-neu.de\nSofas günstig kaufen"
+       ],
+       "c": 0,
+       "exp": "Regalarlo gratis."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Bahnhof:\n„Schließfächer im Untergeschoss.“\n\nDie Schließfächer sind unten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Taquillas en el sótano."
+      },
+      {
+       "p": "An der Tür vom Laden:\n„Wir sind umgezogen! Sie finden uns jetzt in der Marktstraße 10.“\n\nDer Laden ist noch hier.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se ha mudado."
+      },
+      {
+       "p": "Im Schwimmbad:\n„Bitte vor dem Schwimmen duschen.“\n\nVor dem Schwimmen soll man duschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ducharse antes."
+      },
+      {
+       "p": "Im Büro:\n„Kopierer kaputt. Bitte den Kopierer im 2. Stock benutzen.“\n\nSie können hier kopieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La fotocopiadora está rota."
+      },
+      {
+       "p": "Am Konzertsaal:\n„Einlass ab 19 Uhr. Beginn 20 Uhr.“\n\nSie können um 19 Uhr in den Saal gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entrada desde las 19 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 14",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Carla,\n\nwie geht's? Ich habe eine Frage: Ich möchte im Juli nach Italien fahren, nach Rom. Du warst doch letztes Jahr dort. Kennst du ein gutes und nicht so teures Hotel? Ich möchte vier Tage bleiben. Ich fliege, das ist schneller als mit dem Zug.\n\nViele Grüße\nMonika\n\n\nText 2\n\nHallo Luca,\n\nich warte seit 20 Minuten im Café am Marktplatz. Wo bist du? Mein Handy hat nur noch wenig Akku. Ich gehe jetzt schon in die Buchhandlung nebenan. Komm bitte dorthin!\n\nElla",
+     "beispiel": {
+      "p": "Monika möchte nach Rom fahren.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Carla war schon in Rom.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Du warst doch letztes Jahr dort»."
+      },
+      {
+       "p": "Monika sucht ein teures Hotel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«nicht so teures»."
+      },
+      {
+       "p": "Monika fährt mit dem Zug.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Va en avión."
+      },
+      {
+       "p": "Ella wartet im Café.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lleva 20 minutos esperando en el café."
+      },
+      {
+       "p": "Luca soll ins Café kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Debe ir a la librería de al lado."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Sonntag in die Kirche gehen.",
+       "o": [
+        "Konzertkirche\nOrgelkonzert Samstag 19 Uhr",
+        "Kirchengemeinde St. Paul\nGottesdienst sonntags 10 Uhr"
+       ],
+       "c": 1,
+       "exp": "Misa el domingo."
+      },
+      {
+       "p": "Sie suchen einen Platz im Kindergarten für Ihre Tochter (3).",
+       "o": [
+        "Grundschule Am Park\nAnmeldung für Klasse 1",
+        "Kita Regenbogen\nKinder 1–6 Jahre, noch Plätze frei"
+       ],
+       "c": 1,
+       "exp": "Guardería para 3 años."
+      },
+      {
+       "p": "Sie möchten Ihre Haare färben lassen.",
+       "o": [
+        "Drogerie Bunt\nHaarfarben zum Selbermachen",
+        "Friseur Farbe\nSchneiden, Färben, Föhnen"
+       ],
+       "c": 1,
+       "exp": "Que se lo hagan: peluquería."
+      },
+      {
+       "p": "Sie suchen eine Arbeit am Computer zu Hause.",
+       "o": [
+        "Firma DataNet\nDateneingabe im Homeoffice, 20 Std./Woche",
+        "Kurierdienst Flink\nFahrer gesucht"
+       ],
+       "c": 0,
+       "exp": "Desde casa con ordenador."
+      },
+      {
+       "p": "Sie möchten wissen, wann der Zug nach Hamburg fährt.",
+       "o": [
+        "www.hamburg-hotels.de\nÜbernachten in Hamburg",
+        "www.db-fahrplan.de\nVerbindungen und Abfahrtszeiten"
+       ],
+       "c": 1,
+       "exp": "Horarios."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Haustür:\n„Bitte Tür immer schließen!“\n\nDie Tür soll offen bleiben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Siempre cerrarla."
+      },
+      {
+       "p": "Im Restaurant:\n„Nur Barzahlung.“\n\nSie können mit Karte bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo efectivo."
+      },
+      {
+       "p": "Am Flughafen:\n„Flug nach Wien: Ausgang C 14.“\n\nDer Flug nach Wien geht von Ausgang C 14.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Puerta C14."
+      },
+      {
+       "p": "An der Tür vom Kiosk:\n„Montag Ruhetag.“\n\nDer Kiosk ist am Montag zu.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ruhetag = día de descanso."
+      },
+      {
+       "p": "In der Sprachschule:\n„Cafeteria nur bis 14 Uhr geöffnet.“\n\nSie können um 16 Uhr in der Cafeteria essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cierra a las 14 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 15",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nSehr geehrte Frau Dr. Bauer,\n\nich habe am Donnerstag um 9 Uhr einen Termin bei Ihnen. Leider kann ich nicht kommen, denn ich muss arbeiten. Haben Sie am Freitag einen Termin für mich? Am besten am Nachmittag. Sie können mich unter 0157 8822 100 erreichen.\n\nMit freundlichen Grüßen\nJonas Wolf\n\n\nText 2\n\nLiebe Eltern,\n\nam Mittwoch, 3. Juni, macht die Klasse 4a einen Ausflug in den Zoo. Wir fahren um 8.30 Uhr mit dem Bus. Wir sind um 15 Uhr zurück. Bitte geben Sie Ihrem Kind Essen und Trinken mit. Der Eintritt kostet 5 Euro.\n\nIhre Klassenlehrerin Frau Mertens",
+     "beispiel": {
+      "p": "Herr Wolf hat einen Termin.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Herr Wolf kann am Donnerstag nicht kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tiene que trabajar."
+      },
+      {
+       "p": "Herr Wolf möchte am Freitagvormittag kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mejor por la tarde."
+      },
+      {
+       "p": "Die Klasse fährt mit dem Zug.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En autobús."
+      },
+      {
+       "p": "Die Kinder sind am Nachmittag zurück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 15 h."
+      },
+      {
+       "p": "Der Eintritt ist kostenlos.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cuesta 5 €."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten eine Waschmaschine reparieren lassen.",
+       "o": [
+        "Hausgeräte-Service Klar\nReparatur von Waschmaschinen und Kühlschränken",
+        "Waschsalon Klar\nWaschen und Trocknen, täglich 6–22 Uhr"
+       ],
+       "c": 0,
+       "exp": "Reparación de lavadoras. La b es una lavandería."
+      },
+      {
+       "p": "Sie möchten am Wochenende ein Museum für Kinder besuchen.",
+       "o": [
+        "Kindermuseum Entdecker\nSa–So 10–18 Uhr, Mitmachen erlaubt!",
+        "Kunstmuseum\nMo–Fr 10–17 Uhr"
+       ],
+       "c": 0,
+       "exp": "Fin de semana y para niños."
+      },
+      {
+       "p": "Sie möchten am Abend joggen, aber nicht allein.",
+       "o": [
+        "Sportschuh-Laden\nLaufschuhe ab 59 €",
+        "Lauftreff Grün\nWir laufen zusammen: Di und Do 18.30 Uhr"
+       ],
+       "c": 1,
+       "exp": "Correr en grupo."
+      },
+      {
+       "p": "Sie suchen eine Unterkunft für Ihre Eltern. Sie kommen für zwei Wochen.",
+       "o": [
+        "WG-Zimmer\nab sofort, unbefristet",
+        "Ferienwohnung Seeblick\n2 Personen, ab 7 Nächte, 60 € pro Nacht"
+       ],
+       "c": 1,
+       "exp": "Dos semanas: apartamento vacacional."
+      },
+      {
+       "p": "Ihr Handy ist kaputt. Sie brauchen schnell ein neues.",
+       "o": [
+        "Elektro-Markt\nSmartphones zum Mitnehmen",
+        "Handy-Reparatur Fix\nReparatur in 1 Stunde"
+       ],
+       "c": 0,
+       "exp": "Quiere uno nuevo, no repararlo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Schalter:\n„Bitte ziehen Sie eine Nummer.“\n\nSie müssen eine Nummer nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Coger número."
+      },
+      {
+       "p": "Im Hotel:\n„Haustiere nicht erlaubt.“\n\nSie dürfen Ihren Hund mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No se admiten animales."
+      },
+      {
+       "p": "Im Kaufhaus:\n„Heute Kinderschuhe 30 % billiger.“\n\nSchuhe für Kinder kosten heute weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "30 % más baratos."
+      },
+      {
+       "p": "An der Straße:\n„Anwohner frei.“\n\nNur Leute, die hier wohnen, dürfen hier fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo residentes."
+      },
+      {
+       "p": "Im Café:\n„Toilette nur für Gäste.“\n\nJeder darf die Toilette benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo clientes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 16",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Mehmet,\n\nich ziehe am Samstag um. Kannst du mir helfen? Ich habe viele Kisten und ein großes Bett. Mein Bruder bringt ein Auto mit. Wir fangen um 9 Uhr an. Am Mittag gibt es Pizza für alle. Meine neue Adresse ist Rosenstraße 22.\n\nDanke!\nJens\n\n\nText 2\n\nHallo Mama,\n\nich bin heute Abend nicht zum Essen da. Ich gehe nach der Schule mit Tim ins Kino. Der Film ist um 20 Uhr zu Ende. Tims Vater bringt mich dann mit dem Auto nach Hause.\n\nKuss\nEmma",
+     "beispiel": {
+      "p": "Jens zieht am Samstag um.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Jens hat nur wenige Sachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Muchas cajas y una cama grande."
+      },
+      {
+       "p": "Der Bruder von Jens hat ein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Mein Bruder bringt ein Auto mit»."
+      },
+      {
+       "p": "Mittags essen alle Pizza.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Mittag gibt es Pizza für alle»."
+      },
+      {
+       "p": "Emma isst heute zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No va a cenar en casa."
+      },
+      {
+       "p": "Emma fährt mit dem Bus nach Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La lleva el padre de Tim en coche."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Gitarre spielen lernen.",
+       "o": [
+        "Musikladen Saite\nCDs und Schallplatten",
+        "Musikschule Saite\nGitarrenunterricht für alle"
+       ],
+       "c": 1,
+       "exp": "Clases."
+      },
+      {
+       "p": "Sie suchen am Abend eine Apotheke.",
+       "o": [
+        "Apotheke im Hauptbahnhof\nTäglich bis 22 Uhr",
+        "Löwen-Apotheke\nMo–Fr 8–18 Uhr"
+       ],
+       "c": 0,
+       "exp": "Abierta hasta las 22 h."
+      },
+      {
+       "p": "Sie möchten eine Reise ans Meer buchen.",
+       "o": [
+        "Reisebüro Schnee\nSkiurlaub in den Alpen",
+        "Reisebüro Sonne\nUrlaub an Nord- und Ostsee"
+       ],
+       "c": 1,
+       "exp": "Mar."
+      },
+      {
+       "p": "Sie möchten Ihr Auto waschen.",
+       "o": [
+        "Autowaschanlage Glanz\nMo–Sa 7–20 Uhr",
+        "Autohaus Glanz\nNeuwagen und Service"
+       ],
+       "c": 0,
+       "exp": "Lavado."
+      },
+      {
+       "p": "Sie suchen einen Deutschkurs für Ihre Arbeit im Krankenhaus.",
+       "o": [
+        "Kurs: Deutsch für Pflegekräfte\nB1–B2, Mo–Do abends",
+        "Kurs: Deutsch für Kinder\nNachmittags"
+       ],
+       "c": 0,
+       "exp": "Alemán para personal sanitario."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Bus:\n„Bitte vorne einsteigen.“\n\nSie sollen vorne in den Bus einsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Subir por delante."
+      },
+      {
+       "p": "An der Bank:\n„Geldautomat außer Betrieb.“\n\nSie können hier Geld bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El cajero no funciona."
+      },
+      {
+       "p": "Im Hausflur:\n„Am Samstag ist Hausfest im Hof! Alle Nachbarn sind eingeladen.“\n\nDas Fest ist nur für Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Para todos los vecinos."
+      },
+      {
+       "p": "In der Schule:\n„Sekretariat: Mo–Fr 7.30–13 Uhr.“\n\nDas Sekretariat ist am Vormittag geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mañanas."
+      },
+      {
+       "p": "Am Bahnsteig:\n„Achtung! Zug fährt ohne Halt durch.“\n\nDer Zug hält hier.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pasa sin parar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 17",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLiebe Sophie,\n\nich bin jetzt Au-pair in einer Familie in Freiburg. Die Familie hat zwei Kinder, Max (4) und Mia (7). Am Morgen bringe ich Mia zur Schule. Am Nachmittag spiele ich mit den Kindern. Am Abend habe ich frei und gehe zweimal pro Woche in einen Deutschkurs. Die Eltern sind sehr freundlich. Nur das Wetter ist nicht so gut, es regnet viel.\n\nDeine Ana\n\n\nText 2\n\nHallo Herr Schulte,\n\nich bin heute mit dem Zug unterwegs. Der Zug hat eine Stunde Verspätung. Ich bin erst um 11 Uhr im Büro. Können Sie bitte das Meeting auf 11.30 Uhr verschieben?\n\nViele Grüße\nLaura Meier",
+     "beispiel": {
+      "p": "Ana arbeitet als Au-pair.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Die Familie hat drei Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos: Max y Mia."
+      },
+      {
+       "p": "Ana bringt Mia am Morgen zur Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Am Morgen bringe ich Mia zur Schule»."
+      },
+      {
+       "p": "Ana geht jeden Abend in einen Deutschkurs.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos veces por semana."
+      },
+      {
+       "p": "Frau Meier kommt heute später ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El tren va con una hora de retraso."
+      },
+      {
+       "p": "Das Meeting soll um 11 Uhr sein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pide pasarlo a las 11:30."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Abend in einem Chor singen.",
+       "o": [
+        "Chor Harmonie\nProbe jeden Montag 19.30 Uhr",
+        "Oper Stadt\nKarten für La Traviata"
+       ],
+       "c": 0,
+       "exp": "Cantar en coro."
+      },
+      {
+       "p": "Sie suchen Arbeit als Fahrer.",
+       "o": [
+        "Spedition Weit\nLkw-Fahrer gesucht",
+        "Fahrschule Weit\nLkw-Führerschein machen"
+       ],
+       "c": 0,
+       "exp": "Busca conductor."
+      },
+      {
+       "p": "Sie möchten für Ihr Kind Nachhilfe in Mathe.",
+       "o": [
+        "Mathe-Olympiade\nWettbewerb für gute Schüler",
+        "Lernstudio Plus\nNachhilfe in allen Fächern"
+       ],
+       "c": 1,
+       "exp": "Clases de refuerzo."
+      },
+      {
+       "p": "Sie möchten einen Tisch in einem Restaurant reservieren. Sie möchten draußen sitzen.",
+       "o": [
+        "Restaurant Terrasse\nWir haben 40 Plätze im Garten.",
+        "Restaurant Keller\nGemütlich unter der Erde"
+       ],
+       "c": 0,
+       "exp": "Fuera: jardín."
+      },
+      {
+       "p": "Sie wollen ein Konto bei einer Bank eröffnen.",
+       "o": [
+        "Geldwechsel Exchange\nEuro, Dollar, Lira",
+        "Sparkasse Mitte\nKonto online eröffnen – kostenlos"
+       ],
+       "c": 1,
+       "exp": "Abrir cuenta."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Supermarkt:\n„Brot von gestern – halber Preis.“\n\nAltes Brot ist heute billiger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pan de ayer a mitad de precio."
+      },
+      {
+       "p": "An der Tür:\n„Klingel kaputt. Bitte klopfen.“\n\nSie sollen klingeln.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay que llamar con los nudillos."
+      },
+      {
+       "p": "Am Bahnhof:\n„Fahrkarten auch am Automaten.“\n\nSie können Fahrkarten am Automaten kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "También en la máquina."
+      },
+      {
+       "p": "Im Park:\n„Spielplatz nur für Kinder bis 12 Jahre.“\n\nEin Kind mit 14 Jahren darf hier spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta 12 años."
+      },
+      {
+       "p": "Im Museum:\n„Garderobe kostenlos. Taschen bitte abgeben.“\n\nSie müssen Ihre Tasche abgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dejar los bolsos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 18",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Martin,\n\nhast du am Donnerstag Zeit? Ich möchte mit dir Tennis spielen. Ich habe einen Platz von 18 bis 19 Uhr. Ich habe zwei Schläger, du brauchst also keinen. Nach dem Spiel können wir noch etwas trinken gehen. Schreib mir bitte heute noch!\n\nTobias\n\n\nText 2\n\nLiebe Mieterinnen und Mieter,\n\nvom 10. bis 14. März wird das Treppenhaus gestrichen. Bitte stellen Sie in dieser Zeit keine Schuhe und keine Fahrräder in den Flur. Die Arbeiter kommen jeden Tag um 7 Uhr.\n\nIhre Hausverwaltung",
+     "beispiel": {
+      "p": "Tobias möchte Tennis spielen.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Martin braucht einen Tennisschläger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tobias tiene dos."
+      },
+      {
+       "p": "Das Spiel ist am Donnerstagabend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De 18 a 19 h."
+      },
+      {
+       "p": "Martin soll morgen antworten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Schreib mir bitte heute noch»."
+      },
+      {
+       "p": "Im März wird das Treppenhaus gestrichen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del 10 al 14 de marzo."
+      },
+      {
+       "p": "Die Mieter dürfen ihre Fahrräder in den Flur stellen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No durante las obras."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Spanisch lernen, aber nur online.",
+       "o": [
+        "Sprachschule Olé\nSpanischkurse im Zentrum",
+        "www.spanisch-online.de\nVideo-Unterricht, jederzeit"
+       ],
+       "c": 1,
+       "exp": "Online."
+      },
+      {
+       "p": "Sie möchten im Herbst Äpfel pflücken.",
+       "o": [
+        "Obstladen Brand\nObst aus aller Welt",
+        "Obsthof Brand\nÄpfel selbst pflücken: September–Oktober"
+       ],
+       "c": 1,
+       "exp": "Coger manzanas uno mismo."
+      },
+      {
+       "p": "Ihr Sohn (16) möchte im Sommer arbeiten.",
+       "o": [
+        "Ferienjob im Freibad\nab 16 Jahren",
+        "Praktikum Bank\nab 18 Jahren"
+       ],
+       "c": 0,
+       "exp": "Desde 16 años."
+      },
+      {
+       "p": "Sie möchten am Sonntag frische Blumen kaufen.",
+       "o": [
+        "Blumen Rosa\nMo–Sa 9–19 Uhr",
+        "Blumenkiosk am Friedhof\nTäglich 8–16 Uhr"
+       ],
+       "c": 1,
+       "exp": "Abre todos los días."
+      },
+      {
+       "p": "Sie suchen eine kleine Wohnung für sich allein.",
+       "o": [
+        "1-Zimmer-Wohnung, 35 m², 480 €",
+        "Haus für Familie, 5 Zimmer, Garten"
+       ],
+       "c": 0,
+       "exp": "Pequeño piso para una persona."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Eingang vom Kaufhaus:\n„Eis essen verboten.“\n\nSie dürfen mit einem Eis ins Kaufhaus gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido comer helado."
+      },
+      {
+       "p": "Im Zug:\n„Bistro in Wagen 5.“\n\nIn Wagen 5 kann man etwas essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cafetería en el vagón 5."
+      },
+      {
+       "p": "An der Arztpraxis:\n„Mittwochnachmittag geschlossen.“\n\nDie Praxis ist am Mittwochnachmittag offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrada."
+      },
+      {
+       "p": "Am Hotel:\n„Zimmer frei.“\n\nDas Hotel hat noch Zimmer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hay habitaciones libres."
+      },
+      {
+       "p": "Im Supermarkt:\n„Bitte Tasche hier abgeben.“\n\nSie sollen Ihre Tasche mitnehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dejarla aquí."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 19",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nLieber Herr Petersen,\n\nich bin Studentin und suche ein Zimmer. Ich habe Ihre Anzeige im Internet gelesen. Ist das Zimmer noch frei? Ich rauche nicht und habe keine Tiere. Ich kann ab 1. September einziehen. Kann ich das Zimmer am Wochenende ansehen?\n\nMit freundlichen Grüßen\nOlga Ivanova\n\n\nText 2\n\nHallo Kim,\n\nich habe deine Jacke! Du hast sie gestern bei mir vergessen. Ich bringe sie morgen mit in den Kurs. Oder brauchst du sie heute? Dann komm doch heute Abend vorbei, ich bin ab 19 Uhr zu Hause.\n\nLiebe Grüße\nPia",
+     "beispiel": {
+      "p": "Olga sucht ein Zimmer.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Olga hat die Anzeige in der Zeitung gelesen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En internet."
+      },
+      {
+       "p": "Olga hat eine Katze.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«keine Tiere»."
+      },
+      {
+       "p": "Olga möchte das Zimmer am Wochenende sehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pregunta si puede verlo el fin de semana."
+      },
+      {
+       "p": "Kim hat die Jacke bei Pia vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Du hast sie gestern bei mir vergessen»."
+      },
+      {
+       "p": "Pia ist heute Abend nicht zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está en casa desde las 19 h."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihren Fernseher verkaufen.",
+       "o": [
+        "www.tv-programm.de\nWas läuft heute im Fernsehen?",
+        "www.kleinanzeigen-stadt.de\nKaufen und verkaufen in Ihrer Stadt"
+       ],
+       "c": 1,
+       "exp": "Anuncios para vender."
+      },
+      {
+       "p": "Sie möchten mit Kindern Ski fahren lernen.",
+       "o": [
+        "Skiverleih Alpen\nSki mieten ab 15 € pro Tag",
+        "Skischule Alpen\nKinderkurse ab 4 Jahren"
+       ],
+       "c": 1,
+       "exp": "Aprender = escuela."
+      },
+      {
+       "p": "Sie suchen am Abend einen Friseur.",
+       "o": [
+        "Friseur Abendrot\nMo–Fr 12–21 Uhr",
+        "Friseur Morgenrot\nMo–Fr 7–14 Uhr"
+       ],
+       "c": 0,
+       "exp": "Abierto hasta las 21 h."
+      },
+      {
+       "p": "Sie möchten ein Geschenk für einen Freund, der gern liest.",
+       "o": [
+        "Buchladen Wort\nRomane, Krimis, Gutscheine",
+        "Spielwaren Wort\nPuzzle und Brettspiele"
+       ],
+       "c": 0,
+       "exp": "Libros."
+      },
+      {
+       "p": "Sie wollen Ihre neue Adresse bei der Stadt melden.",
+       "o": [
+        "Post\nBriefe und Pakete",
+        "Bürgeramt\nAnmeldung, Pass, Ausweis – Termin online"
+       ],
+       "c": 1,
+       "exp": "Empadronamiento: Bürgeramt."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Kino:\n„Kinotag: Montag alle Filme 5 €.“\n\nAm Montag ist das Kino billiger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Día del espectador."
+      },
+      {
+       "p": "Im Hausflur:\n„Kinderwagen bitte nicht hier abstellen.“\n\nSie dürfen den Kinderwagen in den Flur stellen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No dejarlo aquí."
+      },
+      {
+       "p": "An der Tür der Sprachschule:\n„Heute kein Kurs – die Lehrerin ist krank.“\n\nDer Kurs ist heute ausgefallen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No hay clase."
+      },
+      {
+       "p": "Am Bahnhof:\n„Information im Reisezentrum, Halle 1.“\n\nDie Information ist in Halle 2.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En la nave 1."
+      },
+      {
+       "p": "Auf dem Markt:\n„Erdbeeren: 500 g – 3 €.“\n\nEin Kilo Erdbeeren kostet drei Euro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "3 € el medio kilo; el kilo serían 6 €."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-lesen-20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 20",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte und die Aufgaben 1 bis 5. Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Text 1\n\nHallo Lisa,\n\nich bin heute Morgen mit dem Fahrrad gefallen. Mein Arm tut weh und ich war im Krankenhaus. Er ist nicht gebrochen, aber ich darf zwei Wochen keinen Sport machen. Deshalb kann ich am Sonntag nicht mit dir schwimmen gehen. Wir können aber zusammen ins Kino gehen!\n\nLiebe Grüße\nHannah\n\n\nText 2\n\nLiebe Gäste,\n\ndas Frühstück gibt es am Wochenende von 7 bis 11 Uhr im Garten. Bei Regen frühstücken wir im Restaurant. Möchten Sie ein Lunchpaket für Ihren Ausflug? Bitte sagen Sie es am Abend vorher an der Rezeption.\n\nIhr Team vom Hotel Seeblick",
+     "beispiel": {
+      "p": "Hannah hatte einen Unfall.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Hannahs Arm ist gebrochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«nicht gebrochen»."
+      },
+      {
+       "p": "Hannah darf zwei Wochen keinen Sport machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos semanas sin deporte."
+      },
+      {
+       "p": "Hannah möchte am Sonntag schwimmen gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No puede; propone el cine."
+      },
+      {
+       "p": "Am Wochenende gibt es Frühstück im Garten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Si no llueve."
+      },
+      {
+       "p": "Für ein Lunchpaket fragt man am Morgen an der Rezeption.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La noche anterior."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Fotos von Ihrer Hochzeit machen lassen.",
+       "o": [
+        "Fotograf Blick\nHochzeiten, Familien, Firmenfeiern",
+        "Fotobuch-Online\nFotobücher selbst gestalten"
+       ],
+       "c": 0,
+       "exp": "Fotógrafo para bodas."
+      },
+      {
+       "p": "Sie möchten an einem Abend Tango tanzen lernen.",
+       "o": [
+        "Tanzschule Paso\nTango-Kurs für Anfänger, Freitag 20 Uhr",
+        "Tango-Bar\nMusik und Wein, ab 21 Uhr"
+       ],
+       "c": 0,
+       "exp": "Curso."
+      },
+      {
+       "p": "Sie suchen einen Platz für Ihren Wohnwagen.",
+       "o": [
+        "Campingplatz Waldsee\nPlätze für Zelte und Wohnwagen",
+        "Hotel Waldsee\nZimmer mit Seeblick"
+       ],
+       "c": 0,
+       "exp": "Camping."
+      },
+      {
+       "p": "Sie haben ein Problem mit Ihrem Internet zu Hause.",
+       "o": [
+        "Hotline Netz-Hilfe\nTechnische Hilfe 24 Stunden",
+        "Internetcafé Netz\nComputer pro Stunde 2 €"
+       ],
+       "c": 0,
+       "exp": "Asistencia técnica."
+      },
+      {
+       "p": "Sie suchen einen Sprachkurs für Ihr Kind (10) am Nachmittag.",
+       "o": [
+        "Englisch für Erwachsene\nDi und Do 19 Uhr",
+        "Englisch für Kids\n8–12 Jahre, Mo und Mi 15 Uhr"
+       ],
+       "c": 1,
+       "exp": "Para niños por la tarde."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Sind die Aussagen Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "In der Toilette:\n„Bitte kein Papier ins Waschbecken!“\n\nPapier darf ins Waschbecken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No."
+      },
+      {
+       "p": "Im Bus:\n„Bitte Plätze für ältere Personen frei machen.“\n\nÄltere Personen sollen sitzen können.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ceder el asiento."
+      },
+      {
+       "p": "An der Tür vom Laden:\n„Neu eröffnet! Heute alles 10 % billiger.“\n\nDer Laden ist neu.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Recién abierto."
+      },
+      {
+       "p": "Am Parkhaus:\n„Besetzt.“\n\nIm Parkhaus gibt es noch freie Plätze.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Completo."
+      },
+      {
+       "p": "In der Kantine:\n„Mittagessen von 11.30 bis 14 Uhr.“\n\nUm 15 Uhr gibt es noch Mittagessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta las 14 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-2",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 2",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Steffi,\nich bin wieder zu Hause! Der Urlaub in Österreich war sehr schön. Wir waren zehn Tage in den Bergen und sind viel gewandert. Das Hotel war klein, aber das Essen war super. Leider hat es am Ende drei Tage geregnet. Ich habe viele Fotos gemacht. Komm doch am Freitag zum Abendessen, dann zeige ich sie dir!\nViele Grüße\nAnke\n\nLiebe Kursteilnehmer,\nder Computerkurs am Montag ist nicht in Raum 5, sondern in Raum 12. Bitte bringen Sie einen USB-Stick mit. Der Kurs beginnt wie immer um 17.30 Uhr. Kaffee und Wasser gibt es in der Pause im Erdgeschoss.\nIhre VHS",
+     "items": [
+      {
+       "p": "Anke war zwei Wochen in Österreich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Diez días."
+      },
+      {
+       "p": "Am Ende vom Urlaub war das Wetter schlecht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Llovió los tres últimos días."
+      },
+      {
+       "p": "Steffi soll am Freitag zu Anke kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Invitación a cenar el viernes."
+      },
+      {
+       "p": "Der Computerkurs ist am Montag in Raum 5.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En la 12."
+      },
+      {
+       "p": "Der Kurs beginnt am Montag später als sonst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«wie immer um 17.30 Uhr»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Samstag einen Ausflug mit dem Schiff machen.",
+       "o": [
+        "Segelschule Wind · Segelkurse für Anfänger, Mo–Fr · segeln-lernen.de",
+        "Rheinschifffahrt · Fahrten Sa und So 10 und 14 Uhr · rhein-schiff.de"
+       ],
+       "c": 1,
+       "exp": "Excursión en barco el sábado."
+      },
+      {
+       "p": "Sie suchen Arbeit in einem Hotel.",
+       "o": [
+        "Hotel Post · Wir suchen Zimmermädchen und Rezeptionisten · hotel-post.de",
+        "Hotel Post · Zimmer ab 65 €, Frühstück inklusive · hotel-post.de/buchen"
+       ],
+       "c": 0,
+       "exp": "Ofertas de empleo."
+      },
+      {
+       "p": "Sie möchten Ihren Hund am Wochenende in eine Hundeschule bringen.",
+       "o": [
+        "Tierheim · Hunde und Katzen suchen ein Zuhause",
+        "Hundeschule Bello · Kurse Sa und So 10 Uhr"
+       ],
+       "c": 1,
+       "exp": "Escuela canina."
+      },
+      {
+       "p": "Sie möchten für Ihre Mutter einen Blumenstrauß nach München schicken.",
+       "o": [
+        "blumen-versand.de · Wir liefern Blumen in ganz Deutschland",
+        "gartencenter-mueller.de · Pflanzen für Ihren Garten"
+       ],
+       "c": 0,
+       "exp": "Envío de flores."
+      },
+      {
+       "p": "Sie möchten in der Nacht mit dem Bus von Berlin nach Prag fahren.",
+       "o": [
+        "Nachtbus Europa · Berlin – Prag, Abfahrt 23 Uhr",
+        "Stadtbus Berlin · Linien in der Stadt"
+       ],
+       "c": 0,
+       "exp": "Autobús nocturno a Praga."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür vom Supermarkt:\n«Ab Montag neue Öffnungszeiten: 7–22 Uhr.»\n\nDer Supermarkt ist ab Montag bis 22 Uhr offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nuevo horario."
+      },
+      {
+       "p": "Im Hotel:\n«Sauna: nur am Abend, 18–22 Uhr.»\n\nSie können am Morgen in die Sauna gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo por la tarde-noche."
+      },
+      {
+       "p": "Auf dem Bahnsteig:\n«Zug nach Kiel heute von Gleis 3.»\n\nDer Zug nach Kiel fährt heute von Gleis 3.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vía 3."
+      },
+      {
+       "p": "In der Wohnung:\n«Bitte Fenster beim Lüften ganz öffnen, nicht kippen.»\n\nSie sollen das Fenster nur kippen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abrirla del todo, no abatirla."
+      },
+      {
+       "p": "Am Schwimmbad:\n«Heute wegen Reparatur geschlossen.»\n\nDas Schwimmbad ist heute geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrado por reparación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-3",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 3",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Frau Schröder,\nleider bin ich krank und kann diese Woche nicht arbeiten. Ich war heute beim Arzt. Ich habe Fieber und muss bis Freitag im Bett bleiben. Die Krankmeldung schicke ich heute mit der Post. Am Montag bin ich wieder im Büro.\nViele Grüße\nTomasz Nowak\n\nHallo Leute,\nunser Grillfest im Garten ist am Samstag ab 17 Uhr. Bitte bringt etwas zum Grillen mit. Getränke und Salat haben wir. Wer möchte, kann auch seine Kinder mitbringen. Bei schlechtem Wetter machen wir das Fest am Sonntag.\nBis dann!\nCarola und Uwe",
+     "items": [
+      {
+       "p": "Herr Nowak war beim Arzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Ich war heute beim Arzt»."
+      },
+      {
+       "p": "Herr Nowak kommt am Freitag wieder ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El lunes."
+      },
+      {
+       "p": "Herr Nowak schickt die Krankmeldung per E-Mail.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por correo postal."
+      },
+      {
+       "p": "Die Gäste sollen Getränke mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Bebidas ya tienen; traer algo para la parrilla."
+      },
+      {
+       "p": "Kinder dürfen auch kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«kann auch seine Kinder mitbringen»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten ein gebrauchtes Auto kaufen.",
+       "o": [
+        "Autovermietung Süd · Autos mieten pro Tag",
+        "Autohaus Süd · Gebrauchtwagen ab 3000 €"
+       ],
+       "c": 1,
+       "exp": "Comprar usado."
+      },
+      {
+       "p": "Sie suchen einen Deutschkurs für Ihre Tochter (15).",
+       "o": [
+        "Sprachschule Plus · Deutsch für Erwachsene ab 18",
+        "Sprachschule Jung · Deutsch für Jugendliche 14–17 Jahre"
+       ],
+       "c": 1,
+       "exp": "Para jóvenes."
+      },
+      {
+       "p": "Sie möchten am Abend Schach spielen.",
+       "o": [
+        "Spielwarenladen · Schachspiele ab 15 €",
+        "Schachclub · Spielabend jeden Dienstag ab 19 Uhr"
+       ],
+       "c": 1,
+       "exp": "Jugar."
+      },
+      {
+       "p": "Sie möchten eine Wohnung mit Garage.",
+       "o": [
+        "Wohnung, 3 Zimmer, Garage, 780 €",
+        "Wohnung, 3 Zimmer, Balkon, 720 €"
+       ],
+       "c": 0,
+       "exp": "Con garaje."
+      },
+      {
+       "p": "Sie möchten Ihr Englisch für die Arbeit verbessern.",
+       "o": [
+        "Business English · Abendkurs für Berufstätige",
+        "English for Kids · Spielerisch lernen ab 5"
+       ],
+       "c": 0,
+       "exp": "Inglés profesional."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Krankenhaus:\n«Handys bitte ausschalten.»\n\nSie dürfen im Krankenhaus telefonieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Apagar el móvil."
+      },
+      {
+       "p": "Am Kiosk:\n«Zeitungen aus aller Welt.»\n\nAm Kiosk gibt es ausländische Zeitungen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De todo el mundo."
+      },
+      {
+       "p": "Im Café:\n«Frühstück bis 11 Uhr.»\n\nUm 12 Uhr können Sie noch frühstücken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta las 11."
+      },
+      {
+       "p": "In der Schule:\n«Elternabend am Dienstag, 19 Uhr, Klasse 3a.»\n\nAm Dienstag gibt es ein Treffen für Eltern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Reunión de padres."
+      },
+      {
+       "p": "Am Parkplatz:\n«Parken nur mit Parkschein.»\n\nSie können hier ohne Parkschein parken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hace falta ticket."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-4",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 4",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Nils,\nich bin ab heute in einem neuen Fitnessstudio. Es ist nur fünf Minuten von meiner Wohnung. Ich gehe dreimal pro Woche, immer am Morgen vor der Arbeit. Der Monat kostet 30 Euro. Möchtest du auch kommen? Der erste Monat ist für neue Kunden kostenlos.\nGruß\nRafael\n\nLiebe Nachbarn,\nich suche meine Katze! Sie heißt Mimi, sie ist grau und hat weiße Pfoten. Sie ist seit Sonntag weg. Bitte sehen Sie auch in Ihrem Keller und in der Garage nach. Rufen Sie mich bitte an: 0160 777 2345.\nDanke!\nUlla Behrens, 1. Stock",
+     "items": [
+      {
+       "p": "Das Fitnessstudio ist weit weg von Rafaels Wohnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A cinco minutos."
+      },
+      {
+       "p": "Rafael trainiert am Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por la mañana antes del trabajo."
+      },
+      {
+       "p": "Neue Kunden zahlen im ersten Monat nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El primer mes es gratis."
+      },
+      {
+       "p": "Mimi ist schwarz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gris con patas blancas."
+      },
+      {
+       "p": "Frau Behrens sucht ihre Katze seit Sonntag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«seit Sonntag weg»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre alten Bücher verkaufen.",
+       "o": [
+        "Antiquariat Blatt · Wir kaufen alte Bücher",
+        "Bücherei · Bücher leihen kostenlos"
+       ],
+       "c": 0,
+       "exp": "Comprar libros usados."
+      },
+      {
+       "p": "Sie suchen einen Arzt für Kinder.",
+       "o": [
+        "Dr. Heller · Hautarzt · Mo–Fr 14–18 Uhr",
+        "Dr. Heller · Kinderarzt · Mo–Fr 8–13 Uhr"
+       ],
+       "c": 1,
+       "exp": "Pediatra."
+      },
+      {
+       "p": "Sie möchten heute Abend ein Konzert hören.",
+       "o": [
+        "Musikschule · Anmeldung für Kurse",
+        "Jazzkeller · heute 21 Uhr: Trio Blue"
+       ],
+       "c": 1,
+       "exp": "Concierto esta noche."
+      },
+      {
+       "p": "Sie wollen eine Reise nach Spanien buchen.",
+       "o": [
+        "sprachkurs-spanisch.de · Spanisch lernen",
+        "reiseprofi.de · Urlaub in Spanien, Italien, Griechenland"
+       ],
+       "c": 1,
+       "exp": "Reserva de viajes."
+      },
+      {
+       "p": "Sie suchen eine Putzhilfe für Ihre Wohnung.",
+       "o": [
+        "Reinigungsservice Blank · Wohnungen, Büros, Fenster",
+        "Waschsalon · Waschmaschinen ab 3 €"
+       ],
+       "c": 0,
+       "exp": "Limpieza de pisos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Bus:\n«Bitte während der Fahrt nicht mit dem Fahrer sprechen.»\n\nSie dürfen während der Fahrt mit dem Fahrer reden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hablar al conductor."
+      },
+      {
+       "p": "Am Theater:\n«Kasse ab 18 Uhr geöffnet.»\n\nUm 18.30 Uhr können Sie Karten kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desde las 18 h."
+      },
+      {
+       "p": "Im Büro:\n«Heute Betriebsausflug – Büro geschlossen.»\n\nDas Büro ist heute offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Excursión de empresa."
+      },
+      {
+       "p": "An der Tür:\n«Bitte Schuhe ausziehen.»\n\nSie sollen die Schuhe ausziehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quitarse los zapatos."
+      },
+      {
+       "p": "Im Zoo:\n«Tiere bitte nicht füttern.»\n\nSie dürfen den Tieren Brot geben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No dar de comer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-5",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 5",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Lieber Daniel,\nich habe eine gute Nachricht: Ich habe den Führerschein! Die Prüfung war gestern. Ich war sehr nervös, aber alles war gut. Jetzt möchte ich ein kleines Auto kaufen, aber es darf nicht viel kosten. Hast du eine Idee? Dein Bruder arbeitet doch in einem Autohaus.\nLiebe Grüße\nJana\n\nHallo Frau Gruber,\nich bin die Mutter von Sami. Sami kann morgen nicht zum Fußballtraining kommen. Er hat am Nachmittag einen Termin beim Zahnarzt. Am Samstag spielt er aber beim Spiel mit.\nViele Grüße\nLeila Haddad",
+     "items": [
+      {
+       "p": "Jana hat die Prüfung heute gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Ayer."
+      },
+      {
+       "p": "Jana war bei der Prüfung ruhig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Estaba muy nerviosa."
+      },
+      {
+       "p": "Jana möchte ein billiges Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«darf nicht viel kosten»."
+      },
+      {
+       "p": "Sami geht morgen zum Zahnarzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cita por la tarde."
+      },
+      {
+       "p": "Sami spielt am Samstag nicht mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sí juega el sábado."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Wohnung neu einrichten. Sie brauchen ein Sofa.",
+       "o": [
+        "Baumarkt · Holz und Farben",
+        "Möbel Komfort · Sofas, Betten, Schränke"
+       ],
+       "c": 1,
+       "exp": "Muebles."
+      },
+      {
+       "p": "Sie möchten am Sonntag essen gehen. Sie haben Kinder.",
+       "o": [
+        "Restaurant Familie · Spielecke für Kinder, So geöffnet",
+        "Restaurant Luxus · Sonntag Ruhetag"
+       ],
+       "c": 0,
+       "exp": "Abre el domingo y tiene zona infantil."
+      },
+      {
+       "p": "Sie suchen einen Kurs: Malen für Erwachsene.",
+       "o": [
+        "Farbenhaus · Pinsel und Farben kaufen",
+        "Kunstschule Pinsel · Malkurs für Erwachsene, Do 19 Uhr"
+       ],
+       "c": 1,
+       "exp": "Curso."
+      },
+      {
+       "p": "Sie möchten Ihre Hose kürzer machen lassen.",
+       "o": [
+        "Schneiderei Nadel · Änderungen schnell und günstig",
+        "Modehaus · neue Hosen ab 29 €"
+       ],
+       "c": 0,
+       "exp": "Arreglos."
+      },
+      {
+       "p": "Sie möchten im Winter Ski fahren.",
+       "o": [
+        "Strandreisen Blau · Urlaub am Meer",
+        "Skireisen Weiß · Reisen in die Alpen, Dezember–März"
+       ],
+       "c": 1,
+       "exp": "Esquí."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür vom Arzt:\n«Praxis im Urlaub bis 20. August.»\n\nDie Praxis ist im August eine Zeit lang geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vacaciones."
+      },
+      {
+       "p": "Im Kaufhaus:\n«Rolltreppe außer Betrieb – bitte Aufzug benutzen.»\n\nSie können die Rolltreppe benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No funciona."
+      },
+      {
+       "p": "Im Restaurant:\n«Mittagsmenü 9,90 € – Mo bis Fr.»\n\nDas Mittagsmenü gibt es auch am Samstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lunes a viernes."
+      },
+      {
+       "p": "Am Bahnhof:\n«Tickets für Kinder bis 14 Jahre kostenlos mit Eltern.»\n\nEin Kind mit 10 Jahren fährt mit den Eltern gratis.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta 14."
+      },
+      {
+       "p": "Im Hausflur:\n«Müll bitte nur in die Tonnen im Hof.»\n\nDer Müll soll in den Hof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Contenedores del patio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-6",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 6",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Frau Peters,\nvielen Dank für das Paket. Die Bücher sind sehr schön und meine Kinder lesen sie jeden Abend. Leider ist ein Buch kaputt: Es fehlen die Seiten 20 bis 30. Können Sie mir ein neues Buch schicken? Das kaputte Buch schicke ich gern zurück.\nMit freundlichen Grüßen\nIrina Popov\n\nHallo Ole,\nich gehe heute einkaufen. Brauchst du etwas? Ich fahre mit dem Fahrrad, ich kann also nicht so viel tragen. Wasser kaufe ich morgen mit dem Auto. Schreib mir bis 16 Uhr!\nSandra",
+     "items": [
+      {
+       "p": "Frau Popov hat ein Paket bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Agradece el paquete."
+      },
+      {
+       "p": "Die Kinder finden die Bücher nicht gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Las leen cada noche."
+      },
+      {
+       "p": "In einem Buch fehlen Seiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De la 20 a la 30."
+      },
+      {
+       "p": "Sandra fährt heute mit dem Auto einkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En bici; el coche, mañana."
+      },
+      {
+       "p": "Ole soll bis 16 Uhr antworten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Schreib mir bis 16 Uhr»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihrem Kind Schwimmen beibringen lassen.",
+       "o": [
+        "Schwimmverein Delphin · Kurse für Kinder 5–10",
+        "Sauna-Paradies · ab 16 Jahren"
+       ],
+       "c": 0,
+       "exp": "Natación infantil."
+      },
+      {
+       "p": "Sie suchen einen Job am Abend.",
+       "o": [
+        "Bäckerei · Verkäuferin 5–12 Uhr",
+        "Kino Lux · Mitarbeiter für Abendkasse gesucht"
+       ],
+       "c": 1,
+       "exp": "Por la noche."
+      },
+      {
+       "p": "Sie möchten einen Computer reparieren lassen.",
+       "o": [
+        "PC-Kurs · Word und Excel lernen",
+        "PC-Service · Reparatur und Beratung"
+       ],
+       "c": 1,
+       "exp": "Reparación."
+      },
+      {
+       "p": "Sie wollen ein Zimmer für eine Nacht. Es soll billig sein.",
+       "o": [
+        "Hostel Mitte · Betten ab 19 €",
+        "Grandhotel · Zimmer ab 180 €"
+       ],
+       "c": 0,
+       "exp": "Barato."
+      },
+      {
+       "p": "Sie möchten frisches Gemüse direkt vom Bauernhof.",
+       "o": [
+        "Supermarkt · Obst und Gemüse aus aller Welt",
+        "Hofladen Grün · Gemüse vom eigenen Feld"
+       ],
+       "c": 1,
+       "exp": "De la granja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Haltestelle:\n«Bus 7 kommt alle 20 Minuten.»\n\nDer Bus 7 kommt dreimal pro Stunde.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada 20 minutos = tres por hora."
+      },
+      {
+       "p": "Am Eingang:\n«Rauchen nur draußen.»\n\nSie dürfen drinnen rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo fuera."
+      },
+      {
+       "p": "Im Supermarkt:\n«Heute frischer Fisch.»\n\nHeute gibt es Fisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pescado fresco."
+      },
+      {
+       "p": "An der Post:\n«Pakete am Schalter 3.»\n\nPakete gibt man am Schalter 1 ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Ventanilla 3."
+      },
+      {
+       "p": "Im Hotel:\n«Frühstück auch aufs Zimmer – 5 € extra.»\n\nDas Frühstück im Zimmer kostet mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "5 € extra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-7",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 7",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Birgit,\nich bin jetzt Studentin in Leipzig! Ich wohne in einer WG mit zwei Studenten. Mein Zimmer ist nicht groß, aber hell. Die Uni ist nur zehn Minuten mit der Straßenbahn. Am Wochenende arbeite ich in einem Café. Besuchst du mich im Oktober?\nLiebe Grüße\nMarta\n\nLiebe Gäste,\ndas Hotel-Restaurant ist heute Abend geschlossen. Wir haben eine Hochzeitsfeier. Sie können im Restaurant „Zur Post“ gegenüber essen. Mit Ihrer Zimmerkarte bekommen Sie dort 10 % Rabatt.\nIhr Hotel Linde",
+     "items": [
+      {
+       "p": "Marta wohnt allein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En un piso compartido con dos estudiantes."
+      },
+      {
+       "p": "Marta fährt mit der Straßenbahn zur Uni.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Diez minutos en tranvía."
+      },
+      {
+       "p": "Marta arbeitet am Wochenende.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En un café."
+      },
+      {
+       "p": "Das Hotel-Restaurant ist heute Abend offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrado por una boda."
+      },
+      {
+       "p": "Hotelgäste zahlen im Restaurant „Zur Post“ weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "10 % de descuento."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten ein Fahrrad für Ihren Sohn (8).",
+       "o": [
+        "Radhaus · E-Bikes für Erwachsene",
+        "Radhaus · Kinderräder ab 4 Jahren"
+       ],
+       "c": 1,
+       "exp": "Bicis infantiles."
+      },
+      {
+       "p": "Sie suchen am Sonntag eine Bäckerei.",
+       "o": [
+        "Bäckerei Mohn · So 7–11 Uhr",
+        "Bäckerei Zopf · Mo–Sa 6–18 Uhr"
+       ],
+       "c": 0,
+       "exp": "Domingo."
+      },
+      {
+       "p": "Sie möchten mit Freunden Karaoke singen.",
+       "o": [
+        "Gesangsschule · Einzelunterricht",
+        "Karaoke-Bar Mikro · Mi–Sa ab 20 Uhr"
+       ],
+       "c": 1,
+       "exp": "Karaoke."
+      },
+      {
+       "p": "Sie suchen eine Wohnung für Studenten.",
+       "o": [
+        "Studentenwohnheim · Zimmer ab 290 €",
+        "Villa · 6 Zimmer, Pool"
+       ],
+       "c": 0,
+       "exp": "Residencia de estudiantes."
+      },
+      {
+       "p": "Sie möchten einen Termin beim Bürgeramt.",
+       "o": [
+        "stadt.de/termine · Termine online buchen",
+        "stadt.de/events · Feste und Konzerte"
+       ],
+       "c": 0,
+       "exp": "Citas online."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Kino:\n«Filme im Original mit Untertiteln: Dienstag.»\n\nAm Dienstag gibt es Filme in der Originalsprache.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Versión original."
+      },
+      {
+       "p": "In der Bank:\n«Bitte Abstand halten.»\n\nSie sollen nah beim Kunden vor Ihnen stehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Guardar distancia."
+      },
+      {
+       "p": "Am Markt:\n«Markt heute bis 14 Uhr.»\n\nAm Nachmittag ist der Markt noch offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta las 14 h."
+      },
+      {
+       "p": "Im Zug:\n«Reservierte Plätze sind markiert.»\n\nMan sieht, welche Plätze reserviert sind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Están marcados."
+      },
+      {
+       "p": "In der Bibliothek:\n«Getränke nur in Flaschen mit Deckel.»\n\nSie dürfen eine Flasche Wasser mitnehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con tapa, sí."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-8",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 8",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Tante Gisela,\nvielen Dank für deine Karte zu meinem Geburtstag! Ich habe mit Freunden in einem Restaurant gefeiert. Wir waren zwölf Personen. Von meinen Eltern habe ich eine Uhr bekommen. Nächste Woche fahre ich mit meiner Freundin für drei Tage nach Paris.\nDein Simon\n\nHallo Herr Ali,\nIhr Auto ist fertig. Wir haben die Bremsen repariert. Sie können das Auto morgen ab 8 Uhr abholen. Bitte bezahlen Sie an der Kasse. Wir haben auch am Samstag bis 13 Uhr geöffnet.\nAutowerkstatt Krug",
+     "items": [
+      {
+       "p": "Simon hat zu Hause gefeiert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En un restaurante."
+      },
+      {
+       "p": "Simon hat von seinen Eltern eine Uhr bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un reloj."
+      },
+      {
+       "p": "Simon fährt nächste Woche nach Paris.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tres días con su novia."
+      },
+      {
+       "p": "Herr Ali kann das Auto heute abholen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mañana desde las 8."
+      },
+      {
+       "p": "Die Werkstatt ist am Samstag geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abre hasta las 13 h."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Tickets für ein Fußballspiel kaufen.",
+       "o": [
+        "tickets-sport.de · Karten für Fußball, Handball",
+        "fussball-news.de · Nachrichten und Ergebnisse"
+       ],
+       "c": 0,
+       "exp": "Entradas."
+      },
+      {
+       "p": "Sie suchen ein Geschenk für Ihre Freundin. Sie trägt gern Schmuck.",
+       "o": [
+        "Parfümerie Duft · Parfüm und Kosmetik",
+        "Juwelier Gold · Ringe und Ketten"
+       ],
+       "c": 1,
+       "exp": "Joyas."
+      },
+      {
+       "p": "Sie möchten Ihre Eltern im Altenheim besuchen.",
+       "o": [
+        "Kindergarten Sonnenhof · Mo–Fr 7–17 Uhr",
+        "Seniorenheim Sonnenhof · Besuch täglich 10–19 Uhr"
+       ],
+       "c": 1,
+       "exp": "Residencia de mayores."
+      },
+      {
+       "p": "Sie möchten in Ihrer Freizeit Theater spielen.",
+       "o": [
+        "Theatergruppe Bühne frei · Neue Spieler willkommen!",
+        "Stadttheater · Karten für alle Vorstellungen"
+       ],
+       "c": 0,
+       "exp": "Actuar."
+      },
+      {
+       "p": "Sie brauchen einen Schlüssel. Ihre Tür ist zu.",
+       "o": [
+        "Möbelhaus · Türen und Fenster",
+        "Schlüsseldienst 24h · Tel. 0800 123 123"
+       ],
+       "c": 1,
+       "exp": "Cerrajero."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Eingang vom Park:\n«Fahrradfahren verboten.»\n\nIm Park darf man Fahrrad fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido."
+      },
+      {
+       "p": "Im Hotel:\n«Abendessen von 18 bis 21 Uhr.»\n\nUm 20 Uhr gibt es Abendessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De 18 a 21."
+      },
+      {
+       "p": "An der Tür:\n«Bitte Hund draußen lassen.»\n\nSie dürfen den Hund mit hineinnehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fuera."
+      },
+      {
+       "p": "In der Schule:\n«Morgen keine Schule – Feiertag.»\n\nMorgen haben die Kinder frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Festivo."
+      },
+      {
+       "p": "Im Laden:\n«Umtausch nur mit Kassenbon.»\n\nOhne Kassenbon können Sie nichts umtauschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hace falta el ticket."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-9",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 9",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Lea,\nich bin heute mit meinem Sohn beim Arzt. Er hat Bauchschmerzen. Ich kann deshalb um 15 Uhr nicht zum Tennis kommen. Können wir am Donnerstag spielen? Ich habe den ganzen Tag Zeit.\nLiebe Grüße\nVera\n\nSehr geehrte Mieter,\nam Mittwoch, 12. Mai, kommt der Hausmeister und kontrolliert die Heizung in allen Wohnungen. Er kommt zwischen 9 und 12 Uhr. Wenn Sie nicht zu Hause sind, geben Sie bitte Ihren Schlüssel bei Frau Klein im Erdgeschoss ab.\nIhre Hausverwaltung",
+     "items": [
+      {
+       "p": "Vera ist krank.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El enfermo es su hijo."
+      },
+      {
+       "p": "Vera kann heute nicht Tennis spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No puede ir a las 15 h."
+      },
+      {
+       "p": "Vera hat am Donnerstag keine Zeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene todo el día."
+      },
+      {
+       "p": "Der Hausmeister kommt am Vormittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entre 9 y 12."
+      },
+      {
+       "p": "Mieter, die nicht da sind, sollen ihren Schlüssel beim Hausmeister abgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A la señora Klein, en la planta baja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Hochzeit in einem Schloss feiern.",
+       "o": [
+        "Schloss Rosenau · Feiern und Hochzeiten",
+        "Schloss Rosenau · Museum, Di–So 10–17 Uhr"
+       ],
+       "c": 0,
+       "exp": "Celebraciones."
+      },
+      {
+       "p": "Sie möchten Ihre Wäsche waschen lassen.",
+       "o": [
+        "Wäscherei Weiß · Wir waschen und bügeln",
+        "Elektro · Waschmaschinen kaufen"
+       ],
+       "c": 0,
+       "exp": "Que la laven."
+      },
+      {
+       "p": "Sie suchen eine Arbeit als Krankenpfleger.",
+       "o": [
+        "Klinikum Nord · Besuchszeiten",
+        "Klinikum Nord · Pflegekräfte gesucht"
+       ],
+       "c": 1,
+       "exp": "Empleo."
+      },
+      {
+       "p": "Sie möchten Ihre Kinder am Nachmittag betreuen lassen.",
+       "o": [
+        "Kita Spatz · Kinder 1–3 Jahre, bis 13 Uhr",
+        "Hort Kunterbunt · Schulkinder 12–17 Uhr"
+       ],
+       "c": 1,
+       "exp": "Tarde, niños de escuela."
+      },
+      {
+       "p": "Sie möchten günstig nach London fliegen.",
+       "o": [
+        "luxusreisen.de · London, 5-Sterne-Hotel",
+        "flug-billig.de · London ab 39 €"
+       ],
+       "c": 1,
+       "exp": "Barato."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Bus:\n«Hier keine Fahrkarten.»\n\nSie können im Bus eine Fahrkarte kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No se venden."
+      },
+      {
+       "p": "Am Café:\n«Neu: Kuchen auch zum Mitnehmen.»\n\nSie können Kuchen mit nach Hause nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para llevar."
+      },
+      {
+       "p": "Am Bahnhof:\n«Gepäckaufbewahrung: Gleis 1.»\n\nIhren Koffer können Sie bei Gleis 1 lassen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Consigna."
+      },
+      {
+       "p": "In der Apotheke:\n«Mittagspause 13–14 Uhr.»\n\nDie Apotheke ist um 13.30 Uhr offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pausa de mediodía."
+      },
+      {
+       "p": "Im Schwimmbad:\n«Springen vom Beckenrand verboten.»\n\nSie dürfen vom Rand springen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-10",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 10",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Kevin,\nmorgen Abend kommt im Fernsehen das Spiel Deutschland gegen Frankreich. Möchtest du es bei mir sehen? Meine Freunde Ali und Ben kommen auch. Das Spiel beginnt um 20.45 Uhr. Komm doch schon um 20 Uhr, dann essen wir vorher noch etwas.\nRobert\n\nLiebe Eltern,\ndie Kinder der Klasse 1b haben am Freitag ein Sommerfest. Es beginnt um 16 Uhr auf dem Schulhof. Die Kinder singen und tanzen. Bitte bringen Sie einen Kuchen oder Salat mit. Bei Regen feiern wir in der Turnhalle.\nIhr Team der Grundschule",
+     "items": [
+      {
+       "p": "Robert und seine Freunde sehen ein Spiel im Stadion.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En la tele, en su casa."
+      },
+      {
+       "p": "Kevin soll um 20 Uhr kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para comer algo antes."
+      },
+      {
+       "p": "Das Spiel beginnt um 20 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 20:45."
+      },
+      {
+       "p": "Das Sommerfest ist am Nachmittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 16 h."
+      },
+      {
+       "p": "Die Eltern sollen Getränke mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tarta o ensalada."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten eine Brille kaufen.",
+       "o": [
+        "Augenarzt Dr. Seh · Termine Mo–Do",
+        "Optik Klar · Brillen und Kontaktlinsen"
+       ],
+       "c": 1,
+       "exp": "Óptica."
+      },
+      {
+       "p": "Sie wollen am Abend schwimmen.",
+       "o": [
+        "Hallenbad West · Mo–Fr 6–22 Uhr",
+        "Freibad Ost · 10–18 Uhr"
+       ],
+       "c": 0,
+       "exp": "Hasta las 22."
+      },
+      {
+       "p": "Sie suchen eine Firma, die Ihre Möbel transportiert.",
+       "o": [
+        "Umzüge Schnell · Möbeltransport",
+        "Möbel Schnell · Küchen in 24 Stunden"
+       ],
+       "c": 0,
+       "exp": "Transporte."
+      },
+      {
+       "p": "Sie möchten am Wochenende einen Flohmarkt besuchen.",
+       "o": [
+        "Antikmarkt · Do 15–18 Uhr",
+        "Flohmarkt Messeplatz · jeden 1. Sonntag im Monat"
+       ],
+       "c": 1,
+       "exp": "Domingo."
+      },
+      {
+       "p": "Sie suchen einen Babysitter für Samstagabend.",
+       "o": [
+        "Kinderkrippe · Mo–Fr",
+        "Babysitter-Börse · auch am Wochenende"
+       ],
+       "c": 1,
+       "exp": "Fin de semana."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "An der Tür:\n«Lieferanten bitte am Hintereingang klingeln.»\n\nLieferanten sollen hinten klingeln.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entrada trasera."
+      },
+      {
+       "p": "Im Restaurant:\n«Heute: Fisch des Tages mit Kartoffeln.»\n\nHeute gibt es Fisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pescado del día."
+      },
+      {
+       "p": "Im Krankenhaus:\n«Kinder unter 12 Jahren dürfen nicht auf die Station.»\n\nEin Kind mit 8 Jahren darf auf die Station.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Menores de 12, no."
+      },
+      {
+       "p": "Am Parkhaus:\n«Erste Stunde kostenlos.»\n\nDie erste Stunde kostet Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gratis."
+      },
+      {
+       "p": "Am Kino:\n«Kinder unter 6 Jahren nur mit Eltern.»\n\nEin Kind mit 5 Jahren darf allein ins Kino.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo con los padres."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-11",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 11",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Frau Engel,\nich bin Ihre neue Kollegin, Anna Kowalski. Ich arbeite ab Montag in der Buchhaltung, im zweiten Stock. Am ersten Tag bin ich um 8 Uhr im Büro. Wo kann ich mein Auto parken? Gibt es einen Parkplatz für Mitarbeiter?\nViele Grüße\nAnna Kowalski\n\nHallo Papa,\nich bleibe heute bei Jule. Wir lernen zusammen für den Mathetest am Freitag. Jules Mutter kocht für uns. Ich bin um 21 Uhr zu Hause. Jules Bruder bringt mich mit dem Auto.\nDeine Nora",
+     "items": [
+      {
+       "p": "Frau Kowalski arbeitet schon lange in der Firma.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Empieza el lunes."
+      },
+      {
+       "p": "Frau Kowalski kommt mit dem Auto zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pregunta dónde aparcar."
+      },
+      {
+       "p": "Die Buchhaltung ist im Erdgeschoss.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el 2.º piso."
+      },
+      {
+       "p": "Nora isst heute bei Jule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La madre de Jule les cocina."
+      },
+      {
+       "p": "Nora fährt mit dem Bus nach Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La lleva el hermano de Jule."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Deutsch online lernen. Sie haben nur am Abend Zeit.",
+       "o": [
+        "deutsch-vormittag.de · Kurse 9–12 Uhr im Zentrum",
+        "deutsch-live.de · Online-Kurse 19–21 Uhr"
+       ],
+       "c": 1,
+       "exp": "Online y de noche."
+      },
+      {
+       "p": "Sie möchten einen Hund kaufen.",
+       "o": [
+        "Hundefriseur · Waschen und Schneiden",
+        "Hundezüchter Wolf · Welpen abzugeben"
+       ],
+       "c": 1,
+       "exp": "Cachorros."
+      },
+      {
+       "p": "Sie suchen einen Ort für eine Party mit 50 Gästen.",
+       "o": [
+        "Café Klein · 12 Plätze",
+        "Gasthaus Krone · Saal bis 100 Personen"
+       ],
+       "c": 1,
+       "exp": "Sala grande."
+      },
+      {
+       "p": "Sie möchten Kleidung für Ihr Baby. Sie soll billig sein.",
+       "o": [
+        "Kindermode Prinz · Designermode",
+        "Second-Hand Baby · gebrauchte Kleidung 0–2 Jahre"
+       ],
+       "c": 1,
+       "exp": "Segunda mano."
+      },
+      {
+       "p": "Sie möchten einen Kurs: Erste Hilfe.",
+       "o": [
+        "Rotes Kreuz · Erste-Hilfe-Kurs Sa 9–16 Uhr",
+        "Apotheke · Pflaster und Medikamente"
+       ],
+       "c": 0,
+       "exp": "Curso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Auf der Autobahn:\n«Tankstelle in 5 km.»\n\nIn fünf Kilometern können Sie tanken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gasolinera."
+      },
+      {
+       "p": "Im Hotel:\n«Handtücher bitte auf den Boden legen, wenn Sie neue möchten.»\n\nWenn Sie neue Handtücher wollen, legen Sie die alten auf den Boden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Así se piden toallas nuevas."
+      },
+      {
+       "p": "Im Supermarkt:\n«Selbstbedienungskasse: nur Kartenzahlung.»\n\nAn dieser Kasse können Sie bar bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo tarjeta."
+      },
+      {
+       "p": "Im Treppenhaus:\n«Frisch geputzt – Vorsicht, nass!»\n\nDer Boden ist trocken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mojado."
+      },
+      {
+       "p": "Am Museum:\n«Mittwoch Eintritt frei.»\n\nAm Mittwoch kostet das Museum nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entrada libre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-12",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 12",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Sven,\nwie geht es dir in Kanada? Bei uns ist alles gut. Opa hatte letzte Woche Geburtstag, er ist 80 geworden. Wir haben im Garten gefeiert, die ganze Familie war da – nur du nicht! Opa hat oft von dir gesprochen. Wann kommst du nach Hause? Weihnachten?\nDeine Schwester Ines\n\nLiebe Kursteilnehmer,\nam Freitag machen wir keinen Unterricht im Kursraum. Wir gehen zusammen ins Museum. Wir treffen uns um 10 Uhr vor dem Museum. Der Eintritt ist für Kursteilnehmer kostenlos. Bitte bringen Sie Ihren Kursausweis mit.\nIhre Lehrerin Petra Haas",
+     "items": [
+      {
+       "p": "Sven wohnt in Kanada.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«wie geht es dir in Kanada?»"
+      },
+      {
+       "p": "Opa ist 80 Jahre alt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ha cumplido 80."
+      },
+      {
+       "p": "Sven war beim Fest.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«nur du nicht»."
+      },
+      {
+       "p": "Am Freitag ist der Unterricht im Kursraum.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Van al museo."
+      },
+      {
+       "p": "Die Kursteilnehmer müssen keinen Eintritt bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gratis con el carné."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie suchen eine Wohnung in der Nähe vom Bahnhof.",
+       "o": [
+        "Wohnung am Stadtrand · 3 Zimmer, ruhig",
+        "Wohnung Bahnhofsviertel · 2 Zimmer, 3 Min. zum Bahnhof"
+       ],
+       "c": 1,
+       "exp": "Junto a la estación."
+      },
+      {
+       "p": "Sie möchten Fahrrad fahren lernen.",
+       "o": [
+        "Radtouren · für geübte Fahrer",
+        "Radfahrschule für Erwachsene · Kurse am Samstag"
+       ],
+       "c": 1,
+       "exp": "Aprender."
+      },
+      {
+       "p": "Sie möchten am Freitag Abend tanzen gehen.",
+       "o": [
+        "Tanzcafé · So 15–18 Uhr",
+        "Disco Neon · Fr und Sa ab 22 Uhr"
+       ],
+       "c": 1,
+       "exp": "Viernes noche."
+      },
+      {
+       "p": "Sie wollen Ihre Steuererklärung machen lassen.",
+       "o": [
+        "Bank Zahl · Kredite und Konten",
+        "Steuerbüro Zahl · Beratung und Steuererklärung"
+       ],
+       "c": 1,
+       "exp": "Asesoría fiscal."
+      },
+      {
+       "p": "Sie möchten eine Torte für eine Hochzeit bestellen.",
+       "o": [
+        "Eiscafé Süß · 30 Eissorten",
+        "Konditorei Süß · Torten auf Bestellung"
+       ],
+       "c": 1,
+       "exp": "Pastelería."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Flughafen:\n«Flüssigkeiten nur bis 100 ml im Handgepäck.»\n\nSie dürfen eine große Flasche Wasser ins Handgepäck nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Máx. 100 ml."
+      },
+      {
+       "p": "Im Schwimmbad:\n«Badekappe Pflicht.»\n\nSie brauchen eine Badekappe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Obligatorio."
+      },
+      {
+       "p": "An der Tür:\n«Geschlossene Gesellschaft.»\n\nHeute kann jeder in das Restaurant gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Evento privado."
+      },
+      {
+       "p": "Am Bahnhof:\n«Rauchen nur in den gelben Bereichen.»\n\nSie dürfen überall rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo zonas amarillas."
+      },
+      {
+       "p": "Im Laden:\n«Alles muss raus! Bis 50 % billiger.»\n\nViele Sachen kosten jetzt weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Liquidación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-13",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 13",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Frau Lorenz,\nich bin der Vater von Tim aus der Klasse 3c. Tim hat sein Sportzeug in der Schule vergessen: eine blaue Tasche mit Schuhen und T-Shirt. Ist die Tasche noch in der Turnhalle? Tim braucht die Sachen am Mittwoch.\nMit freundlichen Grüßen\nStefan Brandt\n\nLiebe Mia,\ndanke für die Einladung zu deiner Hochzeit! Ich komme sehr gern. Leider kann mein Mann nicht mitkommen, er muss an dem Tag arbeiten. Ich komme mit dem Zug und bleibe zwei Nächte im Hotel. Kannst du mir ein Hotel empfehlen?\nLiebe Grüße\nClaudia",
+     "items": [
+      {
+       "p": "Tim hat seine Sporttasche vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el colegio."
+      },
+      {
+       "p": "Die Tasche ist rot.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Azul."
+      },
+      {
+       "p": "Tim braucht die Sachen am Montag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El miércoles."
+      },
+      {
+       "p": "Claudia kommt mit ihrem Mann zur Hochzeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Él tiene que trabajar."
+      },
+      {
+       "p": "Claudia sucht ein Hotel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pide recomendación."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Brot selbst backen lernen.",
+       "o": [
+        "Backkurs bei Bäckermeister Korn · jeden Samstag",
+        "Bäckerei Korn · frische Brötchen ab 6 Uhr"
+       ],
+       "c": 0,
+       "exp": "Aprender."
+      },
+      {
+       "p": "Ihr Kühlschrank ist kaputt.",
+       "o": [
+        "Eisdiele Kälte · Eis und Kaffee",
+        "Kundendienst Kälte · Reparatur aller Marken"
+       ],
+       "c": 1,
+       "exp": "Reparación."
+      },
+      {
+       "p": "Sie möchten eine Zeitung für Ihre Stadt abonnieren.",
+       "o": [
+        "Zeitschriften-Laden · Magazine aus aller Welt",
+        "Stadtanzeiger · Abo ab 15 € im Monat"
+       ],
+       "c": 1,
+       "exp": "Suscripción."
+      },
+      {
+       "p": "Sie suchen einen Platz für Ihr Zelt.",
+       "o": [
+        "Campingplatz am See · Zelte und Wohnmobile",
+        "Outdoorladen · Zelte kaufen"
+       ],
+       "c": 0,
+       "exp": "Camping."
+      },
+      {
+       "p": "Sie möchten einen Pass beantragen.",
+       "o": [
+        "Bürgerbüro · Pässe und Ausweise",
+        "Reisebüro · Reisen buchen"
+       ],
+       "c": 0,
+       "exp": "Pasaporte."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Zug:\n«Toilette defekt.»\n\nSie können die Toilette benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Averiado."
+      },
+      {
+       "p": "Am Briefkasten:\n«Leerung: Mo–Fr 17 Uhr, Sa 12 Uhr.»\n\nAm Samstag wird der Briefkasten um 12 Uhr geleert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Recogida."
+      },
+      {
+       "p": "An der Tür vom Laden:\n«Wir sind im Urlaub vom 1. bis 14. Juli.»\n\nDer Laden ist Anfang Juli geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vacaciones."
+      },
+      {
+       "p": "Im Restaurant:\n«Hunde willkommen.»\n\nHunde dürfen ins Restaurant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Bienvenidos."
+      },
+      {
+       "p": "Im Büro:\n«Bitte Licht ausmachen.»\n\nSie sollen das Licht anlassen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Apagarla."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-14",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 14",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Jonas,\nich habe einen neuen Job in einer Bank. Ich arbeite von Montag bis Freitag, von 8 bis 16.30 Uhr. Die Arbeit ist gut, aber ich muss jeden Tag einen Anzug tragen. Das mag ich nicht so. Am Wochenende habe ich jetzt immer frei. Gehen wir am Samstag zusammen laufen?\nErik\n\nLiebe Hausbewohner,\nim Keller gibt es seit gestern einen Raum für Fahrräder. Der Schlüssel für den Raum ist bei Herrn Ahmadi, Wohnung 6. Bitte stellen Sie Ihre Fahrräder nicht mehr in den Hof.\nIhre Hausverwaltung",
+     "items": [
+      {
+       "p": "Erik arbeitet jetzt in einer Bank.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nuevo trabajo."
+      },
+      {
+       "p": "Erik arbeitet auch am Samstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fines de semana libres."
+      },
+      {
+       "p": "Erik trägt gern einen Anzug.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Das mag ich nicht so»."
+      },
+      {
+       "p": "Der Fahrradraum ist im Hof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el sótano."
+      },
+      {
+       "p": "Herr Ahmadi hat den Schlüssel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Piso 6."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Möbel aus Holz selbst bauen.",
+       "o": [
+        "Holzwerkstatt · Kurse: Möbel selber bauen",
+        "Möbelhaus · fertige Möbel"
+       ],
+       "c": 0,
+       "exp": "Construir uno mismo."
+      },
+      {
+       "p": "Sie möchten im Restaurant asiatisch essen.",
+       "o": [
+        "Restaurant Bangkok · thailändische Küche",
+        "Restaurant Napoli · italienische Küche"
+       ],
+       "c": 0,
+       "exp": "Asiático."
+      },
+      {
+       "p": "Sie möchten Ihre Großmutter in Italien anrufen.",
+       "o": [
+        "Telefonkarte Welt · günstig ins Ausland",
+        "Telefonbuch · Nummern in Deutschland"
+       ],
+       "c": 0,
+       "exp": "Llamadas internacionales."
+      },
+      {
+       "p": "Sie möchten ein Instrument mieten.",
+       "o": [
+        "Musikhaus · Instrumente kaufen und mieten",
+        "Konzerthaus · Konzertkarten"
+       ],
+       "c": 0,
+       "exp": "Alquilar."
+      },
+      {
+       "p": "Sie suchen einen Kurs für Ihre Gesundheit: Rückenschmerzen.",
+       "o": [
+        "Fitness-Shop · Hanteln und Matten",
+        "Rückenschule · Kurse mit Physiotherapeut"
+       ],
+       "c": 1,
+       "exp": "Curso de espalda."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Fahrstuhl:\n«Im Notfall Knopf drücken.»\n\nBei Problemen sollen Sie den Knopf drücken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Emergencia."
+      },
+      {
+       "p": "An der Kasse:\n«Bitte Kleingeld!»\n\nSie sollen mit großen Scheinen bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Monedas."
+      },
+      {
+       "p": "Im Hotel:\n«Rezeption 24 Stunden.»\n\nDie Rezeption ist auch nachts besetzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "24 h."
+      },
+      {
+       "p": "Am Spielplatz:\n«Für Hunde verboten.»\n\nHunde dürfen auf den Spielplatz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido."
+      },
+      {
+       "p": "An der Arztpraxis:\n«Termine nur telefonisch.»\n\nSie können online einen Termin machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo por teléfono."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-15",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 15",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Frau Yıldız,\nich möchte meinen Sohn Max für den Schwimmkurs anmelden. Max ist sieben Jahre alt und kann noch nicht schwimmen. Ist im Kurs am Samstag noch ein Platz frei? Wie viel kostet der Kurs?\nMit freundlichen Grüßen\nSabine Roth\n\nHallo Ella,\nich habe ein Problem: Mein Handy ist kaputt. Du kannst mich im Moment nur zu Hause anrufen: 030 445566. Morgen kaufe ich ein neues Handy. Treffen wir uns trotzdem am Sonntag um 11 Uhr im Café?\nLiebe Grüße\nLina",
+     "items": [
+      {
+       "p": "Max kann schon schwimmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Todavía no."
+      },
+      {
+       "p": "Frau Roth möchte wissen, was der Kurs kostet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pregunta el precio."
+      },
+      {
+       "p": "Der Kurs ist am Sonntag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sábado."
+      },
+      {
+       "p": "Lina hat ein neues Handy.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo compra mañana."
+      },
+      {
+       "p": "Lina möchte Ella am Sonntag treffen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 11 en el café."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihren Führerschein machen.",
+       "o": [
+        "Fahrschule Spur · Anmeldung jederzeit",
+        "Autohaus Spur · Neuwagen"
+       ],
+       "c": 0,
+       "exp": "Autoescuela."
+      },
+      {
+       "p": "Sie suchen eine Arbeit im Garten.",
+       "o": [
+        "Gärtnerei Blüte · Pflanzen kaufen",
+        "Gärtnerei Blüte · Gärtner/in gesucht"
+       ],
+       "c": 1,
+       "exp": "Empleo."
+      },
+      {
+       "p": "Sie möchten ein Zimmer in einer WG.",
+       "o": [
+        "Haus zu verkaufen · 250 000 €",
+        "WG sucht Mitbewohnerin · 18 m², 400 €"
+       ],
+       "c": 1,
+       "exp": "WG."
+      },
+      {
+       "p": "Sie möchten am Sonntag in eine Ausstellung gehen.",
+       "o": [
+        "Fotoladen · Mo–Fr",
+        "Galerie Bild · Di–So 11–18 Uhr"
+       ],
+       "c": 1,
+       "exp": "Domingo."
+      },
+      {
+       "p": "Sie möchten Medikamente im Internet bestellen.",
+       "o": [
+        "gesund-leben.de · Tipps für die Gesundheit",
+        "apotheke-online.de · Versand in 24 Stunden"
+       ],
+       "c": 1,
+       "exp": "Farmacia online."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Kiosk:\n«Heute keine Zeitungen – Lieferung kommt morgen.»\n\nSie können heute eine Zeitung kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Llegan mañana."
+      },
+      {
+       "p": "Im Garten:\n«Bitte Rasen nicht betreten.»\n\nSie dürfen auf dem Rasen gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No pisar."
+      },
+      {
+       "p": "Im Kaufhaus:\n«Kundentoiletten im Untergeschoss.»\n\nDie Toiletten sind unten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sótano."
+      },
+      {
+       "p": "Im Café:\n«Kostenloses WLAN für Gäste.»\n\nGäste können gratis ins Internet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gratis."
+      },
+      {
+       "p": "An der Tankstelle:\n«Nur Kartenzahlung nach 22 Uhr.»\n\nNach 22 Uhr können Sie nicht bar bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo tarjeta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-16",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 16",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Max,\nich bin jetzt in Zürich. Ich mache hier ein Praktikum in einem Hotel. Ich arbeite in der Küche, nicht an der Rezeption. Das ist anstrengend, aber ich lerne viel. Zürich ist schön, aber alles ist sehr teuer! Ein Kaffee kostet sechs Franken. Im September komme ich zurück.\nLiebe Grüße\nLuisa\n\nLiebe Teilnehmer,\ndie Wanderung am Sonntag beginnt um 9 Uhr am Bahnhof. Wir fahren mit dem Zug nach Bad Tölz und wandern dann 12 Kilometer. Bitte bringen Sie Essen und Trinken mit. Die Fahrkarte kaufen wir für alle zusammen.\nWanderverein Isartal",
+     "items": [
+      {
+       "p": "Luisa arbeitet an der Rezeption.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En la cocina."
+      },
+      {
+       "p": "Luisa findet Zürich teuer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«alles ist sehr teuer»."
+      },
+      {
+       "p": "Luisa kommt im September zurück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En septiembre."
+      },
+      {
+       "p": "Die Wanderer treffen sich am Bahnhof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 9 h."
+      },
+      {
+       "p": "Jeder muss seine Fahrkarte selbst kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Las compran juntas para todos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten am Abend Volleyball spielen.",
+       "o": [
+        "Sportgeschäft · Bälle und Netze",
+        "Sportverein · Volleyball Mi 20 Uhr"
+       ],
+       "c": 1,
+       "exp": "Jugar."
+      },
+      {
+       "p": "Sie suchen einen Elektriker.",
+       "o": [
+        "Elektro Funke · Installationen und Reparaturen",
+        "Elektromarkt · Lampen und Kabel"
+       ],
+       "c": 0,
+       "exp": "Electricista."
+      },
+      {
+       "p": "Sie möchten eine Stadtrundfahrt mit dem Bus machen.",
+       "o": [
+        "Fernbus · nach Berlin und Hamburg",
+        "Stadtrundfahrt · Abfahrt stündlich am Rathaus"
+       ],
+       "c": 1,
+       "exp": "Recorrido turístico."
+      },
+      {
+       "p": "Sie möchten ein Kleid für eine Hochzeit leihen.",
+       "o": [
+        "Kleiderverleih Festlich · Abendkleider mieten",
+        "Kleidersammlung · alte Kleidung abgeben"
+       ],
+       "c": 0,
+       "exp": "Alquiler."
+      },
+      {
+       "p": "Sie möchten einen Platz im Altenheim für Ihren Vater.",
+       "o": [
+        "Seniorenresidenz · Beratung und Anmeldung",
+        "Seniorentreff · Kaffee und Kuchen"
+       ],
+       "c": 0,
+       "exp": "Plaza."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Zug:\n«Bitte Gepäck nicht in den Gang stellen.»\n\nKoffer dürfen im Gang stehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No en el pasillo."
+      },
+      {
+       "p": "An der Tür vom Büro:\n«Bitte eintreten ohne Klopfen.»\n\nSie können einfach hineingehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin llamar."
+      },
+      {
+       "p": "Im Supermarkt:\n«Pro Kunde nur 2 Packungen.»\n\nSie können fünf Packungen kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Máximo 2."
+      },
+      {
+       "p": "Am Hotel:\n«Parkplätze nur für Hotelgäste.»\n\nHotelgäste können hier parken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Huéspedes."
+      },
+      {
+       "p": "In der Bibliothek:\n«Ausweis bitte zeigen.»\n\nSie müssen Ihren Ausweis zeigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Enseñar carné."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-17",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 17",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Lieber Herr Klein,\nvielen Dank für das Gespräch gestern. Ich möchte die Stelle als Verkäuferin gern annehmen. Ich kann am 1. Juni anfangen. Am Anfang möchte ich lieber nur 20 Stunden pro Woche arbeiten, denn mein Kind ist noch klein.\nMit freundlichen Grüßen\nFatma Demir\n\nHallo Paul,\nwir gehen am Freitag ins Kino, in den neuen Film mit Brad Pitt. Möchtest du mitkommen? Der Film beginnt um 19.45 Uhr. Ich habe schon zwei Karten, die dritte musst du selbst kaufen.\nGruß\nLars",
+     "items": [
+      {
+       "p": "Frau Demir möchte als Verkäuferin arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Acepta el puesto."
+      },
+      {
+       "p": "Frau Demir möchte am Anfang Vollzeit arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo 20 horas."
+      },
+      {
+       "p": "Frau Demir hat ein Kind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«mein Kind ist noch klein»."
+      },
+      {
+       "p": "Lars geht am Samstag ins Kino.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El viernes."
+      },
+      {
+       "p": "Lars hat schon eine Karte für Paul.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Paul tiene que comprarse la suya."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie suchen ein Hotel mit Schwimmbad.",
+       "o": [
+        "Hotel Stadtmitte · zentral und günstig",
+        "Hotel Wellness · Pool und Sauna"
+       ],
+       "c": 1,
+       "exp": "Piscina."
+      },
+      {
+       "p": "Sie möchten Ihr altes Handy verkaufen.",
+       "o": [
+        "handy-ankauf.de · Wir kaufen gebrauchte Handys",
+        "handy-vertrag.de · neue Verträge"
+       ],
+       "c": 0,
+       "exp": "Venta."
+      },
+      {
+       "p": "Sie möchten am Sonntagvormittag brunchen.",
+       "o": [
+        "Café Lilie · Sonntagsbrunch 10–14 Uhr",
+        "Bar Nacht · ab 20 Uhr"
+       ],
+       "c": 0,
+       "exp": "Brunch."
+      },
+      {
+       "p": "Sie möchten Ihr Kind für die Schule anmelden.",
+       "o": [
+        "Musikschule · Anmeldung online",
+        "Grundschule Am Hang · Anmeldung im Sekretariat"
+       ],
+       "c": 1,
+       "exp": "Colegio."
+      },
+      {
+       "p": "Sie möchten eine Waschmaschine kaufen, aber nicht in einem Laden.",
+       "o": [
+        "haushalt-online.de · Elektrogeräte online kaufen",
+        "Elektro Huber · Hauptstraße 4"
+       ],
+       "c": 0,
+       "exp": "Online."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Bahnhof:\n«Zug fällt heute aus.»\n\nDer Zug fährt heute nicht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cancelado."
+      },
+      {
+       "p": "Im Hotel:\n«Late Check-out bis 14 Uhr: 20 €.»\n\nSie können gegen Geld später gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Salida tardía pagando."
+      },
+      {
+       "p": "Im Park:\n«Ballspielen erlaubt.»\n\nIm Park darf man nicht Fußball spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está permitido."
+      },
+      {
+       "p": "An der Arztpraxis:\n«Rezepte bitte am Vormittag abholen.»\n\nSie holen das Rezept am Abend ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por la mañana."
+      },
+      {
+       "p": "Im Café:\n«Bitte an der Theke bestellen.»\n\nSie bestellen an der Theke.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En la barra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-18",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 18",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\nich verkaufe mein Fahrrad. Es ist drei Jahre alt und in sehr gutem Zustand. Ich habe jetzt ein E-Bike und brauche das alte Fahrrad nicht mehr. Preis: 120 Euro. Sie können es am Wochenende bei mir ansehen. Bitte schreiben Sie eine SMS: 0170 123 9876.\nHolger\n\nLiebe Schülerinnen und Schüler,\nam Montag beginnt die Schule eine Stunde später, um 9 Uhr. Die Lehrer haben eine Konferenz. Der Bus fährt wie immer. Wer früher kommt, kann in der Bibliothek warten.\nIhr Schulleiter",
+     "items": [
+      {
+       "p": "Das Fahrrad ist neu.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene tres años."
+      },
+      {
+       "p": "Holger hat jetzt ein E-Bike.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por eso lo vende."
+      },
+      {
+       "p": "Man soll Holger anrufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mandar un SMS."
+      },
+      {
+       "p": "Am Montag beginnt die Schule um 9 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una hora más tarde."
+      },
+      {
+       "p": "Der Bus fährt am Montag später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«wie immer»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Deutsch mit einem Tandempartner üben.",
+       "o": [
+        "Tandem-Börse · Sprachpartner finden",
+        "Übersetzungsbüro · Texte übersetzen lassen"
+       ],
+       "c": 0,
+       "exp": "Tándem."
+      },
+      {
+       "p": "Sie möchten eine Party mit Musik machen und brauchen einen DJ.",
+       "o": [
+        "Musikladen · CDs und Platten",
+        "DJ Max · Musik für Ihre Party"
+       ],
+       "c": 1,
+       "exp": "DJ."
+      },
+      {
+       "p": "Sie möchten ein Wochenende in einem Bauernhof verbringen.",
+       "o": [
+        "Bauernmarkt · Käse und Eier",
+        "Ferien auf dem Bauernhof · Zimmer mit Frühstück"
+       ],
+       "c": 1,
+       "exp": "Alojamiento."
+      },
+      {
+       "p": "Sie suchen eine Arbeit als Taxifahrer.",
+       "o": [
+        "Taxi Blitz · Fahrer gesucht",
+        "Taxi Blitz · Tel. 22 33 44"
+       ],
+       "c": 0,
+       "exp": "Empleo."
+      },
+      {
+       "p": "Sie möchten Ihre Augen testen lassen.",
+       "o": [
+        "Augenarzt Dr. Blick · Termine Mo–Fr",
+        "Brillen-Outlet · Sonnenbrillen"
+       ],
+       "c": 0,
+       "exp": "Oculista."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Am Eingang:\n«Bitte Maske tragen.»\n\nSie sollen eine Maske tragen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mascarilla."
+      },
+      {
+       "p": "Im Hausflur:\n«Ab 22 Uhr Ruhe bitte!»\n\nNach 22 Uhr darf man laut Musik hören.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Silencio."
+      },
+      {
+       "p": "Im Kino:\n«Essen und Trinken aus dem Kino-Shop erlaubt.»\n\nIm Kino darf man Popcorn aus dem Kino-Shop essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Permitido."
+      },
+      {
+       "p": "Am Schalter:\n«Heute geschlossen – bitte Automaten benutzen.»\n\nSie können heute am Schalter Fahrkarten kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrado."
+      },
+      {
+       "p": "Im Restaurant:\n«Tisch reserviert.»\n\nSie können sich an diesen Tisch setzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Reservada."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-19",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 19",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Liebe Oma, lieber Opa,\nvielen Dank für das schöne Wochenende bei euch! Die Kinder haben noch lange von den Pferden erzählt. Ich habe meine Sonnenbrille bei euch vergessen. Sie liegt im Bad. Könnt ihr sie mir schicken?\nLiebe Grüße\neure Katja\n\nSehr geehrte Damen und Herren,\nich möchte mein Abo für die Zeitung kündigen. Ich ziehe am 30. April nach Spanien. Bitte schicken Sie mir ab Mai keine Zeitung mehr. Meine Kundennummer ist 44521.\nMit freundlichen Grüßen\nBernd Hofer",
+     "items": [
+      {
+       "p": "Katja war am Wochenende bei Oma und Opa.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Les da las gracias."
+      },
+      {
+       "p": "Die Kinder haben Pferde gesehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hablaron de los caballos."
+      },
+      {
+       "p": "Katja hat ihre Sonnenbrille im Auto vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el baño de los abuelos."
+      },
+      {
+       "p": "Herr Hofer möchte keine Zeitung mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cancela la suscripción."
+      },
+      {
+       "p": "Herr Hofer zieht im Mai nach Spanien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El 30 de abril."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihren Geburtstag im Bowling feiern.",
+       "o": [
+        "Bowling-Center · Kindergeburtstage und Feiern",
+        "Sportladen · Bowlingschuhe"
+       ],
+       "c": 0,
+       "exp": "Celebración."
+      },
+      {
+       "p": "Sie möchten Ihre Wohnung vermieten.",
+       "o": [
+        "baumarkt.de · Werkzeug",
+        "immo-mieten.de · Wohnungen inserieren"
+       ],
+       "c": 1,
+       "exp": "Anunciar."
+      },
+      {
+       "p": "Sie möchten einen Yoga-Kurs am Morgen.",
+       "o": [
+        "Yoga Studio Om · Mo–Fr 7 Uhr",
+        "Yoga Studio Om · Mo–Fr 19 Uhr"
+       ],
+       "c": 0,
+       "exp": "Por la mañana."
+      },
+      {
+       "p": "Sie suchen Pflanzen für Ihren Balkon.",
+       "o": [
+        "Obstladen Grün · Äpfel und Birnen",
+        "Gartencenter Grün · Balkonblumen"
+       ],
+       "c": 1,
+       "exp": "Plantas."
+      },
+      {
+       "p": "Sie möchten einen Termin beim Friseur online buchen.",
+       "o": [
+        "friseur-job.de · Stellenangebote",
+        "friseur-termin.de · Termine online"
+       ],
+       "c": 1,
+       "exp": "Cita."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Krankenhaus:\n«Notaufnahme rechts.»\n\nDie Notaufnahme ist links.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A la derecha."
+      },
+      {
+       "p": "Im Bus:\n«Hunde brauchen eine Fahrkarte.»\n\nFür Ihren Hund müssen Sie bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Billete para el perro."
+      },
+      {
+       "p": "Im Laden:\n«Wir sind gleich zurück – 15 Minuten.»\n\nDer Laden ist heute geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo 15 minutos."
+      },
+      {
+       "p": "Am Bahnsteig:\n«Bitte hinter der weißen Linie warten.»\n\nSie sollen hinter der Linie warten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Detrás de la línea."
+      },
+      {
+       "p": "Im Hotel:\n«Frühstück: Mo–Sa 7–10 Uhr, Sonntag 8–11 Uhr.»\n\nAm Sonntag gibt es länger Frühstück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El domingo hasta las 11; los demás días, hasta las 10."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a1-lesen-20",
+   "examen": "telc",
+   "nivel": "A1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 20",
+   "minutos": 25,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die zwei Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "texto": "Hallo Sarah,\nich habe gestern meine Prüfung gemacht. Der schriftliche Teil war leicht, aber der mündliche Teil war schwer. Das Ergebnis bekomme ich in drei Wochen. Jetzt habe ich zwei Wochen Ferien. Ich fahre zu meinen Eltern nach Köln.\nViele Grüße\nTim\n\nLiebe Gäste,\nheute Abend gibt es um 20 Uhr ein Konzert im Hotelgarten. Der Eintritt ist für Hotelgäste frei. Getränke können Sie an der Bar kaufen. Bei Regen ist das Konzert im Saal im Erdgeschoss.\nIhr Hotel am Park",
+     "items": [
+      {
+       "p": "Tims Prüfung war gestern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«gestern»."
+      },
+      {
+       "p": "Der mündliche Teil war leicht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El oral fue difícil."
+      },
+      {
+       "p": "Tim bekommt das Ergebnis in zwei Wochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En tres semanas."
+      },
+      {
+       "p": "Das Konzert ist im Hotelgarten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Si no llueve."
+      },
+      {
+       "p": "Hotelgäste müssen für das Konzert bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gratis."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Aufgaben und die Texte. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Katze für zwei Wochen abgeben.",
+       "o": [
+        "Katzenpension · Urlaub für Ihre Katze",
+        "Zoohandlung · Katzenfutter"
+       ],
+       "c": 0,
+       "exp": "Residencia."
+      },
+      {
+       "p": "Sie möchten in der Mittagspause schnell etwas essen.",
+       "o": [
+        "Restaurant Gourmet · Menü ab 19 Uhr",
+        "Imbiss Schnell · Suppen und Sandwiches 11–15 Uhr"
+       ],
+       "c": 1,
+       "exp": "Rápido al mediodía."
+      },
+      {
+       "p": "Sie möchten Ihre Fotos drucken lassen.",
+       "o": [
+        "Fotoservice · Fotos in 1 Stunde",
+        "Fotokurs · Fotografieren lernen"
+       ],
+       "c": 0,
+       "exp": "Imprimir."
+      },
+      {
+       "p": "Sie möchten für Ihre Mutter einen Pflegedienst.",
+       "o": [
+        "Pflegedienst Hand · Hilfe zu Hause",
+        "Pflegeschule · Ausbildung"
+       ],
+       "c": 0,
+       "exp": "Servicio de cuidados."
+      },
+      {
+       "p": "Sie möchten Schlittschuh laufen.",
+       "o": [
+        "Eisstadion · Publikumslauf Sa und So",
+        "Eiscafé · Eis und Kuchen"
+       ],
+       "c": 0,
+       "exp": "Patinar."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Texte. Kreuzen Sie an: Richtig oder Falsch?",
+     "items": [
+      {
+       "p": "Im Supermarkt:\n«Leergut-Automat rechts hinten.»\n\nDie Flaschen können Sie hinten rechts abgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Máquina de envases."
+      },
+      {
+       "p": "Am Eingang vom Club:\n«Eintritt ab 18 Jahren.»\n\nEin Junge mit 16 Jahren darf hinein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Desde 18."
+      },
+      {
+       "p": "In der Kantine:\n«Heute vegetarisch: Gemüsesuppe.»\n\nHeute gibt es ein Essen ohne Fleisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vegetariano."
+      },
+      {
+       "p": "An der Bushaltestelle:\n«Nachtbus N4: Abfahrt 0.30 Uhr.»\n\nIn der Nacht fährt ein Bus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Autobús nocturno."
+      },
+      {
+       "p": "Im Hotel:\n«Zimmerreinigung nur auf Wunsch.»\n\nDas Zimmer wird jeden Tag automatisch geputzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo si se pide."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
