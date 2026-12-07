@@ -21754,6 +21754,3920 @@
      ]
     }
    ]
+  },
+  {
+   "id": "telc-a2-lesen-2",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 2",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Kaufhaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "KAUFHAUS WALDHEIM\n\nUntergeschoss: Lebensmittel · Feinkost · Getränke · Haushaltswaren\nErdgeschoss: Kosmetik · Lederwaren · Uhren · Kundenservice · Reisebüro\n1. Stock: Damenmode · Dessous · Hüte und Schals\n2. Stock: Herrenmode · Sportartikel · Fahrräder · Camping\n3. Stock: Kinderwelt (Mode, Spielwaren) · Schreibwaren · Bücher\n4. Stock: Möbel · Lampen · Teppiche · Restaurant mit Terrasse",
+     "items": [
+      {
+       "p": "Sie möchten einen Schlafsack für den Urlaub kaufen.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Camping, 2.º piso."
+      },
+      {
+       "p": "Sie suchen ein Buch für Ihren Sohn.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Libros, 3.º piso."
+      },
+      {
+       "p": "Sie möchten eine Flugreise buchen.",
+       "o": [
+        "Erdgeschoss",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Reisebüro, planta baja."
+      },
+      {
+       "p": "Sie brauchen einen neuen Kochtopf.",
+       "o": [
+        "Erdgeschoss",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Haushaltswaren, sótano."
+      },
+      {
+       "p": "Sie möchten nach dem Einkaufen draußen etwas essen.",
+       "o": [
+        "3. Stock",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Restaurante con terraza, 4.º piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Rocksänger heiratet heimlich\n\nDer Sänger Max Lorenz (38), bekannt als Frontmann der Band „Nachtschicht“, hat am vergangenen Samstag seine langjährige Freundin Sara Kling geheiratet. Die beiden kennen sich schon seit der Schulzeit in Rostock.\n\nDie Hochzeit war ein Geheimnis: Nur 30 Gäste, vor allem Familie und enge Freunde, wussten davon. Gefeiert wurde nicht in einem teuren Hotel, sondern auf dem Bauernhof von Saras Eltern an der Ostsee. Fotografen waren nicht eingeladen.\n\nErst am Montag hat Lorenz ein Foto im Internet gezeigt: Das Paar steht barfuß am Strand. „Wir wollten einen Tag nur für uns“, schreibt er dazu. Seine Fans gratulierten sofort – in wenigen Stunden bekam das Foto über 200 000 Likes.\n\nEine Hochzeitsreise gibt es vorerst nicht. Die Band beginnt nächste Woche ihre große Tour durch Deutschland und Österreich. Sara Kling, die als Kinderärztin arbeitet, wird ihren Mann aber bei einigen Konzerten begleiten. Im Winter wollen die beiden dann zwei Monate nach Neuseeland fahren.",
+     "items": [
+      {
+       "p": "Max Lorenz und Sara Kling kennen sich schon lange.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desde el colegio."
+      },
+      {
+       "p": "Die Hochzeit war in einem Hotel an der Ostsee.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En la granja de los padres de Sara."
+      },
+      {
+       "p": "Lorenz hat am Samstag ein Foto im Internet gezeigt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El lunes."
+      },
+      {
+       "p": "Das Paar macht gleich nach der Hochzeit eine Reise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Primero la gira; el viaje, en invierno."
+      },
+      {
+       "p": "Sara Kling fährt zu manchen Konzerten mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«bei einigen Konzerten begleiten»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Sprachschule Babel: Spanisch-Intensivkurs in Málaga, 2 Wochen, mit Unterkunft in Gastfamilie.\nb  Reisebüro Fernweh: Last-Minute-Flüge in die Türkei ab 99 €.\nc  Hotel Alpenrose: Wanderwochen im Juli, mit Bergführer. Halbpension.\nd  Studentenjobs.de: Babysitter für Familie in Barcelona gesucht, Juli–August, Spanischkenntnisse nötig.\ne  Busreisen König: Tagesfahrt nach Prag am 12. Mai, 39 € inkl. Stadtführung.\nf  Englisch für den Beruf: Abendkurs an der VHS, montags, 12 Termine.\ng  Jugendherberge Meer: Familienzimmer auf Sylt, noch frei im August.\nh  Gästeführer gesucht! Für Stadtführungen auf Englisch, auch am Wochenende.",
+     "items": [
+      {
+       "p": "Sie möchten im Sommer mit Ihren Kindern an die Nordsee.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Habitación familiar en Sylt en agosto."
+      },
+      {
+       "p": "Sie möchten im Urlaub Spanisch lernen und bei einer Familie wohnen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Curso intensivo con familia de acogida."
+      },
+      {
+       "p": "Sie sprechen gut Englisch und suchen einen Nebenjob in Ihrer Stadt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Guía turístico en inglés."
+      },
+      {
+       "p": "Sie möchten an einem Tag eine andere Stadt besuchen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Excursión de un día a Praga."
+      },
+      {
+       "p": "Sie möchten einen Kochkurs in Italien machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Ningún anuncio. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-3",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 3",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Bahnhof. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "HAUPTBAHNHOF · INFORMATION\n\nUntergeschoss: S-Bahn · U-Bahn · Gepäckschließfächer · Toiletten\nErdgeschoss: Reisezentrum · Fundbüro · Bäckerei · Blumen · Zeitschriften\n1. Stock: Gleise 1–14 · Wartesaal · DB Lounge\n2. Stock: Restaurants · Apotheke · Friseur · Polizei",
+     "items": [
+      {
+       "p": "Sie haben im Zug Ihre Jacke vergessen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Fundbüro, planta baja."
+      },
+      {
+       "p": "Sie möchten Ihren Rucksack für ein paar Stunden einschließen.",
+       "o": [
+        "Untergeschoss",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Schließfächer, sótano."
+      },
+      {
+       "p": "Sie brauchen Medikamente gegen Halsschmerzen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Farmacia, 2.º piso."
+      },
+      {
+       "p": "Ihr Zug fährt von Gleis 9.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Vías 1–14, 1.er piso."
+      },
+      {
+       "p": "Man hat Ihr Handy gestohlen.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Policía, 2.º piso. La planta baja es la trampa de objetos perdidos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Schüler bauen Bänke für ihre Stadt\n\nIn Hameln gibt es seit diesem Sommer 20 neue Bänke – gebaut von Jugendlichen. Die Schüler der Klasse 9b der Gesamtschule haben ein halbes Jahr lang im Werkunterricht gearbeitet. Das Holz hat ein Sägewerk aus der Region geschenkt, die Schrauben und die Farbe hat die Stadt bezahlt.\n\nDie Idee kam von einer Schülerin. „Meine Oma geht gern spazieren, aber sie muss sich oft ausruhen. Am Weserufer gab es fast keine Bänke“, erzählt Melina (15). Die Klasse hat dann Senioren gefragt, wo sie sich Bänke wünschen.\n\nJede Bank hat ein kleines Schild mit dem Namen des Schülers, der sie gebaut hat. Bürgermeister Wolf ist begeistert: „Die Jugendlichen haben gezeigt, dass sie Verantwortung übernehmen.“ Nächstes Jahr soll die neue Klasse 9 Tische für den Spielplatz am Bürgergarten bauen.",
+     "items": [
+      {
+       "p": "Die Bänke haben Jugendliche gebaut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Alumnos de 9.º."
+      },
+      {
+       "p": "Das Holz hat die Stadt bezahlt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo regaló un aserradero; la ciudad pagó tornillos y pintura."
+      },
+      {
+       "p": "Melinas Großmutter hatte die Idee.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La idea fue de Melina, pensando en su abuela."
+      },
+      {
+       "p": "Die Schüler haben ältere Menschen um ihre Meinung gebeten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Preguntaron a mayores dónde querían bancos."
+      },
+      {
+       "p": "Nächstes Jahr bauen die Schüler weitere Bänke.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mesas para el parque infantil."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Computerhilfe für Senioren: Wir kommen zu Ihnen nach Hause. Tel. 0511 23 45 67.\nb  Tanzkurs „Salsa für Singles“ – jeden Freitag, 20 Uhr, keine Partner nötig.\nc  Verkaufe Kinderwagen, wenig benutzt, 80 €. Abholung in Lindenau.\nd  Suche Nachmieter für 2-Zimmer-Wohnung mit Balkon, ab 1. Juni, 540 € kalt.\ne  Biete Nachhilfe in Deutsch und Englisch für Schüler der Klassen 5–10.\nf  Gartenhilfe gesucht: Rasen mähen und Hecke schneiden, 2× im Monat.\ng  Fahrgemeinschaft nach Hannover: Mo–Fr, Abfahrt 7 Uhr ab Marktplatz.\nh  Second-Hand-Laden „Kleiderbügel“: Damen- und Herrenmode, Di–Sa 10–18 Uhr.",
+     "items": [
+      {
+       "p": "Sie fahren jeden Tag zur Arbeit nach Hannover und möchten nicht allein im Auto sitzen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Coche compartido."
+      },
+      {
+       "p": "Sie suchen eine Wohnung mit Balkon.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Piso de 2 habitaciones con balcón."
+      },
+      {
+       "p": "Ihr Großvater weiß nicht, wie man E-Mails schreibt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Ayuda informática para mayores, a domicilio."
+      },
+      {
+       "p": "Sie möchten tanzen lernen, haben aber keinen Partner.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Salsa sin pareja."
+      },
+      {
+       "p": "Sie suchen gebrauchte Möbel für Ihre Wohnung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "La h vende ropa, no muebles. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-4",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 4",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Ärztehaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "ÄRZTEHAUS AM PARK\n\nErdgeschoss: Apotheke · Sanitätshaus · Anmeldung Labor\n1. Stock: Dr. Stein, Hausarzt · Dr. Ruiz, Frauenärztin\n2. Stock: Dr. Klein, Kinderarzt · Logopädie (Sprachtherapie)\n3. Stock: Dr. Hartmann, Zahnarzt · Dr. Weber, Hautarzt\n4. Stock: Physiotherapie · Massage · Rückenschule",
+     "items": [
+      {
+       "p": "Ihr Sohn (4) spricht noch nicht richtig. Der Arzt hat ihm eine Therapie verschrieben.",
+       "o": [
+        "2. Stock",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Logopädie, 2.º piso."
+      },
+      {
+       "p": "Sie haben einen roten Ausschlag am Arm.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Dermatólogo, 3.º."
+      },
+      {
+       "p": "Sie möchten Ihr Blut untersuchen lassen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Labor, planta baja."
+      },
+      {
+       "p": "Sie haben Probleme mit dem Rücken und möchten einen Kurs machen.",
+       "o": [
+        "3. Stock",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Rückenschule, 4.º."
+      },
+      {
+       "p": "Sie sind schwanger und haben einen Termin zur Kontrolle.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Ginecóloga, 1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Die Stadt verschenkt Bäume\n\nWer in Münster einen Garten hat, kann jetzt kostenlos einen Baum bekommen. Die Stadt verschenkt im Herbst 500 junge Obstbäume: Äpfel, Birnen und Kirschen. Damit will sie etwas für das Klima und für die Bienen tun.\n\nInteressierte müssen sich bis zum 15. Oktober im Internet anmelden. Jeder Haushalt bekommt höchstens zwei Bäume. Abholen kann man sie am 2. November auf dem Hof der Stadtgärtnerei. Wer kein Auto hat, kann sich die Bäume auch bringen lassen – das kostet dann aber 10 Euro.\n\nSchon im letzten Jahr gab es die Aktion, damals mit 300 Bäumen. Nach zwei Tagen waren alle weg. „Das Interesse war riesig“, sagt Gärtnerin Petra Lohmann. Deshalb gibt es dieses Jahr mehr. Mitarbeiter der Stadtgärtnerei erklären bei der Abholung auch, wie man den Baum richtig pflanzt.",
+     "items": [
+      {
+       "p": "Die Bäume kosten nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gratis."
+      },
+      {
+       "p": "Man kann so viele Bäume bekommen, wie man möchte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Máximo dos por hogar."
+      },
+      {
+       "p": "Wer die Bäume nach Hause bringen lässt, muss bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "10 €."
+      },
+      {
+       "p": "Letztes Jahr hat die Stadt mehr Bäume verschenkt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fueron 300; este año 500."
+      },
+      {
+       "p": "Bei der Abholung bekommt man Tipps zum Pflanzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Explican cómo plantarlo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Fitnessstudio Aktiv: Probetraining gratis, geöffnet täglich 6–23 Uhr.\nb  Musikschule: Klavierunterricht für Kinder ab 6 und Erwachsene.\nc  Kinderflohmarkt in der Grundschule, Sa 10–13 Uhr: Spielzeug, Kleidung, Bücher.\nd  Reparaturservice für Waschmaschinen und Geschirrspüler – auch am Wochenende.\ne  Restaurant Olivo sucht Koch/Köchin in Vollzeit.\nf  Yoga für Schwangere, Di 18 Uhr, Hebammenpraxis Mondschein.\ng  Mitfahrgelegenheit Berlin–München, Freitag, noch 2 Plätze frei.\nh  Deutschkurs B1 am Wochenende, Sprachschule Wortschatz, Start 3. März.",
+     "items": [
+      {
+       "p": "Ihre Spülmaschine ist am Samstag kaputtgegangen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Reparación también en fin de semana."
+      },
+      {
+       "p": "Sie arbeiten unter der Woche und möchten Ihr Deutsch verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Curso B1 el fin de semana."
+      },
+      {
+       "p": "Sie möchten für Ihre Kinder billig Spielsachen kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Mercadillo infantil."
+      },
+      {
+       "p": "Sie möchten am Freitag nach München fahren, haben aber kein Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Compartir coche Berlín–Múnich."
+      },
+      {
+       "p": "Sie möchten Gitarre spielen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "La b solo enseña piano. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-5",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 5",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Rathaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "RATHAUS · WEGWEISER\n\nErdgeschoss: Bürgerbüro (Pass, Personalausweis, Anmeldung) · Information\n1. Stock: Standesamt (Heirat, Geburt) · Kasse\n2. Stock: Ausländerbehörde · Sozialamt · Wohngeld\n3. Stock: Bauamt · Ordnungsamt (Parkausweise, Gewerbe)",
+     "items": [
+      {
+       "p": "Sie möchten ein eigenes kleines Geschäft eröffnen und müssen es anmelden.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Gewerbe, Ordnungsamt, 3.º."
+      },
+      {
+       "p": "Ihr Personalausweis ist nicht mehr gültig.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Bürgerbüro, planta baja."
+      },
+      {
+       "p": "Sie haben wenig Geld und brauchen Hilfe für die Miete.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Wohngeld, 2.º."
+      },
+      {
+       "p": "Sie möchten im Sommer heiraten.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Standesamt, 1.er piso."
+      },
+      {
+       "p": "Sie brauchen einen Parkausweis für Ihre Straße.",
+       "o": [
+        "3. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Ordnungsamt, 3.º."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Busfahrer rettet Katze\n\nEine ungewöhnliche Pause hat ein Busfahrer in Augsburg am Dienstag gemacht. Kurz vor der Haltestelle „Stadtpark“ sah Robert Kaiser (52) eine kleine Katze mitten auf der Straße sitzen. Er hielt den Bus an, stieg aus und trug das Tier vorsichtig zum Straßenrand.\n\nDie Fahrgäste haben applaudiert. „Niemand hat sich über die zwei Minuten Verspätung beschwert“, erzählt Kaiser. Ein Fahrgast hat die Szene mit dem Handy gefilmt. Das Video ist jetzt im Internet sehr beliebt.\n\nDie Katze hatte kein Halsband. Kaiser hat sie nach Feierabend zum Tierheim gebracht. Dort hat man festgestellt, dass sie gesund ist. Die Besitzerin hat sich inzwischen gemeldet: Die Katze war seit drei Tagen verschwunden. Als Dankeschön hat sie dem Busfahrer einen Kuchen gebacken.",
+     "items": [
+      {
+       "p": "Der Busfahrer hat die Katze an der Haltestelle gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Poco antes de la parada, en medio de la calle."
+      },
+      {
+       "p": "Die Fahrgäste haben sich über die Pause geärgert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Aplaudieron; nadie se quejó."
+      },
+      {
+       "p": "Ein Fahrgast hat ein Video gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con el móvil."
+      },
+      {
+       "p": "Kaiser hat die Katze sofort zum Tierheim gebracht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Después del trabajo."
+      },
+      {
+       "p": "Die Katze hat jetzt wieder ihre Besitzerin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La dueña se ha presentado."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Babysitterin (19) mit Erfahrung hat abends und am Wochenende Zeit.\nb  Hausaufgabenhilfe für Grundschüler, Mo–Do 14–16 Uhr, Gemeindezentrum.\nc  Volkshochschule: Nähkurs für Anfänger, 5 Abende.\nd  Kochkurs „Schnelle Küche“ – gesund kochen in 30 Minuten.\ne  Fahrradverleih am Bahnhof: Räder ab 10 € pro Tag.\nf  Biete Wohnung zur Zwischenmiete, Juli–September, möbliert.\ng  Englisch-Konversation mit Native Speaker, kleine Gruppen.\nh  Gartencenter Grünfink: alles für Balkon und Garten, So geschlossen.",
+     "items": [
+      {
+       "p": "Sie möchten am Sonntag Blumen für Ihren Balkon kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "El Gartencenter cierra los domingos. x."
+      },
+      {
+       "p": "Sie arbeiten bis spät und haben wenig Zeit zum Kochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Cocina rápida."
+      },
+      {
+       "p": "Sie möchten am Samstagabend ins Kino und suchen jemanden für Ihre Kinder.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Canguro fines de semana."
+      },
+      {
+       "p": "Sie suchen für den Sommer eine Wohnung mit Möbeln.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Subarriendo amueblado jul–sep."
+      },
+      {
+       "p": "Sie möchten Ihre Englischkenntnisse durch Sprechen verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Conversación en inglés."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-6",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 6",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Möbelhaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "MÖBELHAUS HEIMWERT\n\nUntergeschoss: Abholung · Lager · Kasse für große Möbel\nErdgeschoss: Küchenzubehör · Geschirr · Dekoration · Restaurant\n1. Stock: Wohnzimmer · Sofas · Regale · Teppiche\n2. Stock: Schlafzimmer · Matratzen · Kinderzimmer\n3. Stock: Büromöbel · Badmöbel · Gartenmöbel",
+     "items": [
+      {
+       "p": "Sie arbeiten zu Hause und brauchen einen neuen Schreibtisch.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Büromöbel, 3.º."
+      },
+      {
+       "p": "Sie wollen ein Bett für Ihr Baby.",
+       "o": [
+        "2. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kinderzimmer, 2.º."
+      },
+      {
+       "p": "Sie haben einen Schrank gekauft und möchten ihn mitnehmen.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Abholung, sótano."
+      },
+      {
+       "p": "Sie suchen schöne Gläser für Wein.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Geschirr, planta baja."
+      },
+      {
+       "p": "Sie möchten einen Teppich für Ihr Wohnzimmer.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Teppiche, 1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Ein Museum zum Anfassen\n\nIn den meisten Museen heißt es: „Bitte nicht berühren!“ Im neuen Technikmuseum in Kassel ist das anders. Hier dürfen die Besucher fast alles ausprobieren: Sie können in einem alten Auto sitzen, eine Dampfmaschine starten oder mit einem Roboter Fußball spielen.\n\nDas Museum hat im März eröffnet und hatte schon 40 000 Besucher. Besonders beliebt ist es bei Familien. Für Kinder unter zwölf Jahren ist der Eintritt frei, Erwachsene zahlen 9 Euro.\n\nAm Wochenende ist es oft sehr voll. Die Museumsleitung empfiehlt deshalb, die Karten vorher im Internet zu kaufen. Wer am Dienstag kommt, hat meistens mehr Ruhe – und bezahlt nur die Hälfte. Montags ist das Museum geschlossen.",
+     "items": [
+      {
+       "p": "Im Technikmuseum darf man die Ausstellungsstücke benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se puede probar casi todo."
+      },
+      {
+       "p": "Das Museum gibt es schon viele Jahre.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abrió en marzo."
+      },
+      {
+       "p": "Kinder bis zwölf Jahre bezahlen keinen Eintritt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gratis para menores de 12."
+      },
+      {
+       "p": "Am Wochenende ist das Museum weniger voll.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Muy lleno."
+      },
+      {
+       "p": "Am Dienstag ist der Eintritt billiger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mitad de precio."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Hundesitter gesucht: für zwei Wochen im August, bei uns zu Hause.\nb  Nachbarschaftshilfe: Wir gehen für ältere Menschen einkaufen.\nc  Computerkurs für Anfänger, Seniorenzentrum, Do 10 Uhr.\nd  Verkaufe Fernseher, 2 Jahre alt, 150 €.\ne  Kleiner Chor sucht Sängerinnen und Sänger, Proben Mi 19 Uhr.\nf  Umzugshilfe gesucht! Samstag, 8 Uhr, 50 € Bezahlung.\ng  Fahrschule Tempo: Führerscheinkurse auch in den Ferien.\nh  Tausche Kinderkleidung Größe 98 gegen Größe 110.",
+     "items": [
+      {
+       "p": "Ihre Mutter (80) kann nicht mehr schwer tragen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Hacen la compra para mayores."
+      },
+      {
+       "p": "Sie singen gern und haben mittwochs abends Zeit.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Coro, miércoles 19 h."
+      },
+      {
+       "p": "Sie möchten am Samstag etwas Geld verdienen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Ayuda en mudanza, 50 €."
+      },
+      {
+       "p": "Ihre Tochter ist gewachsen und braucht größere Sachen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Intercambio de ropa infantil."
+      },
+      {
+       "p": "Sie suchen einen gebrauchten Laptop.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Solo hay un televisor. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-7",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 7",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel in der Universität. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "UNIVERSITÄT · HAUPTGEBÄUDE\n\nErdgeschoss: Studierendensekretariat (Einschreibung) · Mensa · Buchhandlung\n1. Stock: Bibliothek · Computerräume · Kopierzentrum\n2. Stock: International Office · Studienberatung · Sprachenzentrum\n3. Stock: Hörsäle 301–315 · Prüfungsamt",
+     "items": [
+      {
+       "p": "Sie möchten sich für das Studium einschreiben.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sekretariat, planta baja."
+      },
+      {
+       "p": "Sie wollen einen Spanischkurs an der Uni machen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Sprachenzentrum, 2.º."
+      },
+      {
+       "p": "Ihre Vorlesung ist im Hörsaal 309.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "3.er piso."
+      },
+      {
+       "p": "Sie müssen Ihre Abschlussarbeit drucken lassen.",
+       "o": [
+        "Erdgeschoss",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Kopierzentrum, 1.er piso."
+      },
+      {
+       "p": "Sie möchten zu Mittag essen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Mensa, planta baja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Schwimmbad bleibt länger geschlossen\n\nSchlechte Nachrichten für alle Schwimmer in Neustadt: Das Hallenbad an der Parkstraße öffnet nicht wie geplant im Januar, sondern frühestens im Mai. Bei der Renovierung haben Arbeiter Probleme mit dem Dach gefunden, die erst repariert werden müssen.\n\nDas Bad ist schon seit einem Jahr geschlossen. Besonders für die Schulen ist das ein Problem: Viele Kinder können nicht mehr am Schwimmunterricht teilnehmen. Die Stadt hat deshalb einen Bus organisiert, der Schulklassen zweimal pro Woche ins Nachbardorf Waldau fährt. Dort gibt es ein kleines Bad.\n\nDie Renovierung wird außerdem teurer: Statt vier Millionen kostet sie jetzt fünf Millionen Euro. Dafür bekommt das neue Bad eine Sauna und ein Becken für Babys.",
+     "items": [
+      {
+       "p": "Das Hallenbad öffnet im Januar wieder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Como pronto en mayo."
+      },
+      {
+       "p": "Das Dach muss repariert werden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se encontraron problemas en el tejado."
+      },
+      {
+       "p": "Schulklassen fahren mit dem Bus in ein anderes Schwimmbad.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A Waldau, dos veces por semana."
+      },
+      {
+       "p": "Die Renovierung kostet weniger als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cinco millones en vez de cuatro."
+      },
+      {
+       "p": "Im neuen Bad gibt es auch ein Becken für ganz kleine Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Piscina para bebés."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  WG-Zimmer frei, 12 m², 330 €, Nähe Uni, ab sofort.\nb  Gitarrenunterricht online, auch für Anfänger, 20 € pro Stunde.\nc  Café Lese: Bücher tauschen und Kaffee trinken, jeden Sonntag.\nd  Fotograf macht Bewerbungsfotos, Termin in 24 Stunden.\ne  Studentin bietet Hilfe beim Umzug, mit eigenem Transporter.\nf  Laufgruppe für Anfänger, Treffpunkt Stadtpark, Sa 9 Uhr.\ng  Nachhilfe Physik und Chemie, Oberstufe.\nh  Fahrrad-Werkstatt: Reparaturen sofort, Mo–Fr.",
+     "items": [
+      {
+       "p": "Sie brauchen ein Foto für Ihre Bewerbung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Fotos para solicitudes."
+      },
+      {
+       "p": "Sie suchen ein günstiges Zimmer, nicht weit von der Uni.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Habitación en piso compartido."
+      },
+      {
+       "p": "Sie möchten mit anderen Leuten joggen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Grupo de correr."
+      },
+      {
+       "p": "Sie haben viele Bücher, die Sie nicht mehr lesen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Intercambio de libros."
+      },
+      {
+       "p": "Ihr Motorroller ist kaputt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "El taller es de bicis. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-8",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 8",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Sportzentrum. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "SPORTZENTRUM WEST\n\nUntergeschoss: Schwimmbad · Sauna · Umkleiden\nErdgeschoss: Anmeldung · Sportshop · Café\n1. Stock: Fitnessraum · Spinning · Physiotherapie\n2. Stock: Halle (Basketball, Badminton) · Kinderturnen\n3. Stock: Kursräume (Yoga, Pilates, Tanz) · Kletterwand",
+     "items": [
+      {
+       "p": "Ihre Tochter (5) soll in einer Gruppe turnen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kinderturnen, 2.º."
+      },
+      {
+       "p": "Sie möchten nach dem Training in die Sauna.",
+       "o": [
+        "Untergeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sauna, sótano."
+      },
+      {
+       "p": "Sie möchten klettern.",
+       "o": [
+        "2. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Kletterwand, 3.er piso."
+      },
+      {
+       "p": "Sie brauchen neue Tennisschuhe.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sportshop, planta baja."
+      },
+      {
+       "p": "Ihr Arzt hat Ihnen Krankengymnastik verschrieben.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Physiotherapie, 1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Oma und Opa als Lesepaten\n\nIn der Grundschule am Lindenplatz in Erfurt kommen jeden Mittwoch sechs Rentner in die Klassen. Sie sind Lesepaten: Sie lesen mit Kindern, die beim Lesen noch Probleme haben. Jeder Pate betreut zwei oder drei Kinder, immer in einem kleinen Raum neben der Bibliothek.\n\n„Viele Kinder lesen zu Hause kaum“, sagt Lehrerin Sabine Groß. „In der Klasse mit 26 Schülern habe ich keine Zeit, mit jedem allein zu üben.“ Die Paten bekommen kein Geld. Sie machen das gern, sagt Günter Hahn (71): „Wenn ein Kind zum ersten Mal ein ganzes Buch allein liest, ist das ein tolles Gefühl.“\n\nDie Schule sucht noch mehr Paten, besonders Männer. Wer mitmachen möchte, braucht keine Ausbildung als Lehrer, muss aber ein polizeiliches Führungszeugnis zeigen.",
+     "items": [
+      {
+       "p": "Die Lesepaten kommen einmal pro Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los miércoles."
+      },
+      {
+       "p": "Die Paten lesen mit der ganzen Klasse.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con dos o tres niños."
+      },
+      {
+       "p": "Die Lehrerin hat nicht genug Zeit für jedes Kind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "26 alumnos."
+      },
+      {
+       "p": "Die Paten bekommen eine kleine Bezahlung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No cobran."
+      },
+      {
+       "p": "Neue Paten müssen Lehrer gewesen sein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hace falta formación de maestro."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Tierheim sucht Helfer zum Hundeausführen, am Wochenende.\nb  Reitschule Sonnenhof: Reitstunden für Kinder ab 7 Jahren.\nc  Zoo-Führung für Kinder: „Nachts im Zoo“, Freitag 19 Uhr.\nd  Biete Katzensitting, wenn Sie im Urlaub sind.\ne  Hundesalon Fifi: Waschen und Schneiden.\nf  Aquarium mit Fischen zu verschenken.\ng  Tierarzt Dr. Moos: Notdienst rund um die Uhr.\nh  Hundeschule: Welpenkurs, Start nächsten Montag.",
+     "items": [
+      {
+       "p": "Ihr Hund ist nachts krank geworden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Urgencias 24 h."
+      },
+      {
+       "p": "Ihr Sohn (8) möchte reiten lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Clases desde los 7."
+      },
+      {
+       "p": "Sie haben keine Haustiere, möchten aber am Samstag mit Hunden spazieren gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Voluntariado en el refugio."
+      },
+      {
+       "p": "Sie fahren in Urlaub und Ihre Katze bleibt zu Hause.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Cuidado de gatos."
+      },
+      {
+       "p": "Sie möchten einen Vogel kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Nadie vende pájaros. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-9",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 9",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Einkaufszentrum. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "EINKAUFSZENTRUM NORDSTERN\n\nUntergeschoss: Supermarkt · Drogerie · Parkhaus\nErdgeschoss: Bank · Post · Reinigung · Schuhreparatur · Café\n1. Stock: Mode · Sportgeschäft · Spielwaren\n2. Stock: Elektronik · Handyshop · Fotostudio · Restaurants",
+     "items": [
+      {
+       "p": "Sie möchten Ihren Anzug reinigen lassen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Reinigung, planta baja."
+      },
+      {
+       "p": "Sie brauchen Shampoo und Zahnpasta.",
+       "o": [
+        "Erdgeschoss",
+        "Untergeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Drogerie, sótano."
+      },
+      {
+       "p": "Sie suchen ein Geschenk für Ihren Neffen (6).",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Spielwaren, 1.er piso."
+      },
+      {
+       "p": "Ihr Handy-Vertrag ist zu teuer. Sie möchten einen neuen.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Handyshop, 2.º."
+      },
+      {
+       "p": "Sie müssen Geld auf ein Konto einzahlen.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Bank, planta baja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Ein Bäcker gegen das Wegwerfen\n\nJeden Abend um 18 Uhr ist in der Bäckerei Hof in Bremen viel los. Dann verkauft Bäckermeister Jens Hof alles, was vom Tag übrig ist, für die Hälfte des Preises. Was dann noch bleibt, holt eine Gruppe von Freiwilligen ab und bringt es zur Tafel, wo arme Menschen kostenlos Lebensmittel bekommen.\n\n„Früher haben wir jeden Tag fast 20 Kilo Brot weggeworfen“, erzählt Hof. „Das konnte ich nicht mehr sehen.“ Heute sind es weniger als zwei Kilo. Außerdem backt er jetzt am Nachmittag weniger, auch wenn die Regale dann manchmal leer sind.\n\nNicht alle Kunden finden das gut. Einige haben sich beschwert, weil es um 17 Uhr ihr Lieblingsbrot nicht mehr gibt. Hof bietet deshalb an, Brot vorher telefonisch zu bestellen.",
+     "items": [
+      {
+       "p": "Am Abend kostet das Brot in der Bäckerei weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mitad de precio."
+      },
+      {
+       "p": "Die Freiwilligen verkaufen das Brot weiter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo llevan a la Tafel, gratis."
+      },
+      {
+       "p": "Heute wirft die Bäckerei mehr Brot weg als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Menos de 2 kg en vez de 20."
+      },
+      {
+       "p": "Am Nachmittag ist manchmal nicht mehr jedes Brot da.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Las estanterías a veces vacías."
+      },
+      {
+       "p": "Man kann Brot reservieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por teléfono."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Elektriker Strom: Installationen und Reparaturen, auch Notdienst.\nb  Malerin streicht Wohnungen günstig, freie Termine ab Mai.\nc  Klavier zu verkaufen, 30 Jahre alt, guter Zustand.\nd  Fensterputzer: Wir machen Ihre Fenster wieder sauber.\ne  Gartenzwerge, Blumentöpfe und mehr – Flohmarkt Sa im Hof.\nf  Teppichreinigung: Abholung und Lieferung kostenlos.\ng  Schreiner baut Möbel nach Maß.\nh  Kleine Wohnung für Wochenendpendler gesucht.",
+     "items": [
+      {
+       "p": "In Ihrer Küche funktioniert das Licht nicht mehr.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Electricista."
+      },
+      {
+       "p": "Sie möchten ein Regal genau für Ihre Wand.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Muebles a medida."
+      },
+      {
+       "p": "Ihr Teppich ist schmutzig, Sie haben aber kein Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Recogen y entregan gratis."
+      },
+      {
+       "p": "Sie möchten Ihre Wohnung im Juni neu streichen lassen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Pintora, libre desde mayo."
+      },
+      {
+       "p": "Sie möchten Klavier spielen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "La c vende un piano, no da clases. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-10",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 10",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Hotel. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "HOTEL SEEBLICK\n\nUntergeschoss: Wellness · Schwimmbad · Fitnessraum\nErdgeschoss: Rezeption · Lobby-Bar · Fahrradverleih · Gepäckraum\n1. Stock: Restaurant · Frühstücksraum · Kinderspielzimmer\n2.–4. Stock: Zimmer\n5. Stock: Dachterrasse · Konferenzräume",
+     "items": [
+      {
+       "p": "Sie möchten frühstücken.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Frühstücksraum, 1.er piso."
+      },
+      {
+       "p": "Sie möchten ein Fahrrad leihen.",
+       "o": [
+        "Erdgeschoss",
+        "Untergeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Planta baja."
+      },
+      {
+       "p": "Sie haben ein Meeting mit Kollegen.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Konferenzräume, 5.º."
+      },
+      {
+       "p": "Sie möchten schwimmen.",
+       "o": [
+        "Untergeschoss",
+        "5. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sótano."
+      },
+      {
+       "p": "Ihre Kinder sollen spielen, während Sie essen.",
+       "o": [
+        "1. Stock",
+        "5. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kinderspielzimmer, 1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Junge Firma bringt Essen mit dem Lastenrad\n\nSeit einem Jahr liefert die Firma „Grünkurier“ in Leipzig Essen aus Restaurants nicht mit dem Auto, sondern mit Lastenrädern. Die vier Gründer sind alle unter 30. „Wir wollten zeigen, dass es auch ohne Abgase geht“, sagt Mitgründerin Lisa Brandt.\n\nHeute arbeiten 25 Fahrerinnen und Fahrer für die Firma, die meisten sind Studierende. Sie verdienen mehr als den Mindestlohn und bekommen Regenkleidung von der Firma. Über 40 Restaurants machen schon mit.\n\nProbleme gibt es im Winter: Bei Schnee und Eis ist das Fahren gefährlich. An solchen Tagen liefert „Grünkurier“ nur in der Innenstadt. Im nächsten Jahr möchte die Firma auch in Halle starten.",
+     "items": [
+      {
+       "p": "Die Firma liefert mit dem Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con bicicletas de carga."
+      },
+      {
+       "p": "Die Gründer sind jung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todos menores de 30."
+      },
+      {
+       "p": "Die Fahrer müssen ihre Regenkleidung selbst kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La da la empresa."
+      },
+      {
+       "p": "Bei Schnee liefert die Firma nicht in die ganze Stadt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo al centro."
+      },
+      {
+       "p": "Die Firma arbeitet schon in Halle.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Empezará el año que viene."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Biete Mathe-Nachhilfe für Klasse 7–10, auch online.\nb  Spanischkurs für Reisende: 6 Abende, nur das Wichtigste.\nc  Tagesmutter hat noch 2 Plätze frei für Kinder unter 3.\nd  Suche Tandempartner: Ich spreche Französisch, möchte Deutsch üben.\ne  Malkurs für Kinder ab 8, Samstagvormittag.\nf  Schwimmkurs für Erwachsene, die Angst vor Wasser haben.\ng  Computerkurs: Fotos bearbeiten am PC.\nh  Kochkurs: Indisch für Anfänger, Freitag.",
+     "items": [
+      {
+       "p": "Sie fahren nächsten Monat nach Spanien und möchten ein paar Sätze lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Español para viajeros."
+      },
+      {
+       "p": "Sie möchten Französisch sprechen üben.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Tándem francés-alemán."
+      },
+      {
+       "p": "Ihr Kind ist ein Jahr alt und Sie gehen wieder arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Madre de día para menores de 3."
+      },
+      {
+       "p": "Sie möchten Ihre Urlaubsfotos am Computer schöner machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Edición de fotos."
+      },
+      {
+       "p": "Sie möchten Chinesisch kochen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Solo hay cocina india. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-11",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 11",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel in der Bibliothek. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "STADTBIBLIOTHEK\n\nErdgeschoss: Ausleihe · Rückgabe · Anmeldung · Zeitungen\n1. Stock: Romane · Krimis · Hörbücher\n2. Stock: Kinder- und Jugendbücher · Spiele · Vorlesestunde\n3. Stock: Sachbücher · Lernzentrum · PC-Plätze · Drucker",
+     "items": [
+      {
+       "p": "Sie möchten einen spannenden Krimi lesen.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Krimis, 1.er piso."
+      },
+      {
+       "p": "Sie möchten ein Brettspiel für Ihre Familie ausleihen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Spiele, 2.º piso."
+      },
+      {
+       "p": "Sie möchten Bücher zurückgeben.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Rückgabe, planta baja."
+      },
+      {
+       "p": "Sie brauchen einen Computer mit Internet.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "PC-Plätze, 3.º."
+      },
+      {
+       "p": "Sie möchten ein Buch über Gartenarbeit.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Sachbücher, 3.º."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Rentnerin läuft Marathon\n\nMit 74 Jahren ist Hildegard Brenner aus Köln am Sonntag ihren ersten Marathon gelaufen. Für die 42 Kilometer brauchte sie fünf Stunden und 38 Minuten. Sie war die älteste Frau im Rennen.\n\nMit dem Laufen hat Frau Brenner erst vor sechs Jahren angefangen, nachdem ihr Mann gestorben war. „Ich wollte nicht nur zu Hause sitzen“, sagt sie. Zuerst ist sie nur zehn Minuten im Park gelaufen, dann immer länger. Heute trainiert sie viermal pro Woche mit einer Laufgruppe.\n\nIhr Arzt war am Anfang nicht begeistert. Nach vielen Untersuchungen hat er aber gesagt, dass sie gesund ist. Das nächste Ziel hat Frau Brenner schon: Im Herbst möchte sie in Berlin laufen.",
+     "items": [
+      {
+       "p": "Frau Brenner ist schon mehrere Marathons gelaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fue el primero."
+      },
+      {
+       "p": "Sie war die älteste Läuferin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La mujer de más edad."
+      },
+      {
+       "p": "Sie läuft schon seit ihrer Jugend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Desde hace seis años."
+      },
+      {
+       "p": "Ihr Arzt hatte zuerst Bedenken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No estaba entusiasmado."
+      },
+      {
+       "p": "Im Herbst läuft sie in Köln.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En Berlín."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Wohnungsauflösung: Möbel, Bücher, Geschirr günstig abzugeben, Sa 9–14 Uhr.\nb  Familie sucht Au-pair aus dem Ausland ab September.\nc  Krankenhaus sucht Nachtwächter.\nd  Seniorentanz jeden Donnerstag, 15 Uhr, Gemeindesaal.\ne  Gebrauchte Fahrräder – alle repariert, mit Garantie.\nf  Elterncafé für Eltern mit Babys, Mi 10 Uhr.\ng  Nähmaschine zu verkaufen, kaum benutzt.\nh  Sprachschule sucht Lehrer für Deutsch als Fremdsprache.",
+     "items": [
+      {
+       "p": "Ihre Mutter (78) möchte gern tanzen gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Baile para mayores."
+      },
+      {
+       "p": "Sie sind Deutschlehrerin und suchen eine Stelle.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Profesores de DaF."
+      },
+      {
+       "p": "Sie suchen billig Teller und Tassen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Liquidación de piso."
+      },
+      {
+       "p": "Sie haben gerade ein Baby bekommen und möchten andere Eltern treffen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Café para padres con bebés."
+      },
+      {
+       "p": "Sie suchen eine Arbeit am Tag in einem Krankenhaus.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Solo vigilante nocturno. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-12",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 12",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Krankenhaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "KLINIKUM SÜD · WEGWEISER\n\nErdgeschoss: Notaufnahme · Aufnahme · Kiosk · Cafeteria\n1. Stock: Röntgen · Labor · Chirurgie\n2. Stock: Kinderklinik · Geburtsstation\n3. Stock: Innere Medizin · Kardiologie (Herz)\n4. Stock: Verwaltung · Sozialdienst · Seelsorge",
+     "items": [
+      {
+       "p": "Ihre Freundin hat gerade ein Kind bekommen. Sie möchten sie besuchen.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Geburtsstation, 2.º."
+      },
+      {
+       "p": "Sie möchten für einen Patienten eine Zeitschrift kaufen.",
+       "o": [
+        "Erdgeschoss",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kiosk, planta baja."
+      },
+      {
+       "p": "Ihr Vater hat Herzprobleme und liegt im Krankenhaus.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kardiologie, 3.º."
+      },
+      {
+       "p": "Sie haben Fragen zur Rechnung.",
+       "o": [
+        "Erdgeschoss",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Verwaltung, 4.º."
+      },
+      {
+       "p": "Der Arzt möchte ein Bild von Ihrer Lunge.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Röntgen, 1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Kinder bauen ihren eigenen Spielplatz\n\nWas wünschen sich Kinder auf einem Spielplatz? Das hat die Stadt Würzburg nicht Erwachsene entscheiden lassen, sondern die Kinder selbst. Für den neuen Spielplatz im Stadtteil Zellerau haben 60 Kinder zwischen sechs und zwölf Jahren Bilder gemalt und kleine Modelle gebaut.\n\nViele Kinder wünschten sich eine große Rutsche, ein Baumhaus und einen Platz mit Wasser zum Spielen. „Wir haben fast alles gebaut“, sagt Stadtplanerin Eva Krause. Nur einen Swimmingpool, den sich einige Kinder gewünscht hatten, gab es nicht – das war zu teuer.\n\nBeim Bauen haben die Kinder an zwei Samstagen mitgeholfen: Sie haben Blumen gepflanzt und die Holzbänke bunt angemalt. Am Sonntag wurde der Spielplatz eröffnet, mit Musik, Würstchen und Eis. Die Stadt will das Projekt wiederholen: Nächstes Jahr bekommt der Stadtteil Heuchelhof einen neuen Spielplatz, und auch dort sollen die Kinder mitplanen.",
+     "items": [
+      {
+       "p": "Erwachsene haben entschieden, wie der Spielplatz aussieht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo decidieron los niños."
+      },
+      {
+       "p": "Die Kinder haben Bilder und Modelle gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dibujos y maquetas."
+      },
+      {
+       "p": "Auf dem Spielplatz gibt es einen Swimmingpool.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Demasiado caro."
+      },
+      {
+       "p": "Die Kinder haben bei der Arbeit geholfen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Plantaron flores y pintaron bancos."
+      },
+      {
+       "p": "Im Stadtteil Heuchelhof gibt es schon einen solchen Spielplatz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo tendrá el año que viene."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Babyschwimmen: Kurse für Babys ab 4 Monaten mit Mama oder Papa.\nb  Sportverein sucht Trainer für Kinderfußball.\nc  Kinderfriseur „Schnipp“: mit Spielecke, ohne Termin.\nd  Kindergeburtstag im Zoo: Führung und Kuchen für bis zu 12 Kinder.\ne  Gebrauchter Kindersitz fürs Auto, 15 €.\nf  Musikgarten: Singen und Musik für Kinder von 1 bis 4.\ng  Laternenbasteln für Familien, 2. November, Gemeindehaus.\nh  Theater für Kinder: „Der kleine Drache“, So 11 Uhr.",
+     "items": [
+      {
+       "p": "Ihre Tochter hat bald Geburtstag und möchte mit Freunden Tiere sehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Cumpleaños en el zoo."
+      },
+      {
+       "p": "Sie möchten mit Ihrem Baby (6 Monate) ins Wasser.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Natación para bebés."
+      },
+      {
+       "p": "Ihr Sohn (3) singt gern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Música para niños de 1 a 4."
+      },
+      {
+       "p": "Sie möchten am Sonntagvormittag mit den Kindern etwas ansehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Teatro infantil, domingo 11 h."
+      },
+      {
+       "p": "Sie suchen einen Kinderwagen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "La e es una silla de coche. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-13",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 13",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Kaufhaus. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "KAUFHAUS BREUER\n\nErdgeschoss: Parfümerie · Schmuck · Handtaschen · Information\n1. Stock: Damenmode · Damenschuhe · Bademode\n2. Stock: Herrenmode · Herrenschuhe · Anzüge\n3. Stock: Kinder · Spielzeug · Schulbedarf\n4. Stock: Haushalt · Elektro · Restaurant · Toiletten",
+     "items": [
+      {
+       "p": "Sie möchten für Ihren Mann einen Anzug kaufen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "2.º piso."
+      },
+      {
+       "p": "Sie brauchen einen Bikini für den Urlaub.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Bademode, 1.er piso."
+      },
+      {
+       "p": "Sie suchen einen Wasserkocher.",
+       "o": [
+        "3. Stock",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Elektro, 4.º."
+      },
+      {
+       "p": "Ihre Tochter braucht eine Schultasche.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Schulbedarf, 3.º."
+      },
+      {
+       "p": "Sie möchten ein Parfüm verschenken.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Parfümerie, planta baja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Mehr Menschen fahren mit dem Zug in den Urlaub\n\nImmer mehr Deutsche fahren mit dem Zug in den Urlaub. Das zeigt eine neue Umfrage. Letztes Jahr ist jeder fünfte Urlauber mit der Bahn gereist, vor zehn Jahren war es nur jeder zehnte. Die meisten fahren aber immer noch mit dem Auto.\n\nDie Gründe für den Zug sind verschieden: Viele finden das Reisen mit der Bahn entspannter, weil man unterwegs lesen oder schlafen kann. Andere möchten etwas für die Umwelt tun. Besonders beliebt sind Nachtzüge, zum Beispiel nach Wien, Rom oder Amsterdam. Man steigt am Abend ein und ist am Morgen am Ziel.\n\nAber es gibt auch Kritik: Viele Befragte finden die Tickets zu teuer, besonders für Familien. Außerdem kommen die Züge oft zu spät. Die Bahn verspricht, im nächsten Jahr mehr Nachtzüge einzusetzen und günstige Familientickets anzubieten.",
+     "items": [
+      {
+       "p": "Heute fahren mehr Menschen mit dem Zug in den Urlaub als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Uno de cada cinco frente a uno de cada diez."
+      },
+      {
+       "p": "Die meisten Deutschen reisen mit dem Zug.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La mayoría todavía en coche."
+      },
+      {
+       "p": "Im Zug kann man sich ausruhen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Leer o dormir."
+      },
+      {
+       "p": "Nachtzüge fahren nur innerhalb von Deutschland.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A Viena, Roma, Ámsterdam."
+      },
+      {
+       "p": "Familien finden die Bahn günstig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Muchos la ven cara."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Weinfest am Rhein: Fr–So, Musik und Essen, Eintritt frei.\nb  Stadtführung „Geheimnisse der Altstadt“, jeden Abend 20 Uhr.\nc  Fahrradtour für Familien, 15 km, So 10 Uhr, Treffpunkt Rathaus.\nd  Konzert in der Kirche: Bach und Mozart, Sa 19 Uhr.\ne  Kochabend: Spanische Tapas, Do 18.30 Uhr, Anmeldung nötig.\nf  Kunstausstellung junger Maler, Galerie Raum, bis 30. Juni.\ng  Lesung: Krimiautor Tom Bach, Mi 20 Uhr, Buchhandlung Kapitel.\nh  Kino unter freiem Himmel: jeden Freitag im Juli und August.",
+     "items": [
+      {
+       "p": "Sie möchten im Sommer draußen einen Film sehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Cine al aire libre."
+      },
+      {
+       "p": "Sie möchten mit Ihren Kindern Rad fahren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Excursión familiar en bici."
+      },
+      {
+       "p": "Sie hören gern klassische Musik.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Bach y Mozart."
+      },
+      {
+       "p": "Sie möchten mehr über Ihre Stadt erfahren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Visita guiada por el casco antiguo."
+      },
+      {
+       "p": "Sie möchten am Montagabend tanzen gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Nada de baile el lunes. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-14",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 14",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Bürgerzentrum. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "BÜRGERZENTRUM MITTE\n\nErdgeschoss: Information · Café · Saal (Vermietung für Feiern)\n1. Stock: Beratungsstelle für Migranten · Rechtsberatung\n2. Stock: Jugendtreff · Musikraum · Werkstatt\n3. Stock: Volkshochschule (Sprachkurse, Computerkurse)",
+     "items": [
+      {
+       "p": "Sie möchten Ihren 40. Geburtstag mit vielen Gästen feiern.",
+       "o": [
+        "Erdgeschoss",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Saal, planta baja."
+      },
+      {
+       "p": "Sie möchten einen Englischkurs besuchen.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "VHS, 3.º."
+      },
+      {
+       "p": "Ihr Sohn (15) möchte nach der Schule andere Jugendliche treffen.",
+       "o": [
+        "2. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Jugendtreff, 2.º."
+      },
+      {
+       "p": "Sie sind neu in Deutschland und brauchen Hilfe bei Formularen.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Beratungsstelle für Migranten, 1.º."
+      },
+      {
+       "p": "Sie möchten einen Kaffee trinken.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Café, planta baja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Supermarkt ohne Kasse\n\nIn Hamburg hat der erste Supermarkt ohne Kasse eröffnet. Die Kunden scannen ihre Waren mit dem Handy, packen sie direkt in die Tasche und bezahlen über eine App. Wenn sie den Laden verlassen, bekommen sie die Rechnung aufs Handy.\n\nDer Supermarkt ist rund um die Uhr geöffnet, auch am Sonntag. Mitarbeiter sind nur tagsüber da, um die Regale aufzufüllen. In der Nacht kontrollieren Kameras den Laden. Wer kein Smartphone hat, kann eine Kundenkarte benutzen, die man vorher im Internet bestellt.\n\nViele junge Leute finden das praktisch. Ältere Kunden sind skeptisch. „Ich möchte mit einem Menschen sprechen und nicht mit einer App“, sagt Rentnerin Erna Schulz. Die Firma möchte in den nächsten zwei Jahren 50 weitere Läden dieser Art eröffnen, vor allem in Bahnhöfen.",
+     "items": [
+      {
+       "p": "In diesem Supermarkt bezahlt man mit dem Handy.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con una app."
+      },
+      {
+       "p": "Der Supermarkt ist am Sonntag geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abre 24 h, también domingos."
+      },
+      {
+       "p": "In der Nacht arbeiten keine Mitarbeiter im Laden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo de día; de noche, cámaras."
+      },
+      {
+       "p": "Ohne Smartphone kann man dort nicht einkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay tarjeta de cliente."
+      },
+      {
+       "p": "Frau Schulz findet das System gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prefiere hablar con personas."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Schlüsseldienst: Türöffnung in 30 Minuten, Tag und Nacht.\nb  Sprachcafé: Deutsch sprechen mit Muttersprachlern, Di 18 Uhr.\nc  Kinderbetreuung im Fitnessstudio, Mo–Fr 9–12 Uhr.\nd  Flohmarkt für Bücher und Schallplatten, So 8–14 Uhr, Marktplatz.\ne  Fahrschule: Intensivkurs in den Ferien, Führerschein in 3 Wochen.\nf  Gruppe für Frauen: Radfahren lernen, Sa 10 Uhr.\ng  Handwerker für kleine Reparaturen im Haushalt.\nh  Hausaufgabenhilfe Englisch, Klasse 5–7.",
+     "items": [
+      {
+       "p": "Sie sind Erwachsene und haben nie Fahrrad fahren gelernt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Grupo de mujeres que aprenden bici."
+      },
+      {
+       "p": "Sie möchten Sport machen, haben aber ein kleines Kind.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Cuidado infantil en el gimnasio."
+      },
+      {
+       "p": "Sie haben Ihren Schlüssel verloren und stehen vor der Tür.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Cerrajero."
+      },
+      {
+       "p": "Sie möchten schnell den Führerschein machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Curso intensivo."
+      },
+      {
+       "p": "Sie suchen einen Mathe-Lehrer für Ihren Sohn.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "La h es de inglés. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-15",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 15",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel am Flughafen. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "FLUGHAFEN · TERMINAL 1\n\nEbene 0: Ankunft · Gepäckausgabe · Autovermietung · Taxi\nEbene 1: Check-in · Gepäckaufgabe · Reisebüros · Apotheke\nEbene 2: Sicherheitskontrolle · Abflug · Duty-Free · Restaurants\nEbene 3: Besucherterrasse · Konferenzzentrum",
+     "items": [
+      {
+       "p": "Sie möchten am Flughafen ein Auto mieten.",
+       "o": [
+        "Ebene 0",
+        "Ebene 1",
+        "andere Ebene"
+       ],
+       "c": 0,
+       "exp": "Autovermietung, nivel 0."
+      },
+      {
+       "p": "Sie möchten Flugzeuge beim Starten beobachten.",
+       "o": [
+        "Ebene 2",
+        "Ebene 3",
+        "andere Ebene"
+       ],
+       "c": 1,
+       "exp": "Besucherterrasse, nivel 3."
+      },
+      {
+       "p": "Sie haben Ihren Koffer noch nicht aufgegeben.",
+       "o": [
+        "Ebene 1",
+        "Ebene 2",
+        "andere Ebene"
+       ],
+       "c": 0,
+       "exp": "Gepäckaufgabe, nivel 1."
+      },
+      {
+       "p": "Ihr Koffer ist nach der Landung nicht angekommen.",
+       "o": [
+        "Ebene 1",
+        "Ebene 3",
+        "andere Ebene"
+       ],
+       "c": 2,
+       "exp": "Gepäckausgabe, nivel 0."
+      },
+      {
+       "p": "Sie möchten vor dem Abflug noch etwas essen.",
+       "o": [
+        "Ebene 2",
+        "Ebene 0",
+        "andere Ebene"
+       ],
+       "c": 0,
+       "exp": "Restaurants, nivel 2."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Wenn der Strom aus dem Dorf kommt\n\nDas Dorf Feldheim in Brandenburg hat nur 130 Einwohner, ist aber in ganz Deutschland bekannt. Der Grund: Das Dorf produziert seinen eigenen Strom und seine eigene Wärme – mit Windrädern, Sonnenenergie und einer Biogasanlage. Die Einwohner bezahlen dafür deutlich weniger als andere Haushalte in Deutschland.\n\nAngefangen hat alles vor über 20 Jahren mit ein paar Windrädern. Später haben die Bürger zusammen ein eigenes Stromnetz gebaut. Jeder Haushalt hat dafür 3000 Euro bezahlt. „Das war viel Geld, aber es hat sich gelohnt“, sagt Bürgermeister Michael Knape.\n\nHeute kommen jedes Jahr tausende Besucher aus der ganzen Welt nach Feldheim, um sich das Projekt anzusehen. Für sie gibt es sogar ein kleines Informationszentrum. Die Führungen macht meistens eine Rentnerin aus dem Dorf, die selbst von Anfang an dabei war.",
+     "items": [
+      {
+       "p": "Feldheim ist ein großes Dorf.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "130 habitantes."
+      },
+      {
+       "p": "Die Leute in Feldheim bezahlen weniger für Strom.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mucho menos."
+      },
+      {
+       "p": "Das Projekt hat mit Sonnenenergie begonnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con aerogeneradores."
+      },
+      {
+       "p": "Jeder Haushalt hat Geld für das Stromnetz bezahlt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "3000 € cada uno."
+      },
+      {
+       "p": "Die Führungen macht der Bürgermeister.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Una jubilada del pueblo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Russischkurs für Anfänger, VHS, Mo 19 Uhr.\nb  Reiseführer gesucht für Busreisen nach Polen, Polnischkenntnisse nötig.\nc  Biete Zimmer an Studentin, Mithilfe im Garten erwünscht.\nd  Hochzeitsfotograf: Ihre schönsten Bilder, faire Preise.\ne  Gesucht: Person zum Blumengießen während unseres Urlaubs.\nf  Musiker für Feiern: Klavier und Gesang.\ng  Brautkleider – neu und gebraucht, Termin nach Vereinbarung.\nh  Auto zu verkaufen, 8 Jahre alt, TÜV neu.",
+     "items": [
+      {
+       "p": "Sie heiraten bald und suchen jemanden, der Fotos macht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Fotógrafo de bodas."
+      },
+      {
+       "p": "Sie sprechen Polnisch und reisen gern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Guía de viajes a Polonia."
+      },
+      {
+       "p": "Sie möchten für Ihre Hochzeit Musik.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Música para fiestas."
+      },
+      {
+       "p": "Sie studieren und arbeiten gern draußen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Habitación a cambio de ayudar en el jardín."
+      },
+      {
+       "p": "Sie suchen ein Motorrad.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Solo un coche. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-16",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 16",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel in der Volkshochschule. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "VOLKSHOCHSCHULE · HAUS DER BILDUNG\n\nErdgeschoss: Anmeldung · Kasse · Infothek · Bistro\n1. Stock: Deutsch als Fremdsprache · Integrationskurse · Prüfungen\n2. Stock: Fremdsprachen (Englisch, Spanisch, Italienisch …)\n3. Stock: Gesundheit (Yoga, Kochen) · Kunst (Malen, Fotografie)\n4. Stock: Beruf und EDV (Computer, Buchhaltung)",
+     "items": [
+      {
+       "p": "Sie möchten Ihre B1-Prüfung anmelden.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Prüfungen, 1.er piso."
+      },
+      {
+       "p": "Sie möchten einen Fotokurs machen.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Fotografie, 3.º."
+      },
+      {
+       "p": "Sie möchten den Kurs bar bezahlen.",
+       "o": [
+        "Erdgeschoss",
+        "4. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kasse, planta baja."
+      },
+      {
+       "p": "Sie möchten lernen, wie man Excel benutzt.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "EDV, 4.º."
+      },
+      {
+       "p": "Sie möchten Italienisch lernen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Fremdsprachen, 2.º."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Junge Leute retten altes Kino\n\nZwölf Jahre lang war das „Lichtspielhaus“ in Gotha geschlossen. Jetzt zeigt es wieder Filme – dank einer Gruppe junger Leute aus der Stadt. Die zehn Freunde, alle zwischen 20 und 30, haben das alte Kino gemietet und zwei Jahre lang renoviert. Die meiste Arbeit haben sie selbst gemacht, abends und am Wochenende.\n\nDas Geld für neue Technik und Sitze haben sie über das Internet gesammelt: Über 600 Menschen haben gespendet, insgesamt 80 000 Euro. Wer mehr als 100 Euro gegeben hat, bekam einen Sitz mit seinem Namen.\n\nIm Programm sind nicht nur neue Filme, sondern auch alte Klassiker. Einmal im Monat gibt es einen Abend für Senioren mit Kaffee und Kuchen. Die jungen Leute arbeiten ohne Bezahlung. „Wir wollen kein Geld verdienen, wir wollen, dass Gotha wieder ein Kino hat“, sagt Mitgründer Felix Rau.",
+     "items": [
+      {
+       "p": "Das Kino war lange geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Doce años."
+      },
+      {
+       "p": "Eine Firma hat das Kino renoviert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo hicieron los propios jóvenes."
+      },
+      {
+       "p": "Viele Menschen haben Geld gegeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más de 600 personas."
+      },
+      {
+       "p": "Im Kino laufen nur neue Filme.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "También clásicos."
+      },
+      {
+       "p": "Die jungen Leute verdienen mit dem Kino gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Trabajan sin cobrar."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Reinigungskraft für Büro gesucht, Mo–Fr 18–20 Uhr.\nb  Verkäuferin für Bäckerei, Wochenende.\nc  Lagerhelfer, Vollzeit, Staplerschein erwünscht.\nd  Fahrer für Pizza-Lieferservice, abends, Führerschein nötig.\ne  Pflegehelfer für Altenheim, auch Quereinsteiger.\nf  Bürokraft mit sehr guten Englischkenntnissen, Teilzeit.\ng  Erzieherin für Kita, Vollzeit, Ausbildung nötig.\nh  Gärtnerhelfer für Frühjahr und Sommer.",
+     "items": [
+      {
+       "p": "Sie möchten nur am Samstag und Sonntag arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Panadería el fin de semana."
+      },
+      {
+       "p": "Sie haben keine Ausbildung, möchten aber mit alten Menschen arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "También sin experiencia previa."
+      },
+      {
+       "p": "Sie suchen eine Arbeit nach Ihrem Job am Tag, nicht mit dem Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Limpieza por la tarde."
+      },
+      {
+       "p": "Sie sprechen gut Englisch und möchten halbtags arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Oficina a tiempo parcial."
+      },
+      {
+       "p": "Sie suchen eine Arbeit als Koch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Ningún anuncio busca cocinero. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-17",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 17",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Zoo. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "ZOO · ORIENTIERUNG\n\nEingang Nord: Kasse · Bollerwagen-Verleih · Zooshop\nBereich A: Affenhaus · Kinderzoo (Ziegen streicheln) · Spielplatz\nBereich B: Elefanten · Giraffen · Restaurant „Savanne“\nBereich C: Aquarium · Pinguine · Robbenvorführung (11 und 15 Uhr)\nBereich D: Tropenhaus (Schlangen, Vögel) · Erste Hilfe",
+     "items": [
+      {
+       "p": "Ihre Kinder möchten Tiere anfassen.",
+       "o": [
+        "Bereich A",
+        "Bereich B",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Kinderzoo, A."
+      },
+      {
+       "p": "Sie möchten Fische sehen.",
+       "o": [
+        "Bereich B",
+        "Bereich C",
+        "anderer Bereich"
+       ],
+       "c": 1,
+       "exp": "Aquarium, C."
+      },
+      {
+       "p": "Ihr Kind hat sich am Knie verletzt.",
+       "o": [
+        "Bereich A",
+        "Bereich C",
+        "anderer Bereich"
+       ],
+       "c": 2,
+       "exp": "Erste Hilfe, D."
+      },
+      {
+       "p": "Sie brauchen einen Wagen für Ihre kleinen Kinder.",
+       "o": [
+        "Eingang Nord",
+        "Bereich A",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Bollerwagen-Verleih en la entrada."
+      },
+      {
+       "p": "Sie möchten zu Mittag essen.",
+       "o": [
+        "Bereich B",
+        "Bereich D",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Restaurant Savanne, B."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Schulstart eine Stunde später\n\nAn einem Gymnasium in Bochum beginnt der Unterricht für die älteren Schüler seit einem Jahr erst um 9 Uhr statt um 8 Uhr. Die Schule möchte damit testen, ob die Jugendlichen besser lernen, wenn sie länger schlafen können.\n\nDie ersten Ergebnisse sind positiv. Die Schüler sind im Unterricht weniger müde und kommen seltener zu spät. Auch die Noten sind ein bisschen besser geworden. „Jugendliche sind abends lange wach, das ist biologisch so“, erklärt Schulleiter Dr. Frank Lenz. „Es hat keinen Sinn, sie um 7 Uhr aus dem Bett zu holen.“\n\nEs gibt aber auch Nachteile: Die Schüler haben jetzt eine Stunde später Schluss und weniger Zeit für Sport und Hobbys am Nachmittag. Für die jüngeren Schüler bleibt alles wie bisher, weil viele Eltern früh zur Arbeit müssen.",
+     "items": [
+      {
+       "p": "Alle Schüler fangen jetzt später an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo los mayores."
+      },
+      {
+       "p": "Die Schüler sind im Unterricht wacher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Menos cansados."
+      },
+      {
+       "p": "Die Noten sind schlechter geworden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Algo mejores."
+      },
+      {
+       "p": "Die Schüler haben am Nachmittag weniger Freizeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Salen una hora más tarde."
+      },
+      {
+       "p": "Für die jüngeren Schüler ändert sich nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«bleibt alles wie bisher»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Fitnesskurs für Mütter mit Kinderwagen, im Park, Di 10 Uhr.\nb  Laufschuhe – Beratung und Laufanalyse im Fachgeschäft.\nc  Nordic Walking für Senioren, Do 9 Uhr.\nd  Volleyball am Strand, Freizeitgruppe sucht Mitspieler, So 14 Uhr.\ne  Selbstverteidigung für Frauen, Wochenendkurs.\nf  Schachclub sucht neue Mitglieder, alle Altersgruppen.\ng  Tischtennisplatte zu verschenken.\nh  Tanzschule: Hip-Hop für Jugendliche 12–16.",
+     "items": [
+      {
+       "p": "Ihre Tochter (14) tanzt gern zu moderner Musik.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Hip-hop para 12–16."
+      },
+      {
+       "p": "Sie haben ein Baby und möchten wieder Sport machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Fitness con carrito."
+      },
+      {
+       "p": "Sie möchten am Sonntag im Sand Ball spielen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 3,
+       "exp": "Vóley playa."
+      },
+      {
+       "p": "Sie möchten lernen, wie man sich schützt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Defensa personal."
+      },
+      {
+       "p": "Sie suchen einen Tennispartner.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Nadie busca tenis. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-18",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 18",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Baumarkt. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "BAUMARKT HAMMER\n\nHalle 1: Farben · Tapeten · Pinsel · Kasse\nHalle 2: Werkzeug · Schrauben · Elektro (Lampen, Kabel)\nHalle 3: Holz · Zuschnitt-Service · Türen und Fenster\nAußenbereich: Garten · Pflanzen · Erde · Grills",
+     "items": [
+      {
+       "p": "Sie brauchen eine neue Glühbirne.",
+       "o": [
+        "Halle 1",
+        "Halle 2",
+        "anderer Bereich"
+       ],
+       "c": 1,
+       "exp": "Elektro, Halle 2."
+      },
+      {
+       "p": "Sie möchten ein Holzbrett in der richtigen Größe sägen lassen.",
+       "o": [
+        "Halle 2",
+        "Halle 3",
+        "anderer Bereich"
+       ],
+       "c": 1,
+       "exp": "Zuschnitt-Service, Halle 3."
+      },
+      {
+       "p": "Sie möchten Ihr Schlafzimmer blau streichen.",
+       "o": [
+        "Halle 1",
+        "Außenbereich",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Farben, Halle 1."
+      },
+      {
+       "p": "Sie suchen Tomatenpflanzen für den Balkon.",
+       "o": [
+        "Halle 1",
+        "Halle 3",
+        "anderer Bereich"
+       ],
+       "c": 2,
+       "exp": "Pflanzen, en el exterior."
+      },
+      {
+       "p": "Sie brauchen einen Hammer.",
+       "o": [
+        "Halle 2",
+        "Außenbereich",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Werkzeug, Halle 2."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Handy weg – und trotzdem glücklich\n\nEine Woche ohne Handy: Das haben 25 Schülerinnen und Schüler einer Realschule in Kassel ausprobiert. Die Idee hatte ihre Lehrerin, Frau Albers. Am Montag haben alle ihr Smartphone in eine Kiste gelegt, am Freitag haben sie es zurückbekommen.\n\nDie ersten zwei Tage waren schwer. „Ich wusste nicht, wann der Bus kommt, und konnte meinen Freunden nicht schreiben“, erzählt Leon (14). Einige Schüler haben sich deshalb wieder mit Papier und Stift verabredet. Nach ein paar Tagen fanden die meisten es aber gar nicht schlimm. Viele haben mehr gelesen, Sport gemacht oder mit ihrer Familie gespielt.\n\nAm Ende haben alle einen kurzen Text über ihre Erfahrungen geschrieben. Fast alle sagen, dass sie ihr Handy jetzt weniger benutzen wollen. Nur zwei Schüler fanden die Woche „total langweilig“. Nächstes Jahr soll die ganze Schule mitmachen.",
+     "items": [
+      {
+       "p": "Die Schüler hatten eine Woche lang kein Handy.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De lunes a viernes."
+      },
+      {
+       "p": "Die Idee kam von den Schülern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "De la profesora."
+      },
+      {
+       "p": "Am Anfang war es für die Schüler einfach.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los dos primeros días fueron duros."
+      },
+      {
+       "p": "Viele Schüler haben in der Woche andere Dinge gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Leer, deporte, jugar en familia."
+      },
+      {
+       "p": "Alle Schüler fanden die Woche gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos la encontraron aburrida."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Elterntreff: Gespräche über Schule und Erziehung, 1. Mittwoch im Monat.\nb  Mittagstisch für Senioren, Mo–Fr, 4,50 €.\nc  Erste-Hilfe-Kurs am Kind, Sa 9–15 Uhr.\nd  Kindergeburtstage im Kletterpark ab 8 Jahren.\ne  Hilfe beim Ausfüllen von Formularen, kostenlos, Do 14–17 Uhr.\nf  Gebrauchte Schulbücher kaufen und verkaufen, Ende August.\ng  Familienberatung bei Problemen in der Familie.\nh  Ausflug für Alleinerziehende mit Kindern, Sonntag.",
+     "items": [
+      {
+       "p": "Sie möchten lernen, was Sie tun müssen, wenn Ihr Kind einen Unfall hat.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Primeros auxilios infantiles."
+      },
+      {
+       "p": "Sie verstehen einen Brief vom Amt nicht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Ayuda con formularios."
+      },
+      {
+       "p": "Sie suchen günstig Bücher für die Schule.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 5,
+       "exp": "Libros escolares usados."
+      },
+      {
+       "p": "Sie erziehen Ihr Kind allein und möchten am Wochenende etwas unternehmen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Excursión para familias monoparentales."
+      },
+      {
+       "p": "Sie suchen einen Kindergartenplatz.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Ningún anuncio. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-19",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 19",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel in der Stadtverwaltung. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "STADTHAUS · BÜROS\n\nErdgeschoss: Bürgerservice · Kasse · Fundbüro\n1. Stock: Jugendamt · Elterngeld · Kita-Plätze\n2. Stock: Kfz-Zulassung · Führerscheinstelle\n3. Stock: Umweltamt · Abfallberatung · Grünflächen",
+     "items": [
+      {
+       "p": "Sie haben im Bus Ihren Schirm verloren.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Fundbüro, planta baja."
+      },
+      {
+       "p": "Sie haben ein Auto gekauft und brauchen ein Kennzeichen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kfz-Zulassung, 2.º."
+      },
+      {
+       "p": "Sie suchen einen Kita-Platz für Ihren Sohn.",
+       "o": [
+        "Erdgeschoss",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Kita-Plätze, 1.er piso."
+      },
+      {
+       "p": "Sie haben eine Frage zu Ihrer Mülltonne.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Abfallberatung, 3.º."
+      },
+      {
+       "p": "Sie möchten Elterngeld beantragen.",
+       "o": [
+        "1. Stock",
+        "Erdgeschoss",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "1.er piso."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Bus fährt auf Bestellung\n\nAuf dem Land fahren Busse oft nur selten – und dann meistens fast leer. Der Landkreis Ostholstein probiert deshalb etwas Neues: einen Bus, den man per App oder Telefon bestellen kann. Er hat keinen festen Fahrplan, sondern holt die Fahrgäste an einer Haltestelle in der Nähe ihrer Wohnung ab.\n\nDer Rufbus fährt täglich von 6 bis 23 Uhr. Eine Fahrt kostet so viel wie ein normales Busticket. Man muss ihn mindestens 30 Minuten vorher bestellen. Besonders ältere Menschen und Jugendliche nutzen das Angebot, sagt Projektleiterin Anja Möller. „Früher mussten Eltern ihre Kinder überall mit dem Auto hinfahren. Jetzt können die Jugendlichen allein zum Sport oder ins Kino.“\n\nDas Projekt läuft noch bis Ende nächsten Jahres. Danach entscheidet der Landkreis, ob es weitergeht.",
+     "items": [
+      {
+       "p": "Der Rufbus hat einen festen Fahrplan.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sin horario fijo."
+      },
+      {
+       "p": "Mit dem Rufbus zu fahren, ist teurer als mit dem normalen Bus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cuesta lo mismo."
+      },
+      {
+       "p": "Man muss den Bus vorher bestellen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "30 minutos antes como mínimo."
+      },
+      {
+       "p": "Jugendliche benutzen den Rufbus oft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para ir al deporte o al cine."
+      },
+      {
+       "p": "Der Rufbus fährt sicher für immer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se decidirá tras el proyecto."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Hörgeräte-Akustik: kostenloser Hörtest.\nb  Zahnarzt: Termine auch am Samstag.\nc  Brillen-Outlet: zweite Brille gratis.\nd  Fußpflege – auch mit Hausbesuch.\ne  Apotheke: Lieferung nach Hause am selben Tag.\nf  Massagepraxis: Gutscheine zum Verschenken.\ng  Pflegedienst: Hilfe beim Waschen und Anziehen.\nh  Diätberatung: gesund abnehmen in der Gruppe.",
+     "items": [
+      {
+       "p": "Sie haben Zahnschmerzen, können aber nur am Wochenende zum Arzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Dentista también sábados."
+      },
+      {
+       "p": "Ihre Großmutter kann nicht mehr gut hören.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 0,
+       "exp": "Prueba auditiva gratis."
+      },
+      {
+       "p": "Sie möchten ein paar Kilo verlieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Asesoramiento dietético."
+      },
+      {
+       "p": "Sie sind krank und können Ihre Medikamente nicht selbst abholen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 4,
+       "exp": "Reparto a domicilio."
+      },
+      {
+       "p": "Sie suchen einen Augenarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Solo hay una óptica, no un oftalmólogo. x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-a2-lesen-20",
+   "examen": "telc",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 20",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie die Informationstafel im Kulturzentrum. Wohin gehen Sie? Wählen Sie a, b oder c.",
+     "texto": "KULTURZENTRUM ALTE FABRIK\n\nErdgeschoss: Kasse · Bar · Konzertsaal\n1. Stock: Kino · Ausstellungsraum\n2. Stock: Tanzstudio · Theaterwerkstatt\n3. Stock: Ateliers (Malen, Töpfern) · Büro der Leitung",
+     "items": [
+      {
+       "p": "Sie möchten Karten für ein Konzert kaufen.",
+       "o": [
+        "Erdgeschoss",
+        "1. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kasse, planta baja."
+      },
+      {
+       "p": "Sie möchten Töpfern lernen.",
+       "o": [
+        "2. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Ateliers, 3.º."
+      },
+      {
+       "p": "Sie möchten Bilder in einer Ausstellung sehen.",
+       "o": [
+        "1. Stock",
+        "2. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Ausstellungsraum, 1.º."
+      },
+      {
+       "p": "Sie möchten Ballett tanzen.",
+       "o": [
+        "1. Stock",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Tanzstudio, 2.º."
+      },
+      {
+       "p": "Sie möchten mit der Leiterin des Zentrums sprechen.",
+       "o": [
+        "Erdgeschoss",
+        "3. Stock",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Büro der Leitung, 3.º."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie den Zeitungstext. Sind die Aussagen richtig oder falsch?",
+     "texto": "Ein Café, in dem man nichts bezahlen muss\n\nIn der Innenstadt von Dortmund gibt es ein besonderes Café: Im „Café Herzlich“ steht auf der Karte kein Preis. Jeder Gast bezahlt, so viel er möchte – oder so viel er kann. Wer kein Geld hat, kann auch eine Stunde helfen, zum Beispiel beim Abwaschen.\n\nGegründet hat das Café ein Verein, der sich gegen Einsamkeit engagiert. „Viele Menschen trauen sich nicht in ein normales Café, weil sie Angst haben, dass es zu teuer ist“, sagt Vereinsvorsitzende Ingrid Becker. Hier sitzen Studierende neben Rentnern und Obdachlose neben Geschäftsleuten.\n\nFunktioniert das? Erstaunlich gut, sagt Becker. Die meisten Gäste bezahlen mehr, als ein Kaffee normalerweise kostet. Das Café bekommt außerdem Kuchen von einer Bäckerei, die nicht alles verkauft hat. Die Bedienung machen Freiwillige, nur die Köchin bekommt ein Gehalt.",
+     "items": [
+      {
+       "p": "Im „Café Herzlich“ gibt es feste Preise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hay precios."
+      },
+      {
+       "p": "Man kann auch mit Arbeit bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ayudando una hora."
+      },
+      {
+       "p": "Das Café ist nur für arme Menschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay gente de todo tipo."
+      },
+      {
+       "p": "Viele Gäste zahlen mehr als in einem normalen Café.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La mayoría paga más."
+      },
+      {
+       "p": "Alle Mitarbeiter arbeiten ohne Bezahlung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La cocinera cobra."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 11–15 und die Anzeigen a–h. Welche Anzeige passt? Für eine Situation gibt es keine Anzeige. Markieren Sie dann x.",
+     "texto": "a  Junge Familie sucht Haus zum Kaufen, mit Garten.\nb  Biete Garage zur Miete, 60 € im Monat.\nc  Ferienhaus in Dänemark, direkt am Meer, für 6 Personen.\nd  Wohnungstausch: biete 3 Zimmer in Köln, suche 2 Zimmer in Bonn.\ne  Senioren-WG hat ein Zimmer frei.\nf  Gartengrundstück zu verpachten, mit kleiner Hütte.\ng  Möbliertes Zimmer für Monteure, wochenweise.\nh  Umzugskartons zu verschenken.",
+     "items": [
+      {
+       "p": "Sie ziehen bald um und brauchen Kisten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 7,
+       "exp": "Cajas gratis."
+      },
+      {
+       "p": "Sie arbeiten drei Wochen auf einer Baustelle in der Stadt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 6,
+       "exp": "Habitación por semanas para operarios."
+      },
+      {
+       "p": "Sie möchten Ihr Auto nicht mehr auf der Straße parken.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 1,
+       "exp": "Garaje en alquiler."
+      },
+      {
+       "p": "Sie möchten im Sommer mit Freunden ans Meer.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 2,
+       "exp": "Casa de vacaciones junto al mar."
+      },
+      {
+       "p": "Sie suchen eine Wohnung in Hamburg.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "x"
+       ],
+       "c": 8,
+       "exp": "Ninguno en Hamburgo. x."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
