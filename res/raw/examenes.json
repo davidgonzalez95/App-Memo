@@ -30552,6 +30552,2855 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b1-lesen-14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 14",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nheute ein etwas persönlicherer Beitrag. Vor zwei Monaten hat meine Mutter mir eröffnet, dass sie mit 70 Jahren noch einmal heiraten möchte. Ihr zukünftiger Mann heißt Werner, sie haben sich vor einem Jahr in einem Tanzkurs für Senioren kennengelernt.\n\nEhrlich gesagt war ich zuerst ziemlich überrascht – und auch ein bisschen skeptisch. Mein Vater ist vor fünf Jahren gestorben, und ich konnte mir nicht vorstellen, dass meine Mutter jemals einen anderen Mann an ihrer Seite haben würde. Mein Bruder dagegen hat sich sofort für sie gefreut.\n\nInzwischen habe ich Werner besser kennengelernt, und ich muss zugeben: Er ist wirklich nett. Er ist pensionierter Lehrer, hat zwei erwachsene Töchter und kocht fantastisch. Vor allem sehe ich, wie glücklich meine Mutter ist. Sie lacht wieder viel mehr als in den letzten Jahren.\n\nDie Hochzeit soll im Mai stattfinden, ganz klein, nur mit der engsten Familie. Meine Mutter wollte eigentlich gar nicht feiern, aber Werners Töchter haben darauf bestanden. Jetzt planen wir zusammen ein Essen in einem Restaurant am See. Ich habe die Aufgabe bekommen, eine Rede zu halten – und habe keine Ahnung, was ich sagen soll!\n\nEine Sache macht mir noch Sorgen: Die beiden wollen in Werners Haus ziehen, das zwei Stunden von mir entfernt liegt. Bis jetzt habe ich meine Mutter fast jede Woche besucht. Das wird dann nicht mehr so einfach gehen.\n\nHabt ihr Tipps für meine Rede? Schreibt sie mir gern in die Kommentare!\n\nEure Nadine",
+     "beispiel": {
+      "p": "Nadines Mutter möchte wieder heiraten.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Nadines Mutter hat Werner bei einem Tanzkurs kennengelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En un curso de baile para mayores."
+      },
+      {
+       "p": "Nadine hat sich sofort über die Nachricht gefreut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Estaba sorprendida y escéptica; el que se alegró fue su hermano."
+      },
+      {
+       "p": "Werner arbeitet noch als Lehrer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está jubilado."
+      },
+      {
+       "p": "Die Idee, die Hochzeit zu feiern, kam von Werners Töchtern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ellas insistieron."
+      },
+      {
+       "p": "Nadine soll das Essen organisieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene que dar un discurso."
+      },
+      {
+       "p": "Nadine wird ihre Mutter in Zukunft wahrscheinlich seltener sehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se mudan a dos horas de distancia."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Schulen ohne Noten\n\nEinige Schulen in Deutschland verzichten in den ersten Klassen ganz auf Noten. Statt einer Zahl von 1 bis 6 bekommen die Kinder ausführliche schriftliche Beurteilungen, in denen steht, was sie schon gut können und woran sie noch arbeiten müssen. Die Schulen wollen damit erreichen, dass Kinder weniger Angst vor Fehlern haben und aus eigenem Interesse lernen.\n\nEltern reagieren unterschiedlich. Viele schätzen die genauen Rückmeldungen. Andere klagen, sie wüssten nicht, wo ihr Kind im Vergleich zu anderen steht. Spätestens beim Wechsel aufs Gymnasium spielen Noten nämlich wieder eine Rolle.\n\nErziehungswissenschaftler sind sich nicht einig. Studien zeigen zwar, dass Kinder ohne Notendruck motivierter sind. Es gibt aber keine Hinweise darauf, dass sie am Ende mehr lernen. Wichtiger als die Frage nach Noten sei die Qualität des Unterrichts.\n\n\nText 2 · Ein Bahnhof wird zum Kulturzentrum\n\nJahrelang stand das Bahnhofsgebäude von Seehausen leer. Die Züge hielten zwar weiter, aber Fahrkarten gab es nur noch am Automaten, und die Fenster waren mit Brettern vernagelt. Dann kaufte ein Verein junger Leute das Gebäude für einen symbolischen Euro von der Bahn.\n\nHeute ist der „Kulturbahnhof“ einer der beliebtesten Treffpunkte der Region. Im ehemaligen Wartesaal gibt es ein Café, im ersten Stock Proberäume für Bands und eine kleine Bühne für Konzerte und Lesungen. Die Renovierung hat drei Jahre gedauert und wurde größtenteils von Freiwilligen erledigt.\n\nFinanziert wird der Betrieb durch die Einnahmen aus Café und Veranstaltungen sowie durch Spenden. Bezahlt werden nur zwei Teilzeitkräfte. Der Verein plant nun, im ehemaligen Güterschuppen eine Fahrradwerkstatt einzurichten, in der Jugendliche eine Ausbildung machen können.",
+     "items": [
+      {
+       "p": "Statt Noten bekommen die Kinder …",
+       "o": [
+        "einen Text über ihre Stärken und Schwächen.",
+        "Punkte von 1 bis 100.",
+        "nur mündliche Rückmeldungen."
+       ],
+       "c": 0,
+       "exp": "Valoraciones escritas detalladas."
+      },
+      {
+       "p": "Manche Eltern kritisieren, dass …",
+       "o": [
+        "ihre Kinder zu viel Angst haben.",
+        "die Beurteilungen zu kurz sind.",
+        "sie ihr Kind nicht mit anderen vergleichen können."
+       ],
+       "c": 2,
+       "exp": "No saben dónde está su hijo respecto a otros."
+      },
+      {
+       "p": "Die Forschung zeigt, dass Kinder ohne Noten …",
+       "o": [
+        "mehr Lust am Lernen haben.",
+        "öfter aufs Gymnasium wechseln.",
+        "bessere Ergebnisse erreichen."
+       ],
+       "c": 0,
+       "exp": "Más motivados; no hay pruebas de que aprendan más."
+      },
+      {
+       "p": "Bevor der Verein kam, …",
+       "o": [
+        "war im Bahnhof ein Café.",
+        "hielten keine Züge mehr in Seehausen.",
+        "wurde das Gebäude nicht mehr genutzt."
+       ],
+       "c": 2,
+       "exp": "Estaba vacío; los trenes seguían parando."
+      },
+      {
+       "p": "Die Renovierung …",
+       "o": [
+        "hat die Bahn bezahlt.",
+        "hat ein Jahr gedauert.",
+        "haben vor allem Freiwillige gemacht."
+       ],
+       "c": 2,
+       "exp": "Tres años, sobre todo voluntarios."
+      },
+      {
+       "p": "Im Güterschuppen soll …",
+       "o": [
+        "eine Werkstatt für Jugendliche entstehen.",
+        "ein zweites Café eröffnen.",
+        "eine Bühne gebaut werden."
+       ],
+       "c": 0,
+       "exp": "Taller de bicis con formación."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Pflegeberatung der Stadt\nKostenlose Beratung für Angehörige: Wie organisiere ich Pflege zu Hause?\n\nb  Tanzschule Tango\nTango-Kurs für Paare und Singles, Mittwochabend.\n\nc  Fahrdienst „Mobil im Alter“\nWir fahren ältere Menschen zum Arzt oder zum Einkaufen.\n\nd  Hörgeräte Klangvoll\nKostenloser Hörtest und Beratung, auch Hausbesuche.\n\ne  Selbsthilfegruppe Trauer\nTreffen für Menschen, die einen Angehörigen verloren haben.\n\nf  Seniorenstudium\nVorlesungen an der Universität für Menschen ab 60.\n\ng  Wohnberatung\nWir helfen, Ihre Wohnung barrierefrei umzubauen.\n\nh  Gedächtnistraining\nSpielerische Übungen für ein besseres Gedächtnis, ab 65.\n\ni  Essen auf Rädern\nWarme Mahlzeiten täglich nach Hause geliefert.\n\nj  Reisebüro 60+\nKreuzfahrten mit Arzt an Bord.",
+     "beispiel": {
+      "p": "Die Mutter Ihrer Freundin kann nicht mehr selbst kochen.",
+      "o": [
+       "i"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Ihr Vater (75) möchte gern noch etwas über Geschichte lernen, wie an einer Uni.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Estudios universitarios para mayores."
+      },
+      {
+       "p": "Ihre Tante hört schlecht, kann aber nicht mehr gut aus dem Haus gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Prueba auditiva con visitas a domicilio."
+      },
+      {
+       "p": "Ihre Großmutter kann nicht mehr Auto fahren und muss zum Zahnarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Servicio de transporte."
+      },
+      {
+       "p": "Ein Bekannter hat vor Kurzem seine Frau verloren und möchte mit anderen sprechen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Grupo de duelo."
+      },
+      {
+       "p": "Ihre Eltern brauchen eine Dusche ohne Stufe.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Adaptación de la vivienda."
+      },
+      {
+       "p": "Ihre Mutter muss bald Ihren Vater zu Hause pflegen und weiß nicht, wie.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Asesoramiento para cuidadores."
+      },
+      {
+       "p": "Ihr Onkel (70) möchte mit dem Zug durch Europa reisen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Solo cruceros. 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für mehr Kontrollen gegen Falschparker?",
+     "texto": "In einer Zeitung lesen Sie Kommentare zum Thema „Sollte es mehr Kontrollen gegen Falschparker geben?“\n\nBeispiel · Heinz, 70\nMit meinem Rollator komme ich oft nicht über den Gehweg, weil dort Autos parken. Es muss endlich strenger kontrolliert werden.\n\n20 · Sven, 36\nEs gibt einfach zu wenig Parkplätze. Statt Strafzettel zu verteilen, sollte die Stadt lieber neue Parkhäuser bauen.\n\n21 · Lena, 29\nIch fahre mit dem Kinderwagen und muss oft auf die Straße ausweichen. Das ist gefährlich. Falschparker müssen bestraft werden.\n\n22 · Gül, 45\nAls Pflegerin muss ich oft schnell zu Patienten. Manchmal habe ich keine Wahl, als kurz falsch zu parken. Mehr Kontrollen würden meine Arbeit noch schwerer machen.\n\n23 · Bernd Krause, 52, Polizist\nWir sehen jeden Tag, wie Rettungswagen wegen falsch geparkter Autos nicht durchkommen. Hier geht es um Menschenleben.\n\n24 · Erik, 24\nMir ist das ehrlich gesagt ziemlich egal, ich habe kein Auto. Sollen die Autofahrer selbst sehen, wie sie klarkommen.\n\n25 · Annette, 58\nDie Kontrollen gibt es schon, aber die Strafen sind viel zu niedrig. Zehn Euro schrecken niemanden ab. Höhere Strafen und mehr Kontrollen – das wäre richtig.\n\n26 · Oliver, 41\nDie Stadt will doch nur Geld verdienen. Mit Sicherheit hat das nichts zu tun.",
+     "beispiel": {
+      "p": "Heinz",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Sven",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Lena",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Gül",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Bernd Krause",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Erik",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Le da igual: Nein."
+      },
+      {
+       "p": "Annette",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Oliver",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten einen Kurs an der Volkshochschule machen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Kursbedingungen · Volkshochschule Nord\n\n1. Anmeldung\nAnmeldungen sind online, telefonisch oder persönlich möglich. Ein Platz ist erst nach Zahlung der Kursgebühr sicher.\n\n2. Ermäßigung\nSchüler, Studierende, Rentner und Menschen mit geringem Einkommen erhalten gegen Nachweis 30 % Ermäßigung. Die Ermäßigung gilt nicht für Kurse unter 20 €.\n\n3. Abmeldung\nEine kostenlose Abmeldung ist bis eine Woche vor Kursbeginn möglich. Danach wird die volle Gebühr fällig, auch wenn Sie nicht teilnehmen.\n\n4. Kursausfall\nKurse mit weniger als acht Anmeldungen können abgesagt werden. In diesem Fall wird die Gebühr vollständig erstattet.\n\n5. Material\nMaterialkosten (z. B. für Koch- oder Malkurse) sind nicht in der Kursgebühr enthalten und werden direkt bei der Kursleitung bezahlt.",
+     "items": [
+      {
+       "p": "Sie sind Rentner. Ein Kurs kostet 60 €. Sie bezahlen …",
+       "o": [
+        "30 €.",
+        "60 €.",
+        "42 €."
+       ],
+       "c": 2,
+       "exp": "30 % de descuento: 42 €."
+      },
+      {
+       "p": "Drei Tage vor Kursbeginn sagen Sie ab. Sie …",
+       "o": [
+        "müssen die Hälfte bezahlen.",
+        "bekommen das Geld zurück.",
+        "müssen trotzdem alles bezahlen."
+       ],
+       "c": 2,
+       "exp": "Pasado el plazo de una semana se paga todo."
+      },
+      {
+       "p": "Wenn sich nur fünf Personen anmelden, …",
+       "o": [
+        "findet der Kurs sicher statt.",
+        "kann der Kurs ausfallen.",
+        "wird der Kurs teurer."
+       ],
+       "c": 1,
+       "exp": "Menos de ocho: puede cancelarse."
+      },
+      {
+       "p": "Für die Lebensmittel im Kochkurs …",
+       "o": [
+        "bezahlt die Volkshochschule.",
+        "bezahlen Sie nichts.",
+        "bezahlen Sie extra."
+       ],
+       "c": 2,
+       "exp": "Se pagan aparte a la profesora."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 15",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Freunde,\n\nwie versprochen kommt hier mein Bericht über meinen ersten Halbmarathon! Für alle, die neu hier sind: Vor einem Jahr konnte ich nicht einmal zehn Minuten am Stück laufen. Mein Arzt hatte mir damals gesagt, dass ich mich mehr bewegen müsse, weil mein Blutdruck zu hoch war.\n\nAngefangen habe ich mit einer App, die Laufen und Gehen abwechselt. In den ersten Wochen habe ich mich ehrlich gesagt furchtbar gefühlt und wollte mehrmals aufhören. Was mich gerettet hat, war eine Laufgruppe in meinem Viertel. Die Leute dort sind alle keine Profis, und niemand lacht, wenn man langsam ist. Zweimal pro Woche laufen wir zusammen, und danach gibt es immer einen Kaffee.\n\nDen Halbmarathon hat mir übrigens meine Trainerin vorgeschlagen, nicht ich selbst. Ich hielt das für völlig unmöglich. Aber sie hat mir einen Plan gemacht, und nach sechs Monaten Training stand ich am Start in Hamburg.\n\nDie ersten 15 Kilometer liefen erstaunlich gut. Dann kam der berühmte „Mann mit dem Hammer“: Meine Beine wurden schwer wie Blei, und ich musste ein paar Mal gehen. Am Ende habe ich zwei Stunden und 35 Minuten gebraucht – nicht schnell, aber ich war im Ziel! Meine Familie hat dort mit einem riesigen Plakat auf mich gewartet.\n\nUnd mein Blutdruck? Der ist inzwischen völlig normal. Mein Arzt war so beeindruckt, dass er sich jetzt selbst unserer Laufgruppe angeschlossen hat.\n\nEuer Dirk",
+     "beispiel": {
+      "p": "Dirk ist einen Halbmarathon gelaufen.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Dirk hat mit dem Laufen begonnen, weil er abnehmen wollte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por la tensión alta, por consejo médico."
+      },
+      {
+       "p": "Am Anfang hat Dirk das Laufen großen Spaß gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se sentía fatal y quería dejarlo."
+      },
+      {
+       "p": "In der Laufgruppe sind alle Mitglieder sehr schnell.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Nadie es profesional."
+      },
+      {
+       "p": "Die Idee mit dem Halbmarathon kam von der Trainerin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ella se lo propuso."
+      },
+      {
+       "p": "Dirk ist die ganze Strecke gelaufen, ohne zu gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tuvo que andar algunas veces."
+      },
+      {
+       "p": "Dirks Arzt läuft jetzt auch mit der Gruppe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se ha unido al grupo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Weniger Plastik im Supermarkt\n\nAb dem kommenden Jahr müssen Supermärkte in Deutschland Obst und Gemüse in Mengen unter 1,5 Kilogramm ohne Plastikverpackung anbieten. So sieht es ein neues Gesetz vor, das die EU beschlossen hat. Ausnahmen gibt es nur für empfindliche Waren wie Beeren oder Pilze.\n\nDie Supermarktketten haben sich bereits darauf vorbereitet. Viele testen wiederverwendbare Netze, die Kunden an der Kasse kaufen und immer wieder benutzen können. Einige bieten auch Papiertüten an, die allerdings nach Meinung von Umweltschützern nicht unbedingt besser sind, weil ihre Herstellung viel Energie und Wasser verbraucht.\n\nKritik kommt auch von den Landwirten. Sie befürchten, dass unverpacktes Gemüse schneller verdirbt und mehr Lebensmittel weggeworfen werden. Studien dazu gibt es bisher kaum.\n\n\nText 2 · Lesen lernen mit Hund\n\nIn der Stadtbibliothek Augsburg gibt es jeden Dienstagnachmittag besondere Zuhörer: Drei speziell ausgebildete Hunde liegen auf Decken, und Kinder lesen ihnen Geschichten vor. Das Projekt richtet sich an Grundschüler, die Schwierigkeiten mit dem Lesen haben.\n\nDie Idee dahinter ist einfach: Ein Hund lacht nicht, wenn ein Kind einen Fehler macht, und er unterbricht nicht. Viele Kinder, die vor der Klasse Angst haben, trauen sich so, laut zu lesen. Die Besitzerinnen der Hunde sitzen dabei und helfen, wenn ein Wort zu schwer ist.\n\nDie Lehrerinnen der teilnehmenden Schulen berichten von deutlichen Fortschritten. Allerdings ist die Warteliste lang, denn es gibt nur wenige Hunde, die für diese Aufgabe geeignet sind. Ein Hund muss sehr ruhig sein und auch nicht reagieren, wenn ein Kind ihn plötzlich umarmt.",
+     "items": [
+      {
+       "p": "Das neue Gesetz betrifft …",
+       "o": [
+        "Obst und Gemüse in kleineren Mengen.",
+        "nur Beeren und Pilze.",
+        "alle Lebensmittel."
+       ],
+       "c": 0,
+       "exp": "Menos de 1,5 kg; bayas y setas son excepción."
+      },
+      {
+       "p": "Papiertüten sind laut Umweltschützern …",
+       "o": [
+        "die beste Lösung.",
+        "nicht automatisch umweltfreundlicher.",
+        "verboten."
+       ],
+       "c": 1,
+       "exp": "Su fabricación consume mucha energía y agua."
+      },
+      {
+       "p": "Die Landwirte haben Angst, dass …",
+       "o": [
+        "sie weniger verkaufen.",
+        "die Netze zu teuer sind.",
+        "mehr Gemüse kaputtgeht."
+       ],
+       "c": 2,
+       "exp": "Que se estropee antes y se tire más."
+      },
+      {
+       "p": "Bei dem Projekt …",
+       "o": [
+        "lesen Hunde Kindern vor.",
+        "lesen Kinder Hunden vor.",
+        "lernen Kinder, wie man Hunde erzieht."
+       ],
+       "c": 1,
+       "exp": "Los niños leen a perros."
+      },
+      {
+       "p": "Kinder trauen sich, laut zu lesen, weil …",
+       "o": [
+        "sie vorher geübt haben.",
+        "der Hund sie nicht kritisiert.",
+        "keine Erwachsenen da sind."
+       ],
+       "c": 1,
+       "exp": "El perro no se ríe ni interrumpe; sí hay adultos presentes."
+      },
+      {
+       "p": "Das Projekt kann nicht mehr Kinder aufnehmen, weil …",
+       "o": [
+        "die Lehrerinnen keine Zeit haben.",
+        "die Bibliothek zu klein ist.",
+        "es nicht genug passende Hunde gibt."
+       ],
+       "c": 2,
+       "exp": "Pocos perros adecuados."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Ferienbetreuung „Sommerspaß“\nGanztägige Betreuung für Schulkinder von 6 bis 12 in den Sommerferien.\n\nb  Nachhilfe Deutsch\nFür Kinder, deren Muttersprache nicht Deutsch ist, Klassen 1–6.\n\nc  Babysitting-Kurs\nFür Jugendliche ab 14: Wie passe ich richtig auf kleine Kinder auf? Mit Zertifikat.\n\nd  Kinderflohmarkt\nKinder verkaufen ihr Spielzeug selbst. Sonntag 10–14 Uhr, Schulhof.\n\ne  Familienzentrum\nElterncafé für Mütter und Väter mit Babys, jeden Donnerstag.\n\nf  Kinderyoga\nEntspannung und Bewegung für Kinder von 4 bis 8 Jahren.\n\ng  Musikgarten\nSingen und Spielen mit Instrumenten für Kinder ab 18 Monaten mit Eltern.\n\nh  Schachclub\nJugendgruppe ab 8 Jahren, Turniere am Wochenende.\n\ni  Ferienfreizeit Ostsee\nZwei Wochen Zeltlager für Jugendliche von 13 bis 16 Jahren.\n\nj  Leseclub\nKinder ab 10 lesen gemeinsam Bücher und sprechen darüber.",
+     "beispiel": {
+      "p": "Ihre Kollegin muss in den Sommerferien arbeiten und weiß nicht, wo ihr Sohn (8) bleiben soll.",
+      "o": [
+       "a"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Ihre Nachbarin (15) möchte als Babysitterin Geld verdienen, hat aber keine Erfahrung.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Curso con certificado desde 14."
+      },
+      {
+       "p": "Ihr Sohn (10) liest gern und möchte mit anderen über Bücher reden.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Club de lectura desde 10."
+      },
+      {
+       "p": "Ihr Freund ist gerade Vater geworden und möchte andere Eltern kennenlernen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Café para padres con bebés."
+      },
+      {
+       "p": "Ihre Tochter (5) ist oft sehr unruhig.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Yoga infantil 4–8."
+      },
+      {
+       "p": "Ihr Neffe (14) möchte im Sommer mit Gleichaltrigen wegfahren.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Campamento 13–16."
+      },
+      {
+       "p": "Ihr Sohn (9) spielt gern Schach und möchte gegen andere spielen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Grupo juvenil con torneos."
+      },
+      {
+       "p": "Ihre Tochter (3) soll schwimmen lernen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Nadie ofrece natación. 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Verbot von privatem Feuerwerk?",
+     "texto": "In einem Forum lesen Sie Meinungen zum Thema „Sollte es ein Verbot von Feuerwerk an Silvester geben?“\n\nBeispiel · Tanja, 40\nUnser Hund zittert jedes Jahr stundenlang vor Angst. Und am nächsten Morgen liegt überall Müll. Ein Verbot wäre für mich eine Erleichterung.\n\n20 · Markus, 33\nFeuerwerk gehört für mich zu Silvester einfach dazu. Ich freue mich das ganze Jahr darauf, mit meinen Kindern Raketen anzuzünden.\n\n21 · Dr. Elke Sommer, Notärztin\nIn der Silvesternacht behandeln wir jedes Jahr Verletzte mit schweren Verbrennungen. Private Böller sollten verboten werden.\n\n22 · Jürgen, 65\nEin zentrales Feuerwerk, das die Stadt organisiert, wäre doch eine gute Lösung. Schön anzusehen und viel sicherer. Privat müsste man dann nichts mehr zünden.\n\n23 · Anja, 27\nIch finde, man kann nicht alles verbieten. Wer sich an die Regeln hält, sollte auch weiter feiern dürfen.\n\n24 · Holger, 50, Feuerwehrmann\nAn Silvester brennen jedes Jahr Balkone und Mülltonnen. Für uns ist das die schlimmste Nacht des Jahres. Ich bin klar für ein Verbot.\n\n25 · Selin, 19\nIch mag Feuerwerk zwar nicht besonders, aber ein Verbot fände ich übertrieben. Vielleicht sollte man es einfach auf bestimmte Plätze beschränken.\n\n26 · Ralf, 58\nIch verkaufe Feuerwerk in meinem Laden. Für mich wäre ein Verbot das Ende eines wichtigen Geschäfts.",
+     "beispiel": {
+      "p": "Tanja",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Markus",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Dr. Elke Sommer",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Jürgen",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja: solo el municipal."
+      },
+      {
+       "p": "Anja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Holger",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Selin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein: restringir lugares, no prohibir."
+      },
+      {
+       "p": "Ralf",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie ziehen aus Ihrer Mietwohnung aus. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Informationen zur Wohnungsübergabe · Hausverwaltung Meier\n\n1. Termin\nDen Termin für die Übergabe vereinbaren Sie bitte spätestens zwei Wochen vor Ihrem Auszug mit uns. Die Übergabe findet in der Regel am letzten Werktag des Monats statt.\n\n2. Zustand der Wohnung\nDie Wohnung muss besenrein übergeben werden. Alle Einbauten, die Sie ohne unsere Zustimmung vorgenommen haben, sind zu entfernen.\n\n3. Schlüssel\nBei der Übergabe sind alle Schlüssel abzugeben, auch selbst angefertigte Nachschlüssel. Fehlt ein Schlüssel, wird aus Sicherheitsgründen das Schloss auf Ihre Kosten ausgetauscht.\n\n4. Zählerstände\nGemeinsam lesen wir die Zählerstände für Strom, Wasser und Heizung ab. Bitte melden Sie sich selbst beim Stromanbieter ab.\n\n5. Kaution\nDie Kaution wird spätestens sechs Monate nach dem Auszug zurückgezahlt, sobald die Nebenkostenabrechnung erstellt ist.",
+     "items": [
+      {
+       "p": "Wann müssen Sie sich bei der Hausverwaltung melden?",
+       "o": [
+        "sechs Monate vorher",
+        "mindestens zwei Wochen vor dem Auszug",
+        "am letzten Tag des Monats"
+       ],
+       "c": 1,
+       "exp": "Concertar la cita como tarde dos semanas antes."
+      },
+      {
+       "p": "Ein Regal, das Sie ohne Erlaubnis an die Wand geschraubt haben, …",
+       "o": [
+        "dürfen Sie hängen lassen.",
+        "bezahlt die Hausverwaltung.",
+        "müssen Sie abbauen."
+       ],
+       "c": 2,
+       "exp": "Lo instalado sin permiso hay que quitarlo."
+      },
+      {
+       "p": "Sie haben einen Schlüssel verloren. Dann …",
+       "o": [
+        "müssen Sie einen Nachschlüssel machen lassen.",
+        "bekommen Sie die Kaution nicht.",
+        "müssen Sie ein neues Schloss bezahlen."
+       ],
+       "c": 2,
+       "exp": "Se cambia la cerradura a su costa."
+      },
+      {
+       "p": "Den Stromvertrag …",
+       "o": [
+        "übernimmt der neue Mieter.",
+        "müssen Sie selbst kündigen.",
+        "kündigt die Hausverwaltung."
+       ],
+       "c": 1,
+       "exp": "«melden Sie sich selbst beim Stromanbieter ab»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 16",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nheute geht es um ein Thema, das mich in den letzten Wochen sehr beschäftigt hat: mein neuer Job als Busfahrerin. Ja, richtig gelesen! Nach zwölf Jahren als Verkäuferin in einem Modegeschäft habe ich mich getraut, etwas ganz anderes zu machen.\n\nDer Auslöser war eigentlich traurig: Mein Geschäft musste im letzten Frühjahr schließen, weil immer mehr Leute online einkaufen. Eine Weile wusste ich nicht, was ich machen soll. Dann habe ich eine Anzeige der Verkehrsbetriebe gesehen. Sie suchten Busfahrer und boten an, den Busführerschein komplett zu bezahlen. Einzige Bedingung: Man muss danach mindestens zwei Jahre bei ihnen arbeiten.\n\nDie Ausbildung hat drei Monate gedauert und war härter, als ich gedacht hatte. Besonders das Rückwärtsfahren mit dem großen Gelenkbus hat mich fast zur Verzweiflung gebracht. Bei der ersten praktischen Prüfung bin ich durchgefallen, beim zweiten Mal hat es dann geklappt.\n\nJetzt fahre ich seit sechs Wochen die Linie 12 quer durch die Stadt. Was mir am meisten gefällt, sind die Fahrgäste. Es gibt eine ältere Dame, die jeden Morgen mit mir fährt und mir manchmal ein Stück Kuchen mitbringt. Weniger schön sind die Schichten: Manchmal beginne ich um halb fünf morgens, manchmal ende ich erst um Mitternacht.\n\nWürde ich es wieder machen? Auf jeden Fall. Ich hätte nie gedacht, dass ich mit 41 noch einmal so etwas Neues lerne.\n\nEure Petra",
+     "beispiel": {
+      "p": "Petra arbeitet jetzt als Busfahrerin.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Petra hat ihre alte Stelle selbst gekündigt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La tienda cerró."
+      },
+      {
+       "p": "Den Führerschein für den Bus musste Petra selbst bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo pagó la empresa."
+      },
+      {
+       "p": "Petra muss mindestens zwei Jahre bei den Verkehrsbetrieben bleiben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Esa era la condición."
+      },
+      {
+       "p": "Petra hat die praktische Prüfung beim ersten Versuch bestanden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Suspendió la primera vez."
+      },
+      {
+       "p": "Eine Frau bringt Petra manchmal etwas zu essen mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una señora le trae tarta."
+      },
+      {
+       "p": "Petra hat feste Arbeitszeiten am Tag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Turnos desde las 4:30 hasta medianoche."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Mehr Menschen spenden Blut\n\nNach Jahren mit sinkenden Zahlen spenden in Deutschland wieder mehr Menschen Blut. Das Deutsche Rote Kreuz meldet für das vergangene Jahr ein Plus von acht Prozent. Besonders erfreulich sei, dass viele junge Spender dazugekommen seien.\n\nEin Grund dafür sind neue Aktionen an Universitäten und in Betrieben. Statt dass die Menschen zu einem Spendezentrum fahren müssen, kommen mobile Teams direkt zu ihnen. Außerdem können Termine inzwischen online gebucht werden, sodass lange Wartezeiten wegfallen.\n\nTrotzdem reicht das Blut nicht immer. Vor allem im Sommer, wenn viele Spender im Urlaub sind, und rund um Feiertage wird es knapp. Das Rote Kreuz ruft deshalb dazu auf, gerade in diesen Zeiten zu spenden. Blut spenden darf jeder gesunde Mensch zwischen 18 und 68 Jahren.\n\n\nText 2 · Ein Parkplatz wird zum Park\n\nWo bis vor Kurzem 60 Autos standen, wachsen jetzt Bäume, Blumen und Gräser. Die Stadt Stuttgart hat einen großen Parkplatz in der Innenstadt in einen kleinen Park umgewandelt. Es gibt Bänke, einen Trinkbrunnen und einen Spielplatz.\n\nDie Idee kam von Anwohnern, die sich über die Hitze im Sommer beschwert hatten. Der Parkplatz lag mitten in einem Viertel mit vielen Häusern und kaum Grün. Messungen hatten gezeigt, dass es dort an heißen Tagen bis zu fünf Grad wärmer war als in anderen Stadtteilen.\n\nNicht alle waren mit dem Projekt einverstanden. Geschäftsleute befürchteten, dass weniger Kunden kommen, wenn sie nicht mehr parken können. Die Stadt hat deshalb in einem nahe gelegenen Parkhaus günstigere Tarife eingeführt. Nach einem halben Jahr berichten die meisten Geschäfte, dass sie keine Kunden verloren haben.",
+     "items": [
+      {
+       "p": "Im letzten Jahr …",
+       "o": [
+        "haben nur junge Leute gespendet.",
+        "ist die Zahl der Spender gesunken.",
+        "haben mehr Menschen Blut gespendet."
+       ],
+       "c": 2,
+       "exp": "Un 8 % más."
+      },
+      {
+       "p": "Neue Aktionen …",
+       "o": [
+        "finden nur in Spendezentren statt.",
+        "sind nur für Studierende.",
+        "machen das Spenden einfacher."
+       ],
+       "c": 2,
+       "exp": "Equipos móviles y cita online."
+      },
+      {
+       "p": "Besonders wenig Blut gibt es …",
+       "o": [
+        "am Wochenende.",
+        "im Winter.",
+        "im Sommer."
+       ],
+       "c": 2,
+       "exp": "En verano y en torno a festivos."
+      },
+      {
+       "p": "Der Park ist entstanden, weil …",
+       "o": [
+        "Bewohner sich über die Hitze beklagt hatten.",
+        "der Parkplatz nicht mehr benutzt wurde.",
+        "die Stadt einen Spielplatz brauchte."
+       ],
+       "c": 0,
+       "exp": "Quejas por el calor."
+      },
+      {
+       "p": "Die Geschäftsleute …",
+       "o": [
+        "hatten Angst, Kunden zu verlieren.",
+        "wollten mehr Bäume.",
+        "haben den Park bezahlt."
+       ],
+       "c": 0,
+       "exp": "Temían perder clientes por falta de aparcamiento."
+      },
+      {
+       "p": "Nach sechs Monaten …",
+       "o": [
+        "sind viele Geschäfte geschlossen.",
+        "gibt es wieder einen Parkplatz.",
+        "haben die meisten Geschäfte nicht weniger Kunden."
+       ],
+       "c": 2,
+       "exp": "No han perdido clientes."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Hausaufgabenhilfe im Jugendzentrum\nKostenlos, Mo–Do 14–17 Uhr, für alle Schulformen.\n\nb  Fahrschule Spur\nMotorradführerschein in den Ferien, Intensivkurs.\n\nc  Bewerbungscafé\nHilfe bei Lebenslauf und Anschreiben, jeden Freitag, ohne Anmeldung.\n\nd  Jobbörse für Schüler\nFerienjobs und Minijobs für Jugendliche ab 15.\n\ne  Sprachreisen Jugend\nEnglischkurs in Irland für 14- bis 17-Jährige, mit Gastfamilie.\n\nf  Berufsberatung der Arbeitsagentur\nWelcher Beruf passt zu mir? Termin nach Vereinbarung.\n\ng  Jugendchor\nPop und Gospel, Proben jeden Mittwoch.\n\nh  Kletterhalle\nJugendgruppe ab 12 Jahren, Ausrüstung kann geliehen werden.\n\ni  Erste-Hilfe-Kurs\nFür den Führerschein, auch auf Englisch.\n\nj  Streetdance\nHip-Hop und Breakdance für Jugendliche, Anfänger willkommen.",
+     "beispiel": {
+      "p": "Ihr Sohn (16) möchte im Sommer etwas Geld verdienen.",
+      "o": [
+       "d"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Ihre Tochter (17) weiß nicht, was sie nach der Schule machen soll.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Orientación profesional."
+      },
+      {
+       "p": "Ihr Neffe (15) möchte sein Englisch im Ausland verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Irlanda, 14–17."
+      },
+      {
+       "p": "Ihre Nachbarin (18) möchte Motorrad fahren lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Carné de moto intensivo."
+      },
+      {
+       "p": "Ein Freund schreibt seine erste Bewerbung und braucht Hilfe.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Café de solicitudes."
+      },
+      {
+       "p": "Ihr Sohn (13) möchte einen Sport ausprobieren, bei dem man hoch hinaufkommt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Escalada desde 12."
+      },
+      {
+       "p": "Ihre Tochter (14) tanzt gern zu moderner Musik.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Streetdance."
+      },
+      {
+       "p": "Ihr Sohn (16) möchte Schlagzeug spielen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Nadie enseña batería. 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Tempo 30 in der ganzen Stadt?",
+     "texto": "In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollte man in der Stadt Tempo 30 einführen?“\n\nBeispiel · Christa, 55\nVor unserer Schule fahren die Autos viel zu schnell. Tempo 30 überall würde die Kinder schützen.\n\n20 · Dennis, 32, Taxifahrer\nWenn ich überall nur 30 fahren darf, brauche ich für jede Fahrt viel länger. Das kostet die Kunden mehr Geld.\n\n21 · Prof. Lisa Wagner, Verkehrsforscherin\nUnsere Untersuchungen zeigen: Mit Tempo 30 gibt es weniger Unfälle und weniger Lärm, und man kommt kaum später an. Ich empfehle es klar.\n\n22 · Bernd, 60\nAuf den großen Straßen sollte man weiter 50 fahren dürfen. Tempo 30 nur in Wohngebieten reicht völlig.\n\n23 · Ayşe, 37\nIch wohne an einer Hauptstraße und kann nachts wegen des Lärms kaum schlafen. Für mich wäre Tempo 30 ein Segen.\n\n24 · Martin, 44\nDie Busse würden mit Tempo 30 noch langsamer und unattraktiver. Dann fahren noch mehr Leute Auto.\n\n25 · Lea, 21\nIch fahre Fahrrad und fühle mich auf vielen Straßen nicht sicher. Wenn alle langsamer fahren müssen, wäre das viel besser.\n\n26 · Helmut, 72\nIch habe nichts gegen langsameres Fahren, aber wer kontrolliert das? Ohne Kontrollen bringt die Regel gar nichts.",
+     "beispiel": {
+      "p": "Christa",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Dennis",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Prof. Lisa Wagner",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Bernd",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No en toda la ciudad: Nein."
+      },
+      {
+       "p": "Ayşe",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Martin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Lea",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Helmut",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No toma partido a favor: Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie sind Patient in einer Arztpraxis. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hinweise für Patienten · Praxis Dr. Fischer\n\n1. Termine\nTermine vergeben wir telefonisch oder online. Bitte sagen Sie einen Termin, den Sie nicht wahrnehmen können, mindestens 24 Stunden vorher ab. Bei unentschuldigtem Fehlen können wir Ihnen 30 € in Rechnung stellen.\n\n2. Akutsprechstunde\nBei akuten Beschwerden können Sie ohne Termin in unsere offene Sprechstunde kommen: Mo–Fr 8–9 Uhr. Bitte rechnen Sie mit Wartezeiten.\n\n3. Rezepte\nFolgerezepte für Medikamente, die Sie regelmäßig nehmen, können Sie per E-Mail bestellen und nach zwei Werktagen abholen.\n\n4. Krankmeldungen\nEine Krankmeldung können wir nur ausstellen, wenn wir Sie untersucht haben. Telefonische Krankmeldungen sind nur bei leichten Erkältungen möglich.\n\n5. Urlaub\nWährend unseres Urlaubs vertritt uns die Praxis Dr. Schneider in der Bahnhofstraße 7.",
+     "items": [
+      {
+       "p": "Sie haben einen Termin, können aber nicht kommen. Sie …",
+       "o": [
+        "müssen einen neuen Termin online machen.",
+        "müssen immer 30 € bezahlen.",
+        "sollten einen Tag vorher absagen."
+       ],
+       "c": 2,
+       "exp": "Al menos 24 horas antes; si no, pueden cobrar 30 €."
+      },
+      {
+       "p": "Sie haben plötzlich starke Halsschmerzen. Sie können …",
+       "o": [
+        "morgens ohne Termin kommen.",
+        "nur mit Termin kommen.",
+        "nur am Nachmittag kommen."
+       ],
+       "c": 0,
+       "exp": "Consulta abierta de 8 a 9 h."
+      },
+      {
+       "p": "Sie brauchen ein Rezept für Ihr Blutdruckmittel. Sie …",
+       "o": [
+        "können es per E-Mail bestellen.",
+        "müssen in die Sprechstunde kommen.",
+        "bekommen es sofort am Telefon."
+       ],
+       "c": 0,
+       "exp": "Recetas de continuación por email."
+      },
+      {
+       "p": "Wenn die Praxis im Urlaub ist, …",
+       "o": [
+        "gehen Sie zu einem anderen Arzt.",
+        "können Sie telefonisch eine Krankmeldung bekommen.",
+        "müssen Sie warten."
+       ],
+       "c": 0,
+       "exp": "Le sustituye Dr. Schneider."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 17",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leserinnen und Leser,\n\nnach langer Pause gibt es heute wieder einen Beitrag – und zwar über unseren Urlaub in Schweden, der ganz anders war als alle Urlaube vorher. Wir sind nämlich zum ersten Mal mit einem Wohnmobil gefahren.\n\nEigentlich wollten mein Mann und ich wie immer eine Ferienwohnung mieten. Aber unsere Freunde Jens und Sabine hatten so von ihrem Wohnmobil-Urlaub geschwärmt, dass wir es auch ausprobieren wollten. Sie haben uns sogar ihr eigenes Fahrzeug geliehen – mit der Bitte, es heil zurückzubringen.\n\nDie ersten Tage waren etwas chaotisch. Das Wohnmobil ist sieben Meter lang, und ich hatte Angst, durch enge Straßen zu fahren. Deshalb ist am Anfang nur mein Mann gefahren. Nach einer Woche habe ich mich dann auch getraut. Außerdem mussten wir lernen, mit wenig Platz auszukommen. Wer schon einmal versucht hat, zu zweit in einer winzigen Küche zu kochen, weiß, wovon ich spreche!\n\nDas Schönste war die Freiheit. In Schweden darf man an vielen Orten eine Nacht frei in der Natur stehen, solange man niemanden stört. So haben wir an Seen übernachtet, an denen weit und breit kein Mensch war. Morgens sind wir direkt aus dem Bett ins Wasser gesprungen – auch wenn es nur 16 Grad warm war.\n\nWeniger schön waren die Mücken. Trotz Mückenspray sahen wir nach drei Tagen aus, als hätten wir eine Krankheit.\n\nNächstes Jahr möchten wir wieder mit dem Wohnmobil verreisen. Allerdings überlegen wir, ein eigenes zu mieten. Jens und Sabine haben nämlich gemerkt, dass wir einen kleinen Kratzer gemacht haben …\n\nEure Birgit",
+     "beispiel": {
+      "p": "Birgit und ihr Mann waren in Schweden.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Birgit und ihr Mann haben schon oft Urlaub im Wohnmobil gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fue la primera vez."
+      },
+      {
+       "p": "Das Wohnmobil gehört Freunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Jens y Sabine se lo prestaron."
+      },
+      {
+       "p": "Birgit ist von Anfang an selbst gefahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Al principio solo condujo su marido."
+      },
+      {
+       "p": "In Schweden darf man an manchen Orten draußen übernachten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una noche en la naturaleza sin molestar."
+      },
+      {
+       "p": "Das Wasser in den Seen war sehr warm.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo 16 grados."
+      },
+      {
+       "p": "Nächstes Jahr möchten sie wieder das Wohnmobil von Jens und Sabine nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Piensan alquilar uno, por el arañazo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Smartphones machen Kinder kurzsichtig\n\nImmer mehr Kinder in Deutschland brauchen eine Brille. Augenärzte sehen den Grund vor allem darin, dass Kinder viel Zeit vor Bildschirmen verbringen und zu selten draußen sind. Eine Studie aus Hamburg zeigt, dass heute fast jedes dritte Kind im Alter von zwölf Jahren kurzsichtig ist. Vor 20 Jahren war es noch jedes fünfte.\n\nEntscheidend sei dabei nicht nur der kurze Abstand zum Bildschirm, sondern vor allem das fehlende Tageslicht, erklären die Forscher. Wer täglich mindestens zwei Stunden draußen verbringt, hat ein deutlich geringeres Risiko, kurzsichtig zu werden – auch wenn er viel liest oder am Handy ist.\n\nDie Ärzte empfehlen deshalb, dass Kinder mehr Zeit im Freien verbringen. Einige Schulen haben bereits reagiert und verlegen den Unterricht an sonnigen Tagen teilweise nach draußen.\n\n\nText 2 · Eine Stadt teilt ihre Werkzeuge\n\nBohrmaschine, Leiter, Rasenmäher: Viele Dinge braucht man nur ein paarmal im Jahr. In Göttingen gibt es deshalb seit einem Jahr eine „Leihbar“. In einem ehemaligen Laden in der Innenstadt können Bürger über 400 Gegenstände ausleihen – vom Zelt über die Nähmaschine bis zum Fondue-Set.\n\nWer etwas ausleihen möchte, muss Mitglied werden. Der Beitrag beträgt zehn Euro im Jahr. Die Gegenstände können dann eine Woche lang kostenlos ausgeliehen werden. Viele der Dinge wurden von Bürgern gespendet, andere hat der Verein mit Geld der Stadt gekauft.\n\nDie Leihbar wird von Freiwilligen betrieben und hat dreimal pro Woche geöffnet. Am beliebtesten sind Werkzeuge und Campingausrüstung. Neu ist eine kleine Werkstatt, in der Mitglieder mit Hilfe von Fachleuten Möbel bauen oder reparieren können.",
+     "items": [
+      {
+       "p": "Heute sind …",
+       "o": [
+        "alle Kinder kurzsichtig.",
+        "weniger Kinder kurzsichtig als früher.",
+        "mehr Kinder kurzsichtig als früher."
+       ],
+       "c": 2,
+       "exp": "Uno de cada tres frente a uno de cada cinco."
+      },
+      {
+       "p": "Laut den Forschern ist besonders wichtig, …",
+       "o": [
+        "wie nah Kinder am Bildschirm sitzen.",
+        "wie viel Kinder lesen.",
+        "wie viel Zeit Kinder im Tageslicht verbringen."
+       ],
+       "c": 2,
+       "exp": "Sobre todo la falta de luz natural."
+      },
+      {
+       "p": "Manche Schulen …",
+       "o": [
+        "machen den Unterricht manchmal draußen.",
+        "geben den Kindern Brillen.",
+        "haben Handys verboten."
+       ],
+       "c": 0,
+       "exp": "Clases al aire libre en días soleados."
+      },
+      {
+       "p": "In der Leihbar …",
+       "o": [
+        "kann man Werkzeuge reparieren lassen.",
+        "kann man gebrauchte Werkzeuge kaufen.",
+        "kann man Dinge ausleihen, die man selten braucht."
+       ],
+       "c": 2,
+       "exp": "Objetos de uso poco frecuente."
+      },
+      {
+       "p": "Um etwas auszuleihen, …",
+       "o": [
+        "muss man selbst etwas spenden.",
+        "muss man einen kleinen Jahresbeitrag bezahlen.",
+        "muss man pro Woche bezahlen."
+       ],
+       "c": 1,
+       "exp": "10 € al año; el préstamo es gratis."
+      },
+      {
+       "p": "In der neuen Werkstatt …",
+       "o": [
+        "werden Werkzeuge verkauft.",
+        "arbeiten nur Fachleute.",
+        "können Mitglieder selbst Möbel bauen."
+       ],
+       "c": 2,
+       "exp": "Con ayuda de expertos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Tanzschule Swing\nDiscofox für Paare, Anfängerkurs am Freitagabend.\n\nb  Fotoclub Linse\nTreffen jeden ersten Montag, gemeinsame Ausflüge zum Fotografieren.\n\nc  Schwimmschule Welle\nAquajogging für Menschen mit Gelenkproblemen.\n\nd  Kochkurs Italien\nPasta selbst machen, Samstagnachmittag.\n\ne  Wanderclub Höhenluft\nMehrtägige Wanderungen in den Alpen, nur für erfahrene Wanderer.\n\nf  Lauftreff City\nGemeinsam laufen, alle Niveaus, Sonntag 9 Uhr.\n\ng  Gärtnerei Grünzeug\nKurs: Gemüse auf dem Balkon anbauen.\n\nh  Strickcafé\nStricken und Häkeln lernen und dabei Kaffee trinken.\n\ni  Imkerverein\nEinführung in die Bienenhaltung, vier Samstage.\n\nj  Chor Stimmband\nMännerchor sucht Sänger aller Altersgruppen.",
+     "beispiel": {
+      "p": "Ihre Freundin hat Probleme mit den Knien und möchte trotzdem Sport machen.",
+      "o": [
+       "c"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Ihr Mann möchte gern in einem Chor singen.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Coro masculino."
+      },
+      {
+       "p": "Sie möchten mit Ihrem Partner tanzen lernen.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Discofox para parejas."
+      },
+      {
+       "p": "Ihre Mutter möchte lernen, wie man einen Schal strickt.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Café de punto."
+      },
+      {
+       "p": "Ihr Kollege fotografiert gern und sucht Gleichgesinnte.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Club de fotografía."
+      },
+      {
+       "p": "Sie wohnen in einer Wohnung und möchten Tomaten selbst anbauen.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Huerto en el balcón."
+      },
+      {
+       "p": "Ihr Onkel interessiert sich für Honig und möchte selbst Bienen haben.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Introducción a la apicultura."
+      },
+      {
+       "p": "Ihre Schwester möchte zum ersten Mal in den Bergen wandern.",
+       "o": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "El club de montaña es solo para expertos. 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person dafür, dass Hunde in Restaurants erlaubt sind?",
+     "texto": "In einer Zeitung lesen Sie Kommentare zum Thema „Sollten Hunde in Restaurants erlaubt sein?“\n\nBeispiel · Gabi, 52\nMein Hund liegt immer ruhig unter dem Tisch. Ich verstehe nicht, warum er draußen bleiben soll.\n\n20 · Tim, 34, Koch\nIn einem Restaurant geht es um Hygiene. Tiere haben dort nichts zu suchen, auch wenn sie noch so lieb sind.\n\n21 · Ingrid, 68\nIch habe eine Allergie gegen Hundehaare. Wenn neben mir ein Hund liegt, muss ich gehen. Das ist nicht fair.\n\n22 · Paolo, 45, Wirt\nBei uns sind Hunde willkommen, und viele Gäste kommen gerade deswegen. Jeder Wirt sollte das selbst entscheiden dürfen – und ich sage Ja.\n\n23 · Nina, 30\nIch finde, für Hunde sollte es einen eigenen Bereich geben, zum Beispiel auf der Terrasse. Dann haben alle etwas davon.\n\n24 · Robert, 57\nIch gehe ins Restaurant, um in Ruhe zu essen. Bellende Hunde stören mich. Sie sollten verboten sein.\n\n25 · Klara, 26\nIn Frankreich und Italien ist das ganz normal, und niemand regt sich darüber auf. Warum nicht auch bei uns?\n\n26 · Detlef, 63\nKleine Hunde – meinetwegen. Aber große Hunde blockieren die Gänge und machen den Kellnern das Leben schwer. Die sollten verboten werden.",
+     "beispiel": {
+      "p": "Gabi",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Tim",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Ingrid",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Paolo",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Nina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "A favor con zonas: Ja."
+      },
+      {
+       "p": "Robert",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Klara",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Detlef",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Contra los grandes: Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten ins Freibad gehen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln für das Schwimmbad · Freibad Sonnenwiese\n\n1. Öffnungszeiten\nDas Freibad ist von Mai bis September täglich von 8 bis 20 Uhr geöffnet. Bei Gewitter wird das Becken sofort geräumt.\n\n2. Eintritt\nErwachsene zahlen 5 €, Kinder von 6 bis 17 Jahren 2,50 €. Kinder unter 6 Jahren haben freien Eintritt. Ab 18 Uhr gilt für alle ein ermäßigter Abendtarif von 3 €.\n\n3. Kinder\nKinder unter 10 Jahren dürfen das Bad nur in Begleitung eines Erwachsenen besuchen.\n\n4. Sprungturm\nDer Sprungturm ist nur zu bestimmten Zeiten geöffnet, die an der Kasse aushängen. Springen ist nur erlaubt, wenn das Becken darunter frei ist.\n\n5. Essen und Trinken\nMitgebrachte Speisen dürfen nur auf der Liegewiese verzehrt werden. Glasflaschen sind im gesamten Bad verboten.",
+     "items": [
+      {
+       "p": "Sie gehen mit Ihrem Sohn (8) um 15 Uhr ins Bad. Sie zahlen zusammen …",
+       "o": [
+        "6 €.",
+        "7,50 €.",
+        "5 €."
+       ],
+       "c": 1,
+       "exp": "5 € + 2,50 € = 7,50 €."
+      },
+      {
+       "p": "Ihre Tochter (9) möchte mit einer Freundin (9) allein ins Bad. Das …",
+       "o": [
+        "kostet weniger.",
+        "geht nicht.",
+        "geht, wenn sie bis 18 Uhr bleiben."
+       ],
+       "c": 1,
+       "exp": "Menores de 10 solo con adulto."
+      },
+      {
+       "p": "Ab 18 Uhr …",
+       "o": [
+        "ist der Eintritt für Erwachsene billiger.",
+        "ist das Bad geschlossen.",
+        "können Kinder umsonst rein."
+       ],
+       "c": 0,
+       "exp": "Tarifa de tarde 3 €."
+      },
+      {
+       "p": "Ihr mitgebrachtes Essen …",
+       "o": [
+        "dürfen Sie auf der Wiese essen.",
+        "ist verboten.",
+        "dürfen Sie überall essen."
+       ],
+       "c": 0,
+       "exp": "Solo en el césped."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 18",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo ihr Lieben,\n\nviele von euch haben mich gefragt, wie es mir in meinem neuen Job geht. Hier also endlich die Antwort: Seit drei Monaten arbeite ich als Erzieherin in einem Waldkindergarten in der Nähe von Freiburg.\n\nVorher war ich acht Jahre lang in einer ganz normalen Kita in der Stadt. Die Arbeit hat mir gefallen, aber die Räume waren eng und laut, und ich hatte abends oft Kopfschmerzen. Als ich dann die Stellenanzeige gesehen habe, habe ich nicht lange überlegt, obwohl ich im neuen Job etwas weniger verdiene.\n\nBei uns gibt es kein Gebäude, nur einen Bauwagen, in dem wir bei sehr schlechtem Wetter Schutz suchen. Sonst sind wir mit den 20 Kindern den ganzen Tag draußen – im Sommer genauso wie bei minus fünf Grad. Spielzeug brauchen die Kinder kaum: Aus Stöcken werden Schwerter, aus Blättern Suppe.\n\nAm Anfang hatte ich Sorge, dass die Kinder oft krank werden. Das Gegenteil ist der Fall: Sie sind seltener erkältet als die Kinder in meiner alten Kita. Und ich übrigens auch!\n\nNatürlich ist nicht alles perfekt. Wenn es eine Woche lang regnet, ist es anstrengend, alle Kinder warm und trocken zu halten. Und manche Eltern sind nicht begeistert, wenn ihr Kind abends schmutzig nach Hause kommt. Deshalb haben wir jetzt einen Elternabend organisiert, auf dem wir unser Konzept noch einmal genau erklären.\n\nIch bereue meine Entscheidung keinen Tag. Wer mag, kann mich gern einmal besuchen – aber bitte mit Gummistiefeln!\n\nEure Lena",
+     "beispiel": {
+      "p": "Lena arbeitet in einem Kindergarten.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Lena hat vorher nur kurz in einer anderen Kita gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fueron ocho años."
+      },
+      {
+       "p": "In ihrer neuen Stelle bekommt Lena mehr Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gana algo menos."
+      },
+      {
+       "p": "Die Kinder verbringen fast die ganze Zeit im Freien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo van al Bauwagen con muy mal tiempo."
+      },
+      {
+       "p": "Die Kinder im Waldkindergarten sind öfter krank.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Es al revés: se resfrían menos."
+      },
+      {
+       "p": "Einige Eltern sind mit dem schmutzigen Zustand ihrer Kinder unzufrieden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No les entusiasma que vuelvan sucios."
+      },
+      {
+       "p": "Lena möchte wieder in ihrer alten Kita arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No se arrepiente ni un día."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Mehr Menschen fahren mit dem Zug in den Urlaub\n\nDie Deutschen entdecken die Bahn als Urlaubsverkehrsmittel. Nach Angaben eines Reiseverbands ist die Zahl der Bahnreisen ins europäische Ausland im letzten Jahr um fast 20 Prozent gestiegen. Besonders beliebt sind Nachtzüge, zum Beispiel nach Wien, Rom oder Stockholm.\n\nViele Reisende nennen den Umweltschutz als wichtigsten Grund. Aber auch der Komfort spielt eine Rolle: Man kann lesen, arbeiten oder schlafen und kommt ohne lange Kontrollen am Flughafen direkt im Stadtzentrum an.\n\nKritik gibt es vor allem an den Preisen. Ein Platz im Schlafwagen ist oft teurer als ein Flug. Außerdem sind die Nachtzüge in der Hauptsaison schnell ausgebucht. Der Reiseverband rät deshalb, Tickets mehrere Monate im Voraus zu buchen.\n\n\nText 2 · Ein Dorf rettet seinen Laden\n\nAls der letzte Lebensmittelladen in Wennigsen-Ost vor zwei Jahren schließen musste, war die Aufregung groß. Besonders ältere Bewohner, die kein Auto haben, wussten nicht, wie sie einkaufen sollten. Der nächste Supermarkt ist zwölf Kilometer entfernt, und der Bus fährt nur zweimal am Tag.\n\nEin Jahr später gründeten 180 Bewohner eine Genossenschaft und kauften das Geschäft. Jeder zahlte mindestens 100 Euro. Heute arbeiten dort zwei Angestellte und mehrere Ehrenamtliche. Viele Produkte kommen von Bauernhöfen aus der Umgebung.\n\nDer Laden ist inzwischen mehr als nur ein Geschäft: In einer kleinen Ecke gibt es Kaffee und Kuchen, und einmal pro Woche kommt eine Mitarbeiterin der Sparkasse, bei der man Geld abheben kann.",
+     "items": [
+      {
+       "p": "Im letzten Jahr …",
+       "o": [
+        "sind mehr Menschen mit dem Zug ins Ausland gefahren.",
+        "sind weniger Menschen geflogen als mit dem Zug gefahren.",
+        "gab es mehr Nachtzüge als früher."
+       ],
+       "c": 0,
+       "exp": "Los viajes en tren al extranjero subieron casi un 20 %. No se dice que haya más trenes ni que se vuele menos que en tren."
+      },
+      {
+       "p": "Viele Reisende fahren mit dem Zug, weil …",
+       "o": [
+        "es billiger ist als Fliegen.",
+        "sie die Umwelt schützen wollen.",
+        "die Züge sehr pünktlich sind."
+       ],
+       "c": 1,
+       "exp": "La protección del medio ambiente es el motivo principal; el precio es justo la crítica."
+      },
+      {
+       "p": "Der Reiseverband empfiehlt, …",
+       "o": [
+        "in der Nebensaison zu reisen.",
+        "früh zu buchen.",
+        "lieber am Tag zu fahren."
+       ],
+       "c": 1,
+       "exp": "Reservar con varios meses de antelación."
+      },
+      {
+       "p": "Der alte Laden wurde geschlossen, …",
+       "o": [
+        "weil es zu wenige Kunden mit Auto gab.",
+        "und viele ältere Menschen hatten danach Probleme beim Einkaufen.",
+        "weil ein neuer Supermarkt eröffnet hat."
+       ],
+       "c": 1,
+       "exp": "Sobre todo los mayores sin coche no sabían cómo comprar. El supermercado está a 12 km, no es nuevo."
+      },
+      {
+       "p": "Die Bewohner …",
+       "o": [
+        "haben den Laden gemeinsam gekauft.",
+        "bekommen 100 Euro, wenn sie dort einkaufen.",
+        "arbeiten alle ohne Bezahlung im Laden."
+       ],
+       "c": 0,
+       "exp": "Fundaron una cooperativa; hay dos empleados pagados además de voluntarios."
+      },
+      {
+       "p": "Im Laden kann man heute auch …",
+       "o": [
+        "jeden Tag zur Bank gehen.",
+        "Bauernhöfe besichtigen.",
+        "einmal pro Woche Geld bekommen."
+       ],
+       "c": 2,
+       "exp": "Una empleada de la Sparkasse viene una vez por semana."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Fahrradwerkstatt Speiche\nWir reparieren Ihr Rad – auch am Samstag. Keine Termine nötig.\n\nb  Nachhilfe Plus\nMathematik und Englisch für Schüler der Klassen 5–10, Einzelunterricht bei Ihnen zu Hause.\n\nc  Umzugshelfer Schmidt\nWir tragen Ihre Möbel – schnell und günstig. Auch kleine Umzüge.\n\nd  Volkshochschule\nKurs „Deutsch im Beruf“: Bewerbungen schreiben und Vorstellungsgespräche üben. Für Teilnehmende ab Niveau B1.\n\ne  Sprachschule Lingua\nSpanisch für Anfänger, zehn Abende, Gruppen mit max. 8 Personen.\n\nf  Fahrrad-Verleih am Bahnhof\nE-Bikes und Tourenräder ab 15 € pro Tag. Auch Kindersitze.\n\ng  Computerhilfe Meyer\nIhr Laptop ist langsam? Wir kommen zu Ihnen nach Hause und helfen sofort.\n\nh  Babysitter-Börse\nErfahrene Babysitter für Abende und Wochenenden. Alle mit Erste-Hilfe-Kurs.\n\ni  Musikschule Klangfarbe\nGitarrenunterricht für Kinder ab 8 Jahren, auch Leihinstrumente.\n\nj  Möbelbörse Zweite Chance\nGebrauchte Möbel in gutem Zustand, Lieferung möglich.",
+     "beispiel": {
+      "p": "Ihre Nachbarin möchte bei einer Firma anfangen und muss sich dafür vorstellen.",
+      "o": [
+       "d"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Ein Freund besucht Sie und möchte mit Ihnen eine Radtour machen, hat aber kein Fahrrad.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Alquiler de bicis en la estación. El taller solo repara."
+      },
+      {
+       "p": "Ihr Sohn hat schlechte Noten in Mathe.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Clases particulares de matemáticas."
+      },
+      {
+       "p": "Sie ziehen in eine neue Wohnung und brauchen noch einen Schrank.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Muebles de segunda mano con entrega. Los Umzugshelfer solo transportan, no venden."
+      },
+      {
+       "p": "Sie und Ihr Partner möchten am Samstagabend ins Kino gehen. Ihre Kinder sind 3 und 5.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Canguros para noches y fines de semana."
+      },
+      {
+       "p": "Ihre Tochter (10) möchte ein Instrument lernen, aber Sie möchten noch keins kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Guitarra desde 8 años con instrumentos prestados."
+      },
+      {
+       "p": "Ihr Computer startet nicht mehr, und Sie kennen sich mit Technik nicht aus.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Ayuda a domicilio con el ordenador."
+      },
+      {
+       "p": "Sie möchten im Urlaub in Italien besser mit den Leuten sprechen können.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Hay español, pero no italiano: 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person dafür, im Urlaub auf das Handy zu verzichten?",
+     "texto": "In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollte man im Urlaub das Handy ausschalten?“\n\nBeispiel · Ulrike, 41\nIm Urlaub will ich mich erholen. Deshalb bleibt mein Handy zwei Wochen lang in der Schublade.\n\n20 · Marco, 29\nOhne Handy würde ich mich im Ausland verlaufen. Karten, Fahrpläne, Übersetzungen – das brauche ich alles unterwegs.\n\n21 · Brigitte, 63\nFrüher sind wir auch ohne Handy verreist, und es war wunderbar. Man redet mehr miteinander und schaut sich die Landschaft an statt den Bildschirm.\n\n22 · Jonas, 35\nIch bin selbstständig. Wenn ich zwei Wochen nicht erreichbar bin, verliere ich vielleicht Kunden. Das kann ich mir nicht leisten.\n\n23 · Sevgi, 24\nIch mache es so: Fotos ja, aber keine E-Mails und keine sozialen Netzwerke. Das Handy ganz auszuschalten, ist mir zu extrem.\n\n24 · Hartmut, 58\nSeit ich im Urlaub das Handy zu Hause lasse, schlafe ich viel besser. Das kann ich jedem nur empfehlen.\n\n25 · Lisa, 31\nMeine Eltern sind alt und krank. Ich muss erreichbar sein, falls etwas passiert.\n\n26 · Uwe, 47\nAm Anfang war es schwer, aber nach drei Tagen habe ich das Handy gar nicht mehr vermisst. Nächstes Jahr mache ich das wieder.",
+     "beispiel": {
+      "p": "Ulrike",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Marco",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Lo necesita: Nein."
+      },
+      {
+       "p": "Brigitte",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Jonas",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Sevgi",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Lo usa a medias, no lo apaga: Nein."
+      },
+      {
+       "p": "Hartmut",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Lisa",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Uwe",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie wohnen seit Kurzem in einem Studentenwohnheim. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hausordnung · Studentenwohnheim Am Lindenpark\n\n1. Ruhezeiten\nVon 22 bis 7 Uhr sowie sonntags ganztägig ist auf Ruhe zu achten. Partys in den Gemeinschaftsräumen sind bis 24 Uhr erlaubt, müssen aber eine Woche vorher beim Hausmeister angemeldet werden.\n\n2. Küche\nJede Etage hat eine Gemeinschaftsküche. Geschirr muss nach dem Benutzen sofort gespült werden. Lebensmittel im Kühlschrank sind mit Namen zu beschriften; nicht beschriftete Lebensmittel werden freitags entsorgt.\n\n3. Besuch\nGäste dürfen höchstens drei Nächte hintereinander im Wohnheim übernachten. Für längere Aufenthalte ist eine Genehmigung der Verwaltung nötig.\n\n4. Fahrräder\nFahrräder dürfen nur im Keller oder in den Fahrradständern vor dem Haus abgestellt werden, nicht in den Fluren.\n\n5. Auszug\nDas Zimmer muss beim Auszug gereinigt und leer übergeben werden. Ein Termin für die Übergabe ist mindestens zwei Wochen vorher mit dem Hausmeister zu vereinbaren.",
+     "items": [
+      {
+       "p": "Sie möchten am Samstag im Gemeinschaftsraum Ihren Geburtstag feiern. Sie müssen …",
+       "o": [
+        "die Verwaltung um Erlaubnis bitten.",
+        "die Party vorher beim Hausmeister anmelden.",
+        "die Party um 22 Uhr beenden."
+       ],
+       "c": 1,
+       "exp": "Hasta las 24 h y avisando al conserje una semana antes; la administración es para visitas largas."
+      },
+      {
+       "p": "Ihr Joghurt im Kühlschrank ist verschwunden. Wahrscheinlich …",
+       "o": [
+        "war er abgelaufen.",
+        "haben Sie ihn nicht gespült.",
+        "stand kein Name darauf."
+       ],
+       "c": 2,
+       "exp": "Lo no etiquetado se tira los viernes."
+      },
+      {
+       "p": "Ihre Schwester möchte Sie eine Woche lang besuchen und bei Ihnen schlafen. Sie …",
+       "o": [
+        "dürfen das nicht.",
+        "brauchen dafür eine Erlaubnis.",
+        "müssen dem Hausmeister Bescheid sagen."
+       ],
+       "c": 1,
+       "exp": "Más de tres noches requiere permiso de la administración."
+      },
+      {
+       "p": "Bevor Sie ausziehen, …",
+       "o": [
+        "dürfen Sie Ihr Fahrrad in den Flur stellen.",
+        "müssen Sie einen Termin mit dem Hausmeister machen.",
+        "müssen Sie die Küche putzen."
+       ],
+       "c": 1,
+       "exp": "Cita para la entrega con dos semanas de antelación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 19",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leute,\n\nheute möchte ich euch von einem Experiment erzählen, das mein Leben ziemlich verändert hat: Ich habe ein Jahr lang keine neue Kleidung gekauft.\n\nAngefangen hat alles, als ich beim Umzug meinen Kleiderschrank ausräumen musste. Ich habe über 60 T-Shirts gezählt, von denen ich viele noch nie getragen hatte – manche hatten sogar noch das Preisschild. Da habe ich mich wirklich geschämt.\n\nDie Regeln für mein Experiment waren einfach: keine neuen Kleidungsstücke, auch nicht im Angebot. Erlaubt waren nur Unterwäsche und Socken sowie Kleidung aus zweiter Hand, aber höchstens fünf Teile im ganzen Jahr.\n\nDie ersten Wochen waren schwieriger als gedacht. Jedes Mal, wenn ich an einem Schaufenster vorbeiging, wollte ich hineingehen. Also habe ich meinen Weg zur Arbeit geändert und mich von den Newslettern der Online-Shops abgemeldet. Das hat sehr geholfen.\n\nÜberrascht hat mich, wie wenig die anderen gemerkt haben. Meine Kollegen haben mich erst nach acht Monaten gefragt, warum ich so oft denselben Pullover trage. Und als ich es ihnen erklärt habe, wollten zwei von ihnen das Experiment sofort selbst machen.\n\nAm Ende habe ich nur drei Teile aus zweiter Hand gekauft und ungefähr 1.200 Euro gespart. Von dem Geld habe ich mir einen Sprachkurs in Italien gegönnt.\n\nGanz aufhören werde ich mit dem Einkaufen nicht. Aber ich überlege jetzt bei jedem Teil zweimal, ob ich es wirklich brauche.\n\nEure Johanna",
+     "beispiel": {
+      "p": "Johanna hat ein Jahr lang keine neue Kleidung gekauft.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Johanna hatte viele Kleidungsstücke, die sie nie getragen hatte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Algunas aún con la etiqueta del precio."
+      },
+      {
+       "p": "Während des Experiments durfte Johanna gar keine Kleidung kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Podía comprar ropa interior, calcetines y hasta cinco prendas de segunda mano."
+      },
+      {
+       "p": "Johanna ist einen anderen Weg zur Arbeit gegangen, um nicht in Versuchung zu kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cambió el camino para no pasar por escaparates."
+      },
+      {
+       "p": "Ihre Kollegen haben sofort bemerkt, dass sie keine neue Kleidung trägt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tardaron ocho meses en preguntar."
+      },
+      {
+       "p": "Johanna hat die erlaubten fünf Teile aus zweiter Hand alle gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo compró tres."
+      },
+      {
+       "p": "Mit dem gesparten Geld hat sie eine Reise mit Kurs gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un curso de idiomas en Italia."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Immer mehr Senioren studieren\n\nAn deutschen Universitäten sitzen immer mehr ältere Menschen im Hörsaal. Nach Angaben des Statistischen Bundesamts sind derzeit rund 40.000 Gasthörer über 60 Jahre eingeschrieben, doppelt so viele wie vor zehn Jahren. Die meisten interessieren sich für Geschichte, Philosophie oder Kunst.\n\nGasthörer müssen keine Prüfungen ablegen und bekommen keinen Abschluss. Dafür zahlen sie je nach Universität zwischen 50 und 200 Euro pro Semester. Ein Abitur ist nicht nötig.\n\nBei den jüngeren Studierenden sind die Senioren meistens willkommen. Nur wenn Seminare sehr voll sind, gibt es manchmal Ärger. Einige Universitäten haben deshalb eingeführt, dass reguläre Studierende bei der Platzvergabe Vorrang haben.\n\n\nText 2 · Mit dem Hund ins Büro\n\nImmer mehr Firmen erlauben ihren Mitarbeitern, den Hund mit zur Arbeit zu bringen. Eine Umfrage unter 500 Unternehmen ergab, dass inzwischen jedes fünfte Büro „hundefreundlich“ ist.\n\nDie Vorteile liegen laut Experten auf der Hand: Hundebesitzer müssen keinen Hundesitter bezahlen und können länger im Büro bleiben. Außerdem machen die Tiere gute Laune, und die Mitarbeiter gehen in der Mittagspause öfter an die frische Luft.\n\nDamit es keinen Streit gibt, sollten allerdings klare Regeln gelten. Alle Kollegen müssen einverstanden sein, und es dürfen nur ruhige, gut erzogene Hunde mitkommen. Manche Firmen erlauben höchstens zwei Hunde gleichzeitig im Büro.",
+     "items": [
+      {
+       "p": "Heute studieren …",
+       "o": [
+        "vor allem Senioren mit Abitur.",
+        "mehr ältere Menschen als früher.",
+        "weniger junge Leute als vor zehn Jahren."
+       ],
+       "c": 1,
+       "exp": "El doble que hace diez años. No se necesita bachillerato."
+      },
+      {
+       "p": "Gasthörer …",
+       "o": [
+        "können einen Abschluss machen.",
+        "bezahlen eine Gebühr, machen aber keine Prüfungen.",
+        "studieren kostenlos."
+       ],
+       "c": 1,
+       "exp": "Pagan 50–200 € por semestre y no hacen exámenes."
+      },
+      {
+       "p": "Probleme gibt es, wenn …",
+       "o": [
+        "zu viele Leute an einem Seminar teilnehmen wollen.",
+        "die Senioren zu viele Fragen stellen.",
+        "die Gasthörer nicht bezahlen."
+       ],
+       "c": 0,
+       "exp": "Cuando los seminarios están llenos; por eso los estudiantes regulares tienen prioridad."
+      },
+      {
+       "p": "In jedem fünften Büro …",
+       "o": [
+        "dürfen Hunde mitgebracht werden.",
+        "arbeiten Hundesitter.",
+        "gibt es einen eigenen Hund."
+       ],
+       "c": 0,
+       "exp": "Uno de cada cinco es «hundefreundlich»."
+      },
+      {
+       "p": "Ein Vorteil ist, dass …",
+       "o": [
+        "die Mitarbeiter weniger Pausen machen.",
+        "die Mitarbeiter mittags mehr nach draußen gehen.",
+        "die Firma Geld spart."
+       ],
+       "c": 1,
+       "exp": "Salen más al aire libre; el ahorro del Hundesitter es del empleado, no de la empresa."
+      },
+      {
+       "p": "Hunde sollten nur ins Büro kommen, wenn …",
+       "o": [
+        "sie nicht größer als ein bestimmtes Maß sind.",
+        "die Kollegen nichts dagegen haben.",
+        "der Chef selbst einen Hund hat."
+       ],
+       "c": 1,
+       "exp": "Todos los compañeros deben estar de acuerdo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Reisebüro Fernweh\nRundreisen durch Asien und Südamerika, zwei bis drei Wochen.\n\nb  Campingplatz Seeblick\nZelt- und Wohnmobilplätze direkt am See, Hunde erlaubt.\n\nc  Jugendherberge Altstadt\nGünstige Zimmer für Gruppen und Familien, mitten in der Stadt.\n\nd  Wellnesshotel Bergruh\nSauna, Massagen, Yoga – Entspannung pur. Kinder unter 14 nicht erlaubt.\n\ne  Kletterhalle Gipfelstürmer\nKurse für Anfänger, Kinder ab 6 Jahren, Ausrüstung kann geliehen werden.\n\nf  Ferienbauernhof Kuhglocke\nUrlaub mit Tieren: Kinder helfen im Stall und reiten auf Ponys.\n\ng  Kanuverleih Flussabwärts\nTagestouren auf der Lahn, Rücktransport mit dem Bus inklusive.\n\nh  Stadtführungen „Krimi-Tour“\nAbends auf den Spuren berühmter Kriminalfälle, ab 16 Jahren.\n\ni  Sprachreisen Lingo\nEnglisch lernen in Irland, mit Wohnen in einer Gastfamilie.\n\nj  Busreisen Weber\nTagesfahrten zu Weihnachtsmärkten, Abfahrt ab Busbahnhof.",
+     "beispiel": {
+      "p": "Sie möchten mit Ihrer Familie eine Woche Urlaub machen, wo Ihre Kinder Tiere erleben.",
+      "o": [
+       "f"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Sie möchten ein Wochenende nur mit Ihrem Partner verbringen und sich ausruhen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Hotel de bienestar sin niños."
+      },
+      {
+       "p": "Sie möchten mit Ihren Freunden einen Tag lang auf dem Wasser verbringen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Excursiones en canoa de un día."
+      },
+      {
+       "p": "Ihr Sohn (15) möchte in den Ferien sein Englisch verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Viaje lingüístico a Irlanda."
+      },
+      {
+       "p": "Sie machen mit Ihrem Hund Urlaub und möchten draußen schlafen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Camping con perros permitidos."
+      },
+      {
+       "p": "Sie suchen für Ihre Schulklasse eine preiswerte Unterkunft in der Stadt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Albergue juvenil para grupos."
+      },
+      {
+       "p": "Ihre Tochter (8) möchte gern einmal klettern, hat aber keine Ausrüstung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Niños desde 6 años, se presta el equipo."
+      },
+      {
+       "p": "Ihre Großeltern möchten im Sommer eine Schifffahrt auf dem Rhein machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Los autobuses solo van a mercados navideños y las canoas son para remar: 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person dafür, dass Supermärkte diese Lebensmittel verschenken müssen?",
+     "texto": "In einer Zeitung lesen Sie Kommentare zum Thema „Sollten Supermärkte Lebensmittel kurz vor dem Ablaufdatum verschenken müssen?“\n\nBeispiel · Anja, 38\nEs ist ein Skandal, wie viel Essen jeden Tag weggeworfen wird. Ein Gesetz, das das verbietet, ist längst überfällig.\n\n20 · Klaus, 61, Filialleiter\nWir geben schon jetzt viel an die Tafel. Aber das ist freiwillig, und so soll es auch bleiben. Ein Zwang bringt nur mehr Bürokratie.\n\n21 · Mia, 22\nIn Frankreich gibt es so ein Gesetz schon seit Jahren, und es funktioniert. Warum also nicht auch bei uns?\n\n22 · Bernd, 49\nWer haftet, wenn jemand von einem abgelaufenen Joghurt krank wird? Das Risiko ist mir zu groß.\n\n23 · Fatma, 34\nViele Familien haben wenig Geld. Für sie wäre das eine große Hilfe. Die Supermärkte sollten dazu verpflichtet werden.\n\n24 · Rolf, 70\nBesser wäre es, wenn die Supermärkte gar nicht erst so viel bestellen würden. Dann müsste man auch nichts verschenken.\n\n25 · Jana, 27\nIch arbeite ehrenamtlich bei der Tafel und sehe jeden Tag, wie wichtig diese Spenden sind. Wenn alle Märkte mitmachen müssten, könnten wir viel mehr Menschen helfen.\n\n26 · Henrik, 44\nIch finde, das muss jeder Laden selbst entscheiden dürfen. Der Staat sollte sich da raushalten.",
+     "beispiel": {
+      "p": "Anja",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Klaus",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Ya donan, pero contra la obligación: Nein."
+      },
+      {
+       "p": "Mia",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Bernd",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Fatma",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Rolf",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Propone otra solución: Nein."
+      },
+      {
+       "p": "Jana",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Henrik",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten an einem Fotowettbewerb teilnehmen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Teilnahmebedingungen · Fotowettbewerb „Unsere Stadt im Wandel“\n\n1. Wer darf teilnehmen?\nTeilnehmen dürfen alle Personen, die in der Stadt wohnen. Jugendliche unter 18 Jahren brauchen die Erlaubnis ihrer Eltern. Mitarbeiter der Stadtverwaltung sind von der Teilnahme ausgeschlossen.\n\n2. Fotos\nJede Person darf maximal drei Fotos einreichen. Die Fotos müssen in diesem Jahr aufgenommen worden sein und dürfen nicht schon in einem anderen Wettbewerb gezeigt worden sein.\n\n3. Einsendung\nDie Fotos sind bis zum 30. September per E-Mail zu senden. Bitte geben Sie Ihren Namen, Ihre Adresse und den Ort an, an dem das Foto gemacht wurde.\n\n4. Preise\nEine Jury wählt die drei besten Fotos aus. Der erste Preis ist ein Gutschein über 300 €. Alle ausgewählten Fotos werden im Rathaus ausgestellt.\n\n5. Rechte\nMit der Teilnahme erlauben Sie der Stadt, die Fotos kostenlos in Broschüren und im Internet zu verwenden.",
+     "items": [
+      {
+       "p": "Ihr Sohn ist 16 und möchte mitmachen. Er …",
+       "o": [
+        "braucht dafür Ihre Zustimmung.",
+        "darf nicht teilnehmen.",
+        "darf nur ein Foto schicken."
+       ],
+       "c": 0,
+       "exp": "Menores de 18 con permiso de los padres."
+      },
+      {
+       "p": "Sie haben ein schönes Foto vom letzten Jahr. Sie …",
+       "o": [
+        "müssen den Ort angeben.",
+        "können es einsenden, wenn es noch in keinem Wettbewerb war.",
+        "können es nicht einsenden."
+       ],
+       "c": 2,
+       "exp": "Las fotos deben ser de este año."
+      },
+      {
+       "p": "Mit Ihrem Foto müssen Sie auch …",
+       "o": [
+        "angeben, wo es aufgenommen wurde.",
+        "einen Brief ans Rathaus schicken.",
+        "eine Teilnahmegebühr zahlen."
+       ],
+       "c": 0,
+       "exp": "Nombre, dirección y lugar de la foto, por e-mail."
+      },
+      {
+       "p": "Wenn Sie teilnehmen, …",
+       "o": [
+        "darf die Stadt Ihr Foto ohne Bezahlung benutzen.",
+        "wird Ihr Foto im Rathaus gezeigt.",
+        "bekommen Sie einen Gutschein."
+       ],
+       "c": 0,
+       "exp": "Se cede el uso gratuito; el vale y la exposición son solo para los elegidos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Modellsatz 20",
+   "minutos": 65,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nwie ihr wisst, habe ich im Frühling mit 45 Jahren angefangen, Klavier zu lernen. Jetzt, nach einem halben Jahr, möchte ich eine kleine Bilanz ziehen.\n\nAls Kind hatte ich keinen Musikunterricht, weil meine Eltern sich das nicht leisten konnten. Später hatte ich dann immer andere Prioritäten: Ausbildung, Kinder, Hausbau. Erst als meine jüngste Tochter ausgezogen ist und ihr altes Klavier bei uns stehen geblieben ist, habe ich mich getraut.\n\nMeine Lehrerin heißt Frau Sommer und ist ungefähr so alt wie ich. Ich hatte befürchtet, dass ich bei einer jungen Studentin landen würde, die mich nicht versteht. Aber Frau Sommer unterrichtet sehr viele Erwachsene und weiß genau, dass wir anders lernen als Kinder: langsamer, aber dafür mit mehr Geduld.\n\nAm schwierigsten finde ich es, mit beiden Händen gleichzeitig zu spielen. Meine linke Hand macht oft einfach, was sie will! Außerdem fehlt mir manchmal die Zeit. Frau Sommer sagt, es ist besser, jeden Tag 15 Minuten zu üben als einmal pro Woche zwei Stunden. Daran versuche ich mich zu halten, auch wenn es nicht immer klappt.\n\nLetzten Monat hatte ich meinen ersten „Auftritt“: Ich habe beim Geburtstag meiner Mutter ein einfaches Stück gespielt. Ich war furchtbar nervös und habe zweimal einen Fehler gemacht, aber meine Mutter hatte Tränen in den Augen.\n\nMein Ziel für das nächste Jahr: ein Stück von Bach. Frau Sommer meint, das sei realistisch.\n\nEuer Thomas",
+     "beispiel": {
+      "p": "Thomas spielt seit einem halben Jahr Klavier.",
+      "o": [
+       "Richtig",
+       "Falsch"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Thomas hatte als Kind schon einmal Klavierunterricht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sus padres no podían pagarlo."
+      },
+      {
+       "p": "Das Klavier gehörte früher seiner Tochter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Su hija menor lo dejó al irse de casa."
+      },
+      {
+       "p": "Thomas hat eine junge Lehrerin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo temía, pero tiene más o menos su edad."
+      },
+      {
+       "p": "Laut seiner Lehrerin sollte Thomas lieber oft und kurz üben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "15 minutos al día mejor que dos horas a la semana."
+      },
+      {
+       "p": "Beim Geburtstag seiner Mutter hat Thomas ohne Fehler gespielt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cometió dos errores."
+      },
+      {
+       "p": "Seine Lehrerin glaubt, dass er sein Ziel erreichen kann.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dice que es realista."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2",
+     "consigna": "Lesen Sie die Texte aus der Presse und die Aufgaben 7 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Text 1 · Weniger Unfälle durch Tempo 30?\n\nSeit einem Jahr gilt in der Innenstadt von Kassel auf fast allen Straßen Tempo 30. Jetzt hat die Stadt eine erste Bilanz gezogen: Die Zahl der Unfälle ist um 15 Prozent zurückgegangen, die Zahl der Schwerverletzten sogar um ein Drittel.\n\nAuch der Lärm hat abgenommen, berichten Anwohner. Viele hatten erwartet, dass es mehr Staus geben würde. Messungen zeigen aber, dass Autos für eine Fahrt durch die Innenstadt im Durchschnitt nur eine Minute länger brauchen als vorher.\n\nNicht alle sind zufrieden. Der Einzelhandel befürchtet, dass weniger Kunden aus dem Umland in die Stadt kommen. Busunternehmen beschweren sich, dass ihre Fahrpläne nicht mehr stimmen. Die Stadt will die Regelung trotzdem beibehalten.\n\n\nText 2 · Ein Café, in dem man Reparieren lernt\n\nEin kaputter Toaster, eine Hose mit Loch, ein Fahrrad mit platten Reifen: Statt solche Dinge wegzuwerfen, bringen die Menschen in Bremen sie jeden ersten Samstag im Monat ins „Reparatur-Café“. Dort helfen ehrenamtliche Experten – Elektriker, Schneiderinnen, Fahrradmechaniker – kostenlos bei der Reparatur.\n\nWichtig ist den Organisatoren, dass die Besucher selbst mitarbeiten. „Wir sind keine Werkstatt, in der man etwas abgibt und später wieder abholt“, sagt Gründerin Karin Ohlsen. „Die Leute sollen lernen, wie sie es beim nächsten Mal selbst machen können.“\n\nEtwa zwei Drittel der Gegenstände können repariert werden. Ersatzteile müssen die Besucher allerdings selbst bezahlen. Über eine kleine Spende für Kaffee und Kuchen freut sich das Team trotzdem.",
+     "items": [
+      {
+       "p": "Seit Tempo 30 gilt, …",
+       "o": [
+        "fahren weniger Autos in die Stadt.",
+        "gibt es keine Unfälle mehr.",
+        "gibt es weniger schwere Unfälle."
+       ],
+       "c": 2,
+       "exp": "Un tercio menos de heridos graves; los accidentes siguen existiendo."
+      },
+      {
+       "p": "Die Autofahrer …",
+       "o": [
+        "stehen öfter im Stau.",
+        "fahren lieber um die Stadt herum.",
+        "brauchen nur wenig länger als früher."
+       ],
+       "c": 2,
+       "exp": "Solo un minuto más de media; los atascos no llegaron."
+      },
+      {
+       "p": "Die Busunternehmen …",
+       "o": [
+        "haben mehr Fahrgäste.",
+        "haben Probleme mit ihren Fahrplänen.",
+        "fordern eigene Busspuren."
+       ],
+       "c": 1,
+       "exp": "Sus horarios ya no cuadran."
+      },
+      {
+       "p": "Im Reparatur-Café …",
+       "o": [
+        "kann man gebrauchte Geräte kaufen.",
+        "arbeiten nur Elektriker.",
+        "helfen Fachleute, ohne Geld dafür zu bekommen."
+       ],
+       "c": 2,
+       "exp": "Expertos voluntarios y gratis; también costureras y mecánicos."
+      },
+      {
+       "p": "Die Besucher …",
+       "o": [
+        "sollen bei der Reparatur selbst helfen.",
+        "müssen einen Kurs besuchen.",
+        "können ihre Sachen abgeben und später abholen."
+       ],
+       "c": 0,
+       "exp": "La fundadora dice justo que no es un taller de dejar y recoger."
+      },
+      {
+       "p": "Kosten entstehen für die Besucher, wenn …",
+       "o": [
+        "sie Kaffee trinken.",
+        "neue Teile nötig sind.",
+        "die Reparatur nicht klappt."
+       ],
+       "c": 1,
+       "exp": "Las piezas de repuesto se pagan; el café es donativo voluntario."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Elektro Brandt\nVerkauf und Reparatur von Waschmaschinen und Kühlschränken, schneller Service.\n\nb  Schneiderei Nadel & Faden\nÄnderungen und Reparaturen von Kleidung, auch Express-Service.\n\nc  Gartenbau Grün\nWir pflegen Ihren Garten: Rasen mähen, Hecke schneiden, Bäume fällen.\n\nd  Malerbetrieb Farbenfroh\nWände streichen, tapezieren – auch kleine Aufträge.\n\ne  Schlüsseldienst 24\nTür zu, Schlüssel weg? Wir kommen Tag und Nacht.\n\nf  Haushaltshilfe Sauber\nWir putzen Ihre Wohnung, auch einmalig nach einer Party oder einem Umzug.\n\ng  Tierpension Pfötchen\nWir betreuen Ihre Katze oder Ihren Hund, während Sie verreist sind.\n\nh  Fahrschule Grüne Welle\nFührerschein Klasse B, Intensivkurse in den Ferien.\n\ni  Computerkurse für Senioren\nInternet, E-Mail, Videotelefonie – in kleinen Gruppen.\n\nj  Partyservice Lecker\nBuffets für Feiern ab 20 Personen, Lieferung und Abholung.",
+     "beispiel": {
+      "p": "Ihre Waschmaschine ist kaputt.",
+      "o": [
+       "a"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Sie haben eine Hose gekauft, aber sie ist zu lang.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Arreglos de ropa."
+      },
+      {
+       "p": "Sie möchten Ihr Wohnzimmer in einer neuen Farbe haben.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Pintores, también encargos pequeños."
+      },
+      {
+       "p": "Sie fahren zwei Wochen in Urlaub und wissen nicht, wohin mit Ihrer Katze.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Residencia para mascotas."
+      },
+      {
+       "p": "Ihre Oma möchte mit ihren Enkeln in Australien per Video sprechen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Videollamadas para mayores."
+      },
+      {
+       "p": "Sie kommen spät nachts nach Hause und finden Ihren Wohnungsschlüssel nicht.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Cerrajero día y noche."
+      },
+      {
+       "p": "Sie möchten Ihren 50. Geburtstag mit 40 Gästen feiern und nicht selbst kochen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Buffets desde 20 personas."
+      },
+      {
+       "p": "Ihr Sohn möchte den Motorradführerschein machen.",
+       "o": [
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "La autoescuela solo ofrece la clase B (coche): 0."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person dafür, dass ein soziales Jahr Pflicht wird?",
+     "texto": "In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollten alle Jugendlichen nach der Schule ein soziales Jahr machen?“\n\nBeispiel · Heike, 50\nIn einem sozialen Jahr lernen junge Leute, Verantwortung zu übernehmen. Das sollte für alle verpflichtend sein.\n\n20 · Can, 19\nIch möchte direkt nach dem Abitur studieren. Ein Jahr zu verlieren, nur weil der Staat es will, finde ich falsch.\n\n21 · Rosemarie, 72\nUnsere Altenheime und Krankenhäuser brauchen dringend Hilfe. Wenn jeder junge Mensch ein Jahr mitarbeiten müsste, wäre das für alle ein Gewinn.\n\n22 · Stefan, 41\nIch habe selbst ein freiwilliges Jahr gemacht, und es war toll. Aber gerade weil es freiwillig war, war ich motiviert. Mit Zwang funktioniert das nicht.\n\n23 · Leonie, 17\nViele in meiner Klasse wissen nach der Schule nicht, was sie machen wollen. Ein Pflichtjahr würde ihnen helfen, das herauszufinden.\n\n24 · Werner, 66\nWer soll das alles bezahlen? Und wer betreut die jungen Leute? Das ist nicht durchdacht.\n\n25 · Amira, 35\nMein Bruder hat im sozialen Jahr gemerkt, dass er Krankenpfleger werden will. So etwas sollte jeder erleben – deshalb bin ich für eine Pflicht.\n\n26 · Dirk, 53\nMan kann junge Menschen nicht zwingen, sich zu engagieren. Besser wäre es, das freiwillige Jahr besser zu bezahlen.",
+     "beispiel": {
+      "p": "Heike",
+      "o": [
+       "Ja",
+       "Nein"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Can",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Rosemarie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Stefan",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Le gustó, pero está contra la obligación: Nein."
+      },
+      {
+       "p": "Leonie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Werner",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      },
+      {
+       "p": "Amira",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ja."
+      },
+      {
+       "p": "Dirk",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Nein."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten Bücher in der Stadtbibliothek ausleihen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Ausleihbedingungen · Stadtbibliothek\n\n1. Bibliotheksausweis\nFür die Ausleihe brauchen Sie einen Bibliotheksausweis. Er kostet für Erwachsene 15 € im Jahr. Kinder, Schüler und Studierende erhalten ihn kostenlos.\n\n2. Leihfrist\nBücher können vier Wochen ausgeliehen werden, DVDs und Zeitschriften eine Woche. Die Leihfrist kann zweimal online verlängert werden, wenn kein anderer Leser das Medium vorbestellt hat.\n\n3. Gebühren\nBei verspäteter Rückgabe werden pro Medium und Tag 0,50 € berechnet. Bei Verlust oder Beschädigung müssen Sie den Wiederbeschaffungswert ersetzen.\n\n4. Rückgabe\nAußerhalb der Öffnungszeiten können Medien in den Rückgabekasten am Eingang geworfen werden. DVDs geben Sie bitte nur an der Theke zurück.",
+     "items": [
+      {
+       "p": "Ihre Tochter studiert. Für den Ausweis …",
+       "o": [
+        "zahlt sie 15 €.",
+        "muss sie nichts bezahlen.",
+        "braucht sie eine Bescheinigung der Eltern."
+       ],
+       "c": 1,
+       "exp": "Gratis para estudiantes."
+      },
+      {
+       "p": "Sie möchten ein Buch länger behalten. Das ist möglich, wenn …",
+       "o": [
+        "niemand anderes es reserviert hat.",
+        "Sie eine Gebühr bezahlen.",
+        "Sie in die Bibliothek kommen."
+       ],
+       "c": 0,
+       "exp": "Se puede prorrogar online si nadie lo ha reservado."
+      },
+      {
+       "p": "Sie haben am Sonntag eine DVD zurückzugeben. Sie …",
+       "o": [
+        "können sie in den Rückgabekasten werfen.",
+        "können sie bei einem Nachbarn abgeben.",
+        "müssen warten, bis die Bibliothek geöffnet ist."
+       ],
+       "c": 2,
+       "exp": "Los DVD solo en el mostrador, no en el buzón."
+      },
+      {
+       "p": "Sie haben ein Buch verloren. Sie müssen …",
+       "o": [
+        "das Buch bezahlen.",
+        "0,50 € pro Tag zahlen.",
+        "einen neuen Ausweis kaufen."
+       ],
+       "c": 0,
+       "exp": "Hay que pagar su valor de reposición."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

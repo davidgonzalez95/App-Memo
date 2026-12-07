@@ -1252,3 +1252,726 @@ Gegen eine Gebühr von 20 € holen wir Ihr Fahrrad im Stadtgebiet bei Ihnen zu 
    ("Ihre Bremsbeläge sind nach einem Jahr abgefahren. Sie …",["müssen die Reparatur selbst bezahlen.","bekommen neue Bremsbeläge gratis.","bekommen ein neues Fahrrad."],"Piezas de desgaste excluidas."),
    ("Während der Reparatur …",["können Sie ein anderes Fahrrad bekommen.","müssen Sie zu Fuß gehen.","müssen Sie 20 € bezahlen."],"Bici de préstamo si se pide. Los 20 € son la recogida.")])),
 ]
+B1_LESEN+=[
+B1(14,("""Hallo zusammen,
+
+heute ein etwas persönlicherer Beitrag. Vor zwei Monaten hat meine Mutter mir eröffnet, dass sie mit 70 Jahren noch einmal heiraten möchte. Ihr zukünftiger Mann heißt Werner, sie haben sich vor einem Jahr in einem Tanzkurs für Senioren kennengelernt.
+
+Ehrlich gesagt war ich zuerst ziemlich überrascht – und auch ein bisschen skeptisch. Mein Vater ist vor fünf Jahren gestorben, und ich konnte mir nicht vorstellen, dass meine Mutter jemals einen anderen Mann an ihrer Seite haben würde. Mein Bruder dagegen hat sich sofort für sie gefreut.
+
+Inzwischen habe ich Werner besser kennengelernt, und ich muss zugeben: Er ist wirklich nett. Er ist pensionierter Lehrer, hat zwei erwachsene Töchter und kocht fantastisch. Vor allem sehe ich, wie glücklich meine Mutter ist. Sie lacht wieder viel mehr als in den letzten Jahren.
+
+Die Hochzeit soll im Mai stattfinden, ganz klein, nur mit der engsten Familie. Meine Mutter wollte eigentlich gar nicht feiern, aber Werners Töchter haben darauf bestanden. Jetzt planen wir zusammen ein Essen in einem Restaurant am See. Ich habe die Aufgabe bekommen, eine Rede zu halten – und habe keine Ahnung, was ich sagen soll!
+
+Eine Sache macht mir noch Sorgen: Die beiden wollen in Werners Haus ziehen, das zwei Stunden von mir entfernt liegt. Bis jetzt habe ich meine Mutter fast jede Woche besucht. Das wird dann nicht mehr so einfach gehen.
+
+Habt ihr Tipps für meine Rede? Schreibt sie mir gern in die Kommentare!
+
+Eure Nadine""",
+ ("Nadines Mutter möchte wieder heiraten.",True),
+ [("Nadines Mutter hat Werner bei einem Tanzkurs kennengelernt.",True,"En un curso de baile para mayores."),
+  ("Nadine hat sich sofort über die Nachricht gefreut.",False,"Estaba sorprendida y escéptica; el que se alegró fue su hermano."),
+  ("Werner arbeitet noch als Lehrer.",False,"Está jubilado."),
+  ("Die Idee, die Hochzeit zu feiern, kam von Werners Töchtern.",True,"Ellas insistieron."),
+  ("Nadine soll das Essen organisieren.",False,"Tiene que dar un discurso."),
+  ("Nadine wird ihre Mutter in Zukunft wahrscheinlich seltener sehen.",True,"Se mudan a dos horas de distancia.")]),
+ (("Schulen ohne Noten","""Einige Schulen in Deutschland verzichten in den ersten Klassen ganz auf Noten. Statt einer Zahl von 1 bis 6 bekommen die Kinder ausführliche schriftliche Beurteilungen, in denen steht, was sie schon gut können und woran sie noch arbeiten müssen. Die Schulen wollen damit erreichen, dass Kinder weniger Angst vor Fehlern haben und aus eigenem Interesse lernen.
+
+Eltern reagieren unterschiedlich. Viele schätzen die genauen Rückmeldungen. Andere klagen, sie wüssten nicht, wo ihr Kind im Vergleich zu anderen steht. Spätestens beim Wechsel aufs Gymnasium spielen Noten nämlich wieder eine Rolle.
+
+Erziehungswissenschaftler sind sich nicht einig. Studien zeigen zwar, dass Kinder ohne Notendruck motivierter sind. Es gibt aber keine Hinweise darauf, dass sie am Ende mehr lernen. Wichtiger als die Frage nach Noten sei die Qualität des Unterrichts.""",
+  [("Statt Noten bekommen die Kinder …",["einen Text über ihre Stärken und Schwächen.","Punkte von 1 bis 100.","nur mündliche Rückmeldungen."],"Valoraciones escritas detalladas."),
+   ("Manche Eltern kritisieren, dass …",["sie ihr Kind nicht mit anderen vergleichen können.","die Beurteilungen zu kurz sind.","ihre Kinder zu viel Angst haben."],"No saben dónde está su hijo respecto a otros."),
+   ("Die Forschung zeigt, dass Kinder ohne Noten …",["mehr Lust am Lernen haben.","bessere Ergebnisse erreichen.","öfter aufs Gymnasium wechseln."],"Más motivados; no hay pruebas de que aprendan más.")]),
+ ("Ein Bahnhof wird zum Kulturzentrum","""Jahrelang stand das Bahnhofsgebäude von Seehausen leer. Die Züge hielten zwar weiter, aber Fahrkarten gab es nur noch am Automaten, und die Fenster waren mit Brettern vernagelt. Dann kaufte ein Verein junger Leute das Gebäude für einen symbolischen Euro von der Bahn.
+
+Heute ist der „Kulturbahnhof“ einer der beliebtesten Treffpunkte der Region. Im ehemaligen Wartesaal gibt es ein Café, im ersten Stock Proberäume für Bands und eine kleine Bühne für Konzerte und Lesungen. Die Renovierung hat drei Jahre gedauert und wurde größtenteils von Freiwilligen erledigt.
+
+Finanziert wird der Betrieb durch die Einnahmen aus Café und Veranstaltungen sowie durch Spenden. Bezahlt werden nur zwei Teilzeitkräfte. Der Verein plant nun, im ehemaligen Güterschuppen eine Fahrradwerkstatt einzurichten, in der Jugendliche eine Ausbildung machen können.""",
+  [("Bevor der Verein kam, …",["wurde das Gebäude nicht mehr genutzt.","hielten keine Züge mehr in Seehausen.","war im Bahnhof ein Café."],"Estaba vacío; los trenes seguían parando."),
+   ("Die Renovierung …",["haben vor allem Freiwillige gemacht.","hat die Bahn bezahlt.","hat ein Jahr gedauert."],"Tres años, sobre todo voluntarios."),
+   ("Im Güterschuppen soll …",["eine Werkstatt für Jugendliche entstehen.","ein zweites Café eröffnen.","eine Bühne gebaut werden."],"Taller de bicis con formación.")])),
+ ("""a  Pflegeberatung der Stadt
+Kostenlose Beratung für Angehörige: Wie organisiere ich Pflege zu Hause?
+
+b  Tanzschule Tango
+Tango-Kurs für Paare und Singles, Mittwochabend.
+
+c  Fahrdienst „Mobil im Alter“
+Wir fahren ältere Menschen zum Arzt oder zum Einkaufen.
+
+d  Hörgeräte Klangvoll
+Kostenloser Hörtest und Beratung, auch Hausbesuche.
+
+e  Selbsthilfegruppe Trauer
+Treffen für Menschen, die einen Angehörigen verloren haben.
+
+f  Seniorenstudium
+Vorlesungen an der Universität für Menschen ab 60.
+
+g  Wohnberatung
+Wir helfen, Ihre Wohnung barrierefrei umzubauen.
+
+h  Gedächtnistraining
+Spielerische Übungen für ein besseres Gedächtnis, ab 65.
+
+i  Essen auf Rädern
+Warme Mahlzeiten täglich nach Hause geliefert.
+
+j  Reisebüro 60+
+Kreuzfahrten mit Arzt an Bord.""",
+  ("Die Mutter Ihrer Freundin kann nicht mehr selbst kochen.","i"),
+  [("Ihr Vater (75) möchte gern noch etwas über Geschichte lernen, wie an einer Uni.","f","Estudios universitarios para mayores."),
+   ("Ihre Tante hört schlecht, kann aber nicht mehr gut aus dem Haus gehen.","d","Prueba auditiva con visitas a domicilio."),
+   ("Ihre Großmutter kann nicht mehr Auto fahren und muss zum Zahnarzt.","c","Servicio de transporte."),
+   ("Ein Bekannter hat vor Kurzem seine Frau verloren und möchte mit anderen sprechen.","e","Grupo de duelo."),
+   ("Ihre Eltern brauchen eine Dusche ohne Stufe.","g","Adaptación de la vivienda."),
+   ("Ihre Mutter muss bald Ihren Vater zu Hause pflegen und weiß nicht, wie.","a","Asesoramiento para cuidadores."),
+   ("Ihr Onkel (70) möchte mit dem Zug durch Europa reisen.","0","Solo cruceros. 0.")]),
+ (("In einer Zeitung lesen Sie Kommentare zum Thema „Sollte es mehr Kontrollen gegen Falschparker geben?“","für mehr Kontrollen gegen Falschparker"),
+  ("Heinz, 70","Mit meinem Rollator komme ich oft nicht über den Gehweg, weil dort Autos parken. Es muss endlich strenger kontrolliert werden.",True),
+  [("Sven, 36","Es gibt einfach zu wenig Parkplätze. Statt Strafzettel zu verteilen, sollte die Stadt lieber neue Parkhäuser bauen.",False,"Nein."),
+   ("Lena, 29","Ich fahre mit dem Kinderwagen und muss oft auf die Straße ausweichen. Das ist gefährlich. Falschparker müssen bestraft werden.",True,"Ja."),
+   ("Gül, 45","Als Pflegerin muss ich oft schnell zu Patienten. Manchmal habe ich keine Wahl, als kurz falsch zu parken. Mehr Kontrollen würden meine Arbeit noch schwerer machen.",False,"Nein."),
+   ("Bernd Krause, 52, Polizist","Wir sehen jeden Tag, wie Rettungswagen wegen falsch geparkter Autos nicht durchkommen. Hier geht es um Menschenleben.",True,"Ja."),
+   ("Erik, 24","Mir ist das ehrlich gesagt ziemlich egal, ich habe kein Auto. Sollen die Autofahrer selbst sehen, wie sie klarkommen.",False,"Le da igual: Nein."),
+   ("Annette, 58","Die Kontrollen gibt es schon, aber die Strafen sind viel zu niedrig. Zehn Euro schrecken niemanden ab. Höhere Strafen und mehr Kontrollen – das wäre richtig.",True,"Ja."),
+   ("Oliver, 41","Die Stadt will doch nur Geld verdienen. Mit Sicherheit hat das nichts zu tun.",False,"Nein.")]),
+ (("Kursbedingungen · Volkshochschule Nord","""1. Anmeldung
+Anmeldungen sind online, telefonisch oder persönlich möglich. Ein Platz ist erst nach Zahlung der Kursgebühr sicher.
+
+2. Ermäßigung
+Schüler, Studierende, Rentner und Menschen mit geringem Einkommen erhalten gegen Nachweis 30 % Ermäßigung. Die Ermäßigung gilt nicht für Kurse unter 20 €.
+
+3. Abmeldung
+Eine kostenlose Abmeldung ist bis eine Woche vor Kursbeginn möglich. Danach wird die volle Gebühr fällig, auch wenn Sie nicht teilnehmen.
+
+4. Kursausfall
+Kurse mit weniger als acht Anmeldungen können abgesagt werden. In diesem Fall wird die Gebühr vollständig erstattet.
+
+5. Material
+Materialkosten (z. B. für Koch- oder Malkurse) sind nicht in der Kursgebühr enthalten und werden direkt bei der Kursleitung bezahlt.""","Sie möchten einen Kurs an der Volkshochschule machen."),
+  [("Sie sind Rentner. Ein Kurs kostet 60 €. Sie bezahlen …",["42 €.","60 €.","30 €."],"30 % de descuento: 42 €."),
+   ("Drei Tage vor Kursbeginn sagen Sie ab. Sie …",["müssen trotzdem alles bezahlen.","bekommen das Geld zurück.","müssen die Hälfte bezahlen."],"Pasado el plazo de una semana se paga todo."),
+   ("Wenn sich nur fünf Personen anmelden, …",["kann der Kurs ausfallen.","findet der Kurs sicher statt.","wird der Kurs teurer."],"Menos de ocho: puede cancelarse."),
+   ("Für die Lebensmittel im Kochkurs …",["bezahlen Sie extra.","bezahlen Sie nichts.","bezahlt die Volkshochschule."],"Se pagan aparte a la profesora.")])),
+]
+B1_LESEN+=[
+B1(15,("""Liebe Freunde,
+
+wie versprochen kommt hier mein Bericht über meinen ersten Halbmarathon! Für alle, die neu hier sind: Vor einem Jahr konnte ich nicht einmal zehn Minuten am Stück laufen. Mein Arzt hatte mir damals gesagt, dass ich mich mehr bewegen müsse, weil mein Blutdruck zu hoch war.
+
+Angefangen habe ich mit einer App, die Laufen und Gehen abwechselt. In den ersten Wochen habe ich mich ehrlich gesagt furchtbar gefühlt und wollte mehrmals aufhören. Was mich gerettet hat, war eine Laufgruppe in meinem Viertel. Die Leute dort sind alle keine Profis, und niemand lacht, wenn man langsam ist. Zweimal pro Woche laufen wir zusammen, und danach gibt es immer einen Kaffee.
+
+Den Halbmarathon hat mir übrigens meine Trainerin vorgeschlagen, nicht ich selbst. Ich hielt das für völlig unmöglich. Aber sie hat mir einen Plan gemacht, und nach sechs Monaten Training stand ich am Start in Hamburg.
+
+Die ersten 15 Kilometer liefen erstaunlich gut. Dann kam der berühmte „Mann mit dem Hammer“: Meine Beine wurden schwer wie Blei, und ich musste ein paar Mal gehen. Am Ende habe ich zwei Stunden und 35 Minuten gebraucht – nicht schnell, aber ich war im Ziel! Meine Familie hat dort mit einem riesigen Plakat auf mich gewartet.
+
+Und mein Blutdruck? Der ist inzwischen völlig normal. Mein Arzt war so beeindruckt, dass er sich jetzt selbst unserer Laufgruppe angeschlossen hat.
+
+Euer Dirk""",
+ ("Dirk ist einen Halbmarathon gelaufen.",True),
+ [("Dirk hat mit dem Laufen begonnen, weil er abnehmen wollte.",False,"Por la tensión alta, por consejo médico."),
+  ("Am Anfang hat Dirk das Laufen großen Spaß gemacht.",False,"Se sentía fatal y quería dejarlo."),
+  ("In der Laufgruppe sind alle Mitglieder sehr schnell.",False,"Nadie es profesional."),
+  ("Die Idee mit dem Halbmarathon kam von der Trainerin.",True,"Ella se lo propuso."),
+  ("Dirk ist die ganze Strecke gelaufen, ohne zu gehen.",False,"Tuvo que andar algunas veces."),
+  ("Dirks Arzt läuft jetzt auch mit der Gruppe.",True,"Se ha unido al grupo.")]),
+ (("Weniger Plastik im Supermarkt","""Ab dem kommenden Jahr müssen Supermärkte in Deutschland Obst und Gemüse in Mengen unter 1,5 Kilogramm ohne Plastikverpackung anbieten. So sieht es ein neues Gesetz vor, das die EU beschlossen hat. Ausnahmen gibt es nur für empfindliche Waren wie Beeren oder Pilze.
+
+Die Supermarktketten haben sich bereits darauf vorbereitet. Viele testen wiederverwendbare Netze, die Kunden an der Kasse kaufen und immer wieder benutzen können. Einige bieten auch Papiertüten an, die allerdings nach Meinung von Umweltschützern nicht unbedingt besser sind, weil ihre Herstellung viel Energie und Wasser verbraucht.
+
+Kritik kommt auch von den Landwirten. Sie befürchten, dass unverpacktes Gemüse schneller verdirbt und mehr Lebensmittel weggeworfen werden. Studien dazu gibt es bisher kaum.""",
+  [("Das neue Gesetz betrifft …",["Obst und Gemüse in kleineren Mengen.","alle Lebensmittel.","nur Beeren und Pilze."],"Menos de 1,5 kg; bayas y setas son excepción."),
+   ("Papiertüten sind laut Umweltschützern …",["nicht automatisch umweltfreundlicher.","die beste Lösung.","verboten."],"Su fabricación consume mucha energía y agua."),
+   ("Die Landwirte haben Angst, dass …",["mehr Gemüse kaputtgeht.","sie weniger verkaufen.","die Netze zu teuer sind."],"Que se estropee antes y se tire más.")]),
+ ("Lesen lernen mit Hund","""In der Stadtbibliothek Augsburg gibt es jeden Dienstagnachmittag besondere Zuhörer: Drei speziell ausgebildete Hunde liegen auf Decken, und Kinder lesen ihnen Geschichten vor. Das Projekt richtet sich an Grundschüler, die Schwierigkeiten mit dem Lesen haben.
+
+Die Idee dahinter ist einfach: Ein Hund lacht nicht, wenn ein Kind einen Fehler macht, und er unterbricht nicht. Viele Kinder, die vor der Klasse Angst haben, trauen sich so, laut zu lesen. Die Besitzerinnen der Hunde sitzen dabei und helfen, wenn ein Wort zu schwer ist.
+
+Die Lehrerinnen der teilnehmenden Schulen berichten von deutlichen Fortschritten. Allerdings ist die Warteliste lang, denn es gibt nur wenige Hunde, die für diese Aufgabe geeignet sind. Ein Hund muss sehr ruhig sein und auch nicht reagieren, wenn ein Kind ihn plötzlich umarmt.""",
+  [("Bei dem Projekt …",["lesen Kinder Hunden vor.","lesen Hunde Kindern vor.","lernen Kinder, wie man Hunde erzieht."],"Los niños leen a perros."),
+   ("Kinder trauen sich, laut zu lesen, weil …",["der Hund sie nicht kritisiert.","keine Erwachsenen da sind.","sie vorher geübt haben."],"El perro no se ríe ni interrumpe; sí hay adultos presentes."),
+   ("Das Projekt kann nicht mehr Kinder aufnehmen, weil …",["es nicht genug passende Hunde gibt.","die Bibliothek zu klein ist.","die Lehrerinnen keine Zeit haben."],"Pocos perros adecuados.")])),
+ ("""a  Ferienbetreuung „Sommerspaß“
+Ganztägige Betreuung für Schulkinder von 6 bis 12 in den Sommerferien.
+
+b  Nachhilfe Deutsch
+Für Kinder, deren Muttersprache nicht Deutsch ist, Klassen 1–6.
+
+c  Babysitting-Kurs
+Für Jugendliche ab 14: Wie passe ich richtig auf kleine Kinder auf? Mit Zertifikat.
+
+d  Kinderflohmarkt
+Kinder verkaufen ihr Spielzeug selbst. Sonntag 10–14 Uhr, Schulhof.
+
+e  Familienzentrum
+Elterncafé für Mütter und Väter mit Babys, jeden Donnerstag.
+
+f  Kinderyoga
+Entspannung und Bewegung für Kinder von 4 bis 8 Jahren.
+
+g  Musikgarten
+Singen und Spielen mit Instrumenten für Kinder ab 18 Monaten mit Eltern.
+
+h  Schachclub
+Jugendgruppe ab 8 Jahren, Turniere am Wochenende.
+
+i  Ferienfreizeit Ostsee
+Zwei Wochen Zeltlager für Jugendliche von 13 bis 16 Jahren.
+
+j  Leseclub
+Kinder ab 10 lesen gemeinsam Bücher und sprechen darüber.""",
+  ("Ihre Kollegin muss in den Sommerferien arbeiten und weiß nicht, wo ihr Sohn (8) bleiben soll.","a"),
+  [("Ihre Nachbarin (15) möchte als Babysitterin Geld verdienen, hat aber keine Erfahrung.","c","Curso con certificado desde 14."),
+   ("Ihr Sohn (10) liest gern und möchte mit anderen über Bücher reden.","j","Club de lectura desde 10."),
+   ("Ihr Freund ist gerade Vater geworden und möchte andere Eltern kennenlernen.","e","Café para padres con bebés."),
+   ("Ihre Tochter (5) ist oft sehr unruhig.","f","Yoga infantil 4–8."),
+   ("Ihr Neffe (14) möchte im Sommer mit Gleichaltrigen wegfahren.","i","Campamento 13–16."),
+   ("Ihr Sohn (9) spielt gern Schach und möchte gegen andere spielen.","h","Grupo juvenil con torneos."),
+   ("Ihre Tochter (3) soll schwimmen lernen.","0","Nadie ofrece natación. 0.")]),
+ (("In einem Forum lesen Sie Meinungen zum Thema „Sollte es ein Verbot von Feuerwerk an Silvester geben?“","für ein Verbot von privatem Feuerwerk"),
+  ("Tanja, 40","Unser Hund zittert jedes Jahr stundenlang vor Angst. Und am nächsten Morgen liegt überall Müll. Ein Verbot wäre für mich eine Erleichterung.",True),
+  [("Markus, 33","Feuerwerk gehört für mich zu Silvester einfach dazu. Ich freue mich das ganze Jahr darauf, mit meinen Kindern Raketen anzuzünden.",False,"Nein."),
+   ("Dr. Elke Sommer, Notärztin","In der Silvesternacht behandeln wir jedes Jahr Verletzte mit schweren Verbrennungen. Private Böller sollten verboten werden.",True,"Ja."),
+   ("Jürgen, 65","Ein zentrales Feuerwerk, das die Stadt organisiert, wäre doch eine gute Lösung. Schön anzusehen und viel sicherer. Privat müsste man dann nichts mehr zünden.",True,"Ja: solo el municipal."),
+   ("Anja, 27","Ich finde, man kann nicht alles verbieten. Wer sich an die Regeln hält, sollte auch weiter feiern dürfen.",False,"Nein."),
+   ("Holger, 50, Feuerwehrmann","An Silvester brennen jedes Jahr Balkone und Mülltonnen. Für uns ist das die schlimmste Nacht des Jahres. Ich bin klar für ein Verbot.",True,"Ja."),
+   ("Selin, 19","Ich mag Feuerwerk zwar nicht besonders, aber ein Verbot fände ich übertrieben. Vielleicht sollte man es einfach auf bestimmte Plätze beschränken.",False,"Nein: restringir lugares, no prohibir."),
+   ("Ralf, 58","Ich verkaufe Feuerwerk in meinem Laden. Für mich wäre ein Verbot das Ende eines wichtigen Geschäfts.",False,"Nein.")]),
+ (("Informationen zur Wohnungsübergabe · Hausverwaltung Meier","""1. Termin
+Den Termin für die Übergabe vereinbaren Sie bitte spätestens zwei Wochen vor Ihrem Auszug mit uns. Die Übergabe findet in der Regel am letzten Werktag des Monats statt.
+
+2. Zustand der Wohnung
+Die Wohnung muss besenrein übergeben werden. Alle Einbauten, die Sie ohne unsere Zustimmung vorgenommen haben, sind zu entfernen.
+
+3. Schlüssel
+Bei der Übergabe sind alle Schlüssel abzugeben, auch selbst angefertigte Nachschlüssel. Fehlt ein Schlüssel, wird aus Sicherheitsgründen das Schloss auf Ihre Kosten ausgetauscht.
+
+4. Zählerstände
+Gemeinsam lesen wir die Zählerstände für Strom, Wasser und Heizung ab. Bitte melden Sie sich selbst beim Stromanbieter ab.
+
+5. Kaution
+Die Kaution wird spätestens sechs Monate nach dem Auszug zurückgezahlt, sobald die Nebenkostenabrechnung erstellt ist.""","Sie ziehen aus Ihrer Mietwohnung aus."),
+  [("Wann müssen Sie sich bei der Hausverwaltung melden?",["mindestens zwei Wochen vor dem Auszug","am letzten Tag des Monats","sechs Monate vorher"],"Concertar la cita como tarde dos semanas antes."),
+   ("Ein Regal, das Sie ohne Erlaubnis an die Wand geschraubt haben, …",["müssen Sie abbauen.","dürfen Sie hängen lassen.","bezahlt die Hausverwaltung."],"Lo instalado sin permiso hay que quitarlo."),
+   ("Sie haben einen Schlüssel verloren. Dann …",["müssen Sie ein neues Schloss bezahlen.","bekommen Sie die Kaution nicht.","müssen Sie einen Nachschlüssel machen lassen."],"Se cambia la cerradura a su costa."),
+   ("Den Stromvertrag …",["müssen Sie selbst kündigen.","kündigt die Hausverwaltung.","übernimmt der neue Mieter."],"«melden Sie sich selbst beim Stromanbieter ab».")])),
+]
+B1_LESEN+=[
+B1(16,("""Hallo zusammen,
+
+heute geht es um ein Thema, das mich in den letzten Wochen sehr beschäftigt hat: mein neuer Job als Busfahrerin. Ja, richtig gelesen! Nach zwölf Jahren als Verkäuferin in einem Modegeschäft habe ich mich getraut, etwas ganz anderes zu machen.
+
+Der Auslöser war eigentlich traurig: Mein Geschäft musste im letzten Frühjahr schließen, weil immer mehr Leute online einkaufen. Eine Weile wusste ich nicht, was ich machen soll. Dann habe ich eine Anzeige der Verkehrsbetriebe gesehen. Sie suchten Busfahrer und boten an, den Busführerschein komplett zu bezahlen. Einzige Bedingung: Man muss danach mindestens zwei Jahre bei ihnen arbeiten.
+
+Die Ausbildung hat drei Monate gedauert und war härter, als ich gedacht hatte. Besonders das Rückwärtsfahren mit dem großen Gelenkbus hat mich fast zur Verzweiflung gebracht. Bei der ersten praktischen Prüfung bin ich durchgefallen, beim zweiten Mal hat es dann geklappt.
+
+Jetzt fahre ich seit sechs Wochen die Linie 12 quer durch die Stadt. Was mir am meisten gefällt, sind die Fahrgäste. Es gibt eine ältere Dame, die jeden Morgen mit mir fährt und mir manchmal ein Stück Kuchen mitbringt. Weniger schön sind die Schichten: Manchmal beginne ich um halb fünf morgens, manchmal ende ich erst um Mitternacht.
+
+Würde ich es wieder machen? Auf jeden Fall. Ich hätte nie gedacht, dass ich mit 41 noch einmal so etwas Neues lerne.
+
+Eure Petra""",
+ ("Petra arbeitet jetzt als Busfahrerin.",True),
+ [("Petra hat ihre alte Stelle selbst gekündigt.",False,"La tienda cerró."),
+  ("Den Führerschein für den Bus musste Petra selbst bezahlen.",False,"Lo pagó la empresa."),
+  ("Petra muss mindestens zwei Jahre bei den Verkehrsbetrieben bleiben.",True,"Esa era la condición."),
+  ("Petra hat die praktische Prüfung beim ersten Versuch bestanden.",False,"Suspendió la primera vez."),
+  ("Eine Frau bringt Petra manchmal etwas zu essen mit.",True,"Una señora le trae tarta."),
+  ("Petra hat feste Arbeitszeiten am Tag.",False,"Turnos desde las 4:30 hasta medianoche.")]),
+ (("Mehr Menschen spenden Blut","""Nach Jahren mit sinkenden Zahlen spenden in Deutschland wieder mehr Menschen Blut. Das Deutsche Rote Kreuz meldet für das vergangene Jahr ein Plus von acht Prozent. Besonders erfreulich sei, dass viele junge Spender dazugekommen seien.
+
+Ein Grund dafür sind neue Aktionen an Universitäten und in Betrieben. Statt dass die Menschen zu einem Spendezentrum fahren müssen, kommen mobile Teams direkt zu ihnen. Außerdem können Termine inzwischen online gebucht werden, sodass lange Wartezeiten wegfallen.
+
+Trotzdem reicht das Blut nicht immer. Vor allem im Sommer, wenn viele Spender im Urlaub sind, und rund um Feiertage wird es knapp. Das Rote Kreuz ruft deshalb dazu auf, gerade in diesen Zeiten zu spenden. Blut spenden darf jeder gesunde Mensch zwischen 18 und 68 Jahren.""",
+  [("Im letzten Jahr …",["haben mehr Menschen Blut gespendet.","ist die Zahl der Spender gesunken.","haben nur junge Leute gespendet."],"Un 8 % más."),
+   ("Neue Aktionen …",["machen das Spenden einfacher.","finden nur in Spendezentren statt.","sind nur für Studierende."],"Equipos móviles y cita online."),
+   ("Besonders wenig Blut gibt es …",["im Sommer.","im Winter.","am Wochenende."],"En verano y en torno a festivos.")]),
+ ("Ein Parkplatz wird zum Park","""Wo bis vor Kurzem 60 Autos standen, wachsen jetzt Bäume, Blumen und Gräser. Die Stadt Stuttgart hat einen großen Parkplatz in der Innenstadt in einen kleinen Park umgewandelt. Es gibt Bänke, einen Trinkbrunnen und einen Spielplatz.
+
+Die Idee kam von Anwohnern, die sich über die Hitze im Sommer beschwert hatten. Der Parkplatz lag mitten in einem Viertel mit vielen Häusern und kaum Grün. Messungen hatten gezeigt, dass es dort an heißen Tagen bis zu fünf Grad wärmer war als in anderen Stadtteilen.
+
+Nicht alle waren mit dem Projekt einverstanden. Geschäftsleute befürchteten, dass weniger Kunden kommen, wenn sie nicht mehr parken können. Die Stadt hat deshalb in einem nahe gelegenen Parkhaus günstigere Tarife eingeführt. Nach einem halben Jahr berichten die meisten Geschäfte, dass sie keine Kunden verloren haben.""",
+  [("Der Park ist entstanden, weil …",["Bewohner sich über die Hitze beklagt hatten.","der Parkplatz nicht mehr benutzt wurde.","die Stadt einen Spielplatz brauchte."],"Quejas por el calor."),
+   ("Die Geschäftsleute …",["hatten Angst, Kunden zu verlieren.","haben den Park bezahlt.","wollten mehr Bäume."],"Temían perder clientes por falta de aparcamiento."),
+   ("Nach sechs Monaten …",["haben die meisten Geschäfte nicht weniger Kunden.","sind viele Geschäfte geschlossen.","gibt es wieder einen Parkplatz."],"No han perdido clientes.")])),
+ ("""a  Hausaufgabenhilfe im Jugendzentrum
+Kostenlos, Mo–Do 14–17 Uhr, für alle Schulformen.
+
+b  Fahrschule Spur
+Motorradführerschein in den Ferien, Intensivkurs.
+
+c  Bewerbungscafé
+Hilfe bei Lebenslauf und Anschreiben, jeden Freitag, ohne Anmeldung.
+
+d  Jobbörse für Schüler
+Ferienjobs und Minijobs für Jugendliche ab 15.
+
+e  Sprachreisen Jugend
+Englischkurs in Irland für 14- bis 17-Jährige, mit Gastfamilie.
+
+f  Berufsberatung der Arbeitsagentur
+Welcher Beruf passt zu mir? Termin nach Vereinbarung.
+
+g  Jugendchor
+Pop und Gospel, Proben jeden Mittwoch.
+
+h  Kletterhalle
+Jugendgruppe ab 12 Jahren, Ausrüstung kann geliehen werden.
+
+i  Erste-Hilfe-Kurs
+Für den Führerschein, auch auf Englisch.
+
+j  Streetdance
+Hip-Hop und Breakdance für Jugendliche, Anfänger willkommen.""",
+  ("Ihr Sohn (16) möchte im Sommer etwas Geld verdienen.","d"),
+  [("Ihre Tochter (17) weiß nicht, was sie nach der Schule machen soll.","f","Orientación profesional."),
+   ("Ihr Neffe (15) möchte sein Englisch im Ausland verbessern.","e","Irlanda, 14–17."),
+   ("Ihre Nachbarin (18) möchte Motorrad fahren lernen.","b","Carné de moto intensivo."),
+   ("Ein Freund schreibt seine erste Bewerbung und braucht Hilfe.","c","Café de solicitudes."),
+   ("Ihr Sohn (13) möchte einen Sport ausprobieren, bei dem man hoch hinaufkommt.","h","Escalada desde 12."),
+   ("Ihre Tochter (14) tanzt gern zu moderner Musik.","j","Streetdance."),
+   ("Ihr Sohn (16) möchte Schlagzeug spielen lernen.","0","Nadie enseña batería. 0.")]),
+ (("In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollte man in der Stadt Tempo 30 einführen?“","für Tempo 30 in der ganzen Stadt"),
+  ("Christa, 55","Vor unserer Schule fahren die Autos viel zu schnell. Tempo 30 überall würde die Kinder schützen.",True),
+  [("Dennis, 32, Taxifahrer","Wenn ich überall nur 30 fahren darf, brauche ich für jede Fahrt viel länger. Das kostet die Kunden mehr Geld.",False,"Nein."),
+   ("Prof. Lisa Wagner, Verkehrsforscherin","Unsere Untersuchungen zeigen: Mit Tempo 30 gibt es weniger Unfälle und weniger Lärm, und man kommt kaum später an. Ich empfehle es klar.",True,"Ja."),
+   ("Bernd, 60","Auf den großen Straßen sollte man weiter 50 fahren dürfen. Tempo 30 nur in Wohngebieten reicht völlig.",False,"No en toda la ciudad: Nein."),
+   ("Ayşe, 37","Ich wohne an einer Hauptstraße und kann nachts wegen des Lärms kaum schlafen. Für mich wäre Tempo 30 ein Segen.",True,"Ja."),
+   ("Martin, 44","Die Busse würden mit Tempo 30 noch langsamer und unattraktiver. Dann fahren noch mehr Leute Auto.",False,"Nein."),
+   ("Lea, 21","Ich fahre Fahrrad und fühle mich auf vielen Straßen nicht sicher. Wenn alle langsamer fahren müssen, wäre das viel besser.",True,"Ja."),
+   ("Helmut, 72","Ich habe nichts gegen langsameres Fahren, aber wer kontrolliert das? Ohne Kontrollen bringt die Regel gar nichts.",False,"No toma partido a favor: Nein.")]),
+ (("Hinweise für Patienten · Praxis Dr. Fischer","""1. Termine
+Termine vergeben wir telefonisch oder online. Bitte sagen Sie einen Termin, den Sie nicht wahrnehmen können, mindestens 24 Stunden vorher ab. Bei unentschuldigtem Fehlen können wir Ihnen 30 € in Rechnung stellen.
+
+2. Akutsprechstunde
+Bei akuten Beschwerden können Sie ohne Termin in unsere offene Sprechstunde kommen: Mo–Fr 8–9 Uhr. Bitte rechnen Sie mit Wartezeiten.
+
+3. Rezepte
+Folgerezepte für Medikamente, die Sie regelmäßig nehmen, können Sie per E-Mail bestellen und nach zwei Werktagen abholen.
+
+4. Krankmeldungen
+Eine Krankmeldung können wir nur ausstellen, wenn wir Sie untersucht haben. Telefonische Krankmeldungen sind nur bei leichten Erkältungen möglich.
+
+5. Urlaub
+Während unseres Urlaubs vertritt uns die Praxis Dr. Schneider in der Bahnhofstraße 7.""","Sie sind Patient in einer Arztpraxis."),
+  [("Sie haben einen Termin, können aber nicht kommen. Sie …",["sollten einen Tag vorher absagen.","müssen immer 30 € bezahlen.","müssen einen neuen Termin online machen."],"Al menos 24 horas antes; si no, pueden cobrar 30 €."),
+   ("Sie haben plötzlich starke Halsschmerzen. Sie können …",["morgens ohne Termin kommen.","nur mit Termin kommen.","nur am Nachmittag kommen."],"Consulta abierta de 8 a 9 h."),
+   ("Sie brauchen ein Rezept für Ihr Blutdruckmittel. Sie …",["können es per E-Mail bestellen.","müssen in die Sprechstunde kommen.","bekommen es sofort am Telefon."],"Recetas de continuación por email."),
+   ("Wenn die Praxis im Urlaub ist, …",["gehen Sie zu einem anderen Arzt.","müssen Sie warten.","können Sie telefonisch eine Krankmeldung bekommen."],"Le sustituye Dr. Schneider.")])),
+]
+B1_LESEN+=[
+B1(17,("""Liebe Leserinnen und Leser,
+
+nach langer Pause gibt es heute wieder einen Beitrag – und zwar über unseren Urlaub in Schweden, der ganz anders war als alle Urlaube vorher. Wir sind nämlich zum ersten Mal mit einem Wohnmobil gefahren.
+
+Eigentlich wollten mein Mann und ich wie immer eine Ferienwohnung mieten. Aber unsere Freunde Jens und Sabine hatten so von ihrem Wohnmobil-Urlaub geschwärmt, dass wir es auch ausprobieren wollten. Sie haben uns sogar ihr eigenes Fahrzeug geliehen – mit der Bitte, es heil zurückzubringen.
+
+Die ersten Tage waren etwas chaotisch. Das Wohnmobil ist sieben Meter lang, und ich hatte Angst, durch enge Straßen zu fahren. Deshalb ist am Anfang nur mein Mann gefahren. Nach einer Woche habe ich mich dann auch getraut. Außerdem mussten wir lernen, mit wenig Platz auszukommen. Wer schon einmal versucht hat, zu zweit in einer winzigen Küche zu kochen, weiß, wovon ich spreche!
+
+Das Schönste war die Freiheit. In Schweden darf man an vielen Orten eine Nacht frei in der Natur stehen, solange man niemanden stört. So haben wir an Seen übernachtet, an denen weit und breit kein Mensch war. Morgens sind wir direkt aus dem Bett ins Wasser gesprungen – auch wenn es nur 16 Grad warm war.
+
+Weniger schön waren die Mücken. Trotz Mückenspray sahen wir nach drei Tagen aus, als hätten wir eine Krankheit.
+
+Nächstes Jahr möchten wir wieder mit dem Wohnmobil verreisen. Allerdings überlegen wir, ein eigenes zu mieten. Jens und Sabine haben nämlich gemerkt, dass wir einen kleinen Kratzer gemacht haben …
+
+Eure Birgit""",
+ ("Birgit und ihr Mann waren in Schweden.",True),
+ [("Birgit und ihr Mann haben schon oft Urlaub im Wohnmobil gemacht.",False,"Fue la primera vez."),
+  ("Das Wohnmobil gehört Freunden.",True,"Jens y Sabine se lo prestaron."),
+  ("Birgit ist von Anfang an selbst gefahren.",False,"Al principio solo condujo su marido."),
+  ("In Schweden darf man an manchen Orten draußen übernachten.",True,"Una noche en la naturaleza sin molestar."),
+  ("Das Wasser in den Seen war sehr warm.",False,"Solo 16 grados."),
+  ("Nächstes Jahr möchten sie wieder das Wohnmobil von Jens und Sabine nehmen.",False,"Piensan alquilar uno, por el arañazo.")]),
+ (("Smartphones machen Kinder kurzsichtig","""Immer mehr Kinder in Deutschland brauchen eine Brille. Augenärzte sehen den Grund vor allem darin, dass Kinder viel Zeit vor Bildschirmen verbringen und zu selten draußen sind. Eine Studie aus Hamburg zeigt, dass heute fast jedes dritte Kind im Alter von zwölf Jahren kurzsichtig ist. Vor 20 Jahren war es noch jedes fünfte.
+
+Entscheidend sei dabei nicht nur der kurze Abstand zum Bildschirm, sondern vor allem das fehlende Tageslicht, erklären die Forscher. Wer täglich mindestens zwei Stunden draußen verbringt, hat ein deutlich geringeres Risiko, kurzsichtig zu werden – auch wenn er viel liest oder am Handy ist.
+
+Die Ärzte empfehlen deshalb, dass Kinder mehr Zeit im Freien verbringen. Einige Schulen haben bereits reagiert und verlegen den Unterricht an sonnigen Tagen teilweise nach draußen.""",
+  [("Heute sind …",["mehr Kinder kurzsichtig als früher.","weniger Kinder kurzsichtig als früher.","alle Kinder kurzsichtig."],"Uno de cada tres frente a uno de cada cinco."),
+   ("Laut den Forschern ist besonders wichtig, …",["wie viel Zeit Kinder im Tageslicht verbringen.","wie nah Kinder am Bildschirm sitzen.","wie viel Kinder lesen."],"Sobre todo la falta de luz natural."),
+   ("Manche Schulen …",["machen den Unterricht manchmal draußen.","haben Handys verboten.","geben den Kindern Brillen."],"Clases al aire libre en días soleados.")]),
+ ("Eine Stadt teilt ihre Werkzeuge","""Bohrmaschine, Leiter, Rasenmäher: Viele Dinge braucht man nur ein paarmal im Jahr. In Göttingen gibt es deshalb seit einem Jahr eine „Leihbar“. In einem ehemaligen Laden in der Innenstadt können Bürger über 400 Gegenstände ausleihen – vom Zelt über die Nähmaschine bis zum Fondue-Set.
+
+Wer etwas ausleihen möchte, muss Mitglied werden. Der Beitrag beträgt zehn Euro im Jahr. Die Gegenstände können dann eine Woche lang kostenlos ausgeliehen werden. Viele der Dinge wurden von Bürgern gespendet, andere hat der Verein mit Geld der Stadt gekauft.
+
+Die Leihbar wird von Freiwilligen betrieben und hat dreimal pro Woche geöffnet. Am beliebtesten sind Werkzeuge und Campingausrüstung. Neu ist eine kleine Werkstatt, in der Mitglieder mit Hilfe von Fachleuten Möbel bauen oder reparieren können.""",
+  [("In der Leihbar …",["kann man Dinge ausleihen, die man selten braucht.","kann man gebrauchte Werkzeuge kaufen.","kann man Werkzeuge reparieren lassen."],"Objetos de uso poco frecuente."),
+   ("Um etwas auszuleihen, …",["muss man einen kleinen Jahresbeitrag bezahlen.","muss man selbst etwas spenden.","muss man pro Woche bezahlen."],"10 € al año; el préstamo es gratis."),
+   ("In der neuen Werkstatt …",["können Mitglieder selbst Möbel bauen.","werden Werkzeuge verkauft.","arbeiten nur Fachleute."],"Con ayuda de expertos.")])),
+ ("""a  Tanzschule Swing
+Discofox für Paare, Anfängerkurs am Freitagabend.
+
+b  Fotoclub Linse
+Treffen jeden ersten Montag, gemeinsame Ausflüge zum Fotografieren.
+
+c  Schwimmschule Welle
+Aquajogging für Menschen mit Gelenkproblemen.
+
+d  Kochkurs Italien
+Pasta selbst machen, Samstagnachmittag.
+
+e  Wanderclub Höhenluft
+Mehrtägige Wanderungen in den Alpen, nur für erfahrene Wanderer.
+
+f  Lauftreff City
+Gemeinsam laufen, alle Niveaus, Sonntag 9 Uhr.
+
+g  Gärtnerei Grünzeug
+Kurs: Gemüse auf dem Balkon anbauen.
+
+h  Strickcafé
+Stricken und Häkeln lernen und dabei Kaffee trinken.
+
+i  Imkerverein
+Einführung in die Bienenhaltung, vier Samstage.
+
+j  Chor Stimmband
+Männerchor sucht Sänger aller Altersgruppen.""",
+  ("Ihre Freundin hat Probleme mit den Knien und möchte trotzdem Sport machen.","c"),
+  [("Ihr Mann möchte gern in einem Chor singen.","j","Coro masculino."),
+   ("Sie möchten mit Ihrem Partner tanzen lernen.","a","Discofox para parejas."),
+   ("Ihre Mutter möchte lernen, wie man einen Schal strickt.","h","Café de punto."),
+   ("Ihr Kollege fotografiert gern und sucht Gleichgesinnte.","b","Club de fotografía."),
+   ("Sie wohnen in einer Wohnung und möchten Tomaten selbst anbauen.","g","Huerto en el balcón."),
+   ("Ihr Onkel interessiert sich für Honig und möchte selbst Bienen haben.","i","Introducción a la apicultura."),
+   ("Ihre Schwester möchte zum ersten Mal in den Bergen wandern.","0","El club de montaña es solo para expertos. 0.")]),
+ (("In einer Zeitung lesen Sie Kommentare zum Thema „Sollten Hunde in Restaurants erlaubt sein?“","dafür, dass Hunde in Restaurants erlaubt sind"),
+  ("Gabi, 52","Mein Hund liegt immer ruhig unter dem Tisch. Ich verstehe nicht, warum er draußen bleiben soll.",True),
+  [("Tim, 34, Koch","In einem Restaurant geht es um Hygiene. Tiere haben dort nichts zu suchen, auch wenn sie noch so lieb sind.",False,"Nein."),
+   ("Ingrid, 68","Ich habe eine Allergie gegen Hundehaare. Wenn neben mir ein Hund liegt, muss ich gehen. Das ist nicht fair.",False,"Nein."),
+   ("Paolo, 45, Wirt","Bei uns sind Hunde willkommen, und viele Gäste kommen gerade deswegen. Jeder Wirt sollte das selbst entscheiden dürfen – und ich sage Ja.",True,"Ja."),
+   ("Nina, 30","Ich finde, für Hunde sollte es einen eigenen Bereich geben, zum Beispiel auf der Terrasse. Dann haben alle etwas davon.",True,"A favor con zonas: Ja."),
+   ("Robert, 57","Ich gehe ins Restaurant, um in Ruhe zu essen. Bellende Hunde stören mich. Sie sollten verboten sein.",False,"Nein."),
+   ("Klara, 26","In Frankreich und Italien ist das ganz normal, und niemand regt sich darüber auf. Warum nicht auch bei uns?",True,"Ja."),
+   ("Detlef, 63","Kleine Hunde – meinetwegen. Aber große Hunde blockieren die Gänge und machen den Kellnern das Leben schwer. Die sollten verboten werden.",False,"Contra los grandes: Nein.")]),
+ (("Regeln für das Schwimmbad · Freibad Sonnenwiese","""1. Öffnungszeiten
+Das Freibad ist von Mai bis September täglich von 8 bis 20 Uhr geöffnet. Bei Gewitter wird das Becken sofort geräumt.
+
+2. Eintritt
+Erwachsene zahlen 5 €, Kinder von 6 bis 17 Jahren 2,50 €. Kinder unter 6 Jahren haben freien Eintritt. Ab 18 Uhr gilt für alle ein ermäßigter Abendtarif von 3 €.
+
+3. Kinder
+Kinder unter 10 Jahren dürfen das Bad nur in Begleitung eines Erwachsenen besuchen.
+
+4. Sprungturm
+Der Sprungturm ist nur zu bestimmten Zeiten geöffnet, die an der Kasse aushängen. Springen ist nur erlaubt, wenn das Becken darunter frei ist.
+
+5. Essen und Trinken
+Mitgebrachte Speisen dürfen nur auf der Liegewiese verzehrt werden. Glasflaschen sind im gesamten Bad verboten.""","Sie möchten ins Freibad gehen."),
+  [("Sie gehen mit Ihrem Sohn (8) um 15 Uhr ins Bad. Sie zahlen zusammen …",["7,50 €.","5 €.","6 €."],"5 € + 2,50 € = 7,50 €."),
+   ("Ihre Tochter (9) möchte mit einer Freundin (9) allein ins Bad. Das …",["geht nicht.","geht, wenn sie bis 18 Uhr bleiben.","kostet weniger."],"Menores de 10 solo con adulto."),
+   ("Ab 18 Uhr …",["ist der Eintritt für Erwachsene billiger.","ist das Bad geschlossen.","können Kinder umsonst rein."],"Tarifa de tarde 3 €."),
+   ("Ihr mitgebrachtes Essen …",["dürfen Sie auf der Wiese essen.","dürfen Sie überall essen.","ist verboten."],"Solo en el césped.")])),
+]
+B1_LESEN+=[
+B1(18,("""Hallo ihr Lieben,
+
+viele von euch haben mich gefragt, wie es mir in meinem neuen Job geht. Hier also endlich die Antwort: Seit drei Monaten arbeite ich als Erzieherin in einem Waldkindergarten in der Nähe von Freiburg.
+
+Vorher war ich acht Jahre lang in einer ganz normalen Kita in der Stadt. Die Arbeit hat mir gefallen, aber die Räume waren eng und laut, und ich hatte abends oft Kopfschmerzen. Als ich dann die Stellenanzeige gesehen habe, habe ich nicht lange überlegt, obwohl ich im neuen Job etwas weniger verdiene.
+
+Bei uns gibt es kein Gebäude, nur einen Bauwagen, in dem wir bei sehr schlechtem Wetter Schutz suchen. Sonst sind wir mit den 20 Kindern den ganzen Tag draußen – im Sommer genauso wie bei minus fünf Grad. Spielzeug brauchen die Kinder kaum: Aus Stöcken werden Schwerter, aus Blättern Suppe.
+
+Am Anfang hatte ich Sorge, dass die Kinder oft krank werden. Das Gegenteil ist der Fall: Sie sind seltener erkältet als die Kinder in meiner alten Kita. Und ich übrigens auch!
+
+Natürlich ist nicht alles perfekt. Wenn es eine Woche lang regnet, ist es anstrengend, alle Kinder warm und trocken zu halten. Und manche Eltern sind nicht begeistert, wenn ihr Kind abends schmutzig nach Hause kommt. Deshalb haben wir jetzt einen Elternabend organisiert, auf dem wir unser Konzept noch einmal genau erklären.
+
+Ich bereue meine Entscheidung keinen Tag. Wer mag, kann mich gern einmal besuchen – aber bitte mit Gummistiefeln!
+
+Eure Lena""",
+ ("Lena arbeitet in einem Kindergarten.",True),
+ [("Lena hat vorher nur kurz in einer anderen Kita gearbeitet.",False,"Fueron ocho años."),
+  ("In ihrer neuen Stelle bekommt Lena mehr Geld.",False,"Gana algo menos."),
+  ("Die Kinder verbringen fast die ganze Zeit im Freien.",True,"Solo van al Bauwagen con muy mal tiempo."),
+  ("Die Kinder im Waldkindergarten sind öfter krank.",False,"Es al revés: se resfrían menos."),
+  ("Einige Eltern sind mit dem schmutzigen Zustand ihrer Kinder unzufrieden.",True,"No les entusiasma que vuelvan sucios."),
+  ("Lena möchte wieder in ihrer alten Kita arbeiten.",False,"No se arrepiente ni un día.")]),
+ (("Mehr Menschen fahren mit dem Zug in den Urlaub","""Die Deutschen entdecken die Bahn als Urlaubsverkehrsmittel. Nach Angaben eines Reiseverbands ist die Zahl der Bahnreisen ins europäische Ausland im letzten Jahr um fast 20 Prozent gestiegen. Besonders beliebt sind Nachtzüge, zum Beispiel nach Wien, Rom oder Stockholm.
+
+Viele Reisende nennen den Umweltschutz als wichtigsten Grund. Aber auch der Komfort spielt eine Rolle: Man kann lesen, arbeiten oder schlafen und kommt ohne lange Kontrollen am Flughafen direkt im Stadtzentrum an.
+
+Kritik gibt es vor allem an den Preisen. Ein Platz im Schlafwagen ist oft teurer als ein Flug. Außerdem sind die Nachtzüge in der Hauptsaison schnell ausgebucht. Der Reiseverband rät deshalb, Tickets mehrere Monate im Voraus zu buchen.""",
+  [("Im letzten Jahr …",["sind mehr Menschen mit dem Zug ins Ausland gefahren.","sind weniger Menschen geflogen als mit dem Zug gefahren.","gab es mehr Nachtzüge als früher."],"Los viajes en tren al extranjero subieron casi un 20 %. No se dice que haya más trenes ni que se vuele menos que en tren."),
+   ("Viele Reisende fahren mit dem Zug, weil …",["sie die Umwelt schützen wollen.","es billiger ist als Fliegen.","die Züge sehr pünktlich sind."],"La protección del medio ambiente es el motivo principal; el precio es justo la crítica."),
+   ("Der Reiseverband empfiehlt, …",["früh zu buchen.","in der Nebensaison zu reisen.","lieber am Tag zu fahren."],"Reservar con varios meses de antelación.")]),
+ ("Ein Dorf rettet seinen Laden","""Als der letzte Lebensmittelladen in Wennigsen-Ost vor zwei Jahren schließen musste, war die Aufregung groß. Besonders ältere Bewohner, die kein Auto haben, wussten nicht, wie sie einkaufen sollten. Der nächste Supermarkt ist zwölf Kilometer entfernt, und der Bus fährt nur zweimal am Tag.
+
+Ein Jahr später gründeten 180 Bewohner eine Genossenschaft und kauften das Geschäft. Jeder zahlte mindestens 100 Euro. Heute arbeiten dort zwei Angestellte und mehrere Ehrenamtliche. Viele Produkte kommen von Bauernhöfen aus der Umgebung.
+
+Der Laden ist inzwischen mehr als nur ein Geschäft: In einer kleinen Ecke gibt es Kaffee und Kuchen, und einmal pro Woche kommt eine Mitarbeiterin der Sparkasse, bei der man Geld abheben kann.""",
+  [("Der alte Laden wurde geschlossen, …",["und viele ältere Menschen hatten danach Probleme beim Einkaufen.","weil ein neuer Supermarkt eröffnet hat.","weil es zu wenige Kunden mit Auto gab."],"Sobre todo los mayores sin coche no sabían cómo comprar. El supermercado está a 12 km, no es nuevo."),
+   ("Die Bewohner …",["haben den Laden gemeinsam gekauft.","arbeiten alle ohne Bezahlung im Laden.","bekommen 100 Euro, wenn sie dort einkaufen."],"Fundaron una cooperativa; hay dos empleados pagados además de voluntarios."),
+   ("Im Laden kann man heute auch …",["einmal pro Woche Geld bekommen.","jeden Tag zur Bank gehen.","Bauernhöfe besichtigen."],"Una empleada de la Sparkasse viene una vez por semana.")])),
+ ("""a  Fahrradwerkstatt Speiche
+Wir reparieren Ihr Rad – auch am Samstag. Keine Termine nötig.
+
+b  Nachhilfe Plus
+Mathematik und Englisch für Schüler der Klassen 5–10, Einzelunterricht bei Ihnen zu Hause.
+
+c  Umzugshelfer Schmidt
+Wir tragen Ihre Möbel – schnell und günstig. Auch kleine Umzüge.
+
+d  Volkshochschule
+Kurs „Deutsch im Beruf“: Bewerbungen schreiben und Vorstellungsgespräche üben. Für Teilnehmende ab Niveau B1.
+
+e  Sprachschule Lingua
+Spanisch für Anfänger, zehn Abende, Gruppen mit max. 8 Personen.
+
+f  Fahrrad-Verleih am Bahnhof
+E-Bikes und Tourenräder ab 15 € pro Tag. Auch Kindersitze.
+
+g  Computerhilfe Meyer
+Ihr Laptop ist langsam? Wir kommen zu Ihnen nach Hause und helfen sofort.
+
+h  Babysitter-Börse
+Erfahrene Babysitter für Abende und Wochenenden. Alle mit Erste-Hilfe-Kurs.
+
+i  Musikschule Klangfarbe
+Gitarrenunterricht für Kinder ab 8 Jahren, auch Leihinstrumente.
+
+j  Möbelbörse Zweite Chance
+Gebrauchte Möbel in gutem Zustand, Lieferung möglich.""",
+  ("Ihre Nachbarin möchte bei einer Firma anfangen und muss sich dafür vorstellen.","d"),
+  [("Ein Freund besucht Sie und möchte mit Ihnen eine Radtour machen, hat aber kein Fahrrad.","f","Alquiler de bicis en la estación. El taller solo repara."),
+   ("Ihr Sohn hat schlechte Noten in Mathe.","b","Clases particulares de matemáticas."),
+   ("Sie ziehen in eine neue Wohnung und brauchen noch einen Schrank.","j","Muebles de segunda mano con entrega. Los Umzugshelfer solo transportan, no venden."),
+   ("Sie und Ihr Partner möchten am Samstagabend ins Kino gehen. Ihre Kinder sind 3 und 5.","h","Canguros para noches y fines de semana."),
+   ("Ihre Tochter (10) möchte ein Instrument lernen, aber Sie möchten noch keins kaufen.","i","Guitarra desde 8 años con instrumentos prestados."),
+   ("Ihr Computer startet nicht mehr, und Sie kennen sich mit Technik nicht aus.","g","Ayuda a domicilio con el ordenador."),
+   ("Sie möchten im Urlaub in Italien besser mit den Leuten sprechen können.","0","Hay español, pero no italiano: 0.")]),
+ (("In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollte man im Urlaub das Handy ausschalten?“","dafür, im Urlaub auf das Handy zu verzichten"),
+  ("Ulrike, 41","Im Urlaub will ich mich erholen. Deshalb bleibt mein Handy zwei Wochen lang in der Schublade.",True),
+  [("Marco, 29","Ohne Handy würde ich mich im Ausland verlaufen. Karten, Fahrpläne, Übersetzungen – das brauche ich alles unterwegs.",False,"Lo necesita: Nein."),
+   ("Brigitte, 63","Früher sind wir auch ohne Handy verreist, und es war wunderbar. Man redet mehr miteinander und schaut sich die Landschaft an statt den Bildschirm.",True,"Ja."),
+   ("Jonas, 35","Ich bin selbstständig. Wenn ich zwei Wochen nicht erreichbar bin, verliere ich vielleicht Kunden. Das kann ich mir nicht leisten.",False,"Nein."),
+   ("Sevgi, 24","Ich mache es so: Fotos ja, aber keine E-Mails und keine sozialen Netzwerke. Das Handy ganz auszuschalten, ist mir zu extrem.",False,"Lo usa a medias, no lo apaga: Nein."),
+   ("Hartmut, 58","Seit ich im Urlaub das Handy zu Hause lasse, schlafe ich viel besser. Das kann ich jedem nur empfehlen.",True,"Ja."),
+   ("Lisa, 31","Meine Eltern sind alt und krank. Ich muss erreichbar sein, falls etwas passiert.",False,"Nein."),
+   ("Uwe, 47","Am Anfang war es schwer, aber nach drei Tagen habe ich das Handy gar nicht mehr vermisst. Nächstes Jahr mache ich das wieder.",True,"Ja.")]),
+ (("Hausordnung · Studentenwohnheim Am Lindenpark","""1. Ruhezeiten
+Von 22 bis 7 Uhr sowie sonntags ganztägig ist auf Ruhe zu achten. Partys in den Gemeinschaftsräumen sind bis 24 Uhr erlaubt, müssen aber eine Woche vorher beim Hausmeister angemeldet werden.
+
+2. Küche
+Jede Etage hat eine Gemeinschaftsküche. Geschirr muss nach dem Benutzen sofort gespült werden. Lebensmittel im Kühlschrank sind mit Namen zu beschriften; nicht beschriftete Lebensmittel werden freitags entsorgt.
+
+3. Besuch
+Gäste dürfen höchstens drei Nächte hintereinander im Wohnheim übernachten. Für längere Aufenthalte ist eine Genehmigung der Verwaltung nötig.
+
+4. Fahrräder
+Fahrräder dürfen nur im Keller oder in den Fahrradständern vor dem Haus abgestellt werden, nicht in den Fluren.
+
+5. Auszug
+Das Zimmer muss beim Auszug gereinigt und leer übergeben werden. Ein Termin für die Übergabe ist mindestens zwei Wochen vorher mit dem Hausmeister zu vereinbaren.""","Sie wohnen seit Kurzem in einem Studentenwohnheim."),
+  [("Sie möchten am Samstag im Gemeinschaftsraum Ihren Geburtstag feiern. Sie müssen …",["die Party vorher beim Hausmeister anmelden.","die Party um 22 Uhr beenden.","die Verwaltung um Erlaubnis bitten."],"Hasta las 24 h y avisando al conserje una semana antes; la administración es para visitas largas."),
+   ("Ihr Joghurt im Kühlschrank ist verschwunden. Wahrscheinlich …",["stand kein Name darauf.","war er abgelaufen.","haben Sie ihn nicht gespült."],"Lo no etiquetado se tira los viernes."),
+   ("Ihre Schwester möchte Sie eine Woche lang besuchen und bei Ihnen schlafen. Sie …",["brauchen dafür eine Erlaubnis.","dürfen das nicht.","müssen dem Hausmeister Bescheid sagen."],"Más de tres noches requiere permiso de la administración."),
+   ("Bevor Sie ausziehen, …",["müssen Sie einen Termin mit dem Hausmeister machen.","müssen Sie die Küche putzen.","dürfen Sie Ihr Fahrrad in den Flur stellen."],"Cita para la entrega con dos semanas de antelación.")])),
+]
+B1_LESEN+=[
+B1(19,("""Liebe Leute,
+
+heute möchte ich euch von einem Experiment erzählen, das mein Leben ziemlich verändert hat: Ich habe ein Jahr lang keine neue Kleidung gekauft.
+
+Angefangen hat alles, als ich beim Umzug meinen Kleiderschrank ausräumen musste. Ich habe über 60 T-Shirts gezählt, von denen ich viele noch nie getragen hatte – manche hatten sogar noch das Preisschild. Da habe ich mich wirklich geschämt.
+
+Die Regeln für mein Experiment waren einfach: keine neuen Kleidungsstücke, auch nicht im Angebot. Erlaubt waren nur Unterwäsche und Socken sowie Kleidung aus zweiter Hand, aber höchstens fünf Teile im ganzen Jahr.
+
+Die ersten Wochen waren schwieriger als gedacht. Jedes Mal, wenn ich an einem Schaufenster vorbeiging, wollte ich hineingehen. Also habe ich meinen Weg zur Arbeit geändert und mich von den Newslettern der Online-Shops abgemeldet. Das hat sehr geholfen.
+
+Überrascht hat mich, wie wenig die anderen gemerkt haben. Meine Kollegen haben mich erst nach acht Monaten gefragt, warum ich so oft denselben Pullover trage. Und als ich es ihnen erklärt habe, wollten zwei von ihnen das Experiment sofort selbst machen.
+
+Am Ende habe ich nur drei Teile aus zweiter Hand gekauft und ungefähr 1.200 Euro gespart. Von dem Geld habe ich mir einen Sprachkurs in Italien gegönnt.
+
+Ganz aufhören werde ich mit dem Einkaufen nicht. Aber ich überlege jetzt bei jedem Teil zweimal, ob ich es wirklich brauche.
+
+Eure Johanna""",
+ ("Johanna hat ein Jahr lang keine neue Kleidung gekauft.",True),
+ [("Johanna hatte viele Kleidungsstücke, die sie nie getragen hatte.",True,"Algunas aún con la etiqueta del precio."),
+  ("Während des Experiments durfte Johanna gar keine Kleidung kaufen.",False,"Podía comprar ropa interior, calcetines y hasta cinco prendas de segunda mano."),
+  ("Johanna ist einen anderen Weg zur Arbeit gegangen, um nicht in Versuchung zu kommen.",True,"Cambió el camino para no pasar por escaparates."),
+  ("Ihre Kollegen haben sofort bemerkt, dass sie keine neue Kleidung trägt.",False,"Tardaron ocho meses en preguntar."),
+  ("Johanna hat die erlaubten fünf Teile aus zweiter Hand alle gekauft.",False,"Solo compró tres."),
+  ("Mit dem gesparten Geld hat sie eine Reise mit Kurs gemacht.",True,"Un curso de idiomas en Italia.")]),
+ (("Immer mehr Senioren studieren","""An deutschen Universitäten sitzen immer mehr ältere Menschen im Hörsaal. Nach Angaben des Statistischen Bundesamts sind derzeit rund 40.000 Gasthörer über 60 Jahre eingeschrieben, doppelt so viele wie vor zehn Jahren. Die meisten interessieren sich für Geschichte, Philosophie oder Kunst.
+
+Gasthörer müssen keine Prüfungen ablegen und bekommen keinen Abschluss. Dafür zahlen sie je nach Universität zwischen 50 und 200 Euro pro Semester. Ein Abitur ist nicht nötig.
+
+Bei den jüngeren Studierenden sind die Senioren meistens willkommen. Nur wenn Seminare sehr voll sind, gibt es manchmal Ärger. Einige Universitäten haben deshalb eingeführt, dass reguläre Studierende bei der Platzvergabe Vorrang haben.""",
+  [("Heute studieren …",["mehr ältere Menschen als früher.","vor allem Senioren mit Abitur.","weniger junge Leute als vor zehn Jahren."],"El doble que hace diez años. No se necesita bachillerato."),
+   ("Gasthörer …",["bezahlen eine Gebühr, machen aber keine Prüfungen.","können einen Abschluss machen.","studieren kostenlos."],"Pagan 50–200 € por semestre y no hacen exámenes."),
+   ("Probleme gibt es, wenn …",["zu viele Leute an einem Seminar teilnehmen wollen.","die Senioren zu viele Fragen stellen.","die Gasthörer nicht bezahlen."],"Cuando los seminarios están llenos; por eso los estudiantes regulares tienen prioridad.")]),
+ ("Mit dem Hund ins Büro","""Immer mehr Firmen erlauben ihren Mitarbeitern, den Hund mit zur Arbeit zu bringen. Eine Umfrage unter 500 Unternehmen ergab, dass inzwischen jedes fünfte Büro „hundefreundlich“ ist.
+
+Die Vorteile liegen laut Experten auf der Hand: Hundebesitzer müssen keinen Hundesitter bezahlen und können länger im Büro bleiben. Außerdem machen die Tiere gute Laune, und die Mitarbeiter gehen in der Mittagspause öfter an die frische Luft.
+
+Damit es keinen Streit gibt, sollten allerdings klare Regeln gelten. Alle Kollegen müssen einverstanden sein, und es dürfen nur ruhige, gut erzogene Hunde mitkommen. Manche Firmen erlauben höchstens zwei Hunde gleichzeitig im Büro.""",
+  [("In jedem fünften Büro …",["dürfen Hunde mitgebracht werden.","gibt es einen eigenen Hund.","arbeiten Hundesitter."],"Uno de cada cinco es «hundefreundlich»."),
+   ("Ein Vorteil ist, dass …",["die Mitarbeiter mittags mehr nach draußen gehen.","die Mitarbeiter weniger Pausen machen.","die Firma Geld spart."],"Salen más al aire libre; el ahorro del Hundesitter es del empleado, no de la empresa."),
+   ("Hunde sollten nur ins Büro kommen, wenn …",["die Kollegen nichts dagegen haben.","sie nicht größer als ein bestimmtes Maß sind.","der Chef selbst einen Hund hat."],"Todos los compañeros deben estar de acuerdo.")])),
+ ("""a  Reisebüro Fernweh
+Rundreisen durch Asien und Südamerika, zwei bis drei Wochen.
+
+b  Campingplatz Seeblick
+Zelt- und Wohnmobilplätze direkt am See, Hunde erlaubt.
+
+c  Jugendherberge Altstadt
+Günstige Zimmer für Gruppen und Familien, mitten in der Stadt.
+
+d  Wellnesshotel Bergruh
+Sauna, Massagen, Yoga – Entspannung pur. Kinder unter 14 nicht erlaubt.
+
+e  Kletterhalle Gipfelstürmer
+Kurse für Anfänger, Kinder ab 6 Jahren, Ausrüstung kann geliehen werden.
+
+f  Ferienbauernhof Kuhglocke
+Urlaub mit Tieren: Kinder helfen im Stall und reiten auf Ponys.
+
+g  Kanuverleih Flussabwärts
+Tagestouren auf der Lahn, Rücktransport mit dem Bus inklusive.
+
+h  Stadtführungen „Krimi-Tour“
+Abends auf den Spuren berühmter Kriminalfälle, ab 16 Jahren.
+
+i  Sprachreisen Lingo
+Englisch lernen in Irland, mit Wohnen in einer Gastfamilie.
+
+j  Busreisen Weber
+Tagesfahrten zu Weihnachtsmärkten, Abfahrt ab Busbahnhof.""",
+  ("Sie möchten mit Ihrer Familie eine Woche Urlaub machen, wo Ihre Kinder Tiere erleben.","f"),
+  [("Sie möchten ein Wochenende nur mit Ihrem Partner verbringen und sich ausruhen.","d","Hotel de bienestar sin niños."),
+   ("Sie möchten mit Ihren Freunden einen Tag lang auf dem Wasser verbringen.","g","Excursiones en canoa de un día."),
+   ("Ihr Sohn (15) möchte in den Ferien sein Englisch verbessern.","i","Viaje lingüístico a Irlanda."),
+   ("Sie machen mit Ihrem Hund Urlaub und möchten draußen schlafen.","b","Camping con perros permitidos."),
+   ("Sie suchen für Ihre Schulklasse eine preiswerte Unterkunft in der Stadt.","c","Albergue juvenil para grupos."),
+   ("Ihre Tochter (8) möchte gern einmal klettern, hat aber keine Ausrüstung.","e","Niños desde 6 años, se presta el equipo."),
+   ("Ihre Großeltern möchten im Sommer eine Schifffahrt auf dem Rhein machen.","0","Los autobuses solo van a mercados navideños y las canoas son para remar: 0.")]),
+ (("In einer Zeitung lesen Sie Kommentare zum Thema „Sollten Supermärkte Lebensmittel kurz vor dem Ablaufdatum verschenken müssen?“","dafür, dass Supermärkte diese Lebensmittel verschenken müssen"),
+  ("Anja, 38","Es ist ein Skandal, wie viel Essen jeden Tag weggeworfen wird. Ein Gesetz, das das verbietet, ist längst überfällig.",True),
+  [("Klaus, 61, Filialleiter","Wir geben schon jetzt viel an die Tafel. Aber das ist freiwillig, und so soll es auch bleiben. Ein Zwang bringt nur mehr Bürokratie.",False,"Ya donan, pero contra la obligación: Nein."),
+   ("Mia, 22","In Frankreich gibt es so ein Gesetz schon seit Jahren, und es funktioniert. Warum also nicht auch bei uns?",True,"Ja."),
+   ("Bernd, 49","Wer haftet, wenn jemand von einem abgelaufenen Joghurt krank wird? Das Risiko ist mir zu groß.",False,"Nein."),
+   ("Fatma, 34","Viele Familien haben wenig Geld. Für sie wäre das eine große Hilfe. Die Supermärkte sollten dazu verpflichtet werden.",True,"Ja."),
+   ("Rolf, 70","Besser wäre es, wenn die Supermärkte gar nicht erst so viel bestellen würden. Dann müsste man auch nichts verschenken.",False,"Propone otra solución: Nein."),
+   ("Jana, 27","Ich arbeite ehrenamtlich bei der Tafel und sehe jeden Tag, wie wichtig diese Spenden sind. Wenn alle Märkte mitmachen müssten, könnten wir viel mehr Menschen helfen.",True,"Ja."),
+   ("Henrik, 44","Ich finde, das muss jeder Laden selbst entscheiden dürfen. Der Staat sollte sich da raushalten.",False,"Nein.")]),
+ (("Teilnahmebedingungen · Fotowettbewerb „Unsere Stadt im Wandel“","""1. Wer darf teilnehmen?
+Teilnehmen dürfen alle Personen, die in der Stadt wohnen. Jugendliche unter 18 Jahren brauchen die Erlaubnis ihrer Eltern. Mitarbeiter der Stadtverwaltung sind von der Teilnahme ausgeschlossen.
+
+2. Fotos
+Jede Person darf maximal drei Fotos einreichen. Die Fotos müssen in diesem Jahr aufgenommen worden sein und dürfen nicht schon in einem anderen Wettbewerb gezeigt worden sein.
+
+3. Einsendung
+Die Fotos sind bis zum 30. September per E-Mail zu senden. Bitte geben Sie Ihren Namen, Ihre Adresse und den Ort an, an dem das Foto gemacht wurde.
+
+4. Preise
+Eine Jury wählt die drei besten Fotos aus. Der erste Preis ist ein Gutschein über 300 €. Alle ausgewählten Fotos werden im Rathaus ausgestellt.
+
+5. Rechte
+Mit der Teilnahme erlauben Sie der Stadt, die Fotos kostenlos in Broschüren und im Internet zu verwenden.""","Sie möchten an einem Fotowettbewerb teilnehmen."),
+  [("Ihr Sohn ist 16 und möchte mitmachen. Er …",["braucht dafür Ihre Zustimmung.","darf nicht teilnehmen.","darf nur ein Foto schicken."],"Menores de 18 con permiso de los padres."),
+   ("Sie haben ein schönes Foto vom letzten Jahr. Sie …",["können es nicht einsenden.","können es einsenden, wenn es noch in keinem Wettbewerb war.","müssen den Ort angeben."],"Las fotos deben ser de este año."),
+   ("Mit Ihrem Foto müssen Sie auch …",["angeben, wo es aufgenommen wurde.","eine Teilnahmegebühr zahlen.","einen Brief ans Rathaus schicken."],"Nombre, dirección y lugar de la foto, por e-mail."),
+   ("Wenn Sie teilnehmen, …",["darf die Stadt Ihr Foto ohne Bezahlung benutzen.","bekommen Sie einen Gutschein.","wird Ihr Foto im Rathaus gezeigt."],"Se cede el uso gratuito; el vale y la exposición son solo para los elegidos.")])),
+]
+B1_LESEN+=[
+B1(20,("""Hallo zusammen,
+
+wie ihr wisst, habe ich im Frühling mit 45 Jahren angefangen, Klavier zu lernen. Jetzt, nach einem halben Jahr, möchte ich eine kleine Bilanz ziehen.
+
+Als Kind hatte ich keinen Musikunterricht, weil meine Eltern sich das nicht leisten konnten. Später hatte ich dann immer andere Prioritäten: Ausbildung, Kinder, Hausbau. Erst als meine jüngste Tochter ausgezogen ist und ihr altes Klavier bei uns stehen geblieben ist, habe ich mich getraut.
+
+Meine Lehrerin heißt Frau Sommer und ist ungefähr so alt wie ich. Ich hatte befürchtet, dass ich bei einer jungen Studentin landen würde, die mich nicht versteht. Aber Frau Sommer unterrichtet sehr viele Erwachsene und weiß genau, dass wir anders lernen als Kinder: langsamer, aber dafür mit mehr Geduld.
+
+Am schwierigsten finde ich es, mit beiden Händen gleichzeitig zu spielen. Meine linke Hand macht oft einfach, was sie will! Außerdem fehlt mir manchmal die Zeit. Frau Sommer sagt, es ist besser, jeden Tag 15 Minuten zu üben als einmal pro Woche zwei Stunden. Daran versuche ich mich zu halten, auch wenn es nicht immer klappt.
+
+Letzten Monat hatte ich meinen ersten „Auftritt“: Ich habe beim Geburtstag meiner Mutter ein einfaches Stück gespielt. Ich war furchtbar nervös und habe zweimal einen Fehler gemacht, aber meine Mutter hatte Tränen in den Augen.
+
+Mein Ziel für das nächste Jahr: ein Stück von Bach. Frau Sommer meint, das sei realistisch.
+
+Euer Thomas""",
+ ("Thomas spielt seit einem halben Jahr Klavier.",True),
+ [("Thomas hatte als Kind schon einmal Klavierunterricht.",False,"Sus padres no podían pagarlo."),
+  ("Das Klavier gehörte früher seiner Tochter.",True,"Su hija menor lo dejó al irse de casa."),
+  ("Thomas hat eine junge Lehrerin.",False,"Lo temía, pero tiene más o menos su edad."),
+  ("Laut seiner Lehrerin sollte Thomas lieber oft und kurz üben.",True,"15 minutos al día mejor que dos horas a la semana."),
+  ("Beim Geburtstag seiner Mutter hat Thomas ohne Fehler gespielt.",False,"Cometió dos errores."),
+  ("Seine Lehrerin glaubt, dass er sein Ziel erreichen kann.",True,"Dice que es realista.")]),
+ (("Weniger Unfälle durch Tempo 30?","""Seit einem Jahr gilt in der Innenstadt von Kassel auf fast allen Straßen Tempo 30. Jetzt hat die Stadt eine erste Bilanz gezogen: Die Zahl der Unfälle ist um 15 Prozent zurückgegangen, die Zahl der Schwerverletzten sogar um ein Drittel.
+
+Auch der Lärm hat abgenommen, berichten Anwohner. Viele hatten erwartet, dass es mehr Staus geben würde. Messungen zeigen aber, dass Autos für eine Fahrt durch die Innenstadt im Durchschnitt nur eine Minute länger brauchen als vorher.
+
+Nicht alle sind zufrieden. Der Einzelhandel befürchtet, dass weniger Kunden aus dem Umland in die Stadt kommen. Busunternehmen beschweren sich, dass ihre Fahrpläne nicht mehr stimmen. Die Stadt will die Regelung trotzdem beibehalten.""",
+  [("Seit Tempo 30 gilt, …",["gibt es weniger schwere Unfälle.","gibt es keine Unfälle mehr.","fahren weniger Autos in die Stadt."],"Un tercio menos de heridos graves; los accidentes siguen existiendo."),
+   ("Die Autofahrer …",["brauchen nur wenig länger als früher.","stehen öfter im Stau.","fahren lieber um die Stadt herum."],"Solo un minuto más de media; los atascos no llegaron."),
+   ("Die Busunternehmen …",["haben Probleme mit ihren Fahrplänen.","haben mehr Fahrgäste.","fordern eigene Busspuren."],"Sus horarios ya no cuadran.")]),
+ ("Ein Café, in dem man Reparieren lernt","""Ein kaputter Toaster, eine Hose mit Loch, ein Fahrrad mit platten Reifen: Statt solche Dinge wegzuwerfen, bringen die Menschen in Bremen sie jeden ersten Samstag im Monat ins „Reparatur-Café“. Dort helfen ehrenamtliche Experten – Elektriker, Schneiderinnen, Fahrradmechaniker – kostenlos bei der Reparatur.
+
+Wichtig ist den Organisatoren, dass die Besucher selbst mitarbeiten. „Wir sind keine Werkstatt, in der man etwas abgibt und später wieder abholt“, sagt Gründerin Karin Ohlsen. „Die Leute sollen lernen, wie sie es beim nächsten Mal selbst machen können.“
+
+Etwa zwei Drittel der Gegenstände können repariert werden. Ersatzteile müssen die Besucher allerdings selbst bezahlen. Über eine kleine Spende für Kaffee und Kuchen freut sich das Team trotzdem.""",
+  [("Im Reparatur-Café …",["helfen Fachleute, ohne Geld dafür zu bekommen.","kann man gebrauchte Geräte kaufen.","arbeiten nur Elektriker."],"Expertos voluntarios y gratis; también costureras y mecánicos."),
+   ("Die Besucher …",["sollen bei der Reparatur selbst helfen.","können ihre Sachen abgeben und später abholen.","müssen einen Kurs besuchen."],"La fundadora dice justo que no es un taller de dejar y recoger."),
+   ("Kosten entstehen für die Besucher, wenn …",["neue Teile nötig sind.","die Reparatur nicht klappt.","sie Kaffee trinken."],"Las piezas de repuesto se pagan; el café es donativo voluntario.")])),
+ ("""a  Elektro Brandt
+Verkauf und Reparatur von Waschmaschinen und Kühlschränken, schneller Service.
+
+b  Schneiderei Nadel & Faden
+Änderungen und Reparaturen von Kleidung, auch Express-Service.
+
+c  Gartenbau Grün
+Wir pflegen Ihren Garten: Rasen mähen, Hecke schneiden, Bäume fällen.
+
+d  Malerbetrieb Farbenfroh
+Wände streichen, tapezieren – auch kleine Aufträge.
+
+e  Schlüsseldienst 24
+Tür zu, Schlüssel weg? Wir kommen Tag und Nacht.
+
+f  Haushaltshilfe Sauber
+Wir putzen Ihre Wohnung, auch einmalig nach einer Party oder einem Umzug.
+
+g  Tierpension Pfötchen
+Wir betreuen Ihre Katze oder Ihren Hund, während Sie verreist sind.
+
+h  Fahrschule Grüne Welle
+Führerschein Klasse B, Intensivkurse in den Ferien.
+
+i  Computerkurse für Senioren
+Internet, E-Mail, Videotelefonie – in kleinen Gruppen.
+
+j  Partyservice Lecker
+Buffets für Feiern ab 20 Personen, Lieferung und Abholung.""",
+  ("Ihre Waschmaschine ist kaputt.","a"),
+  [("Sie haben eine Hose gekauft, aber sie ist zu lang.","b","Arreglos de ropa."),
+   ("Sie möchten Ihr Wohnzimmer in einer neuen Farbe haben.","d","Pintores, también encargos pequeños."),
+   ("Sie fahren zwei Wochen in Urlaub und wissen nicht, wohin mit Ihrer Katze.","g","Residencia para mascotas."),
+   ("Ihre Oma möchte mit ihren Enkeln in Australien per Video sprechen.","i","Videollamadas para mayores."),
+   ("Sie kommen spät nachts nach Hause und finden Ihren Wohnungsschlüssel nicht.","e","Cerrajero día y noche."),
+   ("Sie möchten Ihren 50. Geburtstag mit 40 Gästen feiern und nicht selbst kochen.","j","Buffets desde 20 personas."),
+   ("Ihr Sohn möchte den Motorradführerschein machen.","0","La autoescuela solo ofrece la clase B (coche): 0.")]),
+ (("In einer Zeitschrift lesen Sie Kommentare zum Thema „Sollten alle Jugendlichen nach der Schule ein soziales Jahr machen?“","dafür, dass ein soziales Jahr Pflicht wird"),
+  ("Heike, 50","In einem sozialen Jahr lernen junge Leute, Verantwortung zu übernehmen. Das sollte für alle verpflichtend sein.",True),
+  [("Can, 19","Ich möchte direkt nach dem Abitur studieren. Ein Jahr zu verlieren, nur weil der Staat es will, finde ich falsch.",False,"Nein."),
+   ("Rosemarie, 72","Unsere Altenheime und Krankenhäuser brauchen dringend Hilfe. Wenn jeder junge Mensch ein Jahr mitarbeiten müsste, wäre das für alle ein Gewinn.",True,"Ja."),
+   ("Stefan, 41","Ich habe selbst ein freiwilliges Jahr gemacht, und es war toll. Aber gerade weil es freiwillig war, war ich motiviert. Mit Zwang funktioniert das nicht.",False,"Le gustó, pero está contra la obligación: Nein."),
+   ("Leonie, 17","Viele in meiner Klasse wissen nach der Schule nicht, was sie machen wollen. Ein Pflichtjahr würde ihnen helfen, das herauszufinden.",True,"Ja."),
+   ("Werner, 66","Wer soll das alles bezahlen? Und wer betreut die jungen Leute? Das ist nicht durchdacht.",False,"Nein."),
+   ("Amira, 35","Mein Bruder hat im sozialen Jahr gemerkt, dass er Krankenpfleger werden will. So etwas sollte jeder erleben – deshalb bin ich für eine Pflicht.",True,"Ja."),
+   ("Dirk, 53","Man kann junge Menschen nicht zwingen, sich zu engagieren. Besser wäre es, das freiwillige Jahr besser zu bezahlen.",False,"Nein.")]),
+ (("Ausleihbedingungen · Stadtbibliothek","""1. Bibliotheksausweis
+Für die Ausleihe brauchen Sie einen Bibliotheksausweis. Er kostet für Erwachsene 15 € im Jahr. Kinder, Schüler und Studierende erhalten ihn kostenlos.
+
+2. Leihfrist
+Bücher können vier Wochen ausgeliehen werden, DVDs und Zeitschriften eine Woche. Die Leihfrist kann zweimal online verlängert werden, wenn kein anderer Leser das Medium vorbestellt hat.
+
+3. Gebühren
+Bei verspäteter Rückgabe werden pro Medium und Tag 0,50 € berechnet. Bei Verlust oder Beschädigung müssen Sie den Wiederbeschaffungswert ersetzen.
+
+4. Rückgabe
+Außerhalb der Öffnungszeiten können Medien in den Rückgabekasten am Eingang geworfen werden. DVDs geben Sie bitte nur an der Theke zurück.""","Sie möchten Bücher in der Stadtbibliothek ausleihen."),
+  [("Ihre Tochter studiert. Für den Ausweis …",["muss sie nichts bezahlen.","zahlt sie 15 €.","braucht sie eine Bescheinigung der Eltern."],"Gratis para estudiantes."),
+   ("Sie möchten ein Buch länger behalten. Das ist möglich, wenn …",["niemand anderes es reserviert hat.","Sie eine Gebühr bezahlen.","Sie in die Bibliothek kommen."],"Se puede prorrogar online si nadie lo ha reservado."),
+   ("Sie haben am Sonntag eine DVD zurückzugeben. Sie …",["müssen warten, bis die Bibliothek geöffnet ist.","können sie in den Rückgabekasten werfen.","können sie bei einem Nachbarn abgeben."],"Los DVD solo en el mostrador, no en el buzón."),
+   ("Sie haben ein Buch verloren. Sie müssen …",["das Buch bezahlen.","0,50 € pro Tag zahlen.","einen neuen Ausweis kaufen."],"Hay que pagar su valor de reposición.")])),
+]
