@@ -4,10 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.text.Spannable;
-import android.view.ActionMode;
-import android.view.GestureDetector;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -76,39 +72,67 @@ public class Prueba {
 
     // ------------------------------------------------------------------ texto tocable
 
-    /** Prepara un texto del examen: tocar una palabra la traduce; mantener pulsado deja elegir una frase y «Traducir». */
+    /**
+     * Prepara un texto del examen. Tocar una palabra la traduce. Mantener pulsado marca la frase entera
+     * (de punto a punto); si además arrastras, la selección va de la palabra pulsada a la del dedo.
+     * Sin la selección del sistema (Copiar · Seleccionar todo): todo sale en la tarjeta flotante.
+     */
     static void traducible(final Activity a, final TextView t, final Voz voz) {
+        t.setTextIsSelectable(false);
         t.setText(t.getText(), TextView.BufferType.SPANNABLE);
-        t.setTextIsSelectable(true);
-        final GestureDetector g = new GestureDetector(a, new GestureDetector.SimpleOnGestureListener() {
-            @Override public boolean onSingleTapUp(MotionEvent e) {
-                if (t.hasSelection()) return false;
-                int off = t.getOffsetForPosition(e.getX(), e.getY());
-                int[] p = palabraEn(t.getText(), off);
-                if (p == null) return false;
-                marca(t, p[0], p[1]);
-                muestra(a, t.getText().subSequence(p[0], p[1]).toString(), voz, t);
-                return true;
-            }
-        });
+        t.setClickable(true);   // así el ScrollView manda CANCEL al desplazar
+        final int slop = android.view.ViewConfiguration.get(a).getScaledTouchSlop();
+        final int espera = android.view.ViewConfiguration.getLongPressTimeout();
         t.setOnTouchListener(new View.OnTouchListener() {
-            @Override public boolean onTouch(View v, MotionEvent e) { g.onTouchEvent(e); return false; }
-        });
-        t.setCustomSelectionActionModeCallback(new ActionMode.Callback() {
-            @Override public boolean onCreateActionMode(ActionMode m, Menu menu) {
-                menu.add(0, 0x7e57, 0, "Traducir").setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            float x0, y0;
+            boolean movido, largo, arrastrado;
+            int ini = -1, fin = -1;          // selección actual
+            int[] base;                      // palabra donde empezó el toque largo
+            final Runnable alLargo = new Runnable() { @Override public void run() {
+                int[] p = palabraEn(t.getText(), offset(t, x0, y0));
+                if (p == null) return;
+                largo = true;
+                base = p;
+                int[] f = frase(t.getText(), p[0]);
+                ini = f[0]; fin = f[1];
+                marca(t, ini, fin);
+                t.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                if (t.getParent() != null) t.getParent().requestDisallowInterceptTouchEvent(true);
+            } };
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        x0 = e.getX(); y0 = e.getY(); movido = largo = arrastrado = false; ini = fin = -1;
+                        t.postDelayed(alLargo, espera);
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (!largo) {
+                            if (Math.abs(e.getX() - x0) > slop || Math.abs(e.getY() - y0) > slop) { movido = true; t.removeCallbacks(alLargo); }
+                            return true;
+                        }
+                        int[] p = palabraEn(t.getText(), offset(t, e.getX(), e.getY()));
+                        if (p != null && (p[0] != base[0] || arrastrado)) {
+                            arrastrado = true;
+                            ini = Math.min(base[0], p[0]); fin = Math.max(base[1], p[1]);
+                            marca(t, ini, fin);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        t.removeCallbacks(alLargo);
+                        if (largo && fin > ini) {
+                            muestra(a, t.getText().subSequence(ini, fin).toString(), voz, t, ini, fin);
+                        } else if (!largo && !movido) {
+                            int[] q = palabraEn(t.getText(), offset(t, e.getX(), e.getY()));
+                            if (q != null) { marca(t, q[0], q[1]); muestra(a, t.getText().subSequence(q[0], q[1]).toString(), voz, t, q[0], q[1]); }
+                        }
+                        return true;
+                    case MotionEvent.ACTION_CANCEL:
+                        t.removeCallbacks(alLargo);
+                        if (largo) marca(t, 0, 0);
+                        return true;
+                }
                 return true;
             }
-            @Override public boolean onPrepareActionMode(ActionMode m, Menu menu) { return false; }
-            @Override public boolean onActionItemClicked(ActionMode m, MenuItem it) {
-                if (it.getItemId() != 0x7e57) return false;
-                int s = Math.max(0, Math.min(t.getSelectionStart(), t.getSelectionEnd())), f = Math.max(t.getSelectionStart(), t.getSelectionEnd());
-                String sel = t.getText().subSequence(s, Math.min(f, t.getText().length())).toString().trim();
-                m.finish();
-                if (!sel.isEmpty()) { marca(t, s, f); muestra(a, sel, voz, t); }
-                return true;
-            }
-            @Override public void onDestroyActionMode(ActionMode m) { }
         });
     }
 
@@ -117,16 +141,30 @@ public class Prueba {
         t.setOnLongClickListener(new View.OnLongClickListener() {
             @Override public boolean onLongClick(View v) {
                 String s = t.getText().toString().replaceFirst("^[a-z]\\s{2,}", "").trim();
-                if (!s.isEmpty()) muestra(a, s, voz, null);
+                if (s.isEmpty()) return true;
+                t.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                muestra(a, s, voz, t, -1, -1);
                 return true;
             }
         });
     }
 
+    static int offset(TextView t, float x, float y) { return t.getOffsetForPosition(x, y); }
+
+    /** La frase que contiene la posición: entre . ! ? : ; o saltos de línea, sin comillas sueltas. */
+    static int[] frase(CharSequence s, int pos) {
+        int a = pos, b = pos;
+        while (a > 0 && ".!?:;\n".indexOf(s.charAt(a - 1)) < 0) a--;
+        while (b < s.length() && ".!?:;\n".indexOf(s.charAt(b)) < 0) b++;
+        if (b < s.length() && s.charAt(b) != '\n') b++;           // con su punto
+        while (a < b && " „“”\"'«»‚‘’–-".indexOf(s.charAt(a)) >= 0) a++;
+        while (b > a && " „“”\"'«»‚‘’\n".indexOf(s.charAt(b - 1)) >= 0) b--;
+        return new int[]{a, b};
+    }
+
     static int[] palabraEn(CharSequence s, int off) {
-        if (off < 0 || off > s.length()) return null;
+        if (off < 0 || off > s.length() || s.length() == 0) return null;
         int i = Math.min(off, s.length() - 1);
-        if (i < 0) return null;
         if (!letra(s.charAt(i)) && i > 0 && letra(s.charAt(i - 1))) i--;
         if (!letra(s.charAt(i))) return null;
         int a = i, b = i;
@@ -145,136 +183,253 @@ public class Prueba {
         if (b > a) sp.setSpan(new android.text.style.BackgroundColorSpan(UI.VERDE_SUAVE), a, b, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
-    // ------------------------------------------------------------------ hoja
+    // ------------------------------------------------------------------ tarjeta flotante
 
-    static void muestra(final Activity a, final String sel0, final Voz voz, final TextView origen) {
+    /** La tarjeta que sale junto a lo seleccionado, debajo (o encima si no cabe). */
+    static class Flotante {
+        final Activity a;
+        final android.widget.PopupWindow pw;
+        final android.widget.ScrollView sv;
+        final LinearLayout card;
+        final int arriba, abajo, ancho;   // en pantalla: borde de arriba y de abajo de lo seleccionado
+
+        Flotante(Activity a, View ancla, int arriba, int abajo) {
+            this.a = a;
+            this.arriba = arriba;
+            this.abajo = abajo;
+            android.util.DisplayMetrics dm = a.getResources().getDisplayMetrics();
+            ancho = Math.min(dm.widthPixels - UI.dp(a, 24), UI.dp(a, 460));
+            card = UI.columna(a);
+            card.setPadding(UI.dp(a, 18), UI.dp(a, 16), UI.dp(a, 18), UI.dp(a, 16));
+            sv = new android.widget.ScrollView(a);
+            sv.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 14, a));
+            sv.setClipToOutline(true);
+            sv.addView(card);
+            pw = new android.widget.PopupWindow(sv, ancho, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+            pw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+            pw.setOutsideTouchable(true);
+            pw.setElevation(UI.dp(a, 12));
+            pw.setAnimationStyle(android.R.style.Animation_Dialog);
+            pw.setInputMethodMode(android.widget.PopupWindow.INPUT_METHOD_NEEDED);
+            pw.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            int[] xy = coloca();
+            pw.showAtLocation(ancla, android.view.Gravity.TOP | android.view.Gravity.START, xy[0], xy[1]);
+        }
+
+        /** {x, y, alto}: debajo de lo seleccionado si cabe; si no, encima; si tampoco, lo que quede (con scroll). */
+        int[] coloca() {
+            android.util.DisplayMetrics dm = a.getResources().getDisplayMetrics();
+            card.measure(View.MeasureSpec.makeMeasureSpec(ancho, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int h = card.getMeasuredHeight(), sep = UI.dp(a, 8), margen = UI.dp(a, 28);
+            int x = (dm.widthPixels - ancho) / 2, y;
+            int bajo = dm.heightPixels - margen - (abajo + sep), alto = arriba - sep - margen;
+            if (h <= bajo) y = abajo + sep;
+            else if (h <= alto) y = arriba - sep - h;
+            else if (bajo >= alto) { y = abajo + sep; h = bajo; }
+            else { h = alto; y = margen; }
+            return new int[]{x, y, h};
+        }
+
+        void recoloca() {
+            card.post(new Runnable() { @Override public void run() {
+                if (!pw.isShowing()) return;
+                int[] xy = coloca();
+                pw.update(xy[0], xy[1], ancho, xy[2]);
+            } });
+        }
+
+        void cierra() { try { pw.dismiss(); } catch (Exception e) { /* nada */ } }
+    }
+
+    /** Bordes en pantalla del texto [ini, fin) de t; sin rango, los de la vista entera. */
+    static int[] bordes(TextView t, int ini, int fin) {
+        int[] loc = new int[2];
+        t.getLocationOnScreen(loc);
+        android.text.Layout l = t.getLayout();
+        if (l == null || ini < 0) return new int[]{loc[1], loc[1] + t.getHeight()};
+        int top = t.getTotalPaddingTop() - t.getScrollY();
+        return new int[]{loc[1] + top + l.getLineTop(l.getLineForOffset(ini)), loc[1] + top + l.getLineBottom(l.getLineForOffset(Math.max(ini, fin - 1)))};
+    }
+
+    static void muestra(final Activity a, final String sel0, final Voz voz, final TextView origen, int ini, int fin) {
         carga(a);
         final String sel = sel0.replaceAll("\\s+", " ").trim();
         final boolean palabra = !sel.contains(" ");
-        final Hoja h = new Hoja(a, null);
-        if (origen != null) h.d.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-            @Override public void onDismiss(android.content.DialogInterface d) { marca(origen, 0, 0); }
+        int[] b = bordes(origen, ini, fin);
+        final Flotante f = new Flotante(a, origen, b[0], b[1]);
+        if (ini >= 0) f.pw.setOnDismissListener(new android.widget.PopupWindow.OnDismissListener() {
+            @Override public void onDismiss() { marca(origen, 0, 0); }
         });
+        final LinearLayout c = f.card;
+        // Cabecera: lo seleccionado y el altavoz.
         LinearLayout cab = UI.fila(a);
-        cab.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        TextView tt = UI.negrita(a, sel, palabra ? 22 : 17, UI.TINTA);
+        cab.setGravity(android.view.Gravity.TOP);
+        TextView tt = UI.negrita(a, sel, palabra ? 21 : 16, UI.TINTA);
         cab.addView(tt, UI.lpPeso(1));
-        TextView oir = UI.chipColor(a, "▶  Escuchar", UI.VERDE, UI.VERDE_SUAVE);
-        oir.setPadding(UI.dp(a, 12), UI.dp(a, 6), UI.dp(a, 12), UI.dp(a, 6));
+        TextView oir = UI.texto(a, "▶", 16, UI.VERDE);
+        oir.setGravity(android.view.Gravity.CENTER);
+        oir.setContentDescription("Escuchar");
         UI.pulsable(oir);
         oir.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (voz != null) voz.di(sel); } });
-        cab.addView(oir);
-        UI.margen(oir, a, 12, 0, 0, 0);
-        h.anade(cab);
+        cab.addView(oir, new LinearLayout.LayoutParams(UI.dp(a, 40), UI.dp(a, 34)));
+        UI.margen(oir, a, 8, palabra ? 0 : -4, -8, 0);
+        c.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         final LinearLayout cuerpo = UI.columna(a);
-        h.anade(cuerpo);
-        final TextView cargando = UI.texto(a, "Traduciendo…", 15, UI.GRIS);
+        c.addView(cuerpo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout cargando = UI.fila(a);
+        cargando.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        android.widget.ProgressBar pb = new android.widget.ProgressBar(a);
+        pb.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(UI.GRIS));
+        cargando.addView(pb, new LinearLayout.LayoutParams(UI.dp(a, 16), UI.dp(a, 16)));
+        TextView ct = UI.texto(a, "Traduciendo…", 14, UI.GRIS);
+        cargando.addView(ct);
+        UI.margen(ct, a, 10, 0, 0, 0);
         cuerpo.addView(cargando);
-        UI.margen(cargando, a, 0, 12, 0, 8);
-        h.muestra();
+        UI.margen(cargando, a, 0, 12, 0, 2);
+        f.recoloca();
         final Col col = Col.get(a);
         HILO.execute(new Runnable() {
             @Override public void run() {
                 final Resultado r = busca(col, sel, palabra);
                 a.runOnUiThread(new Runnable() { @Override public void run() {
-                    if (!UI.viva(a) || !h.d.isShowing()) return;
+                    if (!UI.viva(a) || !f.pw.isShowing()) return;
                     cuerpo.removeAllViews();
-                    pinta(a, h, cuerpo, r, voz);
+                    pinta(a, f, cuerpo, r);
+                    f.recoloca();
                 } });
             }
         });
     }
 
-    static void pinta(final Activity a, final Hoja h, LinearLayout c, final Resultado r, final Voz voz) {
-        if (r.palabra && r.lema != null && !r.lema.equalsIgnoreCase(r.texto)) {
-            TextView l = UI.texto(a, "Forma de: " + (r.sustantivo && r.articulo != null ? r.articulo + " " : "") + r.lema, 14, UI.GRIS);
-            c.addView(l);
-            UI.margen(l, a, 0, 4, 0, 0);
-        } else if (r.palabra && r.sustantivo && r.articulo != null) {
-            TextView l = UI.texto(a, r.articulo + " " + r.lema + (r.plural != null && !r.plural.isEmpty() ? "  ·  die " + r.plural : ""), 14, UI.GRIS);
-            c.addView(l);
-            UI.margen(l, a, 0, 4, 0, 0);
+    static TextView linea(Activity a, LinearLayout c, CharSequence s, float sp, int color, int arriba) {
+        TextView t = UI.texto(a, "", sp, color);
+        t.setText(s);
+        c.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(t, a, 0, arriba, 0, 0);
+        return t;
+    }
+
+    static void pinta(final Activity a, final Flotante fl, final LinearLayout c, final Resultado r) {
+        // Forma base y gramática, en gris bajo la palabra.
+        if (r.palabra) {
+            String g = null;
+            boolean otra = r.lema != null && !r.lema.equalsIgnoreCase(r.texto);
+            String lema = (r.sustantivo && r.articulo != null ? r.articulo + " " : "") + r.lema
+                    + (r.sustantivo && r.plural != null && !r.plural.isEmpty() ? ", die " + r.plural : "");
+            if (otra) g = "de " + lema;
+            else if (r.sustantivo && r.articulo != null) g = lema;
+            if (g != null) linea(a, c, g, 14, UI.GRIS, 2);
         }
         if (r.error) {
-            TextView e = UI.texto(a, "No se ha podido traducir. Comprueba la conexión a internet.", 15, UI.ROJO);
-            c.addView(e);
-            UI.margen(e, a, 0, 12, 0, 0);
-        } else {
-            TextView tr = UI.negrita(a, r.traduccion, r.palabra ? 20 : 17, UI.TINTA);
-            c.addView(tr);
-            UI.margen(tr, a, 0, 12, 0, 0);
-            for (String[] s : r.sentidos) {
-                TextView x = UI.texto(a, "", 14.5f, UI.TINTA);
-                android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
-                sb.append(s[0]);
-                sb.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), 0, sb.length(), 0);
-                sb.append("   ").append(s[1]);
-                x.setText(sb);
-                c.addView(x);
-                UI.margen(x, a, 0, 6, 0, 0);
-            }
+            linea(a, c, "No se ha podido traducir. Comprueba la conexión a internet.", 14.5f, UI.ROJO, 12);
+            return;
         }
-        c.addView(UI.linea(a));
-        UI.margen(c.getChildAt(c.getChildCount() - 1), a, 0, 16, 0, 12);
-        // ¿Ya está en tus mazos?
+        TextView tr = linea(a, c, r.traduccion, r.palabra ? 19 : 16, UI.TINTA, 12);
+        if (r.palabra) tr.setTypeface(Typeface.DEFAULT_BOLD);
+        for (String[] s : r.sentidos) {
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(s[0]);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), 0, sb.length(), 0);
+            sb.setSpan(new android.text.style.RelativeSizeSpan(0.9f), 0, sb.length(), 0);
+            sb.append("  ").append(s[1]);
+            linea(a, c, sb, 14, UI.TINTA, 5);
+        }
+        View sep = UI.linea(a);
+        c.addView(sep);
+        UI.margen(sep, a, 0, 14, 0, 12);
+        // Pie: dónde está o qué nivel tiene.
+        android.text.SpannableStringBuilder est = new android.text.SpannableStringBuilder();
         if (!r.enMazos.isEmpty()) {
-            StringBuilder sb = new StringBuilder();
-            for (String[] m : r.enMazos) { if (sb.length() > 0) sb.append('\n'); sb.append(m[0]).append(m[1].isEmpty() ? "" : "  ·  " + m[1]); }
-            TextView y = UI.negrita(a, "Ya está en tus mazos", 15, UI.VERDE);
-            c.addView(y);
-            TextView d = UI.texto(a, sb.toString(), 14, UI.GRIS);
-            c.addView(d);
-            UI.margen(d, a, 0, 2, 0, 0);
+            est.append("En tus mazos");
+            est.setSpan(new android.text.style.ForegroundColorSpan(UI.VERDE), 0, est.length(), 0);
+            est.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), 0, est.length(), 0);
+            for (String[] m : r.enMazos) {
+                int i = est.length();
+                est.append("\n").append(m[0]);
+                if (!m[1].isEmpty()) est.append("  ·  ").append(m[1]);
+                est.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), i, est.length(), 0);
+            }
         } else {
-            TextView y = UI.texto(a, "No está en tus mazos", 15, UI.TINTA);
-            y.setTypeface(Typeface.DEFAULT_BOLD);
-            c.addView(y);
+            est.append("No está en tus mazos");
+            est.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), 0, est.length(), 0);
         }
         if (r.palabra) {
-            String n = r.nivel == null ? "Nivel: sin datos (palabra poco frecuente, C1 o más)"
-                    : "Nivel " + r.nivel + (r.oficial ? "  ·  lista oficial Goethe" : "  ·  aproximado por frecuencia");
-            TextView nv = UI.texto(a, n, 14, UI.GRIS);
-            c.addView(nv);
-            UI.margen(nv, a, 0, 4, 0, 0);
+            int i = est.length();
+            est.append("\n").append(r.nivel == null ? "Nivel sin datos: poco frecuente, C1 o más"
+                    : "Nivel " + r.nivel + (r.oficial ? " · lista oficial Goethe" : " · aproximado por frecuencia"));
+            est.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), i, est.length(), 0);
         }
-        if (r.error || !r.enMazos.isEmpty()) return;
-        // Añadir: se puede retocar antes de guardar.
+        TextView te = linea(a, c, est, 14, UI.TINTA, 0);
+        te.setLineSpacing(UI.dp(a, 3), 1f);
+        if (!r.enMazos.isEmpty()) return;
         final Col col = Col.get(a);
         if (col.vacia() || col.mazos.isEmpty()) return;
+        // Añadir: primero solo el botón; al tocarlo se abre la tarjeta para retocarla.
+        final LinearLayout zona = UI.columna(a);
+        c.addView(zona, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(zona, a, 0, 14, 0, 0);
+        TextView abrir = UI.boton(a, "Añadir al mazo", true);
+        zona.addView(abrir, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        abrir.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { zona.removeAllViews(); formulario(a, fl, zona, r); fl.recoloca(); }
+        });
+    }
+
+    static void formulario(final Activity a, final Flotante fl, final LinearLayout zona, final Resultado r) {
+        final Col col = Col.get(a);
         final EditText de = UI.campo(a, "Alemán");
         de.setText(r.aleman());
         final EditText es = UI.campo(a, "Español");
         es.setText(r.palabra && r.tradLema != null ? r.tradLema : r.traduccion);
-        TextView lt = UI.texto(a, "Tarjeta nueva", 12.5f, UI.GRIS);
-        c.addView(lt);
-        UI.margen(lt, a, 2, 18, 0, 4);
-        for (EditText e : new EditText[]{de, es}) {
-            c.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            UI.margen(e, a, 0, 0, 0, 8);
-            e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        String[] rot = {"Alemán", "Español"};
+        EditText[] cs = {de, es};
+        for (int i = 0; i < 2; i++) {
+            TextView l = UI.texto(a, rot[i], 12.5f, UI.GRIS);
+            zona.addView(l);
+            UI.margen(l, a, 2, i == 0 ? 0 : 10, 0, 4);
+            zona.addView(cs[i], new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         final Object[] destino = {mazoPara(col, r.nivel)};   // Col.Deck o String (mazo por crear)
-        final TextView chD = UI.chip(a, "", true);
+        TextView lm = UI.texto(a, "Mazo", 12.5f, UI.GRIS);
+        zona.addView(lm);
+        UI.margen(lm, a, 2, 10, 0, 4);
+        final TextView chD = UI.texto(a, "", 15, UI.TINTA);
+        chD.setPadding(UI.dp(a, 12), UI.dp(a, 11), UI.dp(a, 12), UI.dp(a, 11));
+        chD.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, a));
         final Runnable rotula = new Runnable() { @Override public void run() {
-            chD.setText("Mazo: " + (destino[0] instanceof Col.Deck ? col.nombreLargo((Col.Deck) destino[0]) : destino[0] + " (nuevo)") + "  ▾");
+            chD.setText((destino[0] instanceof Col.Deck ? col.nombreLargo((Col.Deck) destino[0]) : destino[0] + "  (se crea)") + "   ▾");
         } };
         rotula.run();
         UI.pulsable(chD);
+        zona.addView(chD, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Lista de mazos desplegable dentro de la propia tarjeta.
+        final LinearLayout lista = UI.columna(a);
+        lista.setVisibility(View.GONE);
+        zona.addView(lista, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         chD.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Hoja e = new Hoja(a, "Mazo");
-                if (destino[0] instanceof String) e.opcion(destino[0] + " (nuevo)", "✓", null);
-                for (final Col.Deck d : col.hojasOrdenadas().values()) {
-                    if (col.oculto(d)) continue;
-                    e.opcion(col.nombreLargo(d), d == destino[0] ? "✓" : null, new Runnable() { @Override public void run() { destino[0] = d; rotula.run(); } });
+                if (lista.getVisibility() == View.VISIBLE) { lista.setVisibility(View.GONE); fl.recoloca(); return; }
+                lista.removeAllViews();
+                List<Object> ops = new ArrayList<>();
+                Object sug = mazoPara(col, r.nivel);
+                if (sug instanceof String) ops.add(sug);
+                for (Col.Deck d : col.hojasOrdenadas().values()) if (!col.oculto(d)) ops.add(d);
+                for (final Object o : ops) {
+                    TextView t = UI.texto(a, o instanceof Col.Deck ? col.nombreLargo((Col.Deck) o) : o + "  (se crea)", 14.5f, o == destino[0] ? UI.VERDE : UI.TINTA);
+                    t.setPadding(UI.dp(a, 12), UI.dp(a, 10), UI.dp(a, 12), UI.dp(a, 10));
+                    UI.pulsable(t);
+                    t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                        destino[0] = o; rotula.run(); lista.setVisibility(View.GONE); fl.recoloca();
+                    } });
+                    lista.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
-                e.muestra();
+                lista.setVisibility(View.VISIBLE);
+                fl.recoloca();
             }
         });
-        c.addView(chD);
-        UI.margen(chD, a, 0, 0, 0, 10);
-        final TextView anadir = UI.boton(a, "Añadir al mazo", true);
-        anadir.setOnClickListener(new View.OnClickListener() {
+        final TextView guardar = UI.boton(a, "Guardar tarjeta", true);
+        zona.addView(guardar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(guardar, a, 0, 14, 0, 0);
+        guardar.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String sDe = de.getText().toString().trim(), sEs = es.getText().toString().trim();
                 if (sDe.isEmpty() || sEs.isEmpty()) { Toast.makeText(a, "Falta el alemán o el español.", Toast.LENGTH_SHORT).show(); return; }
@@ -287,24 +442,25 @@ public class Prueba {
                 campos[0] = android.text.TextUtils.htmlEncode(sDe);
                 if (campos.length > 1) campos[1] = android.text.TextUtils.htmlEncode(sEs);
                 final long nid = col.anadeNotaId(d.id, m, campos);
-                Toast.makeText(a, "Añadida a " + col.nombre(d), Toast.LENGTH_SHORT).show();
-                anadir.setEnabled(false);
-                anadir.setText("Añadida a " + col.nombre(d));
-                anadir.setAlpha(0.6f);
+                CACHE.remove(r.texto.toLowerCase(Locale.GERMAN));
+                android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) imm.hideSoftInputFromWindow(guardar.getWindowToken(), 0);
+                zona.removeAllViews();
+                TextView ok = UI.negrita(a, "Añadida a " + col.nombreLargo(d), 15, UI.VERDE);
+                zona.addView(ok);
                 if (nid != 0 && col.aj.mostrarImagenes()) {
                     final TextView foto = UI.texto(a, "Buscando foto…", 13.5f, UI.GRIS);
-                    final LinearLayout padre = (LinearLayout) anadir.getParent();
-                    padre.addView(foto);
-                    UI.margen(foto, a, 0, 10, 0, 0);
-                    Imagenes.auto(a, nid, new Imagenes.Hecho() { @Override public void listo() { ponFoto(a, padre, foto, nid); } });
-                    // Si no hay una foto que confirme el significado, mejor sin foto (se avisa a los 12 s).
+                    zona.addView(foto);
+                    UI.margen(foto, a, 0, 6, 0, 0);
+                    Imagenes.auto(a, nid, new Imagenes.Hecho() { @Override public void listo() { ponFoto(a, zona, foto, nid); fl.recoloca(); } });
+                    // Si no hay una foto que confirme el significado, mejor sin foto.
                     foto.postDelayed(new Runnable() { @Override public void run() {
                         if (foto.getParent() != null && "Buscando foto…".contentEquals(foto.getText())) foto.setText("Sin foto: no hay una que muestre claramente esta palabra.");
                     } }, 12000);
                 }
+                fl.recoloca();
             }
         });
-        c.addView(anadir, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     static void ponFoto(Activity a, LinearLayout padre, TextView aviso, long nid) {
@@ -319,10 +475,9 @@ public class Prueba {
         im.setImageBitmap(bm);
         im.setAdjustViewBounds(true);
         im.setClipToOutline(true);
-        im.setBackground(UI.redondo(UI.PAPEL, 12, a));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UI.dp(a, 150));
-        lp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-        lp.topMargin = UI.dp(a, 12);
+        im.setBackground(UI.redondo(UI.PAPEL, 10, a));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UI.dp(a, 140));
+        lp.topMargin = UI.dp(a, 10);
         padre.addView(im, lp);
     }
 
