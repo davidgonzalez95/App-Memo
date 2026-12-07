@@ -1222,7 +1222,7 @@ public class MainActivity extends Activity {
 
     View fichaVista(long[] r, String flds) {
         final long nid = r[0];
-        Ficha fi = Ficha.de(col, nid, r[1], flds);
+        final Ficha fi = Ficha.de(col, nid, r[1], flds);
         LinearLayout f = UI.fila(this);
         f.setGravity(Gravity.CENTER_VERTICAL);
         f.setPadding(UI.dp(this, 12), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 10));
@@ -1282,6 +1282,22 @@ public class MainActivity extends Activity {
         UI.pulsable(f);
         f.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { Editor.abre(MainActivity.this, nid, new Runnable() { @Override public void run() { col.cuenta(); busca(); } }); }
+        });
+        // Mantener pulsado: eliminar directamente, sin abrir el editor.
+        f.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override public boolean onLongClick(View v) {
+                Hoja h = new Hoja(MainActivity.this, fi.palabra);
+                h.opcion("Editar", null, new Runnable() { @Override public void run() {
+                    Editor.abre(MainActivity.this, nid, new Runnable() { @Override public void run() { col.cuenta(); busca(); } });
+                } });
+                h.opcion("Eliminar tarjeta", null, new Runnable() { @Override public void run() {
+                    Hoja.confirma(MainActivity.this, "¿Eliminar esta tarjeta?", "Se borra la nota con todas sus tarjetas y su progreso. No se puede deshacer.", "Eliminar", true, new Runnable() {
+                        @Override public void run() { col.borraNota(nid); col.cuenta(); busca(); Toast.makeText(MainActivity.this, "Tarjeta eliminada", Toast.LENGTH_SHORT).show(); }
+                    });
+                } });
+                h.muestra();
+                return true;
+            }
         });
         return f;
     }
@@ -1614,7 +1630,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 2.5", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 2.6", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

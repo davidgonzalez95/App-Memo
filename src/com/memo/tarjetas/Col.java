@@ -506,7 +506,15 @@ public class Col {
         finally { db.endTransaction(); }
     }
 
-    private void anadeNotaSinTx(long did, Model m, String[] campos) {
+    /** Igual que anadeNota, pero devuelve el id de la nota nueva (0 si falla). */
+    public synchronized long anadeNotaId(long did, Model m, String[] campos) {
+        db.beginTransaction();
+        try { long nid = anadeNotaSinTx(did, m, campos); db.setTransactionSuccessful(); return nid; }
+        catch (Exception e) { return 0; }
+        finally { db.endTransaction(); }
+    }
+
+    private long anadeNotaSinTx(long did, Model m, String[] campos) {
         long ahora = System.currentTimeMillis();
         long nid = ahora;
         while (entero("SELECT count() FROM notes WHERE id=" + nid) > 0) nid++;
@@ -554,6 +562,7 @@ public class Col {
             db.insert("cards", null, c);
             cid++;
         }
+        return nid;
     }
 
     public synchronized void borraNota(long nid) {

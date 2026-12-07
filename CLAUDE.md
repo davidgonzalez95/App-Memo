@@ -19,6 +19,7 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - `Texto`: quitar HTML, plurales alemanes, texto para la voz. `Espanol` (+ `res/raw/espanol.txt`): formato canónico del español. `Ingles` (+ `res/raw/traducciones.txt`): unifica los tres formatos de mazos de inglés. `Gramatica`: artículo y plural desde Wiktionary. `Correcciones`: erratas de sus mazos por nid (solo pisa si el campo sigue igual).
 - `Imagenes` (+ `res/raw/imagenes.txt`, nid → artículo Wikipedia o `c:búsqueda Commons`): fotos de tarjetas. `Red`: hilos de red con pausa ante 429/503.
 - `Examen` + `ExamenActivity`: pestaña Examen (Goethe y telc A1–C1), datos en `res/raw/examenes.json`, audios Hören en `res/raw/hoeren_<id>.ogg`.
+- `Prueba`: modo prueba de los exámenes (botón «Prueba» de la cabecera). Tocar palabra o elegir frase → traducción (Google gtx, si falla MyMemory), forma base (lista B1 o Wiktionary), si ya está en sus mazos, nivel (`res/raw/niveles_de.txt`) y añadir tarjeta con foto (`Imagenes.auto`).
 - `Estadisticas` + `Graficos`: pestaña Progreso (gráficas dibujadas a mano).
 - `UI`: colores y medidas compartidos (`UI.APP = "Memo"`). `Ajustes`, `Hoja` (hoja inferior), `Deslizador` (cambio de pantalla con el dedo).
 
@@ -30,4 +31,5 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - `contenido2.py` regenera `res/raw/examenes.json` a partir de `goethe_a1/a2/b1/b2/c1.py`, `telc_b1.py`, `telc_resto.py`. `contenido.py` y `examenes-contenido.py` son versiones antiguas.
 - `hoeren.py`: graba los Hören con voces Piper (thorsten-high, kerstin-medium, pavoque-low, eva_k-x-low; karlsson-low desde B1). Necesita red a HuggingFace.
 - `mazos_limpios.py`: convierte su `.colpkg` en mazos limpios. `fotos_mazo.py`, `fotos_de.py`: bajan fotos de Wikipedia/Commons.
+- `herramientas/niveles/niveles_de.py`: genera `res/raw/niveles_de.txt` (listas oficiales Goethe A1–B1; por encima, nivel aproximado por frecuencia de ph98/german-cefr-wordlist).
 - `dibujos/` (JS), `dibujos_vocab/` (Python): dibujos. `herramientas/sonidos/`: generadores del sonido de entrada.
