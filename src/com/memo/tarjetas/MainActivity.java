@@ -26,7 +26,8 @@ public class MainActivity extends Activity {
 
     static final int IMPORTAR = 1, EXPORTAR = 2, EXPORTAR_MAZO = 3, EXPORTAR_SIN_MEDIA = 4;
     Col.Deck mazoExport;
-    static final String[] PESTANAS = {"Mazos", "Examen", "Gramática", "Progreso"};
+    static final String[] PESTANAS = {"Mazos", "Gramática", "Examen", "Progreso"};
+    static final String[] ICONOS = {"nav_mazos", "nav_gramatica", "nav_examen", "nav_progreso"};
     static final int AJUSTES = 4;   // pantalla aparte: se abre con el engranaje del inicio
     static final int TARJETAS = 5;  // pantalla aparte: se abre con el icono de tarjetas del inicio
     /** Pantallas que no son pestañas de abajo (no se llega deslizando). */
@@ -59,7 +60,7 @@ public class MainActivity extends Activity {
         raiz.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         raiz.addView(UI.linea(this));
         navegacion = UI.fila(this);
-        raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 58)));
+        raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 62)));
         FrameLayout marco = new FrameLayout(this);
         marco.addView(raiz, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(marco);
@@ -215,8 +216,8 @@ public class MainActivity extends Activity {
     View construye() {
         if (col.vacia()) return vacio();
         if (pantalla == 0) return mazos();
-        if (pantalla == 1) return examen();
-        if (pantalla == 2) return gramatica();
+        if (pantalla == 1) return gramatica();
+        if (pantalla == 2) return examen();
         if (pantalla == TARJETAS) return tarjetas();
         if (pantalla == 3) return progreso();
         return ajustes();
@@ -327,11 +328,31 @@ public class MainActivity extends Activity {
         navegacion.removeAllViews();
         for (int i = 0; i < PESTANAS.length; i++) {
             final int cual = i;
-            TextView t = UI.texto(this, PESTANAS[i], 13, i == pantalla ? UI.TINTA : UI.GRIS);
-            if (i == pantalla) t.setTypeface(t.getTypeface(), Typeface.BOLD);
+            // Icono de línea y nombre debajo; la pestaña abierta en verde, con una raya fina arriba.
+            boolean activa = i == pantalla;
+            int color = activa ? UI.VERDE : UI.GRIS;
+            LinearLayout b = UI.columna(this);
+            b.setGravity(Gravity.CENTER_HORIZONTAL);
+            View raya = new View(this);
+            raya.setBackgroundColor(activa ? UI.VERDE : 0);
+            LinearLayout.LayoutParams lr = new LinearLayout.LayoutParams(UI.dp(this, 28), UI.dp(this, 2));
+            b.addView(raya, lr);
+            android.widget.ImageView ic = new android.widget.ImageView(this);
+            ic.setImageResource(getResources().getIdentifier(ICONOS[i], "drawable", getPackageName()));
+            ic.setColorFilter(color);
+            LinearLayout.LayoutParams li = new LinearLayout.LayoutParams(UI.dp(this, 24), UI.dp(this, 24));
+            li.topMargin = UI.dp(this, 7);
+            b.addView(ic, li);
+            TextView t = UI.texto(this, PESTANAS[i], 12, activa ? UI.VERDE : UI.GRIS);
+            if (activa) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             t.setGravity(Gravity.CENTER);
-            t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } });
-            navegacion.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            t.setSingleLine(true);
+            b.addView(t);
+            UI.margen(t, this, 0, 2, 0, 0);
+            b.setContentDescription(PESTANAS[i]);
+            UI.pulsable(b);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } });
+            navegacion.addView(b, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
     }
 
@@ -427,7 +448,9 @@ public class MainActivity extends Activity {
             }
         });
         filtros.addView(fn, UI.lpPeso(1));
-        filtros.addView(new View(this), UI.lpPeso(1));
+        // Hueco de la otra mitad (alto 0: una View con WRAP_CONTENT ocupa todo el alto que le dejen).
+        filtros.addView(new View(this), new LinearLayout.LayoutParams(0, 0, 1f));
+        UI.margen(filtros.getChildAt(1), this, 8, 0, 0, 0);
         fijo.addView(filtros, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) filtros.getLayoutParams()).topMargin = UI.dp(this, 10);
         java.util.List<Lecciones.Tema> lista = Lecciones.de(nivel);
@@ -721,9 +744,12 @@ public class MainActivity extends Activity {
         cabM.addView(s, UI.lpPeso(1));
         anadir = new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Hoja h = new Hoja(MainActivity.this, null);
-                h.opcion("Mazo", "crear o importar", new Runnable() { @Override public void run() { anadirMazo(); } });
-                h.opcion("Tarjeta", "manual, PDF o cámara", new Runnable() { @Override public void run() { anadirTarjeta(principal != null ? principal : primeraHoja(), refresca); } });
+                Hoja h = new Hoja(MainActivity.this, "Añadir");
+                h.baldosas(new String[]{"nav_mazos", "tarjetas"}, new String[]{"Mazo", "Tarjeta"},
+                        new String[]{"Crear o importar", "Manual, PDF o foto"},
+                        new Runnable[]{
+                                new Runnable() { @Override public void run() { anadirMazo(); } },
+                                new Runnable() { @Override public void run() { anadirTarjeta(principal != null ? principal : primeraHoja(), refresca); } }});
                 h.muestra();
             }
         };
@@ -771,23 +797,28 @@ public class MainActivity extends Activity {
     /** + › Mazo: crear uno nuevo o importar de AnkiDroid. */
     void anadirMazo() {
         Hoja h = new Hoja(this, "Mazo");
-        h.opcion("Crear mazo", null, new Runnable() {
-            @Override public void run() {
-                Editor.nuevoMazo(MainActivity.this, new Editor.MazoHecho() {
-                    @Override public void listo(Col.Deck d) { refresca.run(); Toast.makeText(MainActivity.this, "Mazo " + col.nombre(d) + " creado", Toast.LENGTH_SHORT).show(); }
-                });
-            }
-        });
-        h.opcion("Importar mazo", ".apkg o .colpkg de AnkiDroid", new Runnable() { @Override public void run() { eligeArchivo(); } });
+        h.baldosas(new String[]{"nuevo_mazo", "importar"}, new String[]{"Crear mazo", "Importar"},
+                new String[]{"Vacío, con nombre", ".apkg o .colpkg"},
+                new Runnable[]{
+                        new Runnable() { @Override public void run() {
+                            Editor.nuevoMazo(MainActivity.this, new Editor.MazoHecho() {
+                                @Override public void listo(Col.Deck d) { refresca.run(); Toast.makeText(MainActivity.this, "Mazo " + col.nombre(d) + " creado", Toast.LENGTH_SHORT).show(); }
+                            });
+                        } },
+                        new Runnable() { @Override public void run() { eligeArchivo(); } }});
         h.muestra();
     }
 
     /** + › Tarjeta: a mano, desde un PDF o con la cámara. */
     void anadirTarjeta(final Col.Deck mazo, final Runnable hecho) {
-        Hoja h = new Hoja(this, "Tarjeta");
-        h.opcion("Manual", null, new Runnable() { @Override public void run() { Editor.nueva(MainActivity.this, mazo, hecho); } });
-        h.opcion("Desde un PDF", null, new Runnable() { @Override public void run() { Captura.pdf(MainActivity.this); } });
-        h.opcion("Con la cámara", null, new Runnable() { @Override public void run() { Captura.camara(MainActivity.this); } });
+        Hoja h = new Hoja(this, "Añadir tarjetas");
+        h.baldosas(new String[]{"archivo", "camara", "lapiz"},
+                new String[]{"PDF o imagen", "Hacer foto", "Manual"},
+                new String[]{"Lee el texto", "A una página", "Escribir la tarjeta"},
+                new Runnable[]{
+                        new Runnable() { @Override public void run() { Captura.archivo(MainActivity.this); } },
+                        new Runnable() { @Override public void run() { Captura.camara(MainActivity.this); } },
+                        new Runnable() { @Override public void run() { Editor.nueva(MainActivity.this, mazo, hecho); } }});
         h.muestra();
     }
 
@@ -1227,6 +1258,7 @@ public class MainActivity extends Activity {
             if (seleccion != null) { seleccion = null; pintaConLista(svTarjetas == null ? 0 : svTarjetas.getScrollY()); } else vaA(0);
         } });
         cabT.addView(atras, 0);
+        cabT.setClipChildren(false);   // el + y la flecha sobresalen un poco: que no se corte el resaltado al pulsar
         UI.margen(atras, this, -12, 0, 4, 0);
         final android.widget.EditText q = UI.campo(this, "Buscar palabra o traducción");
         q.setText(busqueda);
@@ -1848,7 +1880,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 3.3", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 3.4", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

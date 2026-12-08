@@ -23,15 +23,13 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Tarjetas desde un texto: un PDF, lo que compartes desde Google Lens (o la cámara de Samsung) o lo que
- * pegas. Arriba, las palabras que no están en tus mazos, por nivel; debajo, el texto entero. Tocar una
+ * Tarjetas desde un texto: una foto (la app lee el texto con su propio lector, sin internet), un PDF
+ * (con texto o escaneado), una imagen, lo que se comparte con Memo o lo que se pega. Arriba, las palabras que no están en tus mazos, por nivel; debajo, el texto entero. Tocar una
  * palabra abre la misma tarjeta flotante del modo prueba (traducción, nivel y «Añadir al mazo»).
  */
 public class CapturaActivity extends Activity {
 
-    static final int PDF = 1;
     static final int MAX = 60000;   // caracteres que se enseñan (un libro entero no cabe en una pantalla)
-    static final String LENS = "com.google.ar.lens";
 
     LinearLayout contenido, barra;
     /** Palabras marcadas para añadir de golpe: forma base → vista de su casilla. */
@@ -87,75 +85,73 @@ public class CapturaActivity extends Activity {
         if (Intent.ACTION_SEND.equals(i.getAction()) && i.getStringExtra(Intent.EXTRA_TEXT) != null) {
             titulo.setText("Texto compartido");
             muestra(i.getStringExtra(Intent.EXTRA_TEXT));
-        } else if ("pdf".equals(modo)) {
-            titulo.setText("Desde un PDF");
-            if (b == null) eligePdf();
+        } else if (Intent.ACTION_SEND.equals(i.getAction()) && i.getParcelableExtra(Intent.EXTRA_STREAM) != null) {
+            titulo.setText("Imagen compartida");
+            if (b == null) abre((Uri) i.getParcelableExtra(Intent.EXTRA_STREAM), i.getType());
+        } else if ("camara".equals(modo)) {
+            titulo.setText("Hacer foto");
+            if (b == null) camara();
         } else {
-            titulo.setText("Con la cámara");
-            instruccionesCamara();
+            titulo.setText("PDF o imagen");
+            if (b == null) eligeArchivo();
         }
     }
 
-    // ------------------------------------------------------------------ cámara (Google Lens)
+    // ------------------------------------------------------------------ entrada: cámara, archivo o texto pegado
 
-    void instruccionesCamara() {
-        contenido.removeAllViews();
-        TextView t = UI.texto(this, "Memo no lleva lector de texto propio. Usa Google Lens, que ya está en tu móvil y lee muy bien:", 15, UI.TINTA);
-        contenido.addView(t);
-        String[] pasos = {"Abre Google Lens (o la cámara de Samsung con «Escanear texto») y apunta a la página.",
-                "Toca «Seleccionar texto» y marca lo que quieras.",
-                "Pulsa «Compartir» y elige Memo. O pulsa «Copiar» y vuelve aquí a «Pegar texto copiado»."};
-        for (int k = 0; k < pasos.length; k++) {
-            LinearLayout f = UI.fila(this);
-            TextView n = UI.negrita(this, (k + 1) + ".", 15, UI.GRIS);
-            f.addView(n, new LinearLayout.LayoutParams(UI.dp(this, 24), ViewGroup.LayoutParams.WRAP_CONTENT));
-            TextView x = UI.texto(this, pasos[k], 15, UI.TINTA);
-            f.addView(x, UI.lpPeso(1));
-            contenido.addView(f);
-            UI.margen(f, this, 0, 12, 0, 0);
-        }
-        final Intent lens = getPackageManager().getLaunchIntentForPackage(LENS);
-        TextView abrir = UI.boton(this, lens != null ? "Abrir Google Lens" : "Instalar Google Lens", true);
-        abrir.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-            try {
-                if (lens != null) startActivity(lens);
-                else startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + LENS)));
-            } catch (Exception e) { Toast.makeText(CapturaActivity.this, "No se ha podido abrir Google Lens.", Toast.LENGTH_LONG).show(); }
-        } });
-        contenido.addView(abrir, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(abrir, this, 0, 24, 0, 0);
-        TextView pegar = UI.boton(this, "Pegar texto copiado", false);
-        pegar.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { pega(); } });
-        contenido.addView(pegar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(pegar, this, 0, 10, 0, 0);
+    static final int ARCHIVO = 2, CAMARA = 3;
+    static final int PAGINAS_OCR = 8;   // páginas escaneadas que se leen como mucho
+
+    void camara() {
+        Intent c = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        c.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, Fotos.CAPTURA);
+        c.setClipData(android.content.ClipData.newRawUri("", Fotos.CAPTURA));
+        c.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Fotos.archivo(this).delete();
+        try { startActivityForResult(c, CAMARA); }
+        catch (Exception e) { opciones("Este móvil no tiene app de cámara disponible. Puedes elegir una foto que ya tengas."); }
     }
 
-    void pega() {
-        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        CharSequence t = null;
-        if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) t = cm.getPrimaryClip().getItemAt(0).coerceToText(this);
-        if (t == null || t.toString().trim().isEmpty()) { Toast.makeText(this, "No hay texto copiado.", Toast.LENGTH_LONG).show(); return; }
-        titulo.setText("Texto pegado");
-        muestra(t.toString());
-    }
-
-    // ------------------------------------------------------------------ PDF
-
-    void eligePdf() {
+    void eligeArchivo() {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("application/pdf");
-        try { startActivityForResult(i, PDF); } catch (Exception e) { Toast.makeText(this, "No hay ninguna app para elegir archivos.", Toast.LENGTH_LONG).show(); finish(); }
+        i.setType("*/*");
+        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/pdf", "image/*"});
+        try { startActivityForResult(i, ARCHIVO); }
+        catch (Exception e) { Toast.makeText(this, "No hay ninguna app para elegir archivos.", Toast.LENGTH_LONG).show(); finish(); }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req != PDF) return;
-        if (res != RESULT_OK || data == null || data.getData() == null) { finish(); return; }
-        final Uri u = data.getData();
-        contenido.removeAllViews();
-        TextView t = UI.texto(this, "Leyendo el PDF…", 15, UI.GRIS);
-        contenido.addView(t);
+        if (req == CAMARA) {
+            java.io.File f = Fotos.archivo(this);
+            if (res != RESULT_OK || !f.exists() || f.length() == 0) { if (contenido.getChildCount() == 0) finish(); return; }
+            titulo.setText("Hacer foto");
+            leeImagen(f);
+        } else if (req == ARCHIVO) {
+            if (res != RESULT_OK || data == null || data.getData() == null) { if (contenido.getChildCount() == 0) finish(); return; }
+            abre(data.getData(), getContentResolver().getType(data.getData()));
+        }
+    }
+
+    /** Un PDF (con texto o escaneado) o una imagen. */
+    void abre(final Uri u, String tipo) {
+        boolean pdf = tipo != null ? tipo.contains("pdf") : u.toString().toLowerCase(Locale.ROOT).endsWith(".pdf");
+        if (!pdf) {
+            titulo.setText("Imagen");
+            final java.io.File f = new java.io.File(getCacheDir(), "entrada.img");
+            espera("Abriendo la imagen…");
+            new Thread(new Runnable() { @Override public void run() {
+                boolean ok = copia(u, f);
+                runOnUiThread(new Runnable() { @Override public void run() {
+                    if (!UI.viva(CapturaActivity.this)) return;
+                    if (ok) leeImagen(f); else opciones("No se ha podido abrir la imagen.");
+                } });
+            } }).start();
+            return;
+        }
+        titulo.setText("PDF");
+        final TextView t = espera("Leyendo el PDF…");
         new Thread(new Runnable() { @Override public void run() {
             String s = "";
             try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
@@ -165,22 +161,131 @@ public class CapturaActivity extends Activity {
                 while ((n = in.read(buf)) > 0 && o.size() < 80 * 1024 * 1024) o.write(buf, 0, n);
                 s = PdfTexto.extrae(o.toByteArray(), MAX);
             } catch (Exception e) { s = ""; }
+            // Sin texto: es un escaneado. Se dibujan las páginas y se leen como si fueran fotos.
+            if (s.trim().length() < 3) s = ocrPdf(u, t);
             final String r = s;
             runOnUiThread(new Runnable() { @Override public void run() {
                 if (!UI.viva(CapturaActivity.this)) return;
-                if (r.trim().length() < 3) sinTexto(); else muestra(r);
+                if (r == null) return;   // ya se ha explicado el error
+                if (r.trim().length() < 3) opciones("No he encontrado texto en este PDF.");
+                else muestra(r);
             } });
         } }).start();
     }
 
-    void sinTexto() {
+    boolean copia(Uri u, java.io.File f) {
+        try (java.io.InputStream in = getContentResolver().openInputStream(u); java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    /** Páginas de un PDF escaneado, leídas con el lector de texto. null si el lector ha fallado (ya avisado). */
+    String ocrPdf(Uri u, final TextView estado) {
+        StringBuilder sb = new StringBuilder();
+        try (android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(u, "r");
+             android.graphics.pdf.PdfRenderer pr = new android.graphics.pdf.PdfRenderer(pfd)) {
+            final int total = Math.min(pr.getPageCount(), PAGINAS_OCR);
+            for (int k = 0; k < total; k++) {
+                final int pag = k + 1;
+                runOnUiThread(new Runnable() { @Override public void run() {
+                    estado.setText("El PDF está escaneado: leyendo la página " + pag + " de " + total + "…");
+                } });
+                try (android.graphics.pdf.PdfRenderer.Page p = pr.openPage(k)) {
+                    float esc = Math.min(Ocr.LADO_MAX / (float) Math.max(p.getWidth(), p.getHeight()), 4f);
+                    android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(Math.round(p.getWidth() * esc), Math.round(p.getHeight() * esc), android.graphics.Bitmap.Config.ARGB_8888);
+                    bm.eraseColor(android.graphics.Color.WHITE);
+                    p.render(bm, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                    sb.append(Ocr.lee(this, bm)).append("\n\n");
+                    bm.recycle();
+                }
+                if (sb.length() > MAX) break;
+            }
+        } catch (final Throwable e) {
+            if (sb.length() > 0) return sb.toString();
+            if (e instanceof OutOfMemoryError || (e.getMessage() != null && e.getMessage().startsWith("el lector"))) {
+                runOnUiThread(new Runnable() { @Override public void run() { if (UI.viva(CapturaActivity.this)) fallo(e); } });
+                return null;
+            }
+            return "";
+        }
+        return sb.toString();
+    }
+
+    void leeImagen(final java.io.File f) {
+        final TextView t = espera(Ocr.preparado(this) ? "Leyendo el texto de la foto…" : "Preparando el lector de texto (solo la primera vez)…");
+        new Thread(new Runnable() { @Override public void run() {
+            String s;
+            Throwable err = null;
+            try {
+                android.graphics.Bitmap bm = Ocr.carga(f);
+                runOnUiThread(new Runnable() { @Override public void run() { t.setText("Leyendo el texto de la foto…"); } });
+                s = Ocr.lee(CapturaActivity.this, bm);
+                bm.recycle();
+            } catch (Throwable e) { s = null; err = e; }
+            final String r = s;
+            final Throwable er = err;
+            runOnUiThread(new Runnable() { @Override public void run() {
+                if (!UI.viva(CapturaActivity.this)) return;
+                if (er != null) fallo(er);
+                else if (r == null || r.trim().length() < 3) opciones("No he encontrado texto en la foto. Prueba con más luz, la página recta y más cerca.");
+                else muestra(r);
+            } });
+        } }).start();
+    }
+
+    TextView espera(String texto) {
         contenido.removeAllViews();
-        TextView t = UI.texto(this, "Este PDF no tiene texto: es una imagen escaneada. Ábrelo, haz una captura y léela con Google Lens (cámara).", 15, UI.TINTA);
+        barra.setVisibility(View.GONE);
+        android.widget.ProgressBar pb = new android.widget.ProgressBar(this);
+        pb.setIndeterminate(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 28), UI.dp(this, 28));
+        lp.topMargin = UI.dp(this, 24);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        contenido.addView(pb, lp);
+        TextView t = UI.texto(this, texto, 15, UI.GRIS);
+        t.setGravity(Gravity.CENTER);
+        contenido.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(t, this, 0, 14, 0, 0);
+        return t;
+    }
+
+    void fallo(Throwable e) {
+        android.util.Log.e("Memo", "ocr", e);
+        String m = e.getMessage() == null ? "" : e.getMessage();
+        if (e instanceof OutOfMemoryError) m = "la imagen es demasiado grande";
+        opciones("No se ha podido leer el texto: " + m + ".");
+    }
+
+    /** Si algo no sale: probar otra vez, elegir otro archivo o pegar texto copiado. */
+    void opciones(String motivo) {
+        contenido.removeAllViews();
+        barra.setVisibility(View.GONE);
+        TextView t = UI.texto(this, motivo, 15, UI.TINTA);
         contenido.addView(t);
-        TextView c = UI.boton(this, "Ir a «Con la cámara»", true);
-        c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { titulo.setText("Con la cámara"); instruccionesCamara(); } });
-        contenido.addView(c, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(c, this, 0, 20, 0, 0);
+        String[][] bs = {{"Hacer otra foto", "c"}, {"Elegir PDF o imagen", "a"}, {"Pegar texto copiado", "p"}};
+        for (int k = 0; k < bs.length; k++) {
+            final String q = bs[k][1];
+            TextView b = UI.boton(this, bs[k][0], k == 0);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (q.equals("c")) { titulo.setText("Hacer foto"); camara(); }
+                else if (q.equals("a")) { titulo.setText("PDF o imagen"); eligeArchivo(); }
+                else pega();
+            } });
+            contenido.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(b, this, 0, k == 0 ? 20 : 10, 0, 0);
+        }
+    }
+
+    void pega() {
+        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        CharSequence t = null;
+        if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) t = cm.getPrimaryClip().getItemAt(0).coerceToText(this);
+        if (t == null || t.toString().trim().isEmpty()) { Toast.makeText(this, "No hay texto copiado.", Toast.LENGTH_LONG).show(); return; }
+        titulo.setText("Texto pegado");
+        muestra(t.toString());
     }
 
     // ------------------------------------------------------------------ el texto y sus palabras

@@ -5,6 +5,6 @@ import android.content.Intent;
 
 /** Entradas a CapturaActivity desde el + › Tarjeta. */
 final class Captura {
-    static void pdf(Activity a) { a.startActivity(new Intent(a, CapturaActivity.class).putExtra("modo", "pdf")); }
+    static void archivo(Activity a) { a.startActivity(new Intent(a, CapturaActivity.class).putExtra("modo", "archivo")); }
     static void camara(Activity a) { a.startActivity(new Intent(a, CapturaActivity.class).putExtra("modo", "camara")); }
 }
