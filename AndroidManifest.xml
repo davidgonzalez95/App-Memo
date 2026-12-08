@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.memo.tarjetas" android:versionCode="113" android:versionName="3.2">
+    package="com.memo.tarjetas" android:versionCode="114" android:versionName="3.3">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -29,6 +29,16 @@
             </intent-filter>
         </activity>
         <activity android:name=".StudyActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- Tarjetas desde un texto: PDF, Google Lens (Compartir → Memo) o texto pegado. -->
+        <activity android:name=".CapturaActivity" android:exported="true" android:screenOrientation="portrait"
+            android:label="Memo: crear tarjetas" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".GramaticaActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ExamenActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>

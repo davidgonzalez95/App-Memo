@@ -11,7 +11,7 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - Mejor sin foto que una foto sin relación con la palabra. No inventar datos.
 
 ## Código (`src/com/memo/tarjetas/`)
-- `MainActivity` (grande): inicio con pestañas Mazos · Examen · Tarjetas · Progreso, ajustes, importar/exportar, logo animado.
+- `MainActivity` (grande): inicio con pestañas Mazos · Examen · Gramática · Progreso, ajustes, importar/exportar, logo animado. Tarjetas es una pantalla aparte (`TARJETAS`), con el icono junto al + de Mazos: filtro por tipo (`Ficha.GRUPOS`), selección múltiple (mantener pulsado) y eliminar varias. El + ofrece Mazo (crear/importar) y Tarjeta (manual, PDF, cámara).
 - `StudyActivity`: estudio de un mazo, botones con intervalos reales (planificador tipo Anki), voz.
 - `Col`: la colección (SQLite estilo Anki): mazos, notas, tarjetas, revlog, planificación.
 - `Importa`: importa `.apkg`/`.colpkg` de AnkiDroid con progreso y multimedia. `Proto`: lector mínimo de protobuf para configs de Anki.
@@ -20,11 +20,13 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - `Imagenes` (+ `res/raw/imagenes.txt`, nid → artículo Wikipedia o `c:búsqueda Commons`): fotos de tarjetas. `Red`: hilos de red con pausa ante 429/503.
 - `Examen` + `ExamenActivity`: pestaña Examen (Goethe y telc A1–C1), datos en `res/raw/examenes.json`, audios Hören en `res/raw/hoeren_<id>.ogg`.
 - `Prueba`: modo prueba de los exámenes (botón «Prueba» de la cabecera). Tocar palabra o elegir frase → traducción (Google gtx, si falla MyMemory), forma base (lista B1 o Wiktionary), si ya está en sus mazos, nivel (`res/raw/niveles_de.txt`) y añadir tarjeta con foto (`Imagenes.auto`).
+- `Captura` + `CapturaActivity`: tarjetas desde un texto (PDF, compartido desde Google Lens o pegado): palabras que no están en sus mazos por nivel, marcar varias y añadirlas con traducción y foto opcional. `PdfTexto`: extractor de texto de PDF propio (sin OCR: un PDF escaneado no tiene texto). No hay OCR en la app (ML Kit no se puede bajar desde la nube).
+- `Lecciones` + `GramaticaActivity`: pestaña Gramática (teoría + ejercicios A1–C1), datos en `res/raw/gramatica.json` generado por `herramientas/gramatica/gramatica.py` desde `temas_a1.py … temas_c1.py`. Mejor nota en `gramNota_<id>`.
 - `Estadisticas` + `Graficos`: pestaña Progreso (gráficas dibujadas a mano).
 - `UI`: colores y medidas compartidos (`UI.APP = "Memo"`). `Ajustes`, `Hoja` (hoja inferior), `Deslizador` (cambio de pantalla con el dedo).
 
 ## Recursos
-- `res/raw/`: `examenes.json`, `espanol.txt`, `traducciones.txt`, `imagenes.txt`, 100+ `hoeren_*.ogg`.
+- `res/raw/`: `examenes.json`, `gramatica.json`, `espanol.txt`, `traducciones.txt`, `imagenes.txt`, 100+ `hoeren_*.ogg`.
 - `res/drawable/`: iconos de ajustes en XML, dibujos `dib_*.png`. `res/values-v31/` + `sdk/recursos-android12.jar`: arranque de Android 12+ sin icono (aapt compila contra ese jar; javac contra android-23).
 
 ## Scripts (se ejecutan en la nube, no en la app)

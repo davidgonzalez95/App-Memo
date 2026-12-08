@@ -565,6 +565,21 @@ public class Col {
         return nid;
     }
 
+    /** Borra varias notas (con sus tarjetas) de una vez. */
+    public synchronized void borraNotas(java.util.Collection<Long> nids) {
+        if (nids.isEmpty()) return;
+        db.beginTransaction();
+        try {
+            List<Long> l = new ArrayList<>(nids);
+            for (int i = 0; i < l.size(); i += 500) {
+                String in = enLista(l.subList(i, Math.min(l.size(), i + 500)));
+                db.execSQL("DELETE FROM cards WHERE nid IN " + in);
+                db.execSQL("DELETE FROM notes WHERE id IN " + in);
+            }
+            db.setTransactionSuccessful();
+        } finally { db.endTransaction(); }
+    }
+
     public synchronized void borraNota(long nid) {
         db.beginTransaction();
         try {

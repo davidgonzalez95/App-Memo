@@ -433,15 +433,10 @@ public class Prueba {
             @Override public void onClick(View v) {
                 String sDe = de.getText().toString().trim(), sEs = es.getText().toString().trim();
                 if (sDe.isEmpty() || sEs.isEmpty()) { Toast.makeText(a, "Falta el alemán o el español.", Toast.LENGTH_SHORT).show(); return; }
-                Col.Deck d = destino[0] instanceof Col.Deck ? (Col.Deck) destino[0] : col.mazos.get(col.creaMazo((String) destino[0]));
+                Col.Deck d = mazo(col, destino[0]);
                 if (d == null) { Toast.makeText(a, "No se pudo crear el mazo.", Toast.LENGTH_LONG).show(); return; }
-                Col.Model m = modeloDe(col, d);
-                if (m == null) { Toast.makeText(a, "Primero importa tu colección.", Toast.LENGTH_LONG).show(); return; }
-                String[] campos = new String[m.campos.size()];
-                java.util.Arrays.fill(campos, "");
-                campos[0] = android.text.TextUtils.htmlEncode(sDe);
-                if (campos.length > 1) campos[1] = android.text.TextUtils.htmlEncode(sEs);
-                final long nid = col.anadeNotaId(d.id, m, campos);
+                final long nid = creaNota(col, d, sDe, sEs);
+                if (nid == 0) { Toast.makeText(a, "No se pudo guardar. ¿Has importado tu colección?", Toast.LENGTH_LONG).show(); return; }
                 CACHE.remove(r.texto.toLowerCase(Locale.GERMAN));
                 android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
                 if (imm != null) imm.hideSoftInputFromWindow(guardar.getWindowToken(), 0);
@@ -461,6 +456,23 @@ public class Prueba {
                 fl.recoloca();
             }
         });
+    }
+
+    /** El mazo elegido; si es un nombre (mazo de nivel que aún no existe), lo crea. */
+    static synchronized Col.Deck mazo(Col col, Object destino) {
+        if (destino instanceof Col.Deck) return (Col.Deck) destino;
+        return col.mazos.get(col.creaMazo((String) destino));
+    }
+
+    /** Nota nueva de alemán → español en el mazo, con el tipo de nota de ese mazo. Devuelve su id o 0. */
+    static long creaNota(Col col, Col.Deck d, String de, String es) {
+        Col.Model m = modeloDe(col, d);
+        if (m == null) return 0;
+        String[] campos = new String[m.campos.size()];
+        java.util.Arrays.fill(campos, "");
+        campos[0] = android.text.TextUtils.htmlEncode(de);
+        if (campos.length > 1) campos[1] = android.text.TextUtils.htmlEncode(es);
+        return col.anadeNotaId(d.id, m, campos);
     }
 
     static void ponFoto(Activity a, LinearLayout padre, TextView aviso, long nid) {
