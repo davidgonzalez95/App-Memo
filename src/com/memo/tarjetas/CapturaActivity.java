@@ -215,7 +215,7 @@ public class CapturaActivity extends Activity {
     }
 
     void leeImagen(final java.io.File f) {
-        final TextView t = espera(Ocr.preparado(this) ? "Leyendo el texto de la foto…" : "Preparando el lector de texto (solo la primera vez)…");
+        final TextView t = espera("Leyendo el texto de la foto…");
         new Thread(new Runnable() { @Override public void run() {
             String s;
             Throwable err = null;
