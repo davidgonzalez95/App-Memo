@@ -184866,6 +184866,7853 @@
    ]
   },
   {
+   "id": "goethe-a1-hoeren-t1-p1",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was trinkt die Frau?",
+       "o": [
+        "☕",
+        "🍵",
+        "🥤"
+       ],
+       "c": 1,
+       "exp": "No quiere café: «Einen Tee, bitte».",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p1-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Möchten Sie einen Kaffee?"
+         ],
+         [
+          "F1",
+          "Nein danke, keinen Kaffee. Einen Tee, bitte."
+         ],
+         [
+          "M1",
+          "Gern."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann fährt der Bus?",
+       "o": [
+        "um 8.10 Uhr",
+        "um 8.20 Uhr",
+        "um 8.30 Uhr"
+       ],
+       "c": 2,
+       "exp": "El de las 8:10 ya se ha ido; el siguiente es a las 8:30.",
+       "audio": {
+        "id": "ga1t1p1-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Fährt der Bus nicht um zehn nach acht?"
+         ],
+         [
+          "M2",
+          "Der ist schon weg. Der nächste kommt um halb neun."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo ist das Handy?",
+       "o": [
+        "in der Tasche",
+        "auf dem Tisch",
+        "im Auto"
+       ],
+       "c": 1,
+       "exp": "No está en el bolso: está en la mesa.",
+       "audio": {
+        "id": "ga1t1p1-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Wo ist mein Handy? In der Tasche ist es nicht."
+         ],
+         [
+          "F3",
+          "Es liegt doch hier auf dem Tisch!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viele Brötchen kauft der Mann?",
+       "o": [
+        "4",
+        "6",
+        "8"
+       ],
+       "c": 0,
+       "exp": "Pide seis y luego cambia a cuatro.",
+       "audio": {
+        "id": "ga1t1p1-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Sechs Brötchen, bitte. Oh, nein, nur vier. Wir sind heute nur zwei."
+         ],
+         [
+          "F2",
+          "Vier Brötchen, gern."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was ist das Hobby von Lisa?",
+       "o": [
+        "🎸",
+        "⚽",
+        "📚"
+       ],
+       "c": 2,
+       "exp": "No toca la guitarra; lee mucho.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p1-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Spielst du Gitarre, Lisa?"
+         ],
+         [
+          "F1",
+          "Nein. Ich lese gern. Ich habe sehr viele Bücher."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Welches Zimmer hat der Mann?",
+       "o": [
+        "Zimmer 12",
+        "Zimmer 21",
+        "Zimmer 112"
+       ],
+       "c": 1,
+       "exp": "«Zimmer einundzwanzig».",
+       "audio": {
+        "id": "ga1t1p1-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Ihr Zimmer ist die Nummer einundzwanzig, im zweiten Stock."
+         ],
+         [
+          "M3",
+          "Danke. Wo ist der Aufzug?"
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was kostet der Pullover?",
+       "o": [
+        "19 Euro",
+        "29 Euro",
+        "39 Euro"
+       ],
+       "c": 1,
+       "exp": "Ahora está rebajado a 29.",
+       "audio": {
+        "id": "ga1t1p2-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Was kostet der Pullover?"
+         ],
+         [
+          "M1",
+          "Er war 39 Euro. Heute kostet er nur 29 Euro."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wohin fährt die Frau im Urlaub?",
+       "o": [
+        "🏖️",
+        "⛰️",
+        "🏙️"
+       ],
+       "c": 1,
+       "exp": "No a la playa: a la montaña.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p2-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Fährst du wieder ans Meer?"
+         ],
+         [
+          "F2",
+          "Nein, dieses Jahr fahren wir in die Berge."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann hat der Mann Geburtstag?",
+       "o": [
+        "am 3. Mai",
+        "am 13. Mai",
+        "am 30. Mai"
+       ],
+       "c": 0,
+       "exp": "«am dritten Mai».",
+       "audio": {
+        "id": "ga1t1p2-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wann hast du Geburtstag?"
+         ],
+         [
+          "M3",
+          "Am dritten Mai. Das ist nächste Woche!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo wohnt die Frau?",
+       "o": [
+        "in der Stadt",
+        "in einem Dorf",
+        "am See"
+       ],
+       "c": 1,
+       "exp": "Antes en la ciudad; ahora en un pueblo.",
+       "audio": {
+        "id": "ga1t1p2-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wohnst du noch in der Stadt?"
+         ],
+         [
+          "F1",
+          "Nein, seit Januar wohne ich in einem kleinen Dorf. Es ist sehr ruhig."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie kommt der Mann zum Flughafen?",
+       "o": [
+        "mit dem Taxi",
+        "mit der S-Bahn",
+        "mit dem Auto"
+       ],
+       "c": 1,
+       "exp": "El taxi es caro: va en S-Bahn.",
+       "audio": {
+        "id": "ga1t1p2-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Nimmst du ein Taxi zum Flughafen?"
+         ],
+         [
+          "M2",
+          "Nein, das ist zu teuer. Ich fahre mit der S-Bahn."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was isst das Kind?",
+       "o": [
+        "🍎",
+        "🍌",
+        "🍐"
+       ],
+       "c": 0,
+       "exp": "No quiere plátano; toma una manzana.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p2-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Möchtest du eine Banane?"
+         ],
+         [
+          "M1",
+          "Nein, Mama. Ich möchte einen Apfel."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wie spät ist es?",
+       "o": [
+        "Viertel nach drei",
+        "Viertel vor drei",
+        "halb drei"
+       ],
+       "c": 1,
+       "exp": "«Viertel vor drei» = 14:45.",
+       "audio": {
+        "id": "ga1t1p3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Entschuldigung, wie spät ist es?"
+         ],
+         [
+          "F1",
+          "Es ist Viertel vor drei."
+         ],
+         [
+          "M2",
+          "Danke."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was sucht der Mann?",
+       "o": [
+        "seine Brille",
+        "seinen Schlüssel",
+        "sein Portemonnaie"
+       ],
+       "c": 0,
+       "exp": "«meine Brille».",
+       "audio": {
+        "id": "ga1t1p3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Ich finde meine Brille nicht!"
+         ],
+         [
+          "F2",
+          "Schau mal auf dem Sofa."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Welches Getränk nimmt der Mann?",
+       "o": [
+        "🍺",
+        "🧃",
+        "💧"
+       ],
+       "c": 2,
+       "exp": "No bebe cerveza porque conduce: agua.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Ein Bier?"
+         ],
+         [
+          "M1",
+          "Nein, ich fahre noch Auto. Ein Wasser, bitte."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist die Toilette?",
+       "o": [
+        "im ersten Stock",
+        "im Erdgeschoss",
+        "im Keller"
+       ],
+       "c": 0,
+       "exp": "«Im ersten Stock, rechts».",
+       "audio": {
+        "id": "ga1t1p3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Wo ist hier bitte die Toilette?"
+         ],
+         [
+          "M2",
+          "Im ersten Stock, rechts."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann ist die Ärztin da?",
+       "o": [
+        "am Vormittag",
+        "am Nachmittag",
+        "am Abend"
+       ],
+       "c": 0,
+       "exp": "Solo por la mañana.",
+       "audio": {
+        "id": "ga1t1p3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Ist Frau Doktor Brand heute Nachmittag in der Praxis?"
+         ],
+         [
+          "F2",
+          "Nein, heute ist sie nur am Vormittag da."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was macht der Mann heute Abend?",
+       "o": [
+        "Er kocht.",
+        "Er geht ins Kino.",
+        "Er sieht fern."
+       ],
+       "c": 2,
+       "exp": "Está cansado: ve la tele.",
+       "audio": {
+        "id": "ga1t1p3-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Kommst du mit ins Kino?"
+         ],
+         [
+          "M1",
+          "Nein, ich bin müde. Ich bleibe zu Hause und sehe fern."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Welche Größe braucht die Frau?",
+       "o": [
+        "36",
+        "38",
+        "40"
+       ],
+       "c": 1,
+       "exp": "La 36 es pequeña; pide la 38.",
+       "audio": {
+        "id": "ga1t1p4-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Die Hose in 36 ist zu klein."
+         ],
+         [
+          "M2",
+          "Möchten Sie 38?"
+         ],
+         [
+          "F1",
+          "Ja, bitte."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie ist das Wetter morgen?",
+       "o": [
+        "☀️",
+        "🌧️",
+        "❄️"
+       ],
+       "c": 1,
+       "exp": "«Morgen regnet es».",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p4-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Machen wir morgen ein Picknick?"
+         ],
+         [
+          "F2",
+          "Morgen regnet es leider den ganzen Tag."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo arbeitet die Frau?",
+       "o": [
+        "in einer Schule",
+        "in einem Krankenhaus",
+        "in einem Hotel"
+       ],
+       "c": 2,
+       "exp": "Recepcionista en un hotel.",
+       "audio": {
+        "id": "ga1t1p4-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Was machst du beruflich?"
+         ],
+         [
+          "F3",
+          "Ich arbeite an der Rezeption in einem Hotel."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viel kostet das Ticket?",
+       "o": [
+        "2,70 Euro",
+        "2,90 Euro",
+        "7,20 Euro"
+       ],
+       "c": 0,
+       "exp": "«zwei Euro siebzig».",
+       "audio": {
+        "id": "ga1t1p4-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Eine Fahrkarte, bitte."
+         ],
+         [
+          "M2",
+          "Das macht zwei Euro siebzig."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was kauft der Mann?",
+       "o": [
+        "Tomaten",
+        "Kartoffeln",
+        "Zwiebeln"
+       ],
+       "c": 1,
+       "exp": "Tomates ya tiene; compra patatas.",
+       "audio": {
+        "id": "ga1t1p4-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Brauchst du Tomaten?"
+         ],
+         [
+          "M1",
+          "Nein, die habe ich schon. Ich nehme ein Kilo Kartoffeln."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wann kommt der Techniker?",
+       "o": [
+        "am Dienstag",
+        "am Donnerstag",
+        "am Freitag"
+       ],
+       "c": 0,
+       "exp": "No el jueves: el martes.",
+       "audio": {
+        "id": "ga1t1p4-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Kommt der Techniker am Donnerstag?"
+         ],
+         [
+          "F3",
+          "Nein, er kommt schon am Dienstag."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wohin geht die Frau?",
+       "o": [
+        "zur Post",
+        "zur Bank",
+        "zum Arzt"
+       ],
+       "c": 1,
+       "exp": "Primero iba a correos, pero cierra; va al banco.",
+       "audio": {
+        "id": "ga1t1p5-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Gehst du zur Post?"
+         ],
+         [
+          "F1",
+          "Nein, die Post ist heute zu. Ich gehe zur Bank."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Welches Tier hat die Familie?",
+       "o": [
+        "🐱",
+        "🐶",
+        "🐦"
+       ],
+       "c": 0,
+       "exp": "«eine Katze».",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p5-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Habt ihr einen Hund?"
+         ],
+         [
+          "M2",
+          "Nein, wir haben eine Katze. Sie heißt Mimi."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie lange dauert der Kurs?",
+       "o": [
+        "zwei Wochen",
+        "drei Wochen",
+        "vier Wochen"
+       ],
+       "c": 2,
+       "exp": "«vier Wochen».",
+       "audio": {
+        "id": "ga1t1p5-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Wie lange dauert der Deutschkurs?"
+         ],
+         [
+          "F3",
+          "Vier Wochen, jeden Tag drei Stunden."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was ist die Telefonnummer?",
+       "o": [
+        "34 56 12",
+        "34 65 12",
+        "43 56 12"
+       ],
+       "c": 0,
+       "exp": "«vierunddreißig, sechsundfünfzig, zwölf».",
+       "audio": {
+        "id": "ga1t1p5-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Meine Nummer ist vierunddreißig, sechsundfünfzig, zwölf."
+         ],
+         [
+          "M1",
+          "Danke, ich rufe dich an."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo treffen sich die Freunde?",
+       "o": [
+        "vor dem Kino",
+        "im Restaurant",
+        "an der Haltestelle"
+       ],
+       "c": 2,
+       "exp": "«an der Haltestelle».",
+       "audio": {
+        "id": "ga1t1p5-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wo treffen wir uns?"
+         ],
+         [
+          "F2",
+          "An der Haltestelle vor der Schule. Um sieben."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was möchte der Mann essen?",
+       "o": [
+        "🐟",
+        "🥩",
+        "🥗"
+       ],
+       "c": 0,
+       "exp": "No carne: pescado.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p5-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Das Steak ist heute sehr gut."
+         ],
+         [
+          "M3",
+          "Ich esse kein Fleisch. Ich nehme den Fisch."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann beginnt das Konzert?",
+       "o": [
+        "um 19 Uhr",
+        "um 19.30 Uhr",
+        "um 20 Uhr"
+       ],
+       "c": 2,
+       "exp": "«um acht» = 20 h.",
+       "audio": {
+        "id": "ga1t1p6-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Wann beginnt das Konzert?"
+         ],
+         [
+          "M2",
+          "Um acht Uhr. Die Tür ist ab halb acht offen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was braucht die Frau?",
+       "o": [
+        "einen Stift",
+        "Papier",
+        "eine Schere"
+       ],
+       "c": 0,
+       "exp": "Papel tiene; necesita un bolígrafo.",
+       "audio": {
+        "id": "ga1t1p6-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hast du einen Stift für mich? Papier habe ich."
+         ],
+         [
+          "M1",
+          "Hier, bitte."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie fährt der Mann nach Hamburg?",
+       "o": [
+        "🚆",
+        "✈️",
+        "🚌"
+       ],
+       "c": 0,
+       "exp": "En tren.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p6-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Fliegst du nach Hamburg?"
+         ],
+         [
+          "M3",
+          "Nein, ich fahre mit dem Zug. Das geht schnell."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie alt ist die Frau?",
+       "o": [
+        "25",
+        "35",
+        "45"
+       ],
+       "c": 1,
+       "exp": "«fünfunddreißig».",
+       "audio": {
+        "id": "ga1t1p6-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wie alt bist du?"
+         ],
+         [
+          "F1",
+          "Ich bin fünfunddreißig."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht die Frau am Sonntag?",
+       "o": [
+        "Sie arbeitet.",
+        "Sie schläft lange.",
+        "Sie besucht ihre Mutter."
+       ],
+       "c": 2,
+       "exp": "Visita a su madre.",
+       "audio": {
+        "id": "ga1t1p6-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Was machst du am Sonntag?"
+         ],
+         [
+          "F2",
+          "Ich besuche meine Mutter. Sie wohnt in Bonn."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo liegt der Schlüssel?",
+       "o": [
+        "unter der Tür",
+        "neben dem Telefon",
+        "im Briefkasten"
+       ],
+       "c": 2,
+       "exp": "«im Briefkasten».",
+       "audio": {
+        "id": "ga1t1p6-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Ich bin nicht zu Hause. Der Schlüssel ist im Briefkasten."
+         ],
+         [
+          "M3",
+          "Okay, danke."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Welche Farbe hat das Auto?",
+       "o": [
+        "weiß",
+        "grau",
+        "grün"
+       ],
+       "c": 1,
+       "exp": "«grau».",
+       "audio": {
+        "id": "ga1t1p7-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Ist das dein Auto, das weiße?"
+         ],
+         [
+          "F1",
+          "Nein, mein Auto ist grau. Da hinten."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was kostet die Pizza?",
+       "o": [
+        "8,50 Euro",
+        "9,50 Euro",
+        "10,50 Euro"
+       ],
+       "c": 0,
+       "exp": "«acht Euro fünfzig».",
+       "audio": {
+        "id": "ga1t1p7-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Was kostet die Pizza Margherita?"
+         ],
+         [
+          "M2",
+          "Acht Euro fünfzig."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was spielt der Junge?",
+       "o": [
+        "🎹",
+        "🥁",
+        "🎻"
+       ],
+       "c": 1,
+       "exp": "Toca la batería, no el piano.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p7-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Spielt dein Sohn Klavier?"
+         ],
+         [
+          "M3",
+          "Nein, er spielt Schlagzeug. Leider sehr laut!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann ist der Termin?",
+       "o": [
+        "um 9 Uhr",
+        "um 10 Uhr",
+        "um 11 Uhr"
+       ],
+       "c": 2,
+       "exp": "Cambia a las 11.",
+       "audio": {
+        "id": "ga1t1p7-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Ihr Termin ist um zehn Uhr."
+         ],
+         [
+          "F1",
+          "Geht auch elf Uhr?"
+         ],
+         [
+          "M1",
+          "Ja, elf Uhr ist auch gut."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist der Supermarkt?",
+       "o": [
+        "links",
+        "rechts",
+        "geradeaus"
+       ],
+       "c": 0,
+       "exp": "«die erste Straße links».",
+       "audio": {
+        "id": "ga1t1p7-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Wo ist hier ein Supermarkt?"
+         ],
+         [
+          "M2",
+          "Gehen Sie die erste Straße links. Dann sehen Sie ihn."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was macht der Mann?",
+       "o": [
+        "Er ist Koch.",
+        "Er ist Lehrer.",
+        "Er ist Arzt."
+       ],
+       "c": 0,
+       "exp": "Trabaja de cocinero en un restaurante.",
+       "audio": {
+        "id": "ga1t1p7-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Was sind Sie von Beruf?"
+         ],
+         [
+          "M3",
+          "Ich bin Koch. Ich arbeite in einem Restaurant."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann kommt der Zug an?",
+       "o": [
+        "um 14.05 Uhr",
+        "um 14.15 Uhr",
+        "um 14.50 Uhr"
+       ],
+       "c": 1,
+       "exp": "«vierzehn Uhr fünfzehn».",
+       "audio": {
+        "id": "ga1t1p8-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wann kommst du an?"
+         ],
+         [
+          "F1",
+          "Um vierzehn Uhr fünfzehn. Holst du mich ab?"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was kauft die Frau?",
+       "o": [
+        "🌹",
+        "🌻",
+        "🌷"
+       ],
+       "c": 2,
+       "exp": "Rosas no hay; compra tulipanes.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p8-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Haben Sie Rosen?"
+         ],
+         [
+          "M2",
+          "Heute leider nicht. Aber wir haben schöne Tulpen."
+         ],
+         [
+          "F2",
+          "Gut, dann Tulpen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie viele Kinder hat der Mann?",
+       "o": [
+        "eins",
+        "zwei",
+        "drei"
+       ],
+       "c": 2,
+       "exp": "«drei Kinder».",
+       "audio": {
+        "id": "ga1t1p8-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hast du Kinder?"
+         ],
+         [
+          "M3",
+          "Ja, drei. Zwei Töchter und einen Sohn."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo wartet die Frau?",
+       "o": [
+        "im Café",
+        "am Eingang",
+        "an der Kasse"
+       ],
+       "c": 0,
+       "exp": "Hace frío fuera: espera en la cafetería.",
+       "audio": {
+        "id": "ga1t1p8-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Ich warte nicht draußen, es ist zu kalt. Ich bin im Café."
+         ],
+         [
+          "M1",
+          "Okay, ich komme."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht der Mann am Montag?",
+       "o": [
+        "Er geht zum Arzt.",
+        "Er arbeitet.",
+        "Er fährt weg."
+       ],
+       "c": 0,
+       "exp": "«Am Montag gehe ich zum Arzt».",
+       "audio": {
+        "id": "ga1t1p8-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Kommst du am Montag ins Büro?"
+         ],
+         [
+          "M2",
+          "Nein, am Montag gehe ich zum Arzt."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Welche Zahl sagt die Frau?",
+       "o": [
+        "17",
+        "70",
+        "71"
+       ],
+       "c": 1,
+       "exp": "«siebzig».",
+       "audio": {
+        "id": "ga1t1p8-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Welche Hausnummer?"
+         ],
+         [
+          "F3",
+          "Siebzig. Sieben, null."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wo ist die Brille?",
+       "o": [
+        "auf dem Kopf",
+        "in der Jacke",
+        "im Bad"
+       ],
+       "c": 0,
+       "exp": "La lleva en la cabeza.",
+       "audio": {
+        "id": "ga1t1p9-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wo ist meine Brille?"
+         ],
+         [
+          "F1",
+          "Auf deinem Kopf!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was frühstückt die Frau?",
+       "o": [
+        "🥐",
+        "🥣",
+        "🍳"
+       ],
+       "c": 1,
+       "exp": "Cereales (Müsli).",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p9-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Isst du ein Croissant?"
+         ],
+         [
+          "F2",
+          "Nein, ich esse morgens immer Müsli."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann ist die Bank offen?",
+       "o": [
+        "bis 16 Uhr",
+        "bis 17 Uhr",
+        "bis 18 Uhr"
+       ],
+       "c": 0,
+       "exp": "«bis sechzehn Uhr».",
+       "audio": {
+        "id": "ga1t1p9-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Bis wann ist die Bank heute offen?"
+         ],
+         [
+          "M3",
+          "Bis sechzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie heißt die Straße?",
+       "o": [
+        "Bergstraße",
+        "Burgstraße",
+        "Birkenstraße"
+       ],
+       "c": 1,
+       "exp": "Lo deletrea: B-U-R-G.",
+       "audio": {
+        "id": "ga1t1p9-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wie heißt die Straße?"
+         ],
+         [
+          "F1",
+          "Burgstraße. B, U, R, G."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht die Familie im Sommer?",
+       "o": [
+        "Sie fährt nach Italien.",
+        "Sie bleibt zu Hause.",
+        "Sie fährt an die Ostsee."
+       ],
+       "c": 1,
+       "exp": "Este año no viajan: se quedan en casa.",
+       "audio": {
+        "id": "ga1t1p9-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Fahrt ihr im Sommer wieder nach Italien?"
+         ],
+         [
+          "F2",
+          "Nein, dieses Jahr bleiben wir zu Hause."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wie viel kostet das Zimmer?",
+       "o": [
+        "60 Euro",
+        "80 Euro",
+        "90 Euro"
+       ],
+       "c": 1,
+       "exp": "Con desayuno, 80.",
+       "audio": {
+        "id": "ga1t1p9-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Was kostet das Zimmer?"
+         ],
+         [
+          "M3",
+          "Sechzig Euro ohne Frühstück, achtzig Euro mit Frühstück."
+         ],
+         [
+          "F3",
+          "Mit Frühstück, bitte."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was sucht die Frau?",
+       "o": [
+        "ein Hotel",
+        "eine Apotheke",
+        "einen Parkplatz"
+       ],
+       "c": 1,
+       "exp": "«eine Apotheke».",
+       "audio": {
+        "id": "ga1t1p10-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Entschuldigung, gibt es hier eine Apotheke?"
+         ],
+         [
+          "M1",
+          "Ja, am Marktplatz."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist der Mann zu Hause?",
+       "o": [
+        "ab 17 Uhr",
+        "ab 18 Uhr",
+        "ab 19 Uhr"
+       ],
+       "c": 2,
+       "exp": "«ab sieben».",
+       "audio": {
+        "id": "ga1t1p10-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Wann bist du heute zu Hause?"
+         ],
+         [
+          "M2",
+          "Ab sieben Uhr."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was macht der Mann gern?",
+       "o": [
+        "🚴",
+        "🏊",
+        "🏃"
+       ],
+       "c": 2,
+       "exp": "Correr.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p10-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Fährst du gern Fahrrad?"
+         ],
+         [
+          "M3",
+          "Nicht so gern. Ich laufe lieber. Jeden Morgen fünf Kilometer."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Welcher Tag ist heute?",
+       "o": [
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag"
+       ],
+       "c": 1,
+       "exp": "Ayer fue martes.",
+       "audio": {
+        "id": "ga1t1p10-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Ist heute Dienstag?"
+         ],
+         [
+          "F1",
+          "Nein, Dienstag war gestern. Heute ist Mittwoch."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was bestellt die Frau?",
+       "o": [
+        "eine Suppe",
+        "einen Salat",
+        "ein Schnitzel"
+       ],
+       "c": 0,
+       "exp": "«eine Tomatensuppe».",
+       "audio": {
+        "id": "ga1t1p10-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Was möchten Sie?"
+         ],
+         [
+          "F2",
+          "Eine Tomatensuppe, bitte."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo steht das Fahrrad?",
+       "o": [
+        "im Hof",
+        "im Keller",
+        "vor der Tür"
+       ],
+       "c": 0,
+       "exp": "«im Hof».",
+       "audio": {
+        "id": "ga1t1p10-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Wo ist dein Fahrrad?"
+         ],
+         [
+          "M3",
+          "Im Hof, hinter dem Haus."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was kostet das Buch?",
+       "o": [
+        "12 Euro",
+        "15 Euro",
+        "20 Euro"
+       ],
+       "c": 1,
+       "exp": "«fünfzehn».",
+       "audio": {
+        "id": "ga1t1p11-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Was kostet das Buch?"
+         ],
+         [
+          "M1",
+          "Fünfzehn Euro."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann kommt Opa?",
+       "o": [
+        "heute",
+        "morgen",
+        "am Wochenende"
+       ],
+       "c": 1,
+       "exp": "«morgen».",
+       "audio": {
+        "id": "ga1t1p11-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Kommt Opa heute?"
+         ],
+         [
+          "F1",
+          "Nein, er kommt morgen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was trägt die Frau?",
+       "o": [
+        "👗",
+        "👖",
+        "🧥"
+       ],
+       "c": 2,
+       "exp": "Hace frío: abrigo.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p11-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Ziehst du das Kleid an?"
+         ],
+         [
+          "F3",
+          "Nein, es ist kalt. Ich nehme den Mantel."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viele Personen kommen?",
+       "o": [
+        "vier",
+        "fünf",
+        "sechs"
+       ],
+       "c": 0,
+       "exp": "«wir sind vier».",
+       "audio": {
+        "id": "ga1t1p11-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Einen Tisch für wie viele Personen?"
+         ],
+         [
+          "F2",
+          "Für vier, bitte."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo arbeitet der Mann?",
+       "o": [
+        "in einem Büro",
+        "in einer Fabrik",
+        "in einem Geschäft"
+       ],
+       "c": 1,
+       "exp": "«in einer Fabrik».",
+       "audio": {
+        "id": "ga1t1p11-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Arbeitest du im Büro?"
+         ],
+         [
+          "M2",
+          "Nein, ich arbeite in einer Fabrik."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was ist kaputt?",
+       "o": [
+        "der Fernseher",
+        "das Telefon",
+        "die Lampe"
+       ],
+       "c": 2,
+       "exp": "«die Lampe».",
+       "audio": {
+        "id": "ga1t1p11-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Es ist so dunkel hier!"
+         ],
+         [
+          "F1",
+          "Ja, die Lampe ist kaputt."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Welches Gleis?",
+       "o": [
+        "Gleis 2",
+        "Gleis 3",
+        "Gleis 8"
+       ],
+       "c": 0,
+       "exp": "«Gleis zwei».",
+       "audio": {
+        "id": "ga1t1p12-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Von welchem Gleis fährt der Zug nach Köln?"
+         ],
+         [
+          "F1",
+          "Von Gleis zwei."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was macht die Frau heute?",
+       "o": [
+        "🛒",
+        "🧹",
+        "🍳"
+       ],
+       "c": 1,
+       "exp": "Limpia la casa.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p12-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Gehst du einkaufen?"
+         ],
+         [
+          "F2",
+          "Nein, heute putze ich die Wohnung."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie ist die Wohnung?",
+       "o": [
+        "groß",
+        "klein",
+        "teuer"
+       ],
+       "c": 1,
+       "exp": "«ziemlich klein».",
+       "audio": {
+        "id": "ga1t1p12-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wie ist deine neue Wohnung?"
+         ],
+         [
+          "M3",
+          "Sie ist ziemlich klein, aber billig."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann hat der Mann Urlaub?",
+       "o": [
+        "im Juni",
+        "im Juli",
+        "im August"
+       ],
+       "c": 2,
+       "exp": "«im August».",
+       "audio": {
+        "id": "ga1t1p12-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hast du im Juli Urlaub?"
+         ],
+         [
+          "M1",
+          "Nein, erst im August."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist die Lehrerin?",
+       "o": [
+        "im Klassenzimmer",
+        "im Büro",
+        "in der Kantine"
+       ],
+       "c": 1,
+       "exp": "«im Büro».",
+       "audio": {
+        "id": "ga1t1p12-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wo ist Frau Klein?"
+         ],
+         [
+          "F2",
+          "In ihrem Büro, Zimmer zehn."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was kostet ein Kilo Äpfel?",
+       "o": [
+        "1,99 Euro",
+        "2,99 Euro",
+        "3,99 Euro"
+       ],
+       "c": 0,
+       "exp": "«eins neunundneunzig».",
+       "audio": {
+        "id": "ga1t1p12-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Was kosten die Äpfel?"
+         ],
+         [
+          "M3",
+          "Eins neunundneunzig das Kilo."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was hat die Frau?",
+       "o": [
+        "Kopfschmerzen",
+        "Bauchschmerzen",
+        "Zahnschmerzen"
+       ],
+       "c": 2,
+       "exp": "«Zahnschmerzen».",
+       "audio": {
+        "id": "ga1t1p13-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Was fehlt Ihnen?"
+         ],
+         [
+          "F1",
+          "Ich habe Zahnschmerzen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie fährt die Frau nach Hause?",
+       "o": [
+        "🚕",
+        "🚇",
+        "🚶"
+       ],
+       "c": 1,
+       "exp": "Metro.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p13-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Soll ich ein Taxi rufen?"
+         ],
+         [
+          "F2",
+          "Nein danke, ich nehme die U-Bahn."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann ist das Fest?",
+       "o": [
+        "am 1. Juni",
+        "am 2. Juni",
+        "am 12. Juni"
+       ],
+       "c": 2,
+       "exp": "«am zwölften».",
+       "audio": {
+        "id": "ga1t1p13-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wann ist das Schulfest?"
+         ],
+         [
+          "M3",
+          "Am zwölften Juni."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was kauft der Mann für seine Frau?",
+       "o": [
+        "Blumen",
+        "Schokolade",
+        "ein Buch"
+       ],
+       "c": 0,
+       "exp": "Flores.",
+       "audio": {
+        "id": "ga1t1p13-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Kaufst du Schokolade für deine Frau?"
+         ],
+         [
+          "M1",
+          "Nein, sie mag Blumen lieber."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist der Parkplatz?",
+       "o": [
+        "hinter dem Haus",
+        "vor dem Haus",
+        "neben dem Haus"
+       ],
+       "c": 0,
+       "exp": "«hinter dem Haus».",
+       "audio": {
+        "id": "ga1t1p13-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wo kann ich parken?"
+         ],
+         [
+          "F2",
+          "Hinter dem Haus ist ein Parkplatz."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wie viel Uhr ist es?",
+       "o": [
+        "10.40 Uhr",
+        "10.50 Uhr",
+        "11.10 Uhr"
+       ],
+       "c": 1,
+       "exp": "«zehn vor elf».",
+       "audio": {
+        "id": "ga1t1p13-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wie spät ist es?"
+         ],
+         [
+          "M3",
+          "Zehn vor elf."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was trinkt der Mann?",
+       "o": [
+        "🍷",
+        "🍺",
+        "🥛"
+       ],
+       "c": 2,
+       "exp": "Leche.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p14-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Möchtest du ein Glas Wein?"
+         ],
+         [
+          "M1",
+          "Nein, nur ein Glas Milch, bitte."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie alt ist die Tochter?",
+       "o": [
+        "2",
+        "3",
+        "4"
+       ],
+       "c": 1,
+       "exp": "«drei Jahre».",
+       "audio": {
+        "id": "ga1t1p14-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wie alt ist deine Tochter?"
+         ],
+         [
+          "F2",
+          "Sie ist drei."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann fährt die Familie weg?",
+       "o": [
+        "am Freitag",
+        "am Samstag",
+        "am Sonntag"
+       ],
+       "c": 0,
+       "exp": "«am Freitag».",
+       "audio": {
+        "id": "ga1t1p14-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Wann fahrt ihr in Urlaub?"
+         ],
+         [
+          "F3",
+          "Am Freitag, ganz früh."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was macht der Mann jetzt?",
+       "o": [
+        "Er duscht.",
+        "Er frühstückt.",
+        "Er telefoniert."
+       ],
+       "c": 2,
+       "exp": "Está al teléfono.",
+       "audio": {
+        "id": "ga1t1p14-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Kann ich mit Tom sprechen?"
+         ],
+         [
+          "M1",
+          "Er telefoniert gerade. Warte bitte."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo kauft die Frau Brot?",
+       "o": [
+        "im Supermarkt",
+        "in der Bäckerei",
+        "auf dem Markt"
+       ],
+       "c": 1,
+       "exp": "«in der Bäckerei».",
+       "audio": {
+        "id": "ga1t1p14-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Kaufst du Brot im Supermarkt?"
+         ],
+         [
+          "F2",
+          "Nein, immer in der Bäckerei. Das schmeckt besser."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Welche Nummer hat der Bus?",
+       "o": [
+        "14",
+        "40",
+        "44"
+       ],
+       "c": 0,
+       "exp": "«vierzehn».",
+       "audio": {
+        "id": "ga1t1p14-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Welcher Bus fährt zum Zoo?"
+         ],
+         [
+          "M3",
+          "Die Nummer vierzehn."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wie ist das Wetter heute?",
+       "o": [
+        "🌞",
+        "🌬️",
+        "🌧️"
+       ],
+       "c": 1,
+       "exp": "Hace mucho viento.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p15-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Ist es heute warm?"
+         ],
+         [
+          "F1",
+          "Es geht, aber es ist sehr windig."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was kostet der Kaffee?",
+       "o": [
+        "1,80 Euro",
+        "2,20 Euro",
+        "2,80 Euro"
+       ],
+       "c": 1,
+       "exp": "«zwei Euro zwanzig».",
+       "audio": {
+        "id": "ga1t1p15-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Ein Kaffee, bitte. Was kostet der?"
+         ],
+         [
+          "M2",
+          "Zwei Euro zwanzig."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann lernt die Frau Deutsch?",
+       "o": [
+        "am Morgen",
+        "am Mittag",
+        "am Abend"
+       ],
+       "c": 2,
+       "exp": "Por la noche.",
+       "audio": {
+        "id": "ga1t1p15-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Wann lernst du Deutsch?"
+         ],
+         [
+          "F3",
+          "Am Abend, nach der Arbeit."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist das Kind?",
+       "o": [
+        "im Garten",
+        "im Kinderzimmer",
+        "bei Oma"
+       ],
+       "c": 0,
+       "exp": "«im Garten».",
+       "audio": {
+        "id": "ga1t1p15-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wo ist Leo?"
+         ],
+         [
+          "F1",
+          "Er spielt im Garten."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht die Frau beruflich?",
+       "o": [
+        "Sie ist Ärztin.",
+        "Sie ist Krankenschwester.",
+        "Sie ist Verkäuferin."
+       ],
+       "c": 1,
+       "exp": "«Krankenschwester».",
+       "audio": {
+        "id": "ga1t1p15-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Sind Sie Ärztin?"
+         ],
+         [
+          "F2",
+          "Nein, ich bin Krankenschwester."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wann ist die Party?",
+       "o": [
+        "um 18 Uhr",
+        "um 19 Uhr",
+        "um 20 Uhr"
+       ],
+       "c": 0,
+       "exp": "«um sechs».",
+       "audio": {
+        "id": "ga1t1p15-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wann beginnt die Party?"
+         ],
+         [
+          "M3",
+          "Um sechs Uhr."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was isst die Frau?",
+       "o": [
+        "🍰",
+        "🍦",
+        "🍫"
+       ],
+       "c": 1,
+       "exp": "Helado.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p16-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Ein Stück Kuchen?"
+         ],
+         [
+          "F1",
+          "Nein danke. Lieber ein Eis."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wo wohnt der Mann?",
+       "o": [
+        "im Erdgeschoss",
+        "im dritten Stock",
+        "im vierten Stock"
+       ],
+       "c": 2,
+       "exp": "«im vierten Stock».",
+       "audio": {
+        "id": "ga1t1p16-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "In welchem Stock wohnst du?"
+         ],
+         [
+          "M2",
+          "Im vierten."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann kommt der Mann zurück?",
+       "o": [
+        "in einer Stunde",
+        "in zwei Stunden",
+        "morgen"
+       ],
+       "c": 0,
+       "exp": "«in einer Stunde».",
+       "audio": {
+        "id": "ga1t1p16-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wann bist du wieder da?"
+         ],
+         [
+          "M3",
+          "In einer Stunde."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was sucht der Mann?",
+       "o": [
+        "ein Hemd",
+        "eine Hose",
+        "Schuhe"
+       ],
+       "c": 2,
+       "exp": "Zapatos.",
+       "audio": {
+        "id": "ga1t1p16-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Kann ich Ihnen helfen?"
+         ],
+         [
+          "M1",
+          "Ja, ich suche Schuhe in Größe 43."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie viel kostet die Fahrt?",
+       "o": [
+        "12 Euro",
+        "20 Euro",
+        "22 Euro"
+       ],
+       "c": 2,
+       "exp": "«zweiundzwanzig».",
+       "audio": {
+        "id": "ga1t1p16-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Was kostet die Fahrt zum Bahnhof?"
+         ],
+         [
+          "F2",
+          "Zweiundzwanzig Euro."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was macht die Frau am Abend?",
+       "o": [
+        "Sie tanzt.",
+        "Sie liest.",
+        "Sie kocht."
+       ],
+       "c": 0,
+       "exp": "Va a clase de baile.",
+       "audio": {
+        "id": "ga1t1p16-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Was machst du heute Abend?"
+         ],
+         [
+          "F3",
+          "Ich gehe zum Tanzkurs."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Welches Obst kauft der Mann?",
+       "o": [
+        "🍇",
+        "🍓",
+        "🍊"
+       ],
+       "c": 0,
+       "exp": "Uvas.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p17-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Erdbeeren sind heute im Angebot."
+         ],
+         [
+          "M1",
+          "Nein danke, ich nehme die Trauben."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist die Prüfung?",
+       "o": [
+        "am Montag",
+        "am Dienstag",
+        "am Freitag"
+       ],
+       "c": 2,
+       "exp": "«am Freitag».",
+       "audio": {
+        "id": "ga1t1p17-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wann ist die Prüfung?"
+         ],
+         [
+          "F2",
+          "Am Freitag um neun."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo trifft die Frau ihre Freundin?",
+       "o": [
+        "im Park",
+        "im Café",
+        "im Kino"
+       ],
+       "c": 0,
+       "exp": "«im Park».",
+       "audio": {
+        "id": "ga1t1p17-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Triffst du Ina im Café?"
+         ],
+         [
+          "F3",
+          "Nein, im Park. Das Wetter ist so schön."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viele Zimmer hat die Wohnung?",
+       "o": [
+        "zwei",
+        "drei",
+        "vier"
+       ],
+       "c": 1,
+       "exp": "«drei Zimmer».",
+       "audio": {
+        "id": "ga1t1p17-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Wie viele Zimmer hat die Wohnung?"
+         ],
+         [
+          "M1",
+          "Drei Zimmer, Küche und Bad."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht der Mann jeden Morgen?",
+       "o": [
+        "Er joggt.",
+        "Er liest Zeitung.",
+        "Er schwimmt."
+       ],
+       "c": 1,
+       "exp": "Lee el periódico.",
+       "audio": {
+        "id": "ga1t1p17-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Was machst du morgens?"
+         ],
+         [
+          "M2",
+          "Ich trinke Kaffee und lese Zeitung."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was kostet das Kino?",
+       "o": [
+        "8 Euro",
+        "9 Euro",
+        "11 Euro"
+       ],
+       "c": 1,
+       "exp": "«neun Euro».",
+       "audio": {
+        "id": "ga1t1p17-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Was kostet eine Karte?"
+         ],
+         [
+          "F3",
+          "Neun Euro."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wohin fährt der Mann?",
+       "o": [
+        "nach Wien",
+        "nach Zürich",
+        "nach Prag"
+       ],
+       "c": 1,
+       "exp": "«nach Zürich».",
+       "audio": {
+        "id": "ga1t1p18-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Fährst du nach Wien?"
+         ],
+         [
+          "M1",
+          "Nein, nach Zürich. Zu meinem Bruder."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was hat das Kind?",
+       "o": [
+        "🎈",
+        "🧸",
+        "⚽"
+       ],
+       "c": 2,
+       "exp": "Un balón.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p18-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Was hast du da?"
+         ],
+         [
+          "F2",
+          "Einen Ball! Ein Geschenk von Opa."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann beginnt die Arbeit?",
+       "o": [
+        "um 7 Uhr",
+        "um 8 Uhr",
+        "um 9 Uhr"
+       ],
+       "c": 0,
+       "exp": "«um sieben».",
+       "audio": {
+        "id": "ga1t1p18-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wann fängst du an?"
+         ],
+         [
+          "M3",
+          "Um sieben Uhr."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist der Arzt?",
+       "o": [
+        "im zweiten Stock",
+        "im ersten Stock",
+        "im Erdgeschoss"
+       ],
+       "c": 0,
+       "exp": "«im zweiten Stock».",
+       "audio": {
+        "id": "ga1t1p18-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wo ist die Praxis Dr. Bauer?"
+         ],
+         [
+          "F1",
+          "Im zweiten Stock."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was kauft die Frau?",
+       "o": [
+        "Milch",
+        "Butter",
+        "Eier"
+       ],
+       "c": 2,
+       "exp": "Leche y mantequilla hay; compra huevos.",
+       "audio": {
+        "id": "ga1t1p18-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Brauchen wir Milch?"
+         ],
+         [
+          "F2",
+          "Nein, Milch und Butter haben wir. Ich kaufe Eier."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wie heißt der Mann?",
+       "o": [
+        "Kühn",
+        "Kuhn",
+        "Kunz"
+       ],
+       "c": 0,
+       "exp": "«Kühn, con ü».",
+       "audio": {
+        "id": "ga1t1p18-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Wie ist Ihr Name?"
+         ],
+         [
+          "M3",
+          "Kühn. Mit ü."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann kommt die Frau?",
+       "o": [
+        "um halb drei",
+        "um drei",
+        "um halb vier"
+       ],
+       "c": 2,
+       "exp": "«um halb vier».",
+       "audio": {
+        "id": "ga1t1p19-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Kommst du um drei?"
+         ],
+         [
+          "F1",
+          "Nein, später. Um halb vier."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was macht der Mann am Wochenende?",
+       "o": [
+        "🎣",
+        "⛺",
+        "🚣"
+       ],
+       "c": 0,
+       "exp": "Va a pescar.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p19-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Was machst du am Wochenende?"
+         ],
+         [
+          "M2",
+          "Ich gehe angeln. Am See."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie viel kostet die Jacke?",
+       "o": [
+        "49 Euro",
+        "59 Euro",
+        "94 Euro"
+       ],
+       "c": 1,
+       "exp": "«neunundfünfzig».",
+       "audio": {
+        "id": "ga1t1p19-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Was kostet die Jacke?"
+         ],
+         [
+          "M3",
+          "Neunundfünfzig Euro."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist die Katze?",
+       "o": [
+        "auf dem Sofa",
+        "unter dem Bett",
+        "im Garten"
+       ],
+       "c": 1,
+       "exp": "«unter dem Bett».",
+       "audio": {
+        "id": "ga1t1p19-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wo ist die Katze?"
+         ],
+         [
+          "F1",
+          "Unter dem Bett. Sie schläft."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht die Frau morgen?",
+       "o": [
+        "Sie fliegt nach Spanien.",
+        "Sie geht zur Arbeit.",
+        "Sie hat einen Kurs."
+       ],
+       "c": 0,
+       "exp": "Vuela a España.",
+       "audio": {
+        "id": "ga1t1p19-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Was machst du morgen?"
+         ],
+         [
+          "F2",
+          "Ich fliege nach Spanien."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wann ist der Laden offen?",
+       "o": [
+        "bis 18 Uhr",
+        "bis 19 Uhr",
+        "bis 20 Uhr"
+       ],
+       "c": 2,
+       "exp": "«bis zwanzig Uhr».",
+       "audio": {
+        "id": "ga1t1p19-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Bis wann ist der Laden offen?"
+         ],
+         [
+          "M3",
+          "Bis zwanzig Uhr."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t1-p20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was trinkt die Frau?",
+       "o": [
+        "Saft",
+        "Tee",
+        "Wasser"
+       ],
+       "c": 0,
+       "exp": "Zumo.",
+       "audio": {
+        "id": "ga1t1p20-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Möchtest du Wasser?"
+         ],
+         [
+          "F1",
+          "Nein, lieber einen Apfelsaft."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wo ist der Bahnhof?",
+       "o": [
+        "neben dem Hotel",
+        "gegenüber vom Park",
+        "hinter der Kirche"
+       ],
+       "c": 2,
+       "exp": "«hinter der Kirche».",
+       "audio": {
+        "id": "ga1t1p20-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Wo ist der Bahnhof?"
+         ],
+         [
+          "M2",
+          "Hinter der Kirche."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was kauft der Mann?",
+       "o": [
+        "👟",
+        "🧢",
+        "🧤"
+       ],
+       "c": 1,
+       "exp": "Una gorra.",
+       "img": true,
+       "audio": {
+        "id": "ga1t1p20-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Kaufst du Handschuhe?"
+         ],
+         [
+          "M3",
+          "Nein, eine Mütze. Mir ist kalt am Kopf."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann ist die Sprechstunde?",
+       "o": [
+        "Montag",
+        "Mittwoch",
+        "Freitag"
+       ],
+       "c": 1,
+       "exp": "«am Mittwoch».",
+       "audio": {
+        "id": "ga1t1p20-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Wann ist die Sprechstunde?"
+         ],
+         [
+          "F1",
+          "Am Mittwoch von zehn bis zwölf."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie viele Personen wohnen im Haus?",
+       "o": [
+        "drei",
+        "vier",
+        "fünf"
+       ],
+       "c": 2,
+       "exp": "«fünf».",
+       "audio": {
+        "id": "ga1t1p20-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Wie viele Leute wohnen hier?"
+         ],
+         [
+          "M2",
+          "Fünf: meine Eltern, meine Schwestern und ich."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was macht das Mädchen?",
+       "o": [
+        "Es malt.",
+        "Es singt.",
+        "Es schläft."
+       ],
+       "c": 0,
+       "exp": "«Sie malt».",
+       "audio": {
+        "id": "ga1t1p20-6",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Was macht Lina?"
+         ],
+         [
+          "F3",
+          "Sie malt ein Bild."
+         ]
+        ],
+        "titulo": "Text 6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p1",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 1",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Zug nach München fährt von Gleis 5.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sale de la vía 7.",
+       "audio": {
+        "id": "ga1t2p1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Achtung am Gleis 5: Der Zug nach München fährt heute von Gleis 7."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Im Kaufhaus gibt es heute Kaffee gratis.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Kaffee gratis».",
+       "audio": {
+        "id": "ga1t2p1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, besuchen Sie unser Café im dritten Stock. Heute gibt es den Kaffee gratis."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Konzert beginnt später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Empieza 15 minutos más tarde.",
+       "audio": {
+        "id": "ga1t2p1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Gäste, das Konzert beginnt heute fünfzehn Minuten später."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kinder sollen zur Information kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los padres de Tim deben ir a información.",
+       "audio": {
+        "id": "ga1t2p1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Der kleine Tim sucht seine Eltern. Die Eltern von Tim kommen bitte zur Information."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 2",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Bus fährt heute nicht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo cambia la parada.",
+       "audio": {
+        "id": "ga1t2p2-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Achtung: Die Linie 8 hält heute nicht am Markt, sondern in der Bahnhofstraße."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Im Supermarkt ist Käse heute billig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Queso a mitad de precio.",
+       "audio": {
+        "id": "ga1t2p2-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Heute im Angebot: Alle Käse aus Holland zum halben Preis."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Flug nach Paris hat Verspätung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sale puntual; solo cambia la puerta.",
+       "audio": {
+        "id": "ga1t2p2-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Flug nach Paris startet pünktlich. Bitte gehen Sie zu Gate C4."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Schwimmbad schließt in zehn Minuten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«in zehn Minuten».",
+       "audio": {
+        "id": "ga1t2p2-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Badegäste, unser Bad schließt in zehn Minuten. Bitte verlassen Sie jetzt das Wasser."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 3",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Bibliothek ist am Samstag offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Abre el sábado de 10 a 14 h.",
+       "audio": {
+        "id": "ga1t2p3-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Die Stadtbibliothek ist von Montag bis Samstag geöffnet. Samstags von zehn bis vierzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Zug kommt pünktlich in Köln an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Llega 10 minutos tarde.",
+       "audio": {
+        "id": "ga1t2p3-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wir erreichen Köln heute circa zehn Minuten später."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Gäste sollen ihr Gepäck mitnehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Bitte nehmen Sie Ihr Gepäck mit».",
+       "audio": {
+        "id": "ga1t2p3-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Wir sind am Ziel. Bitte nehmen Sie Ihr Gepäck mit. Auf Wiedersehen!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Restaurant im Hotel ist heute geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abre desde las 18 h.",
+       "audio": {
+        "id": "ga1t2p3-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Gäste, unser Restaurant ist heute ab achtzehn Uhr für Sie geöffnet."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 4",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Man kann heute im Zug essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El vagón restaurante está cerrado.",
+       "audio": {
+        "id": "ga1t2p4-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Liebe Fahrgäste, unser Bordrestaurant ist heute leider geschlossen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Im Kino gibt es heute einen Film für Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«ein Film für Kinder» a las 15 h.",
+       "audio": {
+        "id": "ga1t2p4-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Heute um fünfzehn Uhr zeigen wir einen Film für Kinder. Karten kosten vier Euro."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Markt ist heute auf dem Parkplatz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por obras está en el aparcamiento.",
+       "audio": {
+        "id": "ga1t2p4-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Wegen Bauarbeiten ist der Wochenmarkt heute auf dem Parkplatz am Rathaus."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Straßenbahn fährt alle fünf Minuten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cada diez minutos.",
+       "audio": {
+        "id": "ga1t2p4-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Die Straßenbahn Linie 2 fährt heute nur alle zehn Minuten."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 5",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Herr Klein soll zur Kasse 3 kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Herr Klein, bitte zur Kasse drei».",
+       "audio": {
+        "id": "ga1t2p5-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Herr Klein, bitte kommen Sie zur Kasse drei. Ihre Frau wartet dort."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Wetter wird morgen schön.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mañana lloverá.",
+       "audio": {
+        "id": "ga1t2p5-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Und jetzt das Wetter: Morgen regnet es im ganzen Land."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Museumsführung ist auf Englisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Es en alemán.",
+       "audio": {
+        "id": "ga1t2p5-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Die Führung beginnt in fünf Minuten am Eingang. Sie ist auf Deutsch."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Zug nach Hamburg hält nicht in Bremen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No para en Bremen.",
+       "audio": {
+        "id": "ga1t2p5-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Achtung: Der Zug nach Hamburg hält heute nicht in Bremen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 6",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Man soll im Bus vorne einsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«vorne einsteigen».",
+       "audio": {
+        "id": "ga1t2p6-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Fahrgäste, bitte steigen Sie nur vorne ein und zeigen Sie Ihre Fahrkarte."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Geschäft hat am Sonntag offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abre los sábados hasta las 18 h, domingo no.",
+       "audio": {
+        "id": "ga1t2p6-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Wir sind Montag bis Samstag für Sie da, samstags bis achtzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Spielzeugabteilung ist im zweiten Stock.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«im zweiten Stock».",
+       "audio": {
+        "id": "ga1t2p6-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Besuchen Sie unsere neue Spielzeugabteilung im zweiten Stock."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Flug nach Madrid ist heute ausgefallen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo tiene retraso.",
+       "audio": {
+        "id": "ga1t2p6-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Flug nach Madrid hat dreißig Minuten Verspätung."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 7",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Heute ist die Post länger offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta las 20 h.",
+       "audio": {
+        "id": "ga1t2p7-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Heute ist unsere Filiale bis zwanzig Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Zuschauer dürfen fotografieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido sacar fotos.",
+       "audio": {
+        "id": "ga1t2p7-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Bitte machen Sie während der Vorstellung keine Fotos."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die U-Bahn fährt heute bis zum Flughafen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hasta la estación central.",
+       "audio": {
+        "id": "ga1t2p7-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die U3 fährt heute nur bis zum Hauptbahnhof."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Im Hotel gibt es ab sieben Uhr Frühstück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«ab sieben Uhr».",
+       "audio": {
+        "id": "ga1t2p7-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Guten Morgen! Das Frühstück gibt es ab sieben Uhr im Restaurant."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 8",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Fahrgäste sollen in Fulda umsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El tren sigue hasta Frankfurt sin cambio.",
+       "audio": {
+        "id": "ga1t2p8-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Dieser Zug fährt ohne Halt bis Frankfurt. Es gibt keinen Halt in Fulda."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Brot kostet heute weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pan a 1 euro.",
+       "audio": {
+        "id": "ga1t2p8-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute alle Brote nur einen Euro!"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Fußballspiel beginnt um 15 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«um fünfzehn Uhr».",
+       "audio": {
+        "id": "ga1t2p8-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Spiel beginnt heute um fünfzehn Uhr. Die Türen sind ab vierzehn Uhr offen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kantine ist heute geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Abre hasta las 14 h.",
+       "audio": {
+        "id": "ga1t2p8-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Die Kantine ist heute nur bis vierzehn Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 9",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Schüler haben morgen frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Morgen ist kein Unterricht».",
+       "audio": {
+        "id": "ga1t2p9-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Schüler, morgen ist kein Unterricht. Die Lehrer haben eine Konferenz."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Taxi wartet vor dem Hotel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«vor dem Haupteingang».",
+       "audio": {
+        "id": "ga1t2p9-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Frau Berg, Ihr Taxi wartet vor dem Haupteingang."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man kann im Zug mit Karte bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo en efectivo.",
+       "audio": {
+        "id": "ga1t2p9-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Im Bistro können Sie heute nur bar bezahlen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Fähre fährt heute nicht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sale con retraso, pero sale.",
+       "audio": {
+        "id": "ga1t2p9-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Die Fähre nach Helgoland fährt heute eine Stunde später."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 10",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Im Möbelhaus gibt es ein Restaurant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Restaurante en la planta baja.",
+       "audio": {
+        "id": "ga1t2p10-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hunger? Besuchen Sie unser Restaurant im Erdgeschoss."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Zug hat Gleis 3.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Vía 4.",
+       "audio": {
+        "id": "ga1t2p10-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Regionalexpress nach Ulm fährt heute von Gleis 4."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Kinder bezahlen im Zoo nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pagan 5 euros.",
+       "audio": {
+        "id": "ga1t2p10-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Eintritt in den Zoo: Erwachsene zehn Euro, Kinder fünf Euro."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Stadtführung beginnt am Rathaus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«vor dem Rathaus».",
+       "audio": {
+        "id": "ga1t2p10-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Die Stadtführung beginnt um elf Uhr vor dem Rathaus."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 11",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Bus nach Tegel kommt später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«zehn Minuten später».",
+       "audio": {
+        "id": "ga1t2p11-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Achtung: Der Bus nach Tegel kommt heute zehn Minuten später."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Theater sucht Schauspieler.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Busca ayuda para la venta de entradas.",
+       "audio": {
+        "id": "ga1t2p11-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Das Stadttheater sucht Mitarbeiter für die Kasse."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Heute regnet es.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hace sol y calor.",
+       "audio": {
+        "id": "ga1t2p11-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Das Wetter heute: Sonne und 25 Grad."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kunden sollen eine Tasche mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Las bolsas se compran en caja por 20 céntimos.",
+       "audio": {
+        "id": "ga1t2p11-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kunden, Tüten bekommen Sie an der Kasse für zwanzig Cent."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 12",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Supermarkt schließt heute früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 16 h.",
+       "audio": {
+        "id": "ga1t2p12-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute ist Heiligabend. Wir schließen um sechzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Fahrgäste sollen sitzen bleiben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Bleiben Sie bitte sitzen».",
+       "audio": {
+        "id": "ga1t2p12-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wir halten kurz. Bleiben Sie bitte sitzen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Im Kino läuft heute ein Film aus Spanien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "De Francia.",
+       "audio": {
+        "id": "ga1t2p12-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Heute Abend zeigen wir einen Film aus Frankreich."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Freibad ist heute voll.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está abierto normalmente.",
+       "audio": {
+        "id": "ga1t2p12-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Das Freibad ist heute bis zwanzig Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 13",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Zug fährt heute bis Basel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Termina en Friburgo.",
+       "audio": {
+        "id": "ga1t2p13-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Dieser Zug endet heute in Freiburg."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Teilnehmer sollen in Raum 5 gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Raum fünf».",
+       "audio": {
+        "id": "ga1t2p13-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Der Kurs ist heute nicht in Raum drei, sondern in Raum fünf."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Es gibt heute keine Zeitung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay periódico gratis.",
+       "audio": {
+        "id": "ga1t2p13-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Für unsere Fahrgäste: Heute gibt es eine Zeitung gratis."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Parkhaus ist voll.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«keine freien Plätze».",
+       "audio": {
+        "id": "ga1t2p13-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Das Parkhaus hat keine freien Plätze mehr."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 14",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Das Restaurant hat heute Fisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pescado del día.",
+       "audio": {
+        "id": "ga1t2p14-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Heute empfehlen wir frischen Fisch mit Kartoffeln."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Bus fährt bis 23 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hasta las 24 h.",
+       "audio": {
+        "id": "ga1t2p14-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Heute fährt der Bus bis vierundzwanzig Uhr."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Gäste sollen die Fenster zumachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la tormenta.",
+       "audio": {
+        "id": "ga1t2p14-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Gäste, es kommt ein Sturm. Bitte schließen Sie die Fenster."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Im Zug gibt es WLAN.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«kostenloses WLAN».",
+       "audio": {
+        "id": "ga1t2p14-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "In diesem Zug gibt es kostenloses WLAN."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 15",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Kinder treffen sich am Bus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«am Bus».",
+       "audio": {
+        "id": "ga1t2p15-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kinder, wir treffen uns um vierzehn Uhr wieder am Bus."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Laden hat neue Öffnungszeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desde el lunes, de 9 a 19.",
+       "audio": {
+        "id": "ga1t2p15-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Ab Montag sind wir von neun bis neunzehn Uhr für Sie da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Flug nach London ist pünktlich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lleva retraso.",
+       "audio": {
+        "id": "ga1t2p15-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Flug nach London hat eine Stunde Verspätung."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Museum ist morgen kostenlos.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hoy, no mañana.",
+       "audio": {
+        "id": "ga1t2p15-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Heute ist der Eintritt im Museum frei."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 16",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Man kann heute im Bus keine Tickets kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo en la máquina.",
+       "audio": {
+        "id": "ga1t2p16-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Fahrkarten gibt es heute nur am Automaten."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Arzt ist heute nicht da.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Dr. Weber ist heute nicht in der Praxis».",
+       "audio": {
+        "id": "ga1t2p16-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Doktor Weber ist heute nicht in der Praxis. Doktor Lang ist für Sie da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Zug nach Berlin fährt um 10.15 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 10:50.",
+       "audio": {
+        "id": "ga1t2p16-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Zug nach Berlin fährt um zehn Uhr fünfzig."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Badegäste sollen aus dem Wasser kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la tormenta.",
+       "audio": {
+        "id": "ga1t2p16-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Achtung, ein Gewitter kommt. Bitte kommen Sie aus dem Wasser."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 17",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Apotheke hat heute Notdienst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Notdienst».",
+       "audio": {
+        "id": "ga1t2p17-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Unsere Apotheke hat heute Nacht Notdienst."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Konzert ist ausverkauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Quedan entradas.",
+       "audio": {
+        "id": "ga1t2p17-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Für das Konzert heute Abend gibt es noch Karten an der Kasse."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Zug hat einen Wagen für Fahrräder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el vagón 1.",
+       "audio": {
+        "id": "ga1t2p17-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Fahrräder bitte nur in Wagen eins."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Straße ist morgen gesperrt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hoy.",
+       "audio": {
+        "id": "ga1t2p17-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Die Hauptstraße ist heute wegen eines Festes gesperrt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 18",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Kunden bekommen heute ein Geschenk.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un regalo a partir de 20 euros.",
+       "audio": {
+        "id": "ga1t2p18-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Heute bekommen alle Kunden ab zwanzig Euro ein kleines Geschenk."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Busfahrt dauert eine Stunde.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos horas.",
+       "audio": {
+        "id": "ga1t2p18-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Die Fahrt nach Prag dauert circa zwei Stunden."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Gäste können im Garten essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«im Garten».",
+       "audio": {
+        "id": "ga1t2p18-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Bei schönem Wetter servieren wir das Essen im Garten."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Kurs ist heute zu Ende.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Termina la semana que viene.",
+       "audio": {
+        "id": "ga1t2p18-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Der Kurs endet nächste Woche am Freitag."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 19",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Die Leute sollen nicht rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Rauchen verboten».",
+       "audio": {
+        "id": "ga1t2p19-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Rauchen ist auf dem ganzen Bahnhof verboten."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Kaufhaus schließt um 18 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 20 h.",
+       "audio": {
+        "id": "ga1t2p19-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Unser Kaufhaus ist heute bis zwanzig Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Im Zug gibt es freie Plätze in Wagen 9.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«in Wagen neun».",
+       "audio": {
+        "id": "ga1t2p19-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Freie Sitzplätze finden Sie in Wagen neun."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Kinderprogramm beginnt am Vormittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A las 15 h.",
+       "audio": {
+        "id": "ga1t2p19-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Das Kinderprogramm beginnt um fünfzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t2-p20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 2 · Übung 20",
+   "minutos": 5,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sind die Aussagen Richtig oder Falsch? Sie hören jeden Text einmal.",
+     "items": [
+      {
+       "p": "Der Zug nach Wien fährt heute nicht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«fällt aus».",
+       "audio": {
+        "id": "ga1t2p20-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Der Zug nach Wien fällt heute aus. Bitte nehmen Sie den Bus."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Man kann im Kino Popcorn kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Popcorn und Getränke».",
+       "audio": {
+        "id": "ga1t2p20-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Popcorn und Getränke gibt es am Eingang."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Sportkurs ist heute draußen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por la lluvia, en el gimnasio.",
+       "audio": {
+        "id": "ga1t2p20-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Wegen Regen ist der Kurs heute in der Halle."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Mittagessen kostet heute 5 Euro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "6 euros.",
+       "audio": {
+        "id": "ga1t2p20-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F3",
+          "Das Mittagessen kostet heute sechs Euro."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p1",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 1",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann ist das Treffen?",
+       "o": [
+        "um 10 Uhr",
+        "um 11 Uhr",
+        "um 12 Uhr"
+       ],
+       "c": 1,
+       "exp": "Pasa de las 10 a las 11.",
+       "audio": {
+        "id": "ga1t3p1-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Sara, hier ist Ben. Unser Treffen ist nicht um zehn, sondern um elf Uhr. Bis morgen!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Frau Kunz mitbringen?",
+       "o": [
+        "den Pass",
+        "ein Foto",
+        "Geld"
+       ],
+       "c": 0,
+       "exp": "«Bringen Sie bitte Ihren Pass mit».",
+       "audio": {
+        "id": "ga1t3p1-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Frau Kunz, hier ist das Bürgeramt. Ihr Termin ist am Montag um neun. Bringen Sie bitte Ihren Pass mit."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was kauft Tom?",
+       "o": [
+        "🍞",
+        "🧈",
+        "🍯"
+       ],
+       "c": 2,
+       "exp": "Pan y mantequilla hay; miel.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p1-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Tom, ich bin's. Brot und Butter haben wir. Kauf bitte nur Honig. Danke!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist die Party?",
+       "o": [
+        "bei Lena",
+        "bei Max",
+        "im Club"
+       ],
+       "c": 1,
+       "exp": "«bei Max».",
+       "audio": {
+        "id": "ga1t3p1-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hi Anna, die Party ist nicht bei Lena, sondern bei Max. Ab acht Uhr."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Welche Telefonnummer hat die Werkstatt?",
+       "o": [
+        "7 3 5 2 0",
+        "7 5 3 2 0",
+        "3 7 5 2 0"
+       ],
+       "c": 0,
+       "exp": "«sieben drei fünf zwei null».",
+       "audio": {
+        "id": "ga1t3p1-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hier ist die Autowerkstatt Kern. Ihr Auto ist fertig. Rufen Sie uns an: sieben drei fünf zwei null."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 2",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann kommt Oma?",
+       "o": [
+        "am Samstag",
+        "am Sonntag",
+        "am Montag"
+       ],
+       "c": 0,
+       "exp": "«am Samstag».",
+       "audio": {
+        "id": "ga1t3p2-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, hier ist Oma. Ich komme am Samstag mit dem Zug. Holt ihr mich ab?"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was ist das Problem?",
+       "o": [
+        "Der Zug ist zu spät.",
+        "Das Auto ist kaputt.",
+        "Peter ist krank."
+       ],
+       "c": 1,
+       "exp": "El coche no arranca.",
+       "audio": {
+        "id": "ga1t3p2-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Jana, hier ist Peter. Mein Auto ist kaputt. Ich komme mit dem Bus und bin später da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wohin gehen sie am Abend?",
+       "o": [
+        "🍽️",
+        "🎬",
+        "🎭"
+       ],
+       "c": 2,
+       "exp": "Al teatro.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p2-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Max, ich habe Karten für das Theater heute Abend. Kommst du?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann soll Frau Lenz kommen?",
+       "o": [
+        "um 14 Uhr",
+        "um 15 Uhr",
+        "um 16 Uhr"
+       ],
+       "c": 2,
+       "exp": "«um sechzehn Uhr».",
+       "audio": {
+        "id": "ga1t3p2-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Praxis Doktor Roth. Frau Lenz, wir müssen Ihren Termin ändern. Kommen Sie bitte um sechzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was soll Kai mitbringen?",
+       "o": [
+        "Salat",
+        "Getränke",
+        "Kuchen"
+       ],
+       "c": 1,
+       "exp": "Bebidas.",
+       "audio": {
+        "id": "ga1t3p2-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo Kai, wir grillen am Samstag. Kannst du die Getränke mitbringen? Fleisch und Salat haben wir."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 3",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wo wartet Sabine?",
+       "o": [
+        "am Eingang",
+        "an der Kasse",
+        "im Café"
+       ],
+       "c": 2,
+       "exp": "«im Café».",
+       "audio": {
+        "id": "ga1t3p3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Ute, ich bin schon da. Ich warte im Café neben dem Eingang."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist der Kurs?",
+       "o": [
+        "am Dienstag",
+        "am Mittwoch",
+        "am Donnerstag"
+       ],
+       "c": 0,
+       "exp": "Se cambia al martes.",
+       "audio": {
+        "id": "ga1t3p3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, hier ist Herr Kurz von der Volkshochschule. Der Kurs ist diese Woche am Dienstag, nicht am Donnerstag."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was hat Jonas vergessen?",
+       "o": [
+        "🔑",
+        "👓",
+        "📱"
+       ],
+       "c": 0,
+       "exp": "Las llaves.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Mama, ich habe meinen Schlüssel vergessen! Bist du bald zu Hause?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viel kostet die Reparatur?",
+       "o": [
+        "80 Euro",
+        "90 Euro",
+        "180 Euro"
+       ],
+       "c": 1,
+       "exp": "«neunzig».",
+       "audio": {
+        "id": "ga1t3p3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hier ist Elektro Busch. Die Reparatur von Ihrer Waschmaschine kostet neunzig Euro."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo treffen sich die Kollegen?",
+       "o": [
+        "im Büro",
+        "im Restaurant",
+        "am Bahnhof"
+       ],
+       "c": 1,
+       "exp": "«im Restaurant Adler».",
+       "audio": {
+        "id": "ga1t3p3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo zusammen, wir treffen uns heute um zwölf im Restaurant Adler."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 4",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was möchte Frau Hahn?",
+       "o": [
+        "einen Termin",
+        "eine Wohnung",
+        "ein Taxi"
+       ],
+       "c": 0,
+       "exp": "Quiere cita.",
+       "audio": {
+        "id": "ga1t3p4-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Guten Tag, hier ist Frau Hahn. Ich möchte einen Termin für nächste Woche. Bitte rufen Sie mich zurück."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann fährt der Zug?",
+       "o": [
+        "um 7.15 Uhr",
+        "um 7.45 Uhr",
+        "um 8.15 Uhr"
+       ],
+       "c": 1,
+       "exp": "«Viertel vor acht».",
+       "audio": {
+        "id": "ga1t3p4-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Mia, unser Zug fährt morgen um Viertel vor acht. Sei bitte pünktlich!"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was bringt Paul mit?",
+       "o": [
+        "🍕",
+        "🍰",
+        "🍷"
+       ],
+       "c": 1,
+       "exp": "Una tarta.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p4-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Lisa, ich bringe zur Party einen Kuchen mit. Bis später!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist das Paket?",
+       "o": [
+        "bei der Post",
+        "beim Nachbarn",
+        "vor der Tür"
+       ],
+       "c": 1,
+       "exp": "«bei Ihrem Nachbarn».",
+       "audio": {
+        "id": "ga1t3p4-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, hier ist der Paketdienst. Ihr Paket ist bei Ihrem Nachbarn, Herrn Busch."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann ist der Laden morgen offen?",
+       "o": [
+        "ab 8 Uhr",
+        "ab 9 Uhr",
+        "ab 10 Uhr"
+       ],
+       "c": 2,
+       "exp": "«ab zehn».",
+       "audio": {
+        "id": "ga1t3p4-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hier ist das Sportgeschäft Lauf. Morgen öffnen wir erst um zehn Uhr."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 5",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was ist mit Lena?",
+       "o": [
+        "Sie ist krank.",
+        "Sie hat keine Zeit.",
+        "Sie ist im Urlaub."
+       ],
+       "c": 0,
+       "exp": "Está enferma.",
+       "audio": {
+        "id": "ga1t3p5-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Tim, hier ist Lena. Ich bin krank und kann heute nicht kommen. Tut mir leid!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist die Besprechung?",
+       "o": [
+        "am Montag",
+        "am Dienstag",
+        "am Freitag"
+       ],
+       "c": 2,
+       "exp": "«am Freitag».",
+       "audio": {
+        "id": "ga1t3p5-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Frau Weiß, die Besprechung ist am Freitag um zehn. Bis dann!"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was soll Anna kaufen?",
+       "o": [
+        "🥛",
+        "🥚",
+        "🍅"
+       ],
+       "c": 2,
+       "exp": "Tomates.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p5-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Anna, bitte kauf noch Tomaten. Danke!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie ist die Nummer?",
+       "o": [
+        "0 1 7 2 8 8 4",
+        "0 1 7 2 4 8 8",
+        "0 1 2 7 8 8 4"
+       ],
+       "c": 0,
+       "exp": "«null eins sieben zwei acht acht vier».",
+       "audio": {
+        "id": "ga1t3p5-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, hier ist Rita. Meine neue Nummer ist null eins sieben zwei acht acht vier."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist der Schlüssel?",
+       "o": [
+        "unter der Matte",
+        "bei Frau Ott",
+        "im Auto"
+       ],
+       "c": 1,
+       "exp": "«bei Frau Ott».",
+       "audio": {
+        "id": "ga1t3p5-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo Markus, ich bin nicht zu Hause. Der Schlüssel ist bei Frau Ott im ersten Stock."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 6",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wohin fährt Jan?",
+       "o": [
+        "nach Köln",
+        "nach Bonn",
+        "nach Bremen"
+       ],
+       "c": 2,
+       "exp": "«nach Bremen».",
+       "audio": {
+        "id": "ga1t3p6-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Mama, ich fahre am Wochenende nach Bremen zu Kai."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist das Essen fertig?",
+       "o": [
+        "um 6 Uhr",
+        "um 7 Uhr",
+        "um 8 Uhr"
+       ],
+       "c": 1,
+       "exp": "«um sieben».",
+       "audio": {
+        "id": "ga1t3p6-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Schatz, das Essen ist um sieben fertig. Komm bitte pünktlich."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was macht Eva am Samstag?",
+       "o": [
+        "🏊",
+        "🛍️",
+        "🧗"
+       ],
+       "c": 1,
+       "exp": "Va de compras.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p6-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Mia, am Samstag gehe ich in die Stadt einkaufen. Kommst du mit?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was soll Herr Sommer machen?",
+       "o": [
+        "eine E-Mail schreiben",
+        "zurückrufen",
+        "vorbeikommen"
+       ],
+       "c": 2,
+       "exp": "Pasarse por la oficina.",
+       "audio": {
+        "id": "ga1t3p6-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Herr Sommer, hier ist die Bank. Bitte kommen Sie morgen in unsere Filiale."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann beginnt der Film?",
+       "o": [
+        "um 20 Uhr",
+        "um 20.30 Uhr",
+        "um 21 Uhr"
+       ],
+       "c": 0,
+       "exp": "«um acht».",
+       "audio": {
+        "id": "ga1t3p6-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hi Lea, der Film beginnt um acht. Wir treffen uns um Viertel vor acht."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 7",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was braucht Herr Lang?",
+       "o": [
+        "ein Formular",
+        "ein Foto",
+        "den Pass"
+       ],
+       "c": 1,
+       "exp": "Una foto.",
+       "audio": {
+        "id": "ga1t3p7-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Herr Lang, hier ist das Bürgeramt. Wir brauchen noch ein Foto von Ihnen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann kommt der Techniker?",
+       "o": [
+        "morgen früh",
+        "morgen Mittag",
+        "morgen Abend"
+       ],
+       "c": 0,
+       "exp": "«morgen früh um acht».",
+       "audio": {
+        "id": "ga1t3p7-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hier ist Firma Wärme. Unser Techniker kommt morgen früh um acht."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was möchte Ute trinken?",
+       "o": [
+        "🍵",
+        "🧃",
+        "☕"
+       ],
+       "c": 2,
+       "exp": "Café.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p7-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, ich bin's, Ute. Ich komme gleich. Mach mir bitte einen Kaffee!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist das Treffen?",
+       "o": [
+        "im Park",
+        "am See",
+        "im Hof"
+       ],
+       "c": 1,
+       "exp": "«am See».",
+       "audio": {
+        "id": "ga1t3p7-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Leute, wir treffen uns heute am See. Bringt Badesachen mit!"
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann hat Karin Zeit?",
+       "o": [
+        "am Montag",
+        "am Mittwoch",
+        "am Freitag"
+       ],
+       "c": 1,
+       "exp": "«am Mittwoch».",
+       "audio": {
+        "id": "ga1t3p7-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo Ben, am Montag kann ich nicht, aber am Mittwoch habe ich Zeit."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 8",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was ist kaputt?",
+       "o": [
+        "das Fenster",
+        "die Tür",
+        "die Dusche"
+       ],
+       "c": 2,
+       "exp": "«die Dusche».",
+       "audio": {
+        "id": "ga1t3p8-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Herr Ott, hier ist Frau Sander. Die Dusche in meiner Wohnung ist kaputt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist der Geburtstag?",
+       "o": [
+        "am 4. Juli",
+        "am 14. Juli",
+        "am 24. Juli"
+       ],
+       "c": 0,
+       "exp": "«am vierten Juli».",
+       "audio": {
+        "id": "ga1t3p8-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Tante Eva, mein Geburtstag ist am vierten Juli. Kommst du?"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was macht Tim heute?",
+       "o": [
+        "🏃",
+        "📺",
+        "🎮"
+       ],
+       "c": 2,
+       "exp": "Juega a videojuegos con Ali.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p8-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Mama, ich bin bei Ali. Wir spielen Computerspiele. Ich komme um sechs."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie viele Karten hat Moritz?",
+       "o": [
+        "zwei",
+        "drei",
+        "vier"
+       ],
+       "c": 1,
+       "exp": "«drei».",
+       "audio": {
+        "id": "ga1t3p8-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hallo, ich habe drei Karten für das Fußballspiel. Wer kommt mit?"
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist die Brille?",
+       "o": [
+        "im Auto",
+        "im Büro",
+        "im Restaurant"
+       ],
+       "c": 2,
+       "exp": "Se la dejó en el restaurante.",
+       "audio": {
+        "id": "ga1t3p8-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, hier ist das Restaurant Linde. Sie haben Ihre Brille bei uns vergessen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 9",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann kommt das Taxi?",
+       "o": [
+        "in 5 Minuten",
+        "in 10 Minuten",
+        "in 20 Minuten"
+       ],
+       "c": 0,
+       "exp": "«in fünf Minuten».",
+       "audio": {
+        "id": "ga1t3p9-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hier ist Taxi Blitz. Ihr Taxi ist in fünf Minuten da."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Sophie mitbringen?",
+       "o": [
+        "ein Handtuch",
+        "einen Schirm",
+        "Sonnencreme"
+       ],
+       "c": 1,
+       "exp": "Va a llover.",
+       "audio": {
+        "id": "ga1t3p9-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Sophie, morgen regnet es. Bring einen Schirm mit!"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wohin fährt Familie Klein?",
+       "o": [
+        "🏖️",
+        "🏔️",
+        "🏕️"
+       ],
+       "c": 2,
+       "exp": "Van de camping.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p9-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Opa, wir fahren am Freitag zum Campingplatz am See."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann ist die Praxis zu?",
+       "o": [
+        "am Montag",
+        "am Mittwoch",
+        "am Freitag"
+       ],
+       "c": 1,
+       "exp": "«mittwochs».",
+       "audio": {
+        "id": "ga1t3p9-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Praxis Doktor Fink. Mittwochs ist die Praxis geschlossen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie viel kostet das Zimmer?",
+       "o": [
+        "50 Euro",
+        "55 Euro",
+        "65 Euro"
+       ],
+       "c": 1,
+       "exp": "«fünfundfünfzig».",
+       "audio": {
+        "id": "ga1t3p9-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hotel Krone. Ein Einzelzimmer kostet fünfundfünfzig Euro pro Nacht."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 10",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann ist der Elternabend?",
+       "o": [
+        "am Dienstag",
+        "am Mittwoch",
+        "am Donnerstag"
+       ],
+       "c": 2,
+       "exp": "«am Donnerstag».",
+       "audio": {
+        "id": "ga1t3p10-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Eltern, der Elternabend ist am Donnerstag um neunzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was hat Leon?",
+       "o": [
+        "Fieber",
+        "Husten",
+        "Bauchschmerzen"
+       ],
+       "c": 0,
+       "exp": "Fiebre.",
+       "audio": {
+        "id": "ga1t3p10-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Frau Brandt, Leon hat Fieber und bleibt heute zu Hause."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was soll Nina kaufen?",
+       "o": [
+        "🍌",
+        "🍎",
+        "🍋"
+       ],
+       "c": 2,
+       "exp": "Limones.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p10-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Nina, kauf bitte zwei Zitronen. Ich mache Tee."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo treffen sie sich?",
+       "o": [
+        "vor der Schule",
+        "vor dem Kino",
+        "vor der Bank"
+       ],
+       "c": 1,
+       "exp": "«vor dem Kino».",
+       "audio": {
+        "id": "ga1t3p10-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Jule, wir treffen uns um acht vor dem Kino."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann kommt Herr Roth zurück?",
+       "o": [
+        "am Montag",
+        "am Dienstag",
+        "am Mittwoch"
+       ],
+       "c": 0,
+       "exp": "«am Montag».",
+       "audio": {
+        "id": "ga1t3p10-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hier ist die Mailbox von Herrn Roth. Ich bin bis Montag im Urlaub."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 11",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was ist das Problem?",
+       "o": [
+        "Der Bus kommt nicht.",
+        "Das Handy ist kaputt.",
+        "Die Straße ist gesperrt."
+       ],
+       "c": 0,
+       "exp": "El autobús no llega.",
+       "audio": {
+        "id": "ga1t3p11-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Jan, der Bus kommt nicht. Ich komme zu spät."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist die Party?",
+       "o": [
+        "am Freitag",
+        "am Samstag",
+        "am Sonntag"
+       ],
+       "c": 2,
+       "exp": "«am Sonntag».",
+       "audio": {
+        "id": "ga1t3p11-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hi, meine Party ist nicht am Samstag, sondern am Sonntag."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was bringt Mia mit?",
+       "o": [
+        "🎂",
+        "🍾",
+        "🎁"
+       ],
+       "c": 0,
+       "exp": "La tarta.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p11-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, ich bringe die Torte mit!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie heißt das Restaurant?",
+       "o": [
+        "Krone",
+        "Sonne",
+        "Linde"
+       ],
+       "c": 1,
+       "exp": "«Sonne».",
+       "audio": {
+        "id": "ga1t3p11-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Petra, wir essen heute im Restaurant Sonne. Um sieben."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist Herr Bauer?",
+       "o": [
+        "in Berlin",
+        "in Hamburg",
+        "in München"
+       ],
+       "c": 2,
+       "exp": "«in München».",
+       "audio": {
+        "id": "ga1t3p11-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Herr Bauer ist heute in München. Rufen Sie morgen wieder an."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 12",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann ist das Fußballtraining?",
+       "o": [
+        "um 16 Uhr",
+        "um 17 Uhr",
+        "um 18 Uhr"
+       ],
+       "c": 1,
+       "exp": "«um siebzehn Uhr».",
+       "audio": {
+        "id": "ga1t3p12-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, das Training ist heute um siebzehn Uhr."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Lisa machen?",
+       "o": [
+        "die Blumen gießen",
+        "den Hund füttern",
+        "die Post holen"
+       ],
+       "c": 0,
+       "exp": "Regar las plantas.",
+       "audio": {
+        "id": "ga1t3p12-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Lisa, kannst du bitte meine Blumen gießen? Ich bin bis Freitag weg."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was isst Paul gern?",
+       "o": [
+        "🍝",
+        "🍔",
+        "🍣"
+       ],
+       "c": 0,
+       "exp": "Pasta.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p12-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo, Paul kommt heute zum Essen. Er isst gern Nudeln."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist die neue Praxis?",
+       "o": [
+        "in der Hauptstraße",
+        "in der Bahnhofstraße",
+        "in der Schulstraße"
+       ],
+       "c": 2,
+       "exp": "«Schulstraße».",
+       "audio": {
+        "id": "ga1t3p12-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Unsere Praxis ist jetzt in der Schulstraße zehn."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann kann Eva kommen?",
+       "o": [
+        "um 2 Uhr",
+        "um 3 Uhr",
+        "um 4 Uhr"
+       ],
+       "c": 2,
+       "exp": "«um vier».",
+       "audio": {
+        "id": "ga1t3p12-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo, ich kann leider erst um vier Uhr kommen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 13",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was möchte Frau Yilmaz?",
+       "o": [
+        "ein Zimmer",
+        "einen Tisch",
+        "eine Karte"
+       ],
+       "c": 1,
+       "exp": "Reservar mesa.",
+       "audio": {
+        "id": "ga1t3p13-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Guten Tag, hier ist Frau Yilmaz. Ich möchte für Samstag einen Tisch für vier Personen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann fährt der Bus?",
+       "o": [
+        "um 6.30 Uhr",
+        "um 7.30 Uhr",
+        "um 8.30 Uhr"
+       ],
+       "c": 0,
+       "exp": "«halb sieben».",
+       "audio": {
+        "id": "ga1t3p13-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Ben, der Schulbus fährt morgen schon um halb sieben."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Welches Tier hat Lena?",
+       "o": [
+        "🐹",
+        "🐰",
+        "🐢"
+       ],
+       "c": 1,
+       "exp": "Un conejo.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p13-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Oma, ich habe ein Kaninchen! Es heißt Hoppel."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was kostet der Kurs?",
+       "o": [
+        "40 Euro",
+        "60 Euro",
+        "80 Euro"
+       ],
+       "c": 2,
+       "exp": "«achtzig».",
+       "audio": {
+        "id": "ga1t3p13-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Der Yogakurs kostet achtzig Euro für zehn Termine."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist Jonas?",
+       "o": [
+        "beim Sport",
+        "in der Schule",
+        "bei einem Freund"
+       ],
+       "c": 0,
+       "exp": "«beim Fußball».",
+       "audio": {
+        "id": "ga1t3p13-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo, Jonas ist noch beim Fußball. Er ruft später an."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 14",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann ist die Hochzeit?",
+       "o": [
+        "im Mai",
+        "im Juni",
+        "im Juli"
+       ],
+       "c": 1,
+       "exp": "«im Juni».",
+       "audio": {
+        "id": "ga1t3p14-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, wir heiraten im Juni! Die Einladung kommt bald."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was ist mit dem Zug?",
+       "o": [
+        "Er ist voll.",
+        "Er hat Verspätung.",
+        "Er fällt aus."
+       ],
+       "c": 1,
+       "exp": "Retraso.",
+       "audio": {
+        "id": "ga1t3p14-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Schatz, mein Zug hat Verspätung. Ich komme um neun."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was soll Ali kaufen?",
+       "o": [
+        "🧀",
+        "🥖",
+        "🥓"
+       ],
+       "c": 1,
+       "exp": "Una barra de pan.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p14-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Ali, bring bitte ein Baguette mit. Danke!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Welche Zimmernummer?",
+       "o": [
+        "204",
+        "240",
+        "402"
+       ],
+       "c": 0,
+       "exp": "«zweihundertvier».",
+       "audio": {
+        "id": "ga1t3p14-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Ihre Besprechung ist in Zimmer zweihundertvier."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann ist die Bibliothek offen?",
+       "o": [
+        "bis 17 Uhr",
+        "bis 18 Uhr",
+        "bis 19 Uhr"
+       ],
+       "c": 2,
+       "exp": "«bis neunzehn Uhr».",
+       "audio": {
+        "id": "ga1t3p14-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Die Bibliothek ist heute bis neunzehn Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 15",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was soll Frau Busch machen?",
+       "o": [
+        "Geld bringen",
+        "ein Formular ausfüllen",
+        "anrufen"
+       ],
+       "c": 1,
+       "exp": "Rellenar un formulario.",
+       "audio": {
+        "id": "ga1t3p15-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Frau Busch, bitte füllen Sie noch ein Formular aus. Sie bekommen es per Post."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wo ist Mama?",
+       "o": [
+        "beim Arzt",
+        "im Supermarkt",
+        "im Büro"
+       ],
+       "c": 0,
+       "exp": "Está en el médico.",
+       "audio": {
+        "id": "ga1t3p15-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Kinder, ich bin noch beim Arzt. Ich komme um drei."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was bringt Opa mit?",
+       "o": [
+        "🍫",
+        "🍪",
+        "🍬"
+       ],
+       "c": 1,
+       "exp": "Galletas.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p15-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo, ich komme morgen und bringe Kekse mit!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann beginnt die Schule?",
+       "o": [
+        "um 7.45 Uhr",
+        "um 8 Uhr",
+        "um 8.15 Uhr"
+       ],
+       "c": 0,
+       "exp": "«Viertel vor acht».",
+       "audio": {
+        "id": "ga1t3p15-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Ab Montag beginnt die Schule um Viertel vor acht."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wohin fährt Tom am Wochenende?",
+       "o": [
+        "an die Nordsee",
+        "in die Alpen",
+        "nach Berlin"
+       ],
+       "c": 0,
+       "exp": "«an die Nordsee».",
+       "audio": {
+        "id": "ga1t3p15-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hallo Anna, ich fahre am Wochenende an die Nordsee."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 16",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wie viele Personen kommen?",
+       "o": [
+        "sechs",
+        "sieben",
+        "acht"
+       ],
+       "c": 2,
+       "exp": "«acht».",
+       "audio": {
+        "id": "ga1t3p16-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, wir kommen am Samstag mit acht Personen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was hat Herr Graf verloren?",
+       "o": [
+        "seine Tasche",
+        "sein Handy",
+        "seinen Ausweis"
+       ],
+       "c": 2,
+       "exp": "El carné.",
+       "audio": {
+        "id": "ga1t3p16-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hier ist Herr Graf. Ich habe meinen Ausweis verloren. Haben Sie ihn gefunden?"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was macht Lea heute Abend?",
+       "o": [
+        "📚",
+        "🏋️",
+        "🎤"
+       ],
+       "c": 2,
+       "exp": "Canta en el coro.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p16-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, heute Abend singe ich im Chor. Ich bin um zehn zu Hause."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wann kommt die Lieferung?",
+       "o": [
+        "heute",
+        "morgen",
+        "übermorgen"
+       ],
+       "c": 1,
+       "exp": "«morgen».",
+       "audio": {
+        "id": "ga1t3p16-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Ihre Möbel kommen morgen zwischen acht und zwölf."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo ist die Feier?",
+       "o": [
+        "im Garten",
+        "im Restaurant",
+        "im Büro"
+       ],
+       "c": 0,
+       "exp": "«im Garten».",
+       "audio": {
+        "id": "ga1t3p16-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Die Feier ist im Garten bei uns. Ab vier Uhr."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 17",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Wann ist der Arzttermin?",
+       "o": [
+        "um 8.30 Uhr",
+        "um 9.30 Uhr",
+        "um 10.30 Uhr"
+       ],
+       "c": 1,
+       "exp": "«halb zehn».",
+       "audio": {
+        "id": "ga1t3p17-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Praxis Doktor Kohl. Ihr Termin ist morgen um halb zehn."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Max machen?",
+       "o": [
+        "den Müll rausbringen",
+        "einkaufen",
+        "aufräumen"
+       ],
+       "c": 0,
+       "exp": "Sacar la basura.",
+       "audio": {
+        "id": "ga1t3p17-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Max, bring bitte den Müll raus. Danke!"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was macht Paul am Sonntag?",
+       "o": [
+        "🚴",
+        "🏊",
+        "⛷️"
+       ],
+       "c": 0,
+       "exp": "Bici.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p17-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, am Sonntag mache ich eine Fahrradtour. Kommst du mit?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist der Kurs heute?",
+       "o": [
+        "in Raum 1",
+        "in Raum 7",
+        "in Raum 11"
+       ],
+       "c": 2,
+       "exp": "«Raum elf».",
+       "audio": {
+        "id": "ga1t3p17-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Der Kurs ist heute in Raum elf."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann ist das Geschäft geschlossen?",
+       "o": [
+        "am Montag",
+        "am Samstag",
+        "am Sonntag"
+       ],
+       "c": 0,
+       "exp": "«montags».",
+       "audio": {
+        "id": "ga1t3p17-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Montags ist unser Geschäft geschlossen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was möchte Herr Lux?",
+       "o": [
+        "ein Auto mieten",
+        "ein Fahrrad kaufen",
+        "ein Taxi bestellen"
+       ],
+       "c": 0,
+       "exp": "Alquilar coche.",
+       "audio": {
+        "id": "ga1t3p18-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Guten Tag, hier ist Lux. Ich möchte ein Auto für Samstag mieten."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist das Konzert?",
+       "o": [
+        "am 2. Mai",
+        "am 12. Mai",
+        "am 20. Mai"
+       ],
+       "c": 2,
+       "exp": "«am zwanzigsten».",
+       "audio": {
+        "id": "ga1t3p18-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Das Konzert ist am zwanzigsten Mai."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was trinkt Oma gern?",
+       "o": [
+        "🍵",
+        "☕",
+        "🥛"
+       ],
+       "c": 0,
+       "exp": "Té.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p18-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Oma kommt heute. Sie trinkt gern Tee."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo wartet Ben?",
+       "o": [
+        "am Ausgang",
+        "am Gleis",
+        "im Bus"
+       ],
+       "c": 0,
+       "exp": "«am Ausgang».",
+       "audio": {
+        "id": "ga1t3p18-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hallo, ich warte am Ausgang vom Bahnhof."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie viel kostet der Eintritt?",
+       "o": [
+        "5 Euro",
+        "7 Euro",
+        "9 Euro"
+       ],
+       "c": 1,
+       "exp": "«sieben».",
+       "audio": {
+        "id": "ga1t3p18-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Der Eintritt kostet sieben Euro."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was ist mit dem Kurs?",
+       "o": [
+        "Er fällt aus.",
+        "Er ist später.",
+        "Er ist in einem anderen Raum."
+       ],
+       "c": 0,
+       "exp": "Se suspende.",
+       "audio": {
+        "id": "ga1t3p19-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, der Kurs heute fällt aus. Die Lehrerin ist krank."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann ist der Flug?",
+       "o": [
+        "um 6 Uhr",
+        "um 9 Uhr",
+        "um 12 Uhr"
+       ],
+       "c": 1,
+       "exp": "«um neun».",
+       "audio": {
+        "id": "ga1t3p19-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, unser Flug geht morgen um neun Uhr."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was soll Julia mitbringen?",
+       "o": [
+        "🧥",
+        "☂️",
+        "🕶️"
+       ],
+       "c": 2,
+       "exp": "Gafas de sol.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p19-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Julia, die Sonne scheint! Bring deine Sonnenbrille mit."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo ist das Fest?",
+       "o": [
+        "in der Schule",
+        "im Rathaus",
+        "in der Kirche"
+       ],
+       "c": 0,
+       "exp": "«in der Schule».",
+       "audio": {
+        "id": "ga1t3p19-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Das Sommerfest ist am Samstag in der Schule."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann kommt Frau Klein?",
+       "o": [
+        "heute",
+        "morgen",
+        "nächste Woche"
+       ],
+       "c": 2,
+       "exp": "«nächste Woche».",
+       "audio": {
+        "id": "ga1t3p19-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Frau Klein ist im Urlaub. Sie kommt nächste Woche wieder."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-hoeren-t3-p20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 7,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Was ist richtig? Wählen Sie die richtige Lösung a, b oder c. Sie hören jeden Text zweimal.",
+     "items": [
+      {
+       "p": "Was ist kaputt?",
+       "o": [
+        "der Computer",
+        "der Drucker",
+        "das Telefon"
+       ],
+       "c": 1,
+       "exp": "La impresora.",
+       "audio": {
+        "id": "ga1t3p20-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, der Drucker im Büro ist kaputt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann kommt Tim nach Hause?",
+       "o": [
+        "um 5 Uhr",
+        "um 6 Uhr",
+        "um 7 Uhr"
+       ],
+       "c": 0,
+       "exp": "«um fünf».",
+       "audio": {
+        "id": "ga1t3p20-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Mama, ich komme um fünf nach Hause."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was kocht Papa heute?",
+       "o": [
+        "🍲",
+        "🍕",
+        "🍗"
+       ],
+       "c": 0,
+       "exp": "Sopa.",
+       "img": true,
+       "audio": {
+        "id": "ga1t3p20-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Hallo, heute koche ich Suppe. Komm um sieben!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo treffen sie sich?",
+       "o": [
+        "an der Bushaltestelle",
+        "am Markt",
+        "am Brunnen"
+       ],
+       "c": 2,
+       "exp": "«am Brunnen».",
+       "audio": {
+        "id": "ga1t3p20-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Wir treffen uns um zwei am Brunnen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann ist die Ärztin wieder da?",
+       "o": [
+        "am Montag",
+        "am Dienstag",
+        "am Mittwoch"
+       ],
+       "c": 1,
+       "exp": "«am Dienstag».",
+       "audio": {
+        "id": "ga1t3p20-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Doktor Hahn ist bis Dienstag nicht da."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "goethe-a1-lesen-t1-p1",
    "examen": "goethe",
    "nivel": "A1",
