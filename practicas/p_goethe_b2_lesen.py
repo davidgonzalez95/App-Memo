@@ -339,3 +339,191 @@ T1(20,"Ernährung von Kindern",[
   ("Wer sieht im Kochen auch einen Lerneffekt?","d","Aprenden sobre alimentos."),
   ("Wer empfiehlt bestimmte Getränke?","c","Agua y té sin azúcar.")]),
 ]
+PRACTICAS+=[
+T2(1,"Wenn Bäume miteinander sprechen","""
+Lange galt der Wald als eine Ansammlung einzelner Bäume, die um Licht und Wasser konkurrieren. (10) ___ Inzwischen wissen Forscher, dass Bäume über ihre Wurzeln und ein feines Netz aus Pilzen miteinander verbunden sind.
+Über dieses unterirdische Netz tauschen sie Nährstoffe aus. (11) ___ Besonders junge Bäume, die im Schatten der großen stehen, profitieren davon.
+Auch Warnsignale werden weitergegeben. Wird ein Baum von Insekten angegriffen, produziert er bestimmte Stoffe. (12) ___ So können sie sich rechtzeitig schützen, indem sie Bitterstoffe in ihren Blättern bilden.
+Nicht alle Wissenschaftler sind von diesen Ergebnissen gleichermaßen überzeugt. (13) ___ Sie betonen, dass Bäume keine Gefühle haben und nicht bewusst handeln.
+Für die Forstwirtschaft haben die Erkenntnisse dennoch praktische Folgen. (14) ___ Statt alle Bäume eines Gebiets auf einmal zu fällen, lässt man heute häufiger alte Bäume stehen.
+Spaziergänger können das Netzwerk übrigens nicht sehen. (15) ___ Wer genau hinschaut, entdeckt aber im Herbst die Pilze, die aus dem Boden wachsen – die sichtbaren Teile des Netzes.
+""",["Manche halten den Vergleich mit einem Gespräch für übertrieben.","Diese Vorstellung hat sich in den letzten Jahren grundlegend geändert.","Die Nachbarbäume erkennen diese Signale.","Es liegt meist nur wenige Zentimeter unter der Erde verborgen.","Kranke oder schwache Bäume erhalten so Zucker von gesunden Nachbarn.","Viele Förster haben deshalb ihre Methoden angepasst.","Im Winter verlieren die meisten Laubbäume ihre Blätter.","Pilze sind weder Pflanzen noch Tiere."],
+ [("b","Contraste: antes se pensaba… → «Diese Vorstellung hat sich geändert»."),("e","Intercambio de nutrientes: azúcar a los débiles."),("c","Señales → los vecinos las reconocen."),("a","Escépticos: comparación exagerada."),("f","Consecuencias prácticas → silvicultores."),("d","No se ve: está bajo tierra.")]),
+T2(2,"Die Rückkehr des Handwerks","""
+Lange Zeit galt eine Ausbildung im Handwerk bei vielen Eltern als zweite Wahl. (10) ___ Doch das ändert sich gerade. Immer mehr junge Menschen entscheiden sich bewusst für einen Beruf, in dem sie mit den Händen arbeiten.
+Ein Grund ist die Unzufriedenheit mit Büroarbeit. (11) ___ Im Handwerk sehen sie am Ende des Tages, was sie geschafft haben.
+Auch finanziell lohnt sich der Weg. (12) ___ Dazu kommt, dass Handwerker wegen des Fachkräftemangels kaum Probleme haben, eine Stelle zu finden.
+Allerdings ist die Arbeit körperlich anstrengend. (13) ___ Manche Betriebe setzen deshalb inzwischen auf technische Hilfsmittel, die schwere Lasten heben.
+Einige Betriebe gehen neue Wege, um Nachwuchs zu gewinnen. (14) ___ Andere werben in sozialen Netzwerken mit kurzen Videos aus dem Arbeitsalltag.
+Die Kammern hoffen, dass sich der Trend fortsetzt. (15) ___ Bis dahin werden Kunden weiterhin lange auf einen Handwerker warten müssen.
+""",["Sie bieten zum Beispiel Schnuppertage für Schülerinnen und Schüler an.","Nach Jahren am Computer fehlt vielen das Gefühl, etwas Sichtbares herzustellen.","Viele haben im Alter Rückenprobleme.","Wer gute Noten hatte, sollte studieren – so die allgemeine Meinung.","Ein Meister verdient oft mehr als ein Akademiker.","Die Zahl der Studierenden ist trotzdem gestiegen.","Bis die Lücke geschlossen ist, wird es aber noch Jahre dauern.","Viele Handwerker arbeiten am Wochenende."],
+ [("d","Segunda opción → quien tenía buenas notas estudiaba."),("b","Insatisfacción con la oficina."),("e","Económicamente: el maestro gana más."),("c","Físicamente duro: espalda."),("a","Nuevos caminos: días de prueba."),("g","Esperan… hasta entonces habrá que esperar.")]),
+T2(3,"Warum wir so gern Listen schreiben","""
+Einkaufslisten, To-do-Listen, Bestenlisten: Kaum ein anderes Format ist so beliebt. (10) ___ Psychologen haben dafür mehrere Erklärungen.
+Zunächst entlasten Listen unser Gedächtnis. (11) ___ Wer seine Aufgaben aufschreibt, kann sich besser auf eine Sache konzentrieren.
+Außerdem geben Listen ein Gefühl von Kontrolle. (12) ___ Besonders in unruhigen Zeiten kann das beruhigend wirken.
+Viele Menschen genießen auch den Moment, in dem sie einen Punkt durchstreichen. (13) ___ Manche schreiben deshalb sogar Dinge auf, die sie bereits erledigt haben, nur um sie abhaken zu können.
+Doch Listen haben auch Nachteile. (14) ___ Wer jeden Tag zwanzig Punkte notiert und nur fünf schafft, fühlt sich am Abend als Versager.
+Experten raten deshalb, sich auf wenige wichtige Aufgaben zu beschränken. (15) ___ Und manchmal hilft es, eine Liste der Dinge zu schreiben, die man heute bewusst nicht tun wird.
+""",["Dieses kleine Erfolgserlebnis setzt im Gehirn Glückshormone frei.","Drei Punkte pro Tag seien realistisch.","Selbst Zeitungen und Internetseiten arbeiten gern mit Aufzählungen.","Ein großes, unübersichtliches Projekt wird in kleine Schritte zerlegt.","Zu lange Listen können Stress verursachen.","Unser Kopf muss sich nicht ständig daran erinnern, was noch zu tun ist.","Früher schrieb man Listen auf Papier.","Kinder lernen das Schreiben oft mit Listen."],
+ [("c","Formato popular: periódicos y webs."),("f","Alivian la memoria."),("d","Control: dividir un proyecto."),("a","Tachar: hormonas de la felicidad."),("e","Desventajas: estrés."),("b","Pocas tareas: tres al día.")]),
+T2(4,"Stadtgärten erobern die Dächer","""
+In vielen Großstädten wird Platz immer knapper. (10) ___ Auf den flachen Dächern von Supermärkten, Schulen und Bürogebäuden wachsen inzwischen Tomaten, Salat und Kräuter.
+Die Idee ist nicht neu, hat aber in den letzten Jahren an Bedeutung gewonnen. (11) ___ Gleichzeitig wollen viele Städter wissen, woher ihr Essen kommt.
+Ein Dachgarten bringt auch Vorteile für das Gebäude selbst. (12) ___ Im Sommer bleibt es darunter kühler, im Winter geht weniger Wärme verloren.
+Bevor man loslegen kann, muss allerdings geprüft werden, ob das Dach das zusätzliche Gewicht tragen kann. (13) ___ Deshalb ist die Planung oft aufwendiger als gedacht.
+In Berlin betreibt eine Gruppe von Nachbarn einen Garten auf dem Dach eines Parkhauses. (14) ___ Das Gemüse teilen sie untereinander, den Rest verkaufen sie auf einem kleinen Markt.
+Ob Dachgärten die Ernährung einer Stadt sichern können, bezweifeln Experten. (15) ___ Ihr Wert liege eher darin, dass sie Menschen zusammenbringen und das Bewusstsein für Lebensmittel stärken.
+""",["Nasse Erde ist schwerer, als viele denken.","Die Pflanzen wirken wie eine natürliche Isolierung.","Dafür sei die Fläche einfach zu klein.","Deshalb suchen Gärtner neue Flächen – und finden sie über den Köpfen der Menschen.","Jeden Samstag treffen sie sich zum gemeinsamen Arbeiten.","Viele Dächer sind aus Glas.","Der Klimawandel macht kurze Transportwege wichtiger.","Tomaten brauchen viel Sonne."],
+ [("d","Falta espacio → buscan en los tejados."),("g","Importancia: transporte corto."),("b","Ventajas para el edificio: aislante."),("a","Peso: tierra mojada."),("e","Grupo de vecinos: sábados."),("c","Dudan: la superficie es pequeña.")]),
+T2(5,"Langeweile ist gut für Kinder","""
+Viele Eltern haben ein schlechtes Gewissen, wenn ihre Kinder sich langweilen. (10) ___ Dabei kann Langeweile durchaus nützlich sein, sagen Entwicklungspsychologen.
+Wenn nichts von außen kommt, müssen Kinder selbst aktiv werden. (11) ___ Aus einem Karton wird dann ein Raumschiff, aus Decken eine Höhle.
+Diese Fähigkeit ist auch später im Leben wichtig. (12) ___ Wer gelernt hat, mit freier Zeit umzugehen, ist weniger abhängig von ständiger Unterhaltung.
+Heute ist der Alltag vieler Kinder jedoch durchgeplant. (13) ___ Zwischen Schule, Musikunterricht und Sportverein bleibt kaum Zeit für eigene Ideen.
+Hinzu kommen Bildschirme, die jede Pause sofort füllen. (14) ___ Das Gehirn bekommt so keine Gelegenheit, eigene Gedanken zu entwickeln.
+Experten empfehlen deshalb, bewusst Zeiten ohne Programm einzuplanen. (15) ___ Nach einer Weile finden Kinder fast immer selbst eine Beschäftigung.
+""",["Sie erfinden Spiele und entwickeln ihre Fantasie.","Kaum langweilt sich ein Kind, greift es zum Tablet.","Sie organisieren deshalb ein Programm nach dem anderen.","Am Anfang werden die Kinder vielleicht protestieren.","Kreative Menschen haben oft als Kinder viel allein gespielt.","Viele Termine sind sogar schon am Wochenende.","Langeweile tritt bei Erwachsenen seltener auf.","Spielzeug wird immer teurer."],
+ [("c","Mala conciencia → organizan un programa tras otro."),("a","Activos: inventan juegos."),("e","Importante después: personas creativas."),("f","Agenda llena: incluso fines de semana."),("b","Pantallas: el tablet."),("d","Al principio protestarán.")]),
+]
+PRACTICAS+=[
+T2(6,"Das Comeback der Nachtzüge","""
+Vor einigen Jahren schien das Ende der Nachtzüge besiegelt. (10) ___ Die Bahngesellschaften strichen eine Verbindung nach der anderen.
+Heute erleben die Züge eine überraschende Rückkehr. (11) ___ Wer abends einsteigt und morgens ausgeruht in Wien, Rom oder Amsterdam ankommt, spart sich außerdem eine Hotelnacht.
+Die neuen Züge sind deutlich komfortabler als die alten. (12) ___ In manchen Wagen gibt es sogar kleine Kabinen für eine Person mit eigenem Waschbecken.
+Trotz der großen Nachfrage ist das Angebot noch begrenzt. (13) ___ Neue Wagen zu bauen, dauert Jahre, und auf vielen Strecken fehlen freie Zeiten im Fahrplan.
+Auch der Preis schreckt manche ab. (14) ___ Fluggesellschaften müssen dagegen auf internationalen Strecken keine Steuer auf Kerosin bezahlen.
+Umweltverbände fordern deshalb mehr Unterstützung durch die Politik. (15) ___ Nur so könne der Nachtzug eine echte Alternative zum Flugzeug werden.
+""",["Für ein Bett im Schlafwagen zahlt man oft mehr als für einen Flug.","Gefragt seien faire Wettbewerbsbedingungen zwischen Bahn und Flugzeug.","Billigflüge waren schneller und günstiger.","Viele Reisende suchen nach einer klimafreundlichen Alternative zum Fliegen.","Es gibt bequemere Betten, WLAN und ein Frühstück am Platz.","Viele Züge sind Monate im Voraus ausgebucht.","Nachts ist es im Zug oft laut.","Der erste Nachtzug fuhr im 19. Jahrhundert."],
+ [("c","El fin: vuelos baratos."),("d","Vuelven: alternativa climática."),("e","Más cómodos: camas, wifi."),("f","Oferta limitada: agotados."),("a","Precio: más que un vuelo."),("b","Exigen competencia justa.")]),
+T2(7,"Warum wir uns an Gesichter besser erinnern als an Namen","""
+Fast jeder kennt die Situation: Man trifft jemanden auf der Straße und weiß sofort, dass man ihn kennt. (10) ___ Dieses Phänomen hat eine einfache Erklärung.
+Gesichter verarbeitet unser Gehirn in einem eigenen Bereich. (11) ___ Schon Neugeborene schauen lieber auf Gesichter als auf andere Muster.
+Namen dagegen sind für das Gehirn zunächst nur zufällige Lautfolgen. (12) ___ Wer „Müller“ heißt, muss nichts mit einer Mühle zu tun haben.
+Hinzu kommt, dass wir uns bei der Vorstellung oft auf anderes konzentrieren. (13) ___ Der Name geht dabei einfach unter.
+Gedächtnistrainer empfehlen deshalb einige Tricks. (14) ___ Außerdem hilft es, den Namen mit einem Bild zu verbinden, je lustiger, desto besser.
+Wer trotzdem einen Namen vergisst, sollte das offen zugeben. (15) ___ Die meisten Menschen reagieren darauf verständnisvoll, denn es geht ihnen selbst oft genauso.
+""",["Man sollte den Namen im Gespräch gleich mehrmals wiederholen.","Ein peinliches Ausweichen wirkt oft unhöflicher als eine ehrliche Frage.","Nur der Name will einem partout nicht einfallen.","Wir achten darauf, wie die Person aussieht und was wir sagen wollen.","Diese Fähigkeit ist so alt wie die Menschheit.","Sie haben meist keine Verbindung zu dem, was eine Person ausmacht.","Manche Menschen können sich gar keine Gesichter merken.","Viele Namen stammen aus dem Mittelalter."],
+ [("c","Reconoces la cara… pero no el nombre."),("e","Zona propia, desde siempre."),("f","Nombres arbitrarios: Müller."),("d","Nos fijamos en otras cosas."),("a","Trucos: repetir el nombre."),("b","Admitirlo es mejor.")]),
+T2(8,"Die Bibliothek der Zukunft","""
+Wer an eine Bibliothek denkt, stellt sich oft lange Regale und absolute Stille vor. (10) ___ Viele Stadtbibliotheken haben sich in den letzten Jahren grundlegend verändert.
+Neben Büchern kann man heute Spiele, Musikinstrumente und sogar Werkzeug ausleihen. (11) ___ In manchen Häusern stehen 3-D-Drucker und Nähmaschinen, die alle kostenlos benutzen dürfen.
+Die Bibliothek wird so zu einem Treffpunkt. (12) ___ Hier machen Schüler Hausaufgaben, Senioren lernen den Umgang mit dem Smartphone, und Geflüchtete üben Deutsch.
+Einige Bibliotheken haben ihre Öffnungszeiten stark erweitert. (13) ___ Mit dem Bibliotheksausweis kommt man dann auch ohne Personal hinein.
+Nicht alle sind mit der Entwicklung glücklich. (14) ___ Sie befürchten, dass das Buch neben all den anderen Angeboten in den Hintergrund gerät.
+Die Zahlen sprechen allerdings eine andere Sprache. (15) ___ Offenbar locken die neuen Angebote Menschen an, die dann auch zum Lesen kommen.
+""",["Seitdem die Bibliotheken sich geöffnet haben, werden sogar mehr Bücher ausgeliehen.","Dieses Bild ist längst nicht mehr aktuell.","Vor allem ältere Stammleser vermissen die Ruhe.","Sie sind teilweise bis Mitternacht oder sogar sonntags geöffnet.","Für viele Menschen ist sie ein Ort, an dem man ohne Geld Zeit verbringen kann.","Auch Workshops gehören zum Angebot.","Bücher werden immer teurer.","Die meisten Bibliotheken gehören der Stadt."],
+ [("b","Esa imagen ya no es actual."),("f","Además: talleres."),("e","Punto de encuentro sin dinero."),("d","Horarios: hasta medianoche."),("c","No todos contentos: lectores mayores."),("a","Las cifras: más préstamos.")]),
+T2(9,"Mehrsprachig aufwachsen","""
+In vielen Familien in Deutschland werden zwei oder mehr Sprachen gesprochen. (10) ___ Früher rieten Ärzte und Lehrer den Eltern oft, mit den Kindern nur Deutsch zu sprechen.
+Heute weiß man, dass diese Empfehlung falsch war. (11) ___ Wichtig ist nur, dass die Kinder beide Sprachen regelmäßig und in verschiedenen Situationen hören.
+Viele Familien wenden die Regel „Eine Person, eine Sprache“ an. (12) ___ So können die Kinder die Sprachen leichter auseinanderhalten.
+Es ist normal, dass mehrsprachige Kinder die Sprachen manchmal mischen. (13) ___ Im Gegenteil: Es zeigt, dass sie beide Systeme kreativ nutzen.
+Schwieriger wird es oft in der Pubertät. (14) ___ Manche Jugendliche weigern sich dann, die Sprache der Eltern zu sprechen.
+Eltern sollten in dieser Phase geduldig bleiben. (15) ___ Viele, die als Jugendliche die Familiensprache abgelehnt haben, entdecken sie als Erwachsene wieder.
+""",["Kinder können problemlos mit mehreren Sprachen gleichzeitig aufwachsen.","Die Mutter spricht zum Beispiel Italienisch, der Vater Deutsch.","Druck führt meistens zu noch mehr Ablehnung.","Man befürchtete, die Kinder würden sonst keine Sprache richtig lernen.","Das ist kein Zeichen für ein Problem.","Dann wollen sie vor allem so sein wie ihre Freunde.","Englisch ist die meistgelernte Fremdsprache.","Viele Erwachsene lernen nie eine zweite Sprache."],
+ [("d","Antes: miedo a que no aprendieran ninguna."),("a","Hoy: pueden crecer con varias."),("b","Una persona, una lengua: madre italiano."),("e","Mezclar no es problema."),("f","Pubertad: ser como los amigos."),("c","Paciencia: la presión provoca rechazo.")]),
+T2(10,"Wenn das Handy im Restaurant verboten ist","""
+Ein kleines Restaurant in Freiburg hat eine ungewöhnliche Regel eingeführt. (10) ___ Wer sein Telefon am Eingang in eine Holzkiste legt, bekommt zehn Prozent Rabatt auf die Rechnung.
+Die Idee hatte der Besitzer nach einem Abend, an dem er seine Gäste beobachtete. (11) ___ An vielen Tischen sprach niemand miteinander, alle schauten auf ihre Bildschirme.
+Seitdem die Regel gilt, hat sich die Atmosphäre verändert. (12) ___ Manche Gäste erzählen, dass sie zum ersten Mal seit Langem richtig zugehört hätten.
+Natürlich gibt es auch Kritik. (13) ___ Eltern möchten erreichbar sein, wenn ein Babysitter auf die Kinder aufpasst, und Ärzte haben manchmal Bereitschaftsdienst.
+Für diese Fälle hat der Wirt eine Lösung gefunden. (14) ___ Klingelt eines der Telefone, holt die Kellnerin den Besitzer an den Tisch.
+Inzwischen haben mehrere Restaurants in der Region die Idee übernommen. (15) ___ Ein Hotel bietet sogar Wochenenden ohne Handy an, mit Spaziergängen und Gesellschaftsspielen.
+""",["Die Handys werden an der Kasse aufbewahrt und bleiben eingeschaltet.","Nicht jeder kann sein Telefon einfach weglegen.","Gäste, die auf ihr Handy verzichten, zahlen weniger.","Es wird mehr gelacht, und die Gäste bleiben länger.","Er war erschrocken, wie wenig gesprochen wurde.","Auch andere Branchen interessieren sich für das Konzept.","Das Essen im Restaurant ist sehr günstig.","Die meisten Gäste kommen aus der Stadt."],
+ [("c","Regla: quien renuncia paga menos."),("e","Asustado: poca conversación."),("d","Ambiente: más risas."),("b","Críticas: no todos pueden."),("a","Solución: en caja, encendidos."),("f","Otros sectores: hotel.")]),
+]
+PRACTICAS+=[
+T2(11,"Die Kunst des Nein-Sagens","""
+Viele Menschen fällt es schwer, Nein zu sagen. (10) ___ Am Ende sitzen sie abends noch im Büro oder helfen am Wochenende beim Umzug, obwohl sie eigentlich keine Zeit haben.
+Die Gründe dafür liegen oft in der Kindheit. (11) ___ Wer diese Erfahrung gemacht hat, sagt auch als Erwachsener lieber Ja, um gemocht zu werden.
+Doch ständiges Ja-Sagen hat einen Preis. (12) ___ Manche merken erst, wenn sie krank werden, dass sie ihre eigenen Bedürfnisse zu lange ignoriert haben.
+Psychologen raten, das Nein-Sagen bewusst zu üben. (13) ___ Wer im Kleinen anfängt, gewinnt Sicherheit für größere Entscheidungen.
+Hilfreich ist es auch, sich Zeit zu verschaffen. (14) ___ So kann man in Ruhe überlegen, ob man die Bitte wirklich erfüllen möchte.
+Wichtig ist außerdem der Ton. (15) ___ Ein freundliches, aber klares Nein wird meistens besser akzeptiert, als viele denken.
+""",["Statt sofort zu antworten, kann man sagen: „Ich melde mich morgen.“","Man muss sich nicht lange rechtfertigen oder entschuldigen.","Sie übernehmen Aufgaben, die eigentlich nicht ihre sind.","Stress und Erschöpfung sind häufige Folgen.","Kinder, die gelobt wurden, wenn sie brav waren, lernen, die Wünsche anderer über die eigenen zu stellen.","Man kann zum Beispiel im Restaurant ein falsches Gericht zurückgeben.","Manche Menschen sagen zu oft Nein.","Ein Ja ist immer höflicher."],
+ [("c","Tareas que no son suyas."),("e","Infancia: elogios por ser obediente."),("d","Precio: estrés."),("f","Practicar en pequeño: restaurante."),("a","Ganar tiempo: «mañana te digo»."),("b","Tono: sin justificarse.")]),
+T2(12,"Kaffee – das Lieblingsgetränk der Deutschen","""
+Mehr als 160 Liter Kaffee trinkt jeder Deutsche im Durchschnitt pro Jahr. (10) ___ Damit liegt Kaffee noch vor Wasser und Bier.
+Lange Zeit galt Kaffee als ungesund. (11) ___ Neuere Studien kommen jedoch zu einem anderen Ergebnis: Drei bis vier Tassen am Tag scheinen für gesunde Erwachsene unbedenklich zu sein.
+Allerdings reagiert nicht jeder gleich auf Koffein. (12) ___ Andere können noch spät abends einen Espresso trinken und trotzdem gut schlafen.
+Auch die Art, wie Kaffee getrunken wird, hat sich verändert. (13) ___ Heute sind Cappuccino, Latte macchiato und kalter Kaffee aus der Dose genauso beliebt.
+Problematisch sind die Bedingungen, unter denen Kaffee angebaut wird. (14) ___ Fair gehandelter Kaffee soll das ändern, macht aber nur einen kleinen Teil des Marktes aus.
+Auch der Klimawandel bedroht den Kaffee. (15) ___ Forscher suchen deshalb nach Sorten, die mit höheren Temperaturen zurechtkommen.
+""",["Bei manchen Menschen führt schon eine Tasse am Nachmittag zu Schlafproblemen.","Viele Bauern in den Anbauländern verdienen so wenig, dass sie davon kaum leben können.","Früher trank man vor allem Filterkaffee aus der großen Kanne.","Man glaubte, er schade dem Herzen und entziehe dem Körper Wasser.","Das sind ungefähr vier Tassen am Tag.","In vielen Regionen wird es für die empfindlichen Pflanzen zu heiß.","Tee ist in England beliebter.","Kaffee wurde in Äthiopien entdeckt."],
+ [("e","160 litros ≈ cuatro tazas."),("d","Se creía malo para el corazón."),("a","No todos igual: problemas de sueño."),("c","Antes: café de filtro."),("b","Condiciones: campesinos pobres."),("f","Clima: demasiado calor.")]),
+T2(13,"Ein Dorf rettet seinen Laden","""
+Als vor drei Jahren der letzte Laden in Oberhausen am Rhein schloss, war die Enttäuschung groß. (10) ___ Besonders für ältere Bewohner ohne Auto wurde das Einkaufen zum Problem.
+Doch die Dorfgemeinschaft wollte sich damit nicht abfinden. (11) ___ Über 200 Familien kauften Anteile zu je hundert Euro und wurden so Miteigentümer.
+Seit einem Jahr gibt es nun wieder einen Laden. (12) ___ Brot kommt vom Bäcker aus dem Nachbarort, Eier und Gemüse von Bauern aus der Umgebung.
+Die Arbeit teilen sich zwei angestellte Verkäuferinnen und viele Freiwillige. (13) ___ Ohne diese Hilfe wäre der Laden nicht zu finanzieren.
+Der Laden ist mehr als ein Geschäft geworden. (14) ___ Viele Kunden bleiben nach dem Einkauf noch auf eine Tasse Kaffee und ein Gespräch.
+Ob sich das Modell langfristig trägt, wird sich zeigen. (15) ___ Doch die Bewohner sind optimistisch und planen schon die nächste Idee: einen Bürgerbus.
+""",["In einer Ecke gibt es ein kleines Café.","Der nächste Supermarkt lag nun zwölf Kilometer entfernt.","Sie gründete eine Genossenschaft.","Im Sortiment sind vor allem regionale Produkte.","Rentner, Schüler und Berufstätige stehen abwechselnd hinter der Theke.","Bisher schreibt der Laden gerade so schwarze Zahlen.","In der Stadt gibt es viele Supermärkte.","Der Bäcker hat sein Geschäft geschlossen."],
+ [("b","Supermercado a 12 km."),("c","Cooperativa."),("d","Productos regionales."),("e","Voluntarios en el mostrador."),("a","Más que una tienda: café."),("f","Por ahora cubre gastos.")]),
+T2(14,"Wie Pausen die Leistung steigern","""
+In vielen Büros gilt: Wer keine Pause macht, ist besonders fleißig. (10) ___ Arbeitsforscher sehen das ganz anders.
+Das Gehirn kann sich nur eine begrenzte Zeit voll konzentrieren. (11) ___ Danach sinkt die Leistung, und die Fehler nehmen zu.
+Kurze Pausen helfen, die Konzentration wiederherzustellen. (12) ___ Schon fünf Minuten am offenen Fenster oder ein kurzer Gang durch das Treppenhaus können einen großen Unterschied machen.
+Weniger erholsam sind Pausen am Bildschirm. (13) ___ Das Gehirn bekommt dabei neue Informationen und kann nicht abschalten.
+Besonders wirksam ist die Mittagspause, wenn man sie nicht am Schreibtisch verbringt. (14) ___ In manchen Firmen gibt es inzwischen sogar Ruheräume für einen kurzen Mittagsschlaf.
+Führungskräfte spielen dabei eine wichtige Rolle. (15) ___ Wenn der Chef selbst nie Pause macht, trauen sich die Mitarbeiter oft nicht, eine zu machen.
+""",["Wer in der Pause Nachrichten auf dem Handy liest, erholt sich kaum.","Je nach Aufgabe sind es etwa 60 bis 90 Minuten.","Viele essen deshalb ihr Brot vor dem Computer.","Ein Spaziergang an der frischen Luft steigert die Leistung am Nachmittag deutlich.","Sie sind Vorbilder für ihr Team.","Am wichtigsten ist dabei Bewegung.","Pausen sind gesetzlich geregelt.","Viele Menschen trinken in der Pause Kaffee."],
+ [("c","Fama de trabajador: comen ante el ordenador."),("b","60–90 minutos."),("f","Movimiento: ventana, escalera."),("a","Pantallas: noticias en el móvil."),("d","Paseo al aire libre."),("e","Jefes: modelos.")]),
+T2(15,"Die neue Lust am Wandern","""
+Wandern hatte lange ein verstaubtes Image. (10) ___ Inzwischen ist es bei allen Altersgruppen beliebt, auch bei jungen Leuten.
+Ein Grund ist der Wunsch nach Ruhe. (11) ___ In der Natur, ohne Bildschirm und Termine, kommen viele endlich zur Ruhe.
+Auch die Ausrüstung hat sich verändert. (12) ___ Funktionskleidung und leichte Schuhe machen das Wandern bequemer als früher.
+Soziale Netzwerke tragen ebenfalls zum Boom bei. (13) ___ Manche Orte sind dadurch so bekannt geworden, dass sie am Wochenende überfüllt sind.
+Das bringt Probleme mit sich. (14) ___ Gemeinden reagieren mit Parkgebühren oder Wegen, die nur in eine Richtung begangen werden dürfen.
+Naturschützer bitten Wanderer, auf den Wegen zu bleiben. (15) ___ Wer zudem unter der Woche oder früh am Morgen loszieht, erlebt die Natur oft ganz für sich allein.
+""",["Fotos von spektakulären Aussichten werden tausendfach geteilt.","Der Alltag vieler Menschen ist hektisch und voll digitaler Reize.","Man dachte an Kniebundhosen, rote Socken und Rentnergruppen.","Parkplätze sind überfüllt, und Müll bleibt liegen.","So werden seltene Pflanzen und Tiere nicht gestört.","Statt schwerer Lederstiefel trägt man heute leichtes Material.","Die Alpen sind das beliebteste Ziel.","Viele Wanderwege sind schlecht markiert."],
+ [("c","Imagen anticuada: pantalones de rodilla."),("b","Ruido digital."),("f","Equipo ligero."),("a","Redes: fotos compartidas."),("d","Aparcamientos llenos, basura."),("e","Proteger plantas y animales.")]),
+]
+PRACTICAS+=[
+T2(16,"Reparieren statt wegwerfen","""
+Ein Toaster, der nicht mehr heiß wird, eine Hose mit Loch, ein Radio ohne Ton: Früher wanderten solche Dinge oft direkt in den Müll. (10) ___ In immer mehr Städten treffen sich Menschen in sogenannten Repair-Cafés, um gemeinsam Sachen zu reparieren.
+Das Prinzip ist einfach. (11) ___ Ehrenamtliche Helfer mit technischem Wissen zeigen ihnen, wie sie das Gerät selbst reparieren können.
+Häufig ist der Fehler kleiner als gedacht. (12) ___ Oft muss nur ein Kabel gewechselt oder eine Schraube festgezogen werden.
+Doch nicht alles lässt sich reparieren. (13) ___ Manche Geräte sind so gebaut, dass man sie nicht öffnen kann, ohne sie zu zerstören.
+Die Europäische Union will das ändern. (14) ___ Außerdem sollen Ersatzteile länger verfügbar sein.
+Für viele Besucher geht es aber nicht nur ums Reparieren. (15) ___ Sie trinken Kaffee, unterhalten sich und gehen mit dem guten Gefühl nach Hause, etwas gegen die Wegwerfgesellschaft getan zu haben.
+""",["Hersteller sollen verpflichtet werden, Produkte reparierbar zu gestalten.","Besucher bringen ihre defekten Geräte mit.","Bei etwa zwei Dritteln der Geräte gelingt die Reparatur.","Heute erlebt das Reparieren ein Comeback.","Sie schätzen die Gemeinschaft.","Teilweise fehlen auch Ersatzteile.","Neue Geräte sind oft billiger als eine Reparatur.","Viele Geräte stammen aus Asien."],
+ [("d","Hoy vuelve la reparación."),("b","Los visitantes traen aparatos."),("c","Dos tercios se arreglan."),("f","Faltan piezas."),("a","La UE: obligar a fabricantes."),("e","Comunidad.")]),
+T2(17,"Was Schlaf mit dem Gedächtnis zu tun hat","""
+Wer vor einer Prüfung die ganze Nacht lernt, tut sich selbst keinen Gefallen. (10) ___ Während wir schlafen, sortiert das Gehirn die Erlebnisse des Tages.
+Wichtige Informationen werden dabei gefestigt. (11) ___ So bleibt Platz für Neues.
+Besonders wichtig sind die Tiefschlafphasen. (12) ___ Wer zu wenig schläft, verpasst genau diese Phasen.
+Forscher haben dies in Experimenten gezeigt. (13) ___ Am nächsten Tag konnte sich die Gruppe, die geschlafen hatte, an deutlich mehr Wörter erinnern.
+Auch ein kurzer Mittagsschlaf kann helfen. (14) ___ Wichtig ist allerdings, nicht länger als zwanzig Minuten zu schlafen.
+Schüler und Studierende sollten deshalb ihre Lernzeiten gut planen. (15) ___ Am Abend vor der Prüfung genügt eine kurze Wiederholung, dann sollte man ins Bett gehen.
+""",["Sonst wacht man müde und benommen auf.","In diesen Phasen werden Inhalte vom Kurzzeit- ins Langzeitgedächtnis übertragen.","Unwichtiges wird dagegen gelöscht.","Denn Schlaf spielt eine zentrale Rolle beim Lernen.","Zwei Gruppen lernten Vokabeln, eine schlief danach, die andere blieb wach.","Es ist besser, über mehrere Tage verteilt zu lernen.","Kinder brauchen mehr Schlaf als Erwachsene.","Viele Menschen träumen jede Nacht."],
+ [("d","El sueño es central."),("c","Lo no importante se borra."),("b","Sueño profundo: memoria a largo plazo."),("e","Experimento con dos grupos."),("a","Más de 20 minutos: cansado."),("f","Repartir en varios días.")]),
+T2(18,"Bienen in der Stadt","""
+Bienen gelten als bedroht. (10) ___ In der Stadt dagegen fühlen sich viele Arten überraschend wohl.
+Das liegt vor allem an der Vielfalt der Pflanzen. (11) ___ In Parks, Gärten und auf Balkonen blüht dagegen fast das ganze Jahr etwas.
+Immer mehr Städter halten deshalb selbst Bienen. (12) ___ Die Imker stellen ihre Kästen auf Dächer, in Hinterhöfe oder sogar auf Balkone.
+Doch Experten warnen vor zu viel Begeisterung. (13) ___ Wenn es zu viele Honigbienen gibt, finden die Wildbienen nicht mehr genug Nahrung.
+Wer Bienen helfen will, muss nicht unbedingt imkern. (14) ___ Auch ein kleiner Balkonkasten mit Lavendel oder Thymian ist eine wertvolle Nahrungsquelle.
+Einige Städte gehen mit gutem Beispiel voran. (15) ___ Statt kurz gemähtem Rasen wachsen dort jetzt bunte Blumenwiesen.
+""",["Auf dem Land finden sie oft nur Felder mit einer einzigen Pflanzenart.","Honigbienen machen nur einen kleinen Teil der Bienenarten aus.","Es reicht, Pflanzen anzubauen, die Bienen mögen.","Vor allem in ländlichen Gebieten ist ihre Zahl stark zurückgegangen.","Sie haben öffentliche Grünflächen in Wildwiesen verwandelt.","Imkerkurse sind oft schon Monate im Voraus ausgebucht.","Bienen stechen nur, wenn sie sich bedroht fühlen.","Honig aus der Stadt schmeckt anders."],
+ [("d","En el campo han disminuido."),("a","Campos de una sola planta."),("f","Cursos llenos."),("b","Abejas melíferas vs. silvestres."),("c","Basta con plantas."),("e","Prados silvestres.")]),
+T2(19,"Der Trend zum Kleinstbetrieb","""
+Immer mehr Menschen machen sich mit einem kleinen Geschäft selbstständig. (10) ___ Sie verkaufen handgemachten Schmuck, bieten Yogastunden an oder reparieren Fahrräder.
+Möglich macht das vor allem das Internet. (11) ___ Ein eigenes Ladenlokal ist dafür nicht nötig.
+Viele Gründer wünschen sich mehr Freiheit. (12) ___ Sie wollen selbst entscheiden, wann und wie viel sie arbeiten.
+Die Realität sieht allerdings oft anders aus. (13) ___ Hinzu kommen Buchhaltung, Steuern und Kundenanfragen, die viel Zeit kosten.
+Auch finanziell ist die Selbstständigkeit ein Risiko. (14) ___ Deshalb behalten viele zunächst einen Teilzeitjob, bis das eigene Geschäft genug abwirft.
+Beratungsstellen empfehlen, vor der Gründung einen genauen Plan zu machen. (15) ___ So lassen sich viele Fehler vermeiden.
+""",["Wer krank wird oder keine Aufträge hat, verdient nichts.","Über Plattformen und soziale Netzwerke erreichen sie Kunden in ganz Deutschland.","Viele Kleinunternehmer arbeiten mehr als früher als Angestellte.","Oft sind es Menschen, die ihr Hobby zum Beruf machen.","Dazu gehört auch, realistisch zu berechnen, wie viel man verdienen muss.","Der feste Arbeitsalltag im Büro war ihnen zu eng.","Große Firmen stellen weniger Mitarbeiter ein.","Die meisten Gründer sind über fünfzig."],
+ [("d","Hobby convertido en profesión."),("b","Internet: plataformas."),("f","Libertad: la oficina les agobiaba."),("c","Realidad: trabajan más."),("a","Riesgo: sin pedidos no hay ingresos."),("e","Plan: calcular cuánto hay que ganar.")]),
+T2(20,"Warum Kinder draußen spielen sollten","""
+Kinder verbringen heute deutlich weniger Zeit im Freien als ihre Eltern und Großeltern. (10) ___ Das hat Folgen für ihre Gesundheit und Entwicklung.
+Beim Spielen draußen bewegen sich Kinder automatisch mehr. (11) ___ Sie klettern auf Bäume, balancieren auf Mauern und rennen um die Wette.
+Auch für die Augen ist Tageslicht wichtig. (12) ___ Augenärzte empfehlen daher, dass Kinder mindestens zwei Stunden am Tag draußen verbringen.
+Außerdem lernen Kinder im Freien, Risiken einzuschätzen. (13) ___ Wer schon einmal von einem niedrigen Ast gefallen ist, klettert beim nächsten Mal vorsichtiger.
+Viele Eltern haben allerdings Angst vor Verletzungen oder vor dem Verkehr. (14) ___ Fachleute raten, den Kindern schrittweise mehr Freiheit zu geben.
+Auch Städte können etwas tun. (15) ___ Einige haben Straßen in Wohngebieten an Nachmittagen für Autos gesperrt, damit Kinder dort spielen können.
+""",["Sie lassen ihre Kinder deshalb lieber zu Hause.","Untersuchungen zeigen, dass Kinder, die viel drinnen sind, häufiger kurzsichtig werden.","Kleine Unfälle gehören dazu und machen Kinder vorsichtiger.","Dabei trainieren sie Muskeln, Gleichgewicht und Ausdauer.","Spielplätze allein reichen nicht aus, Kinder brauchen auch freie Flächen.","Studien zufolge spielen viele nicht einmal eine Stunde pro Tag im Freien.","Spielzeug aus Holz ist besonders gesund.","Im Winter wird es früh dunkel."],
+ [("f","Menos de una hora al día."),("d","Músculos, equilibrio."),("b","Miopía."),("c","Pequeños accidentes enseñan."),("a","Miedo: los dejan en casa."),("e","Ciudades: espacios libres.")]),
+]
