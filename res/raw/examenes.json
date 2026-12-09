@@ -99407,6 +99407,654 @@
      }
     }
    ]
+  },
+  {
+   "id": "telc-c1-schreiben-3",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 3",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Homeoffice",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte Homeoffice ein gesetzliches Recht für alle Beschäftigten werden?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Wer seine Arbeit am Computer erledigt, sollte selbst entscheiden dürfen, wo er arbeitet. Ein Recht auf Homeoffice ist längst überfällig.“\n\n„Zusammenarbeit lebt von persönlicher Begegnung. Ein gesetzlicher Anspruch würde Teams auseinanderreißen und Betriebe überfordern.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Spätestens seit der Pandemie ist das Arbeiten von zu Hause aus für Millionen Beschäftigte selbstverständlich geworden. Mittlerweile kehren jedoch viele Unternehmen zur Präsenzpflicht zurück, weshalb erneut gefordert wird, Homeoffice gesetzlich zu verankern. Ob ein solcher Anspruch sinnvoll wäre, möchte ich im Folgenden erörtern.\n\nDie erste Aussage betont die Selbstbestimmung der Beschäftigten. Tatsächlich spricht vieles dafür: Wer nicht täglich pendeln muss, spart Zeit und Geld, kann Beruf und Familie leichter vereinbaren und arbeitet häufig konzentrierter als in einem lauten Großraumbüro. Zudem profitieren auch Umwelt und Verkehr, wenn weniger Menschen zur Hauptverkehrszeit unterwegs sind.\n\nDem hält die zweite Aussage entgegen, dass Zusammenarbeit auf persönlichen Kontakt angewiesen ist. Auch dieses Argument ist nicht von der Hand zu weisen. Neue Kolleginnen und Kollegen lassen sich am Bildschirm nur schwer einarbeiten, und viele gute Ideen entstehen eher zufällig, etwa im Gespräch an der Kaffeemaschine. Für kleinere Betriebe wäre ein gesetzlicher Anspruch überdies mit erheblichem organisatorischem Aufwand verbunden.\n\nMeiner Ansicht nach führt ein pauschales Recht in die falsche Richtung, ein vollständiger Verzicht auf Regeln allerdings ebenso. Sinnvoller erscheint mir ein Anspruch darauf, dass Arbeitgeber einen Antrag auf Homeoffice ernsthaft prüfen und eine Ablehnung nachvollziehbar begründen müssen. Ein solches Modell würde Beschäftigte stärken, ohne die betrieblichen Erfordernisse außer Acht zu lassen.\n\nWie gut ein Kompromiss funktionieren kann, zeigt das Beispiel meines eigenen Arbeitgebers. Dort gilt eine Regelung, nach der alle Teams an zwei festen Tagen pro Woche im Büro zusammenkommen, während die übrigen Tage frei gewählt werden können. Besprechungen und Workshops finden gezielt an den Präsenztagen statt, konzentrierte Einzelarbeit wird dagegen meist zu Hause erledigt. Seit der Einführung ist die Zufriedenheit spürbar gestiegen, ohne dass der Zusammenhalt gelitten hätte.\n\nZusammenfassend lässt sich festhalten, dass beide Aussagen einen wahren Kern enthalten. Entscheidend ist jedoch nicht die Frage, ob Homeoffice grundsätzlich gut oder schlecht ist, sondern wie es gestaltet wird. Ein Anspruch darauf, dass Anträge ernsthaft geprüft und Ablehnungen begründet werden, wäre daher aus meiner Sicht der vernünftigste Weg. Er ließe genügend Spielraum für unterschiedliche Branchen und würde zugleich verhindern, dass Homeoffice allein vom Wohlwollen einzelner Vorgesetzter abhängt.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-4",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 4",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Tempolimit",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Brauchen wir ein generelles Tempolimit auf Autobahnen?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Ein Tempolimit kostet nichts, rettet Leben und schützt das Klima. Es gibt kein vernünftiges Argument dagegen.“\n\n„Die meisten Autobahnabschnitte sind bereits begrenzt. Ein allgemeines Limit wäre reine Symbolpolitik und eine Einschränkung der persönlichen Freiheit.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Kaum eine verkehrspolitische Frage wird in Deutschland so emotional diskutiert wie die nach einem allgemeinen Tempolimit auf Autobahnen. Während fast alle europäischen Nachbarländer eine Höchstgeschwindigkeit festgelegt haben, gilt hierzulande auf vielen Abschnitten lediglich eine Richtgeschwindigkeit von 130 km/h. Ob sich das ändern sollte, soll im Folgenden erörtert werden.\n\nDie erste Aussage hebt hervor, dass ein Tempolimit mit geringem Aufwand große Wirkung entfalten könnte. In der Tat verbrauchen Fahrzeuge bei hohen Geschwindigkeiten deutlich mehr Kraftstoff, wodurch auch mehr Treibhausgase entstehen. Hinzu kommt, dass geringere Geschwindigkeitsunterschiede den Verkehr gleichmäßiger fließen lassen und schwere Unfälle unwahrscheinlicher machen. Verglichen mit anderen Klimaschutzmaßnahmen wäre ein Tempolimit zudem nahezu kostenlos umzusetzen.\n\nDie zweite Aussage verweist hingegen darauf, dass auf vielen Strecken ohnehin Beschränkungen bestehen und der tatsächliche Effekt daher begrenzt sei. Darüber hinaus empfinden manche Autofahrerinnen und Autofahrer ein Limit als Eingriff in ihre persönliche Freiheit. Dass der Beitrag zum Klimaschutz im Vergleich zum gesamten Verkehrssektor überschaubar ist, lässt sich kaum bestreiten.\n\nDennoch überzeugt mich der Vorwurf der Symbolpolitik nicht. Auch kleinere Beiträge summieren sich, und gerade weil die Maßnahme so einfach umzusetzen ist, wäre es schwer zu begründen, auf sie zu verzichten. Was die Freiheit betrifft, so endet diese dort, wo andere gefährdet werden. Wer mit über 200 km/h auf einen Kleinwagen auffährt, der gerade überholt, gefährdet nicht nur sich selbst.\n\nAus eigener Erfahrung kann ich zudem sagen, dass gleichmäßiges Fahren deutlich entspannter ist. Bei Fahrten durch Frankreich oder Österreich habe ich nie das Gefühl gehabt, wesentlich langsamer anzukommen, wohl aber, deutlich ausgeruhter. Der Zeitverlust auf typischen Strecken beträgt oft nur wenige Minuten.\n\nAlles in allem halte ich ein generelles Tempolimit von 130 km/h für sinnvoll. Es handelt sich zwar nicht um ein Allheilmittel, wohl aber um einen vernünftigen Schritt, der Sicherheit und Klimaschutz miteinander verbindet. Andere Maßnahmen, wie der Ausbau des Schienenverkehrs, sollten selbstverständlich parallel vorangetrieben werden. Denn nur wenn es attraktive Alternativen zum Auto gibt, wird sich auch das Mobilitätsverhalten der Menschen langfristig verändern.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-5",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 5",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Kunst im öffentlichen Raum",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten Städte mehr Geld für Kunst im öffentlichen Raum ausgeben?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Kunst auf Plätzen und in Parks macht Städte lebendiger und erreicht Menschen, die nie ein Museum betreten würden.“\n\n„Solange Schulen marode sind und Wohnungen fehlen, ist öffentliche Kunst ein Luxus, den sich Städte nicht leisten können.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Skulpturen auf Marktplätzen, Wandbilder an Hausfassaden oder Installationen in Parks prägen das Bild vieler Städte. Gleichzeitig sind kommunale Kassen vielerorts leer, sodass sich die Frage stellt, ob Ausgaben für Kunst im öffentlichen Raum noch zu rechtfertigen sind.\n\nDie erste Aussage hebt die gesellschaftliche Bedeutung solcher Kunst hervor. Anders als Museen sind Plätze und Straßen für alle frei zugänglich. Wer auf dem Weg zur Arbeit an einem Kunstwerk vorbeikommt, setzt sich womöglich zum ersten Mal mit zeitgenössischer Kunst auseinander. Zudem können Kunstwerke Treffpunkte schaffen, Gespräche anregen und vernachlässigten Vierteln ein neues Gesicht geben.\n\nDie zweite Aussage stellt dagegen die Prioritäten infrage. Es ist zweifellos schwer zu vermitteln, dass für eine Skulptur hohe Summen ausgegeben werden, während in Schulen Toiletten defekt sind oder Familien keine bezahlbare Wohnung finden. Wer mit knappen Mitteln haushalten muss, sollte zunächst grundlegende Aufgaben erfüllen.\n\nMeines Erachtens greift diese Gegenüberstellung jedoch zu kurz. Die Ausgaben für Kunst machen in der Regel nur einen winzigen Bruchteil eines städtischen Haushalts aus. Würde man sie streichen, ließe sich damit kaum eine einzige Schule sanieren. Zudem tragen ansprechend gestaltete Plätze dazu bei, dass Menschen sich in ihrer Stadt wohlfühlen und sich mit ihr identifizieren, was wiederum das Zusammenleben stärkt.\n\nEin gelungenes Beispiel habe ich in meiner Heimatstadt erlebt. Dort wurden graue Betonwände einer Unterführung von Jugendlichen gemeinsam mit Künstlern gestaltet. Die Unterführung, die zuvor als unsicher galt und gemieden wurde, wird inzwischen wieder genutzt, und Schmierereien sind weitgehend ausgeblieben. Die Kosten dafür waren vergleichsweise gering.\n\nWichtig erscheint mir allerdings, dass öffentliche Kunst nicht über die Köpfe der Bevölkerung hinweg entschieden wird. Beteiligungsverfahren, bei denen Anwohner Vorschläge machen oder mitentscheiden, könnten die Akzeptanz deutlich erhöhen.\n\nZusammenfassend bin ich der Ansicht, dass Kunst im öffentlichen Raum kein Luxus ist, sondern ein Beitrag zur Lebensqualität. Städte sollten daher nicht unbedingt mehr, wohl aber gezielter investieren und die Menschen vor Ort von Anfang an einbeziehen. Dann wird Kunst nicht als Verschwendung wahrgenommen, sondern als etwas, das allen gehört.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-6",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 6",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Ehrenamt und Staat",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Übernehmen Ehrenamtliche zu viele Aufgaben, die eigentlich der Staat erfüllen müsste?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Ohne Ehrenamtliche würden Tafeln, Sportvereine und Flüchtlingshilfe zusammenbrechen. Ihr Engagement ist ein Zeichen einer lebendigen Gesellschaft.“\n\n„Wo Freiwillige einspringen, zieht sich der Staat zurück. Ehrenamt darf kein billiger Ersatz für bezahlte Fachkräfte werden.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Millionen Menschen in Deutschland engagieren sich in ihrer Freizeit unentgeltlich: Sie trainieren Kinder im Fußballverein, verteilen Lebensmittel an Bedürftige oder begleiten Geflüchtete zu Behörden. Gleichzeitig wird die Frage lauter, ob dieses Engagement nicht Lücken füllt, für die eigentlich der Staat zuständig wäre. Im Folgenden möchte ich beide Sichtweisen gegeneinander abwägen.\n\nDie erste Aussage würdigt das Ehrenamt als Ausdruck einer aktiven Bürgergesellschaft. Dem stimme ich ausdrücklich zu. Ehrenamtliche bringen nicht nur Zeit, sondern auch persönliche Zuwendung ein, die sich mit Geld kaum aufwiegen lässt. Wer einem älteren Menschen regelmäßig vorliest oder einem Jugendlichen bei der Lehrstellensuche hilft, schafft Beziehungen, die über eine bloße Dienstleistung weit hinausgehen. Darüber hinaus stärkt das gemeinsame Engagement den Zusammenhalt zwischen Menschen, die sich sonst nie begegnen würden.\n\nDie zweite Aussage weist jedoch auf eine ernstzunehmende Gefahr hin. Die Tafeln etwa wurden ursprünglich gegründet, um überschüssige Lebensmittel sinnvoll zu verwenden. Heute versorgen sie vielerorts Menschen, deren staatliche Leistungen offenbar nicht zum Leben reichen. Ähnliches gilt für Schulen, in denen Eltern ehrenamtlich Bibliotheken betreuen oder Klassenzimmer streichen, weil das Geld dafür fehlt. In solchen Fällen besteht die Gefahr, dass der Staat sich auf das Engagement Freiwilliger verlässt, anstatt selbst ausreichend Mittel bereitzustellen.\n\nMeiner Ansicht nach muss deshalb klar unterschieden werden. Aufgaben, die zur Grundversorgung gehören, wie Bildung, Pflege oder die Sicherung des Existenzminimums, sind staatliche Pflicht und dürfen nicht dauerhaft auf Freiwillige abgewälzt werden. Ehrenamtliches Engagement sollte diese Leistungen ergänzen und bereichern, nicht aber ersetzen. Zudem verdienen Ehrenamtliche mehr Anerkennung, etwa durch Aufwandsentschädigungen, Weiterbildungsangebote oder Vergünstigungen im öffentlichen Nahverkehr.\n\nAus meinem eigenen Umfeld kenne ich eine pensionierte Lehrerin, die seit Jahren Deutschkurse für Zugewanderte gibt, weil es in ihrem Ort keine staatlichen Angebote gibt. So wertvoll ihr Einsatz ist, so bedenklich finde ich, dass ohne sie schlicht niemand unterrichten würde.\n\nAbschließend lässt sich sagen, dass das Ehrenamt unverzichtbar ist, aber nicht missbraucht werden darf. Eine lebendige Gesellschaft braucht beides: engagierte Bürgerinnen und Bürger und einen Staat, der seine Verantwortung wahrnimmt.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-7",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 7",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Werbung im Internet",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte personalisierte Werbung im Internet verboten werden?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Personalisierte Werbung ist ein Geschäft mit unseren intimsten Daten. Sie gehört verboten.“\n\n„Ohne Werbung wären viele Internetangebote nicht kostenlos. Zudem ist passende Werbung für Nutzer oft sogar nützlich.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Wer im Internet nach Laufschuhen sucht, sieht in den folgenden Tagen auf nahezu jeder Seite Werbung für Sportartikel. Möglich wird dies durch die systematische Auswertung unseres Online-Verhaltens. Ob diese Form der Werbung verboten werden sollte, ist Gegenstand einer kontroversen Debatte, die ich im Folgenden aufgreifen möchte.\n\nDie erste Aussage kritisiert, dass personalisierte Werbung auf der Sammlung persönlicher Daten beruht. Diese Kritik halte ich für berechtigt. Aus Suchanfragen, besuchten Seiten und Standortdaten lassen sich erstaunlich genaue Profile erstellen, die Rückschlüsse auf Gesundheit, finanzielle Lage oder politische Einstellungen zulassen. Die meisten Nutzerinnen und Nutzer wissen kaum, welche Informationen über sie gespeichert und an wen sie weitergegeben werden. Die Zustimmung erfolgt meist durch einen schnellen Klick auf ein Fenster, das niemand liest.\n\nDie zweite Aussage verweist dagegen auf das Geschäftsmodell vieler Internetangebote. Nachrichtenseiten, Suchmaschinen oder soziale Netzwerke finanzieren sich überwiegend durch Werbung, und personalisierte Anzeigen bringen deutlich höhere Einnahmen als allgemeine. Fiele diese Einnahmequelle weg, müssten viele Angebote kostenpflichtig werden. Darüber hinaus empfinden manche Menschen es durchaus als angenehm, Anzeigen für Produkte zu sehen, die sie tatsächlich interessieren.\n\nNach Abwägung beider Positionen halte ich ein vollständiges Verbot dennoch für gerechtfertigt, zumindest in seiner heutigen Form. Werbung ist auch ohne umfassende Profile möglich, etwa indem Anzeigen zum Inhalt der jeweiligen Seite passen. Wer einen Artikel über Wanderungen liest, kann Werbung für Wanderschuhe sehen, ohne dass dafür sein gesamtes Surfverhalten ausgewertet werden muss. Diese sogenannte kontextbezogene Werbung wurde lange erfolgreich eingesetzt und respektiert die Privatsphäre.\n\nBesonders schutzbedürftig sind aus meiner Sicht Kinder und Jugendliche, die die Mechanismen hinter der Werbung kaum durchschauen. Für sie sollte personalisierte Werbung in jedem Fall ausgeschlossen sein, und zwar unabhängig davon, ob die Eltern einer Datennutzung zugestimmt haben oder nicht. Hier hat der Gesetzgeber eine besondere Verantwortung.\n\nZusammenfassend lässt sich sagen, dass das Interesse an kostenlosen Angeboten zwar nachvollziehbar ist, aber nicht schwerer wiegen darf als das Recht auf Privatsphäre. Ein Verbot personalisierter Werbung würde das Internet nicht zerstören, sondern es zu einem Ort machen, an dem Nutzer nicht länger selbst das Produkt sind.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-8",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 8",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Sprachtests für Zuwanderer",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten Sprachkenntnisse Voraussetzung für einen dauerhaften Aufenthalt sein?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Sprache ist der Schlüssel zur Integration. Wer dauerhaft hier leben will, muss die Landessprache beherrschen.“\n\n„Viele Menschen arbeiten seit Jahren, zahlen Steuern und sind gut integriert, ohne perfekt Deutsch zu sprechen. Sprachtests schließen gerade die Schwächsten aus.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "In vielen europäischen Ländern ist ein dauerhaftes Aufenthaltsrecht an den Nachweis bestimmter Sprachkenntnisse geknüpft. Befürworter sehen darin einen Anreiz zur Integration, Kritiker hingegen eine unnötige Hürde. Als jemand, der selbst Deutsch als Fremdsprache gelernt hat, möchte ich mich mit dieser Frage auseinandersetzen.\n\nDie erste Aussage bezeichnet die Sprache als Schlüssel zur Integration. Dieser Gedanke ist zweifellos richtig. Wer die Landessprache spricht, kann Formulare verstehen, mit Lehrkräften der eigenen Kinder sprechen, sich beim Arzt verständlich machen und am gesellschaftlichen Leben teilnehmen. Zudem verbessern sich die Chancen auf dem Arbeitsmarkt erheblich, was wiederum Unabhängigkeit und Selbstbewusstsein stärkt. Insofern liegt es auch im Interesse der Zugewanderten selbst, die Sprache zu lernen.\n\nDie zweite Aussage gibt jedoch zu bedenken, dass Integration nicht allein von Sprachkenntnissen abhängt. Es gibt viele Menschen, die seit Jahrzehnten in einem Betrieb arbeiten, Freundschaften pflegen und sich in Vereinen engagieren, ohne jemals eine Prüfung bestanden zu haben. Besonders ältere Menschen, Personen mit wenig Schulbildung oder Analphabeten in ihrer Muttersprache tun sich mit formalen Tests oft schwer, obwohl sie sich im Alltag gut zurechtfinden.\n\nMeiner Meinung nach sind Sprachanforderungen grundsätzlich berechtigt, doch kommt es auf ihre Ausgestaltung an. Der Staat, der Sprachkenntnisse verlangt, muss auch dafür sorgen, dass ausreichend bezahlbare Kurse zur Verfügung stehen, und zwar zu Zeiten, die mit Arbeit und Kinderbetreuung vereinbar sind. Zudem sollten die Anforderungen realistisch sein und besondere Lebensumstände berücksichtigen, etwa durch Ausnahmen für ältere oder kranke Menschen.\n\nAus eigener Erfahrung weiß ich, wie anstrengend es ist, neben einer Vollzeitstelle eine neue Sprache zu lernen. Gleichzeitig hat mich das Ziel einer Prüfung motiviert, dranzubleiben, und mir Türen geöffnet, die mir sonst verschlossen geblieben wären.\n\nAbschließend bin ich der Ansicht, dass Sprachkenntnisse als Voraussetzung für einen dauerhaften Aufenthalt sinnvoll sind, sofern sie als Teil eines fairen Angebots verstanden werden. Fordern und Fördern müssen dabei Hand in Hand gehen, damit Sprachtests nicht ausgrenzen, sondern Teilhabe ermöglichen. Nur so wird aus einer Pflicht eine echte Chance für beide Seiten: für die Zugewanderten ebenso wie für die Gesellschaft, die sie aufnimmt.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-9",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 9",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Fleischkonsum",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte der Staat den Fleischkonsum durch höhere Preise senken?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Billiges Fleisch hat einen hohen Preis, den Tiere, Umwelt und künftige Generationen bezahlen. Eine Abgabe auf Fleisch ist überfällig.“\n\n„Was auf den Teller kommt, entscheidet jeder selbst. Höhere Fleischpreise treffen vor allem Familien mit wenig Geld.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Fleisch ist in deutschen Supermärkten oft erstaunlich günstig zu haben. Gleichzeitig wächst das Bewusstsein dafür, dass die Massentierhaltung erhebliche Folgen für Tiere, Klima und Gesundheit hat. Vor diesem Hintergrund wird diskutiert, ob der Staat durch eine zusätzliche Abgabe den Konsum senken sollte. Diese Frage möchte ich im Folgenden erörtern.\n\nDie erste Aussage argumentiert, dass der niedrige Preis die tatsächlichen Kosten verschleiert. Dieser Gedanke erscheint mir überzeugend. Die Produktion von Fleisch verursacht einen Großteil der Treibhausgase in der Landwirtschaft, belastet Böden und Grundwasser durch Gülle und beansprucht riesige Flächen für den Anbau von Futtermitteln. Hinzu kommen Haltungsbedingungen, die vielen Tieren kaum Bewegung erlauben. Diese Kosten tragen nicht die Käufer an der Kasse, sondern die Allgemeinheit und kommende Generationen.\n\nDie zweite Aussage betont hingegen die Entscheidungsfreiheit des Einzelnen sowie die soziale Dimension. Auch dieses Argument ist ernst zu nehmen. Für Familien mit geringem Einkommen ist Fleisch eine wichtige und vergleichsweise preiswerte Eiweißquelle, und Preiserhöhungen würden sie stärker belasten als Wohlhabende. Zudem ist fraglich, ob der Staat Ernährungsgewohnheiten über den Preis steuern sollte, zumal Essen eng mit Kultur und Tradition verbunden ist.\n\nIch halte eine Abgabe dennoch für sinnvoll, allerdings nur unter zwei Bedingungen. Erstens müssten die Einnahmen zweckgebunden verwendet werden, nämlich für den Umbau der Ställe hin zu einer artgerechteren Tierhaltung. So würden Landwirte nicht bestraft, sondern bei notwendigen Investitionen unterstützt. Zweitens sollte die Belastung für ärmere Haushalte ausgeglichen werden, etwa durch niedrigere Steuern auf Obst, Gemüse und Hülsenfrüchte.\n\nDass sich Gewohnheiten ändern lassen, zeigt mein eigenes Umfeld. In meiner Familie gab es früher fast täglich Fleisch, inzwischen essen wir es höchstens zweimal pro Woche, dafür in besserer Qualität vom Metzger aus der Region. Vermisst hat dabei niemand etwas, und unsere Ausgaben sind insgesamt sogar gesunken.\n\nZusammenfassend bin ich überzeugt, dass ein maßvoll höherer Fleischpreis gerechtfertigt ist, wenn er mit sozialem Ausgleich und echter Unterstützung für die Landwirtschaft verbunden wird. Bevormundung wäre das nicht, sondern lediglich ein ehrlicherer Preis, der die tatsächlichen Folgen unseres Konsums sichtbar macht.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-10",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 10",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Wettbewerbe im Schulsport",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten Schulen sportliche Wettbewerbe stärker fördern?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Wettkämpfe spornen an, stärken den Teamgeist und lehren Kinder, mit Sieg und Niederlage umzugehen.“\n\n„Im Schulsport sollte die Freude an der Bewegung im Mittelpunkt stehen. Ständiger Leistungsvergleich schreckt gerade unsportliche Kinder ab.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Bundesjugendspiele, Schulmeisterschaften und Sportfeste gehören für viele Kinder zum Schuljahr dazu. Ob sie den Spaß an Bewegung fördern oder eher verderben, ist jedoch umstritten. Im Folgenden möchte ich der Frage nachgehen, welchen Stellenwert Wettbewerbe im Schulsport haben sollten.\n\nDie erste Aussage hebt die positiven Seiten des Wettkampfs hervor. In der Tat können Wettbewerbe ungemein motivierend wirken. Wer auf ein Turnier hinarbeitet, trainiert konzentrierter und erlebt, wie sich Anstrengung auszahlt. Mannschaftswettbewerbe fördern überdies den Zusammenhalt, da jeder Einzelne Verantwortung für das Team übernimmt. Und nicht zuletzt lernen Kinder, Niederlagen zu verkraften, eine Fähigkeit, die im späteren Leben von unschätzbarem Wert ist.\n\nDie zweite Aussage gibt allerdings zu bedenken, dass der ständige Vergleich nicht für alle Kinder förderlich ist. Wer etwa beim Weitsprung jedes Mal als Letzter abschneidet und dafür vor der ganzen Klasse belächelt wird, verliert schnell die Lust an Bewegung. Gerade übergewichtige oder motorisch weniger begabte Kinder, die Sport am dringendsten bräuchten, ziehen sich dann ganz zurück. Viele Erwachsene erinnern sich noch heute mit Unbehagen an Situationen, in denen sie bei der Mannschaftswahl als Letzte übrig blieben.\n\nMeines Erachtens schließen sich beide Positionen nicht aus. Wettbewerbe sollten durchaus ihren Platz im Schulsport haben, jedoch nicht im Mittelpunkt stehen. Entscheidend ist, dass es neben klassischen Leistungswettkämpfen auch Formate gibt, in denen Fortschritt statt absoluter Leistung bewertet wird. Zudem könnte das Angebot vielfältiger werden: Klettern, Tanzen oder Kampfsport sprechen oft Kinder an, die mit Leichtathletik wenig anfangen können.\n\nAn der Schule meines Sohnes wurde zum Beispiel ein Sportfest eingeführt, bei dem gemischte Teams aus verschiedenen Klassenstufen gegeneinander antreten. Gewertet wird nicht nur die Schnelligkeit, sondern auch Kreativität und Zusammenarbeit. Nach Aussage der Lehrkräfte nehmen seitdem deutlich mehr Kinder mit Begeisterung teil.\n\nAbschließend lässt sich festhalten, dass Wettbewerbe wertvoll sein können, wenn sie klug gestaltet sind. Ziel des Schulsports sollte es sein, möglichst allen Kindern Freude an Bewegung zu vermitteln, denn diese hält ein Leben lang und ist am Ende wichtiger als jede Medaille oder Urkunde.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-11",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 11",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Digitale Medien im Kindergarten",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Haben Tablets und digitale Medien im Kindergarten etwas zu suchen?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Kinder wachsen in einer digitalen Welt auf. Der Kindergarten sollte sie frühzeitig an einen sinnvollen Umgang mit Medien heranführen.“\n\n„Kleine Kinder brauchen Bewegung, echte Erfahrungen und menschliche Zuwendung, keine Bildschirme. Den Umgang mit Tablets lernen sie früh genug.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "In immer mehr Kindertagesstätten gehören Tablets zur Ausstattung. Erzieherinnen fotografieren damit Bastelarbeiten, Kinder hören Geschichten oder erkunden mit einer Lupen-App Insekten im Garten. Gleichzeitig warnen Fachleute davor, Kleinkinder zu früh an Bildschirme zu gewöhnen. Welche Rolle digitale Medien im Kindergarten spielen sollten, möchte ich im Folgenden erörtern.\n\nDie erste Aussage geht davon aus, dass Kinder ohnehin in einer digitalen Welt aufwachsen und deshalb früh einen sinnvollen Umgang lernen sollten. Dieser Gedanke hat einiges für sich. Viele Kinder kennen Smartphones und Tablets von zu Hause, allerdings meist als Unterhaltungsgerät für Videos und Spiele. Der Kindergarten könnte zeigen, dass man mit diesen Geräten auch selbst etwas gestalten kann, etwa einen kleinen Trickfilm oder ein Hörspiel. Außerdem könnten Kinder aus Familien, in denen kaum Geräte vorhanden sind, auf diese Weise Erfahrungen sammeln.\n\nDie zweite Aussage betont dagegen die Bedürfnisse kleiner Kinder. Auch hier kann ich viel nachvollziehen. In den ersten Lebensjahren lernen Kinder vor allem durch Bewegung, durch Anfassen, Ausprobieren und im direkten Kontakt mit anderen Menschen. Jede Minute vor dem Bildschirm fehlt für diese Erfahrungen. Hinzu kommt, dass viele Kinder zu Hause bereits mehr Bildschirmzeit haben, als Kinderärzte empfehlen.\n\nMeiner Ansicht nach kommt es entscheidend darauf an, wie digitale Medien eingesetzt werden. Ein Tablet, das zur Beschäftigung in die Ecke gelegt wird, hat im Kindergarten nichts verloren. Wird es hingegen gezielt und in kurzen Einheiten genutzt, um Erlebtes festzuhalten oder Fragen zu beantworten, die sich beim Spielen ergeben, kann es den Alltag bereichern. Voraussetzung dafür ist allerdings, dass die Fachkräfte entsprechend geschult werden.\n\nIn der Kita meiner Tochter wird das Tablet beispielsweise nur gemeinsam mit einer Erzieherin genutzt. Nach einem Waldspaziergang suchen die Kinder heraus, welche Vögel sie gehört haben, oder sprechen eine Geschichte zu ihren eigenen Bildern ein. Die meiste Zeit spielen sie aber, wie es sein sollte, draußen und mit den Händen.\n\nZusammenfassend halte ich weder eine vollständige Ablehnung noch eine unkritische Begeisterung für angemessen. Digitale Medien können im Kindergarten einen kleinen, wohldosierten Platz haben, solange Bewegung und menschliche Zuwendung im Mittelpunkt bleiben.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-12",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 12",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Rentenalter",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte das Rentenalter weiter angehoben werden?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Wir leben immer länger. Wer länger lebt, kann und muss auch länger arbeiten, sonst ist die Rente nicht mehr zu finanzieren.“\n\n„Eine Pflegekraft oder ein Dachdecker kann nicht bis 70 arbeiten. Ein höheres Rentenalter ist in Wahrheit eine Rentenkürzung.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Die Menschen in Deutschland leben heute deutlich länger als noch vor einigen Jahrzehnten, während gleichzeitig die geburtenstarken Jahrgänge in den Ruhestand gehen. Daher wird immer wieder vorgeschlagen, das Rentenalter über die bereits beschlossene Grenze hinaus anzuheben. Ob dies ein gerechter Weg ist, möchte ich im Folgenden erörtern.\n\nDie erste Aussage argumentiert mit der gestiegenen Lebenserwartung und der Finanzierbarkeit des Systems. Diese Überlegung ist zunächst nachvollziehbar. Die gesetzliche Rente wird im Wesentlichen von den Beiträgen der Erwerbstätigen bezahlt. Wenn immer weniger Beschäftigte für immer mehr Rentnerinnen und Rentner aufkommen müssen, geraten Beiträge, Rentenniveau oder Staatshaushalt unter Druck. Ein späterer Renteneintritt würde diesen Druck mindern, da mehr Menschen länger einzahlen und kürzer Leistungen beziehen.\n\nDie zweite Aussage verweist jedoch auf ein grundlegendes Gerechtigkeitsproblem. Nicht jede Tätigkeit lässt sich bis ins hohe Alter ausüben. Wer jahrzehntelang schwere körperliche Arbeit verrichtet oder im Schichtdienst gearbeitet hat, ist oft lange vor dem regulären Rentenalter gesundheitlich erschöpft. Für diese Menschen bedeutet eine Anhebung faktisch, dass sie früher mit Abschlägen in Rente gehen müssen und dauerhaft weniger Geld zur Verfügung haben. Hinzu kommt, dass Menschen mit geringem Einkommen statistisch eine niedrigere Lebenserwartung haben.\n\nMeiner Ansicht nach ist eine pauschale Anhebung für alle deshalb ungerecht. Sinnvoller wäre ein flexibles Modell, bei dem Menschen, die länger arbeiten möchten und können, dafür belohnt werden, etwa durch spürbare Zuschläge. Gleichzeitig müssten Beschäftigte in körperlich belastenden Berufen die Möglichkeit haben, ohne große Einbußen früher auszuscheiden. Darüber hinaus ließe sich die Finanzierung auch auf anderen Wegen stabilisieren, beispielsweise indem mehr Frauen Vollzeit arbeiten können, weil ausreichend Kinderbetreuung vorhanden ist, oder indem gezielt Fachkräfte aus dem Ausland gewonnen werden.\n\nIn meinem Bekanntenkreis gibt es beide Fälle: einen Architekten, der mit 68 noch begeistert Projekte betreut, und eine Krankenschwester, die mit 60 wegen Rückenproblemen kaum noch arbeiten kann. Ein einheitliches Rentenalter wird keinem der beiden gerecht.\n\nZusammenfassend halte ich nicht ein höheres, sondern ein flexibleres Rentenalter für die richtige Antwort auf den demografischen Wandel, weil es die Unterschiede zwischen den Berufen ernst nimmt.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-13",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 13",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Öffentlich-rechtlicher Rundfunk",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Brauchen wir in Zeiten von Streamingdiensten noch einen öffentlich-rechtlichen Rundfunk?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Unabhängige, gut recherchierte Nachrichten sind für eine Demokratie unverzichtbar. Der öffentlich-rechtliche Rundfunk ist wichtiger denn je.“\n\n„Junge Menschen schauen kaum noch lineares Fernsehen. Warum sollen alle für ein Programm bezahlen, das viele gar nicht nutzen?“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Während Streamingdienste mit aufwendigen Serien um Abonnenten werben, verlieren klassische Fernsehsender vor allem beim jüngeren Publikum an Bedeutung. Dennoch zahlt jeder Haushalt in Deutschland einen Rundfunkbeitrag. Ob dieses Modell noch zeitgemäß ist, soll im Folgenden erörtert werden.\n\nDie erste Aussage betont die Bedeutung unabhängiger Information für die Demokratie. Dieser Gedanke ist meines Erachtens zentral. Private Anbieter müssen Gewinne erzielen und orientieren sich daher an Einschaltquoten oder Klickzahlen. Aufwendige Recherchen, Berichte aus entlegenen Regionen oder Sendungen für kleine Zielgruppen rechnen sich oft nicht. Ein beitragsfinanzierter Rundfunk ist hingegen nicht auf Werbekunden angewiesen und kann sich solche Angebote leisten. Gerade in Zeiten, in denen sich Falschmeldungen in sozialen Netzwerken rasant verbreiten, sind verlässliche Informationsquellen von großem Wert.\n\nDie zweite Aussage stellt die Frage nach der Gerechtigkeit des Beitrags. Auch dieser Einwand ist verständlich. Viele junge Menschen informieren sich überwiegend online und schalten den Fernseher kaum noch ein. Dass sie dennoch denselben Beitrag zahlen wie regelmäßige Zuschauer, empfinden manche als Bevormundung. Zudem wird kritisiert, dass die Sender viel Geld für Sportrechte, Unterhaltungsshows oder eine aufwendige Verwaltung ausgeben.\n\nMeiner Ansicht nach spricht dies nicht gegen den öffentlich-rechtlichen Rundfunk an sich, wohl aber für eine Reform. Ähnlich wie Schulen oder Bibliotheken ist er eine Einrichtung, von der die Gesellschaft als Ganzes profitiert, auch wenn nicht jeder sie persönlich nutzt. Allerdings sollten sich die Sender stärker auf ihren Kernauftrag konzentrieren: Information, Bildung und Kultur. Zudem müssten sie ihre Inhalte konsequent dort anbieten, wo junge Menschen sich aufhalten, also in Mediatheken, Podcasts und auf Videoplattformen.\n\nDass dies gelingen kann, zeigen einige Formate, die gezielt für ein junges Publikum im Netz produziert werden und dort große Reichweiten erzielen. Sie erklären komplexe politische Themen verständlich und zeigen, dass öffentlich-rechtliche Inhalte keineswegs altmodisch sein müssen.\n\nZusammenfassend bin ich überzeugt, dass eine Demokratie unabhängige Medien braucht, die nicht von Werbekunden abhängen. Der öffentlich-rechtliche Rundfunk sollte daher erhalten bleiben, sich aber schlanker, digitaler und stärker auf seinen eigentlichen Auftrag ausgerichtet aufstellen. Nur so wird er auch künftig breite Akzeptanz finden.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-14",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 14",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Prüfungen an Hochschulen",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten Hochschulen mündliche Prüfungen gegenüber schriftlichen Hausarbeiten bevorzugen?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Seit Programme auf Knopfdruck ganze Hausarbeiten schreiben können, ist nur noch die mündliche Prüfung ein verlässlicher Leistungsnachweis.“\n\n„Wissenschaftliches Schreiben ist eine Kernkompetenz. Wer Hausarbeiten abschafft, nimmt Studierenden die Chance, gründliches Arbeiten zu lernen.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Mit dem Aufkommen von Textgeneratoren stehen Hochschulen vor einer neuen Herausforderung: Wie lässt sich noch feststellen, ob eine Hausarbeit tatsächlich von den Studierenden selbst verfasst wurde? Manche Lehrende fordern daher, verstärkt auf mündliche Prüfungen zu setzen. Ob dies der richtige Weg ist, möchte ich im Folgenden erörtern.\n\nDie erste Aussage geht davon aus, dass schriftliche Arbeiten ihren Wert als Leistungsnachweis verloren haben. Dieser Befund ist nicht ganz von der Hand zu weisen. Erkennungsprogramme arbeiten bislang unzuverlässig, und ein Verdacht lässt sich kaum beweisen. In einer mündlichen Prüfung hingegen zeigt sich unmittelbar, ob jemand ein Thema verstanden hat, Zusammenhänge erklären und auf unerwartete Fragen reagieren kann. Zudem ist die Fähigkeit, frei und überzeugend zu sprechen, in vielen Berufen von großer Bedeutung.\n\nDie zweite Aussage betont dagegen, dass das Verfassen wissenschaftlicher Texte selbst eine zentrale Kompetenz darstellt. Auch dem stimme ich zu. Beim Schreiben einer Hausarbeit lernt man, Quellen zu recherchieren und kritisch zu bewerten, eine Fragestellung einzugrenzen und eine Argumentation über viele Seiten hinweg schlüssig aufzubauen. Diese Fähigkeiten lassen sich in einer zwanzigminütigen Prüfung kaum abbilden. Hinzu kommt, dass mündliche Prüfungen für Studierende mit Prüfungsangst oder für Nicht-Muttersprachler eine besondere Hürde darstellen können.\n\nMeiner Ansicht nach wäre es ein Fehler, schriftliche Arbeiten aufzugeben. Sinnvoller erscheint mir eine Kombination beider Formen. Studierende könnten weiterhin Hausarbeiten verfassen, diese jedoch anschließend in einem kurzen Gespräch verteidigen. Auf diese Weise würde schnell deutlich, ob die Arbeit tatsächlich auf eigenem Verständnis beruht. Darüber hinaus könnten Lehrende stärker den Entstehungsprozess begleiten, etwa durch Zwischenberichte oder Gliederungsentwürfe, anstatt nur das Endergebnis zu bewerten.\n\nAn meiner früheren Universität wurde dieses Verfahren in einigen Seminaren bereits erprobt. Die Erfahrungen waren überwiegend positiv: Die Studierenden setzten sich intensiver mit ihren Themen auseinander, und die Gespräche erwiesen sich häufig als die lehrreichste Phase des Semesters.\n\nZusammenfassend lässt sich festhalten, dass neue Technologien die Hochschulen zwingen, ihre Prüfungsformen zu überdenken. Die Antwort sollte jedoch nicht im Verzicht auf das Schreiben liegen, sondern in einer klugen Verbindung von schriftlicher und mündlicher Leistung.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-15",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 15",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Mieten in Großstädten",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte der Staat Mieten in Großstädten stärker begrenzen?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Wohnen ist ein Grundbedürfnis und keine Ware. Ohne strenge Mietobergrenzen werden Normalverdiener aus den Städten verdrängt.“\n\n„Mietobergrenzen schrecken Investoren ab. Am Ende wird weniger gebaut, und die Wohnungsnot verschärft sich weiter.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "In vielen Großstädten müssen Mieterinnen und Mieter inzwischen einen erheblichen Teil ihres Einkommens für die Wohnung aufwenden. Wer umziehen muss, findet häufig nur noch Angebote, die weit über dem eigenen Budget liegen. Vor diesem Hintergrund wird gefordert, die Mieten durch strengere staatliche Vorgaben zu begrenzen. Ob dies ein geeignetes Mittel ist, möchte ich im Folgenden erörtern.\n\nDie erste Aussage bezeichnet Wohnen als Grundbedürfnis, das nicht allein dem Markt überlassen werden dürfe. Diese Haltung teile ich im Kern. Wenn Krankenpflegerinnen, Erzieher oder Busfahrer es sich nicht mehr leisten können, in der Stadt zu wohnen, in der sie arbeiten, hat das Folgen für alle. Sie pendeln dann lange Strecken, was Zeit und Kraft kostet, und Viertel verlieren ihre soziale Mischung. Ohne Regeln besteht die Gefahr, dass Innenstädte zu Orten werden, die nur noch Wohlhabenden offenstehen.\n\nDie zweite Aussage warnt hingegen vor den Nebenwirkungen staatlicher Eingriffe. Auch dieser Einwand verdient Beachtung. Wenn Vermieter keine kostendeckenden Mieten mehr verlangen dürfen, verzichten sie womöglich auf Modernisierungen oder investieren lieber in anderen Regionen. Zudem lösen Mietobergrenzen das eigentliche Problem nicht: Es gibt schlicht zu wenige Wohnungen. Eine Begrenzung verteilt den Mangel nur anders, beseitigt ihn aber nicht.\n\nMeiner Ansicht nach braucht es beides: kurzfristigen Schutz für Mieter und langfristig mehr Wohnraum. Mietpreisbremsen können verhindern, dass Mieten bei Neuvermietungen ins Uferlose steigen, sollten aber Ausnahmen für Neubauten vorsehen, damit sich Bauen weiterhin lohnt. Gleichzeitig müssten Städte deutlich mehr bezahlbaren Wohnraum schaffen, etwa durch kommunale Wohnungsbaugesellschaften, schnellere Genehmigungsverfahren und die Umwandlung leerstehender Büros in Wohnungen.\n\nAls Beispiel wird häufig Wien genannt, wo ein großer Teil der Bevölkerung in geförderten oder städtischen Wohnungen lebt. Die Stadt hat über Jahrzehnte konsequent in den eigenen Wohnungsbestand investiert, anstatt ihn zu verkaufen. Dadurch bleibt Wohnen dort für breite Schichten vergleichsweise erschwinglich.\n\nZusammenfassend bin ich der Ansicht, dass Mietbegrenzungen allein die Wohnungsnot nicht lösen, als vorübergehender Schutz aber notwendig sind. Entscheidend ist, dass der Staat zugleich aktiv baut und damit die Ursache des Problems angeht.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-16",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 16",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Kennzeichnung von Lebensmitteln",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten Lebensmittelhersteller zu einer deutlicheren Kennzeichnung verpflichtet werden?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Verbraucher werden mit Bildern von Bauernhöfen und Begriffen wie „natürlich“ getäuscht. Nur strenge Kennzeichnungspflichten schaffen Klarheit.“\n\n„Schon heute stehen auf jeder Verpackung Zutaten und Nährwerte. Wer sich informieren will, kann das. Noch mehr Vorschriften verwirren nur.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Auf Joghurtbechern grasen Kühe auf grünen Almwiesen, Frühstücksflocken werben mit „Vollkorn“ und „ohne Zuckerzusatz“. Wer genauer hinsieht, stellt jedoch oft fest, dass die Wirklichkeit wenig mit diesen Versprechen zu tun hat. Deshalb wird gefordert, Hersteller zu einer deutlicheren und ehrlicheren Kennzeichnung zu verpflichten. Diese Forderung möchte ich im Folgenden diskutieren.\n\nDie erste Aussage wirft den Herstellern vor, ihre Kundschaft gezielt zu täuschen. Dieser Vorwurf scheint mir in vielen Fällen berechtigt. Begriffe wie „natürlich“ oder „traditionell“ sind rechtlich kaum geschützt und können daher sehr frei verwendet werden. Bilder von Früchten auf der Verpackung suggerieren einen hohen Fruchtanteil, obwohl das Produkt hauptsächlich aus Aroma besteht. Viele Verbraucherinnen und Verbraucher treffen ihre Kaufentscheidung im Supermarkt innerhalb weniger Sekunden und orientieren sich dabei vor allem an solchen Signalen.\n\nDie zweite Aussage verweist dagegen auf die bereits bestehenden Pflichtangaben. Es stimmt, dass Zutatenliste und Nährwerttabelle viele Informationen liefern. Allerdings sind diese häufig klein gedruckt auf der Rückseite zu finden und für Laien schwer zu deuten. Wer weiß schon auf Anhieb, ob 12 Gramm Zucker pro 100 Gramm viel oder wenig sind? Insofern überzeugt mich das Argument, wer wolle, könne sich informieren, nur bedingt.\n\nMeiner Meinung nach geht es nicht um mehr, sondern um verständlichere Informationen. Eine einfache, farbige Kennzeichnung auf der Vorderseite, wie sie in einigen Ländern bereits verbreitet ist, ermöglicht einen schnellen Vergleich. Zudem sollten irreführende Abbildungen und unklare Werbebegriffe strenger geregelt werden. Ein Produkt, das nur Spuren von Erdbeeren enthält, sollte nicht mit einer großen Erdbeere auf der Packung werben dürfen.\n\nAus eigener Erfahrung kann ich sagen, dass mich eine solche Kennzeichnung bereits mehrfach überrascht hat. Ein vermeintlich gesundes Müsli schnitt bei einem Vergleich schlechter ab als manche Kekse, was ich ohne die farbige Markierung nie bemerkt hätte.\n\nZusammenfassend halte ich eine verpflichtende, leicht verständliche Kennzeichnung für notwendig. Sie bevormundet niemanden, sondern ermöglicht erst eine wirklich freie Entscheidung. Ehrliche Hersteller hätten davon ohnehin nichts zu befürchten, im Gegenteil: Sie könnten sich mit guten Produkten endlich sichtbar von der Konkurrenz abheben.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-17",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 17",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Reparieren statt Wegwerfen",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollte es ein Recht auf Reparatur für Elektrogeräte geben?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Geräte werden so gebaut, dass man sie nicht reparieren kann. Ein Recht auf Reparatur schont Ressourcen und den Geldbeutel.“\n\n„Technischer Fortschritt braucht Innovation. Wer Hersteller zu reparierbaren Geräten zwingt, macht Produkte teurer und bremst die Entwicklung.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Ein Smartphone mit schwachem Akku, eine Waschmaschine mit defekter Pumpe: Häufig lohnt sich die Reparatur nicht, weil Ersatzteile fehlen, die Geräte verklebt sind oder der Kostenvoranschlag fast so hoch ist wie der Preis eines neuen Geräts. Daher wird zunehmend ein Recht auf Reparatur gefordert. Welche Argumente dafür und dagegen sprechen, möchte ich im Folgenden darlegen.\n\nDie erste Aussage kritisiert, dass viele Produkte bewusst so konstruiert werden, dass sie sich kaum reparieren lassen. Ob dahinter immer Absicht steckt, lässt sich schwer nachweisen, doch das Ergebnis ist eindeutig: Geräte, die durch den Austausch eines einzigen Teils noch jahrelang funktionieren könnten, landen im Müll. Dabei werden wertvolle Rohstoffe verschwendet, deren Abbau oft unter fragwürdigen Bedingungen stattfindet. Zudem belastet der ständige Neukauf die Haushaltskasse erheblich.\n\nDie zweite Aussage warnt dagegen davor, dass entsprechende Vorschriften Innovationen behindern könnten. Es ist richtig, dass besonders flache und leichte Geräte nur durch kompakte, verklebte Bauweisen möglich sind. Wenn Akkus austauschbar sein müssen, wird das Gerät womöglich etwas dicker oder teurer. Zudem argumentieren manche Hersteller, dass unsachgemäße Reparaturen die Sicherheit gefährden können, etwa bei Lithium-Akkus.\n\nNach Abwägung beider Positionen halte ich ein Recht auf Reparatur dennoch für überfällig. Ein etwas höherer Anschaffungspreis rechnet sich, wenn ein Gerät dafür doppelt so lange hält. Und Innovation muss nicht bedeuten, jedes Jahr ein neues Modell auf den Markt zu bringen; sie kann auch darin bestehen, langlebige und modular aufgebaute Produkte zu entwickeln. Hersteller sollten daher verpflichtet werden, Ersatzteile und Reparaturanleitungen über viele Jahre zu angemessenen Preisen bereitzustellen, und zwar auch für unabhängige Werkstätten.\n\nWie viel sich mit einfachen Mitteln erreichen lässt, erlebe ich regelmäßig in einem Reparaturcafé in meinem Viertel. Dort helfen ehrenamtliche Fachleute dabei, Toaster, Lampen oder Fahrräder wieder in Gang zu bringen. Erstaunlich oft liegt der Fehler nur an einem kleinen, günstigen Teil, und die Besucher gehen mit dem guten Gefühl nach Hause, etwas vor dem Müll bewahrt zu haben.\n\nZusammenfassend bin ich überzeugt, dass ein Recht auf Reparatur Umwelt und Verbraucher gleichermaßen schützt. Die Hersteller sind gefordert, Langlebigkeit als Qualitätsmerkmal zu begreifen.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-18",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 18",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Gap Year",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sollten junge Menschen nach der Schule zunächst ein Jahr Pause einlegen?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Ein Jahr Auszeit nach dem Abitur hilft, sich selbst kennenzulernen und eine bewusstere Studien- oder Berufswahl zu treffen.“\n\n„Ein Gap Year ist oft nichts anderes als ein verlängerter Urlaub. Wer früher anfängt, hat im Beruf einen Vorsprung.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Nach dem Schulabschluss stehen viele junge Menschen vor der Frage, ob sie direkt ein Studium oder eine Ausbildung beginnen oder zunächst ein Jahr lang etwas anderes machen sollen, etwa reisen, jobben oder einen Freiwilligendienst leisten. Diese Entscheidung wird in Familien häufig kontrovers diskutiert. Im Folgenden möchte ich die Vor- und Nachteile eines solchen Jahres abwägen.\n\nDie erste Aussage sieht in der Auszeit eine Chance zur Selbstfindung. Dem kann ich in vielerlei Hinsicht zustimmen. Viele Schulabgängerinnen und Schulabgänger sind gerade einmal achtzehn Jahre alt und haben kaum Erfahrungen außerhalb von Schule und Elternhaus gesammelt. Wer ein Jahr lang in einem anderen Land lebt oder in einem sozialen Projekt mitarbeitet, wird selbstständiger und lernt, mit unbekannten Situationen umzugehen. Zudem stellt man oft erst in der Praxis fest, welche Tätigkeiten einem wirklich liegen. Das kann helfen, einen späteren Studienabbruch zu vermeiden.\n\nDie zweite Aussage hält dem entgegen, dass ein solches Jahr häufig ohne klares Ziel verbracht wird. Dieser Einwand ist nicht unberechtigt. Nicht jedes Gap Year besteht aus sinnvollen Erfahrungen; manche verbringen die Zeit vor allem mit Feiern oder zu Hause vor dem Computer. Darüber hinaus kostet eine Weltreise viel Geld, das sich nicht jede Familie leisten kann. Ob ein Jahr Vorsprung im Beruf tatsächlich entscheidend ist, bezweifle ich allerdings, denn die meisten Menschen arbeiten heute über vierzig Jahre lang.\n\nMeiner Ansicht nach kommt es weniger auf das Jahr selbst als auf seine Gestaltung an. Ein Gap Year lohnt sich vor allem dann, wenn man sich im Voraus Gedanken über seine Ziele macht und die Zeit bewusst nutzt, etwa für einen Freiwilligendienst, ein Praktikum oder einen Sprachaufenthalt. Wer hingegen bereits genau weiß, was er studieren möchte, und motiviert ist, sollte sich nicht gedrängt fühlen, eine Pause einzulegen.\n\nIch selbst habe nach dem Abitur sechs Monate in einem Kinderheim in Peru gearbeitet und anschließend in einem Café gejobbt. Diese Zeit hat mich nicht nur sprachlich, sondern auch persönlich stark geprägt, und sie hat mich letztlich zu meinem Studium der Sozialen Arbeit geführt.\n\nZusammenfassend lässt sich sagen, dass ein Gap Year eine wertvolle Erfahrung sein kann, aber keine Pflicht. Entscheidend ist, dass junge Menschen die Zeit nach der Schule bewusst und mit einem Ziel vor Augen gestalten.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-19",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 19",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 1 · Videospiele",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Sind Videospiele mehr als nur Zeitverschwendung?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Videospiele fördern Reaktionsvermögen, strategisches Denken und Teamarbeit. Sie sind längst ein anerkanntes Kulturgut.“\n\n„Viele Jugendliche verbringen täglich Stunden vor Spielen, die gezielt süchtig machen sollen. Für Schule, Sport und Freunde bleibt kaum Zeit.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Videospiele gehören für Millionen Menschen zum Alltag, und zwar längst nicht nur für Jugendliche. Dennoch haftet ihnen bei vielen Eltern und Lehrkräften noch immer der Ruf an, reine Zeitverschwendung zu sein. Ob dieses Urteil gerechtfertigt ist, möchte ich im Folgenden erörtern.\n\nDie erste Aussage betont die positiven Seiten des Spielens. Tatsächlich verlangen viele Spiele weit mehr als schnelle Finger. Wer in einem Strategiespiel eine Stadt aufbaut, muss Ressourcen planen, Prioritäten setzen und langfristige Folgen seiner Entscheidungen bedenken. In Mehrspielerspielen ist zudem Zusammenarbeit gefragt: Aufgaben werden verteilt, Absprachen getroffen, Konflikte gelöst. Darüber hinaus erzählen manche Spiele vielschichtige Geschichten und regen zum Nachdenken über moralische Fragen an. Nicht ohne Grund werden Spiele inzwischen auch als Kulturgut gefördert.\n\nDie zweite Aussage weist dagegen auf die Gefahren übermäßigen Spielens hin. Dieses Problem lässt sich nicht leugnen. Viele Spiele sind bewusst so gestaltet, dass man immer weiterspielt, etwa durch tägliche Belohnungen oder Zufallsgewinne gegen echtes Geld. Wer täglich viele Stunden spielt, vernachlässigt leicht Schlaf, Bewegung und persönliche Kontakte. Insbesondere bei Kindern und Jugendlichen kann dies schulische Leistungen und Gesundheit beeinträchtigen.\n\nMeiner Ansicht nach liegt die Wahrheit, wie so oft, in der Mitte. Videospiele sind weder grundsätzlich wertvoll noch grundsätzlich schädlich; es kommt auf das Spiel, die Dauer und das Alter der Spielenden an. Eltern sollten sich daher für die Spiele ihrer Kinder interessieren, anstatt sie pauschal zu verurteilen, und gemeinsam mit ihnen klare Zeitregeln vereinbaren. Gleichzeitig sollte der Gesetzgeber Mechanismen, die an Glücksspiel erinnern, in Spielen für Minderjährige strenger regulieren.\n\nIn meiner eigenen Jugend habe ich durch ein Abenteuerspiel, das nur auf Englisch erhältlich war, mehr Vokabeln gelernt als in so mancher Schulstunde. Gleichzeitig erinnere ich mich an Phasen, in denen ich nachts zu lange gespielt habe und am nächsten Morgen kaum dem Unterricht folgen konnte.\n\nZusammenfassend bin ich überzeugt, dass Videospiele mehr sein können als Zeitverschwendung. Wie bei Büchern oder Filmen kommt es darauf an, bewusst auszuwählen und das richtige Maß zu finden. Dann können Spiele sogar eine echte Bereicherung sein.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "telc-c1-schreiben-20",
+   "examen": "telc",
+   "nivel": "C1",
+   "modulo": "schreiben",
+   "titulo": "Modellsatz 20",
+   "minutos": 70,
+   "teile": [
+    {
+     "titulo": "Thema 2 · Tiere im Zoo",
+     "consigna": "Schreiben Sie eine Erörterung zum Thema „Haben Zoos in der heutigen Zeit noch eine Berechtigung?“. Gehen Sie auf beide Aussagen ein und begründen Sie Ihre eigene Position. Schreiben Sie circa 350 Wörter.",
+     "texto": "„Zoos tragen zum Artenschutz bei und ermöglichen es Kindern, Tiere hautnah zu erleben. Ohne sie wären manche Arten bereits ausgestorben.“\n\n„Kein noch so großes Gehege ersetzt die Freiheit. Wildtiere gehören nicht hinter Gitter, nur damit Menschen sie anschauen können.“",
+     "escribir": {
+      "puntos": [
+       "Einleitung ins Thema",
+       "Auseinandersetzung mit beiden Aussagen",
+       "Eigene Position mit Begründung und Beispielen",
+       "Schluss"
+      ],
+      "palabras": [
+       320,
+       400
+      ],
+      "modelo": "Für viele Familien gehört ein Zoobesuch zu den schönsten Ausflügen des Jahres. Gleichzeitig mehren sich kritische Stimmen, die die Haltung von Wildtieren in Gefangenschaft grundsätzlich infrage stellen. Im Folgenden möchte ich erörtern, ob Zoos heute noch zeitgemäß sind.\n\nDie erste Aussage verweist auf den Beitrag der Zoos zum Artenschutz und zur Bildung. Diesen Beitrag halte ich für bedeutsam. Moderne Zoos beteiligen sich an internationalen Zuchtprogrammen für bedrohte Tierarten, und einige Arten, die in freier Wildbahn bereits verschwunden waren, konnten auf diese Weise erhalten und teilweise sogar wieder ausgewildert werden. Zudem wecken Zoos bei Kindern Begeisterung für die Natur. Wer einmal einen Elefanten aus der Nähe gesehen hat, interessiert sich womöglich eher für den Schutz seines Lebensraums als jemand, der ihn nur aus dem Fernsehen kennt.\n\nDie zweite Aussage betont hingegen das Leid der Tiere in Gefangenschaft. Auch dieser Einwand wiegt schwer. Tiere, die in der Natur weite Strecken zurücklegen, wie etwa Eisbären oder Großkatzen, zeigen in Gehegen manchmal auffällige Verhaltensweisen, zum Beispiel ständiges Hin- und Herlaufen. Selbst großzügige Anlagen können ihre natürlichen Lebensräume nur unzureichend nachbilden. Hinzu kommt, dass in vielen Zoos noch immer Arten gehalten werden, die nicht bedroht sind und vor allem als Publikumsmagnet dienen.\n\nMeiner Ansicht nach haben Zoos durchaus eine Berechtigung, allerdings nur, wenn sie sich grundlegend wandeln. Sie sollten sich auf Arten konzentrieren, die sie artgerecht halten können und deren Schutz tatsächlich von Zuchtprogrammen profitiert. Tiere mit großem Bewegungsdrang sollten hingegen nur dort gehalten werden, wo ausreichend Platz vorhanden ist. Darüber hinaus sollten Zoos einen Teil ihrer Einnahmen in Schutzprojekte in den Herkunftsländern investieren.\n\nIn einem Zoo, den ich kürzlich besucht habe, wurde dieser Ansatz bereits umgesetzt. Statt vieler kleiner Gehege gab es wenige, sehr weitläufige Anlagen, und an jeder Station wurde erklärt, wie der Zoo den Lebensraum der jeweiligen Art in der Natur unterstützt.\n\nZusammenfassend bin ich der Ansicht, dass Zoos nicht abgeschafft, sondern zu echten Artenschutzzentren weiterentwickelt werden sollten. Das Wohl der Tiere muss dabei stets Vorrang vor dem Unterhaltungswert haben.",
+      "revision": [
+       "Introducción con el tema y tu tesis",
+       "Las dos citas comentadas y tu posición argumentada",
+       "Ejemplos concretos; contraargumento y réplica",
+       "Conectores C1 y nominalizaciones naturales",
+       "Conclusión clara",
+       "Unas 350 palabras"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
