@@ -2,7 +2,9 @@
 # Se importa desde contenido2.py. base.py es idéntico al de lesen/, así que da igual cuál se cargue primero.
 import importlib
 RESTO=[]
-for m,vs in [("s_telc_sprach",["SPRACH_B1","SPRACH_B2","SPRACH_C1"])]:
+for m,vs in [("s_telc_sprach",["SPRACH_B1","SPRACH_B2","SPRACH_C1"]),
+               ("s_goethe_a1",["GA1"]),("s_goethe_a2",["GA2"]),("s_telc_a",["TA1","TA2"]),("s_goethe_b1",["GB1"]),
+               ("s_goethe_b2",["GB2"]),("s_goethe_c1",["GC1"]),("s_telc_b",["TB1","TB2"]),("s_telc_c1",["TC1"])]:
     try: mod=importlib.import_module(m)
     except ModuleNotFoundError as e:
         if e.name==m: continue
