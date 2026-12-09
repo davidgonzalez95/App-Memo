@@ -216933,6 +216933,3366 @@
    ]
   },
   {
+   "id": "goethe-b1-hoeren-t1-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Das Fest findet nicht im Garten statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la lluvia cocinan en su piso.",
+       "audio": {
+        "id": "gb1t1p1-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Anke, hier ist Bettina. Du, wegen Samstag: Das Grillfest im Garten können wir leider vergessen, es soll den ganzen Tag regnen. Ich habe mir überlegt, dass wir stattdessen bei mir in der Wohnung kochen. Jeder bringt etwas mit. Könntest du einen Salat machen? Um den Nachtisch kümmert sich Paul. Ruf mich bitte an, ob du kommst."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Anke mitbringen?",
+       "o": [
+        "einen Nachtisch",
+        "etwas zum Grillen",
+        "einen Salat"
+       ],
+       "c": 2,
+       "exp": "El postre lo trae Paul."
+      },
+      {
+       "p": "Im Norden scheint morgen die Sonne.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Nublado con algo de lluvia.",
+       "audio": {
+        "id": "gb1t1p1-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und nun das Wetter für morgen. Im Norden bleibt es den ganzen Tag bewölkt, gelegentlich fällt etwas Regen. Im Süden scheint dagegen am Vormittag die Sonne, am Nachmittag können dort aber kräftige Gewitter entstehen. Die Temperaturen liegen zwischen 18 Grad an der Küste und 27 Grad am Oberrhein."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was kann im Süden am Nachmittag passieren?",
+       "o": [
+        "Es schneit.",
+        "Es wird kälter.",
+        "Es kann Gewitter geben."
+       ],
+       "c": 2,
+       "exp": "Tormentas por la tarde."
+      },
+      {
+       "p": "Die Haushaltswaren sind vorübergehend an einem anderen Ort.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos semanas en la segunda planta.",
+       "audio": {
+        "id": "gb1t1p1-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Kundinnen und Kunden, wegen Umbauarbeiten ist unsere Abteilung für Haushaltswaren ab heute für zwei Wochen im zweiten Stock zu finden, direkt neben den Spielwaren. Die Kasse im Erdgeschoss bleibt geöffnet. Als kleine Entschuldigung bekommen Sie in dieser Zeit auf alle Töpfe und Pfannen zehn Prozent Rabatt."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was ist in dieser Zeit billiger?",
+       "o": [
+        "Spielwaren",
+        "alle Waren im Erdgeschoss",
+        "Töpfe und Pfannen"
+       ],
+       "c": 2,
+       "exp": "10 % en ollas y sartenes."
+      },
+      {
+       "p": "Herr Lindners Termin fällt aus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le atiende otra doctora a la misma hora.",
+       "audio": {
+        "id": "gb1t1p1-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Lindner, hier ist die Zahnarztpraxis Dr. Seifert. Sie haben morgen um neun Uhr einen Termin bei uns. Leider ist Frau Doktor Seifert krank. Ihre Kollegin, Frau Doktor Brandt, kann Sie aber zur gleichen Zeit behandeln. Wenn Sie lieber warten möchten, bis Frau Seifert wieder da ist, rufen Sie uns bitte heute noch an."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann soll Herr Lindner anrufen?",
+       "o": [
+        "heute, wenn er den Termin verschieben möchte",
+        "morgen um neun Uhr",
+        "wenn Frau Seifert wieder gesund ist"
+       ],
+       "c": 0,
+       "exp": "Hoy, si prefiere esperar."
+      },
+      {
+       "p": "Die Busse der Linie 12 fahren ab Montag zu anderen Zeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Die Fahrzeiten bleiben gleich».",
+       "audio": {
+        "id": "gb1t1p1-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hier ist Radio Mittelland mit einem Hinweis für alle Pendler: Ab nächstem Montag fährt die Buslinie 12 nicht mehr über den Marktplatz, sondern über die Bahnhofstraße. Die Haltestelle Marktplatz wird an die Ecke Kirchgasse verlegt. Die Fahrzeiten bleiben gleich. Neue Fahrpläne bekommen Sie im Kundenzentrum am Bahnhof."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo bekommt man den neuen Fahrplan?",
+       "o": [
+        "im Kundenzentrum am Bahnhof",
+        "im Bus",
+        "an der Haltestelle Kirchgasse"
+       ],
+       "c": 0,
+       "exp": "Centro de atención en la estación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Frank wartet vor Simones Tür.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Espera en la cafetería de la esquina.",
+       "audio": {
+        "id": "gb1t1p2-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Simone, ich bin's, Frank. Ich stehe gerade vor deinem Haus, aber niemand macht auf. Hatten wir nicht gesagt, dass ich um vier die Bohrmaschine abhole? Ich warte jetzt noch zehn Minuten im Café an der Ecke. Wenn du bis dahin nicht kommst, versuche ich es morgen Vormittag noch einmal."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was möchte Frank bei Simone holen?",
+       "o": [
+        "ein Paket",
+        "eine Bohrmaschine",
+        "einen Schlüssel"
+       ],
+       "c": 1,
+       "exp": "«die Bohrmaschine abhole»."
+      },
+      {
+       "p": "Der Zug nach Hamburg kommt später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "25 minutos de retraso.",
+       "audio": {
+        "id": "gb1t1p2-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Achtung, eine Information für die Fahrgäste des ICE nach Hamburg: Ihr Zug hat heute etwa 25 Minuten Verspätung. Grund ist eine Signalstörung. Reisende mit Anschluss nach Kiel nehmen bitte den Regionalzug um 14:10 Uhr von Gleis 7. Wir bitten um Ihr Verständnis."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was sollen Reisende nach Kiel tun?",
+       "o": [
+        "auf den ICE warten",
+        "einen anderen Zug nehmen",
+        "am Schalter fragen"
+       ],
+       "c": 1,
+       "exp": "Regional de las 14:10."
+      },
+      {
+       "p": "Das Material zum Drachenbauen kostet nichts.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«das Material ist kostenlos».",
+       "audio": {
+        "id": "gb1t1p2-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Und hier ein Veranstaltungstipp: Am Sonntag findet im Stadtpark wieder das große Drachenfest statt. Kinder können ab zehn Uhr unter Anleitung eigene Drachen bauen; das Material ist kostenlos. Um 14 Uhr startet dann der Wettbewerb um den schönsten Drachen. Bei Regen wird das Fest auf den nächsten Sonntag verschoben."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was passiert, wenn es regnet?",
+       "o": [
+        "Das Fest findet in einer Halle statt.",
+        "Das Fest findet eine Woche später statt.",
+        "Das Fest fällt ganz aus."
+       ],
+       "c": 1,
+       "exp": "Se aplaza al domingo siguiente."
+      },
+      {
+       "p": "Der neue Pass ist schon da.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Der Pass ist jetzt fertig».",
+       "audio": {
+        "id": "gb1t1p2-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, hier ist Frau Ott vom Bürgeramt. Sie haben bei uns einen neuen Reisepass beantragt. Der Pass ist jetzt fertig. Sie können ihn montags bis freitags von acht bis zwölf Uhr abholen. Bitte bringen Sie Ihren alten Pass mit. Wenn jemand anderes den Pass für Sie holt, braucht diese Person eine Vollmacht von Ihnen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was muss man zur Abholung mitbringen?",
+       "o": [
+        "eine Vollmacht",
+        "den alten Pass",
+        "ein Foto"
+       ],
+       "c": 1,
+       "exp": "El pasaporte viejo; el poder solo si va otra persona."
+      },
+      {
+       "p": "Der Kurs beginnt nächste Woche zu einer anderen Uhrzeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La hora no cambia.",
+       "audio": {
+        "id": "gb1t1p2-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Teilnehmerinnen und Teilnehmer des Yogakurses, ab nächster Woche findet der Kurs nicht mehr im Raum 3, sondern in der Turnhalle der Grundschule statt. Bitte bringen Sie Ihre eigene Matte mit, denn dort gibt es keine. Die Uhrzeit ändert sich nicht."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was sollen die Teilnehmer mitbringen?",
+       "o": [
+        "Sportschuhe",
+        "ein Handtuch",
+        "eine Matte"
+       ],
+       "c": 2,
+       "exp": "«eigene Matte»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Lisa ist ohne Probleme nach Wien gekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos horas de atasco.",
+       "audio": {
+        "id": "gb1t1p3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Mama, ich bin's, Lisa. Ich bin gut in Wien angekommen. Die Fahrt war lang, weil wir zwei Stunden im Stau standen. Das Hotel ist super, direkt im Zentrum. Morgen besuchen wir das Schloss, und am Abend gehen wir in die Oper. Ich melde mich wieder am Freitag, wenn ich zurück bin. Gib Papa einen Kuss von mir!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was macht Lisa morgen Abend?",
+       "o": [
+        "Sie besucht ein Schloss.",
+        "Sie fährt nach Hause.",
+        "Sie geht in die Oper."
+       ],
+       "c": 2,
+       "exp": "El castillo es por la mañana."
+      },
+      {
+       "p": "Am Sonntag kann man den ganzen Tag nicht mit dem Auto in die Innenstadt fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo de 8 a 16 horas.",
+       "audio": {
+        "id": "gb1t1p3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Sie hören die Verkehrsnachrichten. Wegen eines Radrennens ist am Sonntag die Innenstadt von acht bis sechzehn Uhr für Autos gesperrt. Busse fahren in dieser Zeit eine Umleitung. Besucher der Innenstadt sollten ihr Auto auf dem Messeparkplatz abstellen; von dort fahren kostenlose Shuttlebusse."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was wird den Besuchern empfohlen?",
+       "o": [
+        "mit dem Fahrrad zu kommen",
+        "früh am Morgen zu fahren",
+        "auf dem Messeparkplatz zu parken"
+       ],
+       "c": 2,
+       "exp": "Parking de la feria y lanzadera."
+      },
+      {
+       "p": "Die Gäste können heute Abend im Zimmer essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Servicio de habitaciones.",
+       "audio": {
+        "id": "gb1t1p3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Gäste, unser Restaurant im Erdgeschoss ist heute Abend wegen einer privaten Feier geschlossen. Abendessen servieren wir Ihnen gern auf Ihrem Zimmer; die Karte liegt auf dem Schreibtisch. Die Bar im ersten Stock ist wie gewohnt bis ein Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was ist heute geschlossen?",
+       "o": [
+        "die Rezeption",
+        "das Restaurant",
+        "die Bar"
+       ],
+       "c": 1,
+       "exp": "Restaurante, por una fiesta privada."
+      },
+      {
+       "p": "Das Spiel beginnt früher als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las diez en vez de a las once.",
+       "audio": {
+        "id": "gb1t1p3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Jonas, hier ist Herr Weiß, dein Trainer. Das Fußballspiel am Samstag gegen Lindau beginnt nicht um elf, sondern schon um zehn Uhr. Wir treffen uns deshalb um neun am Vereinsheim. Und denk bitte an dein Trikot. Bis Samstag!"
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann soll Jonas am Vereinsheim sein?",
+       "o": [
+        "um elf Uhr",
+        "um zehn Uhr",
+        "um neun Uhr"
+       ],
+       "c": 2,
+       "exp": "Quedan a las nueve."
+      },
+      {
+       "p": "Die Seelöwen bekommen heute später ihr Futter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 16 en vez de a las 15.",
+       "audio": {
+        "id": "gb1t1p3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hier eine Durchsage für die Besucher des Zoos: Die Fütterung der Seelöwen findet heute ausnahmsweise nicht um fünfzehn Uhr, sondern um sechzehn Uhr statt. Der Streichelzoo ist wegen Bauarbeiten geschlossen. Wir wünschen Ihnen weiterhin einen schönen Tag."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was kann man heute nicht besuchen?",
+       "o": [
+        "die Seelöwen",
+        "das Restaurant",
+        "den Streichelzoo"
+       ],
+       "c": 2,
+       "exp": "Granja cerrada por obras."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Heute gibt es keine Chorprobe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La directora está enferma.",
+       "audio": {
+        "id": "gb1t1p4-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Katja, hier ist Ralf vom Chor. Die Probe heute Abend fällt aus, weil unsere Chorleiterin krank ist. Stattdessen proben wir am Donnerstag, gleiche Zeit, gleicher Ort. Ach, und bring bitte die neuen Noten mit, die ich dir letzte Woche gegeben habe."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Katja am Donnerstag mitbringen?",
+       "o": [
+        "Getränke",
+        "ihre Chorleiterin",
+        "die neuen Noten"
+       ],
+       "c": 2,
+       "exp": "«die neuen Noten»."
+      },
+      {
+       "p": "Der Supermarkt ist ab März auch sonntags geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "De lunes a sábado.",
+       "audio": {
+        "id": "gb1t1p4-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kunden, unser Supermarkt hat ab dem ersten März länger geöffnet. Montag bis Samstag können Sie bei uns von sieben bis zweiundzwanzig Uhr einkaufen. Zur Feier gibt es am ersten März für jeden Kunden einen Kaffee und ein Stück Kuchen gratis in unserer Bäckerei."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was bekommt man am ersten März kostenlos?",
+       "o": [
+        "Kaffee und Kuchen",
+        "eine Einkaufstasche",
+        "zehn Prozent Rabatt"
+       ],
+       "c": 0,
+       "exp": "Café y tarta."
+      },
+      {
+       "p": "Die Werkstatt hat mehr repariert als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "También el faro.",
+       "audio": {
+        "id": "gb1t1p4-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Schuster, hier spricht Herr Neumann von der Autowerkstatt. Ihr Wagen ist fertig. Wir haben nicht nur die Bremsen gemacht, sondern auch das Licht vorne links repariert, das war kaputt. Sie können das Auto ab sechzehn Uhr abholen. Wir haben bis achtzehn Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Bis wann kann Frau Schuster das Auto heute holen?",
+       "o": [
+        "bis sechzehn Uhr",
+        "bis achtzehn Uhr",
+        "bis zwölf Uhr"
+       ],
+       "c": 1,
+       "exp": "Abren hasta las 18."
+      },
+      {
+       "p": "Das Freibad öffnet später als in anderen Jahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos semanas antes.",
+       "audio": {
+        "id": "gb1t1p4-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und jetzt die Meldungen aus der Region. Das Freibad in Bergheim öffnet in diesem Jahr schon am fünfzehnten Mai, zwei Wochen früher als sonst. Grund ist das warme Wetter. Die Preise bleiben gleich: Erwachsene zahlen vier Euro, Kinder zwei Euro."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Warum öffnet das Bad zu diesem Termin?",
+       "o": [
+        "weil die Preise gestiegen sind",
+        "weil es warm ist",
+        "weil es renoviert wurde"
+       ],
+       "c": 1,
+       "exp": "Por el calor."
+      },
+      {
+       "p": "Frau Peters hat ein Paket für Herrn Krüger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se lo dejaron a ella.",
+       "audio": {
+        "id": "gb1t1p4-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Herr Krüger, hier ist Ihre Nachbarin, Frau Peters. Bei mir ist heute ein Paket für Sie abgegeben worden. Ich bin bis siebzehn Uhr zu Hause, danach muss ich zur Arbeit. Wenn Sie es heute nicht mehr schaffen, lege ich es morgen früh vor Ihre Tür."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was macht Frau Peters, wenn Herr Krüger heute nicht kommt?",
+       "o": [
+        "Sie stellt das Paket morgen vor seine Tür.",
+        "Sie nimmt es mit zur Arbeit.",
+        "Sie bringt es zur Post zurück."
+       ],
+       "c": 0,
+       "exp": "Lo deja en su puerta mañana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Melanie hat die Karten gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Las ha ganado.",
+       "audio": {
+        "id": "gb1t1p5-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Tobias, hier ist Melanie. Ich habe zwei Karten für das Konzert am Freitag gewonnen! Hast du Lust mitzukommen? Es beginnt um acht, aber wir sollten früher da sein, weil es keine festen Plätze gibt. Wir könnten vorher noch eine Pizza essen. Melde dich!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Warum möchte Melanie früher zum Konzert?",
+       "o": [
+        "um gute Plätze zu bekommen",
+        "um die Band zu treffen",
+        "um Karten zu kaufen"
+       ],
+       "c": 0,
+       "exp": "No hay asientos numerados."
+      },
+      {
+       "p": "Der Flug nach Madrid hat nur Verspätung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está cancelado.",
+       "audio": {
+        "id": "gb1t1p5-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Achtung am Flughafen: Der Flug LH 456 nach Madrid ist annulliert. Passagiere werden gebeten, sich am Schalter der Fluggesellschaft im Terminal 1 zu melden. Dort erhalten Sie Informationen über alternative Verbindungen und, falls nötig, einen Hotelgutschein."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wohin sollen die Passagiere gehen?",
+       "o": [
+        "zum Schalter im Terminal 1",
+        "ins Hotel",
+        "zum Gate"
+       ],
+       "c": 0,
+       "exp": "Mostrador en la terminal 1."
+      },
+      {
+       "p": "Das bestellte Buch wartet eine Woche auf die Kundin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo guardan una semana.",
+       "audio": {
+        "id": "gb1t1p5-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, hier ist die Stadtbücherei. Das Buch, das Sie vorbestellt haben, ist jetzt da. Wir legen es eine Woche für Sie zurück. Bitte denken Sie auch daran, dass zwei andere Bücher seit drei Tagen überfällig sind. Bringen Sie sie bitte bald zurück."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was soll die Kundin außerdem tun?",
+       "o": [
+        "ihren Ausweis verlängern",
+        "eine Gebühr überweisen",
+        "zwei Bücher zurückbringen"
+       ],
+       "c": 2,
+       "exp": "Dos libros atrasados."
+      },
+      {
+       "p": "Die Schule braucht Hilfe beim Verkauf von Kuchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Buscan ayudantes.",
+       "audio": {
+        "id": "gb1t1p5-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Eltern, am Freitag findet unser Schulfest statt. Wir suchen noch Helferinnen und Helfer für den Kuchenverkauf. Wer helfen möchte, trägt sich bitte bis Mittwoch in die Liste im Sekretariat ein. Das Fest beginnt um 14 Uhr; um 16 Uhr führt die Theatergruppe ein Stück auf."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wann spielt die Theatergruppe?",
+       "o": [
+        "um 14 Uhr",
+        "am Mittwoch",
+        "um 16 Uhr"
+       ],
+       "c": 2,
+       "exp": "A las 16."
+      },
+      {
+       "p": "Herr Becker lädt Frau Yilmaz zu einem Gespräch ein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere conocerla.",
+       "audio": {
+        "id": "gb1t1p5-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Guten Tag, Frau Yilmaz, hier ist Herr Becker von der Firma Elektro Becker. Wir haben Ihre Bewerbung als Bürokauffrau bekommen und möchten Sie gern kennenlernen. Hätten Sie am Dienstag um zehn Uhr Zeit? Bitte rufen Sie mich zurück, um den Termin zu bestätigen. Meine Nummer ist 0 4 2 1, 6 6 3 0 5."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was soll Frau Yilmaz machen?",
+       "o": [
+        "ihre Zeugnisse schicken",
+        "am Montag vorbeikommen",
+        "zurückrufen"
+       ],
+       "c": 2,
+       "exp": "Confirmar por teléfono."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Uwe hat sein Portemonnaie bei Petra liegen lassen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En la mesa de la cocina.",
+       "audio": {
+        "id": "gb1t1p6-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Petra, hier ist Uwe. Ich habe gerade gesehen, dass ich meinen Geldbeutel bei dir auf dem Küchentisch vergessen habe. Könntest du ihn bitte bis morgen aufheben? Ich komme nach der Arbeit gegen sechs vorbei. Falls du dann nicht da bist, gib ihn einfach deinem Mitbewohner."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Petra tun, wenn sie morgen nicht zu Hause ist?",
+       "o": [
+        "ihn in den Briefkasten werfen",
+        "ihn zu Uwe bringen",
+        "den Geldbeutel ihrem Mitbewohner geben"
+       ],
+       "c": 2,
+       "exp": "Dárselo a su compañero de piso."
+      },
+      {
+       "p": "Die S-Bahn zum Flughafen fährt heute seltener.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada 30 minutos por obras.",
+       "audio": {
+        "id": "gb1t1p6-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Fahrgäste, in wenigen Minuten erreichen wir Frankfurt Hauptbahnhof. Bitte achten Sie beim Aussteigen auf die Lücke zwischen Zug und Bahnsteig. Wegen Bauarbeiten fährt die S-Bahn zum Flughafen heute nur alle dreißig Minuten. Wir empfehlen Ihnen, genug Zeit einzuplanen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was empfiehlt die Durchsage?",
+       "o": [
+        "ein Taxi zu nehmen",
+        "genug Zeit einzuplanen",
+        "im Zug zu bleiben"
+       ],
+       "c": 1,
+       "exp": "Prever tiempo."
+      },
+      {
+       "p": "Die Regisseurin ist heute Abend im Kino.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estará presente.",
+       "audio": {
+        "id": "gb1t1p6-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Sie hören Radio Nordwest. Heute Abend um zwanzig Uhr zeigt das Stadtkino den Film „Die Reise“ in Anwesenheit der Regisseurin. Nach dem Film können die Zuschauer ihr Fragen stellen. Karten kosten acht Euro; für Schüler und Studenten nur fünf Euro. Es gibt noch wenige Restkarten an der Abendkasse."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo kann man noch Karten bekommen?",
+       "o": [
+        "im Radio",
+        "an der Abendkasse",
+        "im Internet"
+       ],
+       "c": 1,
+       "exp": "Taquilla de la noche."
+      },
+      {
+       "p": "Bello muss weiter Tabletten nehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Ya no hace falta.",
+       "audio": {
+        "id": "gb1t1p6-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Wagner, hier ist die Tierarztpraxis Dr. Hahn. Die Ergebnisse von Bellos Blutuntersuchung sind da, und es ist alles in Ordnung. Sie müssen ihm die Tabletten nicht mehr geben. In drei Monaten sollten Sie aber zur Impfung kommen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was soll Herr Wagner in drei Monaten machen?",
+       "o": [
+        "das Blut noch einmal untersuchen lassen",
+        "mit Bello zur Impfung kommen",
+        "neue Tabletten holen"
+       ],
+       "c": 1,
+       "exp": "Vacunación."
+      },
+      {
+       "p": "Nächste Woche gibt es kein Mittagessen in der Firma.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay bocadillos y ensaladas en la sala.",
+       "audio": {
+        "id": "gb1t1p6-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Mitarbeiterinnen und Mitarbeiter, unsere Kantine bleibt nächste Woche wegen Renovierung geschlossen. In dieser Zeit liefert ein Partyservice mittags belegte Brötchen und Salate in den Aufenthaltsraum im dritten Stock. Die Preise sind die gleichen wie in der Kantine."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo bekommt man nächste Woche das Essen?",
+       "o": [
+        "im Aufenthaltsraum",
+        "im Restaurant gegenüber",
+        "in der Kantine"
+       ],
+       "c": 0,
+       "exp": "Sala de descanso, tercera planta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Die Oma kommt zur Geburtstagsfeier.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se va al lago de Constanza.",
+       "audio": {
+        "id": "gb1t1p7-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Max, hier ist Oma. Ich wollte dir nur zum Geburtstag gratulieren! Leider kann ich am Sonntag nicht zu deiner Feier kommen, weil ich mit meiner Freundin schon eine Reise an den Bodensee gebucht habe. Aber dein Geschenk habe ich schon an deine Mama geschickt. Ich hoffe, es gefällt dir!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wo ist das Geschenk?",
+       "o": [
+        "am Bodensee",
+        "bei der Oma",
+        "bei Max' Mutter"
+       ],
+       "c": 2,
+       "exp": "Lo envió a su madre."
+      },
+      {
+       "p": "Die Straße ist in beide Richtungen gesperrt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hacia Stuttgart.",
+       "audio": {
+        "id": "gb1t1p7-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Achtung, Autofahrer! Auf der B27 zwischen Tübingen und Stuttgart liegt nach einem Unfall Öl auf der Fahrbahn. Die Straße ist in Richtung Stuttgart voraussichtlich bis zum Nachmittag gesperrt. Eine Umleitung ist ausgeschildert. In Richtung Tübingen kann man normal fahren."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie lange dauert die Sperrung wahrscheinlich?",
+       "o": [
+        "bis zum Nachmittag",
+        "bis zum Abend",
+        "eine Woche"
+       ],
+       "c": 0,
+       "exp": "Previsiblemente hasta la tarde."
+      },
+      {
+       "p": "Man kann den Zählerstand im Internet angeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«online auf unserer Internetseite».",
+       "audio": {
+        "id": "gb1t1p7-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Willkommen bei der Hotline Ihres Stromanbieters. Leider sind alle Mitarbeiter im Gespräch. Wenn Sie Ihren Zählerstand mitteilen möchten, können Sie das auch einfach online auf unserer Internetseite tun. Für alle anderen Fragen bleiben Sie bitte in der Leitung."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was sollen Anrufer mit anderen Fragen tun?",
+       "o": [
+        "später anrufen",
+        "warten",
+        "eine E-Mail schreiben"
+       ],
+       "c": 1,
+       "exp": "Seguir en línea."
+      },
+      {
+       "p": "Das Meeting findet am Montag statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se pasa al martes.",
+       "audio": {
+        "id": "gb1t1p7-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Sandra, hier ist Kai aus dem Büro. Der Chef hat das Meeting von Montag auf Dienstag um vierzehn Uhr verschoben. Könntest du bis dahin die Präsentation fertig machen? Die Zahlen schicke ich dir heute Abend per E-Mail."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was schickt Kai heute Abend?",
+       "o": [
+        "die Präsentation",
+        "eine Einladung",
+        "die Zahlen"
+       ],
+       "c": 2,
+       "exp": "Las cifras por correo."
+      },
+      {
+       "p": "Am Donnerstagvormittag gibt es in der Gartenstraße kein Wasser.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De 9 a 12.",
+       "audio": {
+        "id": "gb1t1p7-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und nun ein Hinweis der Stadtwerke: Am Donnerstag wird in der Gartenstraße zwischen neun und zwölf Uhr das Wasser abgestellt. Bitte füllen Sie sich vorher Wasser zum Trinken und Kochen ab. Wir entschuldigen uns für die Unannehmlichkeiten."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was sollen die Anwohner tun?",
+       "o": [
+        "am Donnerstag nicht zu Hause sein",
+        "vorher Wasser bereitstellen",
+        "die Stadtwerke anrufen"
+       ],
+       "c": 1,
+       "exp": "Guardar agua antes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Der Sohn kann am Montag schwimmen lernen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El lunes está lleno.",
+       "audio": {
+        "id": "gb1t1p8-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, hier ist Herr Kraus vom Sportverein. Sie haben sich für den Schwimmkurs Ihres Sohnes angemeldet. Leider ist der Kurs am Montag schon voll. Wir haben aber noch Plätze am Mittwoch um sechzehn Uhr. Wenn das für Sie passt, schicken Sie mir bitte eine kurze Nachricht."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll die Mutter tun, wenn sie den Mittwoch möchte?",
+       "o": [
+        "eine Nachricht schicken",
+        "vorbeikommen",
+        "nichts, der Sohn ist schon angemeldet"
+       ],
+       "c": 0,
+       "exp": "Mandar un mensaje."
+      },
+      {
+       "p": "Man kann heute keine Eintrittskarten mehr kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La taquilla está cerrada.",
+       "audio": {
+        "id": "gb1t1p8-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Besucherinnen und Besucher, unser Museum schließt in einer halben Stunde. Die Kasse ist bereits geschlossen. Der Museumsladen im Erdgeschoss hat noch bis achtzehn Uhr dreißig für Sie geöffnet. Wir freuen uns auf Ihren nächsten Besuch."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was ist noch geöffnet?",
+       "o": [
+        "die Kasse",
+        "das Café",
+        "der Museumsladen"
+       ],
+       "c": 2,
+       "exp": "Tienda hasta las 18:30."
+      },
+      {
+       "p": "Stefan hat Erdbeeren gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No quedan.",
+       "audio": {
+        "id": "gb1t1p8-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Claudia, ich bin's, Stefan. Ich bin noch im Supermarkt. Sie haben keine Erdbeeren mehr. Soll ich stattdessen Himbeeren nehmen? Die sind aber ziemlich teuer. Oder machen wir den Kuchen einfach mit Äpfeln? Schreib mir schnell, ich warte an der Kasse."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was möchte Stefan wissen?",
+       "o": [
+        "wie viel der Kuchen kostet",
+        "welches Obst er kaufen soll",
+        "wann Claudia nach Hause kommt"
+       ],
+       "c": 1,
+       "exp": "Frambuesas o manzanas."
+      },
+      {
+       "p": "Der Schornsteinfeger braucht Zugang zu allen Wohnungen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entra en cada piso.",
+       "audio": {
+        "id": "gb1t1p8-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, hier spricht die Hausverwaltung Schmitz. Am Montag kommt der Schornsteinfeger in Ihr Haus. Er muss in jede Wohnung. Wenn Sie zwischen acht und zwölf nicht zu Hause sein können, geben Sie bitte Ihren Schlüssel beim Hausmeister ab."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was sollen Bewohner tun, die nicht da sind?",
+       "o": [
+        "den Schlüssel beim Hausmeister abgeben",
+        "den Schornsteinfeger anrufen",
+        "einen neuen Termin machen"
+       ],
+       "c": 0,
+       "exp": "Dejar la llave al conserje."
+      },
+      {
+       "p": "Das Spiel kommt im Fernsehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No se emite por televisión.",
+       "audio": {
+        "id": "gb1t1p8-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Und nun der Sport: Das Handballspiel zwischen Kiel und Flensburg am Samstag wird nicht wie geplant im Fernsehen übertragen. Wer es sehen möchte, kann es aber live im Internet verfolgen. Die Halle ist seit Wochen ausverkauft."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wie kann man das Spiel sehen?",
+       "o": [
+        "im Radio",
+        "im Internet",
+        "in der Halle mit Karten von der Abendkasse"
+       ],
+       "c": 1,
+       "exp": "En directo por internet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Julia hat ein Zimmer gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo ha conseguido.",
+       "audio": {
+        "id": "gb1t1p9-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Nils, hier ist Julia. Ich habe das Zimmer in der WG bekommen! Am Ersten kann ich einziehen. Hättest du am Samstag Zeit, mir beim Umzug zu helfen? Ich habe einen kleinen Transporter gemietet. Als Dank lade ich dich danach zum Essen ein."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie dankt Julia Nils für die Hilfe?",
+       "o": [
+        "Sie lädt ihn zum Essen ein.",
+        "Sie bezahlt ihn.",
+        "Sie leiht ihm den Transporter."
+       ],
+       "c": 0,
+       "exp": "Le invita a comer."
+      },
+      {
+       "p": "Alle Speisen an Bord sind kostenlos.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Las comidas calientes se pagan.",
+       "audio": {
+        "id": "gb1t1p9-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Fluggäste, wir haben unsere Reiseflughöhe erreicht. In wenigen Minuten servieren wir Ihnen Getränke und einen kleinen Snack. Heiße Mahlzeiten können Sie gegen Bezahlung aus unserer Bordkarte bestellen. Bitte bleiben Sie angeschnallt, solange Sie sitzen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was sollen die Passagiere tun, wenn sie sitzen?",
+       "o": [
+        "angeschnallt bleiben",
+        "das Handy ausschalten",
+        "die Bordkarte lesen"
+       ],
+       "c": 0,
+       "exp": "Mantener el cinturón."
+      },
+      {
+       "p": "Der Kurs beginnt eine Woche später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del 3 al 10.",
+       "audio": {
+        "id": "gb1t1p9-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Frau Hofmann, hier ist die Sprachschule Lingua. Ihr Italienischkurs beginnt nicht wie geplant am dritten, sondern erst am zehnten Oktober, weil die Lehrerin noch im Urlaub ist. Das Kursbuch können Sie schon jetzt bei uns im Büro abholen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was kann Frau Hofmann schon jetzt tun?",
+       "o": [
+        "das Kursbuch holen",
+        "den Kurs bezahlen",
+        "die Lehrerin anrufen"
+       ],
+       "c": 0,
+       "exp": "Recoger el libro."
+      },
+      {
+       "p": "Man muss Körbe selbst mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se dan en la granja.",
+       "audio": {
+        "id": "gb1t1p9-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Sie hören das Regionalprogramm. Auf dem Bauernhof Sonnenhof können Familien am Wochenende selbst Kartoffeln ernten. Ein Kilo kostet einen Euro. Gummistiefel und Körbe bekommt man vor Ort. Kinder dürfen außerdem die Kühe und Ziegen füttern."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was dürfen die Kinder auf dem Hof machen?",
+       "o": [
+        "Traktor fahren",
+        "Tiere füttern",
+        "reiten"
+       ],
+       "c": 1,
+       "exp": "Dar de comer a vacas y cabras."
+      },
+      {
+       "p": "Frau Lang kommt heute später ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No va: está enferma.",
+       "audio": {
+        "id": "gb1t1p9-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Hallo Herr Schulz, hier ist Ihre Kollegin Frau Lang. Ich bin heute leider krank und kann nicht ins Büro kommen. Könnten Sie bitte den Kunden um elf Uhr übernehmen? Die Unterlagen liegen auf meinem Schreibtisch in der blauen Mappe."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo liegen die Unterlagen?",
+       "o": [
+        "auf Frau Langs Schreibtisch",
+        "bei Herrn Schulz",
+        "im Besprechungsraum"
+       ],
+       "c": 0,
+       "exp": "Carpeta azul en su mesa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Sophie muss morgen früh zu Hause bleiben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Su padre abrirá.",
+       "audio": {
+        "id": "gb1t1p10-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Sophie, hier ist Papa. Ich habe gerade mit dem Vermieter telefoniert. Die Heizung in deiner Wohnung wird morgen repariert. Der Techniker kommt zwischen acht und zehn. Du musst nicht zu Hause bleiben, ich habe ja noch einen Schlüssel und lasse ihn rein."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was wird morgen repariert?",
+       "o": [
+        "die Waschmaschine",
+        "der Herd",
+        "die Heizung"
+       ],
+       "c": 2,
+       "exp": "La calefacción."
+      },
+      {
+       "p": "Es gibt heute kein Feuerwerk.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se suspende por la sequía.",
+       "audio": {
+        "id": "gb1t1p10-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Information für die Besucher des Stadtfestes: Der Kinderflohmarkt auf dem Schulhof beginnt heute schon um neun Uhr. Ab elf Uhr spielt die Musikschule auf der Bühne am Rathaus. Das Feuerwerk um zweiundzwanzig Uhr fällt wegen der Trockenheit leider aus."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo spielt die Musikschule?",
+       "o": [
+        "auf dem Schulhof",
+        "in der Kirche",
+        "auf der Bühne am Rathaus"
+       ],
+       "c": 2,
+       "exp": "Escenario del ayuntamiento."
+      },
+      {
+       "p": "Die Monteure bauen auch die alte Küche ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Debe estar desmontada antes.",
+       "audio": {
+        "id": "gb1t1p10-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, hier ist der Kundenservice von Möbel Lorenz. Ihre Küche wird am Dienstag geliefert und aufgebaut. Unsere Monteure sind ungefähr um sieben Uhr bei Ihnen. Der Aufbau dauert etwa einen ganzen Tag. Bitte sorgen Sie dafür, dass die alte Küche bis dahin abgebaut ist."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie lange dauert der Aufbau?",
+       "o": [
+        "etwa einen Tag",
+        "zwei Stunden",
+        "eine Woche"
+       ],
+       "c": 0,
+       "exp": "Un día entero."
+      },
+      {
+       "p": "Lea war heute nicht in der Vorlesung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se le canceló el autobús.",
+       "audio": {
+        "id": "gb1t1p10-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Anna, hier ist Lea. Kannst du mir morgen deine Notizen aus der Vorlesung schicken? Ich war heute nicht da, weil mein Bus ausgefallen ist. Ich habe gehört, dass die Professorin gesagt hat, was in der Prüfung drankommt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Warum braucht Lea die Notizen?",
+       "o": [
+        "Die Professorin hat über die Prüfung gesprochen.",
+        "Sie schreibt eine Hausarbeit.",
+        "Sie hat ihre eigenen verloren."
+       ],
+       "c": 0,
+       "exp": "Se habló del examen."
+      },
+      {
+       "p": "Der Markt zieht an einen anderen Ort.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mismo lugar; cambia el día.",
+       "audio": {
+        "id": "gb1t1p10-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und hier eine Meldung aus der Region: Der Wochenmarkt in Bad Kreuznach findet ab nächster Woche nicht mehr am Dienstag, sondern am Mittwoch statt. Der Ort bleibt der gleiche, der Platz vor der Kirche. Viele Händler hatten sich den neuen Tag gewünscht."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wer wollte die Änderung?",
+       "o": [
+        "viele Händler",
+        "die Kirche",
+        "die Stadt"
+       ],
+       "c": 0,
+       "exp": "Los comerciantes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Die Gruppe trifft sich am Bahnhof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En el aparcamiento del bosque.",
+       "audio": {
+        "id": "gb1t1p11-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Martin, hier ist Ines. Wegen der Wanderung am Sonntag: Wir treffen uns nicht am Bahnhof, sondern direkt am Parkplatz am Waldrand. Peter nimmt dich im Auto mit, er holt dich um halb neun ab. Vergiss bitte nicht, etwas zu trinken mitzunehmen, unterwegs gibt es keine Hütte."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Martin mitnehmen?",
+       "o": [
+        "eine Karte",
+        "Essen für alle",
+        "Getränke"
+       ],
+       "c": 2,
+       "exp": "No hay refugio en el camino."
+      },
+      {
+       "p": "Fernseher sind heute billiger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "15 %.",
+       "audio": {
+        "id": "gb1t1p11-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Kunden, heute ist unser Elektromarkt bis zweiundzwanzig Uhr geöffnet. Bis zum Ladenschluss bekommen Sie auf alle Fernseher fünfzehn Prozent Rabatt. Die Lieferung nach Hause ist heute kostenlos."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was ist heute gratis?",
+       "o": [
+        "ein Kabel",
+        "die Lieferung",
+        "die Montage"
+       ],
+       "c": 1,
+       "exp": "Entrega a domicilio."
+      },
+      {
+       "p": "Herr Arnold bekommt im August Urlaub.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Está aprobado.",
+       "audio": {
+        "id": "gb1t1p11-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Herr Arnold, hier ist Frau Kühn aus der Personalabteilung. Ihr Urlaubsantrag für August ist genehmigt. Allerdings brauchen wir noch Ihre Unterschrift auf dem Formular. Kommen Sie bitte diese Woche bei mir im Büro vorbei."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was fehlt noch?",
+       "o": [
+        "die Zustimmung des Chefs",
+        "seine Unterschrift",
+        "ein Arztattest"
+       ],
+       "c": 1,
+       "exp": "La firma."
+      },
+      {
+       "p": "Für den Kurs braucht man eine Kamera.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Vale con el móvil.",
+       "audio": {
+        "id": "gb1t1p11-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hier ist Radio Süd mit dem Veranstaltungskalender: Im Kulturzentrum beginnt am Montag ein Fotokurs für Anfänger. Teilnehmen kann man auch mit dem Handy, eine eigene Kamera braucht man nicht. Der Kurs ist kostenlos, aber die Plätze sind begrenzt. Anmeldung im Kulturzentrum."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was muss man vor dem Kurs tun?",
+       "o": [
+        "ein Foto schicken",
+        "bezahlen",
+        "sich anmelden"
+       ],
+       "c": 2,
+       "exp": "Plazas limitadas: inscribirse."
+      },
+      {
+       "p": "Herr Berger hat seine Jacke verloren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La encontraron.",
+       "audio": {
+        "id": "gb1t1p11-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Achtung, eine Durchsage für den Fahrgast Herrn Thomas Berger aus Dresden. Bitte melden Sie sich beim Zugpersonal im Speisewagen. Ihre Jacke mit Ihren Papieren wurde gefunden."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wohin soll Herr Berger gehen?",
+       "o": [
+        "zum Zugführer an der Lok",
+        "zum Fundbüro",
+        "in den Speisewagen"
+       ],
+       "c": 2,
+       "exp": "Al vagón restaurante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Jans Auto ist kaputt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No arranca.",
+       "audio": {
+        "id": "gb1t1p12-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Carola, hier ist Jan. Ich habe ein Problem: Mein Auto springt nicht an. Kannst du mich vielleicht morgen früh mit zur Arbeit nehmen? Ich könnte um Viertel nach sieben an der Ecke bei der Bäckerei stehen. Sag mir bitte heute Abend Bescheid."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wo möchte Jan auf Carola warten?",
+       "o": [
+        "an der Bäckerei",
+        "an der Bushaltestelle",
+        "vor seinem Haus"
+       ],
+       "c": 0,
+       "exp": "Esquina de la panadería."
+      },
+      {
+       "p": "Das Rathaus ist am Freitag geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrado por excursión.",
+       "audio": {
+        "id": "gb1t1p12-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Sehr geehrte Damen und Herren, das Rathaus ist am Freitag wegen eines Betriebsausflugs geschlossen. Dringende Angelegenheiten können Sie per E-Mail an uns richten. Ab Montag sind wir zu den gewohnten Zeiten für Sie da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie kann man am Freitag das Rathaus erreichen?",
+       "o": [
+        "telefonisch",
+        "per E-Mail",
+        "persönlich"
+       ],
+       "c": 1,
+       "exp": "Por correo electrónico."
+      },
+      {
+       "p": "Am Sonntag wird es wärmer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Más fresco.",
+       "audio": {
+        "id": "gb1t1p12-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Und nun zum Wetter am Wochenende: Am Samstag ist es noch sonnig und mild mit bis zu zwanzig Grad. In der Nacht zum Sonntag zieht ein Tief von Westen heran. Am Sonntag regnet es dann im ganzen Land, und es wird deutlich kühler."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wie wird das Wetter am Samstag?",
+       "o": [
+        "regnerisch",
+        "stürmisch",
+        "sonnig und mild"
+       ],
+       "c": 2,
+       "exp": "Sol y suave."
+      },
+      {
+       "p": "Für die Impfung braucht man einen Termin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sin cita los jueves.",
+       "audio": {
+        "id": "gb1t1p12-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, hier ist die Gemeinschaftspraxis am Park. Sie hatten nach einem Termin für die Grippeimpfung gefragt. Wir impfen ohne Termin jeden Donnerstag von vierzehn bis siebzehn Uhr. Bitte bringen Sie Ihren Impfpass mit."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was muss man mitbringen?",
+       "o": [
+        "die Überweisung",
+        "ein Rezept",
+        "den Impfpass"
+       ],
+       "c": 2,
+       "exp": "Cartilla de vacunación."
+      },
+      {
+       "p": "Die Sauna ist heute Nachmittag wieder offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cerrada todo el día.",
+       "audio": {
+        "id": "gb1t1p12-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Hotelgäste, wegen eines Rohrbruchs gibt es heute zwischen zehn und vierzehn Uhr kein warmes Wasser. Die Sauna bleibt den ganzen Tag geschlossen. Als Entschuldigung laden wir Sie heute Nachmittag zu Kaffee und Kuchen in die Lobby ein."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was bekommen die Gäste als Entschuldigung?",
+       "o": [
+        "eine Nacht gratis",
+        "Kaffee und Kuchen",
+        "ein kostenloses Abendessen"
+       ],
+       "c": 1,
+       "exp": "Café y tarta en el vestíbulo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Die Schwester hat den Gutschein schon gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo encarga mañana.",
+       "audio": {
+        "id": "gb1t1p13-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Benni, hier ist deine Schwester. Mama hat am Samstag Geburtstag, und ich möchte ihr einen Kochkurs schenken. Der kostet hundert Euro. Willst du dich beteiligen? Dann zahlt jeder fünfzig. Ich bestelle den Gutschein morgen, also ruf mich bitte heute noch an."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie viel soll Benni bezahlen?",
+       "o": [
+        "fünfzig Euro",
+        "hundert Euro",
+        "zwanzig Euro"
+       ],
+       "c": 0,
+       "exp": "La mitad."
+      },
+      {
+       "p": "Der Zug hält heute an einem Bahnhof mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Parada extra en Rosenheim.",
+       "audio": {
+        "id": "gb1t1p13-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Achtung, Reisende nach Salzburg: Der Eurocity hält heute zusätzlich in Rosenheim. Die Ankunft in Salzburg verzögert sich dadurch um etwa zehn Minuten. Der Speisewagen ist heute leider geschlossen; Getränke und Snacks bekommen Sie am Platz."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wie bekommt man heute etwas zu essen?",
+       "o": [
+        "Man wird am Platz bedient.",
+        "in Rosenheim am Bahnsteig",
+        "im Speisewagen"
+       ],
+       "c": 0,
+       "exp": "Servicio en el asiento."
+      },
+      {
+       "p": "Mia geht es sehr schlecht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "«Es geht ihr nicht schlecht».",
+       "audio": {
+        "id": "gb1t1p13-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Frau Becker, hier ist die Kita Sonnenschein. Ihre Tochter Mia hat etwas Fieber. Es geht ihr nicht schlecht, aber sie ist müde und möchte nach Hause. Könnten Sie sie bitte in der nächsten Stunde abholen?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was soll Frau Becker tun?",
+       "o": [
+        "Medikamente bringen",
+        "zum Arzt fahren",
+        "Mia bald abholen"
+       ],
+       "c": 2,
+       "exp": "Recogerla en la próxima hora."
+      },
+      {
+       "p": "Die Führungen kosten extra.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Incluidas en la entrada.",
+       "audio": {
+        "id": "gb1t1p13-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hier ist Ihr Radiosender mit einem Tipp: Im Botanischen Garten blühen gerade die Kirschbäume. Am Wochenende gibt es dort Führungen um elf und um fünfzehn Uhr. Die Führungen sind im Eintritt enthalten. Weil viele Besucher erwartet werden, empfiehlt der Garten, mit Bus oder Bahn zu kommen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was empfiehlt der Garten?",
+       "o": [
+        "öffentliche Verkehrsmittel zu nutzen",
+        "früh am Morgen zu kommen",
+        "Karten online zu kaufen"
+       ],
+       "c": 0,
+       "exp": "Ir en bus o tren."
+      },
+      {
+       "p": "Frau Roth hört auf zu arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se jubila.",
+       "audio": {
+        "id": "gb1t1p13-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Liebe Kolleginnen und Kollegen, am Freitag feiern wir den Abschied von Frau Roth, die in Rente geht. Wir treffen uns um fünfzehn Uhr im Konferenzraum. Für das Geschenk sammeln wir bis Donnerstag Geld im Sekretariat."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo gibt man Geld für das Geschenk ab?",
+       "o": [
+        "im Konferenzraum",
+        "bei Frau Roth",
+        "im Sekretariat"
+       ],
+       "c": 2,
+       "exp": "Secretaría."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Thomas kommt zu spät.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El metro está parado.",
+       "audio": {
+        "id": "gb1t1p14-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Laura, hier ist Thomas. Ich bin auf dem Weg zum Kino, aber die U-Bahn steht. Ich schaffe es nicht pünktlich. Geh doch schon rein, ich komme nach. Deine Karte habe ich nicht, die hast du ja selbst ausgedruckt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Laura tun?",
+       "o": [
+        "schon ins Kino gehen",
+        "die Karten abholen",
+        "auf Thomas warten"
+       ],
+       "c": 0,
+       "exp": "Entrar ya."
+      },
+      {
+       "p": "Die Praxis hat im Juli zehn Tage zu.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del 20 al 30.",
+       "audio": {
+        "id": "gb1t1p14-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Patienten, unsere Praxis ist vom zwanzigsten bis zum dreißigsten Juli geschlossen. In dieser Zeit vertritt uns die Praxis Dr. Bauer in der Hauptstraße 5. Rezepte können Sie bis zum neunzehnten Juli bei uns bestellen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wohin gehen Patienten in dieser Zeit?",
+       "o": [
+        "ins Krankenhaus",
+        "in die Apotheke",
+        "zu Dr. Bauer"
+       ],
+       "c": 2,
+       "exp": "Consulta sustituta."
+      },
+      {
+       "p": "Man darf während der Vorstellung fotografieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prohibido.",
+       "audio": {
+        "id": "gb1t1p14-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Zuschauer, die Vorstellung beginnt in zehn Minuten. Bitte schalten Sie Ihre Handys aus. Fotografieren und Filmen ist während der Vorstellung nicht erlaubt. In der Pause servieren wir Getränke im Foyer."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wo gibt es in der Pause Getränke?",
+       "o": [
+        "im Foyer",
+        "am Platz",
+        "im Restaurant nebenan"
+       ],
+       "c": 0,
+       "exp": "Vestíbulo."
+      },
+      {
+       "p": "Der Anzug ist ganz sauber geworden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La mancha no salió del todo.",
+       "audio": {
+        "id": "gb1t1p14-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, hier ist Frau Graf von der Reinigung. Ihr Anzug ist fertig. Leider konnten wir den Fleck am Ärmel nicht ganz entfernen. Wenn Sie möchten, versuchen wir es noch einmal, ohne Kosten. Sie können den Anzug ab morgen abholen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was bietet die Reinigung an?",
+       "o": [
+        "es kostenlos noch einmal zu versuchen",
+        "Geld zurückzugeben",
+        "den Anzug zu ersetzen"
+       ],
+       "c": 0,
+       "exp": "Repetir gratis."
+      },
+      {
+       "p": "Der Radweg ist drei Monate gesperrt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tres meses.",
+       "audio": {
+        "id": "gb1t1p14-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und hier eine Meldung für Radfahrer: Der Radweg am Fluss zwischen Altstadt und Hafen ist ab Montag wegen Bauarbeiten für drei Monate gesperrt. Radfahrer werden über die Parkstraße umgeleitet. Die Stadt bittet um Verständnis."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wo fahren die Radfahrer in dieser Zeit?",
+       "o": [
+        "am anderen Flussufer",
+        "durch die Altstadt",
+        "durch die Parkstraße"
+       ],
+       "c": 2,
+       "exp": "Desvío por Parkstraße."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Sabine bittet Oliver, ihre Katze zu füttern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Regar las plantas.",
+       "audio": {
+        "id": "gb1t1p15-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Oliver, hier ist Sabine von nebenan. Ich fahre morgen für eine Woche in den Urlaub. Könntest du vielleicht meine Blumen gießen? Den Schlüssel lege ich dir in den Briefkasten. Auf dem Balkon reicht es jeden zweiten Tag."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wie bekommt Oliver den Schlüssel?",
+       "o": [
+        "Er liegt in seinem Briefkasten.",
+        "Sabine bringt ihn vorbei.",
+        "Er ist beim Hausmeister."
+       ],
+       "c": 0,
+       "exp": "En el buzón."
+      },
+      {
+       "p": "Der Spargel ist den ganzen Tag im Angebot.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hasta las 12.",
+       "audio": {
+        "id": "gb1t1p15-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Achtung, Kunden in der Gemüseabteilung: Wir haben gerade frischen Spargel aus der Region bekommen. Heute bis zwölf Uhr kostet das Kilo nur fünf Euro neunzig. Außerdem bieten wir Ihnen kostenlos ein Rezeptheft an."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was bekommt man gratis?",
+       "o": [
+        "ein Rezeptheft",
+        "eine Tasche",
+        "Kartoffeln"
+       ],
+       "c": 0,
+       "exp": "Recetario."
+      },
+      {
+       "p": "Die Firma bringt die Kartons am Umzugstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El lunes antes.",
+       "audio": {
+        "id": "gb1t1p15-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Schneider, hier ist die Firma Umzug Express. Wir haben Ihren Umzug für den fünfzehnten eingeplant. Unsere Mitarbeiter kommen um acht Uhr. Kartons bringen wir am Montag vorbei. Bitte packen Sie Bücher in kleine Kartons, damit sie nicht zu schwer werden."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was sollen in kleine Kartons?",
+       "o": [
+        "Bücher",
+        "Kleidung",
+        "Geschirr"
+       ],
+       "c": 0,
+       "exp": "Para que no pesen."
+      },
+      {
+       "p": "Der Kurs findet morgen nicht statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se cancela.",
+       "audio": {
+        "id": "gb1t1p15-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Svenja, ich bin's, Marco. Unser Spanischkurs fällt morgen aus. Die Lehrerin hat eine Nachricht geschickt. Wir sollen stattdessen die Übungen auf Seite vierzig machen. Nächste Woche schreiben wir einen kleinen Test."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was passiert nächste Woche?",
+       "o": [
+        "Die Lehrerin ist krank.",
+        "Der Kurs endet.",
+        "Es gibt einen Test."
+       ],
+       "c": 2,
+       "exp": "Pequeño examen."
+      },
+      {
+       "p": "Kinder zahlen keinen Eintritt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Menores de 12 gratis.",
+       "audio": {
+        "id": "gb1t1p15-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Sie hören Radio Rheinland. Im Freilichtmuseum gibt es am Sonntag einen historischen Handwerkermarkt. Besucher können zusehen, wie Brot gebacken und Seile gedreht werden. Kinder unter zwölf haben freien Eintritt. Der Markt ist von zehn bis achtzehn Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was kann man auf dem Markt sehen?",
+       "o": [
+        "neue Maschinen",
+        "wie früher gearbeitet wurde",
+        "eine Modenschau"
+       ],
+       "c": 1,
+       "exp": "Oficios históricos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Lars empfiehlt seinen Zahnarzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le gusta mucho.",
+       "audio": {
+        "id": "gb1t1p16-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Heike, hier ist Lars. Du hattest doch gefragt, ob ich einen guten Zahnarzt kenne. Ich gehe seit Jahren zu Doktor Pohl in der Lindenstraße. Er ist sehr ruhig und erklärt alles genau. Am besten rufst du gleich morgen früh an, weil er oft lange Wartezeiten hat."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Warum soll Heike schnell anrufen?",
+       "o": [
+        "weil man lange auf einen Termin warten muss",
+        "weil die Praxis bald schließt",
+        "weil der Arzt in Urlaub fährt"
+       ],
+       "c": 0,
+       "exp": "Largas esperas."
+      },
+      {
+       "p": "Die Bibliothek ist heute länger geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cierra antes, a las 17.",
+       "audio": {
+        "id": "gb1t1p16-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Besucher, die Bibliothek schließt heute wegen einer Lesung schon um siebzehn Uhr. Die Lesung beginnt um neunzehn Uhr; Karten bekommen Sie noch an der Information. Ausgeliehene Medien können Sie jederzeit in den Rückgabekasten am Eingang werfen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo kann man Bücher zurückgeben, wenn geschlossen ist?",
+       "o": [
+        "an der Information",
+        "im Rathaus",
+        "im Rückgabekasten"
+       ],
+       "c": 2,
+       "exp": "Buzón de devolución."
+      },
+      {
+       "p": "Bewohner müssen ab Januar für das Parken bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con tarjeta de residente, gratis.",
+       "audio": {
+        "id": "gb1t1p16-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Und jetzt die Nachrichten aus der Stadt: Ab Januar kostet das Parken in der Innenstadt drei Euro pro Stunde statt zwei. Bewohner mit Parkausweis zahlen weiterhin nichts. Die Stadt möchte damit erreichen, dass mehr Menschen mit dem Bus fahren."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Warum wird das Parken teurer?",
+       "o": [
+        "Mehr Menschen sollen den Bus nehmen.",
+        "Es gibt zu wenige Parkplätze für Touristen.",
+        "Die Stadt braucht Geld für neue Straßen."
+       ],
+       "c": 0,
+       "exp": "Fomentar el autobús."
+      },
+      {
+       "p": "Herr Vogel muss einen eigenen Laptop haben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Puede tomar uno prestado.",
+       "audio": {
+        "id": "gb1t1p16-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Herr Vogel, hier ist Frau Ernst von der Volkshochschule. Sie haben sich für den Computerkurs angemeldet. Bitte bringen Sie zum ersten Termin Ihren eigenen Laptop mit, wenn Sie einen haben. Wenn nicht, können Sie einen von uns leihen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was soll Herr Vogel zum ersten Termin mitbringen?",
+       "o": [
+        "die Anmeldung",
+        "ein Buch",
+        "seinen Laptop, wenn er einen hat"
+       ],
+       "c": 2,
+       "exp": "Su portátil si tiene."
+      },
+      {
+       "p": "Morgen fahren keine Busse.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los autobuses funcionan.",
+       "audio": {
+        "id": "gb1t1p16-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Eine Information für alle Fahrgäste: Wegen eines Streiks fahren morgen in der ganzen Region keine Straßenbahnen. Die Busse fahren nach dem normalen Fahrplan. Tickets für die Straßenbahn gelten morgen auch in den Taxis der Firma Stadttaxi."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wofür kann man das Ticket morgen auch benutzen?",
+       "o": [
+        "für den Zug",
+        "für bestimmte Taxis",
+        "für Leihfahrräder"
+       ],
+       "c": 1,
+       "exp": "Taxis de una empresa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Das Fahrrad ist jetzt ganz in Ordnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "La luz trasera sigue rota.",
+       "audio": {
+        "id": "gb1t1p17-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Michael, hier ist Andrea. Ich habe dein Fahrrad repariert, es war nur der Reifen. Du kannst es heute Abend bei mir abholen. Ach ja, und das Licht hinten funktioniert auch nicht, das solltest du bald machen lassen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was war am Fahrrad kaputt?",
+       "o": [
+        "der Reifen",
+        "die Kette",
+        "die Bremse"
+       ],
+       "c": 0,
+       "exp": "La rueda."
+      },
+      {
+       "p": "Man darf überall auf dem Schiff rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo en la cubierta superior.",
+       "audio": {
+        "id": "gb1t1p17-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Fahrgäste, wir bitten um Ihre Aufmerksamkeit. Auf diesem Schiff ist das Rauchen nur auf dem Oberdeck erlaubt. Unser Restaurant im Unterdeck bietet heute frischen Fisch aus dem See an. Wir erreichen Lindau in etwa vierzig Minuten."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was gibt es heute im Restaurant?",
+       "o": [
+        "Kuchen",
+        "Suppe",
+        "Fisch"
+       ],
+       "c": 2,
+       "exp": "Pescado del lago."
+      },
+      {
+       "p": "Frau Klein muss mehr für das Auto bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sin suplemento.",
+       "audio": {
+        "id": "gb1t1p17-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Frau Klein, hier ist die Autovermietung am Flughafen. Ihr Mietwagen für Freitag ist reserviert. Leider haben wir den kleinen Wagen nicht mehr. Sie bekommen ohne Aufpreis einen größeren. Bitte bringen Sie Führerschein und Kreditkarte mit."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was soll Frau Klein mitbringen?",
+       "o": [
+        "ihren Reisepass",
+        "die Reservierung ausgedruckt",
+        "Führerschein und Kreditkarte"
+       ],
+       "c": 2,
+       "exp": "Carné y tarjeta."
+      },
+      {
+       "p": "Ben möchte in der Bibliothek lernen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Está llena; en su casa.",
+       "audio": {
+        "id": "gb1t1p17-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Jana, hier ist Ben. Hast du heute Abend Zeit zum Lernen? Die Bibliothek ist voll, deshalb dachte ich, wir treffen uns bei mir. Ich mache uns etwas zu essen. Bring einfach deine Bücher und deinen Laptop mit."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was macht Ben für Jana?",
+       "o": [
+        "Er holt sie ab.",
+        "Er bringt Bücher mit.",
+        "Er kocht etwas."
+       ],
+       "c": 2,
+       "exp": "Prepara algo de comer."
+      },
+      {
+       "p": "Erwachsene können morgen etwas über Erste Hilfe lernen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Curso de primeros auxilios.",
+       "audio": {
+        "id": "gb1t1p17-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Liebe Hörerinnen und Hörer, morgen ist der Tag der offenen Tür bei der Feuerwehr. Kinder können in einem Feuerwehrauto sitzen und mit dem Wasserschlauch spritzen. Für Erwachsene gibt es einen Erste-Hilfe-Kurs. Für Essen und Getränke ist gesorgt."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Was dürfen Kinder machen?",
+       "o": [
+        "mit Wasser spritzen",
+        "ein Feuer löschen",
+        "mit dem Auto mitfahren"
+       ],
+       "c": 0,
+       "exp": "La manguera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Am Mittwoch kann man den Aufzug nicht benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No funcionará.",
+       "audio": {
+        "id": "gb1t1p18-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Frau Lehmann, hier ist Herr Haas, Ihr Vermieter. Am Mittwoch kommt ein Maler, um das Treppenhaus zu streichen. Bitte lassen Sie an diesem Tag keine Schuhe oder Pflanzen vor Ihrer Tür stehen. Der Aufzug ist an dem Tag nicht in Betrieb."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Was soll Frau Lehmann tun?",
+       "o": [
+        "zu Hause bleiben",
+        "ihre Sachen vor der Tür wegräumen",
+        "den Maler bezahlen"
+       ],
+       "c": 1,
+       "exp": "Quitar zapatos y plantas."
+      },
+      {
+       "p": "Ein Kind sucht seine Eltern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Paul, cinco años.",
+       "audio": {
+        "id": "gb1t1p18-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Sie hören eine Durchsage im Einkaufszentrum: Der kleine Paul, fünf Jahre alt, sucht seine Eltern. Er trägt eine rote Jacke und wartet bei uns an der Information im ersten Stock. Bitte kommen Sie dorthin."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wo ist Paul?",
+       "o": [
+        "an der Information",
+        "am Eingang",
+        "im Spielzeugladen"
+       ],
+       "c": 0,
+       "exp": "Información, primer piso."
+      },
+      {
+       "p": "Der Film wird nur bei schönem Wetter gezeigt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con lluvia, en la sala común.",
+       "audio": {
+        "id": "gb1t1p18-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Gäste des Campingplatzes, heute Abend um zwanzig Uhr zeigen wir auf der Wiese einen Film unter freiem Himmel. Bitte bringen Sie eine Decke oder einen Stuhl mit. Bei Regen findet die Vorführung im Gemeinschaftsraum statt."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was sollen die Gäste mitbringen?",
+       "o": [
+        "eine Taschenlampe",
+        "etwas zum Sitzen",
+        "Getränke"
+       ],
+       "c": 1,
+       "exp": "Manta o silla."
+      },
+      {
+       "p": "Dennis soll morgen später kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Antes, a las siete.",
+       "audio": {
+        "id": "gb1t1p18-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Dennis, hier ist deine Chefin, Frau Arendt. Kannst du morgen ausnahmsweise schon um sieben anfangen? Wir bekommen eine große Lieferung, und ich brauche Hilfe beim Auspacken. Dafür kannst du am Freitag früher gehen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Was bekommt Dennis dafür?",
+       "o": [
+        "mehr Geld",
+        "einen freien Tag",
+        "Er darf am Freitag früher gehen."
+       ],
+       "c": 2,
+       "exp": "Salir antes el viernes."
+      },
+      {
+       "p": "Für die Messung muss man sich anmelden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hace falta.",
+       "audio": {
+        "id": "gb1t1p18-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Und nun eine Meldung zum Thema Gesundheit: Die Apotheken in der Stadt bieten nächste Woche kostenlose Blutdruckmessungen an. Eine Anmeldung ist nicht nötig. Die Aktion richtet sich besonders an Menschen über fünfzig."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Für wen ist die Aktion besonders gedacht?",
+       "o": [
+        "für Kinder",
+        "für Menschen über fünfzig",
+        "für Sportler"
+       ],
+       "c": 1,
+       "exp": "Mayores de 50."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Tanja hilft am Samstag beim Streichen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene que trabajar.",
+       "audio": {
+        "id": "gb1t1p19-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Hallo Robert, hier ist Tanja. Du hattest gefragt, ob ich am Samstag beim Streichen helfen kann. Leider muss ich arbeiten. Aber meine Schwester hat Zeit und hilft gern. Ich gebe ihr deine Nummer, ja?"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wer kann Robert helfen?",
+       "o": [
+        "Tanjas Schwester",
+        "Tanjas Freund",
+        "Tanjas Kollege"
+       ],
+       "c": 0,
+       "exp": "Su hermana."
+      },
+      {
+       "p": "Die Filiale in der Bahnhofstraße ist umgezogen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ahora en el centro comercial.",
+       "audio": {
+        "id": "gb1t1p19-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Achtung, eine Information für unsere Kunden: Unsere Filiale in der Bahnhofstraße bleibt ab heute geschlossen. Sie finden uns jetzt in der neuen Filiale im Einkaufszentrum West. Dort haben wir auch samstags bis zwanzig Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Was ist neu?",
+       "o": [
+        "ein Café",
+        "längere Öffnungszeiten am Samstag",
+        "ein Parkplatz"
+       ],
+       "c": 1,
+       "exp": "Sábados hasta las 20."
+      },
+      {
+       "p": "Herr Brandt darf den Schaden sofort reparieren lassen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Debe esperar al perito.",
+       "audio": {
+        "id": "gb1t1p19-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Brandt, hier ist Frau Wolf von Ihrer Versicherung. Wir haben Ihren Brief über den Wasserschaden bekommen. Ein Gutachter wird sich nächste Woche den Schaden ansehen. Bitte reparieren Sie bis dahin noch nichts."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Wer kommt nächste Woche?",
+       "o": [
+        "ein Handwerker",
+        "Frau Wolf",
+        "ein Gutachter"
+       ],
+       "c": 2,
+       "exp": "Un perito."
+      },
+      {
+       "p": "Sven hat Karten für Donnerstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Agotadas; tiene para el viernes.",
+       "audio": {
+        "id": "gb1t1p19-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Nadine, hier ist Sven. Die Karten für das Theater am Donnerstag sind leider ausverkauft. Ich habe aber noch zwei Karten für Freitag bekommen, sogar in der ersten Reihe. Passt dir das?"
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wo sitzen Nadine und Sven?",
+       "o": [
+        "ganz hinten",
+        "in der ersten Reihe",
+        "auf dem Balkon"
+       ],
+       "c": 1,
+       "exp": "Primera fila."
+      },
+      {
+       "p": "Für die Hilfe braucht man Erfahrung mit Hunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hace falta.",
+       "audio": {
+        "id": "gb1t1p19-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F3",
+          "Sie hören Radio Elbe. Das Tierheim sucht dringend Menschen, die mit Hunden spazieren gehen. Man braucht keine Erfahrung; es gibt eine kurze Einführung. Wer Lust hat, kann am Samstag um zehn Uhr zum Tierheim kommen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Wann ist das Treffen für neue Helfer?",
+       "o": [
+        "am Samstag um zehn",
+        "jeden Abend",
+        "am Sonntag um zehn"
+       ],
+       "c": 0,
+       "exp": "Sábado a las diez."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t1-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",
+     "items": [
+      {
+       "p": "Kurt hat Elenas Wörterbuch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se lo llevó sin querer.",
+       "audio": {
+        "id": "gb1t1p20-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Hallo Elena, hier ist Kurt aus dem Kurs. Ich habe gestern dein Wörterbuch aus Versehen mitgenommen. Tut mir leid! Ich bringe es dir am Montag in den Kurs mit. Wenn du es früher brauchst, kann ich es dir auch morgen vorbeibringen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Wann will Kurt das Wörterbuch zurückgeben?",
+       "o": [
+        "heute Abend",
+        "nächste Woche per Post",
+        "am Montag im Kurs"
+       ],
+       "c": 2,
+       "exp": "El lunes."
+      },
+      {
+       "p": "Die Seilbahn fährt heute den ganzen Tag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se para a las 14.",
+       "audio": {
+        "id": "gb1t1p20-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Achtung bitte: Wegen starken Windes ist die Seilbahn auf den Gipfel heute ab vierzehn Uhr außer Betrieb. Die letzte Talfahrt ist um dreizehn Uhr dreißig. Wanderer, die zu Fuß absteigen möchten, sollten genug Zeit einplanen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Wann fährt die letzte Bahn ins Tal?",
+       "o": [
+        "um achtzehn Uhr",
+        "um vierzehn Uhr",
+        "um dreizehn Uhr dreißig"
+       ],
+       "c": 2,
+       "exp": "13:30."
+      },
+      {
+       "p": "Beim Elternabend geht es um eine Reise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Viaje de clase.",
+       "audio": {
+        "id": "gb1t1p20-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Eltern, wir möchten Sie zum Elternabend am Dienstag um neunzehn Uhr einladen. Wir sprechen über die Klassenfahrt im Juni. Bitte geben Sie bis Freitag auf dem Zettel an, ob Sie kommen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Was sollen die Eltern bis Freitag tun?",
+       "o": [
+        "ein Formular für die Reise unterschreiben",
+        "Geld für die Reise bezahlen",
+        "sagen, ob sie kommen"
+       ],
+       "c": 2,
+       "exp": "Confirmar asistencia."
+      },
+      {
+       "p": "Das Hotel liegt direkt am Meer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A cinco minutos de la playa.",
+       "audio": {
+        "id": "gb1t1p20-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, hier ist das Reisebüro Sonnenschein. Ihre Reise nach Kreta ist gebucht. Leider ist das Hotel direkt am Strand voll. Wir haben Sie in einem Hotel fünf Minuten vom Strand untergebracht, mit Pool. Die Unterlagen schicken wir Ihnen per Post."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Wie bekommt der Kunde die Unterlagen?",
+       "o": [
+        "mit der Post",
+        "per E-Mail",
+        "im Reisebüro"
+       ],
+       "c": 0,
+       "exp": "Por correo postal."
+      },
+      {
+       "p": "Hunde dürfen ab April im Stadtwald frei laufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con correa.",
+       "audio": {
+        "id": "gb1t1p20-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Eine Meldung für Hundebesitzer: Ab ersten April müssen Hunde im Stadtwald an der Leine geführt werden. Der Grund ist die Brutzeit der Vögel. Die Regel gilt bis Ende Juli. Wer sich nicht daran hält, muss mit einer Strafe rechnen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      },
+      {
+       "p": "Warum gibt es diese Regel?",
+       "o": [
+        "Es gab Unfälle.",
+        "Der Wald wird renoviert.",
+        "Die Vögel brüten."
+       ],
+       "c": 2,
+       "exp": "Época de cría."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "goethe-b1-lesen-t1-p1",
    "examen": "goethe",
    "nivel": "B1",
@@ -218410,19 +221770,19 @@
       {
        "p": "Die Kopfhörer sollen …",
        "o": [
-        "den Schülern beim Konzentrieren helfen.",
+        "nur im Sportunterricht benutzt werden.",
         "den Schülern Musik vorspielen.",
-        "nur im Sportunterricht benutzt werden."
+        "den Schülern beim Konzentrieren helfen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Sin música, para concentrarse."
       },
       {
        "p": "Die Kopfhörer für die fünften und sechsten Klassen …",
        "o": [
         "hat der Förderverein bezahlt.",
-        "hat die Stadt geschenkt.",
-        "müssen die Eltern kaufen."
+        "müssen die Eltern kaufen.",
+        "hat die Stadt geschenkt."
        ],
        "c": 0,
        "exp": "Los compró la asociación."
@@ -218430,11 +221790,11 @@
       {
        "p": "Der Experte meint, dass …",
        "o": [
+        "kleinere Klassen wichtiger wären.",
         "die Kopfhörer allen Problemen helfen.",
-        "man das Projekt beenden sollte.",
-        "kleinere Klassen wichtiger wären."
+        "man das Projekt beenden sollte."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Reducir el tamaño de las clases."
       }
      ]
@@ -218459,9 +221819,9 @@
       {
        "p": "Die „Bibliothek der Dinge“ möchte …",
        "o": [
-        "neue Geräte testen.",
+        "alte Bücher verkaufen.",
         "dass Menschen weniger Geräte kaufen müssen.",
-        "alte Bücher verkaufen."
+        "neue Geräte testen."
        ],
        "c": 1,
        "exp": "Ahorrar y cuidar el medio ambiente."
@@ -218469,11 +221829,11 @@
       {
        "p": "Für teure Geräte …",
        "o": [
+        "gibt es eine kürzere Leihfrist.",
         "braucht man keinen Ausweis.",
-        "muss man Geld als Sicherheit hinterlegen.",
-        "gibt es eine kürzere Leihfrist."
+        "muss man Geld als Sicherheit hinterlegen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Fianza (Kaution)."
       },
       {
@@ -218518,11 +221878,11 @@
       {
        "p": "Die Unterschriften kamen …",
        "o": [
-        "nur aus Kleinwalden.",
         "auch aus anderen Orten.",
+        "nur aus Kleinwalden.",
         "nur von Schülern."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Más firmas que habitantes."
       },
       {
@@ -218557,8 +221917,8 @@
       {
        "p": "In der Firma in Leipzig …",
        "o": [
-        "bestimmt der Chef die Gehälter.",
         "gibt es mehr Chefs als früher.",
+        "bestimmt der Chef die Gehälter.",
         "entscheiden die Mitarbeiter gemeinsam."
        ],
        "c": 2,
@@ -218567,21 +221927,21 @@
       {
        "p": "Ein Nachteil des Modells ist, dass …",
        "o": [
-        "Entscheidungen lange dauern können.",
+        "es keine Teams mehr gibt.",
         "die Mitarbeiter weniger verdienen.",
-        "es keine Teams mehr gibt."
+        "Entscheidungen lange dauern können."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Todos quieren discutir."
       },
       {
        "p": "Dr. Lenz meint, dass …",
        "o": [
-        "das Modell in großen Firmen besser funktioniert.",
+        "nicht alle gern Verantwortung tragen.",
         "Regeln nicht wichtig sind.",
-        "nicht alle gern Verantwortung tragen."
+        "das Modell in großen Firmen besser funktioniert."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Lo dice expresamente."
       }
      ]
@@ -218607,8 +221967,8 @@
        "p": "Laut Frau Möller probieren Kinder Neues eher, wenn …",
        "o": [
         "sie es selbst zubereitet haben.",
-        "es ihre Eltern kochen.",
-        "es süß ist."
+        "es süß ist.",
+        "es ihre Eltern kochen."
        ],
        "c": 0,
        "exp": "Lo dice."
@@ -218616,18 +221976,18 @@
       {
        "p": "Scharfe Messer dürfen die Kinder …",
        "o": [
-        "nur zu Hause benutzen.",
+        "nach einer Erklärung benutzen.",
         "gar nicht benutzen.",
-        "nach einer Erklärung benutzen."
+        "nur zu Hause benutzen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Tras una introducción."
       },
       {
        "p": "Frau Möller möchte in Zukunft …",
        "o": [
-        "nur noch Ferienkurse machen.",
         "die Preise erhöhen.",
+        "nur noch Ferienkurse machen.",
         "gemeinsame Kurse für Familien anbieten."
        ],
        "c": 2,
@@ -218655,31 +222015,31 @@
       {
        "p": "Die Bergsportverbände finden den Trend …",
        "o": [
-        "nur positiv.",
         "teils positiv, teils problematisch.",
+        "nur positiv.",
         "völlig falsch."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Sentimientos encontrados."
       },
       {
        "p": "Ein Problem ist, dass …",
        "o": [
+        "es zu wenige Wanderwege gibt.",
         "die Hütten zu teuer sind.",
-        "manche Wanderer schlecht ausgerüstet sind.",
-        "es zu wenige Wanderwege gibt."
+        "manche Wanderer schlecht ausgerüstet sind."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Zapatillas y sin chubasquero."
       },
       {
        "p": "Die Verbände empfehlen …",
        "o": [
+        "im September zu wandern.",
         "nur im Juli zu wandern.",
-        "ohne Reservierung zu kommen.",
-        "im September zu wandern."
+        "ohne Reservierung zu kommen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Más tranquilo."
       }
      ]
@@ -218704,11 +222064,11 @@
       {
        "p": "Das Start-up …",
        "o": [
-        "produziert neue Handys.",
         "verschenkt alte Handys.",
-        "verkauft reparierte Handys weiter."
+        "verkauft reparierte Handys weiter.",
+        "produziert neue Handys."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Compra, repara y revende."
       },
       {
@@ -218724,11 +222084,11 @@
       {
        "p": "Viele Menschen sorgen sich um …",
        "o": [
+        "ihre persönlichen Daten.",
         "die Garantie.",
-        "den Preis.",
-        "ihre persönlichen Daten."
+        "den Preis."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Protección de datos."
       }
      ]
@@ -218753,31 +222113,31 @@
       {
        "p": "Viele ältere Menschen haben Nachteile, weil …",
        "o": [
-        "vieles nur noch online geht.",
         "die Ämter geschlossen sind.",
+        "vieles nur noch online geht.",
         "sie kein Telefon haben."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Trámites online."
       },
       {
        "p": "Die Digital-Paten sind …",
        "o": [
         "Bankmitarbeiter.",
-        "Studenten.",
-        "meist selbst ältere Menschen."
+        "meist selbst ältere Menschen.",
+        "Studenten."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Jubilados en su mayoría."
       },
       {
        "p": "Jeden Monat gibt es …",
        "o": [
-        "einen Vortrag über Betrug im Internet.",
         "ein Fest in der Bücherei.",
-        "einen Kurs für Paten."
+        "einen Kurs für Paten.",
+        "einen Vortrag über Betrug im Internet."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Sobre estafas."
       }
      ]
@@ -218802,31 +222162,31 @@
       {
        "p": "Im Museum dürfen die Besucher …",
        "o": [
-        "nur fotografieren.",
+        "die Ausstellungsstücke benutzen.",
         "nichts anfassen.",
-        "die Ausstellungsstücke benutzen."
+        "nur fotografieren."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Todo se puede tocar."
       },
       {
        "p": "Seit März …",
        "o": [
-        "kamen mehr Besucher als geplant.",
+        "gibt es keine Schulklassen.",
         "ist das Museum fast leer.",
-        "gibt es keine Schulklassen."
+        "kamen mehr Besucher als geplant."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "El doble de lo esperado."
       },
       {
        "p": "Schulklassen …",
        "o": [
-        "dürfen nur mittwochs kommen.",
         "zahlen keinen Eintritt.",
+        "dürfen nur mittwochs kommen.",
         "müssen 38 Euro zahlen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Gratis."
       }
      ]
@@ -218861,18 +222221,18 @@
       {
        "p": "Die Karte im Internet zeigt …",
        "o": [
-        "die Temperatur jeder Straße.",
+        "Orte, an denen es kühl ist.",
         "neue Bäume.",
-        "Orte, an denen es kühl ist."
+        "die Temperatur jeder Straße."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Lugares frescos."
       },
       {
        "p": "Die Stadtplanerin meint, dass …",
        "o": [
-        "Bäume nicht helfen.",
         "die Maßnahmen ausreichen.",
+        "Bäume nicht helfen.",
         "Nichtstun auf Dauer mehr kostet."
        ],
        "c": 2,
@@ -218900,21 +222260,21 @@
       {
        "p": "An drei Tagen pro Woche …",
        "o": [
-        "gibt es kein Fleisch in der Kantine.",
         "ist die Kantine geschlossen.",
-        "gibt es nur Fisch."
+        "gibt es nur Fisch.",
+        "gibt es kein Fleisch in der Kantine."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Solo vegetariano."
       },
       {
        "p": "Mitarbeiter, die Fleisch essen möchten, …",
        "o": [
         "müssen mehr bezahlen.",
-        "dürfen nicht in die Kantine.",
-        "können eigenes Essen mitbringen."
+        "können eigenes Essen mitbringen.",
+        "dürfen nicht in die Kantine."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Lo dice la dirección."
       },
       {
@@ -218950,10 +222310,10 @@
        "p": "Für Naturschützer ist die Rückkehr der Wölfe …",
        "o": [
         "unwichtig.",
-        "positiv.",
-        "gefährlich."
+        "gefährlich.",
+        "positiv."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Un gran éxito."
       },
       {
@@ -218969,11 +222329,11 @@
       {
        "p": "Wenn man einen Wolf sieht, soll man …",
        "o": [
-        "schnell wegrennen.",
         "nicht weglaufen.",
-        "ihn füttern."
+        "ihn füttern.",
+        "schnell wegrennen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Quedarse y retroceder despacio."
       }
      ]
@@ -219009,20 +222369,20 @@
        "p": "In der Miete ist oft … enthalten.",
        "o": [
         "ein Auto",
-        "Internet",
-        "ein Parkplatz"
+        "ein Parkplatz",
+        "Internet"
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Internet y luz."
       },
       {
        "p": "Kritiker meinen, dass …",
        "o": [
         "es zu viele Gemeinschaftsräume gibt.",
-        "Mikroapartments zu billig sind.",
-        "für Familien zu wenig gebaut wird."
+        "für Familien zu wenig gebaut wird.",
+        "Mikroapartments zu billig sind."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Lo dicen."
       }
      ]
@@ -219048,30 +222408,30 @@
        "p": "Die Freiwilligen bekommen …",
        "o": [
         "kein Geld.",
-        "ein volles Gehalt.",
-        "ein Taschengeld."
+        "ein Taschengeld.",
+        "ein volles Gehalt."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Pequeña asignación."
       },
       {
        "p": "Lea hat durch das Jahr …",
        "o": [
-        "ihren Berufswunsch gefunden.",
         "ihr Studium beendet.",
+        "ihren Berufswunsch gefunden.",
         "einen festen Job bekommen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quiere estudiar trabajo social."
       },
       {
        "p": "Die Einrichtungen sagen, dass Freiwillige …",
        "o": [
+        "keine Fachkräfte ersetzen sollen.",
         "zu teuer sind.",
-        "besser als Fachkräfte arbeiten.",
-        "keine Fachkräfte ersetzen sollen."
+        "besser als Fachkräfte arbeiten."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Lo subrayan."
       }
      ]
@@ -219096,31 +222456,31 @@
       {
        "p": "Heute bezahlen die Deutschen …",
        "o": [
-        "seltener bar als früher.",
         "nur mit dem Handy.",
+        "seltener bar als früher.",
         "fast nur bar."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Menos de la mitad en efectivo."
       },
       {
        "p": "Geschäfte finden digitales Bezahlen gut, weil …",
        "o": [
-        "es billiger für die Kunden ist.",
         "sie weniger mit Bargeld arbeiten müssen.",
-        "sie mehr verkaufen."
+        "sie mehr verkaufen.",
+        "es billiger für die Kunden ist."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Menos dinero que contar."
       },
       {
        "p": "Verbraucherschützer möchten, dass …",
        "o": [
+        "Bargeld abgeschafft wird.",
         "man weiterhin bar bezahlen kann.",
-        "nur noch mit Karte gezahlt wird.",
-        "Bargeld abgeschafft wird."
+        "nur noch mit Karte gezahlt wird."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Que se siga aceptando."
       }
      ]
@@ -219145,31 +222505,31 @@
       {
        "p": "Auf dem Hof lernen Kinder, …",
        "o": [
-        "woher Lebensmittel kommen.",
+        "wie man Fabriken baut.",
         "wie man reitet.",
-        "wie man Fabriken baut."
+        "woher Lebensmittel kommen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Leche y huevos."
       },
       {
        "p": "Der Hof finanziert sich unter anderem durch …",
        "o": [
-        "die Stadt.",
         "Eintrittsgeld.",
-        "einen eigenen Laden."
+        "einen eigenen Laden.",
+        "die Stadt."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Tienda de la granja."
       },
       {
        "p": "Die Zukunft des Hofes ist unsicher, weil …",
        "o": [
-        "die Stadt dort Wohnungen bauen will.",
         "die Tiere krank sind.",
-        "es zu wenige Besucher gibt."
+        "es zu wenige Besucher gibt.",
+        "die Stadt dort Wohnungen bauen will."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Quiere construir viviendas."
       }
      ]
@@ -219194,21 +222554,21 @@
       {
        "p": "Im Wartezimmer können Familien …",
        "o": [
-        "Bücher mitnehmen.",
+        "nur vor Ort lesen.",
         "Zeitschriften kaufen.",
-        "nur vor Ort lesen."
+        "Bücher mitnehmen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Se los pueden llevar."
       },
       {
        "p": "Die Bücher …",
        "o": [
-        "sind nur auf Deutsch.",
         "kauft die Ärztin.",
-        "werden von Familien gespendet."
+        "werden von Familien gespendet.",
+        "sind nur auf Deutsch."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Donaciones; también otros idiomas."
       },
       {
@@ -219243,29 +222603,29 @@
       {
        "p": "Früher wurden viele Nachtzüge eingestellt, weil …",
        "o": [
-        "sie zu langsam waren.",
         "niemand nachts reisen wollte.",
-        "Fliegen billiger war."
+        "Fliegen billiger war.",
+        "sie zu langsam waren."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Vuelos baratos."
       },
       {
        "p": "Viele Menschen nehmen den Nachtzug, weil …",
        "o": [
-        "er umweltfreundlicher ist.",
         "er sehr billig ist.",
-        "er immer pünktlich ist."
+        "er immer pünktlich ist.",
+        "er umweltfreundlicher ist."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Menos CO2."
       },
       {
        "p": "Reisende kritisieren unter anderem …",
        "o": [
         "alte Wagen.",
-        "das Essen.",
-        "zu wenig Platz für Fahrräder."
+        "zu wenig Platz für Fahrräder.",
+        "das Essen."
        ],
        "c": 0,
        "exp": "Vagones viejos."
@@ -219302,11 +222662,11 @@
       {
        "p": "Am Anfang machten wenige mit, weil …",
        "o": [
-        "sie keine Zeit hatten.",
         "es ihnen unangenehm war.",
-        "sie Rückenschmerzen hatten."
+        "sie Rückenschmerzen hatten.",
+        "sie keine Zeit hatten."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Les daba vergüenza."
       },
       {
@@ -219341,31 +222701,31 @@
       {
        "p": "Das Pfand für die Zelte bekommt man zurück, wenn …",
        "o": [
-        "man früh abreist.",
+        "man das Zelt wieder mitnimmt.",
         "man das Zelt spendet.",
-        "man das Zelt wieder mitnimmt."
+        "man früh abreist."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Lo dice."
       },
       {
        "p": "Teller und Besteck …",
        "o": [
-        "sind aus Papier.",
         "bringen die Besucher mit.",
-        "werden gewaschen und wiederverwendet."
+        "werden gewaschen und wiederverwendet.",
+        "sind aus Papier."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Se lavan."
       },
       {
        "p": "Zurückgelassene Zelte …",
        "o": [
+        "verkauft das Festival.",
         "werden verbrannt.",
-        "bekommen Projekte für Obdachlose.",
-        "verkauft das Festival."
+        "bekommen Projekte für Obdachlose."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Donadas."
       }
      ]
@@ -223931,8 +227291,8 @@
        "p": "Wer bekommt den Leseausweis kostenlos?",
        "o": [
         "Leser unter 18 Jahren.",
-        "Leser, die mehr als 20 Medien ausleihen.",
-        "Alle neuen Leser im ersten Jahr."
+        "Alle neuen Leser im ersten Jahr.",
+        "Leser, die mehr als 20 Medien ausleihen."
        ],
        "c": 0,
        "exp": "Niños y jóvenes hasta 18 no pagan."
@@ -223940,31 +227300,31 @@
       {
        "p": "Eine DVD …",
        "o": [
-        "können Sie nicht verlängern.",
         "dürfen Sie sieben Tage behalten.",
-        "müssen Sie vorbestellen."
+        "müssen Sie vorbestellen.",
+        "können Sie nicht verlängern."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "DVDs: una semana."
       },
       {
        "p": "Was passiert, wenn Sie 12 Euro Gebühren nicht bezahlt haben?",
        "o": [
-        "Sie können nichts mehr ausleihen.",
+        "Ihr Ausweis wird gesperrt und kostet neu 15 Euro.",
         "Sie dürfen nur noch Bücher ausleihen.",
-        "Ihr Ausweis wird gesperrt und kostet neu 15 Euro."
+        "Sie können nichts mehr ausleihen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "A partir de 10 € no se presta más."
       },
       {
        "p": "Ein Buch ist beim Lesen kaputtgegangen. Was sollen Sie tun?",
        "o": [
-        "Es an der Theke melden.",
         "Ein neues Buch kaufen und abgeben.",
+        "Es an der Theke melden.",
         "Es selbst kleben."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No repararlo; avisar en el mostrador."
       }
      ]
@@ -223989,21 +227349,21 @@
       {
        "p": "Wann dürfen Sie in Ihrer Wohnung bohren?",
        "o": [
-        "Am Sonntag um 10 Uhr.",
+        "Am Mittwoch um 15 Uhr.",
         "Am Samstag um 13 Uhr.",
-        "Am Mittwoch um 15 Uhr."
+        "Am Sonntag um 10 Uhr."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Días laborables 8–12 y 14–19 (13 h es pausa)."
       },
       {
        "p": "Wo stellen Sie Ihr Fahrrad ab?",
        "o": [
-        "Im Hof neben den Tonnen.",
         "Im Keller.",
+        "Im Hof neben den Tonnen.",
         "Im Treppenhaus."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Sótano de bicicletas."
       },
       {
@@ -224019,11 +227379,11 @@
       {
        "p": "Sie möchten eine Katze haben. Was gilt?",
        "o": [
-        "Sie brauchen eine schriftliche Erlaubnis.",
         "Katzen sind verboten.",
-        "Das ist ohne Weiteres erlaubt."
+        "Das ist ohne Weiteres erlaubt.",
+        "Sie brauchen eine schriftliche Erlaubnis."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Permiso por escrito."
       }
      ]
@@ -224048,11 +227408,11 @@
       {
        "p": "Sie haben sich angemeldet und keine Nachricht bekommen. Das bedeutet:",
        "o": [
-        "Sie haben einen Platz im Kurs.",
+        "Die Anmeldung hat nicht funktioniert.",
         "Sie müssen noch einmal anrufen.",
-        "Die Anmeldung hat nicht funktioniert."
+        "Sie haben einen Platz im Kurs."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Solo avisan si se cancela o está lleno."
       },
       {
@@ -224068,8 +227428,8 @@
       {
        "p": "Fünf Tage vor Kursbeginn können Sie nicht teilnehmen. Was können Sie tun, um nicht zu zahlen?",
        "o": [
-        "Kostenlos absagen.",
         "Eine Ermäßigung beantragen.",
+        "Kostenlos absagen.",
         "Eine andere Person schicken."
        ],
        "c": 2,
@@ -224079,10 +227439,10 @@
        "p": "Wann bekommen Sie eine Bescheinigung?",
        "o": [
         "Nach der Beratung am Dienstag.",
-        "Nach einem Test am Kursende.",
-        "Wenn Sie fast immer da waren."
+        "Wenn Sie fast immer da waren.",
+        "Nach einem Test am Kursende."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Mínimo 80 % de asistencia."
       }
      ]
@@ -224118,8 +227478,8 @@
        "p": "Sie bleiben vier Stunden im Bad. Was passiert?",
        "o": [
         "Sie bezahlen beim Verlassen mehr.",
-        "Nichts, die Karte gilt den ganzen Tag.",
-        "Sie müssen eine neue Karte kaufen, bevor die Zeit vorbei ist."
+        "Sie müssen eine neue Karte kaufen, bevor die Zeit vorbei ist.",
+        "Nichts, die Karte gilt den ganzen Tag."
        ],
        "c": 0,
        "exp": "Se paga la diferencia a la salida."
@@ -224137,11 +227497,11 @@
       {
        "p": "Wo lassen Sie Ihr Handy am besten?",
        "o": [
-        "Beim Bademeister.",
+        "In einem Fach am Eingang.",
         "In der Umkleide.",
-        "In einem Fach am Eingang."
+        "Beim Bademeister."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Taquillas gratuitas en la entrada."
       }
      ]
@@ -224176,9 +227536,9 @@
       {
        "p": "Sie haben sich das Bein gebrochen. Was können Sie tun?",
        "o": [
-        "Sofort ohne Frist kündigen.",
+        "Die Kurse kostenlos verschieben.",
         "Mit einer Bescheinigung vom Arzt eine Pause machen.",
-        "Die Kurse kostenlos verschieben."
+        "Sofort ohne Frist kündigen."
        ],
        "c": 1,
        "exp": "Pausa con certificado médico."
@@ -224187,20 +227547,20 @@
        "p": "Für einen Spinningkurs …",
        "o": [
         "müssen Sie extra bezahlen.",
-        "brauchen Sie ein Probetraining.",
-        "müssen Sie sich vorher anmelden."
+        "müssen Sie sich vorher anmelden.",
+        "brauchen Sie ein Probetraining."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Inscripción por la app."
       },
       {
        "p": "Was passiert, wenn Sie mehrmals angemeldet sind und nicht kommen?",
        "o": [
+        "Sie dürfen eine Zeit lang keine Kurse reservieren.",
         "Sie müssen eine Gebühr bezahlen.",
-        "Ihr Vertrag wird gekündigt.",
-        "Sie dürfen eine Zeit lang keine Kurse reservieren."
+        "Ihr Vertrag wird gekündigt."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Dos semanas sin reservar."
       }
      ]
@@ -224226,8 +227586,8 @@
        "p": "Was müssen Sie zur Ausleihe mitbringen?",
        "o": [
         "Einen Ausweis.",
-        "Eine Kreditkarte.",
-        "Einen Helm."
+        "Einen Helm.",
+        "Eine Kreditkarte."
        ],
        "c": 0,
        "exp": "DNI o pasaporte."
@@ -224235,31 +227595,31 @@
       {
        "p": "Wann bekommen Sie einen günstigeren Preis?",
        "o": [
-        "Wenn Sie das Rad mehrere Tage leihen.",
+        "Wenn Sie ein E-Bike nehmen.",
         "Wenn Sie keinen Helm brauchen.",
-        "Wenn Sie ein E-Bike nehmen."
+        "Wenn Sie das Rad mehrere Tage leihen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "10 % desde tres días."
       },
       {
        "p": "Sie bringen das Rad um 20 Uhr zurück. Was passiert?",
        "o": [
-        "Sie verlieren die Kaution.",
         "Sie werfen den Schlüssel in den Briefkasten.",
-        "Sie bezahlen einen Tag mehr."
+        "Sie bezahlen einen Tag mehr.",
+        "Sie verlieren die Kaution."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Se cobra otro día."
       },
       {
        "p": "Ihr Reifen ist kaputt. Was sollen Sie tun?",
        "o": [
-        "Beim Verleih anrufen.",
         "Das Rad sofort zurückbringen.",
+        "Beim Verleih anrufen.",
         "Ihn in einer Werkstatt reparieren lassen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Llamar al servicio."
       }
      ]
@@ -224284,31 +227644,31 @@
       {
        "p": "Sie haben seit gestern Fieber und keinen Termin. Was gilt?",
        "o": [
+        "Die Praxis behandelt Sie nicht.",
         "Sie werden behandelt, müssen aber vielleicht lange warten.",
-        "Sie müssen zuerst online einen Termin machen.",
-        "Die Praxis behandelt Sie nicht."
+        "Sie müssen zuerst online einen Termin machen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Urgencias sin cita, con espera."
       },
       {
        "p": "Sie brauchen Ihre Blutdrucktabletten wieder. Was tun Sie?",
        "o": [
         "Sofort in die Praxis gehen.",
-        "Anrufen und das Rezept am nächsten Tag holen.",
-        "Einen Termin vereinbaren."
+        "Einen Termin vereinbaren.",
+        "Anrufen und das Rezept am nächsten Tag holen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Receta por teléfono."
       },
       {
        "p": "Wann müssen Sie Ihre Karte zeigen?",
        "o": [
-        "Beim ersten Besuch in einem Quartal.",
         "Bei jedem Besuch.",
-        "Nur beim allerersten Besuch."
+        "Nur beim allerersten Besuch.",
+        "Beim ersten Besuch in einem Quartal."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Primera visita del trimestre."
       },
       {
@@ -224343,19 +227703,19 @@
       {
        "p": "Sie entscheiden sich erst am Lauftag. Was ist möglich?",
        "o": [
-        "Ohne Startnummer mitlaufen.",
         "Die kurze Strecke laufen und mehr bezahlen.",
-        "Online noch für 10 km anmelden."
+        "Online noch für 10 km anmelden.",
+        "Ohne Startnummer mitlaufen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Solo 5 km y 5 € más."
       },
       {
        "p": "Wann holen Sie die Startnummer ab?",
        "o": [
-        "Am 30. April.",
+        "Am Start.",
         "Am Tag vor dem Lauf.",
-        "Am Start."
+        "Am 30. April."
        ],
        "c": 1,
        "exp": "La víspera."
@@ -224364,20 +227724,20 @@
        "p": "Ihre Tochter ist 15 und möchte 10 km laufen. Was braucht sie?",
        "o": [
         "Nichts, sie ist alt genug.",
-        "Eine Begleitung durch einen Erwachsenen.",
-        "Eine Erlaubnis der Eltern."
+        "Eine Erlaubnis der Eltern.",
+        "Eine Begleitung durch einen Erwachsenen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Menores de 18: autorización."
       },
       {
        "p": "Was passiert mit Ihrer Tasche?",
        "o": [
         "Sie bleibt im Rathaus.",
-        "Sie bekommen sie am Ende der Strecke zurück.",
-        "Sie müssen sie zum Start zurückholen."
+        "Sie müssen sie zum Start zurückholen.",
+        "Sie bekommen sie am Ende der Strecke zurück."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Se recoge en la meta."
       }
      ]
@@ -224413,8 +227773,8 @@
        "p": "Sie brauchen das Auto doch nicht. Wann können Sie ohne Kosten absagen?",
        "o": [
         "Bis eine Stunde vor der Fahrt.",
-        "Bis 30 Tage vorher.",
-        "Gar nicht."
+        "Gar nicht.",
+        "Bis 30 Tage vorher."
        ],
        "c": 0,
        "exp": "Hasta una hora antes."
@@ -224432,8 +227792,8 @@
       {
        "p": "Wo stellen Sie das Auto nach der Fahrt ab?",
        "o": [
-        "Vor Ihrer Wohnung.",
         "An jeder Station in der Stadt.",
+        "Vor Ihrer Wohnung.",
         "Dort, wo Sie es geholt haben."
        ],
        "c": 2,
@@ -224461,41 +227821,41 @@
       {
        "p": "Was müssen Sie in Ihrem Garten anbauen?",
        "o": [
-        "Auf einem Teil Obst und Gemüse.",
         "Nur Blumen und Rasen.",
+        "Auf einem Teil Obst und Gemüse.",
         "Auf der ganzen Fläche Gemüse."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al menos un tercio."
       },
       {
        "p": "Sie haben im letzten Jahr nur vier Stunden mitgearbeitet. Was passiert?",
        "o": [
         "Sie müssen die Stunden nachholen.",
-        "Sie verlieren den Garten.",
-        "Sie bezahlen 30 Euro."
+        "Sie bezahlen 30 Euro.",
+        "Sie verlieren den Garten."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "2 horas × 15 €."
       },
       {
        "p": "Wann dürfen Sie den Rasen mähen?",
        "o": [
-        "Am Montag um 14 Uhr.",
         "Am Samstag um 16 Uhr.",
+        "Am Montag um 14 Uhr.",
         "Am Sonntag um 10 Uhr."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Sábado hasta las 17."
       },
       {
        "p": "Sie möchten Ihren Geburtstag mit 30 Gästen feiern. Was tun Sie?",
        "o": [
         "Den Vorstand um Erlaubnis bitten.",
-        "Im Garten feiern.",
-        "Das Vereinshaus mieten."
+        "Das Vereinshaus mieten.",
+        "Im Garten feiern."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Más de 20 personas: alquilar."
       }
      ]
@@ -224520,11 +227880,11 @@
       {
        "p": "Sie kommen um 11 Uhr an. Was können Sie machen?",
        "o": [
-        "In Ihr Zimmer gehen.",
         "Ihre Taschen abgeben.",
+        "In Ihr Zimmer gehen.",
         "Nichts, die Herberge ist geschlossen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Equipaje desde las 9."
       },
       {
@@ -224540,19 +227900,19 @@
       {
        "p": "Sie möchten morgen ein Lunchpaket mitnehmen. Wann bestellen Sie es?",
        "o": [
-        "Morgen beim Frühstück.",
         "Bei der Ankunft.",
-        "Heute bis zum frühen Abend."
+        "Heute bis zum frühen Abend.",
+        "Morgen beim Frühstück."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Hasta las 18 h del día anterior."
       },
       {
        "p": "Sie sind kein Mitglied. Was gilt?",
        "o": [
-        "Sie dürfen nicht übernachten.",
+        "Sie zahlen einen höheren Preis.",
         "Sie können bei der Ankunft Mitglied werden.",
-        "Sie zahlen einen höheren Preis."
+        "Sie dürfen nicht übernachten."
        ],
        "c": 1,
        "exp": "Se hace socio al llegar."
@@ -224579,19 +227939,19 @@
       {
        "p": "Sie bestellen Kissen für 35 Euro. Was zahlen Sie für die Lieferung?",
        "o": [
+        "49 Euro.",
         "Versandkosten, weil Sie unter 50 Euro bleiben.",
-        "Nichts.",
-        "49 Euro."
+        "Nichts."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gratis solo desde 50 €."
       },
       {
        "p": "Ein Regal kostet 200 Euro. Was kostet der Aufbau?",
        "o": [
-        "Nichts.",
+        "20 Euro.",
         "30 Euro.",
-        "20 Euro."
+        "Nichts."
        ],
        "c": 1,
        "exp": "10 % son 20 €, pero el mínimo es 30 €."
@@ -224599,11 +227959,11 @@
       {
        "p": "Sie haben einen Schrank aufgebaut und er gefällt Ihnen nicht. Was gilt?",
        "o": [
-        "Sie können ihn innerhalb von 30 Tagen zurückgeben.",
         "Die Rückgabe kostet 49 Euro.",
-        "Sie können ihn nicht mehr zurückgeben."
+        "Sie können ihn nicht mehr zurückgeben.",
+        "Sie können ihn innerhalb von 30 Tagen zurückgeben."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Montado ya no se devuelve."
       },
       {
@@ -224638,39 +227998,39 @@
       {
        "p": "Was müssen Sie neben der Miete extra bezahlen?",
        "o": [
+        "Den Strom.",
         "Das Internet.",
-        "Nichts, alles ist inklusive.",
-        "Den Strom."
+        "Nichts, alles ist inklusive."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Todo incluido."
       },
       {
        "p": "Was passiert mit Ihrem Joghurt ohne Namen?",
        "o": [
         "Der Hausmeister schreibt Ihnen.",
-        "Er wird am Freitag weggeworfen.",
-        "Jeder darf ihn essen."
+        "Jeder darf ihn essen.",
+        "Er wird am Freitag weggeworfen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Se tira el viernes."
       },
       {
        "p": "Ihre Schwester besucht Sie eine Woche. Was müssen Sie tun?",
        "o": [
+        "Eine Gebühr bezahlen.",
         "Nichts.",
-        "Den Besuch beim Hausmeister melden.",
-        "Eine Gebühr bezahlen."
+        "Den Besuch beim Hausmeister melden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Más de tres noches: avisar."
       },
       {
        "p": "Sie gehen für ein Semester nach Spanien. Was ist erlaubt?",
        "o": [
         "Das Zimmer an einen Studenten zu vermieten, wenn die Verwaltung zustimmt.",
-        "Das Zimmer sofort zu kündigen.",
-        "Das Zimmer an Freunde zu geben."
+        "Das Zimmer an Freunde zu geben.",
+        "Das Zimmer sofort zu kündigen."
        ],
        "c": 0,
        "exp": "Subalquiler a estudiantes con permiso."
@@ -224697,8 +228057,8 @@
       {
        "p": "Ihr Sohn soll schon um 7:30 Uhr kommen. Was gilt?",
        "o": [
-        "Das ist ohne Kosten möglich.",
         "Das ist nicht möglich.",
+        "Das ist ohne Kosten möglich.",
         "Sie bezahlen etwas mehr."
        ],
        "c": 2,
@@ -224707,31 +228067,31 @@
       {
        "p": "Was muss Ihr Sohn mitbringen?",
        "o": [
+        "Ein Mittagessen.",
         "Etwas zum Frühstücken und Trinken.",
-        "Nichts.",
-        "Ein Mittagessen."
+        "Nichts."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Desayuno y bebida."
       },
       {
        "p": "Die Nachbarin möchte Ihren Sohn abholen. Was gilt?",
        "o": [
-        "Sie muss einen Ausweis zeigen.",
+        "Sie muss auf dem Formular stehen.",
         "Das ist nicht erlaubt.",
-        "Sie muss auf dem Formular stehen."
+        "Sie muss einen Ausweis zeigen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Solo personas del formulario."
       },
       {
        "p": "Ihr Sohn ist eine Woche krank. Wann bekommen Sie das Geld zurück?",
        "o": [
+        "Nie.",
         "Immer.",
-        "Wenn Sie eine Bescheinigung vom Arzt bringen.",
-        "Nie."
+        "Wenn Sie eine Bescheinigung vom Arzt bringen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Con certificado médico."
       }
      ]
@@ -224757,30 +228117,30 @@
        "p": "Was müssen Sie tun, bevor Sie die Säge benutzen?",
        "o": [
         "Ein Formular unterschreiben.",
-        "An einem Termin zur Einführung teilnehmen.",
-        "Einen Mitarbeiter fragen."
+        "Einen Mitarbeiter fragen.",
+        "An einem Termin zur Einführung teilnehmen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Formación obligatoria."
       },
       {
        "p": "Wann können Sie in der Werkstatt arbeiten?",
        "o": [
-        "Am Montagnachmittag.",
+        "Am Mittwochabend.",
         "Am Sonntagvormittag.",
-        "Am Mittwochabend."
+        "Am Montagnachmittag."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Martes a viernes 16–21."
       },
       {
        "p": "Woher bekommen Sie das Holz?",
        "o": [
-        "Es ist kostenlos.",
         "Nur aus der Restekiste.",
-        "Sie können es mitbringen oder dort kaufen."
+        "Sie können es mitbringen oder dort kaufen.",
+        "Es ist kostenlos."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Traerlo o comprarlo."
       },
       {
@@ -224815,8 +228175,8 @@
       {
        "p": "Was passiert, wenn Sie nach der Anmeldung zehn Tage nicht bezahlen?",
        "o": [
-        "Sie bezahlen bar im Kurs.",
         "Sie zahlen eine Gebühr von 10 Euro.",
+        "Sie bezahlen bar im Kurs.",
         "Sie verlieren Ihren Platz."
        ],
        "c": 2,
@@ -224825,31 +228185,31 @@
       {
        "p": "Was müssen Sie im Kurs extra bezahlen?",
        "o": [
+        "Die Getränke.",
         "Die Schürze.",
-        "Die Lebensmittel.",
-        "Die Getränke."
+        "Die Lebensmittel."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Bebidas aparte."
       },
       {
        "p": "Sie sagen drei Tage vor dem Kurs ab. Was bekommen Sie?",
        "o": [
+        "Nichts.",
         "Ihr Geld minus 10 Euro.",
-        "Einen Gutschein.",
-        "Nichts."
+        "Einen Gutschein."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Entre 7 días y 48 h: vale."
       },
       {
        "p": "Es haben sich nur vier Personen angemeldet. Was kann passieren?",
        "o": [
+        "Sie bekommen einen Gutschein.",
         "Der Kurs fällt aus und Sie bekommen alles zurück.",
-        "Der Kurs wird teurer.",
-        "Sie bekommen einen Gutschein."
+        "Der Kurs wird teurer."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Menos de seis: se cancela con reembolso."
       }
      ]
@@ -224874,8 +228234,8 @@
       {
        "p": "Wie reservieren Sie den Raum?",
        "o": [
-        "Sie rufen die Hausverwaltung an.",
         "Sie reservieren online.",
+        "Sie rufen die Hausverwaltung an.",
         "Sie tragen sich beim Hausmeister ein."
        ],
        "c": 2,
@@ -224885,30 +228245,30 @@
        "p": "Wann bekommen Sie die 100 Euro zurück?",
        "o": [
         "Nie, sie gehören zur Miete.",
-        "Sofort nach der Feier.",
-        "Wenn Sie den Raum sauber übergeben."
+        "Wenn Sie den Raum sauber übergeben.",
+        "Sofort nach der Feier."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Tras entregar limpio."
       },
       {
        "p": "Sie erwarten 50 Gäste. Was müssen Sie beachten?",
        "o": [
+        "Es gibt nicht für alle Geschirr und Stühle.",
         "Der Raum ist zu klein und darf nicht benutzt werden.",
-        "Sie müssen den Raum zwei Tage mieten.",
-        "Es gibt nicht für alle Geschirr und Stühle."
+        "Sie müssen den Raum zwei Tage mieten."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Material para 40."
       },
       {
        "p": "Bis wann dürfen Sie feiern?",
        "o": [
         "Bis Mitternacht.",
-        "Bis 23 Uhr.",
-        "Bis 12 Uhr am nächsten Tag."
+        "Bis 12 Uhr am nächsten Tag.",
+        "Bis 23 Uhr."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Fin a las 23 h."
       }
      ]
@@ -224933,11 +228293,11 @@
       {
        "p": "Sie möchten nur einmal ausprobieren, ob sich der Verkauf lohnt. Was tun Sie?",
        "o": [
-        "Am Markttag früh zum Marktmeister gehen.",
         "Bis Oktober eine Bewerbung schicken.",
+        "Am Markttag früh zum Marktmeister gehen.",
         "Das Ordnungsamt anrufen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Puesto de un día."
       },
       {
@@ -224953,21 +228313,21 @@
       {
        "p": "Wann muss Ihr Auto weg sein?",
        "o": [
-        "Ab 6 Uhr.",
         "Ab 7:30 Uhr.",
+        "Ab 6 Uhr.",
         "Ab 13 Uhr."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Montaje terminado a las 7:30."
       },
       {
        "p": "Was machen Sie mit Ihrem Müll?",
        "o": [
-        "Sie geben ihn dem Marktmeister.",
+        "Sie nehmen ihn mit nach Hause.",
         "Sie lassen ihn am Stand.",
-        "Sie nehmen ihn mit nach Hause."
+        "Sie geben ihn dem Marktmeister."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Cada uno se lo lleva."
       }
      ]
@@ -224992,19 +228352,19 @@
       {
        "p": "Wie bekommen Sie ein Ticket?",
        "o": [
+        "Sie buchen es eine Woche vorher.",
         "Sie bekommen es im Hotel.",
-        "Sie kaufen es am Treffpunkt.",
-        "Sie buchen es eine Woche vorher."
+        "Sie kaufen es am Treffpunkt."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Directamente a la guía."
       },
       {
        "p": "Sie haben eine Gästekarte. Was kostet die Führung für Sie?",
        "o": [
-        "9 Euro.",
+        "4 Euro.",
         "7 Euro.",
-        "4 Euro."
+        "9 Euro."
        ],
        "c": 1,
        "exp": "9 − 2 = 7 €."
@@ -225012,9 +228372,9 @@
       {
        "p": "Es regnet. Was passiert?",
        "o": [
-        "Die Führung wird verschoben.",
+        "Sie bekommen die Hälfte zurück.",
         "Die Führung findet trotzdem statt.",
-        "Sie bekommen die Hälfte zurück."
+        "Die Führung wird verschoben."
        ],
        "c": 1,
        "exp": "Con cualquier tiempo."
@@ -225023,8 +228383,8 @@
        "p": "Ihr Vater sitzt im Rollstuhl. Was sollten Sie tun?",
        "o": [
         "Vorher Bescheid geben.",
-        "Am Brunnen nach einem Aufzug fragen.",
-        "Eine private Führung buchen."
+        "Eine private Führung buchen.",
+        "Am Brunnen nach einem Aufzug fragen."
        ],
        "c": 0,
        "exp": "Ruta propia con aviso previo."
@@ -225052,18 +228412,18 @@
        "p": "Worin sammeln Sie Ihre Küchenabfälle für die braune Tonne?",
        "o": [
         "In gelben Säcken.",
-        "In Papiertüten.",
-        "In kompostierbaren Plastiktüten."
+        "In kompostierbaren Plastiktüten.",
+        "In Papiertüten."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Bolsas de papel."
       },
       {
        "p": "Was müssen Sie mit einem leeren Joghurtbecher machen?",
        "o": [
         "Sie können ihn ungespült in die gelbe Tonne werfen.",
-        "Sie müssen ihn zuerst spülen.",
-        "Er gehört in den Restmüll."
+        "Er gehört in den Restmüll.",
+        "Sie müssen ihn zuerst spülen."
        ],
        "c": 0,
        "exp": "No hace falta lavarlo."
@@ -225071,11 +228431,11 @@
       {
        "p": "Wohin kommt ein fettiger Pizzakarton?",
        "o": [
-        "In den Restmüll.",
+        "Ins Altpapier.",
         "In die Biotonne.",
-        "Ins Altpapier."
+        "In den Restmüll."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Papel sucio: resto."
       },
       {
