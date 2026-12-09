@@ -200107,6 +200107,4546 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 1",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind im Rathaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Rathaus Neustadt · Wegweiser\n\n3. OG   Standesamt (Heiraten, Geburten) · Fundbüro\n2. OG   Bauamt · Umweltamt · Abfallberatung\n1. OG   Bürgerbüro (Pass, Personalausweis, Anmeldung) · Kfz-Zulassung\nEG      Information · Kasse · Stadtbibliothek (Kinder)\nUG      Archiv · Toiletten",
+     "items": [
+      {
+       "p": "Sie sind umgezogen und möchten Ihre neue Adresse melden.",
+       "o": [
+        "1. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Anmeldung en el Bürgerbüro, 1.ª planta."
+      },
+      {
+       "p": "Sie haben im Bus Ihren Schirm vergessen.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Fundbüro está en la 3.ª planta."
+      },
+      {
+       "p": "Sie möchten wissen, wie man Müll richtig trennt.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Abfallberatung, 2.ª."
+      },
+      {
+       "p": "Sie möchten Ihr neues Auto anmelden.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kfz-Zulassung, 1.ª."
+      },
+      {
+       "p": "Sie möchten mit Ihrem Kind Bücher ausleihen.",
+       "o": [
+        "UG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "La biblioteca infantil está en la planta baja."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 2",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Krankenhaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Klinikum Am Park · Wegweiser\n\n4. OG   Kinderklinik · Geburtsstation\n3. OG   Innere Medizin · Herz\n2. OG   Chirurgie · Orthopädie (Knochen, Gelenke)\n1. OG   Augenklinik · Hals-Nasen-Ohren\nEG      Anmeldung · Notaufnahme · Cafeteria · Kiosk\nUG      Röntgen · Labor",
+     "items": [
+      {
+       "p": "Ihre Schwester hat ein Baby bekommen. Sie möchten sie besuchen.",
+       "o": [
+        "3. OG",
+        "4. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Geburtsstation, 4.ª."
+      },
+      {
+       "p": "Ihr Knie tut nach dem Fußball weh.",
+       "o": [
+        "2. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Orthopädie, 2.ª."
+      },
+      {
+       "p": "Sie möchten eine Zeitung kaufen.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kiosk en planta baja."
+      },
+      {
+       "p": "Der Arzt schickt Sie zum Röntgen.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Röntgen está en el sótano (UG)."
+      },
+      {
+       "p": "Sie haben seit Wochen Ohrenschmerzen.",
+       "o": [
+        "3. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Hals-Nasen-Ohren, 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 3",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einer Volkshochschule. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Volkshochschule Mitte · Raumplan\n\n3. OG   Sprachen: Englisch, Spanisch, Italienisch · Deutsch als Fremdsprache\n2. OG   Computer- und Bürokurse · Bewerbungstraining\n1. OG   Kunst und Musik: Malen, Töpfern, Gitarre\nEG      Anmeldung · Kasse · Cafeteria\nUG      Küche (Kochkurse) · Gymnastikraum (Yoga, Rückenkurs)",
+     "items": [
+      {
+       "p": "Sie möchten Ihre Bewerbung verbessern.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Bewerbungstraining, 2.ª."
+      },
+      {
+       "p": "Sie möchten einen Yogakurs machen.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Gymnastikraum en el UG."
+      },
+      {
+       "p": "Sie möchten den Kurs bezahlen.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kasse, planta baja."
+      },
+      {
+       "p": "Sie möchten Töpfern lernen.",
+       "o": [
+        "3. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kunst, 1.ª."
+      },
+      {
+       "p": "Sie möchten Ihr Deutsch verbessern.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Deutsch als Fremdsprache, 3.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 4",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Möbelhaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Möbel Krone · Wegweiser\n\n3. OG   Schlafzimmer · Betten · Matratzen · Kinderzimmer\n2. OG   Wohnzimmer · Sofas · Teppiche · Lampen\n1. OG   Küchen · Esszimmer · Geschirr und Gläser\nEG      Kasse · Lieferservice · Restaurant · Kinderspielecke\nUG      Garten- und Balkonmöbel · Lager (Abholung)",
+     "items": [
+      {
+       "p": "Sie suchen einen neuen Teppich für das Wohnzimmer.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Teppiche, 2.ª."
+      },
+      {
+       "p": "Sie möchten Stühle für Ihren Balkon.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Balkonmöbel en el UG."
+      },
+      {
+       "p": "Ihr Kind braucht ein neues Bett.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kinderzimmer, 3.ª."
+      },
+      {
+       "p": "Sie möchten, dass man Ihnen das Sofa nach Hause bringt.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Lieferservice, planta baja. La 2.ª es donde están los sofás: trampa."
+      },
+      {
+       "p": "Sie brauchen neue Teller.",
+       "o": [
+        "1. OG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Geschirr, 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 5",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einer Universität. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Universität · Hauptgebäude\n\n4. OG   Institut für Sprachen · Sprachenzentrum\n3. OG   Institut für Geschichte · Seminarräume 301–320\n2. OG   Studienberatung · Prüfungsamt\n1. OG   Bibliothek · Lesesaal · Kopierer\nEG      Information · Mensa · Studentenwerk (Wohnheime, BAföG)\nUG      Garderobe · Schließfächer · Fahrradkeller",
+     "items": [
+      {
+       "p": "Sie möchten wissen, welches Fach Sie studieren sollen.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Studienberatung, 2.ª."
+      },
+      {
+       "p": "Sie suchen ein Zimmer im Wohnheim.",
+       "o": [
+        "1. OG",
+        "4. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Studentenwerk, planta baja."
+      },
+      {
+       "p": "Sie möchten Ihre Tasche einschließen.",
+       "o": [
+        "UG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Schließfächer, UG."
+      },
+      {
+       "p": "Ihr Seminar ist in Raum 312.",
+       "o": [
+        "4. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Seminarräume 301–320, 3.ª."
+      },
+      {
+       "p": "Sie möchten ein paar Seiten kopieren.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Kopierer en la 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 6",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Sportgeschäft. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "SportWelt · Wegweiser\n\n3. OG   Wintersport: Ski, Snowboard, Schlitten · Skiservice\n2. OG   Fahrräder · Fahrradzubehör · Fahrradwerkstatt\n1. OG   Laufschuhe · Fitness · Yoga · Schwimmen\nEG      Fußball · Tennis · Kasse · Kundenservice\nUG      Camping · Wandern · Kletterwand",
+     "items": [
+      {
+       "p": "Sie möchten einen neuen Badeanzug kaufen.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Schwimmen, 1.ª."
+      },
+      {
+       "p": "Ihr Fahrrad hat einen Platten.",
+       "o": [
+        "UG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Fahrradwerkstatt, 2.ª."
+      },
+      {
+       "p": "Sie möchten ein Zelt kaufen.",
+       "o": [
+        "3. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Camping en el UG."
+      },
+      {
+       "p": "Sie möchten Ihre Ski vor dem Urlaub prüfen lassen.",
+       "o": [
+        "3. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Skiservice, 3.ª."
+      },
+      {
+       "p": "Sie möchten Schuhe umtauschen, die zu klein sind.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kundenservice, planta baja. La 1.ª es donde se venden: trampa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 7",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Einkaufszentrum. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Einkaufszentrum Rheinpark\n\n2. OG   Kino · Restaurants · Fitnessstudio\n1. OG   Mode für Damen und Herren · Schuhe · Optiker\nEG      Supermarkt · Bäckerei · Apotheke · Post\nUG      Parkhaus · Autowäsche · Toiletten",
+     "items": [
+      {
+       "p": "Sie brauchen eine neue Brille.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Optiker, 1.ª."
+      },
+      {
+       "p": "Sie möchten ein Paket abschicken.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Post, planta baja."
+      },
+      {
+       "p": "Sie möchten Ihr Auto waschen lassen.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Autowäsche, UG."
+      },
+      {
+       "p": "Sie möchten nach dem Einkaufen einen Film sehen.",
+       "o": [
+        "2. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kino, 2.ª."
+      },
+      {
+       "p": "Sie brauchen Medikamente gegen Husten.",
+       "o": [
+        "UG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Apotheke, planta baja."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 8",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Hotel. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Hotel Bergblick · Hausplan\n\n5. OG   Wellness: Sauna, Massage · Dachterrasse\n4. OG–2. OG   Gästezimmer\n1. OG   Konferenzräume · Business-Center (Drucker, Computer)\nEG      Rezeption · Restaurant · Bar · Gepäckraum\nUG      Schwimmbad · Fitnessraum · Garage",
+     "items": [
+      {
+       "p": "Sie möchten vor dem Frühstück schwimmen.",
+       "o": [
+        "UG",
+        "5. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Schwimmbad, UG."
+      },
+      {
+       "p": "Sie müssen Ihre Flugtickets ausdrucken.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Business-Center, 1.ª."
+      },
+      {
+       "p": "Sie möchten nach dem Check-out Ihren Koffer abgeben.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Gepäckraum, planta baja."
+      },
+      {
+       "p": "Sie möchten eine Massage.",
+       "o": [
+        "1. OG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Wellness, 5.ª."
+      },
+      {
+       "p": "Sie haben eine Besprechung mit Kollegen.",
+       "o": [
+        "1. OG",
+        "5. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Konferenzräume, 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 9",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Bürgerhaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Bürgerhaus Süd · Angebote\n\n3. OG   Seniorentreff · Spielenachmittag · Internet-Café 60 plus\n2. OG   Beratung: Mieterberatung · Schuldnerberatung · Migrationsberatung\n1. OG   Jugendzentrum · Musikraum · Tischtennis\nEG      Café · Saal für Feiern (Vermietung) · Information\nUG      Fahrradwerkstatt · Kleiderkammer",
+     "items": [
+      {
+       "p": "Sie haben Probleme mit Ihrem Vermieter.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Mieterberatung, 2.ª."
+      },
+      {
+       "p": "Sie möchten Ihren Geburtstag im Bürgerhaus feiern.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Saal für Feiern, planta baja."
+      },
+      {
+       "p": "Ihr Sohn (15) möchte Tischtennis spielen.",
+       "o": [
+        "3. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Jugendzentrum, 1.ª."
+      },
+      {
+       "p": "Sie brauchen warme Kleidung für den Winter, haben aber wenig Geld.",
+       "o": [
+        "UG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kleiderkammer, UG."
+      },
+      {
+       "p": "Ihre Oma möchte lernen, wie man E-Mails schreibt.",
+       "o": [
+        "1. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Internet-Café 60 plus, 3.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 10",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einer Bibliothek. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Stadtbibliothek · Wegweiser\n\n3. OG   Sachbücher · Lernplätze · Gruppenräume\n2. OG   Romane · Krimis · Bücher in anderen Sprachen\n1. OG   Kinder- und Jugendbibliothek · Spiele\nEG      Ausleihe und Rückgabe · Zeitungen und Zeitschriften · Café\nUG      Filme · Musik-CDs · Hörbücher",
+     "items": [
+      {
+       "p": "Sie möchten ein Buch auf Türkisch lesen.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Bücher in anderen Sprachen, 2.ª."
+      },
+      {
+       "p": "Sie möchten mit Ihrer Lerngruppe in Ruhe arbeiten.",
+       "o": [
+        "1. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Gruppenräume, 3.ª."
+      },
+      {
+       "p": "Sie möchten ein Hörbuch für die Autofahrt.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Hörbücher, UG."
+      },
+      {
+       "p": "Sie möchten Bücher zurückgeben.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Rückgabe, planta baja."
+      },
+      {
+       "p": "Ihre Tochter (8) sucht ein Spiel.",
+       "o": [
+        "UG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Spiele, 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 11",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Kaufhaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Kaufhaus Merkur · Wegweiser\n\n4. OG   Elektro: Handys, Computer, Fernseher · Reparaturannahme\n3. OG   Haushalt · Küche · Bettwäsche\n2. OG   Kinder: Mode, Spielwaren · Babyausstattung\n1. OG   Damenmode · Herrenmode · Änderungsschneiderei\nEG      Parfüm · Uhren · Taschen · Kundendienst\nUG      Lebensmittel · Feinkost · Getränke",
+     "items": [
+      {
+       "p": "Ihre Hose ist zu lang und muss kürzer gemacht werden.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Änderungsschneiderei, 1.ª."
+      },
+      {
+       "p": "Sie brauchen einen Kinderwagen.",
+       "o": [
+        "3. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Babyausstattung, 2.ª."
+      },
+      {
+       "p": "Ihr Laptop ist kaputt.",
+       "o": [
+        "EG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Reparaturannahme, 4.ª."
+      },
+      {
+       "p": "Sie möchten ein Parfüm für Ihre Mutter.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Parfüm, planta baja."
+      },
+      {
+       "p": "Sie suchen italienischen Käse.",
+       "o": [
+        "UG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Feinkost, UG."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 12",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Ärztehaus. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Ärztehaus am Bahnhof\n\n4. OG   Dr. Sommer – Zahnärztin\n3. OG   Dr. Yilmaz – Kinderarzt · Physiotherapie\n2. OG   Dr. Brandt – Hausarzt · Labor\n1. OG   Dr. Weiß – Augenärztin · Dr. Roth – Hautarzt\nEG      Apotheke · Sanitätshaus (Rollstühle, Krücken)",
+     "items": [
+      {
+       "p": "Ihre Tochter hat Fieber.",
+       "o": [
+        "3. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kinderarzt, 3.ª."
+      },
+      {
+       "p": "Sie haben einen Ausschlag auf der Haut.",
+       "o": [
+        "1. OG",
+        "4. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Hautarzt, 1.ª."
+      },
+      {
+       "p": "Nach einem Unfall brauchen Sie Krücken.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Sanitätshaus, planta baja."
+      },
+      {
+       "p": "Ein Zahn tut weh.",
+       "o": [
+        "1. OG",
+        "4. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Zahnärztin, 4.ª."
+      },
+      {
+       "p": "Ihr Rücken tut weh. Der Arzt hat Ihnen Massagen verschrieben.",
+       "o": [
+        "3. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Physiotherapie, 3.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 13",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Museum. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Stadtmuseum · Plan\n\n3. OG   Moderne Kunst · Fotografie\n2. OG   Geschichte der Stadt: Mittelalter bis heute\n1. OG   Naturkunde: Tiere, Pflanzen, Steine · Kinderwerkstatt\nEG      Kasse · Museumsshop · Garderobe · Café\nUG      Sonderausstellung „Spielzeug aus 100 Jahren“ · Toiletten",
+     "items": [
+      {
+       "p": "Sie möchten Ihren Mantel abgeben.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Garderobe, planta baja."
+      },
+      {
+       "p": "Sie möchten alte Puppen und Eisenbahnen sehen.",
+       "o": [
+        "1. OG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "La exposición de juguetes está en el UG."
+      },
+      {
+       "p": "Sie interessieren sich für Fotos.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Fotografie, 3.ª."
+      },
+      {
+       "p": "Ihre Kinder möchten selbst etwas basteln.",
+       "o": [
+        "1. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kinderwerkstatt, 1.ª."
+      },
+      {
+       "p": "Sie möchten wissen, wie die Stadt früher aussah.",
+       "o": [
+        "2. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Geschichte der Stadt, 2.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 14",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Baumarkt. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Baumarkt Profi · Wegweiser\n\n2. OG   Bad und Sanitär · Fliesen · Küchen\n1. OG   Farben und Tapeten · Bodenbeläge · Lampen\nEG      Werkzeug · Schrauben · Holzzuschnitt · Kasse · Infotheke\nAußen   Gartencenter: Pflanzen, Erde, Grillgeräte",
+     "items": [
+      {
+       "p": "Sie möchten Ihr Schlafzimmer neu streichen.",
+       "o": [
+        "1. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Farben, 1.ª."
+      },
+      {
+       "p": "Sie brauchen ein Brett, das man Ihnen auf die richtige Länge schneidet.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Holzzuschnitt, planta baja."
+      },
+      {
+       "p": "Sie möchten Blumen für Ihren Balkon.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Gartencenter fuera."
+      },
+      {
+       "p": "Ihre Dusche tropft. Sie brauchen ein neues Teil.",
+       "o": [
+        "2. OG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sanitär, 2.ª."
+      },
+      {
+       "p": "Sie suchen eine neue Lampe für den Flur.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Lampen, 1.ª."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 15",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Bahnhof. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Hauptbahnhof · Übersicht\n\n1. OG   Reisezentrum (Fahrkarten, Beratung) · Lounge · Fundbüro\nEG      Gleise 1–12 · Information · Bäckerei · Blumen · Apotheke\nUG      U-Bahn · S-Bahn · Schließfächer · Toiletten · Supermarkt",
+     "items": [
+      {
+       "p": "Sie möchten eine Fahrkarte am Schalter kaufen.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Reisezentrum, 1.ª."
+      },
+      {
+       "p": "Sie möchten Ihren Koffer für ein paar Stunden einschließen.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Schließfächer, UG."
+      },
+      {
+       "p": "Sie haben im Zug Ihre Jacke vergessen.",
+       "o": [
+        "EG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Fundbüro, 1.ª."
+      },
+      {
+       "p": "Sie möchten Blumen für Ihre Gastgeberin kaufen.",
+       "o": [
+        "EG",
+        "UG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Blumen, planta baja."
+      },
+      {
+       "p": "Sie möchten mit der U-Bahn weiterfahren.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "U-Bahn, UG."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 16",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Jobcenter. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Agentur für Arbeit · Wegweiser\n\n3. OG   Berufsberatung für Jugendliche · Ausbildung\n2. OG   Arbeitsvermittlung · Bewerbungshilfe · Computerplätze\n1. OG   Geldleistungen · Anträge\nEG      Empfang · Wartebereich · Kinderecke",
+     "items": [
+      {
+       "p": "Sie möchten Geld beantragen, weil Sie keine Arbeit haben.",
+       "o": [
+        "1. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Geldleistungen y Anträge, 1.ª."
+      },
+      {
+       "p": "Ihre Tochter sucht einen Ausbildungsplatz.",
+       "o": [
+        "2. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Ausbildung, 3.ª."
+      },
+      {
+       "p": "Sie möchten im Internet Stellenanzeigen suchen.",
+       "o": [
+        "2. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Computerplätze, 2.ª."
+      },
+      {
+       "p": "Sie haben einen Termin und möchten sich melden.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Empfang, planta baja."
+      },
+      {
+       "p": "Sie möchten einen Deutschkurs machen.",
+       "o": [
+        "3. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "No aparece en el plano."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 17",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Zoo. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welchen Bereich gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Tierpark Waldhausen · Bereiche\n\nNord   Afrika: Löwen, Giraffen, Zebras · Restaurant „Savanne“\nOst    Aquarium · Pinguine · Robben\nSüd    Streichelzoo · Spielplatz · Ponyreiten\nWest   Haupteingang · Kasse · Souvenirladen · Toiletten",
+     "items": [
+      {
+       "p": "Ihre Kinder möchten Ziegen streicheln.",
+       "o": [
+        "Süd",
+        "Ost",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Streichelzoo, sur."
+      },
+      {
+       "p": "Sie möchten die Fütterung der Robben sehen.",
+       "o": [
+        "Nord",
+        "Ost",
+        "anderer Bereich"
+       ],
+       "c": 1,
+       "exp": "Robben, este."
+      },
+      {
+       "p": "Sie möchten zu Mittag essen.",
+       "o": [
+        "Nord",
+        "West",
+        "anderer Bereich"
+       ],
+       "c": 0,
+       "exp": "Restaurant, norte."
+      },
+      {
+       "p": "Sie möchten ein Andenken kaufen.",
+       "o": [
+        "Süd",
+        "West",
+        "anderer Bereich"
+       ],
+       "c": 1,
+       "exp": "Souvenirladen, oeste."
+      },
+      {
+       "p": "Sie möchten Affen sehen.",
+       "o": [
+        "Nord",
+        "Süd",
+        "anderer Bereich"
+       ],
+       "c": 2,
+       "exp": "No hay monos en el plano."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 18",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Bürogebäude. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Haus der Wirtschaft\n\n5. OG   Steuerberatung Klar & Partner\n4. OG   Rechtsanwälte Berger & Lang\n3. OG   Übersetzungsbüro Lingua · Sprachschule\n2. OG   Versicherung Sicher AG\n1. OG   Reisebüro Fernweh · Fotostudio\nEG      Bank · Café",
+     "items": [
+      {
+       "p": "Sie brauchen Passfotos.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Fotostudio, 1.ª."
+      },
+      {
+       "p": "Ihr Zeugnis muss ins Deutsche übersetzt werden.",
+       "o": [
+        "4. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Übersetzungsbüro, 3.ª."
+      },
+      {
+       "p": "Sie möchten eine Hausratversicherung abschließen.",
+       "o": [
+        "5. OG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Versicherung, 2.ª."
+      },
+      {
+       "p": "Sie möchten einen Urlaub buchen.",
+       "o": [
+        "1. OG",
+        "3. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Reisebüro, 1.ª."
+      },
+      {
+       "p": "Sie brauchen einen Arzt.",
+       "o": [
+        "EG",
+        "4. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "No hay médico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 19",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einem Schwimmbad. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welches Stockwerk gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Freizeitbad Aquaria\n\n2. OG   Sauna · Dampfbad · Ruheraum (ab 16 Jahren)\n1. OG   Sportbecken (25 m) · Sprungturm · Schwimmkurse\nEG      Kasse · Umkleiden · Erlebnisbecken mit Rutsche · Kinderbecken\nUG      Fitnessraum · Massage · Kiosk",
+     "items": [
+      {
+       "p": "Sie möchten 1000 Meter schwimmen.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Sportbecken, 1.ª."
+      },
+      {
+       "p": "Ihr Sohn (4) möchte im Wasser spielen.",
+       "o": [
+        "1. OG",
+        "EG",
+        "anderes Stockwerk"
+       ],
+       "c": 1,
+       "exp": "Kinderbecken, planta baja."
+      },
+      {
+       "p": "Sie möchten nach dem Schwimmen etwas trinken.",
+       "o": [
+        "UG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Kiosk, UG."
+      },
+      {
+       "p": "Sie möchten in die Sauna.",
+       "o": [
+        "UG",
+        "1. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 2,
+       "exp": "Sauna, 2.ª."
+      },
+      {
+       "p": "Sie möchten sich umziehen.",
+       "o": [
+        "EG",
+        "2. OG",
+        "anderes Stockwerk"
+       ],
+       "c": 0,
+       "exp": "Umkleiden, planta baja."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t2-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 2 · Übung 20",
+   "minutos": 7,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind in einer Messe. Lesen Sie die Aufgaben 6 bis 10 und den Wegweiser. In welche Halle gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+     "texto": "Messe „Gesund leben“ · Hallenplan\n\nHalle 1   Ernährung: Bio-Lebensmittel, Kochvorführungen\nHalle 2   Sport und Bewegung · Fahrräder · Laufschuhe\nHalle 3   Wohnen: gesunde Möbel, Betten, Pflanzen\nHalle 4   Vorträge · Kinderbetreuung · Erste Hilfe",
+     "items": [
+      {
+       "p": "Sie möchten einen Vortrag über Schlaf hören.",
+       "o": [
+        "Halle 4",
+        "Halle 3",
+        "andere Halle"
+       ],
+       "c": 0,
+       "exp": "Vorträge, sala 4."
+      },
+      {
+       "p": "Sie möchten sehen, wie ein Koch gesund kocht.",
+       "o": [
+        "Halle 2",
+        "Halle 1",
+        "andere Halle"
+       ],
+       "c": 1,
+       "exp": "Kochvorführungen, sala 1."
+      },
+      {
+       "p": "Sie suchen eine neue Matratze.",
+       "o": [
+        "Halle 3",
+        "Halle 4",
+        "andere Halle"
+       ],
+       "c": 0,
+       "exp": "Betten, sala 3."
+      },
+      {
+       "p": "Ihre Kinder sollen betreut werden, während Sie die Messe besuchen.",
+       "o": [
+        "Halle 1",
+        "Halle 2",
+        "andere Halle"
+       ],
+       "c": 2,
+       "exp": "Kinderbetreuung, sala 4."
+      },
+      {
+       "p": "Sie möchten neue Laufschuhe testen.",
+       "o": [
+        "Halle 2",
+        "Halle 3",
+        "andere Halle"
+       ],
+       "c": 0,
+       "exp": "Laufschuhe, sala 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 1",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: lena.krause@web.de · An: tom.becker@gmx.de · Betreff: Umzug\n\nLieber Tom,\n\nendlich habe ich eine neue Wohnung gefunden! Sie liegt in der Südstadt, nur zehn Minuten zu Fuß vom Bahnhof. Sie hat zwei Zimmer und einen kleinen Balkon. Die Miete ist etwas höher als jetzt, aber dafür brauche ich kein Auto mehr.\n\nIch ziehe am Samstag, dem 14., um. Kannst du mir helfen? Mein Bruder hat einen Transporter, aber er kann erst ab 11 Uhr. Wir fangen also um elf an. Die schweren Sachen, also den Schrank und die Waschmaschine, tragen zum Glück Leute von einer Firma.\n\nZum Mittagessen bestelle ich Pizza für alle. Und am Abend lade ich alle Helfer ins Restaurant ein.\n\nKannst du vielleicht auch deine Bohrmaschine mitbringen? Ich muss ein paar Lampen aufhängen.\n\nSag mir bitte bis Mittwoch Bescheid.\n\nLiebe Grüße\nLena",
+     "items": [
+      {
+       "p": "Die neue Wohnung …",
+       "o": [
+        "ist nah am Bahnhof.",
+        "hat einen Garten.",
+        "ist billiger als die alte."
+       ],
+       "c": 0,
+       "exp": "Diez minutos a pie de la estación. Es más cara."
+      },
+      {
+       "p": "Lena braucht kein Auto mehr, weil …",
+       "o": [
+        "sie alles zu Fuß erreichen kann.",
+        "ihr Bruder eines hat.",
+        "sie keinen Führerschein hat."
+       ],
+       "c": 0,
+       "exp": "Por la ubicación; deducido de «dafür brauche ich kein Auto mehr»."
+      },
+      {
+       "p": "Der Umzug beginnt um elf Uhr, weil …",
+       "o": [
+        "Tom morgens arbeitet.",
+        "Lenas Bruder vorher keine Zeit hat.",
+        "die Firma erst dann kommt."
+       ],
+       "c": 1,
+       "exp": "El hermano no puede antes de las 11."
+      },
+      {
+       "p": "Den Schrank …",
+       "o": [
+        "nimmt Lena nicht mit.",
+        "trägt eine Firma.",
+        "trägt Tom."
+       ],
+       "c": 1,
+       "exp": "Lo llevan los de una empresa."
+      },
+      {
+       "p": "Tom soll …",
+       "o": [
+        "einen Transporter leihen.",
+        "Pizza bestellen.",
+        "eine Bohrmaschine mitbringen."
+       ],
+       "c": 2,
+       "exp": "Para colgar lámparas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 2",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: p.schmidt@sprachschule-lingua.de · An: ana.morales@mail.de · Betreff: Ihr Deutschkurs\n\nLiebe Frau Morales,\n\nvielen Dank für Ihre Anmeldung zum Kurs Deutsch A2. Leider ist der Abendkurs am Dienstag und Donnerstag schon voll. Wir können Ihnen zwei andere Möglichkeiten anbieten:\n\nEs gibt noch Plätze im Vormittagskurs von Montag bis Freitag, 9 bis 12 Uhr. Dieser Kurs dauert nur sechs Wochen, weil man jeden Tag lernt. Oder Sie warten auf den nächsten Abendkurs. Er beginnt im Oktober.\n\nDie Kursgebühr ist für beide Kurse gleich: 320 Euro inklusive Buch. Wenn Sie sich bis zum 20. August anmelden, bekommen Sie zehn Prozent Rabatt.\n\nBitte bringen Sie zum ersten Kurstag Ihr Zertifikat A1 mit. Wenn Sie kein Zertifikat haben, machen wir vorher einen kurzen Test.\n\nMit freundlichen Grüßen\nPetra Schmidt\nSprachschule Lingua",
+     "items": [
+      {
+       "p": "Frau Morales kann nicht in den Abendkurs, weil …",
+       "o": [
+        "es keine Plätze mehr gibt.",
+        "sie abends arbeitet.",
+        "der Kurs zu teuer ist."
+       ],
+       "c": 0,
+       "exp": "Está lleno."
+      },
+      {
+       "p": "Der Vormittagskurs …",
+       "o": [
+        "ist kürzer, weil er jeden Tag stattfindet.",
+        "beginnt im Oktober.",
+        "kostet weniger."
+       ],
+       "c": 0,
+       "exp": "Seis semanas porque es diario."
+      },
+      {
+       "p": "Im Preis ist … enthalten.",
+       "o": [
+        "eine Prüfung",
+        "das Buch",
+        "das Mittagessen"
+       ],
+       "c": 1,
+       "exp": "«inklusive Buch»."
+      },
+      {
+       "p": "Einen Rabatt bekommt man, wenn …",
+       "o": [
+        "man sich früh anmeldet.",
+        "man zwei Kurse macht.",
+        "man ein Zertifikat hat."
+       ],
+       "c": 0,
+       "exp": "Hasta el 20 de agosto."
+      },
+      {
+       "p": "Ohne Zertifikat A1 …",
+       "o": [
+        "muss man einen kleinen Test machen.",
+        "bezahlt man mehr.",
+        "kann man nicht teilnehmen."
+       ],
+       "c": 0,
+       "exp": "Hacen un test antes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 3",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: oma.helga@t-online.de · An: jonas.weber@gmx.de · Betreff: Dein Besuch\n\nLieber Jonas,\n\nich freue mich so, dass du mich in den Herbstferien besuchst! Opa und ich haben schon viel geplant.\n\nDu kommst ja mit dem Zug am Montag um 15.20 Uhr an. Opa holt dich am Bahnhof ab. Er wartet am Ausgang neben der Bäckerei, nicht am Gleis, weil er nicht so gut Treppen steigen kann.\n\nAm Dienstag fahren wir zusammen in den Freizeitpark. Nimm bitte deine Regenjacke mit, das Wetter soll nicht so gut werden. Am Mittwoch möchte Opa mit dir angeln gehen. Er hat schon eine Angel für dich gekauft!\n\nDein Zimmer ist das alte Zimmer von deiner Mama. Wir haben ein neues Bett hineingestellt. Handtücher und Bettwäsche brauchst du nicht mitzubringen.\n\nRuf mich bitte an, wenn du im Zug sitzt.\n\nViele liebe Grüße und bis bald\nDeine Oma",
+     "items": [
+      {
+       "p": "Opa wartet …",
+       "o": [
+        "im Auto.",
+        "am Ausgang.",
+        "am Gleis."
+       ],
+       "c": 1,
+       "exp": "Junto a la panadería, porque le cuestan las escaleras."
+      },
+      {
+       "p": "Am Dienstag …",
+       "o": [
+        "fahren sie in einen Freizeitpark.",
+        "gehen sie angeln.",
+        "holt Opa Jonas ab."
+       ],
+       "c": 0,
+       "exp": "Parque de atracciones."
+      },
+      {
+       "p": "Jonas soll eine Regenjacke mitnehmen, weil …",
+       "o": [
+        "es im Park kalt ist.",
+        "das Wetter schlecht wird.",
+        "er angeln geht."
+       ],
+       "c": 1,
+       "exp": "«das Wetter soll nicht so gut werden»."
+      },
+      {
+       "p": "Die Angel …",
+       "o": [
+        "soll Jonas mitbringen.",
+        "gehört Mama.",
+        "hat Opa gekauft."
+       ],
+       "c": 2,
+       "exp": "Ya la ha comprado."
+      },
+      {
+       "p": "Jonas muss … nicht mitbringen.",
+       "o": [
+        "eine Regenjacke",
+        "sein Handy",
+        "Handtücher"
+       ],
+       "c": 2,
+       "exp": "Toallas y ropa de cama no."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 4",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: info@fitnessstudio-aktiv.de · An: m.yilmaz@web.de · Betreff: Ihre Mitgliedschaft\n\nSehr geehrter Herr Yilmaz,\n\nvielen Dank für Ihre E-Mail. Sie möchten Ihre Mitgliedschaft kündigen, weil Sie umziehen. Das verstehen wir natürlich.\n\nIhr Vertrag läuft bis zum 31. Dezember. Normalerweise kann man nicht vorher kündigen. Bei einem Umzug in eine andere Stadt machen wir aber eine Ausnahme. Bitte schicken Sie uns dafür eine Kopie Ihrer neuen Meldebescheinigung. Dann endet Ihr Vertrag am Ende des Monats, in dem Sie umziehen.\n\nÜbrigens: Wir haben auch ein Studio in Hannover, Ihrer neuen Stadt. Wenn Sie möchten, können Sie dort ohne Anmeldegebühr weiter trainieren. Ihr Preis bleibt dann gleich.\n\nIhre Schlüsselkarte geben Sie bitte an der Rezeption ab. Dann bekommen Sie Ihre 20 Euro Pfand zurück.\n\nMit freundlichen Grüßen\nIhr Team vom Fitnessstudio Aktiv",
+     "items": [
+      {
+       "p": "Herr Yilmaz möchte kündigen, weil …",
+       "o": [
+        "er krank ist.",
+        "der Vertrag zu teuer ist.",
+        "er in eine andere Stadt zieht."
+       ],
+       "c": 2,
+       "exp": "Se muda a Hannover."
+      },
+      {
+       "p": "Er kann früher kündigen, wenn …",
+       "o": [
+        "er eine Gebühr bezahlt.",
+        "er bis Dezember wartet.",
+        "er eine Kopie der Meldebescheinigung schickt."
+       ],
+       "c": 2,
+       "exp": "Es la excepción por mudanza."
+      },
+      {
+       "p": "In Hannover kann Herr Yilmaz …",
+       "o": [
+        "ohne zusätzliche Kosten weitertrainieren.",
+        "nur mit neuer Anmeldung trainieren.",
+        "billiger trainieren."
+       ],
+       "c": 0,
+       "exp": "Sin cuota de alta, mismo precio."
+      },
+      {
+       "p": "Die Schlüsselkarte …",
+       "o": [
+        "muss er per Post schicken.",
+        "darf er behalten.",
+        "soll er an der Rezeption abgeben."
+       ],
+       "c": 2,
+       "exp": "En recepción."
+      },
+      {
+       "p": "Die 20 Euro …",
+       "o": [
+        "bekommt er zurück.",
+        "sind die Kündigungsgebühr.",
+        "muss er bezahlen."
+       ],
+       "c": 0,
+       "exp": "Fianza (Pfand) devuelta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 5",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: katrin.lorenz@firma-nord.de · An: alle@firma-nord.de · Betreff: Sommerfest\n\nLiebe Kolleginnen und Kollegen,\n\nunser Sommerfest ist dieses Jahr am Freitag, dem 7. Juli. Wir feiern nicht wie letztes Jahr in der Kantine, sondern im Garten des Restaurants „Seeblick“ direkt am See.\n\nWir fahren um 15 Uhr mit einem Bus von der Firma ab. Wer mit dem Fahrrad kommen möchte, kann das gern machen – es gibt einen guten Radweg am Fluss entlang. Zurück fährt der Bus um 22 Uhr.\n\nPartner und Kinder sind herzlich eingeladen. Für die Kinder gibt es einen Zauberer und eine Hüpfburg. Bitte sagt mir bis zum 25. Juni, wie viele Personen ihr mitbringt.\n\nEssen und Getränke bezahlt die Firma. Wer vegetarisch isst, schreibt es bitte in die Liste neben der Kaffeemaschine.\n\nUnd wer Lust hat: Wir suchen noch Leute für eine kleine Band. Meldet euch bei Herrn Kraus aus der IT.\n\nViele Grüße\nKatrin",
+     "items": [
+      {
+       "p": "Das Fest ist dieses Jahr …",
+       "o": [
+        "in einem Restaurant am See.",
+        "im Garten der Firma.",
+        "in der Kantine."
+       ],
+       "c": 0,
+       "exp": "Restaurante Seeblick."
+      },
+      {
+       "p": "Wer nicht mit dem Bus fahren möchte, …",
+       "o": [
+        "muss selbst ein Taxi bezahlen.",
+        "kann mit dem Fahrrad kommen.",
+        "kann nicht mitkommen."
+       ],
+       "c": 1,
+       "exp": "Hay carril bici."
+      },
+      {
+       "p": "Für Kinder gibt es …",
+       "o": [
+        "ein eigenes Essen.",
+        "einen Bus.",
+        "einen Zauberer."
+       ],
+       "c": 2,
+       "exp": "Mago y castillo hinchable."
+      },
+      {
+       "p": "Wer kein Fleisch isst, …",
+       "o": [
+        "bringt eigenes Essen mit.",
+        "schreibt das auf eine Liste.",
+        "schreibt Katrin eine E-Mail."
+       ],
+       "c": 1,
+       "exp": "Lista junto a la cafetera."
+      },
+      {
+       "p": "Herr Kraus …",
+       "o": [
+        "sucht Musiker.",
+        "organisiert das Essen.",
+        "fährt den Bus."
+       ],
+       "c": 0,
+       "exp": "Para la banda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 6",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: j.hoffmann@praxis-hoffmann.de · An: s.costa@gmx.de · Betreff: Ihr Termin\n\nSehr geehrte Frau Costa,\n\nleider müssen wir Ihren Termin am Donnerstag, dem 12. März, um 10 Uhr absagen. Dr. Hoffmann ist an diesem Tag auf einer Fortbildung.\n\nWir können Ihnen folgende neue Termine anbieten: Montag, 16. März, um 8.30 Uhr oder Mittwoch, 18. März, um 14 Uhr. Bitte rufen Sie uns an oder antworten Sie auf diese E-Mail.\n\nWenn Ihre Beschwerden schlimmer werden, können Sie natürlich auch ohne Termin in die offene Sprechstunde kommen. Sie ist jeden Morgen von 8 bis 9 Uhr. Dort müssen Sie aber manchmal lange warten.\n\nBitte denken Sie daran, Ihre Versichertenkarte und die Ergebnisse vom Labor mitzubringen. Nüchtern müssen Sie dieses Mal nicht kommen.\n\nMit freundlichen Grüßen\nJulia Hoffmann\nPraxis Dr. Hoffmann",
+     "items": [
+      {
+       "p": "Der Termin fällt aus, weil …",
+       "o": [
+        "die Praxis renoviert wird.",
+        "der Arzt nicht in der Praxis ist.",
+        "Frau Costa krank ist."
+       ],
+       "c": 1,
+       "exp": "Está en un curso (Fortbildung)."
+      },
+      {
+       "p": "Frau Costa soll …",
+       "o": [
+        "am Montag einfach kommen.",
+        "einen anderen Arzt suchen.",
+        "einen der neuen Termine wählen."
+       ],
+       "c": 2,
+       "exp": "Elegir llamando o respondiendo."
+      },
+      {
+       "p": "Ohne Termin …",
+       "o": [
+        "kommt man sofort dran.",
+        "wird man nicht behandelt.",
+        "kann man morgens in die Praxis kommen."
+       ],
+       "c": 2,
+       "exp": "Consulta abierta de 8 a 9."
+      },
+      {
+       "p": "Frau Costa muss … mitbringen.",
+       "o": [
+        "die Laborergebnisse",
+        "ein Foto",
+        "ihr Frühstück"
+       ],
+       "c": 0,
+       "exp": "Tarjeta y resultados."
+      },
+      {
+       "p": "Dieses Mal …",
+       "o": [
+        "darf Frau Costa vorher essen.",
+        "muss Frau Costa nüchtern sein.",
+        "muss Frau Costa Blut abgeben."
+       ],
+       "c": 0,
+       "exp": "No hace falta ir en ayunas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 7",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: mia.berger@gmx.de · An: sara.klein@web.de · Betreff: Wochenende\n\nLiebe Sara,\n\nwie geht es dir? Ich habe eine tolle Idee für das Wochenende: Wollen wir zusammen nach Hamburg fahren? Meine Cousine wohnt dort und ist am Wochenende verreist. Wir können in ihrer Wohnung schlafen – das kostet also nichts!\n\nIch möchte gern am Samstag früh mit dem Zug fahren. Mit dem Wochenendticket kostet die Fahrt nur 15 Euro pro Person. Am Samstag könnten wir eine Hafenrundfahrt machen und abends in ein Musical gehen. Karten für das Musical müssen wir aber vorher kaufen. Ich habe nachgeschaut: Es gibt noch Plätze für 49 Euro.\n\nAm Sonntag ist Flohmarkt an der Elbe. Du suchst doch schon lange einen alten Spiegel, oder?\n\nWir müssen den Schlüssel bei der Nachbarin meiner Cousine abholen. Sie ist nur bis 18 Uhr zu Hause.\n\nSchreib mir bald!\nMia",
+     "items": [
+      {
+       "p": "Die beiden können in Hamburg …",
+       "o": [
+        "kostenlos übernachten.",
+        "bei Mias Eltern wohnen.",
+        "im Hotel schlafen."
+       ],
+       "c": 0,
+       "exp": "En casa de la prima, gratis."
+      },
+      {
+       "p": "Die Zugfahrt …",
+       "o": [
+        "dauert sehr lange.",
+        "ist mit einem besonderen Ticket billig.",
+        "kostet 49 Euro."
+       ],
+       "c": 1,
+       "exp": "15 € con el billete de fin de semana."
+      },
+      {
+       "p": "Musicalkarten …",
+       "o": [
+        "gibt es keine mehr.",
+        "sollen sie vorher kaufen.",
+        "bekommen sie von der Cousine."
+       ],
+       "c": 1,
+       "exp": "Hay que comprarlas antes."
+      },
+      {
+       "p": "Auf dem Flohmarkt …",
+       "o": [
+        "treffen sie die Cousine.",
+        "kann Sara vielleicht einen Spiegel finden.",
+        "verkauft Mia alte Sachen."
+       ],
+       "c": 1,
+       "exp": "Busca un espejo antiguo."
+      },
+      {
+       "p": "Den Schlüssel …",
+       "o": [
+        "liegt unter der Matte.",
+        "hat Mia schon.",
+        "müssen sie vor 18 Uhr abholen."
+       ],
+       "c": 2,
+       "exp": "La vecina está hasta las 18 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 8",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: hausverwaltung@wohnbau-sued.de · An: mieter.haus7@wohnbau-sued.de · Betreff: Bauarbeiten im Haus\n\nLiebe Mieterinnen und Mieter,\n\nab Montag, dem 3. Mai, bekommt unser Haus neue Fenster. Die Arbeiten dauern etwa drei Wochen. In jeder Wohnung arbeiten die Handwerker nur einen Tag. Den genauen Tag für Ihre Wohnung finden Sie auf dem Plan im Treppenhaus.\n\nAn diesem Tag muss jemand von 7 bis 16 Uhr in der Wohnung sein oder den Schlüssel beim Hausmeister abgeben. Bitte stellen Sie Möbel und Pflanzen mindestens einen Meter von den Fenstern weg.\n\nWährend der Arbeiten kann es laut und staubig werden. Leider kann man den Aufzug in dieser Zeit nicht benutzen, weil die Handwerker ihn für die Fenster brauchen.\n\nDie Kosten bezahlt der Vermieter. Ihre Miete wird nicht höher. Wir hoffen aber, dass Ihre Heizkosten mit den neuen Fenstern sinken.\n\nBei Fragen erreichen Sie den Hausmeister, Herrn Pohl, unter 0171 223 44 18.\n\nIhre Hausverwaltung",
+     "items": [
+      {
+       "p": "In jeder Wohnung arbeiten die Handwerker …",
+       "o": [
+        "einen Tag.",
+        "nur am Wochenende.",
+        "drei Wochen."
+       ],
+       "c": 0,
+       "exp": "Un día por piso."
+      },
+      {
+       "p": "Wer an dem Tag nicht zu Hause ist, …",
+       "o": [
+        "gibt den Schlüssel dem Hausmeister.",
+        "muss den Termin verschieben.",
+        "bekommt neue Fenster später."
+       ],
+       "c": 0,
+       "exp": "Dejar la llave al conserje."
+      },
+      {
+       "p": "Die Mieter sollen …",
+       "o": [
+        "die Fenster putzen.",
+        "Möbel von den Fenstern wegstellen.",
+        "die Wohnung verlassen."
+       ],
+       "c": 1,
+       "exp": "Al menos un metro."
+      },
+      {
+       "p": "Den Aufzug …",
+       "o": [
+        "brauchen die Handwerker.",
+        "repariert man auch.",
+        "kann man normal benutzen."
+       ],
+       "c": 0,
+       "exp": "No se puede usar."
+      },
+      {
+       "p": "Die Miete …",
+       "o": [
+        "bleibt gleich.",
+        "wird niedriger.",
+        "wird höher."
+       ],
+       "c": 0,
+       "exp": "No sube; quizá baje la calefacción."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 9",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: lukas.meier@gmail.com · An: fam.ortega@web.de · Betreff: Babysitter\n\nLiebe Familie Ortega,\n\nich habe Ihre Anzeige im Supermarkt gesehen. Sie suchen einen Babysitter für Ihre zwei Kinder, und ich möchte mich gern vorstellen.\n\nIch heiße Lukas, bin 19 Jahre alt und studiere im ersten Semester Grundschullehramt. Ich habe zwei kleine Geschwister und passe schon seit Jahren auf sie auf. Außerdem habe ich letzten Sommer in einem Ferienlager gearbeitet.\n\nIch habe meistens am Dienstag- und Donnerstagabend Zeit und auch am Wochenende. Montags habe ich bis 20 Uhr Uni. Ich habe kein Auto, aber ich wohne nur zwei Straßen von Ihnen entfernt.\n\nEinen Erste-Hilfe-Kurs habe ich im letzten Jahr gemacht. Das Zertifikat kann ich gern mitbringen.\n\nVielleicht können wir uns einmal treffen? Dann können die Kinder mich auch kennenlernen.\n\nViele Grüße\nLukas Meier",
+     "items": [
+      {
+       "p": "Lukas hat die Anzeige …",
+       "o": [
+        "im Internet gelesen.",
+        "von Freunden bekommen.",
+        "im Supermarkt gesehen."
+       ],
+       "c": 2,
+       "exp": "En el súper."
+      },
+      {
+       "p": "Lukas hat Erfahrung mit Kindern, weil …",
+       "o": [
+        "er selbst Kinder hat.",
+        "er schon Lehrer ist.",
+        "er jüngere Geschwister hat."
+       ],
+       "c": 2,
+       "exp": "Cuida de sus hermanos pequeños."
+      },
+      {
+       "p": "Am Montagabend …",
+       "o": [
+        "kann Lukas am besten.",
+        "arbeitet Lukas im Ferienlager.",
+        "hat Lukas keine Zeit."
+       ],
+       "c": 2,
+       "exp": "Tiene clase hasta las 20 h."
+      },
+      {
+       "p": "Lukas braucht kein Auto, weil …",
+       "o": [
+        "die Familie ihn abholt.",
+        "er mit dem Bus fährt.",
+        "er in der Nähe wohnt."
+       ],
+       "c": 2,
+       "exp": "Vive a dos calles."
+      },
+      {
+       "p": "Lukas möchte …",
+       "o": [
+        "sofort anfangen.",
+        "mehr Geld.",
+        "die Familie persönlich treffen."
+       ],
+       "c": 2,
+       "exp": "Quiere conocerlos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 10",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: reisen@sonnenreisen.de · An: h.brandt@gmx.de · Betreff: Ihre Reise nach Mallorca\n\nSehr geehrter Herr Brandt,\n\nvielen Dank für Ihre Buchung. Hier noch einige wichtige Informationen zu Ihrer Reise vom 2. bis 9. September.\n\nIhr Flug geht um 6.10 Uhr ab Düsseldorf. Bitte seien Sie zwei Stunden vorher am Flughafen. Pro Person dürfen Sie einen Koffer mit maximal 20 Kilo mitnehmen. Für ein Fahrrad oder Golfgepäck müssen Sie extra bezahlen.\n\nAm Flughafen in Palma wartet ein Bus auf Sie. Die Fahrt zum Hotel dauert etwa 45 Minuten. Ihr Zimmer ist ab 14 Uhr frei. Vorher können Sie Ihr Gepäck an der Rezeption lassen und schon an den Pool gehen.\n\nLeider ist das Hotelrestaurant wegen Renovierung bis zum 5. September geschlossen. In dieser Zeit bekommen Sie Gutscheine für ein Restaurant in der Nähe.\n\nWir wünschen Ihnen eine schöne Reise!\nIhr Team von Sonnenreisen",
+     "items": [
+      {
+       "p": "Herr Brandt soll … am Flughafen sein.",
+       "o": [
+        "um 4.10 Uhr",
+        "um 5.10 Uhr",
+        "um 6.10 Uhr"
+       ],
+       "c": 0,
+       "exp": "Dos horas antes de las 6:10."
+      },
+      {
+       "p": "Für ein Fahrrad …",
+       "o": [
+        "gibt es keinen Platz.",
+        "braucht man kein Ticket.",
+        "muss man mehr bezahlen."
+       ],
+       "c": 2,
+       "exp": "Pago extra."
+      },
+      {
+       "p": "Vom Flughafen zum Hotel …",
+       "o": [
+        "muss man ein Taxi nehmen.",
+        "geht man zu Fuß.",
+        "fährt ein Bus."
+       ],
+       "c": 2,
+       "exp": "Un autobús espera."
+      },
+      {
+       "p": "Vor 14 Uhr …",
+       "o": [
+        "können die Gäste schon den Pool benutzen.",
+        "ist das Zimmer schon frei.",
+        "dürfen die Gäste nicht ins Hotel."
+       ],
+       "c": 0,
+       "exp": "Dejan maletas y van a la piscina."
+      },
+      {
+       "p": "Bis zum 5. September …",
+       "o": [
+        "ist das ganze Hotel geschlossen.",
+        "gibt es kein Frühstück.",
+        "essen die Gäste in einem anderen Restaurant."
+       ],
+       "c": 2,
+       "exp": "Vales para otro restaurante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 11",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: anna.wolf@gmx.de · An: nachbarn.lindenweg5@web.de · Betreff: Unser Hoffest\n\nLiebe Nachbarinnen und Nachbarn,\n\nwir wohnen jetzt schon fast ein Jahr zusammen in diesem Haus, aber viele von uns kennen sich kaum. Deshalb möchte ich ein kleines Hoffest organisieren: am Samstag, dem 17. Juni, ab 16 Uhr.\n\nJeder bringt etwas zu essen mit, zum Beispiel einen Salat oder einen Kuchen. Den Grill stellt Herr Novak aus dem zweiten Stock zur Verfügung. Getränke kaufe ich, das Geld teilen wir am Ende.\n\nIch habe schon mit der Vermieterin gesprochen. Sie findet die Idee gut und erlaubt das Fest bis 22 Uhr. Danach müssen wir leise sein.\n\nIch brauche noch Hilfe beim Aufbauen der Tische. Wer hat am Samstag um 14 Uhr Zeit? Und hat jemand vielleicht eine Musikbox?\n\nWenn es regnet, feiern wir im Fahrradkeller. Der ist groß genug.\n\nViele Grüße\nAnna Wolf, 1. Stock",
+     "items": [
+      {
+       "p": "Anna organisiert das Fest, weil …",
+       "o": [
+        "sie auszieht.",
+        "sie Geburtstag hat.",
+        "die Nachbarn sich besser kennenlernen sollen."
+       ],
+       "c": 2,
+       "exp": "Muchos apenas se conocen."
+      },
+      {
+       "p": "Die Getränke …",
+       "o": [
+        "bezahlt Anna allein.",
+        "bringt jeder selbst mit.",
+        "bezahlen am Ende alle zusammen."
+       ],
+       "c": 2,
+       "exp": "Ella compra y se reparte."
+      },
+      {
+       "p": "Die Vermieterin …",
+       "o": [
+        "kommt auch zum Fest.",
+        "erlaubt das Fest bis 22 Uhr.",
+        "ist gegen das Fest."
+       ],
+       "c": 1,
+       "exp": "Hasta las 22 h."
+      },
+      {
+       "p": "Anna sucht Leute, die …",
+       "o": [
+        "Kuchen backen.",
+        "grillen können.",
+        "beim Aufbauen helfen."
+       ],
+       "c": 2,
+       "exp": "Montar las mesas a las 14 h."
+      },
+      {
+       "p": "Bei schlechtem Wetter …",
+       "o": [
+        "fällt das Fest aus.",
+        "feiern sie im Keller.",
+        "feiern sie bei Anna."
+       ],
+       "c": 1,
+       "exp": "En el sótano de bicis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 12",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: tim.schulz@web.de · An: p.koch@musikschule-ton.de · Betreff: Gitarrenunterricht\n\nSehr geehrter Herr Koch,\n\nmein Sohn Felix (11) nimmt seit einem Jahr Gitarrenunterricht bei Ihnen. Er ist sehr zufrieden und übt jeden Tag.\n\nAb September hat Felix aber am Mittwochnachmittag Fußballtraining. Deshalb kann er nicht mehr zu seiner Stunde am Mittwoch um 16 Uhr kommen. Gibt es vielleicht einen Termin am Montag oder Freitag?\n\nFelix möchte außerdem gern in der Schulband der Musikschule spielen. Seine Lehrerin, Frau Engel, meint, er ist gut genug dafür. Wie kann er sich anmelden, und kostet das extra?\n\nNoch eine Frage: Felix braucht eine größere Gitarre. Kann man bei Ihnen eine Gitarre mieten, oder sollen wir eine kaufen?\n\nVielen Dank für Ihre Antwort.\n\nMit freundlichen Grüßen\nTim Schulz",
+     "items": [
+      {
+       "p": "Felix …",
+       "o": [
+        "spielt seit fünf Jahren.",
+        "möchte aufhören.",
+        "übt jeden Tag Gitarre."
+       ],
+       "c": 2,
+       "exp": "Practica cada día."
+      },
+      {
+       "p": "Felix kann nicht mehr am Mittwoch kommen, weil …",
+       "o": [
+        "er Schule hat.",
+        "er dann Sport macht.",
+        "die Lehrerin keine Zeit hat."
+       ],
+       "c": 1,
+       "exp": "Entrenamiento de fútbol."
+      },
+      {
+       "p": "Herr Schulz fragt nach …",
+       "o": [
+        "einem neuen Termin.",
+        "einem Gruppenkurs.",
+        "einer neuen Lehrerin."
+       ],
+       "c": 0,
+       "exp": "Lunes o viernes."
+      },
+      {
+       "p": "Frau Engel findet, dass Felix …",
+       "o": [
+        "mehr üben muss.",
+        "in der Band mitspielen kann.",
+        "eine neue Gitarre braucht."
+       ],
+       "c": 1,
+       "exp": "Es suficientemente bueno."
+      },
+      {
+       "p": "Herr Schulz möchte wissen, …",
+       "o": [
+        "wann die Ferien sind.",
+        "ob man eine Gitarre mieten kann.",
+        "wo man Noten kauft."
+       ],
+       "c": 1,
+       "exp": "Alquilar o comprar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 13",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: sophie.lang@gmx.de · An: marie.lang@web.de · Betreff: Mamas Geburtstag\n\nLiebe Marie,\n\nin drei Wochen hat Mama ihren 60. Geburtstag. Hast du schon eine Idee für ein Geschenk? Ich habe mir etwas überlegt: Wir schenken ihr zusammen eine Reise nach Wien. Sie wollte doch immer schon einmal dorthin!\n\nIch habe ein schönes Hotel in der Nähe vom Zentrum gefunden. Zwei Nächte mit Frühstück kosten 280 Euro für zwei Personen. Papa kann natürlich mitfahren. Wenn wir die Zugfahrt dazu nehmen, sind es ungefähr 450 Euro. Das sind für jede von uns 225 Euro. Ist dir das zu viel?\n\nDie Feier soll am Samstag bei Mama und Papa im Garten sein. Ich backe die Torte. Kannst du vielleicht ein Fotobuch machen? Du hast doch so viele alte Fotos.\n\nBitte verrate Mama nichts! Ruf mich am besten am Abend an, dann können wir alles besprechen.\n\nLiebe Grüße\nSophie",
+     "items": [
+      {
+       "p": "Sophie möchte der Mutter … schenken.",
+       "o": [
+        "ein Hotelzimmer in der Stadt",
+        "eine Reise",
+        "ein Fotobuch allein"
+       ],
+       "c": 1,
+       "exp": "Un viaje a Viena."
+      },
+      {
+       "p": "Die Mutter …",
+       "o": [
+        "war schon oft in Wien.",
+        "fährt nicht gern Zug.",
+        "wollte schon lange nach Wien."
+       ],
+       "c": 2,
+       "exp": "Siempre quiso ir."
+      },
+      {
+       "p": "Jede Schwester soll ungefähr … bezahlen.",
+       "o": [
+        "225 Euro",
+        "280 Euro",
+        "450 Euro"
+       ],
+       "c": 0,
+       "exp": "La mitad de 450."
+      },
+      {
+       "p": "Marie soll …",
+       "o": [
+        "das Hotel buchen.",
+        "die Torte backen.",
+        "ein Fotobuch machen."
+       ],
+       "c": 2,
+       "exp": "Con fotos antiguas."
+      },
+      {
+       "p": "Sophie möchte, dass …",
+       "o": [
+        "Marie ihr eine E-Mail schreibt.",
+        "die Mutter nichts erfährt.",
+        "die Feier im Restaurant ist."
+       ],
+       "c": 1,
+       "exp": "Es una sorpresa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 14",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: kundenservice@lieferfrisch.de · An: n.ivanova@web.de · Betreff: Ihre Bestellung Nr. 48213\n\nSehr geehrte Frau Ivanova,\n\nvielen Dank für Ihre Nachricht. Es tut uns sehr leid, dass Ihre Lieferung gestern nicht vollständig war.\n\nDie Erdbeeren und der Joghurt waren leider nicht mehr da. Wir hätten Sie vorher informieren müssen. Das Geld für diese Produkte bekommen Sie natürlich zurück. Es ist in drei bis fünf Tagen auf Ihrem Konto.\n\nSie schreiben auch, dass die Eier kaputt waren. Bitte schicken Sie uns ein Foto davon. Dann bekommen Sie auch dafür Ihr Geld zurück.\n\nAls kleine Entschuldigung schenken wir Ihnen einen Gutschein über 10 Euro für Ihre nächste Bestellung. Den Code finden Sie unten. Er gilt bis Ende des Monats.\n\nÜbrigens: Ab nächster Woche liefern wir auch am Sonntag.\n\nMit freundlichen Grüßen\nIhr Kundenservice\n\nGutscheincode: SORRY10",
+     "items": [
+      {
+       "p": "In der Lieferung fehlten …",
+       "o": [
+        "Erdbeeren und Joghurt.",
+        "Eier.",
+        "alle Produkte."
+       ],
+       "c": 0,
+       "exp": "No quedaban fresas ni yogur."
+      },
+      {
+       "p": "Das Geld für die fehlenden Produkte …",
+       "o": [
+        "kommt in ein paar Tagen.",
+        "gibt es als Gutschein.",
+        "bekommt sie bar."
+       ],
+       "c": 0,
+       "exp": "3–5 días en la cuenta."
+      },
+      {
+       "p": "Für die kaputten Eier soll Frau Ivanova …",
+       "o": [
+        "anrufen.",
+        "ein Foto schicken.",
+        "die Eier zurückschicken."
+       ],
+       "c": 1,
+       "exp": "Una foto."
+      },
+      {
+       "p": "Den Gutschein …",
+       "o": [
+        "kann sie nur diesen Monat benutzen.",
+        "kann sie immer benutzen.",
+        "bekommt sie per Post."
+       ],
+       "c": 0,
+       "exp": "Válido hasta fin de mes."
+      },
+      {
+       "p": "Neu ist, dass …",
+       "o": [
+        "auch sonntags geliefert wird.",
+        "die Lieferung kostenlos ist.",
+        "man im Laden abholen kann."
+       ],
+       "c": 0,
+       "exp": "Entregas en domingo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 15",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: ben.kraus@gmx.de · An: ali.hassan@web.de · Betreff: Fußball am Samstag\n\nHallo Ali,\n\nam Samstag spielt unsere Mannschaft gegen den SV Rotbach. Das Spiel ist nicht wie immer bei uns, sondern in Rotbach. Wir treffen uns deshalb schon um 12.30 Uhr am Vereinsheim und fahren mit Autos zusammen hin.\n\nKannst du vielleicht mit deinem Auto fahren? Wir brauchen noch einen Fahrer. Das Benzingeld teilen wir natürlich.\n\nDer Trainer sagt, du spielst am Samstag von Anfang an, weil Max verletzt ist. Super, oder?\n\nBitte bring dein rotes Trikot mit. Rotbach spielt auch in Blau, deshalb tragen wir dieses Mal Rot.\n\nNach dem Spiel gehen wir in Rotbach noch zusammen essen. Wer nicht mitkommen will, kann mit Peter früher zurückfahren.\n\nBis Samstag!\nBen",
+     "items": [
+      {
+       "p": "Das Spiel ist …",
+       "o": [
+        "auf dem eigenen Platz.",
+        "in einem anderen Ort.",
+        "am Sonntag."
+       ],
+       "c": 1,
+       "exp": "En Rotbach."
+      },
+      {
+       "p": "Ali soll …",
+       "o": [
+        "den Trainer anrufen.",
+        "mit seinem Auto fahren.",
+        "Benzin kaufen."
+       ],
+       "c": 1,
+       "exp": "Falta un conductor."
+      },
+      {
+       "p": "Ali spielt von Anfang an, weil …",
+       "o": [
+        "der Trainer krank ist.",
+        "er so gut trainiert hat.",
+        "ein anderer Spieler verletzt ist."
+       ],
+       "c": 2,
+       "exp": "Max está lesionado."
+      },
+      {
+       "p": "Die Mannschaft trägt Rot, weil …",
+       "o": [
+        "die andere Mannschaft auch Blau trägt.",
+        "Rot die Vereinsfarbe ist.",
+        "die blauen Trikots schmutzig sind."
+       ],
+       "c": 0,
+       "exp": "Para distinguirse."
+      },
+      {
+       "p": "Nach dem Spiel …",
+       "o": [
+        "gibt es ein Training.",
+        "kann man mit Peter früher zurückfahren.",
+        "fahren alle sofort nach Hause."
+       ],
+       "c": 1,
+       "exp": "Quien no quiera cenar vuelve con Peter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 16",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: info@tierheim-pfote.de · An: l.mueller@gmx.de · Betreff: Ihr Interesse an Bruno\n\nLiebe Frau Müller,\n\nvielen Dank für Ihr Interesse an unserem Hund Bruno. Bruno ist ein sehr freundlicher Hund, etwa fünf Jahre alt. Er mag Kinder und andere Hunde, aber leider keine Katzen.\n\nBruno braucht viel Bewegung. Er sollte jeden Tag mindestens zwei Stunden draußen sein. Eine Wohnung ohne Garten ist kein Problem, wenn Sie gern spazieren gehen.\n\nBevor Sie Bruno mitnehmen können, möchten wir Sie gern kennenlernen. Kommen Sie doch zu einem Spaziergang mit Bruno vorbei! Wir haben Dienstag bis Samstag von 14 bis 17 Uhr geöffnet.\n\nFür Bruno bezahlen Sie eine Schutzgebühr von 250 Euro. Er ist geimpft und hat einen Chip. Außerdem bekommen Sie Futter für die erste Woche.\n\nBitte bedenken Sie: In Ihrer Stadt müssen Sie für einen Hund Steuern bezahlen.\n\nHerzliche Grüße\nIhr Team vom Tierheim",
+     "items": [
+      {
+       "p": "Bruno …",
+       "o": [
+        "ist noch sehr jung.",
+        "mag keine Katzen.",
+        "mag keine Kinder."
+       ],
+       "c": 1,
+       "exp": "Con gatos no."
+      },
+      {
+       "p": "Bruno braucht …",
+       "o": [
+        "einen zweiten Hund.",
+        "einen großen Garten.",
+        "viele Spaziergänge."
+       ],
+       "c": 2,
+       "exp": "Dos horas diarias fuera."
+      },
+      {
+       "p": "Zuerst soll Frau Müller …",
+       "o": [
+        "mit Bruno spazieren gehen.",
+        "ein Formular schicken.",
+        "250 Euro überweisen."
+       ],
+       "c": 0,
+       "exp": "Para conocerse."
+      },
+      {
+       "p": "Für 250 Euro …",
+       "o": [
+        "bekommt man einen Kurs.",
+        "bekommt man eine Hundesteuer-Marke.",
+        "bekommt man auch Futter für eine Woche."
+       ],
+       "c": 2,
+       "exp": "Vacunado, chip y comida."
+      },
+      {
+       "p": "Das Tierheim erinnert Frau Müller daran, dass …",
+       "o": [
+        "Hunde in Wohnungen verboten sind.",
+        "Bruno krank ist.",
+        "sie Hundesteuer zahlen muss."
+       ],
+       "c": 2,
+       "exp": "Impuesto de perros."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 17",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: eva.roth@schule-am-park.de · An: eltern.4b@schule-am-park.de · Betreff: Klassenfahrt\n\nLiebe Eltern der Klasse 4b,\n\nvom 12. bis 14. Juni fahren wir auf Klassenfahrt in die Jugendherberge am Waldsee. Wir fahren mit dem Bus. Treffpunkt ist um 8 Uhr vor der Schule.\n\nDie Kinder schlafen in Zimmern mit sechs Betten. Bettwäsche gibt es in der Herberge, aber Handtücher müssen die Kinder selbst mitbringen. Bitte packen Sie auch Gummistiefel und eine Taschenlampe ein. Handys bleiben bitte zu Hause – die Kinder dürfen Sie aber jeden Abend mit meinem Handy anrufen.\n\nDie Fahrt kostet 120 Euro. Wenn das für Ihre Familie schwierig ist, sprechen Sie bitte mit mir. Der Förderverein der Schule kann helfen.\n\nAm Mittwochabend gibt es ein Lagerfeuer. Wer Gitarre spielen kann, darf sein Instrument mitnehmen.\n\nBitte geben Sie mir bis Freitag den Zettel mit Ihrer Unterschrift zurück.\n\nViele Grüße\nEva Roth, Klassenlehrerin",
+     "items": [
+      {
+       "p": "Die Kinder müssen … mitbringen.",
+       "o": [
+        "Handtücher",
+        "ihr Handy",
+        "Bettwäsche"
+       ],
+       "c": 0,
+       "exp": "Toallas sí; sábanas hay."
+      },
+      {
+       "p": "Die Kinder können ihre Eltern …",
+       "o": [
+        "mit ihrem eigenen Handy anrufen.",
+        "nicht anrufen.",
+        "mit dem Handy der Lehrerin anrufen."
+       ],
+       "c": 2,
+       "exp": "Cada noche con el de la profesora."
+      },
+      {
+       "p": "Wenn eine Familie die Fahrt nicht bezahlen kann, …",
+       "o": [
+        "bleibt das Kind zu Hause.",
+        "bezahlt die Schule alles.",
+        "kann der Förderverein helfen."
+       ],
+       "c": 2,
+       "exp": "Hablar con ella."
+      },
+      {
+       "p": "Am Mittwochabend …",
+       "o": [
+        "fahren sie zurück.",
+        "gehen sie schwimmen.",
+        "gibt es ein Feuer."
+       ],
+       "c": 2,
+       "exp": "Hoguera."
+      },
+      {
+       "p": "Die Eltern sollen bis Freitag …",
+       "o": [
+        "das Geld bezahlen.",
+        "eine Taschenlampe kaufen.",
+        "einen unterschriebenen Zettel abgeben."
+       ],
+       "c": 2,
+       "exp": "El papel firmado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: k.weber@autohaus-weber.de · An: j.alves@gmx.de · Betreff: Ihr Auto\n\nSehr geehrter Herr Alves,\n\nIhr Auto ist fertig. Wir haben die Bremsen und die Reifen gewechselt. Die Klimaanlage konnten wir leider noch nicht reparieren, weil ein Ersatzteil fehlt. Es kommt nächste Woche.\n\nSie können Ihr Auto ab heute 16 Uhr abholen. Wir haben montags bis freitags bis 18 Uhr geöffnet, samstags bis 13 Uhr. Wenn Sie erst nach 18 Uhr kommen können, legen wir den Schlüssel in unseren Schlüsselkasten. Sie bekommen dann einen Code per SMS.\n\nDie Rechnung beträgt 640 Euro. Sie können bar, mit Karte oder später per Überweisung bezahlen.\n\nFür die Reparatur der Klimaanlage machen wir dann einen neuen Termin. Sie dauert etwa zwei Stunden. Wenn Sie möchten, können Sie in unserem Kundencafé warten.\n\nMit freundlichen Grüßen\nKlaus Weber",
+     "items": [
+      {
+       "p": "Die Klimaanlage …",
+       "o": [
+        "ist neu.",
+        "ist noch nicht repariert.",
+        "funktioniert wieder."
+       ],
+       "c": 1,
+       "exp": "Falta una pieza."
+      },
+      {
+       "p": "Herr Alves kann das Auto am Samstag …",
+       "o": [
+        "bis 18 Uhr abholen.",
+        "bis 13 Uhr abholen.",
+        "nicht abholen."
+       ],
+       "c": 1,
+       "exp": "Sábados hasta las 13 h."
+      },
+      {
+       "p": "Wer spät kommt, …",
+       "o": [
+        "muss bis Montag warten.",
+        "muss anrufen.",
+        "bekommt einen Code für den Schlüssel."
+       ],
+       "c": 2,
+       "exp": "Caja de llaves con código."
+      },
+      {
+       "p": "Die Rechnung …",
+       "o": [
+        "kommt per Post.",
+        "muss man sofort bar bezahlen.",
+        "kann man auch später überweisen."
+       ],
+       "c": 2,
+       "exp": "Tres formas."
+      },
+      {
+       "p": "Während der nächsten Reparatur kann Herr Alves …",
+       "o": [
+        "nach Hause fahren.",
+        "im Café warten.",
+        "ein anderes Auto bekommen."
+       ],
+       "c": 1,
+       "exp": "Café para clientes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: julia.nowak@gmx.de · An: kathi.bauer@web.de · Betreff: Mein neuer Job\n\nLiebe Kathi,\n\nstell dir vor: Ich habe den Job in der Buchhandlung bekommen! Ab dem 1. März arbeite ich dort 30 Stunden pro Woche. Ich bin so glücklich, denn im Büro war ich überhaupt nicht zufrieden.\n\nAm Anfang verdiene ich etwas weniger als vorher. Aber die Arbeit macht mir viel mehr Spaß, und ich kann mit dem Fahrrad hinfahren. Das Büro war ja eine Stunde mit dem Bus entfernt.\n\nMeine Chefin ist sehr nett. Sie möchte, dass ich mich um die Kinderbücher kümmere. Einmal im Monat soll ich sogar eine Lesestunde für Kinder machen!\n\nDas bedeutet leider auch, dass ich jeden zweiten Samstag arbeiten muss. Unser Lauftreff am Samstagmorgen klappt dann nicht mehr immer. Vielleicht können wir an diesen Wochenenden am Sonntag laufen?\n\nLass uns bald feiern! Hast du am Freitag Zeit?\n\nLiebe Grüße\nJulia",
+     "items": [
+      {
+       "p": "Julia …",
+       "o": [
+        "hat in der Buchhandlung gekündigt.",
+        "arbeitet jetzt Vollzeit im Büro.",
+        "war in ihrem alten Job unzufrieden."
+       ],
+       "c": 2,
+       "exp": "En la oficina no estaba contenta."
+      },
+      {
+       "p": "Der neue Arbeitsweg …",
+       "o": [
+        "ist mit dem Bus.",
+        "dauert eine Stunde.",
+        "ist kürzer als vorher."
+       ],
+       "c": 2,
+       "exp": "Va en bici; antes 1 h en bus."
+      },
+      {
+       "p": "Julia ist verantwortlich für …",
+       "o": [
+        "die Kinderbücher.",
+        "die Kasse.",
+        "die Bestellungen."
+       ],
+       "c": 0,
+       "exp": "Libros infantiles."
+      },
+      {
+       "p": "Einmal im Monat …",
+       "o": [
+        "liest Julia Kindern vor.",
+        "hat Julia frei.",
+        "arbeitet Julia am Sonntag."
+       ],
+       "c": 0,
+       "exp": "Hora del cuento."
+      },
+      {
+       "p": "Julia schlägt vor, …",
+       "o": [
+        "manchmal am Sonntag zu laufen.",
+        "nicht mehr zu laufen.",
+        "am Samstagabend zu laufen."
+       ],
+       "c": 0,
+       "exp": "Los fines de semana que trabaje."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t3-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+     "texto": "Von: stadtbibliothek@neustadt.de · An: r.santos@gmx.de · Betreff: Ihre Ausleihe\n\nSehr geehrter Herr Santos,\n\ndie Leihfrist für folgende Medien ist am 2. November abgelaufen:\n– „Deutsch für den Beruf“ (Buch)\n– „Spaziergänge durch Berlin“ (Hörbuch)\n\nBitte bringen Sie die Medien bald zurück. Für jeden Tag Verspätung kostet jedes Medium 50 Cent.\n\nWenn Sie die Medien noch brauchen, können Sie die Leihfrist einmal um vier Wochen verlängern. Das geht online mit Ihrer Ausweisnummer oder am Telefon. Das Hörbuch können Sie leider nicht verlängern, weil eine andere Person es reserviert hat.\n\nBitte beachten Sie: Wegen einer Veranstaltung ist die Bibliothek am Freitag, dem 10. November, schon um 14 Uhr geschlossen. Sie können die Medien aber jederzeit in den Rückgabekasten neben dem Eingang werfen.\n\nMit freundlichen Grüßen\nIhre Stadtbibliothek",
+     "items": [
+      {
+       "p": "Herr Santos hat die Medien …",
+       "o": [
+        "zu spät zurückgebracht.",
+        "verloren.",
+        "noch nicht abgeholt."
+       ],
+       "c": 0,
+       "exp": "El plazo venció el 2 de noviembre."
+      },
+      {
+       "p": "Für jeden Tag Verspätung …",
+       "o": [
+        "darf er nichts mehr ausleihen.",
+        "bekommt er eine Warnung.",
+        "muss er pro Medium bezahlen."
+       ],
+       "c": 2,
+       "exp": "50 céntimos por medio."
+      },
+      {
+       "p": "Das Hörbuch …",
+       "o": [
+        "kann er nicht verlängern.",
+        "kann er online verlängern.",
+        "gehört ihm jetzt."
+       ],
+       "c": 0,
+       "exp": "Está reservado."
+      },
+      {
+       "p": "Am 10. November …",
+       "o": [
+        "schließt die Bibliothek früher.",
+        "gibt es eine Lesung für Kinder.",
+        "ist die Bibliothek länger offen."
+       ],
+       "c": 0,
+       "exp": "Cierra a las 14 h."
+      },
+      {
+       "p": "Den Rückgabekasten …",
+       "o": [
+        "gibt es nicht mehr.",
+        "benutzt man nur am Freitag.",
+        "kann man immer benutzen."
+       ],
+       "c": 2,
+       "exp": "«jederzeit»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 1",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet einen Sprachkurs. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Spanisch für den Urlaub: 5 Abende, Di 19–21 Uhr, nur 60 €.\n\nb  Englisch im Beruf: E-Mails, Telefonieren, Präsentationen. Kurs am Samstag.\n\nc  Italienisch für Kinder von 6–10 Jahren, mit Spielen und Liedern.\n\nd  Deutsch-Intensivkurs B1, Mo–Fr vormittags, mit Prüfung am Ende.\n\ne  Französisch online – lernen Sie, wann Sie wollen. Mit Videos und Lehrer-Chat.\n\nf  Arabisch für Anfänger, Gruppe mit max. 6 Personen, Do 18 Uhr.",
+     "items": [
+      {
+       "p": "Pedro arbeitet im Büro und muss oft mit Kunden aus England telefonieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Inglés para el trabajo."
+      },
+      {
+       "p": "Lina möchte im Sommer nach Barcelona und ein paar Sätze sprechen können.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Español para las vacaciones."
+      },
+      {
+       "p": "Herr Kim hat unregelmäßige Arbeitszeiten und keine Zeit für feste Kurstermine.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Online, cuando quiera."
+      },
+      {
+       "p": "Frau Bauer sucht einen Russischkurs für sich.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay ruso."
+      },
+      {
+       "p": "Familie Berger möchte, dass ihre Tochter (8) eine neue Sprache spielerisch lernt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Italiano para niños."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 2",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet eine Wohnung oder ein Zimmer. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  WG-Zimmer, 14 m², in netter Studenten-WG, 380 € warm, ab sofort.\n\nb  3-Zimmer-Wohnung mit Garten, ruhige Lage am Stadtrand, Haustiere erlaubt.\n\nc  1-Zimmer-Apartment, möbliert, für 3–6 Monate, nahe Uni.\n\nd  Große 4-Zimmer-Wohnung im Zentrum, 3. Stock ohne Aufzug, 1400 €.\n\ne  Seniorengerechte 2-Zimmer-Wohnung, Erdgeschoss, barrierefrei, mit Hausnotruf.\n\nf  Ferienwohnung an der Ostsee, wochenweise zu vermieten.",
+     "items": [
+      {
+       "p": "Marco ist Student und kommt für ein Semester in die Stadt. Er hat keine Möbel.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Amueblado, 3–6 meses."
+      },
+      {
+       "p": "Familie Öztürk hat zwei Kinder und einen Hund.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Jardín y mascotas."
+      },
+      {
+       "p": "Frau Lehmann ist 81 und kann keine Treppen mehr steigen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Planta baja, sin barreras."
+      },
+      {
+       "p": "Herr Fischer sucht ein Büro für seine Firma.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "Ningún anuncio es oficina."
+      },
+      {
+       "p": "Lea studiert und möchte nicht allein wohnen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Piso compartido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 3",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet einen Job. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Kellner/in für Wochenenden gesucht, Café am See, auch ohne Erfahrung.\n\nb  Fahrer/in mit Führerschein Klasse B für Lieferungen, Vollzeit.\n\nc  Nachhilfelehrer/in für Mathe und Physik, Schüler Klasse 8–10.\n\nd  Krankenpfleger/in für Nachtdienst, Klinikum Nord.\n\ne  Programmierer/in, Homeoffice möglich, sehr gute Englischkenntnisse.\n\nf  Aushilfe im Gartencenter, Frühling und Sommer, 20 Std./Woche.",
+     "items": [
+      {
+       "p": "Jan studiert Physik und möchte nebenbei Schülern helfen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Clases particulares."
+      },
+      {
+       "p": "Sara studiert unter der Woche und sucht Arbeit für Samstag und Sonntag.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Fin de semana en el café."
+      },
+      {
+       "p": "Herr Novak arbeitet gern mit Pflanzen, aber nur in Teilzeit.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Centro de jardinería, 20 h."
+      },
+      {
+       "p": "Frau Ricci sucht eine Stelle als Lehrerin an einer Grundschule.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      },
+      {
+       "p": "Ali hat einen Führerschein und fährt gern Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Repartidor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 4",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet ein Freizeitangebot. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Lauftreff jeden Sonntag 9 Uhr im Stadtpark – alle Tempos willkommen.\n\nb  Kochkurs „Schnelle Küche für Berufstätige“, Mittwochabend.\n\nc  Theatergruppe für Senioren sucht neue Mitglieder.\n\nd  Kinderturnen für 3- bis 6-Jährige, Samstagvormittag.\n\ne  Fotokurs: Bessere Bilder mit dem Handy, 2 Termine.\n\nf  Chor „Klangfarben“ probt dienstags, keine Noten-Kenntnisse nötig.",
+     "items": [
+      {
+       "p": "Herr Weiß (70) hat früher gern Theater gespielt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Teatro para mayores."
+      },
+      {
+       "p": "Frau Klein möchte schöne Fotos von ihren Kindern machen, hat aber keine Kamera.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Fotos con el móvil."
+      },
+      {
+       "p": "Tom arbeitet viel und hat abends wenig Zeit zum Kochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Cocina rápida para trabajadores."
+      },
+      {
+       "p": "Lisa singt gern, kann aber keine Noten lesen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Coro sin saber leer música."
+      },
+      {
+       "p": "Herr Brandt möchte schwimmen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay natación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 5",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet eine Reise. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Städtereise Prag, 3 Tage mit Bus und Hotel, ab 199 €.\n\nb  Wanderwoche in den Alpen, für geübte Wanderer, Hütten-Übernachtung.\n\nc  Familienurlaub auf dem Bauernhof, Kinderprogramm inklusive.\n\nd  Kreuzfahrt im Mittelmeer, 10 Tage, Balkonkabine.\n\ne  Radtour entlang der Donau, Gepäcktransport inklusive.\n\nf  Sprachreise nach Malta für Jugendliche, Englischkurs am Vormittag.",
+     "items": [
+      {
+       "p": "Familie Roth möchte, dass die Kinder im Urlaub Tiere sehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Granja con programa infantil."
+      },
+      {
+       "p": "Frau Sommer fährt gern Fahrrad, möchte aber nicht ihren Koffer tragen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Transporte de equipaje."
+      },
+      {
+       "p": "Herr Lang hat nur ein langes Wochenende und möchte eine Stadt kennenlernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Praga, 3 días."
+      },
+      {
+       "p": "Lukas (16) soll in den Ferien sein Englisch verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Viaje de idiomas."
+      },
+      {
+       "p": "Frau Becker sucht eine Reise nach Skandinavien.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 6",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Hilfe im Haushalt. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Putzhilfe, zuverlässig, 2× pro Woche, Referenzen vorhanden.\n\nb  Hundesitter: Gassi gehen und Betreuung, auch am Wochenende.\n\nc  Handwerker für kleine Reparaturen: Lampen, Regale, Wasserhahn.\n\nd  Einkaufsservice für ältere Menschen, Lieferung bis zur Haustür.\n\ne  Babysitterin, Studentin, mit Erste-Hilfe-Kurs.\n\nf  Fensterputzer für Firmen und Privathaushalte.",
+     "items": [
+      {
+       "p": "Frau Ott (85) kann ihre Einkäufe nicht mehr tragen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Servicio de compras."
+      },
+      {
+       "p": "Herr Kim muss jeden Tag lange arbeiten. Sein Hund ist allein.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Paseador de perros."
+      },
+      {
+       "p": "Familie Arslan geht am Samstag ins Theater und braucht jemanden für die Kinder.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Canguro."
+      },
+      {
+       "p": "Frau Neumann sucht jemanden, der ihren Garten pflegt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "Nadie hace jardín."
+      },
+      {
+       "p": "Im Bad von Herrn Peters tropft der Wasserhahn.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Pequeñas reparaciones."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 7",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet ein Restaurant. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Pizzeria Bella: Lieferung bis 23 Uhr, auch glutenfrei.\n\nb  Gasthaus Linde: Schweinebraten und Knödel, großer Biergarten.\n\nc  Sushi-Bar Tokio: Mittagsmenü 9,90 €, Mo–Fr.\n\nd  Café Vital: vegane Kuchen und Frühstück bis 15 Uhr.\n\ne  Restaurant Panorama im 20. Stock: Abendessen mit Blick über die Stadt, Reservierung nötig.\n\nf  Familienrestaurant Löwenzahn: Spielecke, Kinderkarte.",
+     "items": [
+      {
+       "p": "Herr und Frau Graf feiern Hochzeitstag und möchten etwas Besonderes.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Vistas sobre la ciudad."
+      },
+      {
+       "p": "Paula isst keine tierischen Produkte und möchte am Sonntag spät frühstücken.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Veganos, desayuno hasta las 15 h."
+      },
+      {
+       "p": "Familie Yilmaz geht mit drei kleinen Kindern essen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Rincón de juegos."
+      },
+      {
+       "p": "Herr Busch möchte abends zu Hause essen, aber nicht kochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Entrega a domicilio."
+      },
+      {
+       "p": "Frau Wagner sucht ein griechisches Restaurant.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay griego."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 8",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet einen Kurs für Kinder. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Schwimmkurs für Anfänger ab 5 Jahren, Hallenbad Ost.\n\nb  Programmieren für Kinder ab 10: eigene Spiele erstellen.\n\nc  Ballett für Mädchen und Jungen von 4–8.\n\nd  Hausaufgabenhilfe Klasse 1–4, Mo–Do nach der Schule.\n\ne  Waldabenteuer am Wochenende: Hütten bauen, Tiere beobachten.\n\nf  Reitkurs auf dem Ponyhof, ab 7 Jahren.",
+     "items": [
+      {
+       "p": "Mias Sohn (11) spielt viel am Computer und möchte wissen, wie ein Spiel funktioniert.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Programación."
+      },
+      {
+       "p": "Herr Lang möchte, dass seine Tochter (6) schwimmen lernt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Natación desde 5 años."
+      },
+      {
+       "p": "Frau Roth arbeitet bis 17 Uhr. Ihr Sohn (8) braucht nachmittags Hilfe bei der Schule.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Ayuda con deberes."
+      },
+      {
+       "p": "Ella (9) liebt Pferde.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Equitación."
+      },
+      {
+       "p": "Max (14) möchte Schlagzeug lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay música."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 9",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Möbel und Geräte. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Gebrauchtes Sofa, 3 Jahre alt, nur Abholung, 150 €.\n\nb  Waschmaschine, neu, mit Lieferung und Anschluss.\n\nc  Kinderbett mit Matratze, zu verschenken.\n\nd  Schreibtisch und Bürostuhl, fast neu, 90 €.\n\ne  Kühlschrank mit Gefrierfach, klein, ideal für Single-Küche.\n\nf  Gartentisch mit 4 Stühlen, Holz.",
+     "items": [
+      {
+       "p": "Familie Berg bekommt ein Baby, hat aber wenig Geld.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Cuna gratis."
+      },
+      {
+       "p": "Herr Lux arbeitet ab nächster Woche zu Hause.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Escritorio y silla."
+      },
+      {
+       "p": "Frau Kim braucht eine Waschmaschine, kann sie aber nicht selbst anschließen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Con instalación."
+      },
+      {
+       "p": "Tim sucht einen Fernseher.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      },
+      {
+       "p": "Sara wohnt allein und hat nur eine kleine Küche.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Nevera pequeña."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 10",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet einen Arzt oder eine Beratung. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Zahnarztpraxis Dr. Ruhe – Behandlung für Angstpatienten.\n\nb  Ernährungsberatung: gesund abnehmen ohne Diät.\n\nc  Kinderärztin, auch Hausbesuche, Sprechstunde Samstag.\n\nd  Psychologische Beratung bei Stress im Job, online möglich.\n\ne  Physiotherapie bei Rückenschmerzen, auch ohne Rezept.\n\nf  Augenarzt, Termine innerhalb von 48 Stunden.",
+     "items": [
+      {
+       "p": "Herr Krüger hat seit Wochen starke Rückenschmerzen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Fisioterapia."
+      },
+      {
+       "p": "Frau Weiß hat große Angst vor dem Zahnarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Pacientes con miedo."
+      },
+      {
+       "p": "Ali hat viel Stress bei der Arbeit, aber keine Zeit, zu einer Praxis zu fahren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Online."
+      },
+      {
+       "p": "Lena möchte ein paar Kilo verlieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Nutrición."
+      },
+      {
+       "p": "Herr Ott sucht einen Hautarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay dermatólogo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 11",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet ein Geschenk. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Gutscheine für Ballonfahrten – ein Erlebnis über den Wolken!\n\nb  Handgemachter Schmuck aus Silber, auch mit Gravur.\n\nc  Kochbücher aus aller Welt, Geschenkverpackung gratis.\n\nd  Wellness-Tag im Spa: Sauna, Massage, Mittagessen.\n\ne  Spielzeug aus Holz für Kinder bis 6.\n\nf  Konzertkarten für Klassik und Jazz im Stadttheater.",
+     "items": [
+      {
+       "p": "Frau Lang möchte ihrem Mann etwas schenken, das er nie vergisst. Er liebt Abenteuer.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Globo."
+      },
+      {
+       "p": "Herr Peters sucht ein Geschenk für seinen Neffen (3).",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Juguete de madera."
+      },
+      {
+       "p": "Lisa möchte ihrer Mutter einen Ring mit ihrem Namen schenken.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Grabado."
+      },
+      {
+       "p": "Max sucht ein Geschenk für seinen Freund, der gern Computerspiele spielt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      },
+      {
+       "p": "Sara möchte ihrer gestressten Freundin einen Tag Entspannung schenken.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Spa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 12",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Sportangebote. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Fitnessstudio 24/7 – trainieren rund um die Uhr.\n\nb  Tennisverein sucht Spieler/innen, Schnupperstunde kostenlos.\n\nc  Yoga für Schwangere, Do 10 Uhr.\n\nd  Klettern für Familien, Kletterhalle Nord.\n\ne  Seniorengymnastik im Gemeindehaus, Mo 15 Uhr.\n\nf  Fußball für Frauen, Training Mi 19 Uhr.",
+     "items": [
+      {
+       "p": "Frau Hofmann ist im fünften Monat schwanger.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Yoga para embarazadas."
+      },
+      {
+       "p": "Herr Kim arbeitet im Schichtdienst und möchte auch nachts trainieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "24 horas."
+      },
+      {
+       "p": "Familie Weber möchte am Wochenende zusammen etwas Sportliches machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Escalada en familia."
+      },
+      {
+       "p": "Herr Graf (74) möchte sich mehr bewegen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Gimnasia para mayores."
+      },
+      {
+       "p": "Paul möchte reiten lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 13",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet eine Veranstaltung. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Flohmarkt im Stadtpark, Sonntag 8–14 Uhr, Standgebühr 10 €.\n\nb  Lesung: Krimi-Autorin liest aus ihrem neuen Buch, Bibliothek.\n\nc  Open-Air-Kino am See, Freitag ab 21 Uhr.\n\nd  Weinfest auf dem Marktplatz, mit Live-Musik.\n\ne  Info-Abend: Wie finde ich einen Ausbildungsplatz?\n\nf  Kinderfest mit Zauberer und Kinderschminken, Samstag.",
+     "items": [
+      {
+       "p": "Frau Kurz möchte alte Kinderkleidung verkaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Mercadillo."
+      },
+      {
+       "p": "Tom liest gern spannende Bücher.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Lectura de novela negra."
+      },
+      {
+       "p": "Herr und Frau Lux möchten im Sommer einen Film unter freiem Himmel sehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Cine al aire libre."
+      },
+      {
+       "p": "Ein Vater sucht etwas für den Geburtstag seiner Tochter (6) am Samstag.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Fiesta infantil."
+      },
+      {
+       "p": "Frau Berger möchte ein Fußballspiel sehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 14",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet ein Fahrzeug. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  E-Bike, gebraucht, Akku neu, 900 €.\n\nb  Kinderfahrrad 20 Zoll, blau, 60 €.\n\nc  Auto, Kleinwagen, 8 Jahre alt, wenig Kilometer.\n\nd  Wohnmobil zu vermieten, 4 Schlafplätze.\n\ne  Motorroller 50 ccm, für Führerschein ab 16.\n\nf  Lastenrad für Familien, mit Platz für 2 Kinder.",
+     "items": [
+      {
+       "p": "Herr Graf möchte mit seiner Familie zwei Wochen durch Italien fahren und flexibel schlafen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Autocaravana."
+      },
+      {
+       "p": "Lena (16) möchte schneller zur Schule kommen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Scooter 50 cc."
+      },
+      {
+       "p": "Frau Roth fährt mit ihren Kindern jeden Tag zum Kindergarten und will kein Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Bici de carga."
+      },
+      {
+       "p": "Herr Lux (65) fährt gern Fahrrad, aber die Berge sind ihm zu anstrengend.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Bici eléctrica."
+      },
+      {
+       "p": "Tim sucht ein Boot.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay barcos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 15",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Hilfe beim Lernen. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Bewerbungstraining: Lebenslauf und Vorstellungsgespräch.\n\nb  Lernhilfe für Prüfungen: Abitur Mathe und Deutsch.\n\nc  Computerkurs für Senioren: Internet und E-Mail.\n\nd  Führerschein-Theorie mit App und Lehrer.\n\ne  Lesen und Schreiben lernen für Erwachsene – diskret und in kleinen Gruppen.\n\nf  Gitarrenunterricht zu Hause.",
+     "items": [
+      {
+       "p": "Herr Peters (68) möchte mit seinen Enkeln E-Mails schreiben.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Curso para mayores."
+      },
+      {
+       "p": "Anna hat bald ein Vorstellungsgespräch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Entrenamiento de candidaturas."
+      },
+      {
+       "p": "Frau Bauer kann nicht gut lesen und schämt sich dafür.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Discreto, grupos pequeños."
+      },
+      {
+       "p": "Jonas macht nächstes Jahr Abitur.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Preparación de examen."
+      },
+      {
+       "p": "Herr Kim möchte Kochen lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 16",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Tiere. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Katzenbabys suchen ein liebes Zuhause, ab Juni.\n\nb  Hundeschule: Kurse für Welpen und junge Hunde.\n\nc  Tierpension: Ihr Haustier bei uns, wenn Sie verreisen.\n\nd  Tierarzt mit Notdienst am Wochenende.\n\ne  Aquarium mit Fischen abzugeben, 120 Liter.\n\nf  Reitstall sucht Helfer für die Pferde am Wochenende.",
+     "items": [
+      {
+       "p": "Familie Lang fährt in den Urlaub und weiß nicht, wohin mit dem Hund.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Residencia."
+      },
+      {
+       "p": "Herr Ott hat einen jungen Hund, der nicht hört.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Escuela canina."
+      },
+      {
+       "p": "Mia (14) liebt Pferde, hat aber kein eigenes.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Ayudante en el establo."
+      },
+      {
+       "p": "Am Sonntag ist die Katze von Frau Kim plötzlich krank.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Urgencias de fin de semana."
+      },
+      {
+       "p": "Paul möchte einen Vogel kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 17",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Musik. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Klavierunterricht für Erwachsene, auch für Wiedereinsteiger.\n\nb  Band sucht Sänger/in für Rock und Pop.\n\nc  Konzert: Kinderlieder zum Mitsingen, Sonntag 11 Uhr.\n\nd  Gebrauchte Gitarren und Verstärker, günstig.\n\ne  Tanzkurs Salsa, auch ohne Partner.\n\nf  Orchester für Jugendliche sucht Geigen und Celli.",
+     "items": [
+      {
+       "p": "Herr Brandt hat als Kind Klavier gespielt und möchte wieder anfangen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Reentrada."
+      },
+      {
+       "p": "Lisa (15) spielt Cello und möchte mit anderen zusammen musizieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Orquesta juvenil."
+      },
+      {
+       "p": "Frau Klein möchte mit ihrer Tochter (4) am Wochenende etwas unternehmen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Canciones infantiles."
+      },
+      {
+       "p": "Tim singt gern laut und möchte auf der Bühne stehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Banda busca cantante."
+      },
+      {
+       "p": "Herr Graf sucht Noten für Flöte.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 18",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Kleidung. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Second-Hand-Laden: Markenkleidung für wenig Geld.\n\nb  Maßschneiderei: Anzüge und Kleider nach Maß.\n\nc  Brautmoden: Hochzeitskleider zum Kaufen und Leihen.\n\nd  Arbeitskleidung: Sicherheitsschuhe, Helme, Jacken.\n\ne  Kinderkleidung im Tausch: Bringen Sie, was zu klein ist.\n\nf  Sportbekleidung für große Größen.",
+     "items": [
+      {
+       "p": "Frau Ott heiratet im Mai und möchte nicht viel Geld für das Kleid ausgeben.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "También alquiler."
+      },
+      {
+       "p": "Herr Kim beginnt auf einer Baustelle und braucht feste Schuhe.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Ropa de trabajo."
+      },
+      {
+       "p": "Familie Bauer hat viele Kindersachen, die nicht mehr passen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Intercambio."
+      },
+      {
+       "p": "Herr Peters ist sehr groß und findet keine Laufhose.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Tallas grandes."
+      },
+      {
+       "p": "Frau Lux sucht eine Uhr.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 19",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet Ausflüge. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Schifffahrt auf dem Rhein mit Weinprobe.\n\nb  Höhlenführung, Dauer 1 Stunde, warme Kleidung empfohlen.\n\nc  Kletterpark im Wald, ab 8 Jahren.\n\nd  Schlossbesichtigung mit Führung auf Englisch.\n\ne  Planetarium: Sternenshow für Kinder und Erwachsene.\n\nf  Bauernhof-Café mit Hofladen und Spielplatz.",
+     "items": [
+      {
+       "p": "Freunde aus den USA besuchen Herrn Lang. Sie sprechen kein Deutsch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Visita en inglés."
+      },
+      {
+       "p": "Max (10) ist sportlich und mag Abenteuer.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Parque de cuerdas."
+      },
+      {
+       "p": "Frau Weiß interessiert sich für Sterne.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 4,
+       "exp": "Planetario."
+      },
+      {
+       "p": "Familie Roth möchte Kuchen essen, während die Kinder spielen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 5,
+       "exp": "Café con parque."
+      },
+      {
+       "p": "Herr Graf möchte ein Fußballmuseum besuchen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t4-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 20",
+   "minutos": 8,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sechs Personen suchen im Internet einen Service. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung. Markieren Sie dann ein X.",
+     "texto": "a  Schlüsseldienst – 24 Stunden, auch an Feiertagen.\n\nb  Umzugsfirma mit Möbelaufbau und Verpackung.\n\nc  Übersetzungen: Zeugnisse und Urkunden, beglaubigt.\n\nd  Fahrradreparatur: Abholung und Lieferung.\n\ne  Computerhilfe: Wir kommen zu Ihnen nach Hause.\n\nf  Reinigung: Teppiche und Vorhänge.",
+     "items": [
+      {
+       "p": "Herr Ali braucht sein Abschlusszeugnis auf Deutsch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 2,
+       "exp": "Traducción jurada."
+      },
+      {
+       "p": "Frau Klein ist um Mitternacht vor ihrer Tür und hat keinen Schlüssel.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 0,
+       "exp": "Cerrajero 24 h."
+      },
+      {
+       "p": "Herr Peters hat einen Platten, aber keine Zeit, das Rad wegzubringen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 3,
+       "exp": "Recogida y entrega."
+      },
+      {
+       "p": "Familie Kim zieht um und möchte nichts selbst einpacken.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 1,
+       "exp": "Mudanza con embalaje."
+      },
+      {
+       "p": "Frau Bauer sucht einen Friseur, der nach Hause kommt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "X"
+       ],
+       "c": 6,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
