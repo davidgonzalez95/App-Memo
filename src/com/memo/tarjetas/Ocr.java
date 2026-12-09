@@ -20,7 +20,7 @@ import java.io.File;
  * libs/mlkit y el modelo en assets/mlkit-google-ocr-models.
  */
 final class Ocr {
-    static final int LADO_MAX = 2400;   // más grande no lee mejor y gasta mucha memoria
+    static final int LADO_MAX = 3200;   // las listas a dos columnas necesitan resolución; más gasta mucha memoria
     private static TextRecognizer lector;
 
     /** Texto de una imagen, por bloques (párrafos) y líneas. Llamar fuera del hilo principal. */

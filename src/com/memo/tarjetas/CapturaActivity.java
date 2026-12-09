@@ -357,6 +357,89 @@ public class CapturaActivity extends Activity {
         return !w.matches(".*(.)\\1\\1.*");   // tres letras iguales seguidas: basura del escaneo
     }
 
+    /** Palabras que no se ofrecen nunca: artículos, pronombres, preposiciones y lo que acompaña a las listas de vocabulario. */
+    static final Set<String> VACIAS = new HashSet<>(java.util.Arrays.asList((
+            "der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner keines "
+            + "ich du er sie es wir ihr mich dich sich uns euch mir dir ihm ihn ihnen ihrem ihren ihrer ihres "
+            + "mein meine meinen meinem meiner dein deine sein seine seinen seinem seiner unser unsere euer eure "
+            + "dieser diese dieses diesen diesem jener jene welche welcher welches "
+            + "in an auf aus bei mit nach von vor zu zum zur im am ins ans vom beim durch für gegen ohne über unter "
+            + "und oder aber denn dass wenn als ob auch noch schon nur sehr nicht ja nein doch "
+            + "ist sind war bin bist hat haben hatte wird werden "
+            + "singular plural sg pl akk dat gen nom akkusativ dativ genitiv nominativ perfekt präteritum infinitiv").split(" ")));
+
+    /** Las palabras que se conocen (listas oficiales + sus mazos) para corregir lo que la foto lee mal. */
+    static class Diccionario {
+        final Map<Integer, List<String>> porLargo = new HashMap<>();
+        final Map<String, Integer> trigramas = new HashMap<>();
+
+        Diccionario(Set<String> tengo) {
+            Set<String> todas = new HashSet<>(Prueba.NIVEL.keySet());
+            for (String t : tengo) if (t.matches("[a-zäöüß]+")) todas.add(t);
+            for (String t : todas) {
+                if (t.length() < 4) continue;
+                List<String> l = porLargo.get(t.length());
+                if (l == null) porLargo.put(t.length(), l = new ArrayList<>());
+                l.add(t);
+                String x = "^" + t + "$";
+                for (int i = 0; i + 3 <= x.length(); i++) {
+                    String g = x.substring(i, i + 3);
+                    Integer n = trigramas.get(g);
+                    trigramas.put(g, n == null ? 1 : n + 1);
+                }
+            }
+        }
+
+        /** La palabra conocida más parecida si hay una sola clara: 1 letra de diferencia (6–7 letras) o 2 (8 o más). */
+        String cercana(String w) {
+            if (w.length() < 6 || !w.matches("[a-zäöüß]+")) return null;   // con 5 letras acierta poco (Retta → rette)
+            int max = w.length() >= 8 ? 2 : 1;
+            String mejor = null;
+            int dm = max + 1;
+            boolean empate = false;
+            for (int largo = w.length() - max; largo <= w.length() + max; largo++) {
+                List<String> l = porLargo.get(largo);
+                if (l == null) continue;
+                for (String c : l) {
+                    int d = distancia(w, c, dm + 1);   // tope dm+1: así d == dm es un empate de verdad
+                    if (d < dm) { dm = d; mejor = c; empate = false; }
+                    else if (d == dm && mejor != null && !c.equals(mejor)) empate = true;
+                }
+            }
+            return mejor != null && dm <= max && !empate ? mejor : null;
+        }
+
+        /** ¿Todas sus combinaciones de tres letras existen en alemán? Las palabras cortadas o mal leídas suelen tener alguna imposible. */
+        boolean pareceAleman(String w) {
+            if (!pareceDe(w)) return false;
+            String x = "^" + w + "$";
+            for (int i = 0; i + 3 <= x.length(); i++) {
+                Integer n = trigramas.get(x.substring(i, i + 3));
+                if (n == null) return false;
+            }
+            return true;
+        }
+
+        /** Distancia de edición (Levenshtein) que se rinde en cuanto pasa de «tope». */
+        static int distancia(String a, String b, int tope) {
+            if (Math.abs(a.length() - b.length()) >= tope) return tope;
+            int[] p = new int[b.length() + 1], q = new int[b.length() + 1];
+            for (int j = 0; j <= b.length(); j++) p[j] = j;
+            for (int i = 1; i <= a.length(); i++) {
+                q[0] = i;
+                int minFila = q[0];
+                for (int j = 1; j <= b.length(); j++) {
+                    int c = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                    q[j] = Math.min(Math.min(q[j - 1] + 1, p[j] + 1), p[j - 1] + c);
+                    minFila = Math.min(minFila, q[j]);
+                }
+                if (minFila >= tope) return tope;
+                int[] t = p; p = q; q = t;
+            }
+            return Math.min(p[b.length()], tope);
+        }
+    }
+
     /** {palabra tal cual, forma base, nivel o "?"} de lo que no está en ningún mazo, por nivel. */
     static List<String[]> palabrasNuevas(Col col, String texto) {
         Set<String> tengo = new HashSet<>();
@@ -368,13 +451,26 @@ public class CapturaActivity extends Activity {
             }
         } catch (Exception e) { /* sin colección */ }
         Map<String, String[]> vistas = new HashMap<>();
+        Diccionario dic = new Diccionario(tengo);
+        // «an|strengen», «(sich) an|strengen»: la raya de los verbos separables de las listas de vocabulario.
+        texto = texto.replaceAll("(\\p{L})\\s?[|¦]\\s?(\\p{L})", "$1$2");
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}ß]+(?:-[\\p{L}ß]+)*").matcher(texto);
         while (m.find()) {
             String w = m.group();
             if (w.length() < 3 || w.equals(w.toUpperCase(Locale.GERMAN)) && w.length() < 5) continue;   // siglas
             String bajo = w.toLowerCase(Locale.GERMAN);
+            if (VACIAS.contains(bajo) || Texto.FUNC.contains(bajo)) continue;   // der, die, sich, mit…: no son vocabulario
             String lema = Prueba.esOficial(bajo) ? bajo : Prueba.LEMA.containsKey(bajo) ? Prueba.LEMA.get(bajo) : base(bajo);
-            if (vistas.containsKey(lema) || tengo.contains(lema) || tengo.contains(bajo)) continue;
+            if (!Prueba.NIVEL.containsKey(lema) && !Prueba.NIVEL.containsKey(bajo) && !tengo.contains(lema) && !tengo.contains(bajo)) {
+                // No es una palabra conocida: puede ser una mal leída (Bewequag → Bewegung, anjstrengen → anstrengen).
+                String c = dic.cercana(bajo);
+                if (c != null) {
+                    bajo = c;
+                    w = c;
+                    lema = Prueba.esOficial(c) ? c : Prueba.LEMA.containsKey(c) ? Prueba.LEMA.get(c) : base(c);
+                } else if (bajo.length() <= 5 || !dic.pareceAleman(bajo)) continue;   // Lernuuortschaanitel, Schac, Retta…: basura o cortada
+            }
+            if (VACIAS.contains(lema) || vistas.containsKey(lema) || tengo.contains(lema) || tengo.contains(bajo)) continue;
             String[] nv = Prueba.NIVEL.get(lema);
             if (nv == null) nv = Prueba.NIVEL.get(bajo);
             String nivel = nv == null ? "?" : nv[1].startsWith("g") ? nv[0] : ORDEN[Math.max(3, java.util.Arrays.asList(ORDEN).indexOf(nv[0]))];
