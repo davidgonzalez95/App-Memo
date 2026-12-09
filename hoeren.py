@@ -1,6 +1,6 @@
 """Graba los Hören de res/raw/examenes.json con voces alemanas de Piper (neuronales, sin la voz del móvil).
 
-Uso: python3 hoeren.py <carpeta_voces> <carpeta_salida>
+Uso: python3 hoeren.py <carpeta_voces> <carpeta_salida> [--nuevos]
 Voces Piper (huggingface rhasspy/piper-voices, de_DE): thorsten-high,
 kerstin-medium, eva_k-x-low, pavoque-low y karlsson-low (desde B1). Todas comprobadas con Whisper.
 Sale un res/raw/hoeren_<id>.ogg por audio (ids con '-' -> '_'), mono, Vorbis.
@@ -14,6 +14,8 @@ from piper import PiperVoice
 from piper.config import SynthesisConfig
 
 VOCES, SALIDA = sys.argv[1], sys.argv[2]
+# --nuevos: solo los audios que aún no están en res/raw, y en Opus (más pequeño; Android 10+ lo reproduce en .ogg).
+SOLO_NUEVOS = "--nuevos" in sys.argv
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 # Voz = (modelo, hablante, noise_scale). Solo voces que se entienden bien: medidas con Whisper sobre
 # frases de A1/A2 (WER 5-8 %). mls-medium se descartó en la 2.2: con piper 1.8 balbucea (no dice el texto).
@@ -88,7 +90,9 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
     for k, (a, nivel) in enumerate(lista):
         aid = a["id"]
-        lento = 1.12 if re.search(r"(^|t)a1", aid) else 1.07 if re.search(r"(^|t)a2", aid) else 1.0
+        if SOLO_NUEVOS and os.path.exists(os.path.join(RAIZ, "res/raw", "hoeren_" + aid.replace("-", "_") + ".ogg")):
+            continue
+        lento = 1.12 if nivel == "A1" else 1.07 if nivel == "A2" else 1.0
         # voces de este audio: cada hablante distinto, rotando entre audios
         quien = []
         for s, _ in a["lineas"]:
@@ -96,7 +100,7 @@ def main():
         # cada hablante con una voz distinta, elegida al azar (fijo por id)
         import random
         rnd = random.Random(aid)
-        hs, ms = (HOMBRES[:] if re.search(r"(^|t)a[12]", aid) else HOMBRES_B1[:]), MUJERES[:]
+        hs, ms = (HOMBRES[:] if nivel in ("A1", "A2") else HOMBRES_B1[:]), MUJERES[:]
         rnd.shuffle(hs)  # mujeres: siempre kerstin primero, eva solo si hace falta otra
         asig = {}
         for s in quien:
@@ -123,7 +127,7 @@ def main():
         with wave.open(wav, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-c:a", "libvorbis", "-q:a", "3", ogg], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", *(["-c:a", "libopus", "-b:a", "20k", "-application", "voip"] if SOLO_NUEVOS else ["-c:a", "libvorbis", "-q:a", "3"]), ogg], check=True)
         os.remove(wav)
         open(ogg + ".md5", "w").write(huella)
         print(nombre, asig, "%.0fs" % (len(x) / SR), flush=True)
