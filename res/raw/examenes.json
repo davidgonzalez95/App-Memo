@@ -219371,6 +219371,2906 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 1",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Spanisch-Intensivkurs in Valencia: 2 Wochen, Unterkunft in Gastfamilie, Ausflüge am Wochenende.\n\nb  Italienisch für Fortgeschrittene: Literatur und Film, jeden Donnerstagabend, VHS Mitte.\n\nc  Englisch für den Beruf: E-Mails, Präsentationen, Verhandlungen. Kleingruppe, Samstag vormittags.\n\nd  Französisch online: flexible Zeiten, Videounterricht mit Muttersprachlern.\n\ne  Deutsch als Fremdsprache B1: Prüfungsvorbereitung mit Probeprüfung, Mo–Fr 9–12 Uhr.\n\nf  Sprachcafé: Jeden Freitag treffen sich Menschen aus aller Welt zum Plaudern. Eintritt frei.\n\ng  Russisch für Anfänger: Kyrillische Schrift in 4 Wochen lernen.\n\nh  Chinesisch für Kinder (8–12 Jahre): spielerisch und mit Kalligrafie.\n\ni  Übersetzungsbüro: Zeugnisse und Urkunden, beglaubigt, schnell.\n\nj  Gebärdensprache: Grundkurs für Eltern gehörloser Kinder, 10 Abende.",
+     "items": [
+      {
+       "p": "Ihre Kollegin muss bald Präsentationen auf Englisch halten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Inglés profesional."
+      },
+      {
+       "p": "Ihr Freund möchte Spanisch lernen und dabei Land und Leute kennenlernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Curso en Valencia con familia."
+      },
+      {
+       "p": "Ihre Nachbarin ist Schichtarbeiterin und kann nie zu festen Zeiten lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Online flexible."
+      },
+      {
+       "p": "Ihr Schwager braucht seine Geburtsurkunde auf Deutsch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Traducción jurada."
+      },
+      {
+       "p": "Sie möchten Leute aus anderen Ländern kennenlernen, ohne einen Kurs zu machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Sprachcafé."
+      },
+      {
+       "p": "Eine Bekannte möchte Japanisch lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay japonés."
+      },
+      {
+       "p": "Ein Kollege hat in drei Wochen die B1-Prüfung und hat vormittags Zeit.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Preparación B1 por la mañana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 2",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Hotel Seeblick: Wellness-Wochenende für zwei, Sauna und Massage inklusive.\n\nb  Jugendherberge am Hafen: Mehrbettzimmer ab 25 €, Gemeinschaftsküche.\n\nc  Ferienwohnung im Bayerischen Wald: 4 Personen, Hunde willkommen.\n\nd  Camping am Fluss: Stellplätze für Zelte und Wohnmobile, Kanuverleih.\n\ne  Business-Hotel am Hauptbahnhof: Tagungsräume, schnelles WLAN, Frühstück ab 6 Uhr.\n\nf  Bauernhofurlaub: Kinder helfen im Stall, Ponyreiten inklusive.\n\ng  Berghütte: nur zu Fuß erreichbar, keine Duschen, einmaliger Ausblick.\n\nh  Schlosshotel: Hochzeiten und Feiern bis 150 Personen.\n\ni  Wohnungstausch-Portal: Tauschen Sie Ihre Wohnung für den Urlaub – kostenlos.\n\nj  Rollstuhlgerechtes Ferienhaus an der Nordsee: barrierefrei, Pflegedienst auf Wunsch.",
+     "items": [
+      {
+       "p": "Ihr Onkel sitzt im Rollstuhl und möchte ans Meer.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Accesible en el mar del Norte."
+      },
+      {
+       "p": "Ihre Eltern feiern goldene Hochzeit mit 100 Gästen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Castillo hasta 150 personas."
+      },
+      {
+       "p": "Sie möchten mit Ihren Kindern Urlaub machen, bei dem sie Tiere erleben.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Granja."
+      },
+      {
+       "p": "Sie fahren mit Ihrem Hund und zwei Freunden in den Urlaub.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Perros bienvenidos."
+      },
+      {
+       "p": "Ein Kollege muss früh zu einem Termin und braucht eine Unterkunft in der Stadt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Hotel de negocios con desayuno temprano."
+      },
+      {
+       "p": "Sie möchten im Urlaub fast nichts bezahlen und haben selbst eine Wohnung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Intercambio de casa."
+      },
+      {
+       "p": "Ihre Schwester sucht ein Hotel mit Kinderbetreuung in Spanien.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 3",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Fahrschule Schneider: Intensivkurs Führerschein in 3 Wochen.\n\nb  Fahrradwerkstatt mobil: Wir kommen zu Ihnen und reparieren vor Ort.\n\nc  Carsharing: Autos stundenweise mieten, über 50 Standorte in der Stadt.\n\nd  Motorradtouren durch die Alpen: geführte Gruppenreisen, 7 Tage.\n\ne  Gebrauchtwagenhändler: Kleinwagen ab 3000 €, mit Garantie.\n\nf  Bahn-Seniorenreisen: Busfahrten und Zugreisen für Menschen ab 60.\n\ng  Lastenrad-Verleih: für Einkäufe und Umzüge, stundenweise.\n\nh  Kfz-Werkstatt: Ölwechsel und Inspektion, auch samstags.\n\ni  Flughafen-Shuttle: Abholung zu Hause, 24 Stunden.\n\nj  E-Scooter-Kurs: sicher fahren lernen für Jugendliche ab 14.",
+     "items": [
+      {
+       "p": "Ihr Nachbar möchte schnell den Führerschein machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Intensivo en 3 semanas."
+      },
+      {
+       "p": "Sie brauchen nur ab und zu ein Auto, möchten aber keins kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Carsharing."
+      },
+      {
+       "p": "Ihr Fahrrad ist kaputt, aber Sie haben keine Zeit, es wegzubringen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Taller móvil."
+      },
+      {
+       "p": "Sie fliegen um 5 Uhr morgens und es fährt noch kein Bus.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Shuttle 24 h."
+      },
+      {
+       "p": "Ihre Eltern (65) möchten eine organisierte Reise machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Viajes para mayores de 60."
+      },
+      {
+       "p": "Sie möchten einen großen Einkauf nach Hause bringen und haben kein Auto.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Bici de carga."
+      },
+      {
+       "p": "Ihre Tochter (17) möchte Segeln lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay vela."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 4",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Kochkurs Thai-Küche: scharf und frisch, Freitagabend, 59 €.\n\nb  Backkurs für Brot ohne Hefe: Sauerteig selbst ansetzen.\n\nc  Kochen für Diabetiker: zuckerarme Rezepte mit Ernährungsberaterin.\n\nd  Vegane Grillparty: Kurs mit anschließendem Essen im Garten.\n\ne  Kinder-Kochclub (8–12 J.): jeden Mittwoch nach der Schule.\n\nf  Weinseminar: 6 Weine probieren und Grundwissen erwerben.\n\ng  Messerschleif-Service: Ihre Küchenmesser wieder scharf.\n\nh  Catering für Firmenfeiern: Buffet ab 30 Personen.\n\ni  Kochen für Männer: Grundlagen für Anfänger, Dienstagabend.\n\nj  Kaffeerösterei: Führung und Verkostung, Sa 11 Uhr.",
+     "items": [
+      {
+       "p": "Ihr Vater hat Diabetes und möchte trotzdem gut essen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Recetas para diabéticos."
+      },
+      {
+       "p": "Ihr Mann kann gar nicht kochen und möchte es lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Cocina para principiantes."
+      },
+      {
+       "p": "Ihre Firma macht eine Weihnachtsfeier mit 60 Personen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Catering."
+      },
+      {
+       "p": "Ein Freund trinkt gern Wein und möchte mehr darüber wissen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Seminario de vinos."
+      },
+      {
+       "p": "Ihr Sohn (10) möchte nachmittags etwas Sinnvolles machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Club de cocina infantil."
+      },
+      {
+       "p": "Sie möchten lernen, wie man Pasta selbst macht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay pasta."
+      },
+      {
+       "p": "Ihre Kollegin liebt asiatisches Essen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Cocina tailandesa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 5",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Umzugsfirma Blitz: Möbeltransport, Ein- und Auspacken, Montage.\n\nb  Entrümpelung: Wir räumen Keller und Dachböden leer.\n\nc  Malerbetrieb: Wände, Decken, Tapeten – sauber und schnell.\n\nd  Schlüsseldienst: Notöffnung rund um die Uhr.\n\ne  Reinigungsfirma: Endreinigung nach dem Auszug.\n\nf  Möbel-Montage: Wir bauen Ihre neuen Möbel auf.\n\ng  Hausmeisterservice: Winterdienst und Gartenpflege.\n\nh  Mietrecht-Beratung: Mieterverein, für Mitglieder kostenlos.\n\ni  Kistenverleih: Umzugskartons zum Leihen, Lieferung inklusive.\n\nj  Elektriker: Lampen anschließen, Steckdosen, Notdienst.",
+     "items": [
+      {
+       "p": "Sie ziehen aus und die Wohnung muss sauber übergeben werden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Limpieza final."
+      },
+      {
+       "p": "Sie haben sich ein Regal gekauft, schaffen den Aufbau aber nicht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Montaje de muebles."
+      },
+      {
+       "p": "Ihr Vermieter will die Miete stark erhöhen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Asesoría de alquiler."
+      },
+      {
+       "p": "Sie brauchen Kartons für den Umzug.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Alquiler de cajas."
+      },
+      {
+       "p": "Im Keller Ihrer verstorbenen Tante steht viel altes Zeug.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Vaciado."
+      },
+      {
+       "p": "In Ihrer neuen Wohnung müssen drei Lampen angeschlossen werden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Electricista."
+      },
+      {
+       "p": "Sie suchen eine neue Wohnung in der Innenstadt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay inmobiliaria."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 6",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Laufgruppe für Anfänger: 0 auf 5 km in 10 Wochen, Treffpunkt Stadtpark.\n\nb  Schwimmkurs für Erwachsene: Angst vor Wasser überwinden.\n\nc  Klettern für Familien: Eltern und Kinder ab 6.\n\nd  Rückenschule: Übungen gegen Rückenschmerzen, Krankenkasse zahlt.\n\ne  Tanzkurs Tango: auch für Singles, Partner werden zugeteilt.\n\nf  Fitnessstudio nur für Frauen: Kinderbetreuung vor Ort.\n\ng  Wassergymnastik für Senioren: Di und Do 10 Uhr.\n\nh  Tischtennisverein: offenes Training, Schläger werden gestellt.\n\ni  Selbstverteidigung für Jugendliche: 6 Termine.\n\nj  Golf-Schnupperkurs: zwei Stunden auf dem Platz, 20 €.",
+     "items": [
+      {
+       "p": "Ihre Mutter (72) möchte sich im Wasser bewegen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Gimnasia acuática."
+      },
+      {
+       "p": "Ein Kollege hat seit Monaten Rückenschmerzen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Escuela de espalda."
+      },
+      {
+       "p": "Ihre Freundin hat ein Baby und möchte trotzdem trainieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Guardería en el gimnasio."
+      },
+      {
+       "p": "Sie möchten anfangen zu joggen, haben aber keine Kondition.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Grupo para principiantes."
+      },
+      {
+       "p": "Ihr Freund möchte tanzen lernen, hat aber keine Partnerin.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Tango, se asigna pareja."
+      },
+      {
+       "p": "Ihre Tochter (15) möchte lernen, sich zu verteidigen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Defensa personal."
+      },
+      {
+       "p": "Sie möchten Reiten lernen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay equitación."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 7",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Kunstausstellung „Licht und Schatten“: Fotografie, bis 30.6., Eintritt frei.\n\nb  Theater für Kinder: „Der kleine Drache“, Sonntag 15 Uhr.\n\nc  Jazzkonzert im Park: Samstag ab 19 Uhr, bei Regen in der Stadthalle.\n\nd  Comedy-Abend: drei Künstler, Freitag 20 Uhr, ab 18 Jahren.\n\ne  Stadtführung „Geheimnisse der Altstadt“: Do 18 Uhr.\n\nf  Lesung: Krimi-Autorin liest aus ihrem neuen Roman.\n\ng  Oper „Carmen“: Premiere am 12.5., Restkarten an der Abendkasse.\n\nh  Kinoabend im Freibad: Film auf großer Leinwand, Badesachen mitbringen.\n\ni  Flohmarkt für Kinderkleidung und Spielzeug, Sa 9–13 Uhr.\n\nj  Poetry-Slam: Junge Talente, Mittwoch im Kulturzentrum.",
+     "items": [
+      {
+       "p": "Ihre Eltern möchten am Wochenende Musik draußen hören.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Jazz en el parque."
+      },
+      {
+       "p": "Sie möchten mit Ihrem Neffen (5) am Sonntag etwas unternehmen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Teatro infantil."
+      },
+      {
+       "p": "Ein Freund möchte mehr über die Geschichte Ihrer Stadt erfahren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Visita guiada."
+      },
+      {
+       "p": "Ihre Kollegin liest gern spannende Bücher.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Lectura de novela negra."
+      },
+      {
+       "p": "Sie möchten günstig Spielsachen kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Mercadillo infantil."
+      },
+      {
+       "p": "Sie suchen einen Abend mit klassischer Musik ohne Gesang.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "La ópera tiene canto; no hay concierto clásico."
+      },
+      {
+       "p": "Ihr Sohn (17) schreibt Gedichte und möchte andere junge Autoren hören.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Poetry slam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 8",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Nachhilfe Mathe und Physik: Studenten helfen Schülern, Klasse 5–13.\n\nb  Hausaufgabenbetreuung: Grundschüler, Mo–Fr 13–16 Uhr.\n\nc  Bewerbungstraining für Schulabgänger: kostenlos, Jobcenter.\n\nd  Abendschule: Realschulabschluss für Erwachsene.\n\ne  Studienberatung: Welches Studium passt zu mir? Termine online.\n\nf  Computerkurs für Anfänger: Word, Excel, E-Mail.\n\ng  Lernstudio für Legasthenie: Hilfe bei Lese- und Rechtschreibschwäche.\n\nh  Musikschule: Klavier, Gitarre, Gesang für alle Altersgruppen.\n\ni  Sommercamp Englisch für Jugendliche: 2 Wochen in England.\n\nj  Prüfungsangst-Seminar: Techniken zur Entspannung.",
+     "items": [
+      {
+       "p": "Ihre Tochter (13) hat große Probleme in Mathe.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Clases particulares."
+      },
+      {
+       "p": "Ihr Neffe weiß nach dem Abitur nicht, was er studieren soll.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Orientación universitaria."
+      },
+      {
+       "p": "Ein Bekannter (35) möchte einen Schulabschluss nachholen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Escuela nocturna."
+      },
+      {
+       "p": "Ihr Sohn (9) schreibt viele Wörter falsch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Dislexia."
+      },
+      {
+       "p": "Eine Freundin wird vor Prüfungen immer sehr nervös.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Seminario ansiedad."
+      },
+      {
+       "p": "Ihre Kollegin muss im Büro mit Tabellen arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Excel."
+      },
+      {
+       "p": "Ihr Sohn möchte ein Praktikum in einer Firma finden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay prácticas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 9",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Second-Hand-Mode: Markenkleidung, auch Ankauf.\n\nb  Schneiderei: Änderungen in 24 Stunden.\n\nc  Maßschuhe: handgefertigt, für Problemfüße.\n\nd  Brautmoden: Kleider kaufen oder leihen.\n\ne  Outdoor-Geschäft: Wanderschuhe, Zelte, Regenjacken.\n\nf  Kinderkleidung-Tauschbörse: jeden ersten Samstag im Monat.\n\ng  Umstandsmode: Kleidung für Schwangere.\n\nh  Arbeitskleidung: für Handwerk, Küche und Pflege.\n\ni  Kostümverleih: Karneval und Theater.\n\nj  Online-Shop für große Größen: Damen und Herren.",
+     "items": [
+      {
+       "p": "Ihre Hose ist zu lang und Sie brauchen sie morgen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Arreglos en 24 h."
+      },
+      {
+       "p": "Ihre Freundin ist schwanger und passt nicht mehr in ihre Kleidung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Premamá."
+      },
+      {
+       "p": "Sie gehen auf eine Karnevalsparty.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Disfraces."
+      },
+      {
+       "p": "Ihr Bruder fängt als Koch an.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Ropa de trabajo."
+      },
+      {
+       "p": "Ihre Kinder wachsen schnell und Sie möchten nicht ständig neu kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Intercambio."
+      },
+      {
+       "p": "Sie planen eine Wanderung in Norwegen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Outdoor."
+      },
+      {
+       "p": "Sie suchen ein Geschäft, das Brillen repariert.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay óptica."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 10",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Tierarztpraxis: auch Hausbesuche, Notdienst am Wochenende.\n\nb  Hundeschule: Welpengruppe und Einzeltraining.\n\nc  Tierpension: Katzen und Kleintiere, Urlaubsbetreuung.\n\nd  Tierheim: Hunde und Katzen suchen ein Zuhause.\n\ne  Zoohandlung: Aquarien und Fische, Beratung.\n\nf  Hundefriseur: Waschen, Schneiden, Krallen kürzen.\n\ng  Reitstall: Pferdepflege für Kinder, Ferienprogramm.\n\nh  Imkerkurs: Bienen halten im eigenen Garten.\n\ni  Tierfotografie: Fotos Ihres Haustiers im Studio.\n\nj  Gassi-Service: Wir gehen mit Ihrem Hund spazieren.",
+     "items": [
+      {
+       "p": "Ihre Katze muss während Ihres Urlaubs versorgt werden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Residencia de gatos."
+      },
+      {
+       "p": "Ihr junger Hund zieht ständig an der Leine.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Escuela canina."
+      },
+      {
+       "p": "Sie arbeiten lange und Ihr Hund ist tagsüber allein.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Paseo de perros."
+      },
+      {
+       "p": "Ihre Nichte (10) liebt Pferde.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Establo infantil."
+      },
+      {
+       "p": "Ein Freund möchte Honig selbst produzieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Apicultura."
+      },
+      {
+       "p": "Sie möchten ein Tier adoptieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Refugio."
+      },
+      {
+       "p": "Sie suchen Futter für Ihren Papagei.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay pájaros."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 11",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Bürgerbüro: Pass und Personalausweis, Termine online.\n\nb  Schuldnerberatung: kostenlos und vertraulich.\n\nc  Mieterverein: Beratung bei Problemen mit dem Vermieter.\n\nd  Migrationsberatung: Hilfe bei Anträgen und Behördenbriefen.\n\ne  Familienberatung: bei Streit und Trennung.\n\nf  Verbraucherzentrale: Beratung zu Verträgen und Reklamationen.\n\ng  Rentenberatung: Wann kann ich in Rente gehen?\n\nh  Jobcenter: Hilfe bei Arbeitssuche und Weiterbildung.\n\ni  Steuerhilfe: Lohnsteuerhilfeverein, Jahresbeitrag.\n\nj  Pflegeberatung: Hilfe für Angehörige von Pflegebedürftigen.",
+     "items": [
+      {
+       "p": "Ihr Nachbar hat hohe Schulden und weiß nicht weiter.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Deudas."
+      },
+      {
+       "p": "Ihre Mutter braucht Pflege und Sie wissen nicht, welche Hilfe es gibt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Cuidados."
+      },
+      {
+       "p": "Sie haben einen Handyvertrag, den Sie nicht kündigen können.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Consumidores."
+      },
+      {
+       "p": "Ein Freund aus Syrien versteht einen Brief vom Amt nicht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Migración."
+      },
+      {
+       "p": "Ihr Kollege (63) möchte wissen, wann er aufhören kann zu arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Jubilación."
+      },
+      {
+       "p": "Sie möchten Ihre Steuererklärung nicht allein machen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Ayuda fiscal."
+      },
+      {
+       "p": "Sie möchten heiraten und brauchen einen Termin.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay registro civil."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 12",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Gartencenter: Pflanzen, Erde, Beratung, auch sonntags.\n\nb  Balkongarten-Workshop: Gemüse auf kleinem Raum.\n\nc  Baumpflege: Fällen und Schneiden, auch große Bäume.\n\nd  Teichbau: Wir planen und bauen Ihren Gartenteich.\n\ne  Gemeinschaftsgarten: Beete zu vergeben, Warteliste.\n\nf  Rasenmäher-Reparatur: Abhol- und Bringservice.\n\ng  Blumenladen: Hochzeitsdekoration und Trauerkränze.\n\nh  Kompost-Kurs: Aus Küchenabfällen wird Erde.\n\ni  Zimmerpflanzen-Hotel: Wir gießen Ihre Pflanzen im Urlaub.\n\nj  Landschaftsarchitekt: Gärten planen und gestalten.",
+     "items": [
+      {
+       "p": "Sie wohnen in der Stadt und haben nur einen Balkon, möchten aber Tomaten ernten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Taller de balcón."
+      },
+      {
+       "p": "Ein alter Baum vor Ihrem Haus ist krank.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Poda y tala."
+      },
+      {
+       "p": "Sie verreisen drei Wochen und haben viele Pflanzen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Hotel de plantas."
+      },
+      {
+       "p": "Ihre Schwester heiratet und braucht Blumen für die Feier.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Decoración floral."
+      },
+      {
+       "p": "Sie haben keinen Garten, möchten aber gern gärtnern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Huerto comunitario."
+      },
+      {
+       "p": "Sie möchten weniger Müll produzieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Compost."
+      },
+      {
+       "p": "Sie möchten Ihren Garten mit Steinen pflastern lassen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay pavimentado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 13",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Seniorentreff: Kaffee, Spiele und Ausflüge, Mo–Fr.\n\nb  Essen auf Rädern: warmes Mittagessen nach Hause.\n\nc  Hausnotruf: Hilfe auf Knopfdruck, 24 Stunden.\n\nd  Fahrdienst für Senioren: zum Arzt und zum Einkaufen.\n\ne  Seniorenstudium: Vorlesungen an der Uni für Menschen ab 60.\n\nf  Tablet-Kurs für Senioren: Videotelefonie mit den Enkeln.\n\ng  Betreutes Wohnen: Apartments mit Service.\n\nh  Gedächtnistraining: spielerisch fit im Kopf.\n\ni  Seniorenreisen: Busreisen mit Begleitung.\n\nj  Tanztee: jeden Sonntag 15 Uhr im Gemeindehaus.",
+     "items": [
+      {
+       "p": "Ihr Großvater kann nicht mehr kochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Comida a domicilio."
+      },
+      {
+       "p": "Ihre Großmutter lebt allein und Sie haben Angst, dass sie stürzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Teleasistencia."
+      },
+      {
+       "p": "Ihr Opa möchte mit Ihnen per Video sprechen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Curso de tablet."
+      },
+      {
+       "p": "Ihre Tante (68) möchte Geschichte studieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Universidad de mayores."
+      },
+      {
+       "p": "Ihre Mutter möchte am Wochenende tanzen gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Baile del té."
+      },
+      {
+       "p": "Ihr Vater kann nicht mehr Auto fahren, muss aber regelmäßig zum Arzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Transporte."
+      },
+      {
+       "p": "Ihre Oma sucht einen Platz im Pflegeheim.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "Vivienda asistida no es residencia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 14",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Hochzeitsplanerin: Organisation von A bis Z.\n\nb  Fotograf: Hochzeiten, Familien, Bewerbungsfotos.\n\nc  DJ für Feiern: Musik aus allen Jahrzehnten.\n\nd  Partyservice: Buffets und Getränke für jede Feier.\n\ne  Kinderschminken und Zauberer für Kindergeburtstage.\n\nf  Zeltverleih: Partyzelte, Tische und Bänke.\n\ng  Konditorei: Hochzeitstorten auf Bestellung.\n\nh  Limousinen-Service: mit Chauffeur.\n\ni  Saalvermietung: Räume für bis zu 80 Personen.\n\nj  Druckerei: Einladungskarten und Fotobücher.",
+     "items": [
+      {
+       "p": "Ihr Sohn wird sechs und Sie möchten eine besondere Party.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Mago y maquillaje."
+      },
+      {
+       "p": "Sie brauchen neue Fotos für Ihre Bewerbung.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Fotos de candidatura."
+      },
+      {
+       "p": "Sie feiern im Garten und brauchen Schutz vor Regen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Carpas."
+      },
+      {
+       "p": "Sie möchten zur Hochzeit eine große Torte.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Pastelería."
+      },
+      {
+       "p": "Sie haben keine Zeit, die ganze Hochzeit selbst zu organisieren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Wedding planner."
+      },
+      {
+       "p": "Sie möchten Einladungen drucken lassen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Imprenta."
+      },
+      {
+       "p": "Sie suchen eine Band, die live spielt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "El DJ no es banda en vivo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 15",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Augenoptiker: Sehtest kostenlos, Brillen in einer Stunde.\n\nb  Hörgeräte-Akustiker: Hörtest und Beratung.\n\nc  Zahnarzt: Angstpatienten willkommen, Behandlung im Schlaf.\n\nd  Physiotherapie: Massage und Krankengymnastik.\n\ne  Hautarzt: Hautkrebs-Vorsorge, Termine online.\n\nf  Psychotherapie: Gesprächstherapie, kurze Wartezeit.\n\ng  Apotheke: Lieferservice für Medikamente.\n\nh  Heilpraktikerin: Naturheilkunde und Akupunktur.\n\ni  Ernährungsberatung: gesund abnehmen.\n\nj  Orthopädische Schuhe: nach Maß, auf Rezept.",
+     "items": [
+      {
+       "p": "Ihr Großvater versteht beim Telefonieren schlecht.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Audífonos."
+      },
+      {
+       "p": "Sie haben große Angst vor dem Zahnarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Pacientes con miedo."
+      },
+      {
+       "p": "Eine Freundin möchte zehn Kilo abnehmen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Nutrición."
+      },
+      {
+       "p": "Ihr Kollege fühlt sich seit Monaten traurig und erschöpft.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Psicoterapia."
+      },
+      {
+       "p": "Sie sind krank und können Ihre Medikamente nicht abholen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Farmacia a domicilio."
+      },
+      {
+       "p": "Sie sehen schlecht und brauchen schnell eine Brille.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Óptica en una hora."
+      },
+      {
+       "p": "Ihr Kind braucht einen Kinderarzt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay pediatra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 16",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Möbelhaus: Sofas und Betten, Lieferung kostenlos.\n\nb  Antiquitäten: alte Möbel restauriert.\n\nc  Küchenstudio: Planung und Einbau.\n\nd  Second-Hand-Möbel: günstig, nur Abholung.\n\ne  Matratzen-Test: 30 Nächte probeschlafen.\n\nf  Polsterei: alte Sessel neu beziehen.\n\ng  Schreinerei: Möbel nach Maß aus Holz.\n\nh  Lampengeschäft: Designerleuchten.\n\ni  Büromöbel: ergonomische Stühle.\n\nj  Babymöbel-Verleih: Kinderbett und Wickeltisch mieten.",
+     "items": [
+      {
+       "p": "Sie schlafen schlecht und brauchen eine neue Matratze.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Prueba de 30 noches."
+      },
+      {
+       "p": "Ihr Lieblingssessel ist alt und der Stoff kaputt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Tapicería."
+      },
+      {
+       "p": "Ihre Wohnung hat eine Ecke, in die kein normales Regal passt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Carpintería a medida."
+      },
+      {
+       "p": "Sie arbeiten im Homeoffice und haben Rückenschmerzen vom Sitzen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Silla ergonómica."
+      },
+      {
+       "p": "Ihre Enkelin besucht Sie mit ihrem Baby für zwei Wochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Alquiler muebles bebé."
+      },
+      {
+       "p": "Sie haben wenig Geld und ein Auto zum Transport.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Segunda mano con recogida."
+      },
+      {
+       "p": "Sie möchten Teppiche reinigen lassen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 17",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Reisebüro: Last-Minute-Angebote ans Mittelmeer.\n\nb  Sprachreisen für Erwachsene: Englisch in Irland.\n\nc  Radreisen: Gepäcktransport von Hotel zu Hotel.\n\nd  Kreuzfahrten: Fjorde in Norwegen.\n\ne  Städtereisen mit dem Bus: Wien, Prag, Budapest.\n\nf  Abenteuerreisen: Trekking in Nepal.\n\ng  Ferienhaus-Vermittlung: Toskana und Provence.\n\nh  Reiseversicherung: Rücktritt und Krankheit.\n\ni  Visa-Service: Wir besorgen Ihr Visum.\n\nj  Wanderreisen mit Esel: für Familien mit Kindern.",
+     "items": [
+      {
+       "p": "Sie möchten spontan nächste Woche ans Meer fliegen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Last minute."
+      },
+      {
+       "p": "Ihre Eltern möchten mehrere Städte sehen, aber nicht selbst fahren.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Bus."
+      },
+      {
+       "p": "Sie möchten Ihre Englischkenntnisse im Urlaub verbessern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Irlanda."
+      },
+      {
+       "p": "Sie haben Angst, dass Sie krank werden und die Reise absagen müssen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Seguro de cancelación."
+      },
+      {
+       "p": "Ihre Familie möchte wandern, aber die Kinder werden schnell müde.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Burro lleva peso; atrae a niños."
+      },
+      {
+       "p": "Sie möchten Fahrrad fahren, ohne Gepäck zu tragen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 2,
+       "exp": "Transporte de equipaje."
+      },
+      {
+       "p": "Sie suchen eine Reise ins All.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Handy-Reparatur: Displaytausch in 30 Minuten.\n\nb  Computer-Notdienst: Viren entfernen, Daten retten.\n\nc  Elektronikmarkt: Fernseher und Laptops.\n\nd  Datenrettung: von defekten Festplatten.\n\ne  Smart-Home-Beratung: Licht und Heizung per App.\n\nf  Druckerpatronen: günstig nachfüllen.\n\ng  Website-Erstellung für kleine Firmen.\n\nh  Gaming-Café: Computerspiele stundenweise.\n\ni  Kamera-Verleih: Profi-Kameras fürs Wochenende.\n\nj  Handy-Kurs für Kinder: sicher im Internet.",
+     "items": [
+      {
+       "p": "Das Display Ihres Handys ist gebrochen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Cambio de pantalla."
+      },
+      {
+       "p": "Auf Ihrem Laptop ist ein Virus.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 1,
+       "exp": "Urgencias informáticas."
+      },
+      {
+       "p": "Sie möchten Ihre Heizung von unterwegs steuern.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "Hogar inteligente."
+      },
+      {
+       "p": "Ihr Freund eröffnet ein Café und braucht eine Internetseite.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Web para empresas."
+      },
+      {
+       "p": "Sie fotografieren eine Hochzeit und brauchen eine gute Kamera.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Alquiler de cámaras."
+      },
+      {
+       "p": "Ihre Tochter (10) bekommt ihr erstes Handy.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Curso para niños."
+      },
+      {
+       "p": "Sie suchen jemanden, der Ihr Klavier stimmt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Bäckerei: glutenfreie Brote auf Bestellung.\n\nb  Metzgerei: Fleisch aus der Region, Partyservice.\n\nc  Bioladen: Obst und Gemüse vom Bauern.\n\nd  Feinkost: italienische Spezialitäten.\n\ne  Unverpackt-Laden: Lebensmittel ohne Plastik.\n\nf  Asiatischer Supermarkt: Gewürze und Reis.\n\ng  Wochenmarkt: Di und Fr auf dem Marktplatz.\n\nh  Lieferdienst: Lebensmittel bis vor die Tür.\n\ni  Weinhandlung: Weine aus Deutschland, Verkostung.\n\nj  Kaffeerösterei: frisch gerösteter Kaffee.",
+     "items": [
+      {
+       "p": "Ihre Freundin verträgt kein Gluten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Pan sin gluten."
+      },
+      {
+       "p": "Sie möchten weniger Verpackungsmüll beim Einkauf.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 4,
+       "exp": "A granel."
+      },
+      {
+       "p": "Sie brauchen Zutaten für ein thailändisches Curry.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Supermercado asiático."
+      },
+      {
+       "p": "Sie haben ein Bein gebrochen und können nicht einkaufen gehen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Entrega a domicilio."
+      },
+      {
+       "p": "Sie suchen ein Geschenk für einen Weinliebhaber.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 8,
+       "exp": "Vinoteca."
+      },
+      {
+       "p": "Sie möchten Parmesan und Olivenöl kaufen.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Delicatessen italianos."
+      },
+      {
+       "p": "Sie suchen frischen Fisch.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay pescadería."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t3-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 12,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.",
+     "texto": "a  Coworking-Space: Schreibtische tageweise mieten.\n\nb  Übersetzungsdienst: Englisch, Französisch, Spanisch.\n\nc  Steuerberater: für Selbstständige.\n\nd  Gründungsberatung: Wie mache ich mich selbstständig?\n\ne  Buchhaltungsservice: Rechnungen und Belege.\n\nf  Marketing-Agentur: Werbung in sozialen Medien.\n\ng  Druckerei: Visitenkarten in 24 Stunden.\n\nh  Rechtsanwalt: Arbeitsrecht.\n\ni  Bewerbungsfotos: professionell, in 15 Minuten.\n\nj  Sekretariatsservice: Telefon und Termine für Sie.",
+     "items": [
+      {
+       "p": "Ein Freund möchte ein eigenes Geschäft eröffnen und braucht Rat.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 3,
+       "exp": "Asesoría de creación."
+      },
+      {
+       "p": "Sie arbeiten selbstständig und möchten nicht immer zu Hause arbeiten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 0,
+       "exp": "Coworking."
+      },
+      {
+       "p": "Ihre Kollegin wurde ungerecht gekündigt.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 7,
+       "exp": "Abogado laboral."
+      },
+      {
+       "p": "Sie brauchen schnell neue Visitenkarten.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 6,
+       "exp": "Imprenta 24 h."
+      },
+      {
+       "p": "Ihre Firma soll im Internet bekannter werden.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 5,
+       "exp": "Marketing."
+      },
+      {
+       "p": "Sie verpassen viele Anrufe, weil Sie unterwegs sind.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 9,
+       "exp": "Secretaría."
+      },
+      {
+       "p": "Sie suchen eine Putzkraft für Ihr Büro.",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "0"
+       ],
+       "c": 10,
+       "exp": "No hay."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
