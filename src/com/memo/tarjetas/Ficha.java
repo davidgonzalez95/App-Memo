@@ -9,7 +9,7 @@ public class Ficha {
     public String palabra;
     public String espanol;
     public String tipo;       // Sustantivo, Verbo, Adjetivo… o null
-    public String grupo;      // Sustantivos, Verbos, Adjetivos u Otras (para el filtro)
+    public String grupo;      // Sustantivos, Verbos, Adverbios, Frases… (GRUPOS, para el filtro)
     public String imagen;     // fichero de la carpeta de multimedia, o null
 
     static final Map<Long, Ficha> CACHE = new ConcurrentHashMap<>();
@@ -45,10 +45,35 @@ public class Ficha {
         if (f.palabra == null || f.palabra.isEmpty()) f.palabra = Texto.plano(fs[0]);
         if (f.imagen == null) for (String x : fs) { java.util.regex.Matcher m = IMG.matcher(x); if (m.find()) { f.imagen = m.group(1); break; } }
         String t = f.tipo == null ? "" : f.tipo;
-        f.grupo = t.equals("Sustantivo") ? "Sustantivos" : t.startsWith("Verbo") || t.equals("Phrasal verb") ? "Verbos" : t.equals("Adjetivo") ? "Adjetivos" : "Otras";
+        f.grupo = grupo(t);
         CACHE.put(nid, f);
         return f;
     }
 
     int hash;
+
+    /** Grupos del filtro de Tarjetas, en el orden en que se ofrecen. */
+    public static final String[] GRUPOS = {"Sustantivos", "Verbos", "Phrasal verbs", "Adjetivos", "Adverbios", "Preposiciones",
+            "Conjunciones", "Pronombres", "Determinantes", "Números", "Exclamaciones", "Expresiones", "Frases", "Prefijos y sufijos", "Sin tipo"};
+
+    static String grupo(String t) {
+        if (t.isEmpty()) return "Sin tipo";
+        if (t.equals("Phrasal verb")) return "Phrasal verbs";
+        if (t.startsWith("Verbo")) return "Verbos";
+        switch (t) {
+            case "Sustantivo": return "Sustantivos";
+            case "Adjetivo": return "Adjetivos";
+            case "Adverbio": return "Adverbios";
+            case "Preposición": return "Preposiciones";
+            case "Conjunción": return "Conjunciones";
+            case "Pronombre": return "Pronombres";
+            case "Determinante": return "Determinantes";
+            case "Número": return "Números";
+            case "Exclamación": return "Exclamaciones";
+            case "Expresión": return "Expresiones";
+            case "Frase": return "Frases";
+            case "Prefijo": return "Prefijos y sufijos";
+            default: return "Sin tipo";
+        }
+    }
 }

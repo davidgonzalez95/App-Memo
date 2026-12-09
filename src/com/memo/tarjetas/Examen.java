@@ -40,6 +40,9 @@ public class Examen {
     public static class Modelo {
         public String id, examen, nivel, modulo, titulo;
         public int minutos;
+        /** Práctica de un solo Teil (ejercicios distintos de los exámenes completos). */
+        public boolean practica;
+        public int teil;
         public List<Teil> teile = new ArrayList<>();
         public int numItems() { int n = 0; for (Teil t : teile) n += t.items.size(); return n; }
         public boolean escribir() { for (Teil t : teile) if (t.escribir != null) return true; return false; }
@@ -95,6 +98,8 @@ public class Examen {
                 s.modulo = o.getString("modulo");
                 s.titulo = o.getString("titulo");
                 s.minutos = o.optInt("minutos", 30);
+                s.practica = o.optBoolean("practica", false);
+                s.teil = o.optInt("teil", 0);
                 JSONArray ts = o.getJSONArray("teile");
                 for (int k = 0; k < ts.length(); k++) {
                     JSONObject x = ts.getJSONObject(k);
@@ -175,10 +180,19 @@ public class Examen {
         return null;
     }
 
+    /** Modelos de examen completos (sin las prácticas por Teil). */
     public static List<Modelo> de(String examen, String nivel, String modulo) {
         List<Modelo> r = new ArrayList<>();
         for (Modelo s : modelos)
-            if (s.examen.equals(examen) && s.nivel.equals(nivel) && (modulo == null || s.modulo.equals(modulo))) r.add(s);
+            if (!s.practica && s.examen.equals(examen) && s.nivel.equals(nivel) && (modulo == null || s.modulo.equals(modulo))) r.add(s);
+        return r;
+    }
+
+    /** Prácticas de un Teil (teil 0 = todas las del módulo), en el orden del JSON. */
+    public static List<Modelo> practicas(String examen, String nivel, String modulo, int teil) {
+        List<Modelo> r = new ArrayList<>();
+        for (Modelo s : modelos)
+            if (s.practica && s.examen.equals(examen) && s.nivel.equals(nivel) && s.modulo.equals(modulo) && (teil == 0 || s.teil == teil)) r.add(s);
         return r;
     }
 

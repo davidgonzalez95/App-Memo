@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hoja Tarjeta: PDF o imagen (hoja con flecha hacia arriba). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FF15161A" android:strokeWidth="1.7" android:strokeLineJoin="round"
+        android:pathData="M14,3h-7.5a1.5,1.5 0 0 0 -1.5,1.5v15a1.5,1.5 0 0 0 1.5,1.5h11a1.5,1.5 0 0 0 1.5,-1.5v-11.5z"/>
+    <path android:strokeColor="#FF15161A" android:strokeWidth="1.7" android:strokeLineJoin="round"
+        android:pathData="M14,3v5h5"/>
+    <path android:strokeColor="#FF15161A" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M12,18v-6M9.5,14.5l2.5,-2.5l2.5,2.5"/>
+</vector>

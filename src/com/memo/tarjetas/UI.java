@@ -68,15 +68,15 @@ public class UI {
             ROJO_SUAVE = Color.parseColor("#FCEDED");
         }
         if (azul) {
-            // Azul intenso de la familia del logo con letras blancas: un azul intermedio no da contraste ni con letra oscura ni blanca.
-            BLANCO = Color.parseColor("#234E92"); PAPEL = Color.parseColor("#2C5AA0"); PIEDRA = Color.parseColor("#2F5EA8");
-            LINEA = Color.parseColor("#4D78BD"); BORDE = Color.parseColor("#6E92CC");
-            TINTA = Color.WHITE; GRIS = Color.parseColor("#E3ECFA"); VERDE = Color.parseColor("#8BE8B2");
-            VERDE_SUAVE = Color.parseColor("#2A6A7E"); VERDE_FONDO = Color.parseColor("#2A579C");
-            AZUL = Color.parseColor("#C4E4FF"); AZUL_SUAVE = Color.parseColor("#1C4382");
-            ROJO = Color.parseColor("#FFBDBD"); ROJO_SUAVE = Color.parseColor("#5A3A70");
-            NARANJA = Color.parseColor("#FFD59A"); VERDE_CLARO = Color.parseColor("#B0EFC9");
-            G_NUEVA = Color.parseColor("#C4E4FF");
+            // Azul marino apagado: el azul intenso de antes cansaba y el gris casi blanco no se distinguía del texto.
+            BLANCO = Color.parseColor("#14233F"); PAPEL = Color.parseColor("#1B2D4E"); PIEDRA = Color.parseColor("#20355A");
+            LINEA = Color.parseColor("#2B4068"); BORDE = Color.parseColor("#3B5482");
+            TINTA = Color.parseColor("#F2F5FA"); GRIS = Color.parseColor("#A7B4CB"); VERDE = Color.parseColor("#6FD3A0");
+            VERDE_SUAVE = Color.parseColor("#1D4A44"); VERDE_FONDO = Color.parseColor("#183A3E");
+            AZUL = Color.parseColor("#8DB8FF"); AZUL_SUAVE = Color.parseColor("#26406E");
+            ROJO = Color.parseColor("#FF8A8A"); ROJO_SUAVE = Color.parseColor("#4A2536");
+            NARANJA = Color.parseColor("#FFC27A"); VERDE_CLARO = Color.parseColor("#9FE3BE");
+            G_NUEVA = Color.parseColor("#8DB8FF");
         }
     }
 

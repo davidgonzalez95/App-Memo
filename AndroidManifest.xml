@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.memo.tarjetas" android:versionCode="107" android:versionName="2.6">
+    package="com.memo.tarjetas" android:versionCode="123" android:versionName="4.2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -29,6 +29,40 @@
             </intent-filter>
         </activity>
         <activity android:name=".StudyActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- Tarjetas desde un texto: PDF, Google Lens (Compartir → Memo) o texto pegado. -->
+        <activity android:name=".CapturaActivity" android:exported="true" android:screenOrientation="portrait"
+            android:label="Memo: crear tarjetas" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+        <provider android:name=".Fotos" android:authorities="com.memo.tarjetas.fotos" android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name=".GramaticaActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ExamenActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <!-- Lector de texto ML Kit: lo que Gradle fusionaría desde los manifiestos de sus .aar (libs/mlkit). -->
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+        <!-- Sin MlKitInitProvider: ML Kit se arranca al usar la cámara (Ocr.lee), así un fallo suyo nunca impide abrir la app. -->
+        <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+            android:directBootAware="true" android:exported="false">
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+            <meta-data android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+                android:value="com.google.firebase.components.ComponentRegistrar" />
+        </service>
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" android:exported="false">
+            <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct" />
+        </service>
+        <service android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            android:exported="false" />
+        <activity android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" />
     </application>
 </manifest>

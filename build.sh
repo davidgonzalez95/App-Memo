@@ -4,14 +4,22 @@ cd "$(dirname "$0")"
 AJ=/usr/lib/android-sdk/platforms/android-23/android.jar
 # Recursos del sistema de Android 12 (solo para compilar res/values-v31: arranque sin icono).
 RJ=sdk/recursos-android12.jar
+# OCR en el móvil: ML Kit text-recognition 16.0.1 (el lector de Google, como en Finanzas), con modelo incluido.
+# libs/mlkit lo baja la rama ocr-dependencias (GitHub Actions): jars + .so ARM; el modelo va en assets/.
+ML=libs/mlkit
+CP=$(ls $ML/jars/*.jar | tr '\n' ':')
+# Recursos de las librerías que los usan desde código (sus clases R): libs/mlkit/res/<librería>.
 rm -rf out && mkdir -p out/gen out/classes
-aapt package -f -m -J out/gen -M AndroidManifest.xml -S res -I $RJ -F out/memo.unsigned.apk
-javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $AJ -d out/classes $(find src out/gen -name '*.java')
-dalvik-exchange --dex --output=out/classes.dex out/classes
-(cd out && aapt add memo.unsigned.apk classes.dex >/dev/null)
+aapt package -f -m -J out/gen -M AndroidManifest.xml -S res $(for r in $ML/res/*; do echo -S $r; done) --auto-add-overlay --extra-packages com.google.android.gms.common:com.google.android.gms.base:androidx.core:androidx.coordinatorlayout -A assets -0 binarypb -0 bincfg -0 tflite -0 fb -0 pb -0 conv_model -0 lstm_model -I $RJ -F out/memo.unsigned.apk
+javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $AJ -cp "$CP" -d out/classes $(find src out/gen -name '*.java')
+mkdir -p out/dex
+dalvik-exchange --dex --multi-dex --output=out/dex out/classes $ML/jars/*.jar
+(cd out/dex && aapt add ../memo.unsigned.apk classes*.dex >/dev/null)
+# Biblioteca nativa del lector (solo ARM: los móviles reales).
+APK=$PWD/out/memo.unsigned.apk
+(cd $ML && aapt add "$APK" lib/*/*.so >/dev/null)
 zipalign -f 4 out/memo.unsigned.apk out/memo.aligned.apk
-# Firma: la clave (memo.keystore) y su contraseña NO están en el repo.
-# Pon memo.keystore en esta carpeta y la contraseña en firma.env (KS_PASS=...) o en la variable KS_PASS.
+# La llave (memo.keystore) y su contraseña (firma.env) están en el repo privado.
 [ -f firma.env ] && . ./firma.env
 if [ ! -f memo.keystore ]; then
   echo "Falta memo.keystore. Cópiala aquí: sin ella el APK no se puede instalar encima de la app actual." >&2

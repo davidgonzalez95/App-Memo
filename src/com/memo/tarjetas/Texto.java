@@ -249,6 +249,8 @@ public class Texto {
     public static String tipo(String de, String es) {
         String d = plano(de), e = sinTildes(plano(es).toLowerCase());
         if (d.isEmpty() || d.length() > 160) return null;
+        // Haupt-, bio-, Lieblings-, -los: partes de palabra, no palabras sueltas.
+        if (d.matches("[A-Za-zÄÖÜäöüß]+[-–]") || d.matches("[-–][a-zäöüß]+")) return "Prefijo";
         if (sustantivos(d) != null) return "Sustantivo";
         if (d.matches("(?:" + ART + "\\s+)?[A-ZÄÖÜ]" + W + "*(?:-/" + W + "+)?(?:\\s*\\([^)]*\\))?") && !todoMayus(d) && !busca("[.!?]$", d))
             return "Sustantivo";
@@ -285,7 +287,7 @@ public class Texto {
 
     /** Termino espanol para buscar una foto ("el/la pariente" -> "pariente"); null si no merece foto. */
     public static String esBusqueda(String es, String tipo) {
-        if (tipo == null || tipo.matches("Frase|Pronombre|Conjunción|Preposición|Número")) return null;
+        if (tipo == null || tipo.matches("Frase|Pronombre|Conjunción|Preposición|Número|Prefijo")) return null;
         String e = plano(es);
         e = e.replaceAll("(?i)\\s*\\((?:singular|plural|sing\\.?|pl\\.?|m\\.|f\\.|masculino|femenino|abreviado:[^)]*|=[^)]*|ej\\.[^)]*)\\)", "");
         e = e.replaceAll("(?i)\\b(el|la|los|las)/(el|la|los|las)\\b", "$1");

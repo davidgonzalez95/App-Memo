@@ -48,7 +48,19 @@ public class ExamenActivity extends Activity {
 
     LinearLayout contenido, abajo, pestanas;
     ScrollView scroll;
-    TextView tTitulo, tReloj;
+    TextView tTitulo, tReloj, tPrueba;
+    /** Modo prueba: tocar una palabra (o mantener pulsado y elegir una frase) para traducirla y añadirla a un mazo. */
+    boolean prueba;
+    final Prueba.Voz voz = new Prueba.Voz() {
+        @Override public void di(String de) {
+            if (!ttsListo) { android.widget.Toast.makeText(ExamenActivity.this, "La voz del móvil aún no está lista", android.widget.Toast.LENGTH_SHORT).show(); return; }
+            if (sonando != null) { calla(); pintaSinSaltar(); }
+            tts.setLanguage(Locale.GERMAN);
+            tts.setPitch(1f);
+            tts.setSpeechRate(0.95f);
+            tts.speak(de, TextToSpeech.QUEUE_FLUSH, null, "prueba");
+        }
+    };
     final List<View> secciones = new ArrayList<>();
 
     TextToSpeech tts;
@@ -76,15 +88,39 @@ public class ExamenActivity extends Activity {
         tTitulo.setSingleLine(true);
         tTitulo.setEllipsize(android.text.TextUtils.TruncateAt.END);
         cab.addView(tTitulo, UI.lpPeso(1));
+        prueba = aj.si("exPrueba", false);
+        // Interruptor de verdad, para que se vea si está encendido o no (antes era solo la palabra «Prueba»).
+        final android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setText("Prueba");
+        sw.setTextSize(14);
+        sw.setSwitchPadding(UI.dp(this, 8));
+        sw.setChecked(prueba);
+        sw.setPadding(UI.dp(this, 8), UI.dp(this, 6), UI.dp(this, 10), UI.dp(this, 6));
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean si) {
+                prueba = si;
+                aj.pon("exPrueba", prueba);
+                rotulaPrueba();
+                if (m != null && contenido.getChildCount() > 0) pintaSinSaltar();
+            }
+        });
+        tPrueba = sw;
+        rotulaPrueba();
+        cab.addView(tPrueba);
         tReloj = UI.texto(this, "", 15, UI.GRIS);
         tReloj.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         cab.addView(tReloj);
         raiz.addView(cab);
+        avisoPrueba = UI.texto(this, "Modo prueba: toca una palabra para traducirla y añadirla a tus mazos; mantén pulsado para traducir una frase.", 13, UI.VERDE);
+        avisoPrueba.setBackgroundColor(UI.VERDE_SUAVE);
+        avisoPrueba.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 10));
+        raiz.addView(avisoPrueba, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        rotulaPrueba();
         // Teil 1, Teil 2… para saltar a cada parte.
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         pestanas = UI.fila(this);
-        pestanas.setPadding(UI.dp(this, 16), 0, UI.dp(this, 16), UI.dp(this, 10));
+        pestanas.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 10));   // arriba también: si no, pegado a la franja del modo prueba
         hs.addView(pestanas);
         raiz.addView(hs);
         raiz.addView(UI.linea(this));
@@ -136,6 +172,7 @@ public class ExamenActivity extends Activity {
         }
         entregado = false;
         guardado = false;
+        tPrueba.setVisibility(View.VISIBLE);
         oidas.clear();
         hablantes.clear();
         calla();
@@ -147,6 +184,27 @@ public class ExamenActivity extends Activity {
         reloj.run();
         pinta();
         scroll.scrollTo(0, 0);
+    }
+
+    void rotulaPrueba() {
+        tPrueba.setTextColor(prueba ? UI.VERDE : UI.GRIS);
+        tPrueba.setTypeface(prueba ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        if (tPrueba instanceof android.widget.Switch) {
+            android.widget.Switch sw = (android.widget.Switch) tPrueba;
+            sw.setThumbTintList(android.content.res.ColorStateList.valueOf(prueba ? UI.VERDE : UI.BORDE));
+            sw.setTrackTintList(android.content.res.ColorStateList.valueOf(prueba ? UI.VERDE_CLARO : UI.LINEA));
+        }
+        tPrueba.setContentDescription(prueba ? "Modo prueba activado" : "Modo prueba desactivado");
+        // Franja bajo la cabecera mientras está encendido: qué se puede hacer.
+        if (avisoPrueba != null) avisoPrueba.setVisibility(prueba ? View.VISIBLE : View.GONE);
+    }
+
+    TextView avisoPrueba;
+
+    /** Texto del examen: en modo prueba se puede tocar para traducir. */
+    TextView traducible(TextView t) {
+        if (prueba) Prueba.traducible(this, t, voz);
+        return t;
     }
 
     static String corto(String n) { return n.startsWith("Goethe") ? "Goethe" : n.startsWith("telc") ? "telc" : n; }
@@ -186,7 +244,7 @@ public class ExamenActivity extends Activity {
                 sec.addView(r);
                 UI.margen(r, this, 0, 0, 0, 6);
             }
-            sec.addView(UI.texto(this, t.consigna, 14.5f, UI.GRIS));
+            sec.addView(traducible(UI.texto(this, t.consigna, 14.5f, UI.GRIS)));
             if (t.audio != null) sec.addView(botonAudio(t.audio));
             if (t.bilder != null) sec.addView(rejilla(t.bilder));
             if (t.texto != null) { View c = caja(t.texto); sec.addView(c); UI.margen(c, this, 0, 12, 0, 0); }
@@ -225,6 +283,7 @@ public class ExamenActivity extends Activity {
         if (q.audio != null) sec.addView(botonAudio(q.audio));
         TextView p = UI.texto(this, numero + "   " + q.p, 16, UI.TINTA);
         p.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        traducible(p);
         sec.addView(p);
         UI.margen(p, this, 0, q.audio != null ? 10 : 20, 0, 8);
         if (q.r != null) {
@@ -261,6 +320,9 @@ public class ExamenActivity extends Activity {
                 if (o == q.c) { fondo = UI.VERDE_SUAVE; borde = UI.VERDE; }
                 else if (o == resp[ti][k]) { fondo = UI.ROJO_SUAVE; borde = UI.ROJO; }
             } else if (o == resp[ti][k]) { fondo = UI.AZUL_SUAVE; borde = UI.AZUL; }
+            // La elegida se tiene que ver de un vistazo: relleno azul entero (antes, solo un borde fino).
+            final boolean elegida = !entregado && o == resp[ti][k];
+            final boolean tuya = entregado && o == resp[ti][k];
             View.OnClickListener al = entregado ? null : new View.OnClickListener() {
                 @Override public void onClick(View v) { resp[ti][k] = op; pintaSinSaltar(); }
             };
@@ -278,8 +340,10 @@ public class ExamenActivity extends Activity {
                 LinearLayout f = UI.columna(this);
                 f.setGravity(Gravity.CENTER);
                 f.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 8));
-                f.setBackground(UI.borde(fondo, borde, 10, this));
-                f.addView(UI.texto(this, letra, 13, UI.GRIS));
+                f.setBackground(grueso(fondo, borde, elegida || tuya || (entregado && o == q.c)));
+                TextView lt = UI.texto(this, (elegida || tuya ? "● " : "") + letra, 13, elegida ? UI.AZUL : UI.GRIS);
+                if (elegida) lt.setTypeface(Typeface.DEFAULT_BOLD);
+                f.addView(lt);
                 if (soloTexto) {
                     TextView d = UI.texto(this, dibujo, 15, UI.TINTA);
                     d.setGravity(Gravity.CENTER);
@@ -290,10 +354,14 @@ public class ExamenActivity extends Activity {
                 if (fila.getChildCount() > 0) lp.leftMargin = UI.dp(this, 8);
                 fila.addView(f, lp);
             } else {
-                TextView v = UI.texto(this, (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 15, UI.TINTA);
+                String marca = elegida ? "✓  " : tuya && o != q.c ? "✗  " : entregado && o == q.c ? "✓  " : "";
+                TextView v = UI.texto(this, (letras ? "" : marca) + (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 15,
+                        elegida ? UI.BLANCO : UI.TINTA);
                 v.setPadding(UI.dp(this, 14), UI.dp(this, 11), UI.dp(this, 14), UI.dp(this, 11));
-                v.setBackground(UI.borde(fondo, borde, 10, this));
+                if (elegida) { v.setBackground(UI.redondo(UI.AZUL, 10, this)); v.setTypeface(Typeface.DEFAULT_BOLD); }
+                else v.setBackground(grueso(fondo, borde, tuya || (entregado && o == q.c)));
                 if (al != null) { UI.pulsable(v); v.setOnClickListener(al); }
+                if (prueba && !letras) Prueba.traducibleLargo(this, v, voz);
                 if (letras) {
                     if (fila == null || fila.getChildCount() == 6) {
                         fila = UI.fila(this);
@@ -320,6 +388,13 @@ public class ExamenActivity extends Activity {
             UI.margen(e, this, 0, 8, 0, 0);
             e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         }
+    }
+
+    /** Fondo de una opción; con borde de 2 dp para la elegida y la correcta, 1 dp para las demás. */
+    android.graphics.drawable.GradientDrawable grueso(int fondo, int borde, boolean marcada) {
+        android.graphics.drawable.GradientDrawable g = UI.redondo(fondo, 10, this);
+        g.setStroke(UI.dp(this, marcada ? 2 : 1), borde);
+        return g;
     }
 
     /** Separa "🍎🍌 Äpfel" en los dibujos (emojis del JSON) y el texto. */
@@ -391,7 +466,7 @@ public class ExamenActivity extends Activity {
         if (t.bilder != null && sol.length() == 1 && sol.charAt(0) - 'a' < t.bilder.length) sol = sol + "  " + rotulo(t.bilder[sol.charAt(0) - 'a']);
         else if (q.o != null && q.o.length == 3) sol = (char) ('a' + q.c) + "   " + (rotulo(sol).isEmpty() ? sol : rotulo(sol));
         else if (!rotulo(sol).isEmpty()) sol = rotulo(sol);
-        TextView v = UI.texto(this, "Beispiel\n0   " + q.p + "\n→ " + sol, 14, UI.GRIS);
+        TextView v = traducible(UI.texto(this, "Beispiel\n0   " + q.p + "\n→ " + sol, 14, UI.GRIS));
         v.setPadding(UI.dp(this, 14), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 10));
         v.setBackground(UI.borde(UI.BLANCO, UI.LINEA, 10, this));
         v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -599,6 +674,7 @@ public class ExamenActivity extends Activity {
     void resumen() {
         calla();
         tTitulo.setText("Examen completo");
+        tPrueba.setVisibility(View.GONE);
         tReloj.setText("");
         pestanas.removeAllViews();
         contenido.removeAllViews();
@@ -788,6 +864,7 @@ public class ExamenActivity extends Activity {
         TextView t = UI.texto(this, texto, 15, UI.TINTA);
         t.setLineSpacing(UI.dp(this, 3), 1.1f);
         t.setTextIsSelectable(true);
+        traducible(t);
         t.setPadding(UI.dp(this, 16), UI.dp(this, 14), UI.dp(this, 16), UI.dp(this, 14));
         t.setBackground(UI.borde(UI.PAPEL, UI.LINEA, 12, this));
         t.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

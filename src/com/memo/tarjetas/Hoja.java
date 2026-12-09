@@ -101,9 +101,11 @@ public class Hoja {
             t.setSingleLine(true);
             f.addView(t);
             TextView d = UI.texto(a, detalle, 14, UI.GRIS);
-            d.setSingleLine(true);
+            // maxLines en vez de singleLine: con singleLine + gravity END Android mide mal y corta la última letra.
+            d.setMaxLines(1);
             d.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            d.setGravity(android.view.Gravity.END);
+            d.setGravity(android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL);
+            d.setPadding(0, 0, UI.dp(a, 2), 0);
             f.addView(d, UI.lpPeso(1));
             UI.margen(d, a, 16, 0, 0, 0);
         }
@@ -114,6 +116,55 @@ public class Hoja {
         if (cuerpo.getChildCount() > 0) cuerpo.addView(UI.linea(a));
         cuerpo.addView(f);
         return t;
+    }
+
+    /**
+     * Opciones grandes, como en Finanzas: icono, nombre y una línea de ayuda, de dos en dos.
+     * Si son impares, la última ocupa todo el ancho y va en horizontal (más baja).
+     */
+    public void baldosas(String[] iconos, String[] nombres, String[] ayudas, final Runnable[] acciones) {
+        int n = nombres.length;
+        LinearLayout fila = null;
+        for (int i = 0; i < n; i++) {
+            boolean ancha = n % 2 == 1 && i == n - 1;
+            if (fila == null || fila.getChildCount() == 2 || ancha) {
+                fila = UI.fila(a);
+                LinearLayout.LayoutParams lf = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                if (cuerpo.getChildCount() > 0) lf.topMargin = UI.dp(a, 10);
+                cuerpo.addView(fila, lf);
+            }
+            LinearLayout b = ancha ? UI.fila(a) : UI.columna(a);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 14, a));
+            int pv = UI.dp(a, ancha ? 14 : 20);
+            b.setPadding(UI.dp(a, 10), pv, UI.dp(a, 10), pv);
+            android.widget.ImageView ic = new android.widget.ImageView(a);
+            ic.setImageResource(a.getResources().getIdentifier(iconos[i], "drawable", a.getPackageName()));
+            ic.setColorFilter(UI.VERDE);
+            int lado = UI.dp(a, ancha ? 22 : 28);
+            b.addView(ic, new LinearLayout.LayoutParams(lado, lado));
+            LinearLayout tx = UI.columna(a);
+            tx.setGravity(ancha ? Gravity.START : Gravity.CENTER_HORIZONTAL);
+            TextView t = UI.negrita(a, nombres[i], 15, UI.TINTA);
+            t.setGravity(Gravity.CENTER);
+            tx.addView(t);
+            if (ayudas != null && ayudas[i] != null) {
+                TextView s = UI.texto(a, ayudas[i], 12.5f, UI.GRIS);
+                s.setGravity(Gravity.CENTER);
+                tx.addView(s);
+                UI.margen(s, a, 0, 2, 0, 0);
+            }
+            b.addView(tx);
+            if (ancha) UI.margen(tx, a, 12, 0, 0, 0); else UI.margen(tx, a, 0, 8, 0, 0);
+            UI.pulsable(b);
+            final Runnable ac = acciones[i];
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { cierra(); if (ac != null) ac.run(); }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (fila.getChildCount() > 0) lp.leftMargin = UI.dp(a, 10);
+            fila.addView(b, lp);
+        }
     }
 
     public void anade(View v) { cuerpo.addView(v); }

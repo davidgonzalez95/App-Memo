@@ -36,6 +36,36 @@ def get(url, **kw):
     print("sin respuesta:", url[:120], flush=True)
     return None
 
+# Solo fotos sin derechos de autor (dominio público o CC0): se pueden usar con fines comerciales sin permiso ni atribución.
+# Las de /wikipedia/en/ (locales, casi siempre "no libres") y CC BY, BY-SA, NC, ND se descartan.
+_LIC = {}
+def sin_derechos_meta(em):
+    if not em: return False
+    if str(em.get("NonFree", {}).get("value", "")).lower() == "true": return False
+    lic = em.get("License", {}).get("value", "").lower().strip()
+    corto = em.get("LicenseShortName", {}).get("value", "").lower().strip()
+    return lic.startswith("cc0") or lic == "pd" or lic.startswith("pd-") or lic == "public domain" or corto.startswith("cc0") or corto == "public domain"
+def fichero_de_url(url):
+    from urllib.parse import unquote
+    i = url.find("/wikipedia/commons/")
+    if i < 0: return None
+    t = url[i + len("/wikipedia/commons/"):].split("/")
+    k = 3 if t and t[0] == "thumb" else 2
+    return unquote(t[k]) if len(t) > k else None
+def url_sin_derechos(url):
+    f = fichero_de_url(url or "")
+    if not f: return False
+    if f not in _LIC:
+        r = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "prop": "imageinfo",
+                "iiprop": "extmetadata", "iiextmetadatafilter": "License|LicenseShortName|NonFree", "titles": "File:" + f})
+        if r is None: return False
+        ok = False
+        for p in r.json().get("query", {}).get("pages", {}).values():
+            ii = p.get("imageinfo")
+            if "missing" not in p and ii and sin_derechos_meta(ii[0].get("extmetadata")): ok = True
+        _LIC[f] = ok
+    return _LIC[f]
+
 def wiki_lote(titulos):
     """Miniatura de 500 px de cada artículo (hasta 50 por consulta)."""
     out = {}
@@ -53,7 +83,7 @@ def wiki_lote(titulos):
         for p in q.get("pages", {}).values():
             if "missing" in p or "disambiguation" in p.get("pageprops", {}): continue
             th = p.get("thumbnail", {}).get("source")
-            if th and ".svg" not in th.lower(): por[p["title"]] = th
+            if th and ".svg" not in th.lower() and url_sin_derechos(th): por[p["title"]] = th
         for t in lote:
             if mapa.get(t) in por: out[t] = por[mapa[t]]
         time.sleep(0.5)
@@ -61,13 +91,15 @@ def wiki_lote(titulos):
 
 def commons(q):
     r = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "generator": "search",
-            "gsrnamespace": 6, "gsrlimit": 6, "prop": "imageinfo", "iiprop": "url|mime", "iiurlwidth": 500,
+            "gsrnamespace": 6, "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": 500,
+            "iiextmetadatafilter": "License|LicenseShortName|NonFree",
             "gsrsearch": q + " filetype:bitmap"})
     if r is None: return None
     mejor, idx = None, 999
     for p in r.json().get("query", {}).get("pages", {}).values():
         ii = p.get("imageinfo")
         if not ii or ii[0].get("mime") not in ("image/jpeg", "image/png"): continue
+        if not sin_derechos_meta(ii[0].get("extmetadata")): continue
         if p.get("index", 99) < idx: idx, mejor = p.get("index", 99), ii[0].get("thumburl")
     return mejor
 

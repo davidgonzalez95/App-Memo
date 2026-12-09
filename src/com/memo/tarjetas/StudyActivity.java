@@ -226,8 +226,16 @@ public class StudyActivity extends Activity {
         // Tarjeta inversa (la foto va en la pregunta): se pinta ya con la forma de la respuesta, con la foto
         // debajo de la palabra de la respuesta; en la pregunta, la respuesta ocupa su sitio pero invisible,
         // así la foto no se mueve al darle la vuelta.
-        boolean fotoEnPregunta = false;
-        for (Plantilla.Bloque b0 : Plantilla.bloques(h[0])) if (b0.tipo == Plantilla.IMAGEN) fotoEnPregunta = true;
+        // Solo si la respuesta trae la raya y la misma foto; si no, se pinta cada cara tal cual (si no,
+        // en la pregunta se vería la respuesta entera).
+        boolean fotoEnPregunta = false, rayaEnRespuesta = false;
+        java.util.Set<String> fotosResp = new java.util.HashSet<>();
+        for (Plantilla.Bloque b1 : Plantilla.bloques(h[1])) {
+            if (b1.tipo == Plantilla.SEPARADOR) rayaEnRespuesta = true;
+            if (b1.tipo == Plantilla.IMAGEN) fotosResp.add(b1.valor);
+        }
+        for (Plantilla.Bloque b0 : Plantilla.bloques(h[0]))
+            if (b0.tipo == Plantilla.IMAGEN && rayaEnRespuesta && fotosResp.contains(b0.valor)) fotoEnPregunta = true;
         final boolean ocultaRespuesta = fotoEnPregunta && !respuesta;
         List<Plantilla.Bloque> bs = new ArrayList<>(Plantilla.bloques(respuesta || fotoEnPregunta ? h[1] : h[0]));
         if (respuesta || fotoEnPregunta) {
@@ -707,9 +715,29 @@ public class StudyActivity extends Activity {
             b.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { respuesta = true; pinta(); }
             });
-            abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            // El botón ocupa lo mismo que la fila de respuestas: si la barra de abajo cambiase de alto al
+            // girar la tarjeta, la foto se encogería distinto en cada cara y se movería.
+            abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(altoNatural(b), altoFilaRespuestas())));
             return;
         }
+        abajo.addView(filaRespuestas(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    int altoFila = -1;
+
+    /** Alto que tendrá la fila de los cuatro botones (se mide una vez con una fila de prueba). */
+    int altoFilaRespuestas() {
+        if (altoFila < 0) altoFila = altoNatural(filaRespuestas());
+        return altoFila;
+    }
+
+    int altoNatural(View v) {
+        int ancho = getResources().getDisplayMetrics().widthPixels - UI.dp(this, 32);
+        v.measure(View.MeasureSpec.makeMeasureSpec(ancho, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        return v.getMeasuredHeight();
+    }
+
+    LinearLayout filaRespuestas() {
         LinearLayout f = UI.fila(this);
         String[] nombres = {"Otra vez", "Difícil", "Bien", "Fácil"};
         int[] colores = {UI.ROJO, UI.GRIS, UI.VERDE, UI.AZUL};
@@ -733,7 +761,7 @@ public class StudyActivity extends Activity {
             if (i > 0) lp.leftMargin = UI.dp(this, 8);
             f.addView(b, lp);
         }
-        abajo.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return f;
     }
 
     boolean hayDeshacer() {
@@ -849,6 +877,22 @@ public class StudyActivity extends Activity {
                     Editor.abre(StudyActivity.this, carta.nid, new Runnable() { @Override public void run() {
                         if (carta == null || col.carta(carta.id) == null) siguiente(0); else pinta();
                     } });
+                }
+            });
+            h.opcion("Eliminar tarjeta", null, new Runnable() {
+                @Override public void run() {
+                    final long nid = carta.nid;
+                    Hoja.confirma(StudyActivity.this, "¿Eliminar esta tarjeta?", "Se borra la nota con todas sus tarjetas (también la inversa) y su progreso. No se puede deshacer.", "Eliminar", true, new Runnable() {
+                        @Override public void run() {
+                            para();
+                            col.borraNota(nid);
+                            // Que «Deshacer» no intente devolver una tarjeta que ya no existe.
+                            for (int i = PILA.size() - 1; i >= 0; i--) if (PILA.get(i).nid == nid) { PILA.remove(i); RIDS.remove(i); }
+                            Toast.makeText(StudyActivity.this, "Tarjeta eliminada", Toast.LENGTH_SHORT).show();
+                            if (vistaNid != 0) { finish(); return; }
+                            siguiente(0);
+                        }
+                    });
                 }
             });
             h.opcion(carta.flags != 0 ? "Quitar marca" : "Marcar", null, new Runnable() {
