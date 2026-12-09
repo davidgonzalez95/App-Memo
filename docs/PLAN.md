@@ -2,6 +2,10 @@
 
 Plan de David para reescribir Memo en Flutter (Android, iPhone y web) y venderla. Cada sesión hace UNA fase: mira en `docs/ESTADO.md` de la rama `flutter` cuál toca (si la rama no existe, toca la fase 0). Haz solo esa fase, con sus instrucciones y su criterio de hecho.
 
+**Alcance: A1, A2 y B1.** David quiere que la gramática, los exámenes y los ejercicios de estos tres niveles estén bien antes que nada. B2 y C1 quedan fuera por ahora: sus datos se quedan en el repo, pero no se revisan, no se regraban y la app Flutter no los muestra.
+
+Orden de las fases: 0, 1, 2, 2b, 3, 4, 5, 6, 7, 8.
+
 ## Reglas para todas las fases (también en CLAUDE.md)
 
 - Textos, comentarios y documentos en español. Cambios completos, nada a medias. Si algo no se puede, dilo claro. No inventes datos.
@@ -12,7 +16,7 @@ Plan de David para reescribir Memo en Flutter (Android, iPhone y web) y venderla
 - Lee los archivos grandes por trozos (grep primero); `MainActivity.java` es enorme. No vuelvas a explorar todo el repo: `docs/ESPEC.md` y `docs/ESTADO.md` ya lo resumen.
 - Trabaja solo en la rama `flutter`. Al terminar: actualiza `docs/ESTADO.md` (qué hiciste, qué falta, qué no se pudo comprobar), commit y push a `flutter`.
 - Las fases 9 a 12 (mes 2) solo se hacen si David lo pide expresamente en su mensaje.
-- Termina siempre diciendo a David, en pocas líneas: qué hiciste, qué tiene que comprobar él y cuál es la siguiente fase y con qué modelo (Opus en 0, 3, 4 y 8; Sonnet en el resto).
+- Termina siempre diciendo a David, en pocas líneas: qué hiciste, qué tiene que comprobar él y cuál es la siguiente fase y con qué modelo (Opus en 0, 2b, 3, 4 y 8; Sonnet en el resto).
 
 ## Fase 0. Inventario y especificación
 
@@ -22,7 +26,7 @@ Memo es una app Android de tarjetas tipo Anki con exámenes Goethe y telc (A1-C1
 2. Lee CLAUDE.md y recorre `src/com/memo/tarjetas/` por encima.
 3. Escribe `docs/ESPEC.md`: cada pantalla y lo que hace (Mazos, Examen, Tarjetas, Progreso, Ajustes, estudio, editor, importar y exportar, logo animado con sonido); el esquema SQLite de Col y dónde guarda la base en el móvil; el planificador (fórmulas y casos con números sacados del código); los formatos de `res/raw` (examenes.json, espanol.txt, traducciones.txt, imagenes.txt, hoeren_*.ogg); las claves de ajustes; qué usa red (Wikipedia, Commons, Openverse, Wiktionary) y ML Kit. Cita archivo y línea en cada punto.
 4. Escribe en `docs/ESPEC.md` un apartado "Migración": cómo la app Flutter, con el mismo applicationId `com.memo.tarjetas` y la misma llave, encontrará y abrirá la colección que ya tiene David en el móvil sin perder nada.
-5. Crea `docs/ESTADO.md` con una tabla de fases (0 a 12) y su estado.
+5. Crea `docs/ESTADO.md` con una tabla de fases (0, 1, 2, 2b, 3 a 8 y, aparte, 9 a 12) y su estado.
 
 Hecho cuando: ESPEC.md cubre todas las clases Java (lista final de clases y dónde se describe cada una), ESTADO.md existe, commit y push en `flutter`. Termina con un resumen de 5 líneas de lo más arriesgado para la reescritura.
 
@@ -38,8 +42,8 @@ Lo que se sabe:
 
 1. Saca `docs/voces.csv`: cada audio, su nivel y las voces que usa (replica la elección aleatoria de hoeren.py).
 2. Comprueba en las fichas de huggingface.co/rhasspy/piper-voices (MODEL_CARD) la licencia de cada voz alemana de Piper. Apunta en `docs/voces.md` la licencia y el enlace de cada una. Una voz solo vale si su licencia permite uso comercial sin duda.
-3. Cambia hoeren.py para usar solo voces válidas, con el máximo de voces distintas por nivel, y regraba los audios afectados. Mantén lo que ya funciona: pausas de 0,5/1,0/0,7 s, fundido de 15 ms al final de cada frase, kerstin-medium como mujer principal.
-4. Comprueba la calidad con faster-whisper: WER medio por nivel, que no pase del 8 %. Apunta los 10 audios con peor WER.
+3. Cambia hoeren.py para usar solo voces válidas, con el máximo de voces distintas por nivel, y regraba los audios afectados de A1, A2 y B1 (B2 y C1 no se tocan). Mantén lo que ya funciona: pausas de 0,5/1,0/0,7 s, fundido de 15 ms al final de cada frase, kerstin-medium como mujer principal.
+4. Comprueba la calidad con faster-whisper: WER medio por nivel (A1-B1), que no pase del 8 %. Apunta los 10 audios con peor WER.
 5. Si con las voces válidas quedan menos de 2 hombres y 2 mujeres, no improvises: para, explica en `docs/voces.md` cuántas quedan y propón Azure TTS (capa gratis de 0,5 M de caracteres al mes) con lo que costaría. No lo contrates.
 
 Hecho cuando: ningún audio usa una voz sin licencia comercial (lo demuestra voces.csv), WER medio por nivel anotado, ESTADO.md al día, commit y push. Dile a David qué 5 audios escuchar primero.
@@ -49,11 +53,24 @@ Hecho cuando: ningún audio usa una voz sin licencia comercial (lo demuestra voc
 Los modelos de examen están en `res/raw/examenes.json`, generado por contenido2.py desde goethe_*.py, telc_*.py, lesen/ y resto/.
 
 1. Marcas: "Modellsatz" es el nombre de los exámenes oficiales de muestra. Cámbialo en todo lo que ve el usuario por "Übungssatz" (o "Modelo de práctica" en español) y regenera examenes.json. En `docs/marcas.md` deja el aviso para la app y la tienda: "Memo no está afiliada al Goethe-Institut ni a telc gGmbH. Goethe-Zertifikat y telc son marcas de sus dueños." Goethe y telc pueden aparecer en la descripción para decir para qué sirve, nunca como si fuera oficial ni en el logo.
-2. Textos de Goethe A2 (Lesen y Schreiben, en goethe_a2.py y lesen/l_goethe_a2.py): salen de un plan de estudio de David y pueden venir de un Modellsatz oficial. Compara cada texto con los Modellsätze A2 públicos de goethe.de (Fit in Deutsch 2 y Goethe-Zertifikat A2). Si uno se parece mucho (mismas frases o misma situación con mismos datos), escribe otro original del mismo nivel y formato. Haz lo mismo con una muestra de 5 textos de cada otro nivel. Apunta en `docs/textos.md` cada texto revisado, con qué lo comparaste y qué hiciste.
+2. Textos de Goethe A2 (Lesen y Schreiben, en goethe_a2.py y lesen/l_goethe_a2.py): salen de un plan de estudio de David y pueden venir de un Modellsatz oficial. Compara cada texto con los Modellsätze A2 públicos de goethe.de (Fit in Deutsch 2 y Goethe-Zertifikat A2). Si uno se parece mucho (mismas frases o misma situación con mismos datos), escribe otro original del mismo nivel y formato. Haz lo mismo con una muestra de 5 textos de A1 y de B1. Apunta en `docs/textos.md` cada texto revisado, con qué lo comparaste y qué hiciste.
 3. Fotos: hoy se buscan en Commons, Wikipedia y Openverse con un crédito genérico (Imagenes.java). Escribe en `docs/ESPEC.md` la regla para la versión Flutter: solo licencias CC0, dominio público, CC BY y CC BY-SA (nada NC ni ND), y cada foto muestra autor, licencia y enlace, sacados de la API (extmetadata de Commons, campos de Openverse).
 4. Contenido personal: lista en `docs/textos.md` lo que es de los mazos de David (imagenes.txt, Correcciones, traducciones.txt y cualquier vocabulario sacado de libros). La versión pública no debe traer contenido copiado de un libro de texto.
 
 Hecho cuando: ningún texto visible dice Modellsatz, examenes.json regenerado, marcas.md y textos.md escritos, ESTADO.md al día, commit y push. Lista para David los textos cambiados y las dudas que solo él pueda resolver.
+
+## Fase 2b. Revisión de calidad A1-B1: gramática, exámenes y ejercicios
+
+David estudia con la app y lo primero es que A1, A2 y B1 estén bien. Trabaja por trozos (un examen y un módulo cada vez) y apunta lo revisado en `docs/calidad.md` para no releer nada si la sesión se corta.
+
+1. Formato: para Goethe A1 (Start Deutsch 1), A2 y B1, y telc A1, A2 y B1, compara cada módulo con la información oficial pública (goethe.de y telc.net: descripción del examen y modelo de muestra): número de Teile, número de ítems, tipo de ejercicio, tiempo, escuchas permitidas y puntos. Cita la página de cada dato. Apunta las diferencias en calidad.md y corrígelas en los generadores (goethe_*.py, telc_*.py, lesen/, resto/); regenera examenes.json con contenido2.py.
+2. Contenido de los 20 modelos por módulo de A1-B1: alemán correcto, vocabulario y estructuras del nivel (listas de vocabulario de Goethe del nivel), una sola respuesta correcta, que la trampa explicada sea verdad, que las respuestas no sigan un patrón (siempre b, siempre la más larga) y sin temas repetidos entre modelos. Por cada fallo: modelo, Teil y arreglo.
+3. Si cambias el texto de un Hören, regraba solo ese audio con las voces válidas de la fase 1 y comprueba su WER.
+4. Gramática: revisa herramientas/gramatica/ (temas_a1.py, temas_a2.py, temas_b1.py, sencillo_a.py, sencillo_b.py): que estén todos los temas de A1-B1, sin errores y con ejemplos correctos. Lista lo que falte y añádelo.
+5. Ejercicios de tarjetas de A1-B1: revisa los que haya en el repo con los mismos criterios.
+6. Sprechen: hoy no hay ningún módulo oral. No lo hagas: escribe en calidad.md qué haría falta para A1-B1 y pregunta a David.
+
+Hecho cuando: calidad.md tiene la tabla oficial de cada módulo con fuentes y la lista de fallos corregidos, examenes.json regenerado, un test valida que cada modelo de A1-B1 tiene los Teile e ítems de la tabla oficial, ESTADO.md al día, commit y push. Lista para David lo que hayas cambiado y lo que no hayas podido resolver.
 
 ## Fase 3. Flutter: base, datos, importar y migrar
 
@@ -84,7 +101,7 @@ Hecho cuando: tests del planificador en verde con los mismos intervalos que la J
 
 ## Fase 5. Examen
 
-Porta la pestaña Examen (Examen.java y ExamenActivity.java).
+Porta la pestaña Examen (Examen.java y ExamenActivity.java). Solo se muestran A1, A2 y B1; B2 y C1 no aparecen.
 
 1. Lee `res/raw/examenes.json` desde los assets de Flutter (sin copiarlo a mano: que el build lo tome del mismo sitio), los audios hoeren_*.ogg y los dibujos dib_*.png.
 2. Cada modelo es un módulo entero, como en la Java: Teile, Beispiel, tiempo oficial, escuchas limitadas, la pantalla sigue encendida mientras suena el audio, y corrección al final con la trampa explicada.
@@ -121,13 +138,13 @@ Hecho cuando: el workflow ha pasado en verde, ESTADO.md al día, commit y push. 
 
 Precio que decidió David (modelo "punto medio"):
 - Gratis: todas las tarjetas y 2 modelos de examen por nivel y por examen (Goethe y telc).
-- Un nivel: CHF 19.90 (19,99 €). Todo: CHF 34.90 (34,99 €). Pago único, sin suscripción.
+- Un nivel: CHF 19.90 (19,99 €). Los tres (A1-B1): CHF 34.90 (34,99 €). Pago único, sin suscripción.
 
-1. Compras con Google Play Billing (paquete in_app_purchase): productos no consumibles nivel_a1, nivel_a2, nivel_b1, nivel_b2, nivel_c1 y todo. Restaurar compras. La función de la fase 5 pasa a mirar las compras.
+1. Compras con Google Play Billing (paquete in_app_purchase): productos no consumibles nivel_a1, nivel_a2, nivel_b1 y todo (A1 a B1). Restaurar compras. La función de la fase 5 pasa a mirar las compras.
 2. Pantalla de compra sobria: qué incluye cada opción y su precio de la tienda, sin cuentas atrás ni presión.
 3. En web y iOS de momento no hay cobro: lo de pago se ve bloqueado con una línea que lo explica.
 4. Política de privacidad (ningún dato en servidor; red para fotos; ML Kit en el móvil) en `docs/privacidad.md`, y el texto para el formulario de seguridad de datos de Play.
-5. Ficha de tienda en español, alemán e inglés: título provisional "Bestanden: examen de alemán A1-C1" (nombre sin decidir), descripción corta y larga con el aviso de marcas, y lista de capturas que hay que hacer.
+5. Ficha de tienda en español, alemán e inglés: título provisional "Bestanden: examen de alemán A1-B1" (nombre sin decidir), descripción corta y larga con el aviso de marcas, y lista de capturas que hay que hacer.
 6. Recuérdale a David lo que falta en Play Console: cuenta de desarrollador (25 $), verificación de identidad y prueba cerrada con 12 personas durante 14 días antes de publicar.
 
 Hecho cuando: la compra se puede probar con una cuenta de prueba de licencias (explica a David cómo), tests en verde, ESTADO.md al día, commit y push.
@@ -150,7 +167,7 @@ Hecho cuando: el Worker pasa sus tests, el coste por corrección está medido y 
 Se sigue aprendiendo alemán; cambia el idioma del usuario (hoy solo español).
 
 1. Todos los textos de la app a archivos ARB (intl de Flutter) en es, en, fr e it. El idioma sale del móvil y se puede cambiar en Ajustes.
-2. Traducciones de las tarjetas y explicaciones de gramática a en, fr e it, con el formato canónico de Espanol (sin artículo en sustantivos, principal en negrita, alternativas con "·").
+2. Traducciones de las tarjetas y explicaciones de gramática de A1-B1 a en, fr e it, con el formato canónico de Espanol (sin artículo en sustantivos, principal en negrita, alternativas con "·").
 3. Marca en `docs/idiomas.md` qué ha traducido la IA: una persona nativa revisará una muestra de 50 por idioma antes de publicar.
 4. Capturas de 3 pantallas en cada idioma.
 
