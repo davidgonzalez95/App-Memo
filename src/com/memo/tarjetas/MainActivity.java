@@ -442,29 +442,41 @@ public class MainActivity extends Activity {
         // Dos secciones: Temas (leer la teoría) y Ejercicios (practicar y repasar sin entrar en cada tema).
         final boolean ejercicios = col.aj.texto("gramVista", "temas").equals("ejercicios");
         LinearLayout secc = UI.fila(this);
+        secc.setGravity(Gravity.BOTTOM);
         String[] nombres = {"Temas", "Ejercicios"};
         for (int i = 0; i < 2; i++) {
             final boolean esEj = i == 1;
-            boolean activa = esEj == ejercicios;
-            LinearLayout col1 = UI.columna(this);
-            TextView tx = UI.texto(this, nombres[i], 15.5f, activa ? UI.TINTA : UI.GRIS);
-            if (activa) tx.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            tx.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 8));
-            col1.addView(tx);
-            View raya = new View(this);
-            raya.setBackgroundColor(activa ? UI.VERDE : 0);
-            col1.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
-            UI.pulsable(col1);
-            col1.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            final boolean activa = esEj == ejercicios;
+            // Pestaña de texto; la raya verde de la activa se dibuja debajo del propio texto (sin vistas anidadas).
+            final int grosor = UI.dp(this, 2);
+            TextView tx = new TextView(this) {
+                final android.graphics.Paint pr = new android.graphics.Paint();
+                @Override protected void onDraw(android.graphics.Canvas cv) {
+                    super.onDraw(cv);
+                    if (!activa) return;
+                    pr.setColor(UI.VERDE);
+                    cv.drawRect(0, getHeight() - grosor, getWidth(), getHeight(), pr);
+                }
+            };
+            tx.setText(nombres[i]);
+            tx.setTextSize(15.5f * UI.ESCALA);
+            tx.setTextColor(activa ? UI.TINTA : UI.GRIS);
+            tx.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            tx.setSingleLine(true);
+            tx.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 9));
+            UI.pulsable(tx);
+            tx.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 col.aj.pon("gramVista", esEj ? "ejercicios" : "temas");
                 pinta();
             } });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = UI.dp(this, 24);
-            secc.addView(col1, lp);
+            lp.rightMargin = UI.dp(this, 28);
+            secc.addView(tx, lp);
         }
+        LinearLayout.LayoutParams lps = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lps.topMargin = UI.dp(this, 6);
+        secc.setLayoutParams(lps);
         fijo.addView(secc);
-        UI.margen(secc, this, 0, 6, 0, 0);
         if (ejercicios) {
             TextView fn = desplegable(nivel.equals("Todos") ? "Todos los niveles" : "Nivel " + nivel, new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -2250,7 +2262,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 3.8", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 3.9", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
