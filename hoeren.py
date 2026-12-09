@@ -1,8 +1,8 @@
 """Graba los Hören de res/raw/examenes.json con voces alemanas de Piper (neuronales, sin la voz del móvil).
 
 Uso: python3 hoeren.py <carpeta_voces> <carpeta_salida> [--nuevos]
-Voces Piper (huggingface rhasspy/piper-voices, de_DE): thorsten-high,
-kerstin-medium, eva_k-x-low, pavoque-low y karlsson-low (desde B1). Todas comprobadas con Whisper.
+Voces Piper (huggingface rhasspy/piper-voices, de_DE), todas libres para uso comercial: thorsten-high
+(y una variante más grave), kerstin-medium, ramona-low, eva_k-x-low y karlsson-low (desde B1). Todas comprobadas con Whisper.
 Sale un res/raw/hoeren_<id>.ogg por audio (ids con '-' -> '_'), mono, Vorbis.
 Cada hablante de un audio tiene su propia voz, elegida al azar con semilla = id del audio.
 """
@@ -17,16 +17,28 @@ VOCES, SALIDA = sys.argv[1], sys.argv[2]
 # --nuevos: solo los audios que aún no están en res/raw, y en Opus (más pequeño; Android 10+ lo reproduce en .ogg).
 SOLO_NUEVOS = "--nuevos" in sys.argv
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-# Voz = (modelo, hablante, noise_scale). Solo voces que se entienden bien: medidas con Whisper sobre
-# frases de A1/A2 (WER 5-8 %). mls-medium se descartó en la 2.2: con piper 1.8 balbucea (no dice el texto).
+# Voz = (modelo, hablante, noise_scale[, tono]). Solo voces libres para uso comercial (comprobado en la 2.6):
+#  thorsten y kerstin: CC0; eva_k, karlsson y ramona: M-AILABS (audio de dominio público, licencia que permite uso comercial).
+# pavoque se quitó en la 2.6: su licencia es CC BY-NC-SA (no comercial). mls-medium (CC BY) balbucea con piper 1.8.
+# tono < 1: la misma voz más grave (se sintetiza más rápido y se estira; dura lo mismo). Sirve de segundo hombre.
 ESTUDIO_H, ESTUDIO_M = ("de_DE-thorsten-high", None, 0.667), ("de_DE-kerstin-medium", None, 0.5)
-# thorsten_emotional se quitó en la 2.4: corta el final de cada frase (acaba en seco, a mitad de sonido).
-HOMBRES = [ESTUDIO_H, ("voice-de-pavoque-low/de-pavoque-low", None, 0.4)]
-# eva_k (x-low) suena apagada: desde la 2.5 solo se usa si en el audio hablan dos mujeres, y algo más despacio.
+THORSTEN_GRAVE = ("de_DE-thorsten-high", None, 0.667, 0.91)
+KARLSSON = ("voice-de-karlsson-low/de-karlsson-low", None, 0.4)
+RAMONA = ("de_DE-ramona-low", None, 0.5)
+# eva_k (x-low) suena apagada: solo si en el audio hablan tres mujeres, y algo más despacio.
 EVA = ("voice-de-eva_k-x-low/de-eva_k-x-low", None, 0.4)
-MUJERES = [ESTUDIO_M, EVA]
+HOMBRES = [ESTUDIO_H, THORSTEN_GRAVE]
+MUJERES = [ESTUDIO_M, RAMONA]
 # karlsson se entiende algo peor: solo desde B1.
-HOMBRES_B1 = HOMBRES + [("voice-de-karlsson-low/de-karlsson-low", None, 0.4)]
+HOMBRES_B1 = HOMBRES + [KARLSSON]
+def clave(v): return v[0] + ("@%g" % v[3] if len(v) > 3 else "")
+# Voces que no pasan la prueba de Whisper (.github/scripts/prueba_voces.py -> voces_mal.txt) no se usan.
+_MAL = os.path.join(VOCES, "voces_mal.txt")
+if os.path.exists(_MAL):
+    _m = set(open(_MAL).read().split())
+    HOMBRES = [v for v in HOMBRES if clave(v) not in _m] or [ESTUDIO_H]
+    HOMBRES_B1 = [v for v in HOMBRES_B1 if clave(v) not in _m] or [ESTUDIO_H]
+    MUJERES = [v for v in MUJERES if clave(v) not in _m] or [ESTUDIO_M]
 SR = 22050
 # Pausas (s). En la 2.5 se alargaron: con 0,28/0,6 las frases parecían pisarse y cortarse.
 PAUSA_FRASE, PAUSA_TURNO, PAUSA_MONOLOGO = 0.5, 1.0, 0.7
@@ -54,15 +66,19 @@ def modelo(n):
     return cache[n]
 
 def habla(voz, texto, lento):
-    n, hab, ns = voz
+    n, hab, ns = voz[:3]
+    tono = voz[3] if len(voz) > 3 else 1.0
     v = modelo(n)
     sid = None if hab is None else (v.config.speaker_id_map[hab] if isinstance(hab, str) else hab)
-    cfg = SynthesisConfig(speaker_id=sid, length_scale=lento * (1.08 if voz == EVA else 1.0), noise_scale=ns, noise_w_scale=0.6)
+    cfg = SynthesisConfig(speaker_id=sid, length_scale=lento * tono * (1.08 if voz == EVA else 1.0), noise_scale=ns, noise_w_scale=0.6)
     trozos = []
     for ch in v.synthesize(limpia(texto), syn_config=cfg):
         a = ch.audio_float_array
         if ch.sample_rate != SR:
             x = np.linspace(0, len(a) - 1, int(len(a) * SR / ch.sample_rate))
+            a = np.interp(x, np.arange(len(a)), a)
+        if tono != 1.0:  # estirar: baja el tono y recupera la duración
+            x = np.linspace(0, len(a) - 1, int(len(a) / tono))
             a = np.interp(x, np.arange(len(a)), a)
         f = min(len(a), int(SR * 0.015))  # 15 ms de fundido: ninguna frase acaba en seco
         if f: a = a.copy(); a[-f:] *= np.linspace(1, 0, f)
@@ -101,7 +117,7 @@ def main():
         import random
         rnd = random.Random(aid)
         hs, ms = (HOMBRES[:] if nivel in ("A1", "A2") else HOMBRES_B1[:]), MUJERES[:]
-        rnd.shuffle(hs)  # mujeres: siempre kerstin primero, eva solo si hace falta otra
+        rnd.shuffle(hs); rnd.shuffle(ms); ms.append(EVA)  # eva solo si hacen falta tres mujeres
         asig = {}
         for s in quien:
             if s.startswith("N"):
@@ -127,9 +143,10 @@ def main():
         with wave.open(wav, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", *(["-c:a", "libopus", "-b:a", "20k", "-application", "voip"] if SOLO_NUEVOS else ["-c:a", "libvorbis", "-q:a", "3"]), ogg], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", *(["-c:a", "libopus", "-b:a", "16k", "-application", "voip"] if SOLO_NUEVOS else ["-c:a", "libvorbis", "-q:a", "3"]), ogg], check=True)
         os.remove(wav)
         open(ogg + ".md5", "w").write(huella)
         print(nombre, asig, "%.0fs" % (len(x) / SR), flush=True)
 
-main()
+if __name__ == "__main__":
+    main()
