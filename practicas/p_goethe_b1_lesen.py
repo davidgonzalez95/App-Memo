@@ -421,3 +421,217 @@ Eure Carla""",
   ("Das Video war billig.",False,"90 euros, caro."),
   ("Seit dem Sprung hat Carla keine Höhenangst mehr.",False,"Sigue teniéndola.")]),
 ]
+
+# Teil 2: un artículo, 3 preguntas (la correcta es la primera; se baraja).
+PRACTICAS+=[
+T2(1,"Mehr Ruhe im Klassenzimmer","""Seit Beginn des Schuljahres tragen die Schülerinnen und Schüler der Gesamtschule Nordstadt während der Stillarbeit Kopfhörer – allerdings ohne Musik. Die sogenannten Lärmschutz-Kopfhörer sollen helfen, sich besser zu konzentrieren. Die Idee stammt von einer Lehrerin, die beobachtet hatte, dass besonders Kinder mit Konzentrationsproblemen unter dem ständigen Geräuschpegel leiden.
+
+Zunächst wurden die Kopfhörer nur in zwei Klassen getestet. Die Ergebnisse waren so positiv, dass der Förderverein der Schule jetzt für alle fünften und sechsten Klassen Kopfhörer gekauft hat. Die Kinder dürfen selbst entscheiden, ob sie sie benutzen.
+
+Nicht alle Eltern sind überzeugt. Einige befürchten, dass sich ihre Kinder isolieren und weniger miteinander sprechen. Die Schulleitung betont jedoch, dass die Kopfhörer nur in Phasen eingesetzt werden, in denen ohnehin jeder allein arbeitet. Bei Gruppenarbeit bleiben sie im Schrank.
+
+Ein Experte der Universität begrüßt das Projekt grundsätzlich, warnt aber davor, es als Lösung für alle Probleme zu sehen. „Wichtiger wäre es, die Klassen zu verkleinern“, sagt er.""",
+ [("Die Kopfhörer sollen …",["den Schülern beim Konzentrieren helfen.","den Schülern Musik vorspielen.","nur im Sportunterricht benutzt werden."],"Sin música, para concentrarse."),
+  ("Die Kopfhörer für die fünften und sechsten Klassen …",["hat der Förderverein bezahlt.","müssen die Eltern kaufen.","hat die Stadt geschenkt."],"Los compró la asociación."),
+  ("Der Experte meint, dass …",["kleinere Klassen wichtiger wären.","die Kopfhörer allen Problemen helfen.","man das Projekt beenden sollte."],"Reducir el tamaño de las clases.")]),
+T2(2,"Leihen statt kaufen: Die Bibliothek der Dinge","""In der Stadtbibliothek von Marburg kann man seit einem Jahr nicht nur Bücher ausleihen, sondern auch Nähmaschinen, Bohrmaschinen, Zelte und sogar Musikinstrumente. Die sogenannte „Bibliothek der Dinge“ umfasst inzwischen mehr als 200 Gegenstände.
+
+Die Idee dahinter: Viele Geräte werden nur selten gebraucht. Eine Bohrmaschine etwa wird im Durchschnitt nur wenige Minuten im Jahr benutzt. Warum sollte also jeder Haushalt eine eigene besitzen? Das Angebot soll Geld sparen und gleichzeitig die Umwelt schonen.
+
+Die Ausleihe funktioniert wie bei Büchern: Mit dem Bibliotheksausweis kann man die Dinge für zwei Wochen mitnehmen. Für teure Geräte wie Beamer oder Kameras muss man allerdings eine Kaution hinterlegen.
+
+Besonders gefragt sind laut Bibliotheksleiterin Petra Schuster Gartengeräte im Frühling und Raclette-Geräte vor Silvester. Viele der Gegenstände wurden von Bürgern gespendet. Kaputte Sachen werden einmal im Monat von Freiwilligen eines Repair-Cafés repariert.
+
+Wegen des großen Erfolgs plant die Bibliothek nun, das Angebot zu erweitern – allerdings fehlt es an Platz.""",
+ [("Die „Bibliothek der Dinge“ möchte …",["dass Menschen weniger Geräte kaufen müssen.","alte Bücher verkaufen.","neue Geräte testen."],"Ahorrar y cuidar el medio ambiente."),
+  ("Für teure Geräte …",["muss man Geld als Sicherheit hinterlegen.","braucht man keinen Ausweis.","gibt es eine kürzere Leihfrist."],"Fianza (Kaution)."),
+  ("Viele Gegenstände …",["stammen von Bürgern.","hat die Bibliothek neu gekauft.","sind kaputt."],"Fueron donados.")]),
+T2(3,"Ein Dorf kämpft um seinen Bahnhof","""Seit über hundert Jahren hält der Zug in Kleinwalden. Doch nach den Plänen der Bahngesellschaft soll damit im nächsten Jahr Schluss sein. Zu wenige Fahrgäste, heißt es zur Begründung. Tatsächlich steigen täglich im Durchschnitt nur etwa 60 Menschen ein und aus.
+
+Die Bewohner wollen das nicht akzeptieren. Innerhalb von zwei Wochen haben sie über 2000 Unterschriften gesammelt – mehr, als das Dorf Einwohner hat, denn auch Menschen aus den Nachbarorten haben unterschrieben. Viele Schüler und Pendler sind auf die Verbindung angewiesen, weil der Bus nur dreimal am Tag fährt.
+
+Bürgermeister Klaus Arendt hat inzwischen einen Vorschlag gemacht: Die Gemeinde will das alte Bahnhofsgebäude renovieren und dort ein Café mit Fahrradverleih eröffnen. So soll der Bahnhof für Touristen attraktiver werden, die in der Region wandern oder Rad fahren.
+
+Die Bahngesellschaft hat angekündigt, die Entscheidung noch einmal zu prüfen. Eine Antwort wird im Herbst erwartet.""",
+ [("Die Bahngesellschaft möchte den Halt schließen, weil …",["ihn zu wenige Menschen nutzen.","das Gebäude zu alt ist.","die Strecke repariert werden muss."],"Pocos pasajeros."),
+  ("Die Unterschriften kamen …",["auch aus anderen Orten.","nur von Schülern.","nur aus Kleinwalden."],"Más firmas que habitantes."),
+  ("Der Bürgermeister möchte …",["den Bahnhof für Touristen interessanter machen.","einen neuen Bus einrichten.","den Bahnhof verkaufen."],"Café y alquiler de bicis.")]),
+T2(4,"Wenn der Chef zum Kollegen wird","""Immer mehr Unternehmen in Deutschland verzichten auf klassische Hierarchien. Statt eines Chefs, der alles entscheidet, organisieren sich die Mitarbeiter in Teams selbst. Ein Beispiel ist eine Softwarefirma in Leipzig mit 80 Beschäftigten: Dort gibt es keine Abteilungsleiter mehr. Wichtige Entscheidungen, etwa über neue Projekte oder sogar über Gehälter, werden gemeinsam getroffen.
+
+Die Mitarbeiter sind überwiegend zufrieden. Sie schätzen es, mitbestimmen zu können und mehr Verantwortung zu tragen. Allerdings berichten einige auch, dass Entscheidungen manchmal sehr lange dauern, weil alle mitdiskutieren wollen.
+
+Arbeitspsychologin Dr. Sandra Lenz sieht in dem Modell Chancen, aber auch Risiken. „Nicht jeder Mensch möchte ständig Verantwortung übernehmen“, sagt sie. „Manche fühlen sich ohne klare Anweisungen unsicher.“ Außerdem funktioniere das Modell eher in kleinen Firmen als in großen Konzernen.
+
+Wichtig sei vor allem, dass die Regeln klar sind: Wer darf was entscheiden, und was passiert, wenn man sich nicht einigt?""",
+ [("In der Firma in Leipzig …",["entscheiden die Mitarbeiter gemeinsam.","gibt es mehr Chefs als früher.","bestimmt der Chef die Gehälter."],"Decisiones conjuntas."),
+  ("Ein Nachteil des Modells ist, dass …",["Entscheidungen lange dauern können.","die Mitarbeiter weniger verdienen.","es keine Teams mehr gibt."],"Todos quieren discutir."),
+  ("Dr. Lenz meint, dass …",["nicht alle gern Verantwortung tragen.","das Modell in großen Firmen besser funktioniert.","Regeln nicht wichtig sind."],"Lo dice expresamente.")]),
+T2(5,"Kinder an den Herd","""Was essen Kinder eigentlich gern? Wer meint, nur Pommes und Pizza, sollte einmal die Kochschule „Kleine Köche“ in Dresden besuchen. Dort lernen Kinder zwischen sechs und zwölf Jahren, gesunde Gerichte selbst zuzubereiten – und sie essen sie mit Begeisterung.
+
+Gründerin Lisa Möller ist Ernährungsberaterin. „Kinder probieren viel eher etwas Neues, wenn sie es selbst gekocht haben“, erklärt sie. In ihren Kursen schneiden die Kinder Gemüse, kneten Teig und lernen, wie man Gewürze verwendet. Scharfe Messer sind erlaubt, allerdings erst nach einer Einführung.
+
+Die Kurse finden nachmittags und in den Ferien statt. Für Familien mit wenig Geld gibt es vergünstigte Plätze, die von einer Stiftung finanziert werden.
+
+Viele Eltern berichten, dass ihre Kinder auch zu Hause mehr helfen wollen. Eine Mutter erzählt, dass ihr Sohn seit dem Kurs jeden Sonntag das Frühstück vorbereitet. Möller plant nun, auch Kurse für Eltern und Kinder gemeinsam anzubieten.""",
+ [("Laut Frau Möller probieren Kinder Neues eher, wenn …",["sie es selbst zubereitet haben.","es süß ist.","es ihre Eltern kochen."],"Lo dice."),
+  ("Scharfe Messer dürfen die Kinder …",["nach einer Erklärung benutzen.","gar nicht benutzen.","nur zu Hause benutzen."],"Tras una introducción."),
+  ("Frau Möller möchte in Zukunft …",["gemeinsame Kurse für Familien anbieten.","nur noch Ferienkurse machen.","die Preise erhöhen."],"Padres e hijos juntos.")]),
+T2(6,"Zu Fuß über die Alpen","""Immer mehr Menschen entdecken das Weitwandern für sich: Statt einzelner Tagestouren laufen sie mehrere Tage oder sogar Wochen am Stück. Besonders beliebt ist die Alpenüberquerung von Oberstdorf nach Meran, für die man etwa sechs Tage braucht.
+
+Die Bergsportverbände beobachten diesen Trend mit gemischten Gefühlen. Einerseits freut man sich, dass mehr Menschen die Natur genießen. Andererseits sind die Hütten auf den beliebten Routen im Sommer oft komplett ausgebucht. Wer spontan kommt, findet häufig keinen Schlafplatz.
+
+Zudem unterschätzen viele Wanderer die Anforderungen. „Manche kommen in Turnschuhen und ohne Regenjacke“, berichtet ein Hüttenwirt. Die Zahl der Rettungseinsätze ist in den letzten Jahren deutlich gestiegen.
+
+Die Verbände raten deshalb, sich gut vorzubereiten: Kondition aufbauen, die Hütten früh reservieren und das Wetter im Blick behalten. Außerdem empfehlen sie, die Tour lieber im September als im Juli oder August zu machen. Dann ist es ruhiger und die Temperaturen sind angenehmer.""",
+ [("Die Bergsportverbände finden den Trend …",["teils positiv, teils problematisch.","nur positiv.","völlig falsch."],"Sentimientos encontrados."),
+  ("Ein Problem ist, dass …",["manche Wanderer schlecht ausgerüstet sind.","es zu wenige Wanderwege gibt.","die Hütten zu teuer sind."],"Zapatillas y sin chubasquero."),
+  ("Die Verbände empfehlen …",["im September zu wandern.","ohne Reservierung zu kommen.","nur im Juli zu wandern."],"Más tranquilo."),]),
+T2(7,"Neues Leben für alte Handys","""In deutschen Schubladen liegen nach Schätzungen über 200 Millionen alte Handys. Viele davon funktionieren noch. Ein Start-up aus Köln will das ändern: Es kauft gebrauchte Smartphones an, repariert sie und verkauft sie mit einem Jahr Garantie weiter.
+
+Die Preise liegen meist 30 bis 50 Prozent unter denen neuer Geräte. Besonders junge Leute und Familien nutzen das Angebot. „Für Kinder reicht oft ein älteres Modell“, sagt Gründer Malte Brenner.
+
+Geräte, die nicht mehr repariert werden können, werden fachgerecht recycelt. Denn in Handys stecken wertvolle Metalle wie Gold und Kupfer, die wiederverwendet werden können.
+
+Das Unternehmen hat inzwischen 40 Mitarbeiter, darunter viele Menschen, die vorher lange arbeitslos waren. Sie werden im Betrieb zu Technikern ausgebildet.
+
+Eine Herausforderung bleibt der Datenschutz. Viele Menschen haben Angst, dass ihre persönlichen Daten auf dem alten Handy gelesen werden. Das Unternehmen garantiert deshalb, alle Daten vollständig zu löschen, und gibt dafür ein Zertifikat.""",
+ [("Das Start-up …",["verkauft reparierte Handys weiter.","produziert neue Handys.","verschenkt alte Handys."],"Compra, repara y revende."),
+  ("Handys, die man nicht mehr reparieren kann, …",["werden recycelt.","landen im Müll.","werden zurückgeschickt."],"Reciclaje."),
+  ("Viele Menschen sorgen sich um …",["ihre persönlichen Daten.","die Garantie.","den Preis."],"Protección de datos.")]),
+T2(8,"Senioren gehen online","""Fast jeder dritte Mensch über 70 nutzt in Deutschland kein Internet. Das hat Folgen: Termine beim Amt, Bankgeschäfte oder Zugtickets lassen sich immer häufiger nur noch online erledigen. Wer nicht digital ist, wird schnell abgehängt.
+
+In Augsburg gibt es deshalb seit zwei Jahren sogenannte „Digital-Paten“. Das sind Freiwillige, meist selbst im Rentenalter, die anderen Senioren zu Hause helfen. Sie richten Tablets ein, erklären Videoanrufe und zeigen, wie man sicher im Internet einkauft.
+
+„Ältere Menschen lernen lieber von Gleichaltrigen“, sagt Projektleiterin Ute Wagner. „Da trauen sie sich eher, Fragen zu stellen, die ihnen peinlich sind.“
+
+Das Angebot ist kostenlos. Finanziert wird es von der Stadt und einer örtlichen Bank. Inzwischen gibt es 50 Paten, aber die Warteliste ist lang.
+
+Besonders wichtig ist den Organisatoren das Thema Sicherheit. Immer wieder versuchen Betrüger, älteren Menschen im Internet Geld abzunehmen. Deshalb gibt es jeden Monat einen Vortrag zu diesem Thema in der Stadtbücherei.""",
+ [("Viele ältere Menschen haben Nachteile, weil …",["vieles nur noch online geht.","sie kein Telefon haben.","die Ämter geschlossen sind."],"Trámites online."),
+  ("Die Digital-Paten sind …",["meist selbst ältere Menschen.","Studenten.","Bankmitarbeiter."],"Jubilados en su mayoría."),
+  ("Jeden Monat gibt es …",["einen Vortrag über Betrug im Internet.","einen Kurs für Paten.","ein Fest in der Bücherei."],"Sobre estafas.")]),
+T2(9,"Ein Museum zum Anfassen","""„Bitte nicht berühren“ – dieses Schild sucht man im neuen Technikmuseum in Bremen vergeblich. Hier sollen die Besucher alles ausprobieren: Sie können an einem alten Flugzeug-Cockpit sitzen, Roboter steuern oder eine Brücke aus Holzklötzen bauen.
+
+Das Konzept richtet sich vor allem an Familien und Schulklassen. „Kinder lernen am besten, wenn sie selbst etwas tun“, erklärt Museumsdirektor Jan Holt. Für jede Station gibt es Erklärungen in vier Sprachen und für Kinder in besonders einfacher Sprache.
+
+Seit der Eröffnung im März kamen bereits 80.000 Besucher – doppelt so viele wie erwartet. Am Wochenende bilden sich lange Schlangen vor dem Eingang. Das Museum empfiehlt deshalb, Tickets vorab im Internet zu kaufen.
+
+Kritik gibt es vor allem an den Preisen: Eine Familienkarte kostet 38 Euro. Das Museum verweist darauf, dass Schulklassen kostenlos kommen dürfen. Außerdem ist der Eintritt am ersten Mittwoch im Monat für alle frei.""",
+ [("Im Museum dürfen die Besucher …",["die Ausstellungsstücke benutzen.","nichts anfassen.","nur fotografieren."],"Todo se puede tocar."),
+  ("Seit März …",["kamen mehr Besucher als geplant.","ist das Museum fast leer.","gibt es keine Schulklassen."],"El doble de lo esperado."),
+  ("Schulklassen …",["zahlen keinen Eintritt.","müssen 38 Euro zahlen.","dürfen nur mittwochs kommen."],"Gratis.")]),
+T2(10,"Hitze in der Stadt","""Die Sommer in Deutschland werden heißer. Besonders in den Städten steigen die Temperaturen stark, weil Beton und Asphalt die Wärme speichern. In Frankfurt wurden im vergangenen Juli an mehreren Tagen über 38 Grad gemessen.
+
+Die Stadt reagiert mit verschiedenen Maßnahmen. Auf Spielplätzen werden Sonnensegel aufgehängt, und in der Innenstadt sollen 500 neue Bäume gepflanzt werden. Außerdem gibt es eine Karte im Internet, auf der kühle Orte wie Kirchen, Bibliotheken und Parks eingezeichnet sind.
+
+Besonders gefährdet sind ältere Menschen, die allein leben. Ein Pilotprojekt setzt deshalb auf Nachbarschaftshilfe: Freiwillige rufen an heißen Tagen bei Senioren an und fragen, ob sie genug trinken und ob sie etwas brauchen.
+
+Experten fordern noch mehr. „Wir müssen die Städte grundsätzlich anders planen“, sagt eine Stadtplanerin. „Mehr Grünflächen, helle Dächer und Wasser in der Stadt.“ Das koste viel Geld, aber nichts zu tun, werde langfristig teurer.""",
+ [("In Städten ist es besonders heiß, weil …",["Beton und Asphalt Wärme speichern.","es weniger Wind gibt.","die Sonne stärker scheint."],"Almacenan calor."),
+  ("Die Karte im Internet zeigt …",["Orte, an denen es kühl ist.","die Temperatur jeder Straße.","neue Bäume."],"Lugares frescos."),
+  ("Die Stadtplanerin meint, dass …",["Nichtstun auf Dauer mehr kostet.","die Maßnahmen ausreichen.","Bäume nicht helfen."],"Lo dice.")]),
+]
+PRACTICAS+=[
+T2(11,"Weniger Fleisch in der Kantine","""Die Kantine eines großen Versicherungsunternehmens in Hannover hat ihr Angebot umgestellt: An drei Tagen pro Woche gibt es nur noch vegetarische Gerichte. Fleisch und Fisch werden nur noch montags und donnerstags angeboten.
+
+Die Entscheidung hat zunächst für Aufregung gesorgt. Einige Mitarbeiter beschwerten sich, sie wollten selbst bestimmen, was sie essen. Die Firmenleitung betont jedoch, dass niemand gezwungen werde: Wer an den vegetarischen Tagen Fleisch essen möchte, könne sich etwas mitbringen.
+
+Nach einem halben Jahr fällt die Bilanz überraschend positiv aus. Die Zahl der Essen ist kaum gesunken, und in einer Umfrage gaben zwei Drittel der Mitarbeiter an, mit dem neuen Angebot zufrieden zu sein. Viele loben die größere Auswahl an Gemüsegerichten.
+
+Hintergrund der Umstellung sind Klimaschutz und Gesundheit. Die Kantine spart nach eigenen Angaben jährlich mehrere Tonnen CO2. Außerdem sind die Gerichte im Durchschnitt 50 Cent günstiger geworden, weil Gemüse billiger ist als Fleisch.""",
+ [("An drei Tagen pro Woche …",["gibt es kein Fleisch in der Kantine.","ist die Kantine geschlossen.","gibt es nur Fisch."],"Solo vegetariano."),
+  ("Mitarbeiter, die Fleisch essen möchten, …",["können eigenes Essen mitbringen.","müssen mehr bezahlen.","dürfen nicht in die Kantine."],"Lo dice la dirección."),
+  ("Nach sechs Monaten …",["sind die meisten Mitarbeiter zufrieden.","essen viel weniger Leute in der Kantine.","gibt es wieder jeden Tag Fleisch."],"Dos tercios contentos.")]),
+T2(12,"Die Rückkehr der Wölfe","""Vor über hundert Jahren galt der Wolf in Deutschland als ausgerottet. Heute leben wieder mehr als 1000 Tiere im Land, vor allem im Osten und Norden. Für Naturschützer ist das ein großer Erfolg.
+
+Viele Schäfer sehen das anders. Immer wieder werden Schafe von Wölfen gerissen. Zwar bezahlt der Staat Entschädigungen und unterstützt den Bau von Elektrozäunen. Doch die Schäfer klagen über viel Bürokratie und zusätzliche Arbeit.
+
+Auch manche Dorfbewohner haben Angst, besonders wenn Wölfe in der Nähe von Häusern gesehen werden. Experten beruhigen jedoch: Wölfe sind normalerweise scheu und meiden Menschen. Angriffe auf Menschen hat es in Deutschland seit der Rückkehr der Tiere nicht gegeben.
+
+Wichtig sei, Wölfe nicht zu füttern, damit sie sich nicht an Menschen gewöhnen. Wer einem Wolf begegnet, sollte stehen bleiben, laut sprechen und langsam zurückgehen – auf keinen Fall weglaufen.""",
+ [("Für Naturschützer ist die Rückkehr der Wölfe …",["positiv.","gefährlich.","unwichtig."],"Un gran éxito."),
+  ("Die Schäfer kritisieren vor allem …",["den Aufwand mit Formularen und Zäunen.","dass es keine Hilfe vom Staat gibt.","die Naturschützer."],"Burocracia y trabajo extra."),
+  ("Wenn man einen Wolf sieht, soll man …",["nicht weglaufen.","ihn füttern.","schnell wegrennen."],"Quedarse y retroceder despacio.")]),
+T2(13,"Wohnen auf kleinstem Raum","""Zwölf Quadratmeter, darin Bett, Küche, Bad und Schreibtisch: So sieht das Leben in einem sogenannten Mikroapartment aus. In vielen Großstädten werden solche Wohnungen immer beliebter, vor allem bei Studenten und Berufsanfängern.
+
+Der Grund liegt auf der Hand: Normale Wohnungen sind in Städten wie München oder Frankfurt für viele kaum noch bezahlbar. Ein Mikroapartment ist zwar pro Quadratmeter oft teurer, insgesamt aber günstiger als eine größere Wohnung. Meist sind die Apartments möbliert, und Internet und Strom sind in der Miete enthalten.
+
+Viele Gebäude bieten zusätzlich Gemeinschaftsräume an: eine große Küche, einen Fitnessraum oder eine Dachterrasse. So soll niemand vereinsamen.
+
+Kritiker sehen den Trend skeptisch. Sie bemängeln, dass Investoren vor allem an hohen Gewinnen interessiert seien. Familien profitierten davon gar nicht, denn für sie werde weiterhin zu wenig gebaut. Ein Mieterverband fordert deshalb, dass Städte beim Bau neuer Wohnungen stärker auf eine Mischung achten.""",
+ [("Mikroapartments sind beliebt, weil …",["sie insgesamt weniger kosten.","sie besonders groß sind.","sie auf dem Land liegen."],"Más baratos en total."),
+  ("In der Miete ist oft … enthalten.",["Internet","ein Auto","ein Parkplatz"],"Internet y luz."),
+  ("Kritiker meinen, dass …",["für Familien zu wenig gebaut wird.","Mikroapartments zu billig sind.","es zu viele Gemeinschaftsräume gibt."],"Lo dicen.")]),
+T2(14,"Freiwilliges Jahr nach der Schule","""Rund 100.000 junge Menschen machen in Deutschland jedes Jahr nach der Schule einen Freiwilligendienst. Sie arbeiten zwölf Monate in Krankenhäusern, Kindergärten, Altenheimen oder Umweltprojekten. Dafür bekommen sie ein kleines Taschengeld und sind sozialversichert.
+
+Für viele ist das Jahr eine Chance, sich beruflich zu orientieren. „Ich wusste nach dem Abitur nicht, was ich studieren soll“, erzählt die 19-jährige Lea, die in einer Behindertenwerkstatt arbeitet. „Jetzt weiß ich: Ich will Sozialarbeit studieren.“
+
+Doch nicht alle können sich ein Freiwilligenjahr leisten. Das Taschengeld beträgt höchstens etwa 600 Euro im Monat – für junge Menschen, die nicht mehr bei den Eltern wohnen, oft zu wenig. Verbände fordern deshalb eine bessere Bezahlung.
+
+Auch die Einrichtungen profitieren. Sie loben das Engagement der Freiwilligen, betonen aber, dass diese keine ausgebildeten Fachkräfte ersetzen können und sollen.""",
+ [("Die Freiwilligen bekommen …",["ein Taschengeld.","ein volles Gehalt.","kein Geld."],"Pequeña asignación."),
+  ("Lea hat durch das Jahr …",["ihren Berufswunsch gefunden.","ihr Studium beendet.","einen festen Job bekommen."],"Quiere estudiar trabajo social."),
+  ("Die Einrichtungen sagen, dass Freiwillige …",["keine Fachkräfte ersetzen sollen.","besser als Fachkräfte arbeiten.","zu teuer sind."],"Lo subrayan.")]),
+T2(15,"Wenn das Handy das Portemonnaie ersetzt","""Bargeld verliert in Deutschland an Bedeutung. Noch vor zehn Jahren wurde der Großteil aller Einkäufe bar bezahlt, heute ist es weniger als die Hälfte. Immer mehr Menschen zahlen mit Karte oder mit dem Smartphone.
+
+Vor allem jüngere Menschen schätzen das kontaktlose Bezahlen. Es geht schnell, und man braucht kein Kleingeld. Auch viele Geschäfte freuen sich, weil sie weniger Bargeld zählen und zur Bank bringen müssen.
+
+Doch es gibt auch Bedenken. Datenschützer warnen, dass beim digitalen Bezahlen Informationen über das Kaufverhalten gesammelt werden können. Ältere Menschen fühlen sich oft unsicher mit der neuen Technik. Und was passiert, wenn das Netz ausfällt oder der Akku leer ist?
+
+Eine Umfrage zeigt: Die Mehrheit der Deutschen möchte auch in Zukunft die Wahl haben. Verbraucherschützer fordern deshalb, dass Geschäfte weiterhin Bargeld annehmen müssen.""",
+ [("Heute bezahlen die Deutschen …",["seltener bar als früher.","fast nur bar.","nur mit dem Handy."],"Menos de la mitad en efectivo."),
+  ("Geschäfte finden digitales Bezahlen gut, weil …",["sie weniger mit Bargeld arbeiten müssen.","es billiger für die Kunden ist.","sie mehr verkaufen."],"Menos dinero que contar."),
+  ("Verbraucherschützer möchten, dass …",["man weiterhin bar bezahlen kann.","Bargeld abgeschafft wird.","nur noch mit Karte gezahlt wird."],"Que se siga aceptando.")]),
+T2(16,"Ein Bauernhof mitten in der Stadt","""Kühe, Ziegen und Hühner – mitten in einem Wohngebiet von Stuttgart. Der Stadtbauernhof „Grünes Herz“ existiert seit über 30 Jahren und ist ein beliebtes Ziel für Familien und Schulklassen.
+
+Kinder können hier lernen, woher Milch und Eier kommen, Tiere füttern und im Garten mithelfen. Viele Stadtkinder haben noch nie eine Kuh aus der Nähe gesehen. „Manche glauben, Milch wird in der Fabrik gemacht“, erzählt Leiterin Anna Berger lachend.
+
+Der Hof wird von einem Verein betrieben und finanziert sich durch Spenden, Mitgliedsbeiträge und einen kleinen Hofladen. Dort gibt es Eier, Honig und Gemüse aus eigenem Anbau.
+
+Doch die Zukunft des Hofes ist unsicher. Das Grundstück gehört der Stadt, die dort eigentlich Wohnungen bauen möchte. Eltern und Lehrer haben eine Petition gestartet, um den Hof zu retten. Bisher haben über 15.000 Menschen unterschrieben. Der Gemeinderat will im Dezember entscheiden.""",
+ [("Auf dem Hof lernen Kinder, …",["woher Lebensmittel kommen.","wie man Fabriken baut.","wie man reitet."],"Leche y huevos."),
+  ("Der Hof finanziert sich unter anderem durch …",["einen eigenen Laden.","die Stadt.","Eintrittsgeld."],"Tienda de la granja."),
+  ("Die Zukunft des Hofes ist unsicher, weil …",["die Stadt dort Wohnungen bauen will.","es zu wenige Besucher gibt.","die Tiere krank sind."],"Quiere construir viviendas.")]),
+T2(17,"Lesen gegen Langeweile im Wartezimmer","""In vielen Arztpraxen liegen alte Zeitschriften, die niemand mehr lesen möchte. Eine Kinderärztin aus Münster hatte deshalb eine andere Idee: Sie hat in ihrem Wartezimmer ein Regal mit Kinderbüchern aufgestellt, die die Familien mit nach Hause nehmen dürfen.
+
+Die Bücher stammen aus Spenden. Eltern bringen Bücher, die ihre Kinder nicht mehr lesen, und andere nehmen sie mit. „Das Regal ist nie leer“, freut sich die Ärztin. Besonders wichtig ist ihr, dass auch Bücher in anderen Sprachen dabei sind, zum Beispiel auf Türkisch, Arabisch und Russisch.
+
+Hintergrund ist eine Studie, nach der in vielen Familien kaum vorgelesen wird. Dabei ist Vorlesen sehr wichtig für die Sprachentwicklung von Kindern. Die Ärztin gibt deshalb bei den Vorsorgeuntersuchungen auch Tipps zum Vorlesen.
+
+Inzwischen haben mehrere Praxen in der Stadt die Idee übernommen. Eine Buchhandlung unterstützt das Projekt mit neuen Büchern.""",
+ [("Im Wartezimmer können Familien …",["Bücher mitnehmen.","Zeitschriften kaufen.","nur vor Ort lesen."],"Se los pueden llevar."),
+  ("Die Bücher …",["werden von Familien gespendet.","kauft die Ärztin.","sind nur auf Deutsch."],"Donaciones; también otros idiomas."),
+  ("Die Ärztin möchte, dass Eltern …",["ihren Kindern mehr vorlesen.","weniger Bücher kaufen.","öfter in die Praxis kommen."],"Consejos sobre leer en voz alta.")]),
+T2(18,"Nachtzüge kehren zurück","""Lange Zeit schien es, als hätten Nachtzüge keine Zukunft. Viele Verbindungen wurden eingestellt, weil Billigflüge günstiger waren. Doch jetzt erleben die Züge eine Renaissance: Neue Linien verbinden Deutschland mit Städten wie Wien, Paris, Amsterdam und Stockholm.
+
+Viele Reisende wählen den Nachtzug aus Umweltgründen. Eine Zugfahrt verursacht deutlich weniger CO2 als ein Flug. Außerdem spart man eine Hotelnacht und kommt morgens ausgeschlafen mitten in der Stadt an – zumindest in der Theorie.
+
+Denn nicht immer läuft alles glatt. Reisende beklagen sich über Verspätungen, alte Wagen und kaputte Klimaanlagen. Auch die Preise sind nicht immer niedrig: Für ein Bett im Schlafwagen zahlt man oft mehr als für einen Flug.
+
+Die Bahnunternehmen versprechen Besserung. Bis 2028 sollen neue, modernere Züge eingesetzt werden. Experten fordern zudem, dass die Politik Zugreisen günstiger macht, etwa durch niedrigere Gebühren für die Nutzung der Schienen.""",
+ [("Früher wurden viele Nachtzüge eingestellt, weil …",["Fliegen billiger war.","sie zu langsam waren.","niemand nachts reisen wollte."],"Vuelos baratos."),
+  ("Viele Menschen nehmen den Nachtzug, weil …",["er umweltfreundlicher ist.","er immer pünktlich ist.","er sehr billig ist."],"Menos CO2."),
+  ("Reisende kritisieren unter anderem …",["alte Wagen.","zu wenig Platz für Fahrräder.","das Essen."],"Vagones viejos.")]),
+T2(19,"Sport im Büro","""Rückenschmerzen gehören zu den häufigsten Gründen, warum Arbeitnehmer krank zu Hause bleiben. Viele Unternehmen versuchen deshalb, ihre Mitarbeiter in Bewegung zu bringen.
+
+Ein Logistikunternehmen in Nürnberg bietet seit einem Jahr eine „bewegte Pause“ an: Jeden Tag um 11 Uhr kommt eine Physiotherapeutin für 15 Minuten ins Büro und macht mit den Mitarbeitern einfache Übungen. Die Teilnahme ist freiwillig und zählt als Arbeitszeit.
+
+Anfangs machten nur wenige mit, weil es ihnen peinlich war, vor den Kollegen Sport zu treiben. Inzwischen nehmen etwa 70 Prozent teil. Die Zahl der Krankheitstage wegen Rückenproblemen ist um ein Drittel gesunken.
+
+Zusätzlich hat das Unternehmen höhenverstellbare Schreibtische angeschafft, an denen man auch im Stehen arbeiten kann. „Die beste Haltung ist immer die nächste“, sagt die Physiotherapeutin. Wichtig sei vor allem, nicht stundenlang in derselben Position zu bleiben.""",
+ [("Die „bewegte Pause“ …",["gilt als Arbeitszeit.","müssen alle machen.","dauert eine Stunde."],"Voluntaria y cuenta como trabajo."),
+  ("Am Anfang machten wenige mit, weil …",["es ihnen unangenehm war.","sie keine Zeit hatten.","sie Rückenschmerzen hatten."],"Les daba vergüenza."),
+  ("Die Physiotherapeutin rät, …",["oft die Position zu wechseln.","immer zu stehen.","nur zu sitzen."],"La mejor postura es la siguiente.")]),
+T2(20,"Ein Festival ohne Müll","""Nach großen Musikfestivals sehen die Wiesen oft aus wie eine Müllhalde: Zelte, Flaschen, Plastikbecher. Ein Festival in Schleswig-Holstein will zeigen, dass es auch anders geht.
+
+Die Veranstalter haben ein Pfandsystem eingeführt: Für jedes Zelt zahlen die Besucher zehn Euro Pfand, die sie zurückbekommen, wenn sie ihr Zelt wieder mitnehmen. Getränke gibt es nur in Mehrwegbechern, und an den Essensständen werden Teller und Besteck gespült statt weggeworfen.
+
+Das Ergebnis kann sich sehen lassen: Die Müllmenge ist um 70 Prozent gesunken. Auch die Kosten für die Reinigung des Geländes sind deutlich niedriger.
+
+Nicht alles funktioniert perfekt. Manche Besucher lassen ihr Zelt trotzdem zurück und verzichten lieber auf das Pfand. Die Zelte werden dann gesammelt und an Obdachlosenprojekte gespendet.
+
+Die Organisatoren hoffen, dass andere Festivals dem Beispiel folgen. Mehrere Veranstalter haben bereits Interesse gezeigt.""",
+ [("Das Pfand für die Zelte bekommt man zurück, wenn …",["man das Zelt wieder mitnimmt.","man das Zelt spendet.","man früh abreist."],"Lo dice."),
+  ("Teller und Besteck …",["werden gewaschen und wiederverwendet.","sind aus Papier.","bringen die Besucher mit."],"Se lavan."),
+  ("Zurückgelassene Zelte …",["bekommen Projekte für Obdachlose.","werden verbrannt.","verkauft das Festival."],"Donadas.")]),
+]
