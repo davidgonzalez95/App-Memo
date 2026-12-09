@@ -227569,14 +227569,14 @@
        "exp": "Popescu."
       },
       {
-       "p": "Musikunterricht kostet viel Geld.",
+       "p": "Viele Familien können sich den Unterricht nicht leisten.",
        "o": [
         "Moderator",
         "Elena Popescu",
         "Thomas Hahn"
        ],
-       "c": 0,
-       "exp": "Observación del moderador."
+       "c": 2,
+       "exp": "Hahn: para muchas familias es demasiado."
       },
       {
        "p": "Alle Kinder sollten die Chance haben, Musik zu machen.",
