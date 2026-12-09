@@ -224885,6 +224885,3386 @@
    ]
   },
   {
+   "id": "goethe-b1-hoeren-t4-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 1",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Sabine Roth, Mutter von zwei Kindern und Dr. Martin Kühn, Tierarzt über das Thema „Kinder und Haustiere“.",
+     "beispiel": {
+      "p": "Haustiere können Kindern helfen, Verantwortung zu lernen.",
+      "o": [
+       "Moderator",
+       "Sabine Roth",
+       "Martin Kühn"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p1",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend und herzlich willkommen! Viele Kinder wünschen sich ein Haustier. Aber ist das immer eine gute Idee? Frau Roth, Ihre Kinder haben einen Hund. Wie kam es dazu?"
+       ],
+       [
+        "F1",
+        "Meine Kinder haben jahrelang gebettelt. Am Ende haben wir nachgegeben. Ich muss sagen: Die Kinder haben dadurch viel gelernt, vor allem Verantwortung. Sie gehen jeden Tag mit dem Hund raus, auch bei Regen."
+       ],
+       [
+        "M2",
+        "Das freut mich zu hören. Leider sehe ich in meiner Praxis oft das Gegenteil. Nach ein paar Wochen haben die Kinder keine Lust mehr, und die Eltern müssen alles machen."
+       ],
+       [
+        "M1",
+        "Was raten Sie Eltern also, Herr Kühn?"
+       ],
+       [
+        "M2",
+        "Sie sollten sich klarmachen, dass am Ende sie selbst verantwortlich sind. Ein Hund lebt fünfzehn Jahre. Das Kind ist dann längst ausgezogen."
+       ],
+       [
+        "F1",
+        "Das stimmt. Mir war vorher auch nicht klar, wie teuer ein Hund ist. Futter, Tierarzt, Versicherung, das sind bei uns fast hundert Euro im Monat."
+       ],
+       [
+        "M1",
+        "Gibt es Tiere, die für Kinder besser geeignet sind als andere?"
+       ],
+       [
+        "M2",
+        "Viele Eltern denken, Kaninchen oder Meerschweinchen sind einfach. Das ist ein Irrtum. Diese Tiere brauchen viel Platz und mögen es nicht, wenn man sie hochhebt."
+       ],
+       [
+        "F1",
+        "Unsere Nachbarn haben Katzen. Die sind ziemlich unabhängig. Das passt vielleicht besser zu Familien, die viel arbeiten."
+       ],
+       [
+        "M1",
+        "Und wenn man in den Urlaub fährt?"
+       ],
+       [
+        "F1",
+        "Wir nehmen den Hund immer mit. Wir suchen nur Ferienwohnungen, wo Hunde erlaubt sind."
+       ],
+       [
+        "M2",
+        "Das ist ideal. Ich empfehle außerdem, vor dem Kauf ein Tier aus dem Tierheim auszuprobieren, zum Beispiel als Pate. Dann merkt man schnell, ob es passt."
+       ],
+       [
+        "M1",
+        "Vielen Dank für das Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Oft verlieren Kinder schnell das Interesse am Tier.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 2,
+       "exp": "Kühn lo ve en su consulta."
+      },
+      {
+       "p": "Eltern müssen wissen, dass sie die Verantwortung tragen.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 2,
+       "exp": "Kühn: al final son ellos."
+      },
+      {
+       "p": "Ein Hund kostet mehr, als ich gedacht hatte.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 1,
+       "exp": "Roth: casi cien euros al mes."
+      },
+      {
+       "p": "Gibt es Tiere, die besonders gut zu Kindern passen?",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Kleine Tiere wie Kaninchen sind nicht so einfach, wie viele glauben.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 2,
+       "exp": "Kühn: es un error."
+      },
+      {
+       "p": "Katzen passen vielleicht zu Familien mit wenig Zeit.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 1,
+       "exp": "Roth: son independientes."
+      },
+      {
+       "p": "Wir fahren nur dorthin, wo das Tier mitdarf.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 1,
+       "exp": "Roth: apartamentos donde se admiten perros."
+      },
+      {
+       "p": "Man sollte zuerst testen, ob ein Tier zur Familie passt.",
+       "o": [
+        "Moderator",
+        "Sabine Roth",
+        "Martin Kühn"
+       ],
+       "c": 2,
+       "exp": "Kühn: apadrinar en el refugio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 2",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Julia Weiß, Personalleiterin und Kevin Brandt, Bürokaufmann über das Thema „Smartphones am Arbeitsplatz“.",
+     "beispiel": {
+      "p": "In unserer Firma darf man das Handy nur in der Pause benutzen.",
+      "o": [
+       "Moderator",
+       "Julia Weiß",
+       "Kevin Brandt"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Heute sprechen wir über ein Thema, das viele betrifft: das private Handy bei der Arbeit. Frau Weiß, in Ihrer Firma gibt es klare Regeln. Welche?"
+       ],
+       [
+        "F1",
+        "Unsere Mitarbeiter dürfen das Handy in der Pause benutzen, aber nicht am Arbeitsplatz. Wir haben festgestellt, dass viele sich sonst ständig ablenken lassen."
+       ],
+       [
+        "M2",
+        "Ich finde das ehrlich gesagt übertrieben. Wir sind doch erwachsen. Ich schaue kurz auf mein Handy, wenn meine Kinder mir schreiben. Das sind zwei Minuten, das schadet der Arbeit nicht."
+       ],
+       [
+        "F1",
+        "Natürlich gibt es Ausnahmen. Wer Kinder hat oder einen kranken Angehörigen, kann das mit seinem Chef besprechen."
+       ],
+       [
+        "M1",
+        "Herr Brandt, glauben Sie, dass Sie mit Handy weniger produktiv sind?"
+       ],
+       [
+        "M2",
+        "Nein. Ich arbeite sogar oft mit dem Handy, zum Beispiel wenn ich unterwegs E-Mails lese. Die Grenze zwischen Arbeit und Privatleben ist doch längst verschwunden."
+       ],
+       [
+        "F1",
+        "Genau das ist das Problem. Viele lesen abends noch Mails und können nicht mehr abschalten. Deshalb schicken wir nach achtzehn Uhr keine Mails mehr."
+       ],
+       [
+        "M1",
+        "Das ist interessant. Wie reagieren die Mitarbeiter darauf?"
+       ],
+       [
+        "F1",
+        "Am Anfang waren einige skeptisch. Jetzt sind die meisten froh darüber."
+       ],
+       [
+        "M2",
+        "Das würde ich mir auch wünschen. Mein Chef schreibt manchmal noch um elf Uhr nachts."
+       ],
+       [
+        "M1",
+        "Man sieht also: Es geht nicht nur um private Handys."
+       ],
+       [
+        "M2",
+        "Richtig. Ich glaube, wir brauchen keine Verbote, sondern Chefs, die ein gutes Beispiel geben."
+       ],
+       [
+        "F1",
+        "Da stimme ich Ihnen zu. Regeln funktionieren nur, wenn auch die Führung sie respektiert."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Ein kurzer Blick aufs Handy schadet der Arbeit nicht.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 2,
+       "exp": "Brandt: dos minutos."
+      },
+      {
+       "p": "Wer familiäre Gründe hat, kann eine Ausnahme bekommen.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 1,
+       "exp": "Weiß: hablarlo con el jefe."
+      },
+      {
+       "p": "Ich benutze das Handy auch für meine Arbeit.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 2,
+       "exp": "Brandt: correos fuera."
+      },
+      {
+       "p": "Viele Menschen können abends nicht abschalten.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 1,
+       "exp": "Weiß: por eso no envían correos tras las 18."
+      },
+      {
+       "p": "Wie finden die Mitarbeiter diese Regel?",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Mein Vorgesetzter schickt sehr spät noch Nachrichten.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 2,
+       "exp": "Brandt: a las once."
+      },
+      {
+       "p": "Es geht also um mehr als private Telefone.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 0,
+       "exp": "Conclusión del moderador."
+      },
+      {
+       "p": "Chefs müssen sich selbst an die Regeln halten.",
+       "o": [
+        "Moderator",
+        "Julia Weiß",
+        "Kevin Brandt"
+       ],
+       "c": 1,
+       "exp": "Weiß: la dirección debe respetarlas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 3",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Anna Petersen, Architektin und Stefan Huber, Landwirt über das Thema „Leben in der Großstadt oder auf dem Land?“.",
+     "beispiel": {
+      "p": "In der Stadt brauche ich kein eigenes Auto.",
+      "o": [
+       "Moderator",
+       "Anna Petersen",
+       "Stefan Huber"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p3",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Immer mehr Menschen ziehen in die großen Städte, gleichzeitig suchen viele Familien Ruhe auf dem Land. Frau Petersen, Sie leben in Hamburg. Warum?"
+       ],
+       [
+        "F1",
+        "Weil ich alles in der Nähe habe: Arbeit, Kultur, Freunde. Ich brauche kein Auto, und abends kann ich spontan ins Kino gehen."
+       ],
+       [
+        "M2",
+        "Das ist schön, aber für mich wäre das nichts. Ich brauche Platz und Natur. Auf unserem Hof kann ich morgens aus dem Fenster schauen und sehe nur Felder."
+       ],
+       [
+        "M1",
+        "Herr Huber, ist das Leben auf dem Land nicht auch schwierig?"
+       ],
+       [
+        "M2",
+        "In manchen Dingen schon. Der nächste Arzt ist fünfzehn Kilometer entfernt, und der Bus fährt nur dreimal am Tag. Ohne Auto geht es nicht."
+       ],
+       [
+        "F1",
+        "Genau das schreckt viele ab. Andererseits sind die Mieten in der Stadt so hoch geworden, dass sich Familien kaum noch eine Wohnung leisten können."
+       ],
+       [
+        "M1",
+        "Als Architektin kennen Sie sich da aus. Gibt es Lösungen?"
+       ],
+       [
+        "F1",
+        "Wir müssen in den Städten mehr in die Höhe bauen und alte Bürogebäude in Wohnungen umwandeln. Aber das dauert."
+       ],
+       [
+        "M2",
+        "Bei uns stehen dagegen Häuser leer. Junge Leute ziehen weg, weil es keine Arbeit gibt."
+       ],
+       [
+        "M1",
+        "Kann das Homeoffice etwas ändern?"
+       ],
+       [
+        "M2",
+        "Ich hoffe es. Seit es bei uns schnelles Internet gibt, sind tatsächlich zwei junge Familien zugezogen."
+       ],
+       [
+        "F1",
+        "Das glaube ich gern. Ich könnte mir übrigens auch vorstellen, später auf dem Land zu leben, wenn ich Kinder habe."
+       ],
+       [
+        "M2",
+        "Dann sind Sie herzlich eingeladen!"
+       ],
+       [
+        "M1",
+        "Vielen Dank für das Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Ich brauche viel Natur um mich herum.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 2,
+       "exp": "Huber: campos."
+      },
+      {
+       "p": "Ist das Leben auf dem Land nicht auch kompliziert?",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Man braucht unbedingt ein Auto.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 2,
+       "exp": "Huber: médico lejos, autobús escaso."
+      },
+      {
+       "p": "Wohnen in der Stadt ist für Familien zu teuer geworden.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 1,
+       "exp": "Petersen: alquileres."
+      },
+      {
+       "p": "Man sollte Büros in Wohnungen umbauen.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 1,
+       "exp": "Petersen: oficinas antiguas."
+      },
+      {
+       "p": "Junge Menschen verlassen das Dorf, weil sie keine Arbeit finden.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 2,
+       "exp": "Huber: casas vacías."
+      },
+      {
+       "p": "Neue Familien sind wegen des Internets gekommen.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 2,
+       "exp": "Huber: dos familias."
+      },
+      {
+       "p": "Mit Kindern würde ich vielleicht aufs Land ziehen.",
+       "o": [
+        "Moderator",
+        "Anna Petersen",
+        "Stefan Huber"
+       ],
+       "c": 1,
+       "exp": "Petersen: más adelante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 4",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Monika Schulz, Erzieherin und Daniel Fischer, Vater von drei Kindern über das Thema „Taschengeld für Kinder“.",
+     "beispiel": {
+      "p": "Unsere Kinder bekommen seit dem Schulanfang Taschengeld.",
+      "o": [
+       "Moderator",
+       "Monika Schulz",
+       "Daniel Fischer"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p4",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Ab wann sollen Kinder Taschengeld bekommen, und wie viel? Darüber sprechen wir heute. Herr Fischer, wie machen Sie das?"
+       ],
+       [
+        "M2",
+        "Unsere Kinder bekommen Taschengeld, seit sie in die Schule gehen. Die Jüngste, sie ist sieben, bekommt zwei Euro pro Woche. Die Großen bekommen ihr Geld einmal im Monat."
+       ],
+       [
+        "F1",
+        "Das finde ich gut. Kleine Kinder haben noch kein Gefühl für lange Zeiträume. Ein Monat ist für sie eine Ewigkeit."
+       ],
+       [
+        "M1",
+        "Frau Schulz, was lernen Kinder durch Taschengeld?"
+       ],
+       [
+        "F1",
+        "Sie lernen, mit Geld umzugehen. Wenn sie alles am ersten Tag für Süßigkeiten ausgeben, haben sie den Rest der Woche nichts. Das ist eine wichtige Erfahrung."
+       ],
+       [
+        "M2",
+        "Bei meinem Sohn war das genau so. Inzwischen spart er sogar für ein Fahrrad."
+       ],
+       [
+        "M1",
+        "Sollten Eltern bestimmen, wofür das Geld ausgegeben wird?"
+       ],
+       [
+        "F1",
+        "Nein, das Geld gehört dem Kind. Natürlich gibt es Grenzen, zum Beispiel bei gefährlichen Dingen. Aber sonst sollten die Kinder frei entscheiden."
+       ],
+       [
+        "M2",
+        "Da bin ich etwas anderer Meinung. Wenn meine Tochter nur Süßes kauft, sage ich schon etwas."
+       ],
+       [
+        "M1",
+        "Und sollten Kinder für Hilfe im Haushalt extra Geld bekommen?"
+       ],
+       [
+        "M2",
+        "Bei uns nicht. Den Tisch decken oder das Zimmer aufräumen, das gehört einfach dazu."
+       ],
+       [
+        "F1",
+        "Das sehe ich genauso. Für besondere Aufgaben, wie das Auto waschen, kann man aber eine kleine Belohnung geben."
+       ],
+       [
+        "M1",
+        "Vielen Dank für diese Tipps."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Für kleine Kinder ist ein Monat sehr lang.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 1,
+       "exp": "Schulz: una eternidad."
+      },
+      {
+       "p": "Was lernen Kinder durch Taschengeld?",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Wenn das Geld sofort weg ist, lernen Kinder etwas daraus.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 1,
+       "exp": "Schulz: experiencia importante."
+      },
+      {
+       "p": "Mein Sohn legt jetzt Geld für etwas Großes zur Seite.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 2,
+       "exp": "Fischer: una bici."
+      },
+      {
+       "p": "Kinder sollen selbst entscheiden, was sie kaufen.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 1,
+       "exp": "Schulz: el dinero es del niño."
+      },
+      {
+       "p": "Ich sage etwas, wenn mein Kind nur Süßigkeiten kauft.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 2,
+       "exp": "Fischer: no está de acuerdo del todo."
+      },
+      {
+       "p": "Normale Hilfe zu Hause bezahlen wir nicht.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 2,
+       "exp": "Fischer: forma parte."
+      },
+      {
+       "p": "Für besondere Arbeiten kann man etwas Geld geben.",
+       "o": [
+        "Moderator",
+        "Monika Schulz",
+        "Daniel Fischer"
+       ],
+       "c": 1,
+       "exp": "Schulz: lavar el coche."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 5",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Helga Wagner, Rentnerin und Tim Becker, Student über das Thema „Ehrenamt“.",
+     "beispiel": {
+      "p": "Ich arbeite mehrmals pro Woche ohne Bezahlung.",
+      "o": [
+       "Moderator",
+       "Helga Wagner",
+       "Tim Becker"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p5",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Fast jeder dritte Deutsche engagiert sich ehrenamtlich, also ohne Bezahlung. Frau Wagner, Sie helfen in einer Tafel. Was machen Sie dort?"
+       ],
+       [
+        "F1",
+        "Wir sammeln Lebensmittel, die Supermärkte nicht mehr verkaufen können, und geben sie an Menschen mit wenig Geld weiter. Ich bin dreimal pro Woche dort."
+       ],
+       [
+        "M1",
+        "Dreimal pro Woche, das ist viel."
+       ],
+       [
+        "F1",
+        "Seit ich in Rente bin, habe ich Zeit. Und es tut mir gut. Ich habe dort viele neue Freunde gefunden."
+       ],
+       [
+        "M2",
+        "Bei mir ist es ähnlich, auch wenn ich weniger Zeit habe. Ich gebe jeden Samstag Nachhilfe für Kinder aus Flüchtlingsfamilien."
+       ],
+       [
+        "M1",
+        "Herr Becker, wie schaffen Sie das neben dem Studium?"
+       ],
+       [
+        "M2",
+        "Es ist nicht immer leicht, vor allem in der Prüfungszeit. Aber die Kinder freuen sich so, wenn sie eine gute Note schreiben. Das motiviert mich."
+       ],
+       [
+        "F1",
+        "Viele junge Leute denken, Ehrenamt ist nur etwas für Ältere. Das stimmt nicht."
+       ],
+       [
+        "M2",
+        "Ehrlich gesagt hilft es auch bei der Bewerbung. Viele Firmen finden so etwas gut."
+       ],
+       [
+        "M1",
+        "Gibt es auch Probleme?"
+       ],
+       [
+        "F1",
+        "Manchmal fehlt die Anerkennung. Die Politik redet viel über das Ehrenamt, aber wir bekommen kaum Unterstützung, zum Beispiel für die Fahrtkosten."
+       ],
+       [
+        "M2",
+        "Und viele Organisationen sind schlecht organisiert. Man weiß oft nicht, an wen man sich wenden soll."
+       ],
+       [
+        "M1",
+        "Was würden Sie Menschen raten, die anfangen möchten?"
+       ],
+       [
+        "F1",
+        "Einfach mal ausprobieren. Es gibt in jeder Stadt eine Beratungsstelle für Ehrenamt."
+       ],
+       [
+        "M1",
+        "Vielen Dank!"
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Durch meine Arbeit habe ich neue Bekannte gefunden.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 1,
+       "exp": "Wagner: amigos nuevos."
+      },
+      {
+       "p": "Ich helfe Kindern beim Lernen.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 2,
+       "exp": "Becker: clases de apoyo."
+      },
+      {
+       "p": "Wie schaffen Sie das neben der Uni?",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Der Erfolg der Kinder motiviert mich.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 2,
+       "exp": "Becker: buenas notas."
+      },
+      {
+       "p": "Auch junge Menschen können sich engagieren.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 1,
+       "exp": "Wagner: no es solo para mayores."
+      },
+      {
+       "p": "Ehrenamt sieht gut in einer Bewerbung aus.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 2,
+       "exp": "Becker: las empresas lo valoran."
+      },
+      {
+       "p": "Wir bekommen zu wenig Hilfe vom Staat.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 1,
+       "exp": "Wagner: gastos de viaje."
+      },
+      {
+       "p": "Oft weiß man nicht, wer der richtige Ansprechpartner ist.",
+       "o": [
+        "Moderator",
+        "Helga Wagner",
+        "Tim Becker"
+       ],
+       "c": 2,
+       "exp": "Becker: mala organización."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 6",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Lisa Neumann, Ernährungsberaterin und Marco Rossi, Imbissbesitzer über das Thema „Fast Food und gesunde Ernährung“.",
+     "beispiel": {
+      "p": "Es kommt darauf an, wie häufig man Fast Food isst.",
+      "o": [
+       "Moderator",
+       "Lisa Neumann",
+       "Marco Rossi"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p6",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Burger, Pommes, Pizza: Fast Food ist beliebt, aber hat einen schlechten Ruf. Frau Neumann, ist Fast Food wirklich so ungesund?"
+       ],
+       [
+        "F1",
+        "Nicht unbedingt. Das Problem ist, wie oft man es isst. Einmal in der Woche ist kein Problem. Aber viele Jugendliche essen fast jeden Tag so."
+       ],
+       [
+        "M2",
+        "Ich verstehe die Kritik, aber in meinem Imbiss gibt es auch Salate und Suppen. Nur bestellt die kaum jemand."
+       ],
+       [
+        "M1",
+        "Warum nicht, Herr Rossi?"
+       ],
+       [
+        "M2",
+        "Die Leute haben wenig Zeit und wollen etwas, das schnell satt macht. Und ehrlich gesagt: Pommes schmecken den meisten einfach besser."
+       ],
+       [
+        "F1",
+        "Das liegt auch daran, dass Kinder früh an Salz und Fett gewöhnt werden. Ich wünsche mir, dass Schulen mehr über Ernährung unterrichten."
+       ],
+       [
+        "M1",
+        "Sollte der Staat Fast Food teurer machen?"
+       ],
+       [
+        "F1",
+        "Ich glaube nicht, dass Verbote oder Steuern viel bringen. Wichtiger ist, dass gesundes Essen günstiger wird."
+       ],
+       [
+        "M2",
+        "Da bin ich ganz Ihrer Meinung. Frisches Gemüse kostet mich im Einkauf mehr als Tiefkühlpommes."
+       ],
+       [
+        "M1",
+        "Was ändern Sie selbst in Ihrem Imbiss?"
+       ],
+       [
+        "M2",
+        "Seit letztem Monat backen wir das Brot für die Burger selbst, mit Vollkornmehl. Und die Kunden merken keinen Unterschied, außer dass es besser schmeckt."
+       ],
+       [
+        "F1",
+        "Das ist ein wunderbares Beispiel. Kleine Änderungen machen viel aus."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Gesunde Gerichte werden bei mir selten bestellt.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 2,
+       "exp": "Rossi: ensaladas y sopas."
+      },
+      {
+       "p": "Warum ist das so?",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Viele Kunden haben es eilig.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 2,
+       "exp": "Rossi: poco tiempo."
+      },
+      {
+       "p": "In der Schule sollte man mehr über Essen lernen.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 1,
+       "exp": "Neumann."
+      },
+      {
+       "p": "Höhere Preise für Fast Food helfen wenig.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 1,
+       "exp": "Neumann: mejor abaratar lo sano."
+      },
+      {
+       "p": "Frisches Gemüse ist teurer als Fertigprodukte.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 2,
+       "exp": "Rossi: patatas congeladas."
+      },
+      {
+       "p": "Wir machen jetzt etwas selbst.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 2,
+       "exp": "Rossi: pan integral."
+      },
+      {
+       "p": "Schon kleine Veränderungen sind wichtig.",
+       "o": [
+        "Moderator",
+        "Lisa Neumann",
+        "Marco Rossi"
+       ],
+       "c": 1,
+       "exp": "Neumann: pequeños cambios."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 7",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Laura Klein, Krankenschwester und Jonas Werner, Ingenieur über das Thema „Fernbeziehungen“.",
+     "beispiel": {
+      "p": "Wir treffen uns alle zwei Wochen.",
+      "o": [
+       "Moderator",
+       "Laura Klein",
+       "Jonas Werner"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p7",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Viele Paare leben heute in verschiedenen Städten, oft wegen der Arbeit. Frau Klein, Sie und Ihr Partner wohnen 500 Kilometer auseinander. Wie funktioniert das?"
+       ],
+       [
+        "F1",
+        "Wir sehen uns jedes zweite Wochenende. Dazwischen telefonieren wir jeden Abend per Video. Das ist nicht perfekt, aber es geht."
+       ],
+       [
+        "M2",
+        "Bei mir hat es nicht funktioniert. Meine Freundin hat zwei Jahre in Spanien gearbeitet, und am Ende haben wir uns getrennt."
+       ],
+       [
+        "M1",
+        "Was war das Problem, Herr Werner?"
+       ],
+       [
+        "M2",
+        "Wir haben uns auseinandergelebt. Am Telefon erzählt man nur das Wichtigste, die kleinen Dinge des Alltags fehlen."
+       ],
+       [
+        "F1",
+        "Das verstehe ich. Deshalb schicken wir uns tagsüber viele Fotos, auch von ganz normalen Dingen, vom Frühstück zum Beispiel."
+       ],
+       [
+        "M1",
+        "Und die Kosten? Reisen ist ja nicht billig."
+       ],
+       [
+        "F1",
+        "Ja, wir geben fast zweihundert Euro im Monat für Bahnfahrten aus. Aber dafür sparen wir sonst, wir haben beide eine kleine Wohnung."
+       ],
+       [
+        "M2",
+        "Mich hat am meisten gestört, dass die Wochenenden so stressig waren. Man will in zwei Tagen alles nachholen."
+       ],
+       [
+        "M1",
+        "Hat eine Fernbeziehung auch Vorteile?"
+       ],
+       [
+        "F1",
+        "Auf jeden Fall. Wir streiten fast nie, und wir freuen uns jedes Mal sehr aufeinander."
+       ],
+       [
+        "M2",
+        "Das stimmt am Anfang. Aber man braucht ein gemeinsames Ziel, also wann man wieder zusammenwohnt."
+       ],
+       [
+        "F1",
+        "Das haben wir. Nächstes Jahr zieht mein Freund zu mir."
+       ],
+       [
+        "M1",
+        "Dann alles Gute und vielen Dank!"
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Unsere Beziehung ist zu Ende gegangen.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 2,
+       "exp": "Werner: se separaron."
+      },
+      {
+       "p": "Am Telefon fehlen die kleinen Erlebnisse des Alltags.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 2,
+       "exp": "Werner."
+      },
+      {
+       "p": "Wir schicken uns Bilder von normalen Dingen.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 1,
+       "exp": "Klein: el desayuno."
+      },
+      {
+       "p": "Wie ist es mit den Kosten?",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Die gemeinsamen Tage waren oft anstrengend.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 2,
+       "exp": "Werner: fines de semana estresantes."
+      },
+      {
+       "p": "Wir haben selten Streit.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 1,
+       "exp": "Klein: casi nunca discuten."
+      },
+      {
+       "p": "Man muss wissen, wann man zusammenzieht.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 2,
+       "exp": "Werner: objetivo común."
+      },
+      {
+       "p": "Mein Partner kommt bald in meine Stadt.",
+       "o": [
+        "Moderator",
+        "Laura Klein",
+        "Jonas Werner"
+       ],
+       "c": 1,
+       "exp": "Klein: el año que viene."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 8",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Nina Albrecht, Modedesignerin und Peter Schmid, Umweltberater über das Thema „Mode und Kleidung“.",
+     "beispiel": {
+      "p": "Wir tragen viele Kleider nur selten.",
+      "o": [
+       "Moderator",
+       "Nina Albrecht",
+       "Peter Schmid"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p8",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Wir kaufen heute doppelt so viel Kleidung wie vor zwanzig Jahren. Herr Schmid, ist das ein Problem?"
+       ],
+       [
+        "M2",
+        "Ein großes. Für ein einziges T-Shirt braucht man über zweitausend Liter Wasser. Und viele Kleidungsstücke tragen wir nur ein paar Mal."
+       ],
+       [
+        "F1",
+        "Das stimmt leider. Als Designerin sehe ich, wie schnell die Trends wechseln. Manche Firmen bringen jede Woche neue Kollektionen heraus."
+       ],
+       [
+        "M1",
+        "Frau Albrecht, was machen Sie anders?"
+       ],
+       [
+        "F1",
+        "Ich mache nur zwei Kollektionen im Jahr, mit Stoffen aus Europa. Meine Kleider sind teurer, aber sie halten viele Jahre."
+       ],
+       [
+        "M2",
+        "Das ist der richtige Weg. Lieber weniger kaufen, dafür bessere Qualität."
+       ],
+       [
+        "M1",
+        "Aber nicht jeder kann sich teure Kleidung leisten."
+       ],
+       [
+        "M2",
+        "Das stimmt. Deshalb empfehle ich Secondhand-Läden und Kleidertauschpartys. Da bekommt man gute Sachen für wenig Geld."
+       ],
+       [
+        "F1",
+        "Ich war selbst überrascht, wie schön viele gebrauchte Kleider sind. Meine Tochter kauft fast nur noch secondhand."
+       ],
+       [
+        "M1",
+        "Und was kann man mit alter Kleidung machen?"
+       ],
+       [
+        "F1",
+        "Reparieren! Früher hat man Löcher gestopft und Knöpfe angenäht. Das können viele heute nicht mehr."
+       ],
+       [
+        "M2",
+        "In unserer Stadt gibt es jetzt Nähkurse für Anfänger. Die sind immer sofort ausgebucht."
+       ],
+       [
+        "M1",
+        "Vielen Dank für das interessante Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Die Mode ändert sich sehr schnell.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 1,
+       "exp": "Albrecht: colecciones semanales."
+      },
+      {
+       "p": "Meine Kleidung ist teurer, aber sie hält lange.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 1,
+       "exp": "Albrecht."
+      },
+      {
+       "p": "Nicht alle haben genug Geld für teure Kleidung.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 0,
+       "exp": "Objeción del moderador."
+      },
+      {
+       "p": "Gebrauchte Kleidung ist eine gute und günstige Alternative.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 2,
+       "exp": "Schmid: segunda mano."
+      },
+      {
+       "p": "In meiner Familie kauft man gern gebrauchte Sachen.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 1,
+       "exp": "Albrecht: su hija."
+      },
+      {
+       "p": "Was macht man mit alten Kleidungsstücken?",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Viele Menschen wissen nicht mehr, wie man etwas repariert.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 1,
+       "exp": "Albrecht: zurcir."
+      },
+      {
+       "p": "Es gibt viel Interesse an Kursen zum Nähen.",
+       "o": [
+        "Moderator",
+        "Nina Albrecht",
+        "Peter Schmid"
+       ],
+       "c": 2,
+       "exp": "Schmid: siempre llenos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 9",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Katrin Vogel, Bibliothekarin und Max Lehmann, Schüler, 17 Jahre über das Thema „Ist Lesen noch modern?“.",
+     "beispiel": {
+      "p": "Ich lese vor allem auf dem Smartphone.",
+      "o": [
+       "Moderator",
+       "Katrin Vogel",
+       "Max Lehmann"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p9",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Es heißt oft, junge Leute lesen keine Bücher mehr. Max, stimmt das?"
+       ],
+       [
+        "M2",
+        "Für mich nicht ganz. Ich lese schon, aber meistens auf dem Handy, zum Beispiel Artikel oder Comics. Ein ganzes Buch lese ich vielleicht zwei Mal im Jahr."
+       ],
+       [
+        "F1",
+        "Das ist typisch. Und es ist nicht schlecht, denn Lesen ist Lesen. Aber lange Texte trainieren die Konzentration besonders gut."
+       ],
+       [
+        "M1",
+        "Frau Vogel, kommen noch Jugendliche in die Bibliothek?"
+       ],
+       [
+        "F1",
+        "Mehr, als man denkt. Viele kommen zum Lernen, weil es zu Hause zu laut ist. Und unsere Comic-Abteilung ist bei Jugendlichen sehr beliebt."
+       ],
+       [
+        "M2",
+        "Ich gehe auch manchmal zum Lernen in die Bibliothek. Aber Bücher leihe ich selten aus."
+       ],
+       [
+        "M1",
+        "Was müsste passieren, damit du mehr liest?"
+       ],
+       [
+        "M2",
+        "In der Schule lesen wir oft alte Bücher, die nichts mit unserem Leben zu tun haben. Das macht keine Lust auf mehr."
+       ],
+       [
+        "F1",
+        "Da hat Max recht. Wir organisieren deshalb einen Lesekreis, in dem Jugendliche selbst die Bücher aussuchen."
+       ],
+       [
+        "M2",
+        "Das klingt gut. Mein Freund hat mir letztens ein Buch über einen Fußballer empfohlen, das habe ich in drei Tagen gelesen."
+       ],
+       [
+        "F1",
+        "Sehen Sie? Es kommt auf das richtige Buch an. Und auf Menschen, die Bücher empfehlen."
+       ],
+       [
+        "M1",
+        "Hören Jugendliche auch Hörbücher?"
+       ],
+       [
+        "M2",
+        "Ja, total. Beim Sport oder im Bus höre ich fast immer etwas."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Lange Texte helfen, sich zu konzentrieren.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 1,
+       "exp": "Vogel."
+      },
+      {
+       "p": "Viele junge Leute lernen in der Bibliothek.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 1,
+       "exp": "Vogel: en casa hay ruido."
+      },
+      {
+       "p": "Ich nehme selten Bücher mit nach Hause.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 2,
+       "exp": "Max."
+      },
+      {
+       "p": "Die Bücher in der Schule sind oft langweilig.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 2,
+       "exp": "Max: libros viejos."
+      },
+      {
+       "p": "Bei uns wählen die Jugendlichen die Bücher aus.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 1,
+       "exp": "Vogel: club de lectura."
+      },
+      {
+       "p": "Ich habe ein Buch sehr schnell gelesen.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 2,
+       "exp": "Max: en tres días."
+      },
+      {
+       "p": "Gibt es auch Jugendliche, die Hörbücher hören?",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Ich höre unterwegs gern Geschichten.",
+       "o": [
+        "Moderator",
+        "Katrin Vogel",
+        "Max Lehmann"
+       ],
+       "c": 2,
+       "exp": "Max: en el bus."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 10",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Ute Krämer, Rentnerin und Felix Braun, Bürgermeister eines Ferienortes über das Thema „Reisen mit dem Wohnmobil“.",
+     "beispiel": {
+      "p": "Ich mag es, dass man spontan bleiben oder weiterfahren kann.",
+      "o": [
+       "Moderator",
+       "Ute Krämer",
+       "Felix Braun"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p10",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Urlaub mit dem Wohnmobil ist so beliebt wie nie. Frau Krämer, Sie sind seit fünf Jahren damit unterwegs. Was gefällt Ihnen daran?"
+       ],
+       [
+        "F1",
+        "Die Freiheit! Wir müssen nichts planen. Wenn es uns irgendwo gefällt, bleiben wir. Wenn nicht, fahren wir weiter."
+       ],
+       [
+        "M2",
+        "Für die Urlauber ist das schön. Für uns Gemeinden bringt es aber auch Probleme. Im Sommer stehen bei uns die Wohnmobile überall, auch dort, wo es verboten ist."
+       ],
+       [
+        "M1",
+        "Herr Braun, was genau ist das Problem?"
+       ],
+       [
+        "M2",
+        "Viele parken am Strand oder im Wald und lassen ihren Müll liegen. Und sie bringen dem Ort wenig Geld, weil sie selbst kochen und kein Hotel bezahlen."
+       ],
+       [
+        "F1",
+        "Das ärgert mich auch. Die meisten Wohnmobilfahrer sind aber sehr ordentlich. Wir übernachten immer auf offiziellen Plätzen und kaufen im Ort ein."
+       ],
+       [
+        "M2",
+        "Das stimmt, es sind nicht alle. Wir haben deshalb einen neuen Stellplatz gebaut, mit Strom, Wasser und Toiletten."
+       ],
+       [
+        "M1",
+        "Und wird der Platz angenommen?"
+       ],
+       [
+        "M2",
+        "Sehr gut. Er ist fast immer voll. Wir überlegen schon, ihn größer zu machen."
+       ],
+       [
+        "F1",
+        "Ich wünsche mir mehr solcher Plätze, gern auch etwas teurer, wenn sie sauber sind."
+       ],
+       [
+        "M1",
+        "Was raten Sie Anfängern?"
+       ],
+       [
+        "F1",
+        "Zuerst mieten, nicht gleich kaufen. Und nicht zu viel einpacken, der Platz ist knapp."
+       ],
+       [
+        "M1",
+        "Vielen Dank für das Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Manche Urlauber parken an verbotenen Orten.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 2,
+       "exp": "Braun."
+      },
+      {
+       "p": "Was ist genau das Problem?",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Die Gemeinde verdient wenig an diesen Touristen.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 2,
+       "exp": "Braun: cocinan ellos."
+      },
+      {
+       "p": "Wir kaufen immer in den Geschäften vor Ort ein.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 1,
+       "exp": "Krämer."
+      },
+      {
+       "p": "Wir haben einen Platz extra für Wohnmobile gemacht.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 2,
+       "exp": "Braun: área nueva."
+      },
+      {
+       "p": "Der Platz ist meistens belegt.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 2,
+       "exp": "Braun: casi siempre lleno."
+      },
+      {
+       "p": "Ich würde für einen sauberen Platz mehr bezahlen.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 1,
+       "exp": "Krämer."
+      },
+      {
+       "p": "Man sollte ein Wohnmobil erst einmal mieten.",
+       "o": [
+        "Moderator",
+        "Ute Krämer",
+        "Felix Braun"
+       ],
+       "c": 1,
+       "exp": "Krämer: consejo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 11",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Gisela Hartung, 72 Jahre und Dr. Tobias Ernst, Sportmediziner über das Thema „Sport im Alter“.",
+     "beispiel": {
+      "p": "Ich habe erst spät mit dem Laufen angefangen.",
+      "o": [
+       "Moderator",
+       "Gisela Hartung",
+       "Tobias Ernst"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p11",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Ist man irgendwann zu alt für Sport? Frau Hartung, Sie haben mit siebzig noch einen Marathon gelaufen."
+       ],
+       [
+        "F1",
+        "Ja, meinen ersten! Ich habe erst mit sechzig angefangen zu laufen, nach dem Tod meines Mannes. Ich brauchte etwas, das mir Kraft gibt."
+       ],
+       [
+        "M2",
+        "Das ist beeindruckend. Und es zeigt: Man kann in jedem Alter anfangen. Der Körper reagiert auch mit siebzig noch auf Training."
+       ],
+       [
+        "M1",
+        "Herr Ernst, gibt es keine Gefahren?"
+       ],
+       [
+        "M2",
+        "Natürlich sollte man vorher zum Arzt gehen und sich untersuchen lassen. Und langsam anfangen. Viele machen am Anfang zu viel und verletzen sich."
+       ],
+       [
+        "F1",
+        "So war es bei mir auch. Nach drei Wochen hatte ich Knieschmerzen. Dann habe ich mir eine Laufgruppe gesucht. Die Trainerin hat mir gezeigt, wie man richtig läuft."
+       ],
+       [
+        "M1",
+        "Welcher Sport ist für ältere Menschen besonders gut?"
+       ],
+       [
+        "M2",
+        "Am wichtigsten ist Krafttraining, weil man im Alter Muskeln verliert. Das schützt auch vor Stürzen. Laufen, Radfahren oder Schwimmen sind gut fürs Herz."
+       ],
+       [
+        "F1",
+        "Für mich ist das Wichtigste aber die Gemeinschaft. Nach dem Training trinken wir immer zusammen Kaffee."
+       ],
+       [
+        "M2",
+        "Das ist medizinisch auch wichtig. Einsamkeit ist im Alter ein großes Gesundheitsrisiko."
+       ],
+       [
+        "M1",
+        "Was sagen Sie Menschen, die keine Lust auf Sport haben?"
+       ],
+       [
+        "F1",
+        "Einfach jeden Tag spazieren gehen. Das ist auch schon Sport."
+       ],
+       [
+        "M1",
+        "Vielen Dank!"
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Man kann auch im Alter noch fitter werden.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 2,
+       "exp": "Ernst: el cuerpo reacciona."
+      },
+      {
+       "p": "Ist Sport im Alter nicht gefährlich?",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Viele trainieren am Anfang zu viel.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 2,
+       "exp": "Ernst."
+      },
+      {
+       "p": "In einer Gruppe habe ich gelernt, richtig zu laufen.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 1,
+       "exp": "Hartung: la entrenadora."
+      },
+      {
+       "p": "Starke Muskeln helfen gegen Stürze.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 2,
+       "exp": "Ernst: entrenamiento de fuerza."
+      },
+      {
+       "p": "Mir ist das Zusammensein mit anderen am wichtigsten.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 1,
+       "exp": "Hartung: café después."
+      },
+      {
+       "p": "Allein zu sein ist schlecht für die Gesundheit.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 2,
+       "exp": "Ernst: soledad."
+      },
+      {
+       "p": "Spazierengehen ist auch eine Art Sport.",
+       "o": [
+        "Moderator",
+        "Gisela Hartung",
+        "Tobias Ernst"
+       ],
+       "c": 1,
+       "exp": "Hartung: cada día."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 12",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Andrea Busch, Familientherapeutin und Ralf Meyer, Vater eines Sohnes über das Thema „Sollen Kinder im Haushalt helfen?“.",
+     "beispiel": {
+      "p": "Bei uns macht der Vater fast die ganze Hausarbeit.",
+      "o": [
+       "Moderator",
+       "Andrea Busch",
+       "Ralf Meyer"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p12",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Spülmaschine ausräumen, Müll rausbringen, Zimmer aufräumen: Sollen Kinder im Haushalt mithelfen? Herr Meyer, wie ist das bei Ihnen?"
+       ],
+       [
+        "M2",
+        "Ehrlich gesagt mache ich das meiste selbst. Mein Sohn ist zwölf und hat viel Schule und Training. Ich möchte nicht, dass er noch mehr Stress hat."
+       ],
+       [
+        "F1",
+        "Das verstehe ich, aber ich sehe das anders. Kinder, die im Haushalt helfen, werden selbstständiger. Sie lernen, dass eine Familie ein Team ist."
+       ],
+       [
+        "M1",
+        "Ab welchem Alter kann man damit anfangen?"
+       ],
+       [
+        "F1",
+        "Schon mit drei Jahren können Kinder kleine Aufgaben übernehmen, zum Beispiel ihre Spielsachen wegräumen oder die Servietten auf den Tisch legen."
+       ],
+       [
+        "M2",
+        "Bei uns gab es immer Streit, wenn ich etwas verlangt habe. Irgendwann habe ich aufgegeben."
+       ],
+       [
+        "F1",
+        "Das passiert oft. Hilfreich ist ein Plan, den man gemeinsam macht. Dann diskutiert man nicht jeden Tag neu."
+       ],
+       [
+        "M1",
+        "Und sollte man Kinder für ihre Hilfe bezahlen?"
+       ],
+       [
+        "F1",
+        "Für normale Aufgaben nicht. Sonst denken Kinder, sie machen etwas für die Eltern, nicht für die Familie."
+       ],
+       [
+        "M2",
+        "Mein Sohn fragt immer, was er dafür bekommt. Vielleicht sollte ich das wirklich ändern."
+       ],
+       [
+        "M1",
+        "Was ist Ihr wichtigster Tipp, Frau Busch?"
+       ],
+       [
+        "F1",
+        "Nicht alles perfekt erwarten. Wenn das Kind den Tisch deckt, liegt die Gabel vielleicht falsch. Das ist nicht wichtig."
+       ],
+       [
+        "M2",
+        "Gut, dann probiere ich es nochmal mit einem Plan."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Durch die Hausarbeit werden Kinder unabhängiger.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 1,
+       "exp": "Busch."
+      },
+      {
+       "p": "Ab wann können Kinder helfen?",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Schon kleine Kinder können etwas tun.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 1,
+       "exp": "Busch: desde los tres."
+      },
+      {
+       "p": "Ich habe irgendwann nicht mehr darum gebeten.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 2,
+       "exp": "Meyer: se rindió."
+      },
+      {
+       "p": "Ein gemeinsamer Plan verhindert Diskussionen.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 1,
+       "exp": "Busch."
+      },
+      {
+       "p": "Mein Kind möchte immer eine Belohnung.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 2,
+       "exp": "Meyer."
+      },
+      {
+       "p": "Man sollte von Kindern keine perfekte Arbeit erwarten.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 1,
+       "exp": "Busch: el tenedor."
+      },
+      {
+       "p": "Ich versuche es noch einmal anders.",
+       "o": [
+        "Moderator",
+        "Andrea Busch",
+        "Ralf Meyer"
+       ],
+       "c": 2,
+       "exp": "Meyer: con un plan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 13",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Erika Sommer, Seniorin und Paul Weber, Gründer einer Nachbarschafts-App über das Thema „Nachbarschaftshilfe“.",
+     "beispiel": {
+      "p": "Man findet nur Hilfe in der Nähe.",
+      "o": [
+       "Moderator",
+       "Erika Sommer",
+       "Paul Weber"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p13",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! In großen Städten kennen viele ihre Nachbarn kaum. Herr Weber, Sie haben eine App gegründet, die das ändern soll. Wie funktioniert sie?"
+       ],
+       [
+        "M2",
+        "Ganz einfach: Man kann dort Hilfe anbieten oder suchen, zum Beispiel beim Einkaufen, beim Tragen von Möbeln oder beim Blumengießen im Urlaub. Alles nur in der eigenen Straße oder im Viertel."
+       ],
+       [
+        "F1",
+        "Ich benutze diese App seit einem Jahr. Meine Enkelin hat sie mir auf dem Handy installiert. Seitdem bringt mir ein junger Mann aus dem Nachbarhaus jeden Samstag die Einkäufe."
+       ],
+       [
+        "M1",
+        "Frau Sommer, bezahlen Sie ihn dafür?"
+       ],
+       [
+        "F1",
+        "Nein, das möchte er nicht. Aber ich backe ihm immer einen Kuchen. Und manchmal helfe ich seiner Tochter bei den Hausaufgaben. Ich war früher Lehrerin."
+       ],
+       [
+        "M2",
+        "Genau das ist die Idee. Jeder kann etwas geben."
+       ],
+       [
+        "M1",
+        "Gibt es auch Probleme, zum Beispiel mit der Sicherheit?"
+       ],
+       [
+        "M2",
+        "Wir prüfen, ob die Nutzer wirklich in der angegebenen Straße wohnen. Trotzdem sollte man vorsichtig sein und am Anfang nicht gleich jedem seinen Schlüssel geben."
+       ],
+       [
+        "F1",
+        "Ich habe den jungen Mann erst einige Male getroffen, bevor ich ihm vertraut habe."
+       ],
+       [
+        "M1",
+        "Und was ist mit älteren Menschen ohne Smartphone?"
+       ],
+       [
+        "M2",
+        "Das ist ein wichtiger Punkt. Wir arbeiten deshalb mit Seniorenzentren zusammen, wo man Hilfe auch telefonisch suchen kann."
+       ],
+       [
+        "F1",
+        "Das finde ich sehr gut. Viele meiner Freundinnen haben kein Handy."
+       ],
+       [
+        "M1",
+        "Vielen Dank!"
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Ein Familienmitglied hat mir die App eingerichtet.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 1,
+       "exp": "Sommer: su nieta."
+      },
+      {
+       "p": "Bezahlen Sie für die Hilfe?",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Ich helfe einem Kind beim Lernen.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 1,
+       "exp": "Sommer: era profesora."
+      },
+      {
+       "p": "Jeder hat etwas, das er anderen geben kann.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 2,
+       "exp": "Weber: la idea."
+      },
+      {
+       "p": "Wir kontrollieren die Adressen der Nutzer.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 2,
+       "exp": "Weber."
+      },
+      {
+       "p": "Ich habe dem Helfer nicht sofort vertraut.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 1,
+       "exp": "Sommer: varias veces antes."
+      },
+      {
+       "p": "Man kann auch ohne Handy Hilfe bekommen.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 2,
+       "exp": "Weber: por teléfono vía centros."
+      },
+      {
+       "p": "Viele Bekannte von mir haben kein Smartphone.",
+       "o": [
+        "Moderator",
+        "Erika Sommer",
+        "Paul Weber"
+       ],
+       "c": 1,
+       "exp": "Sommer: sus amigas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 14",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Svenja Koch, Altenpflegerin und Michael Roth, Leiter eines Pflegeheims über das Thema „Arbeiten in der Pflege“.",
+     "beispiel": {
+      "p": "Nach einem Praktikum wollte ich diesen Beruf lernen.",
+      "o": [
+       "Moderator",
+       "Svenja Koch",
+       "Michael Roth"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p14",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! In Deutschland fehlen Zehntausende Pflegekräfte. Frau Koch, Sie arbeiten seit zehn Jahren in der Altenpflege. Warum haben Sie diesen Beruf gewählt?"
+       ],
+       [
+        "F1",
+        "Ich habe als Schülerin ein Praktikum im Altenheim gemacht und gemerkt, wie dankbar die Menschen sind. Das hat mich nicht mehr losgelassen."
+       ],
+       [
+        "M2",
+        "Das hören wir oft. Die Arbeit mit Menschen ist sehr erfüllend. Das Problem sind die Bedingungen."
+       ],
+       [
+        "M1",
+        "Was meinen Sie genau, Herr Roth?"
+       ],
+       [
+        "M2",
+        "Zu wenig Personal, zu viel Bürokratie. Meine Mitarbeiter verbringen fast ein Drittel ihrer Zeit mit Dokumentation statt mit den Bewohnern."
+       ],
+       [
+        "F1",
+        "Das frustriert mich am meisten. Ich hätte gern mehr Zeit, einfach mal mit jemandem zu sprechen."
+       ],
+       [
+        "M1",
+        "Und das Gehalt?"
+       ],
+       [
+        "F1",
+        "Es ist besser geworden in den letzten Jahren. Aber für die Verantwortung und die Schichtarbeit ist es immer noch zu wenig."
+       ],
+       [
+        "M2",
+        "Wir versuchen, flexible Arbeitszeiten anzubieten, besonders für Eltern. Das hilft, Personal zu halten."
+       ],
+       [
+        "M1",
+        "Kommen auch Pflegekräfte aus dem Ausland?"
+       ],
+       [
+        "M2",
+        "Ja, bei uns arbeiten Kolleginnen aus den Philippinen und aus Brasilien. Sie sind sehr gut ausgebildet. Das Schwierigste ist für sie am Anfang die Sprache."
+       ],
+       [
+        "F1",
+        "Wir helfen ihnen dabei. Ich bin Patin für eine Kollegin aus Manila. Wir sind inzwischen richtig gute Freundinnen."
+       ],
+       [
+        "M1",
+        "Würden Sie den Beruf jungen Leuten empfehlen?"
+       ],
+       [
+        "F1",
+        "Ja, auf jeden Fall. Man bekommt so viel zurück."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Die Arbeitsbedingungen sind das Hauptproblem.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 2,
+       "exp": "Roth."
+      },
+      {
+       "p": "Was meinen Sie damit genau?",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Viel Zeit geht für Schreibarbeit verloren.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 2,
+       "exp": "Roth: un tercio."
+      },
+      {
+       "p": "Ich möchte mehr Zeit für Gespräche mit den Bewohnern haben.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 1,
+       "exp": "Koch."
+      },
+      {
+       "p": "Die Bezahlung ist noch nicht hoch genug.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 1,
+       "exp": "Koch."
+      },
+      {
+       "p": "Wir bieten flexible Arbeitszeiten an.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 2,
+       "exp": "Roth: para padres."
+      },
+      {
+       "p": "Ausländische Kolleginnen haben anfangs Probleme mit Deutsch.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 2,
+       "exp": "Roth: el idioma."
+      },
+      {
+       "p": "Ich habe eine Kollegin aus dem Ausland als Freundin gewonnen.",
+       "o": [
+        "Moderator",
+        "Svenja Koch",
+        "Michael Roth"
+       ],
+       "c": 1,
+       "exp": "Koch: de Manila."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 15",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Jana Wolf, Studentin und Foodsaverin und Klaus Berger, Supermarktleiter über das Thema „Lebensmittel retten“.",
+     "beispiel": {
+      "p": "Ich verteile Lebensmittel an andere Menschen.",
+      "o": [
+       "Moderator",
+       "Jana Wolf",
+       "Klaus Berger"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p15",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Jedes Jahr landen in Deutschland Millionen Tonnen Lebensmittel im Müll. Frau Wolf, Sie engagieren sich gegen diese Verschwendung. Was machen Sie?"
+       ],
+       [
+        "F1",
+        "Ich hole mehrmals pro Woche Lebensmittel bei Bäckereien und Supermärkten ab, die sie nicht mehr verkaufen können. Die verteile ich dann an Freunde, Nachbarn oder in einem offenen Kühlschrank im Viertel."
+       ],
+       [
+        "M2",
+        "In unserem Supermarkt arbeiten wir mit solchen Gruppen zusammen. Brot vom Vortag, Obst mit kleinen Flecken, Joghurt kurz vor dem Mindesthaltbarkeitsdatum: Das wäre früher alles weggeworfen worden."
+       ],
+       [
+        "M1",
+        "Herr Berger, warum werfen Supermärkte überhaupt so viel weg?"
+       ],
+       [
+        "M2",
+        "Die Kunden erwarten volle Regale bis zum Abend und perfekte Ware. Eine krumme Gurke kauft fast niemand."
+       ],
+       [
+        "F1",
+        "Daran müssen wir als Kunden etwas ändern. Ich kaufe extra das Obst, das nicht so schön aussieht."
+       ],
+       [
+        "M1",
+        "Sind die geretteten Lebensmittel denn noch gut?"
+       ],
+       [
+        "F1",
+        "Fast immer. Das Mindesthaltbarkeitsdatum heißt nicht, dass etwas danach schlecht ist. Man sollte einfach riechen und probieren."
+       ],
+       [
+        "M2",
+        "Bei Fleisch und Fisch sind wir aber vorsichtig. Die geben wir aus Sicherheitsgründen nicht weiter."
+       ],
+       [
+        "M1",
+        "Was kann jeder Einzelne tun?"
+       ],
+       [
+        "M2",
+        "Mit einer Einkaufsliste einkaufen und nicht hungrig in den Supermarkt gehen."
+       ],
+       [
+        "F1",
+        "Und Reste kreativ verwenden. Aus altem Brot kann man wunderbare Gerichte machen."
+       ],
+       [
+        "M1",
+        "Vielen Dank für das Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Früher hätten wir diese Waren in den Müll geworfen.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 2,
+       "exp": "Berger."
+      },
+      {
+       "p": "Warum wird so viel weggeworfen?",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Die Kunden wollen nur perfekt aussehende Produkte.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 2,
+       "exp": "Berger: pepino torcido."
+      },
+      {
+       "p": "Ich kaufe absichtlich weniger schönes Obst.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 1,
+       "exp": "Wolf."
+      },
+      {
+       "p": "Nach dem Datum kann man vieles noch essen.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 1,
+       "exp": "Wolf: oler y probar."
+      },
+      {
+       "p": "Manche Produkte geben wir nicht weiter.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 2,
+       "exp": "Berger: carne y pescado."
+      },
+      {
+       "p": "Man sollte nicht mit leerem Magen einkaufen.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 2,
+       "exp": "Berger: consejo."
+      },
+      {
+       "p": "Aus Resten kann man leckeres Essen kochen.",
+       "o": [
+        "Moderator",
+        "Jana Wolf",
+        "Klaus Berger"
+       ],
+       "c": 1,
+       "exp": "Wolf: pan viejo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 16",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Elena Popescu, Klavierlehrerin und Thomas Hahn, Vater einer Tochter über das Thema „Musikunterricht für Kinder“.",
+     "beispiel": {
+      "p": "Meine Tochter wollte selbst ein Instrument lernen.",
+      "o": [
+       "Moderator",
+       "Elena Popescu",
+       "Thomas Hahn"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p16",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Viele Eltern möchten, dass ihre Kinder ein Instrument lernen. Herr Hahn, Ihre Tochter spielt Geige. Wie kam es dazu?"
+       ],
+       [
+        "M2",
+        "Sie hat im Kindergarten ein Konzert gesehen und wollte sofort anfangen. Sie war damals fünf. Inzwischen ist sie neun und übt jeden Tag."
+       ],
+       [
+        "F1",
+        "Das ist ideal, wenn der Wunsch vom Kind kommt. Leider erlebe ich oft das Gegenteil: Die Eltern wollen es, das Kind nicht."
+       ],
+       [
+        "M1",
+        "Frau Popescu, was passiert dann?"
+       ],
+       [
+        "F1",
+        "Meistens hören die Kinder nach einem Jahr wieder auf, und alle sind frustriert. Ich empfehle deshalb, verschiedene Instrumente auszuprobieren, bevor man sich entscheidet."
+       ],
+       [
+        "M2",
+        "Bei uns gab es trotzdem schwierige Phasen. Letztes Jahr wollte meine Tochter aufhören, weil ihre Freundinnen alle Fußball spielen."
+       ],
+       [
+        "M1",
+        "Und was haben Sie gemacht?"
+       ],
+       [
+        "M2",
+        "Wir haben einen Kompromiss gefunden: Sie macht jetzt beides. Und seit sie in einem Kinderorchester spielt, hat sie wieder viel mehr Spaß."
+       ],
+       [
+        "F1",
+        "Gemeinsam Musik machen motiviert enorm. Allein üben ist manchmal langweilig."
+       ],
+       [
+        "M1",
+        "Musikunterricht ist aber auch teuer."
+       ],
+       [
+        "M2",
+        "Das stimmt. Wir zahlen achtzig Euro im Monat. Für viele Familien ist das zu viel."
+       ],
+       [
+        "F1",
+        "Deshalb finde ich Programme an Schulen so wichtig, bei denen jedes Kind ein Instrument ausleihen kann. Musik darf keine Frage des Geldes sein."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Oft wollen die Eltern es mehr als das Kind.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 1,
+       "exp": "Popescu."
+      },
+      {
+       "p": "Was passiert in diesem Fall?",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Man sollte zuerst mehrere Instrumente testen.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 1,
+       "exp": "Popescu."
+      },
+      {
+       "p": "Mein Kind wollte einmal mit der Musik aufhören.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 2,
+       "exp": "Hahn: por el fútbol."
+      },
+      {
+       "p": "In einer Gruppe zu spielen macht meiner Tochter mehr Freude.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 2,
+       "exp": "Hahn: orquesta."
+      },
+      {
+       "p": "Allein zu üben ist nicht immer interessant.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 1,
+       "exp": "Popescu."
+      },
+      {
+       "p": "Musikunterricht kostet viel Geld.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 0,
+       "exp": "Observación del moderador."
+      },
+      {
+       "p": "Alle Kinder sollten die Chance haben, Musik zu machen.",
+       "o": [
+        "Moderator",
+        "Elena Popescu",
+        "Thomas Hahn"
+       ],
+       "c": 1,
+       "exp": "Popescu: préstamo en escuelas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 17",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Prof. Karin Lenz, Hochschullehrerin und Jan Müller, Handwerksmeister über das Thema „Wie wichtig ist ein Studium?“.",
+     "beispiel": {
+      "p": "Ich finde seit Langem keinen Lehrling.",
+      "o": [
+       "Moderator",
+       "Karin Lenz",
+       "Jan Müller"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p17",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Immer mehr junge Menschen studieren, während Handwerksbetriebe keine Lehrlinge finden. Herr Müller, Sie sind Tischlermeister. Wie sieht es bei Ihnen aus?"
+       ],
+       [
+        "M2",
+        "Ich suche seit zwei Jahren einen Auszubildenden. Viele Eltern glauben, dass ihre Kinder nur mit einem Studium Erfolg haben. Das stimmt einfach nicht."
+       ],
+       [
+        "F1",
+        "Da muss ich Herrn Müller recht geben. Ich sehe an der Universität viele Studierende, die nicht wissen, warum sie hier sind. Ungefähr ein Drittel bricht das Studium ab."
+       ],
+       [
+        "M1",
+        "Frau Lenz, warum ist das so?"
+       ],
+       [
+        "F1",
+        "Weil viele nach der Schule keine Orientierung haben. Ein Studium scheint der sichere Weg zu sein. Aber nicht jeder lernt gern aus Büchern."
+       ],
+       [
+        "M2",
+        "Bei uns arbeitet ein junger Mann, der sein Studium abgebrochen hat. Jetzt ist er einer meiner besten Mitarbeiter. Er sagt, er ist endlich glücklich."
+       ],
+       [
+        "M1",
+        "Verdient man im Handwerk genug?"
+       ],
+       [
+        "M2",
+        "Ein Meister verdient oft mehr als viele Akademiker. Und man kann sich selbstständig machen. Ich habe mit dreißig meine eigene Firma gegründet."
+       ],
+       [
+        "F1",
+        "Trotzdem braucht unsere Gesellschaft auch Ärzte, Ingenieure und Lehrer. Ein Studium hat natürlich seinen Wert."
+       ],
+       [
+        "M2",
+        "Das sage ich ja auch nicht. Beide Wege sollten den gleichen Respekt bekommen."
+       ],
+       [
+        "F1",
+        "Genau. Und es gibt ja auch Mischformen, zum Beispiel ein duales Studium mit Praxis im Betrieb."
+       ],
+       [
+        "M1",
+        "Vielen Dank für dieses Gespräch."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Viele brechen ihr Studium ab.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 1,
+       "exp": "Lenz: un tercio."
+      },
+      {
+       "p": "Warum ist das so?",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Nicht alle lernen gern aus Büchern.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 1,
+       "exp": "Lenz."
+      },
+      {
+       "p": "Ein Mitarbeiter ist nach dem Studienabbruch zufrieden.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 2,
+       "exp": "Müller."
+      },
+      {
+       "p": "Im Handwerk kann man gut verdienen.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 2,
+       "exp": "Müller: más que muchos académicos."
+      },
+      {
+       "p": "Wir brauchen auch Menschen mit Hochschulabschluss.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 1,
+       "exp": "Lenz: médicos, ingenieros."
+      },
+      {
+       "p": "Man sollte beide Wege gleich achten.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 2,
+       "exp": "Müller: mismo respeto."
+      },
+      {
+       "p": "Es gibt auch Studiengänge mit viel Praxis.",
+       "o": [
+        "Moderator",
+        "Karin Lenz",
+        "Jan Müller"
+       ],
+       "c": 1,
+       "exp": "Lenz: dual."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 18",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Sophie Lang, Kinobesitzerin und Erik Neumann, Filmfan über das Thema „Kino oder Streaming?“.",
+     "beispiel": {
+      "p": "Kino ist ein gemeinsames Erlebnis.",
+      "o": [
+       "Moderator",
+       "Sophie Lang",
+       "Erik Neumann"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p18",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Filme schaut man heute oft zu Hause auf dem Sofa. Hat das Kino noch eine Zukunft? Frau Lang, Sie haben ein kleines Kino in der Altstadt."
+       ],
+       [
+        "F1",
+        "Ja, und ich bin optimistisch. Die Zahl der Besucher ist zwar gesunken, aber die, die kommen, sind begeistert. Kino ist ein Erlebnis, das man mit anderen teilt."
+       ],
+       [
+        "M2",
+        "Ich sehe das etwas anders. Ich schaue fast alles zu Hause. Ich kann den Film anhalten, wann ich will, und niemand isst neben mir laut Popcorn."
+       ],
+       [
+        "M1",
+        "Herr Neumann, waren Sie dieses Jahr überhaupt im Kino?"
+       ],
+       [
+        "M2",
+        "Zweimal, ehrlich gesagt. Bei großen Actionfilmen lohnt sich die Leinwand schon. Aber die Karten sind teuer, für eine Familie fast fünfzig Euro."
+       ],
+       [
+        "F1",
+        "Das verstehe ich. Deshalb haben wir einen Kinotag am Dienstag eingeführt, da kostet jede Karte nur sechs Euro."
+       ],
+       [
+        "M1",
+        "Was machen kleine Kinos sonst, um Besucher zu gewinnen?"
+       ],
+       [
+        "F1",
+        "Wir zeigen Filme im Original mit Untertiteln und laden Regisseure zu Gesprächen ein. Außerdem gibt es bei uns eine Bar, wo man nach dem Film diskutieren kann."
+       ],
+       [
+        "M2",
+        "Das klingt eigentlich sehr gut. So etwas kann mir kein Streamingdienst bieten."
+       ],
+       [
+        "F1",
+        "Genau das ist unsere Chance. Wir müssen mehr bieten als nur den Film."
+       ],
+       [
+        "M1",
+        "Und glauben Sie, Herr Neumann, dass Sie öfter ins Kino gehen werden?"
+       ],
+       [
+        "M2",
+        "Wenn es in meiner Nähe so ein Kino gibt, sicher."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Zu Hause kann ich den Film stoppen, wenn ich möchte.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 2,
+       "exp": "Neumann."
+      },
+      {
+       "p": "Waren Sie dieses Jahr überhaupt im Kino?",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Für Familien ist Kino teuer.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 2,
+       "exp": "Neumann: casi cincuenta euros."
+      },
+      {
+       "p": "An einem Tag pro Woche sind die Karten billiger.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 1,
+       "exp": "Lang: martes."
+      },
+      {
+       "p": "Bei uns kann man Filmemacher treffen.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 1,
+       "exp": "Lang: directores."
+      },
+      {
+       "p": "Das kann ein Streamingdienst nicht.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 2,
+       "exp": "Neumann."
+      },
+      {
+       "p": "Wir müssen den Besuchern mehr anbieten als nur Filme.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 1,
+       "exp": "Lang."
+      },
+      {
+       "p": "Wenn es ein solches Kino in der Nähe gäbe, ginge ich öfter hin.",
+       "o": [
+        "Moderator",
+        "Sophie Lang",
+        "Erik Neumann"
+       ],
+       "c": 2,
+       "exp": "Neumann."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 19",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Maria Becker, Schulleiterin und Lukas Seidel, Schülersprecher über das Thema „Schuluniformen“.",
+     "beispiel": {
+      "p": "Seit der Schulkleidung gibt es weniger Mobbing.",
+      "o": [
+       "Moderator",
+       "Maria Becker",
+       "Lukas Seidel"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p19",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! In vielen Ländern sind Schuluniformen normal, in Deutschland kaum. Frau Becker, an Ihrer Schule gibt es seit drei Jahren einheitliche Kleidung. Warum?"
+       ],
+       [
+        "F1",
+        "Wir hatten Probleme mit Mobbing wegen teurer Markenkleidung. Kinder aus ärmeren Familien wurden ausgelacht. Mit der Schulkleidung ist das viel weniger geworden."
+       ],
+       [
+        "M2",
+        "Das stimmt, das Mobbing ist weniger geworden. Trotzdem waren viele Schüler am Anfang dagegen. Man möchte ja zeigen, wer man ist."
+       ],
+       [
+        "M1",
+        "Lukas, wie ist die Stimmung heute?"
+       ],
+       [
+        "M2",
+        "Besser. Wir durften die Kleidung mitgestalten. Es gibt Pullover und T-Shirts in drei Farben, und das Schullogo haben Schüler entworfen."
+       ],
+       [
+        "F1",
+        "Das war uns sehr wichtig. Eine Uniform, die die Schüler hassen, funktioniert nicht."
+       ],
+       [
+        "M1",
+        "Was kostet die Kleidung?"
+       ],
+       [
+        "F1",
+        "Etwa hundert Euro für die Grundausstattung. Familien mit wenig Geld bekommen sie vom Förderverein kostenlos."
+       ],
+       [
+        "M2",
+        "Was mich noch stört: Wir müssen sie auch bei Ausflügen tragen. Da hätte ich gern mehr Freiheit."
+       ],
+       [
+        "F1",
+        "Darüber können wir gern sprechen. Bei Wandertagen wäre das vielleicht wirklich nicht nötig."
+       ],
+       [
+        "M1",
+        "Ein guter Kompromiss! Würdest du Schulkleidung anderen Schulen empfehlen, Lukas?"
+       ],
+       [
+        "M2",
+        "Ja, wenn die Schüler mitentscheiden dürfen. Und morgens muss ich nicht lange überlegen, was ich anziehe."
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Am Anfang wollten viele Schüler das nicht.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 2,
+       "exp": "Seidel."
+      },
+      {
+       "p": "Wie denken die Schüler heute darüber?",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Die Schüler haben beim Design mitgemacht.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 2,
+       "exp": "Seidel: logo."
+      },
+      {
+       "p": "Eine unbeliebte Uniform hat keinen Sinn.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 1,
+       "exp": "Becker."
+      },
+      {
+       "p": "Wer wenig Geld hat, bekommt die Kleidung gratis.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 1,
+       "exp": "Becker: asociación."
+      },
+      {
+       "p": "Bei Ausflügen möchte ich andere Kleidung tragen.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 2,
+       "exp": "Seidel."
+      },
+      {
+       "p": "Bei Wanderungen könnte man eine Ausnahme machen.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 1,
+       "exp": "Becker."
+      },
+      {
+       "p": "Ich spare morgens Zeit.",
+       "o": [
+        "Moderator",
+        "Maria Becker",
+        "Lukas Seidel"
+       ],
+       "c": 2,
+       "exp": "Seidel: no piensa qué ponerse."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t4-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 4 · Übung 20",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Ordnen Sie die Aussagen zu: Wer sagt was? Der Moderator der Radiosendung „Diskussion am Abend“ diskutiert mit Werner Frank, 78 Jahre und Lena Hoffmann, Leiterin von Computerkursen für Senioren über das Thema „Digitale Medien im Alter“.",
+     "beispiel": {
+      "p": "Ich habe das Gerät zuerst nicht benutzt.",
+      "o": [
+       "Moderator",
+       "Werner Frank",
+       "Lena Hoffmann"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "audio": {
+      "id": "gb1t4p20",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Guten Abend! Online-Banking, Arzttermine per App, Videoanrufe mit den Enkeln: Ohne Internet wird das Leben schwieriger. Herr Frank, wie sind Sie zum Computer gekommen?"
+       ],
+       [
+        "M2",
+        "Mein Enkel hat mir vor drei Jahren ein Tablet geschenkt. Am Anfang lag es nur in der Schublade, ich hatte Angst, etwas kaputtzumachen."
+       ],
+       [
+        "F1",
+        "Das höre ich sehr oft. Viele ältere Menschen glauben, sie sind zu alt, um das zu lernen. Dabei geht es nur um Übung."
+       ],
+       [
+        "M1",
+        "Frau Hoffmann, wie läuft Ihr Kurs ab?"
+       ],
+       [
+        "F1",
+        "Wir arbeiten in kleinen Gruppen mit maximal sechs Personen. Jeder bringt sein eigenes Gerät mit. Und wir gehen langsam vor, manche Dinge wiederholen wir fünfmal."
+       ],
+       [
+        "M2",
+        "Genau das hat mir geholfen. Bei meinem Enkel ging immer alles so schnell, ich habe nichts verstanden."
+       ],
+       [
+        "M1",
+        "Was machen Sie heute mit dem Tablet, Herr Frank?"
+       ],
+       [
+        "M2",
+        "Ich lese die Zeitung, schaue Fotos von meiner Familie an und mache jeden Sonntag einen Videoanruf mit meiner Tochter in Kanada."
+       ],
+       [
+        "F1",
+        "Das ist für viele der wichtigste Grund. Der Kontakt zur Familie."
+       ],
+       [
+        "M1",
+        "Gibt es auch Gefahren?"
+       ],
+       [
+        "F1",
+        "Leider ja. Betrüger schicken falsche E-Mails, zum Beispiel angeblich von der Bank. Darüber sprechen wir in jedem Kurs."
+       ],
+       [
+        "M2",
+        "Ich habe schon so eine Mail bekommen. Aber ich wusste sofort, dass sie falsch ist."
+       ],
+       [
+        "M1",
+        "Was raten Sie anderen Senioren?"
+       ],
+       [
+        "M2",
+        "Keine Angst haben und einfach anfangen!"
+       ],
+       [
+        "M1",
+        "Vielen Dank Ihnen beiden."
+       ]
+      ],
+      "titulo": "Diskussion"
+     },
+     "items": [
+      {
+       "p": "Viele denken, sie sind zu alt zum Lernen.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 1,
+       "exp": "Hoffmann."
+      },
+      {
+       "p": "Wie funktioniert Ihr Kurs?",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 0,
+       "exp": "Pregunta del moderador."
+      },
+      {
+       "p": "Wir wiederholen vieles mehrmals.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 1,
+       "exp": "Hoffmann: cinco veces."
+      },
+      {
+       "p": "Mein Enkel hat zu schnell erklärt.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 2,
+       "exp": "Frank."
+      },
+      {
+       "p": "Ich spreche regelmäßig per Video mit meiner Tochter.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 2,
+       "exp": "Frank: Canadá."
+      },
+      {
+       "p": "Für viele ist der Kontakt zur Familie am wichtigsten.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 1,
+       "exp": "Hoffmann."
+      },
+      {
+       "p": "Es gibt Menschen, die gefälschte Nachrichten schicken.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 1,
+       "exp": "Hoffmann: estafadores."
+      },
+      {
+       "p": "Ich habe eine falsche Mail sofort erkannt.",
+       "o": [
+        "Moderator",
+        "Werner Frank",
+        "Lena Hoffmann"
+       ],
+       "c": 2,
+       "exp": "Frank."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "goethe-b1-lesen-t1-p1",
    "examen": "goethe",
    "nivel": "B1",
