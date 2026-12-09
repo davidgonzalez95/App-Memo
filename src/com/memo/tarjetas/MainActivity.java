@@ -2189,6 +2189,13 @@ public class MainActivity extends Activity {
                 });
             }
         });
+        boton(t, "Quitar fotos con derechos de autor", "y buscar otras de dominio público o CC0", new Runnable() {
+            @Override public void run() {
+                Hoja.confirma(MainActivity.this, "¿Quitar las fotos que pueden tener derechos?", "Se quitan todas las fotos que Memo bajó de Internet: las automáticas, las que venían en el mazo y las que elegiste en el buscador, porque antes se aceptaban licencias con derechos de autor. Las automáticas se vuelven a buscar solo entre fotos de dominio público o CC0. Las imágenes que ya traían tus mazos de AnkiDroid no se tocan.", "Quitarlas", true, new Runnable() {
+                    @Override public void run() { int n = Imagenes.quitaConDerechos(MainActivity.this); Toast.makeText(MainActivity.this, n + " tarjetas sin foto; se buscan de nuevo", Toast.LENGTH_SHORT).show(); }
+                });
+            }
+        });
         } else if (sec == 3) {
         interruptor(t, "Leer automáticamente", null, "audioAuto", aj.audioAuto());
         interruptor(t, "Voz del móvil", "Para tarjetas sin audio", "voz", aj.vozMovil());

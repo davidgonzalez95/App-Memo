@@ -27,6 +27,35 @@ def get(url, tipo="api", **kw):
             r.raise_for_status(); return r
         except requests.RequestException: time.sleep(10)
     print("sin respuesta", url[:100], flush=True); return None
+# Solo fotos sin derechos de autor (dominio público o CC0): se pueden usar con fines comerciales sin permiso ni atribución.
+# Las de /wikipedia/en/ (locales, casi siempre "no libres") y CC BY, BY-SA, NC, ND se descartan.
+_LIC = {}
+def sin_derechos_meta(em):
+    if not em: return False
+    if str(em.get("NonFree", {}).get("value", "")).lower() == "true": return False
+    lic = em.get("License", {}).get("value", "").lower().strip()
+    corto = em.get("LicenseShortName", {}).get("value", "").lower().strip()
+    return lic.startswith("cc0") or lic == "pd" or lic.startswith("pd-") or lic == "public domain" or corto.startswith("cc0") or corto == "public domain"
+def fichero_de_url(url):
+    from urllib.parse import unquote
+    i = url.find("/wikipedia/commons/")
+    if i < 0: return None
+    t = url[i + len("/wikipedia/commons/"):].split("/")
+    k = 3 if t and t[0] == "thumb" else 2
+    return unquote(t[k]) if len(t) > k else None
+def url_sin_derechos(url):
+    f = fichero_de_url(url or "")
+    if not f: return False
+    if f not in _LIC:
+        r = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "prop": "imageinfo",
+                "iiprop": "extmetadata", "iiextmetadatafilter": "License|LicenseShortName|NonFree", "titles": "File:" + f})
+        if r is None: return False
+        ok = False
+        for p in r.json().get("query", {}).get("pages", {}).values():
+            ii = p.get("imageinfo")
+            if "missing" not in p and ii and sin_derechos_meta(ii[0].get("extmetadata")): ok = True
+        _LIC[f] = ok
+    return _LIC[f]
 def norma(s):
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     s = re.sub(r"\s*\([^)]*\)", "", s); s = re.sub(r"^(el|la|los|las|der|die|das|the)\s+", "", s.strip()); return s.strip()
@@ -72,7 +101,7 @@ for nid, p, alts, nota, art, tipo in can:
 mde = lote("de", sorted({v[0] for v in pal.values()}), "es")
 mes = lote("es", sorted({v[1][0][:1].upper() + v[1][0][1:] for v in pal.values()}), "de")
 men = lote("en", sorted({o for k in pal for o in (eleg.get(k) or [])}), "es")
-def ok(th): return th and not any(x in th.lower() for x in MALAS)
+def ok(th): return th and not any(x in th.lower() for x in MALAS) and url_sin_derechos(th)
 elegida = {}
 for nid, (de, es, tipo) in pal.items():
     if nid in eleg and eleg[nid] is None: continue          # el experto dijo "sin foto"

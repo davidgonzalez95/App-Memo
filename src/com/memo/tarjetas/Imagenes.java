@@ -80,7 +80,7 @@ public class Imagenes {
                 try { fotos.addAll(deOpenverse(q, 24)); } catch (Exception e) { /* se prueba Commons */ }
                 if (fotos.size() < 6) try {
                     String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-                            + "&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|mime&iiurlwidth=330&gsrsearch="
+                            + "&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url|mime|extmetadata&iiextmetadatafilter=License|LicenseShortName|NonFree&iiurlwidth=330&gsrsearch="
                             + URLEncoder.encode(q + " filetype:bitmap", "UTF-8");
                     JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
                     JSONObject pags = j.optJSONObject("query") == null ? null : j.getJSONObject("query").optJSONObject("pages");
@@ -94,6 +94,7 @@ public class Imagenes {
                             JSONObject info = ii.getJSONObject(0);
                             String mime = info.optString("mime");
                             if (!mime.equals("image/jpeg") && !mime.equals("image/png")) continue;
+                            if (!sinDerechos(info)) continue;
                             orden.add(new Object[]{p.optInt("index", 99), info.optString("thumburl"), mime});
                         }
                         java.util.Collections.sort(orden, new java.util.Comparator<Object[]>() {
@@ -152,7 +153,7 @@ public class Imagenes {
                 }
             });
         }
-        TextView cred = UI.texto(a, "Fotos de Openverse y Wikimedia Commons, con licencia libre.", 11.5f, UI.GRIS);
+        TextView cred = UI.texto(a, "Fotos de Openverse y Wikimedia Commons, solo de dominio público o CC0 (sin derechos de autor).", 11.5f, UI.GRIS);
         rejilla.addView(cred);
     }
 
@@ -276,15 +277,78 @@ public class Imagenes {
         return new String[]{de, es, "o"};
     }
 
+    // ---------------- Licencias: solo dominio público o CC0 ----------------
+    // Memo solo usa fotos sin derechos de autor (dominio público o CC0), que se pueden usar con fines comerciales
+    // sin pedir permiso ni citar al autor. CC BY, CC BY-SA, NC, ND y las fotos "no libres" de la Wikipedia se descartan.
+
+    /** true si el extmetadata de un imageinfo de Commons dice dominio público o CC0. */
+    static boolean sinDerechos(JSONObject info) {
+        JSONObject em = info == null ? null : info.optJSONObject("extmetadata");
+        if (em == null) return false;
+        JSONObject nf = em.optJSONObject("NonFree"), li = em.optJSONObject("License"), lc = em.optJSONObject("LicenseShortName");
+        if (nf != null && "true".equalsIgnoreCase(nf.optString("value"))) return false;
+        String lic = li == null ? "" : li.optString("value", "").toLowerCase(Locale.ROOT).trim();
+        String corto = lc == null ? "" : lc.optString("value", "").toLowerCase(Locale.ROOT).trim();
+        if (lic.startsWith("cc0") || lic.equals("pd") || lic.startsWith("pd-") || lic.equals("public domain")) return true;
+        return corto.startsWith("cc0") || corto.equals("public domain") || corto.equals("dominio público");
+    }
+
+    static final java.util.Map<String, Boolean> LICENCIAS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Pregunta a Commons la licencia del fichero (sin "File:"). Si no está en Commons (fotos locales "no libres"), false. */
+    static boolean ficheroSinDerechos(String fichero) {
+        if (fichero == null || fichero.trim().isEmpty()) return false;
+        String f = fichero.trim().replace('_', ' ');
+        Boolean v = LICENCIAS.get(f);
+        if (v != null) return v;
+        boolean ok = false;
+        try {
+            String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata"
+                    + "&iiextmetadatafilter=License|LicenseShortName|NonFree&titles=" + URLEncoder.encode("File:" + f, "UTF-8");
+            JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
+            JSONObject pags = j.optJSONObject("query") == null ? null : j.getJSONObject("query").optJSONObject("pages");
+            if (pags != null) {
+                java.util.Iterator<String> it = pags.keys();
+                while (it.hasNext()) {
+                    JSONObject p = pags.getJSONObject(it.next());
+                    JSONArray ii = p.optJSONArray("imageinfo");
+                    if (!p.has("missing") && ii != null && ii.length() > 0 && sinDerechos(ii.getJSONObject(0))) ok = true;
+                }
+            }
+        } catch (Exception e) { return false; } // sin red no se guarda: se vuelve a preguntar
+        LICENCIAS.put(f, ok);
+        return ok;
+    }
+
+    /** Para URLs de upload.wikimedia.org: solo vale si el fichero está en Commons y es dominio público o CC0. */
+    static boolean urlSinDerechos(String url) {
+        String f = ficheroDeUrl(url);
+        return f != null && ficheroSinDerechos(f);
+    }
+
+    /** ".../wikipedia/commons/thumb/a/ab/Nombre.jpg/500px-Nombre.jpg" o ".../wikipedia/commons/a/ab/Nombre.jpg" -> "Nombre.jpg".
+     *  Las fotos de /wikipedia/en/ (o de/es…) son locales de esa Wikipedia, casi siempre con derechos: null. */
+    static String ficheroDeUrl(String url) {
+        if (url == null) return null;
+        int i = url.indexOf("/wikipedia/commons/");
+        if (i < 0) return null;
+        String[] t = url.substring(i + "/wikipedia/commons/".length()).split("/");
+        int k = t.length > 0 && t[0].equals("thumb") ? 3 : 2;
+        if (t.length <= k) return null;
+        try { return java.net.URLDecoder.decode(t[k], "UTF-8"); } catch (Exception e) { return null; }
+    }
+
     /** Fotos de Openverse (Flickr, museos…): busca por lo que muestra la foto, no por el nombre del fichero. {url, mime} */
     static List<String[]> deOpenverse(String q, int n) throws Exception {
         List<String[]> r = new ArrayList<>();
-        String url = "https://api.openverse.org/v1/images/?mature=false&extension=jpg,png&page_size=" + n + "&q=" + URLEncoder.encode(q, "UTF-8");
+        String url = "https://api.openverse.org/v1/images/?mature=false&license=cc0,pdm&extension=jpg,png&page_size=" + n + "&q=" + URLEncoder.encode(q, "UTF-8");
         JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
         JSONArray rs = j.optJSONArray("results");
         if (rs == null) return r;
         for (int i = 0; i < rs.length(); i++) {
             JSONObject o = rs.getJSONObject(i);
+            String lic = o.optString("license", "").toLowerCase(Locale.ROOT);
+            if (!lic.equals("cc0") && !lic.equals("pdm")) continue;
             String th = o.optString("thumbnail", "");
             if (th.isEmpty()) th = o.optString("url", "");
             if (th.isEmpty()) continue;
@@ -298,7 +362,7 @@ public class Imagenes {
     static String deCommons(String q) throws Exception {
         if (q == null || q.trim().isEmpty()) return null;
         String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-                + "&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=500&gsrsearch="
+                + "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|mime|extmetadata&iiextmetadatafilter=License|LicenseShortName|NonFree&iiurlwidth=500&gsrsearch="
                 + URLEncoder.encode(q + " filetype:bitmap", "UTF-8");
         JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
         JSONObject pags = j.optJSONObject("query") == null ? null : j.getJSONObject("query").optJSONObject("pages");
@@ -312,6 +376,7 @@ public class Imagenes {
             JSONObject info = ii.getJSONObject(0);
             String mime = info.optString("mime");
             if (!mime.equals("image/jpeg") && !mime.equals("image/png")) continue;
+            if (!sinDerechos(info)) continue;
             if (p.optInt("index", 99) < idx) { idx = p.optInt("index", 99); mejor = info.optString("thumburl", null); }
         }
         return mejor;
@@ -352,6 +417,7 @@ public class Imagenes {
             if (th == null) continue;
             String low = th.toLowerCase(Locale.ROOT);
             if (low.contains(".svg") || low.contains("map") || low.contains("karte") || low.contains("flag") || low.contains("coat_of_arms") || low.contains("wappen")) continue;
+            if (!urlSinDerechos(th)) continue;
             return th;
         }
         return null;
@@ -399,33 +465,43 @@ public class Imagenes {
             if (fichero == null) continue;
             String low = fichero.toLowerCase(Locale.ROOT);
             if (low.endsWith(".svg") || low.contains("map") || low.contains("karte") || low.contains("flag") || low.contains("wappen")) continue;
+            if (!ficheroSinDerechos(fichero)) continue;
             return "https://commons.wikimedia.org/wiki/Special:FilePath/" + URLEncoder.encode(fichero.replace(' ', '_'), "UTF-8").replace("+", "_") + "?width=500";
         }
         return null;
     }
 
     /** Quita las fotos que la app puso sola (memo_*_w; también lumo_*_w de versiones antiguas). Devuelve cuántas. */
-    public static int quitaAutomaticas(android.content.Context a) {
+    public static int quitaAutomaticas(android.content.Context a) { return quita(a, false); }
+
+    /** Quita todas las fotos que vienen de Internet a través de Memo, también las del mazo (memo_<nid>.jpg) y las
+     *  elegidas en el buscador (memo_<nid>_<n>): antes se aceptaban licencias con derechos (CC BY, BY-SA, NC…).
+     *  Las automáticas se vuelven a buscar solo entre fotos de dominio público o CC0. Devuelve cuántas notas cambian. */
+    public static int quitaConDerechos(android.content.Context a) { return quita(a, true); }
+
+    static int quita(android.content.Context a, boolean todas) {
         Col col = Col.get(a);
+        String fich = todas ? "(?:lumo|memo)_\\d+(?:_w|_\\d+)?\\.(?:jpg|jpeg|png|webp)" : "(?:lumo|memo)_\\d+_w\\.(?:jpg|png)";
         int n = 0;
         java.util.List<long[]> ids = new java.util.ArrayList<>();
-        try (android.database.Cursor c = col.db.rawQuery("SELECT id FROM notes WHERE (flds LIKE '%lumo_%_w.%' OR flds LIKE '%memo_%_w.%')", null)) {
+        try (android.database.Cursor c = col.db.rawQuery("SELECT id FROM notes WHERE (flds LIKE '%lumo_%' OR flds LIKE '%memo_%')", null)) {
             while (c.moveToNext()) ids.add(new long[]{c.getLong(0)});
         }
         for (long[] k : ids) {
+            boolean cambio = false;
             synchronized (col) {
                 String[] f = col.campos(k[0]);
-                boolean cambio = false;
                 for (int i = 0; i < f.length; i++) {
-                    String x = f[i].replaceAll("<img[^>]*src=\"?(?:lumo|memo)_\\d+_w\\.(?:jpg|png)\"?[^>]*>", "");
+                    String x = f[i].replaceAll("<img[^>]*src=[\"']?" + fich + "[\"']?[^>]*>", "");
                     if (!x.equals(f[i])) { f[i] = x; cambio = true; }
                 }
                 if (cambio) { col.guardaCampos(k[0], f); n++; }
             }
-            col.aj.quita("sinImg_" + k[0]);
+            if (cambio) col.aj.quita("sinImg_" + k[0]);
         }
         File[] fs = Col.carpetaMedia(a).listFiles();
-        if (fs != null) for (File f : fs) if (f.getName().matches("(?:lumo|memo)_\\d+_w\\.(jpg|png)")) f.delete();
+        if (fs != null) for (File f : fs) if (f.getName().matches(fich)) f.delete();
+        LICENCIAS.clear();
         intentadas.clear();
         return n;
     }
@@ -446,7 +522,8 @@ public class Imagenes {
             JSONObject pp = p.optJSONObject("pageprops");
             if (pp != null && pp.has("disambiguation")) continue;
             JSONObject th = p.optJSONObject("thumbnail");
-            if (th != null) return th.optString("source", null);
+            String src = th == null ? null : th.optString("source", null);
+            if (src != null && urlSinDerechos(src)) return src;
         }
         return null;
     }
