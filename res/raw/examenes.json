@@ -216931,6 +216931,1466 @@
      }
     }
    ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo ihr Lieben,\n\nviele von euch wissen, dass ich seit Jahren davon geträumt habe, einen eigenen Gemüsegarten zu haben. Da ich in einer Wohnung mitten in der Stadt wohne, schien das lange unmöglich. Doch im März habe ich endlich ein Stück Land in einem Gemeinschaftsgarten am Stadtrand bekommen – nach fast zwei Jahren auf der Warteliste!\n\nAm Anfang war ich ziemlich naiv. Ich dachte, man steckt ein paar Samen in die Erde und wartet. Leider haben die Schnecken in der ersten Woche fast alle meine Salatpflanzen gefressen. Zum Glück hat mir meine Beetnachbarin Ingrid, die schon seit über zwanzig Jahren gärtnert, viele Tipps gegeben. Ohne sie hätte ich vermutlich schon im April aufgegeben.\n\nWas mich am meisten überrascht hat: Der Garten ist nicht nur ein Ort für Gemüse, sondern auch für Begegnungen. Jeden Samstag kochen wir zusammen mit dem, was gerade reif ist, und jeder bringt etwas mit. So habe ich Leute kennengelernt, die ich sonst nie getroffen hätte – einen pensionierten Busfahrer, eine Studentin aus Ghana und eine Familie aus Syrien.\n\nNatürlich kostet der Garten auch Zeit. Im Sommer muss ich fast jeden Abend gießen, weil es kaum regnet. Mein Freund findet, dass ich zu wenig Zeit für ihn habe. Deshalb habe ich ihm vorgeschlagen, einfach mitzukommen. Inzwischen hat er die Kartoffeln übernommen – und ist stolzer darauf als ich auf meine Tomaten!\n\nBis bald\nEure Hanna",
+     "items": [
+      {
+       "p": "Hanna hat lange auf ihr Stück Land gewartet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi dos años en lista de espera."
+      },
+      {
+       "p": "Die ersten Salatpflanzen sind gut gewachsen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los caracoles se los comieron."
+      },
+      {
+       "p": "Ingrid hat Hanna geholfen, nicht aufzugeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin ella habría abandonado."
+      },
+      {
+       "p": "Im Garten hat Hanna Menschen aus verschiedenen Lebensbereichen kennengelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Conductor jubilado, estudiante, familia."
+      },
+      {
+       "p": "Im Sommer muss Hanna selten gießen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Casi cada noche."
+      },
+      {
+       "p": "Hannas Freund interessiert sich inzwischen auch für den Garten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se ocupa de las patatas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leserinnen und Leser,\n\nvor drei Monaten habe ich etwas gemacht, wovor ich lange Angst hatte: Ich habe meinen sicheren Job in einer Versicherung gekündigt, um als freiberufliche Fotografin zu arbeiten. Viele Freunde haben mich für verrückt gehalten. Meine Mutter hat eine ganze Woche nicht mit mir gesprochen.\n\nEhrlich gesagt waren die ersten Wochen schwieriger, als ich gedacht hatte. Ich hatte zwar ein paar Aufträge von Bekannten, aber die meisten wollten nur wenig bezahlen. Einmal habe ich eine ganze Hochzeit fotografiert und dafür nur 200 Euro bekommen. Inzwischen habe ich gelernt, nein zu sagen, wenn ein Angebot zu schlecht ist.\n\nWas mir besonders geholfen hat, war ein Kurs für Selbstständige bei der Handelskammer. Dort habe ich gelernt, wie man Rechnungen schreibt, Steuern plant und sich im Internet präsentiert. Seitdem habe ich eine eigene Website und bekomme regelmäßig Anfragen – vor allem von kleinen Firmen, die Fotos für ihre Produkte brauchen.\n\nAm meisten genieße ich die Freiheit. Ich kann selbst entscheiden, wann ich arbeite. Allerdings arbeite ich jetzt oft auch am Wochenende, weil Hochzeiten und Feste nun mal samstags stattfinden. Das hatte ich unterschätzt.\n\nUnd meine Mutter? Sie hat letzte Woche ihre Freundinnen gefragt, ob jemand eine Fotografin braucht. Ich glaube, sie ist inzwischen ein bisschen stolz auf mich.\n\nHerzliche Grüße\nSonja",
+     "items": [
+      {
+       "p": "Sonja hat ihre Arbeit bei der Versicherung selbst beendet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ella renunció (gekündigt)."
+      },
+      {
+       "p": "Sonjas Mutter war sofort einverstanden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No le habló en una semana."
+      },
+      {
+       "p": "Am Anfang hat Sonja für manche Aufträge zu wenig Geld bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "200 € por una boda."
+      },
+      {
+       "p": "Im Kurs hat Sonja vor allem Fotografieren gelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Facturas, impuestos, presencia online."
+      },
+      {
+       "p": "Heute fragen vor allem Privatpersonen nach Fotos.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sobre todo pequeñas empresas."
+      },
+      {
+       "p": "Sonja arbeitet jetzt manchmal am Wochenende.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Bodas en sábado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nheute möchte ich euch von meinem Experiment erzählen: Einen Monat lang habe ich versucht, keinen Plastikmüll zu produzieren. Die Idee kam mir, als ich bemerkt habe, dass unser gelber Sack jede Woche voller war als der normale Müll.\n\nDer Einkauf war die größte Herausforderung. Im Supermarkt ist fast alles in Plastik verpackt, sogar Gurken! Deshalb bin ich auf den Wochenmarkt ausgewichen und habe meine eigenen Stoffbeutel mitgenommen. Für Nudeln, Reis und Nüsse habe ich einen sogenannten Unverpackt-Laden entdeckt, wo man alles in mitgebrachte Gläser füllt. Das war allerdings etwas teurer als im Supermarkt.\n\nSchwierig wurde es bei Kosmetik. Mein Shampoo gibt es nur in Plastikflaschen. Nach einigem Suchen habe ich ein festes Shampoo gefunden, das wie Seife aussieht. Meine Haare mussten sich erst daran gewöhnen, aber jetzt bin ich sehr zufrieden.\n\nGanz ohne Plastik habe ich es nicht geschafft. Als meine Tochter krank war, brauchte ich Medikamente – und die gibt es natürlich nicht ohne Verpackung. Auch beim Geburtstag meines Sohnes gab es Luftballons. Das war mir aber egal.\n\nMein Fazit: Der gelbe Sack war am Ende des Monats nur zu einem Viertel voll. Ich werde nicht alles beibehalten, aber Markt und Stoffbeutel bleiben auf jeden Fall.\n\nBis bald\nEure Melanie",
+     "items": [
+      {
+       "p": "Melanie hatte die Idee, weil sie viel Plastikmüll bemerkt hat.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La bolsa amarilla siempre llena."
+      },
+      {
+       "p": "Im Supermarkt hat sie leicht Produkte ohne Verpackung gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Casi todo en plástico."
+      },
+      {
+       "p": "Im Unverpackt-Laden war es billiger als im Supermarkt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Algo más caro."
+      },
+      {
+       "p": "Mit dem festen Shampoo war sie von Anfang an zufrieden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El pelo tuvo que acostumbrarse."
+      },
+      {
+       "p": "In manchen Situationen hat sie Plastik akzeptiert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Medicinas y globos."
+      },
+      {
+       "p": "Melanie möchte einige Gewohnheiten behalten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mercado y bolsas de tela."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Freunde,\n\nich bin gerade von meinem ersten Freiwilligeneinsatz zurück: Drei Wochen habe ich auf einem Bauernhof in Norwegen gearbeitet. Für Arbeit habe ich kein Geld bekommen, dafür aber Essen und ein Bett. Das Ganze habe ich über eine Internetseite organisiert, auf der Bauernhöfe Helfer suchen.\n\nDie Familie, bei der ich gewohnt habe, hatte 40 Schafe, ein paar Hühner und einen riesigen Gemüsegarten. Mein Tag begann um sechs Uhr mit dem Füttern der Tiere. Danach habe ich meistens im Garten gearbeitet oder Zäune repariert. Am Anfang taten mir abends alle Muskeln weh – ich arbeite ja normalerweise im Büro!\n\nWas ich nicht erwartet hatte: Die Familie hat mich behandelt, als wäre ich ein Familienmitglied. Abends haben wir zusammen gekocht, und die Kinder haben mir ein paar Wörter Norwegisch beigebracht. Englisch sprachen alle sehr gut, deshalb gab es keine Probleme mit der Kommunikation.\n\nAn meinen freien Tagen bin ich in den Bergen gewandert. Die Landschaft ist unglaublich, auch wenn es fast jeden Tag geregnet hat.\n\nWürde ich es wieder machen? Auf jeden Fall! Nächstes Jahr möchte ich auf einen Weinbauernhof in Italien. Meine Kollegin möchte sogar mitkommen.\n\nViele Grüße\nTobias",
+     "items": [
+      {
+       "p": "Tobias hat für seine Arbeit auf dem Hof Geld bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo comida y cama."
+      },
+      {
+       "p": "Den Aufenthalt hat er über das Internet gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una web de granjas."
+      },
+      {
+       "p": "Die körperliche Arbeit war für ihn am Anfang anstrengend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le dolían los músculos."
+      },
+      {
+       "p": "Mit der Familie hatte er Probleme bei der Verständigung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Todos hablaban bien inglés."
+      },
+      {
+       "p": "Das Wetter in Norwegen war meistens schön.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Llovía casi a diario."
+      },
+      {
+       "p": "Tobias plant einen ähnlichen Aufenthalt in Italien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Viñedo en Italia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo liebe Community,\n\nseit einem halben Jahr bin ich in Rente, und viele haben mich gefragt: Wird dir nicht langweilig? Die ehrliche Antwort: In den ersten Wochen schon. Nach 42 Jahren im Beruf wusste ich plötzlich nicht mehr, was ich mit meinen Tagen anfangen sollte. Ich habe viel ferngesehen und bin oft erst mittags aufgestanden.\n\nDann hat mir meine Tochter einen Flyer von der Stadtbibliothek gegeben. Dort suchte man ältere Menschen, die Kindern mit Migrationshintergrund beim Lesen helfen. Ich war zuerst skeptisch, weil ich keine Lehrerin bin. Aber man braucht keine Ausbildung, nur Geduld und Freude am Lesen.\n\nJetzt gehe ich zweimal pro Woche in eine Grundschule und lese mit drei Kindern. Mein Lieblingsschüler ist der achtjährige Amir. Als ich ihn kennengelernt habe, konnte er kaum einen Satz lesen. Letzte Woche hat er mir stolz eine ganze Geschichte vorgelesen. Ich hätte fast geweint.\n\nAußerdem habe ich mit Yoga angefangen – in einem Kurs speziell für Senioren. Am Anfang kam ich kaum mit den Händen bis zu den Knien, aber es wird jeden Monat besser.\n\nMein Rat an alle neuen Rentner: Wartet nicht, bis euch die Decke auf den Kopf fällt. Sucht euch eine Aufgabe!\n\nEure Gisela",
+     "items": [
+      {
+       "p": "Gisela hatte nach dem Ende ihrer Arbeit zuerst wenig zu tun.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se aburría al principio."
+      },
+      {
+       "p": "Die Idee mit der Bibliothek kam von ihrer Tochter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le dio el folleto."
+      },
+      {
+       "p": "Für die Arbeit mit den Kindern braucht man eine pädagogische Ausbildung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No hace falta."
+      },
+      {
+       "p": "Gisela arbeitet jeden Tag in der Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos veces por semana."
+      },
+      {
+       "p": "Amir kann heute besser lesen als am Anfang.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Leyó una historia entera."
+      },
+      {
+       "p": "Beim Yoga hat Gisela keine Fortschritte gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mejora cada mes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nheute ein etwas persönlicherer Beitrag: Vor einem Jahr bin ich mit meinem Mann und unseren zwei Kindern von München aufs Land gezogen, in ein kleines Dorf im Allgäu. Viele Freunde haben gesagt, das halten wir keine sechs Monate durch.\n\nDer wichtigste Grund war die Miete. Für unsere Dreizimmerwohnung in München haben wir fast die Hälfte unseres Einkommens bezahlt. Hier haben wir für das gleiche Geld ein ganzes Haus mit Garten gefunden. Mein Mann kann zum Glück meistens von zu Hause arbeiten. Ich fahre zweimal pro Woche in die Stadt ins Büro – das dauert mit dem Zug leider fast zwei Stunden.\n\nDie Kinder waren am Anfang traurig, weil sie ihre Freunde vermisst haben. Inzwischen sind sie im Fußballverein und in der Feuerwehrjugend und haben mehr Freunde als vorher. Was ihnen fehlt, ist das Kino – das nächste ist 30 Kilometer entfernt.\n\nFür mich war die größte Umstellung das Einkaufen. Im Dorf gibt es nur einen kleinen Laden, der um 18 Uhr schließt. Ich muss jetzt viel besser planen. Dafür kenne ich nach einem Jahr mehr Nachbarn als nach zehn Jahren in München.\n\nBereuen wir die Entscheidung? Nein. Aber ich würde jedem raten, es vorher einmal für ein paar Wochen auszuprobieren.\n\nEure Julia",
+     "items": [
+      {
+       "p": "Die Familie ist vor allem wegen der hohen Miete umgezogen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El principal motivo."
+      },
+      {
+       "p": "Julias Mann muss jeden Tag ins Büro fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Trabaja casi siempre desde casa."
+      },
+      {
+       "p": "Julias Weg ins Büro ist lang.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi dos horas en tren."
+      },
+      {
+       "p": "Die Kinder haben auf dem Land weniger Freunde.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Más que antes."
+      },
+      {
+       "p": "Im Dorf kann man bis spät abends einkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cierra a las 18 h."
+      },
+      {
+       "p": "Julia empfiehlt, so einen Umzug vorher zu testen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Probar unas semanas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leser,\n\nwie einige von euch wissen, habe ich vor zwei Jahren mit dem Rauchen aufgehört. Heute möchte ich erzählen, wie ich es geschafft habe – denn es war mein fünfter Versuch.\n\nBei den ersten vier Versuchen habe ich es immer allein probiert. Meistens habe ich nach zwei, drei Wochen wieder angefangen, oft auf Partys oder wenn ich Stress im Job hatte. Beim fünften Mal habe ich etwas anders gemacht: Ich habe an einem Kurs meiner Krankenkasse teilgenommen. Wir waren zehn Leute und haben uns acht Wochen lang einmal pro Woche getroffen.\n\nDas Wichtigste, was ich dort gelernt habe: Man muss wissen, in welchen Situationen man rauchen möchte, und für diese Situationen eine Alternative haben. Bei mir war das zum Beispiel der Kaffee nach dem Mittagessen. Statt zu rauchen, bin ich ab sofort eine Runde um den Block gegangen.\n\nDie ersten Wochen waren hart. Ich war nervös und habe viel mehr gegessen als sonst – fünf Kilo habe ich zugenommen. Inzwischen habe ich sie durch Joggen aber wieder verloren.\n\nUnd das Geld! Ich habe ausgerechnet, dass ich in zwei Jahren fast 4000 Euro gespart habe. Davon mache ich im Sommer eine Reise nach Kanada.\n\nBleibt stark!\nEuer Markus",
+     "items": [
+      {
+       "p": "Markus hat beim ersten Versuch aufgehört zu rauchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fue el quinto intento."
+      },
+      {
+       "p": "Bei den früheren Versuchen hat er keine Hilfe gehabt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Siempre solo."
+      },
+      {
+       "p": "Der Kurs dauerte acht Wochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una vez por semana, ocho semanas."
+      },
+      {
+       "p": "Nach dem Mittagessen geht Markus jetzt spazieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una vuelta a la manzana."
+      },
+      {
+       "p": "In den ersten Wochen hat Markus abgenommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Engordó cinco kilos."
+      },
+      {
+       "p": "Mit dem gesparten Geld kauft Markus ein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Un viaje a Canadá."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo ihr,\n\nich muss euch unbedingt von unserem Familienurlaub erzählen, denn er war ganz anders als geplant. Eigentlich wollten wir zwei Wochen an die Ostsee fahren. Doch drei Tage vor der Abfahrt rief die Vermieterin an: Im Ferienhaus gab es einen Wasserschaden, wir konnten nicht kommen.\n\nNatürlich waren alle enttäuscht. Die Kinder haben geweint, und wir hatten schon Urlaub genommen. Ein neues Ferienhaus zu finden war mitten in der Hauptsaison unmöglich. Da hatte mein Mann eine verrückte Idee: Wir machen Urlaub zu Hause – aber richtig.\n\nWir haben jeden Tag so geplant, als wären wir Touristen in unserer eigenen Stadt. Wir haben eine Stadtführung gemacht, waren in Museen, in denen wir noch nie waren, und haben in Restaurants gegessen, an denen wir sonst nur vorbeigehen. An einem Tag haben wir sogar im Garten gezeltet.\n\nDas Beste daran: Wir hatten keinen Stress mit langen Autofahrten oder Staus. Und weil wir kein Geld für die Unterkunft ausgeben mussten, konnten wir uns mehr Ausflüge leisten. Die Kinder fanden den Kletterpark am See am besten.\n\nDie Vermieterin hat uns übrigens das ganze Geld zurückgezahlt und für nächstes Jahr einen Rabatt angeboten. Ob wir das annehmen? Vielleicht. Aber Urlaub zu Hause machen wir bestimmt wieder.\n\nEure Petra",
+     "items": [
+      {
+       "p": "Der Urlaub an der Ostsee fiel wegen eines Schadens im Haus aus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Daños por agua."
+      },
+      {
+       "p": "Die Familie hat schnell ein anderes Ferienhaus gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Era imposible."
+      },
+      {
+       "p": "Die Idee mit dem Urlaub zu Hause hatte Petras Mann.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo dice."
+      },
+      {
+       "p": "Die Familie hat in der eigenen Stadt Neues entdeckt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Museos y restaurantes nuevos."
+      },
+      {
+       "p": "Die Ausflüge waren teurer, als eine Unterkunft gekostet hätte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pudieron permitirse más excursiones porque ahorraron."
+      },
+      {
+       "p": "Petra weiß noch nicht, ob sie das Angebot der Vermieterin annimmt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Vielleicht»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Community,\n\nviele haben gefragt, wie es mit meinem Hund Bruno weitergeht, den ich im Winter aus dem Tierheim geholt habe. Hier also ein kleines Update.\n\nBruno ist ein Mischling, etwa vier Jahre alt, und hatte offensichtlich keine einfache Vergangenheit. In den ersten Wochen hatte er Angst vor fast allem: vor Männern, vor Fahrrädern und vor allem vor lauten Geräuschen. Wenn ein Lastwagen vorbeifuhr, versteckte er sich zitternd unter dem Tisch.\n\nAuf Empfehlung des Tierheims habe ich eine Hundetrainerin engagiert. Sie hat mir erklärt, dass ich Bruno nicht zwingen darf, sondern ihm Zeit geben muss. Wir haben in kleinen Schritten geübt: zuerst ruhige Wege im Park, dann belebtere Straßen. Jedes Mal, wenn er ruhig blieb, gab es eine Belohnung.\n\nNach vier Monaten kann ich sagen: Bruno ist ein anderer Hund. Er spielt mit anderen Hunden und lässt sich sogar von meinem Nachbarn streicheln. Nur bei Gewitter versteckt er sich immer noch – aber das tun ja auch viele Menschen.\n\nDie Trainerin war nicht billig, das gebe ich zu. Insgesamt habe ich fast 600 Euro bezahlt. Aber es hat sich gelohnt.\n\nWer überlegt, einen Hund aus dem Tierheim zu holen: Habt Geduld! Es lohnt sich.\n\nEure Laura",
+     "items": [
+      {
+       "p": "Bruno ist ein junger Welpe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Unos cuatro años."
+      },
+      {
+       "p": "Am Anfang hatte Bruno vor vielen Dingen Angst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hombres, bicis, ruidos."
+      },
+      {
+       "p": "Die Trainerin hat empfohlen, Bruno zu zwingen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Darle tiempo, no forzarlo."
+      },
+      {
+       "p": "Laura und Bruno haben zuerst an ruhigen Orten geübt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Caminos tranquilos primero."
+      },
+      {
+       "p": "Heute hat Bruno überhaupt keine Angst mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con tormenta todavía se esconde."
+      },
+      {
+       "p": "Laura findet, dass das Geld für die Trainerin gut investiert war.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«es hat sich gelohnt»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nich war letzte Woche zum ersten Mal Blutspenden und möchte euch davon erzählen, weil ich vorher so viele Fragen hatte.\n\nEhrlich gesagt hatte ich ziemlich Angst vor der Nadel. Eine Kollegin, die regelmäßig spendet, hat mich überredet, mitzukommen. Sie meinte, dass im Sommer immer zu wenig Blut da ist, weil viele Spender im Urlaub sind.\n\nZuerst musste ich einen Fragebogen über meine Gesundheit ausfüllen. Dann hat eine Ärztin meinen Blutdruck gemessen und mit mir über meine Antworten gesprochen. Weil ich vor drei Monaten in Asien war, gab es eine kurze Diskussion – aber das Land war kein Risikogebiet, deshalb durfte ich spenden.\n\nDie Spende selbst dauerte nur ungefähr zehn Minuten. Der Stich war viel weniger schlimm, als ich gedacht hatte. Danach musste ich mich noch eine Viertelstunde ausruhen und bekam einen Imbiss: belegte Brötchen und Saft. Mir war ein bisschen schwindelig, aber nach dem Essen ging es mir sofort besser.\n\nWas mich beeindruckt hat: Mit einer Spende kann man bis zu drei kranken Menschen helfen. Männer dürfen übrigens sechsmal im Jahr spenden, Frauen nur viermal.\n\nIch habe schon meinen nächsten Termin. Und diesmal nehme ich meinen Bruder mit.\n\nEuer Kai",
+     "items": [
+      {
+       "p": "Kai hatte vor dem Blutspenden keine Angst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le daba miedo la aguja."
+      },
+      {
+       "p": "Laut der Kollegin fehlt im Sommer oft Blut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Muchos donantes de vacaciones."
+      },
+      {
+       "p": "Wegen seiner Reise durfte Kai nicht spenden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sí pudo: no era zona de riesgo."
+      },
+      {
+       "p": "Die Spende selbst dauerte nicht lange.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Unos diez minutos."
+      },
+      {
+       "p": "Nach der Spende ging es Kai sofort sehr gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Algo mareado; mejoró tras comer."
+      },
+      {
+       "p": "Frauen dürfen seltener spenden als Männer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cuatro frente a seis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo ihr Lieben,\n\nendlich habe ich es getan: Ich habe einen Tanzkurs angefangen – mit 45 Jahren und zwei linken Füßen, wie meine Frau immer sagt. Eigentlich war der Kurs ihr Geburtstagsgeschenk an mich. Ich war, ehrlich gesagt, nicht begeistert.\n\nDie erste Stunde war eine Katastrophe. Ich bin meiner Frau dreimal auf die Füße getreten und habe die Schritte ständig verwechselt. Die anderen Paare waren alle jünger und schienen viel schneller zu lernen. Am liebsten wäre ich nach einer halben Stunde nach Hause gegangen.\n\nDoch die Tanzlehrerin war sehr geduldig. Sie hat mir erklärt, dass Männer beim Tanzen führen müssen und deshalb am Anfang oft mehr Probleme haben. Nach der dritten Stunde hat es plötzlich „klick“ gemacht. Seitdem macht es mir richtig Spaß.\n\nWir üben jetzt sogar zu Hause im Wohnzimmer, wenn die Kinder im Bett sind. Mein Sohn hat uns einmal dabei erwischt und sich kaputtgelacht. Inzwischen möchte er auch einen Kurs machen – allerdings Hip-Hop.\n\nIm Dezember gibt die Tanzschule einen Ball. Meine Frau hat schon ein Kleid gekauft, und ich brauche einen neuen Anzug. Ich hätte nie gedacht, dass ich mich einmal darauf freuen würde.\n\nEuer Stefan",
+     "items": [
+      {
+       "p": "Stefan wollte selbst einen Tanzkurs machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fue regalo de su mujer y no le entusiasmaba."
+      },
+      {
+       "p": "In der ersten Stunde hatte er große Schwierigkeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una catástrofe."
+      },
+      {
+       "p": "Die anderen Teilnehmer waren älter als Stefan.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Eran más jóvenes."
+      },
+      {
+       "p": "Laut der Lehrerin haben Männer am Anfang oft mehr Probleme.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Porque llevan."
+      },
+      {
+       "p": "Stefans Sohn möchte denselben Tanzkurs machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Quiere hip-hop."
+      },
+      {
+       "p": "Stefan freut sich auf den Ball.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nunca pensó que le haría ilusión."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leserinnen,\n\nheute geht es um ein Thema, das viele von uns kennen: Wie viel Zeit verbringen unsere Kinder am Bildschirm? Bei uns war es irgendwann zu viel. Mein Sohn (12) saß nach der Schule stundenlang vor dem Computer, meine Tochter (9) schaute ständig Videos auf dem Tablet.\n\nVerbote haben nicht funktioniert – es gab nur Streit. Deshalb haben wir uns als Familie zusammengesetzt und gemeinsam Regeln aufgestellt. Wichtig war mir, dass auch für uns Eltern Regeln gelten. Denn ehrlich gesagt schaue ich selbst zu oft aufs Handy.\n\nUnsere Regeln: Unter der Woche maximal eine Stunde Bildschirm am Tag, am Wochenende zwei. Beim Essen liegen alle Handys in einer Kiste im Flur. Und ab 20 Uhr gibt es keine Bildschirme mehr im Kinderzimmer.\n\nAm Anfang haben die Kinder protestiert. Aber nach ein paar Wochen haben sie neue Hobbys gefunden. Mein Sohn hat wieder angefangen, Gitarre zu spielen, und meine Tochter baut stundenlang mit Lego. Wir spielen jetzt auch öfter zusammen Brettspiele.\n\nNatürlich klappt nicht alles perfekt. Wenn die Kinder krank sind, machen wir Ausnahmen. Und mein Mann vergisst die Handykiste regelmäßig. Aber insgesamt ist die Stimmung zu Hause viel besser.\n\nEure Sabine",
+     "items": [
+      {
+       "p": "Verbote haben bei Sabines Familie das Problem gelöst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo hubo peleas."
+      },
+      {
+       "p": "Die Regeln gelten auch für die Eltern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo quería ella."
+      },
+      {
+       "p": "Am Wochenende dürfen die Kinder länger am Bildschirm sein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos horas."
+      },
+      {
+       "p": "Während des Essens haben alle ihr Handy dabei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En una caja en el pasillo."
+      },
+      {
+       "p": "Die Kinder haben sich neue Beschäftigungen gesucht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Guitarra y Lego."
+      },
+      {
+       "p": "Sabines Mann hält sich immer an die Regeln.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se olvida a menudo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nich bin gerade aus Japan zurück, wo ich zwei Wochen bei meiner Brieffreundin Yuki gewohnt habe. Wir schreiben uns seit der Schulzeit, also seit fast fünfzehn Jahren, aber gesehen hatten wir uns noch nie.\n\nIch war ziemlich nervös vor dem Treffen. Was, wenn wir uns nicht verstehen? Doch schon am Flughafen haben wir uns umarmt, als würden wir uns ewig kennen. Yuki wohnt mit ihrem Mann in einer kleinen Wohnung in Osaka. Ich habe auf einer Matte auf dem Boden geschlafen – am Anfang ungewohnt, aber nach zwei Nächten hatte ich mich daran gewöhnt.\n\nAm meisten beeindruckt hat mich die Höflichkeit der Menschen. Als ich im Zug meinen Schirm vergessen hatte, hat ihn ein Mitarbeiter mir zwei Stationen später gebracht. Das kann ich mir in Deutschland kaum vorstellen.\n\nSchwieriger war das Essen. Ich esse nicht gern Fisch, und in Japan ist Fisch fast überall dabei. Yuki hat aber extra für mich vegetarisch gekocht. Am liebsten mochte ich die Nudelsuppen.\n\nDie Sprache war natürlich ein Problem. Außer „Danke“ und „Guten Tag“ kann ich kein Japanisch. Zum Glück spricht Yuki sehr gut Deutsch, weil sie in Tokio Germanistik studiert hat.\n\nIm nächsten Sommer kommt sie zu mir nach Hamburg. Ich freue mich schon!\n\nEure Anne",
+     "items": [
+      {
+       "p": "Anne und Yuki kennen sich seit ihrer Schulzeit persönlich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se escribían, pero nunca se habían visto."
+      },
+      {
+       "p": "Vor dem Treffen war Anne unsicher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estaba nerviosa."
+      },
+      {
+       "p": "Das Schlafen auf dem Boden war für Anne lange ein Problem.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se acostumbró en dos noches."
+      },
+      {
+       "p": "Anne hat ihren Schirm zurückbekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se lo llevó un empleado."
+      },
+      {
+       "p": "Anne hat in Japan viel Fisch gegessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No le gusta; Yuki cocinó vegetariano."
+      },
+      {
+       "p": "Yuki kann gut Deutsch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estudió germanística."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Freunde,\n\nvor einem Jahr habe ich beschlossen, mein altes Auto zu verkaufen und mir stattdessen ein Lastenrad anzuschaffen. Ich wohne mit meinen zwei kleinen Kindern in Köln, und die meisten Wege sind kürzer als fünf Kilometer.\n\nDas Lastenrad war nicht billig: Mit Elektromotor hat es fast 5000 Euro gekostet. Allerdings hat die Stadt einen Teil bezahlt, weil es ein Förderprogramm gibt. Und das Geld für Versicherung, Benzin und Reparaturen des Autos spare ich jetzt.\n\nJeden Morgen bringe ich die Kinder mit dem Rad in die Kita und fahre dann weiter zur Arbeit. Die Kinder lieben es! Sie sitzen vorne in der Kiste, und wenn es regnet, gibt es ein Dach aus Plastik. Nur bei Schnee und Glatteis nehmen wir die Straßenbahn.\n\nDer Einkauf funktioniert erstaunlich gut. In die Kiste passen bis zu 80 Kilo, also auch Getränkekisten. Nur für große Möbel oder Ausflüge aufs Land leihe ich mir ab und zu ein Auto über Carsharing.\n\nWas mich stört: In vielen Straßen gibt es keine richtigen Radwege, und Autofahrer überholen oft viel zu knapp. Deshalb engagiere ich mich jetzt in einer Initiative für bessere Radwege.\n\nFazit: Ich vermisse mein Auto kein bisschen.\n\nEure Nina",
+     "items": [
+      {
+       "p": "Nina hat sich ein Lastenrad gekauft, weil ihre Wege meistens kurz sind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Menos de cinco km."
+      },
+      {
+       "p": "Die Stadt hat einen Teil des Preises übernommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Programa de ayudas."
+      },
+      {
+       "p": "Bei Regen fährt Nina mit der Straßenbahn.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay un techo; tranvía solo con nieve o hielo."
+      },
+      {
+       "p": "Für Möbel benutzt sie manchmal ein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Carsharing."
+      },
+      {
+       "p": "Nina findet die Radwege in Köln sehr gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Faltan carriles."
+      },
+      {
+       "p": "Nina möchte wieder ein Auto kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No lo echa de menos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nheute erzähle ich euch von meiner Erfahrung mit einem Sprachtandem. Ich lerne seit zwei Jahren Spanisch, aber beim Sprechen war ich immer sehr unsicher. In meinem Kurs an der Volkshochschule hatten wir zu wenig Zeit zum Reden.\n\nÜber eine Internetseite habe ich Lucía gefunden. Sie kommt aus Madrid, studiert in Frankfurt und möchte ihr Deutsch verbessern. Wir treffen uns einmal pro Woche in einem Café: Eine Stunde sprechen wir Deutsch, eine Stunde Spanisch.\n\nAm Anfang war es etwas seltsam, mit einer fremden Person zu sprechen. Aber Lucía ist sehr offen, und wir haben schnell gemerkt, dass wir ähnliche Interessen haben – vor allem Filme und Kochen. Inzwischen kochen wir manchmal zusammen bei mir zu Hause, und sie erklärt mir dabei spanische Wörter.\n\nWas ich gelernt habe: Fehler sind nicht schlimm. Lucía korrigiert mich nur, wenn ich darum bitte oder wenn sie etwas nicht versteht. Sonst würden wir uns nur unterbrechen.\n\nMein Spanisch hat sich in drei Monaten mehr verbessert als im ganzen letzten Jahr. Im Herbst will ich Lucía in Madrid besuchen, wenn sie in den Semesterferien bei ihrer Familie ist.\n\nUnd das Beste: Es kostet nichts außer einem Kaffee!\n\nEuer Daniel",
+     "items": [
+      {
+       "p": "Daniel hatte im Kurs genug Gelegenheit zum Sprechen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Poco tiempo para hablar."
+      },
+      {
+       "p": "Lucía lernt in Frankfurt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estudia allí."
+      },
+      {
+       "p": "In jedem Treffen sprechen sie beide Sprachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una hora cada idioma."
+      },
+      {
+       "p": "Lucía verbessert jeden Fehler sofort.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo si se lo pide o no entiende."
+      },
+      {
+       "p": "Daniel hat im Tandem schneller gelernt als im Kurs.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más en tres meses que en un año."
+      },
+      {
+       "p": "Für das Tandem muss Daniel bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo un café."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leserinnen und Leser,\n\nseit drei Monaten arbeite ich nur noch vier Tage pro Woche. Mein Arbeitgeber, eine kleine Softwarefirma, hat das als Test für alle Mitarbeiter eingeführt – bei gleichem Gehalt.\n\nNatürlich war ich zuerst begeistert. Ein langes Wochenende jede Woche! Aber ich hatte auch Sorgen: Wie soll ich meine Arbeit in vier Tagen schaffen? Tatsächlich musste ich meine Arbeit besser organisieren. Wir haben weniger Besprechungen, und die, die bleiben, dauern höchstens 30 Minuten. Außerdem schalte ich jetzt morgens zwei Stunden mein E-Mail-Programm aus, um konzentriert zu arbeiten.\n\nMein freier Tag ist der Freitag. Am Anfang habe ich ihn mit Hausarbeit verbracht. Inzwischen nutze ich ihn für Dinge, für die ich früher nie Zeit hatte: Ich habe einen Töpferkurs angefangen und besuche öfter meine Eltern, die zwei Stunden entfernt wohnen.\n\nNicht alle Kollegen sind glücklich. Im Kundenservice ist es schwierig, weil Kunden auch freitags anrufen. Dort arbeiten die Kollegen deshalb in zwei Gruppen mit unterschiedlichen freien Tagen.\n\nEnde des Jahres entscheidet die Firma, ob die Vier-Tage-Woche bleibt. Ich hoffe es sehr – zurück zu fünf Tagen kann ich mir nicht mehr vorstellen.\n\nHerzliche Grüße\nThomas",
+     "items": [
+      {
+       "p": "Thomas verdient jetzt weniger Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Mismo sueldo."
+      },
+      {
+       "p": "Thomas hatte am Anfang auch Bedenken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "¿Cómo hacerlo en cuatro días?"
+      },
+      {
+       "p": "Die Besprechungen sind jetzt kürzer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Máximo 30 minutos."
+      },
+      {
+       "p": "An seinem freien Tag macht Thomas inzwischen nur Hausarbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Eso al principio; ahora cerámica y visitas."
+      },
+      {
+       "p": "Im Kundenservice haben nicht alle am selben Tag frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos grupos."
+      },
+      {
+       "p": "Es ist schon sicher, dass die Vier-Tage-Woche bleibt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se decide a final de año."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nletzten Monat habe ich etwas erlebt, das mich bis heute beschäftigt: Ich habe mein Portemonnaie in der S-Bahn verloren. Darin waren mein Ausweis, meine Bankkarte, 80 Euro und – das Schlimmste – ein Foto meiner verstorbenen Großmutter.\n\nIch habe sofort die Bankkarte sperren lassen und bin zum Fundbüro gegangen. Dort hat man mir wenig Hoffnung gemacht. „Mit Bargeld kommt selten etwas zurück“, hat die Frau gesagt. Ich habe trotzdem eine Verlustanzeige ausgefüllt und einen neuen Ausweis beantragt.\n\nEine Woche später klingelte es an meiner Tür. Ein junger Mann stand dort, vielleicht 17 Jahre alt, mit meinem Portemonnaie in der Hand. Er hatte die Adresse auf meinem Ausweis gefunden und war extra mit dem Fahrrad quer durch die Stadt gefahren. Alles war noch da, sogar das Geld.\n\nIch wollte ihm 50 Euro Finderlohn geben, aber er hat abgelehnt. „Meine Mutter hätte mich umgebracht, wenn ich das Geld genommen hätte“, hat er gelacht. Schließlich hat er wenigstens ein Stück Kuchen gegessen.\n\nDen neuen Ausweis musste ich trotzdem bezahlen, weil der alte schon als verloren gemeldet war. Aber das war mir egal. Ich hatte mein Foto zurück – und den Glauben an die Menschen.\n\nEure Renate",
+     "items": [
+      {
+       "p": "Am wichtigsten war Renate ein Foto im Portemonnaie.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«das Schlimmste»."
+      },
+      {
+       "p": "Im Fundbüro war man optimistisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le dieron poca esperanza."
+      },
+      {
+       "p": "Der junge Mann hat das Portemonnaie zur Polizei gebracht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Fue a su casa."
+      },
+      {
+       "p": "Das Geld fehlte.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Estaba todo."
+      },
+      {
+       "p": "Der junge Mann wollte kein Geld annehmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Rechazó la recompensa."
+      },
+      {
+       "p": "Renate musste den neuen Ausweis bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El antiguo constaba como perdido."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Community,\n\nseit Januar bin ich Mitglied in einem Laufverein, und im Oktober bin ich meinen ersten Halbmarathon gelaufen – 21 Kilometer! Vor einem Jahr konnte ich nicht einmal zwei Kilometer ohne Pause laufen.\n\nAngefangen hat alles mit einer Wette. Mein Kollege meinte, ich würde es niemals schaffen, weil ich so ungern Sport mache. Das hat mich so geärgert, dass ich mich noch am selben Abend im Verein angemeldet habe.\n\nDas Training war am Anfang sehr hart. Der Trainer hat einen Plan gemacht: abwechselnd eine Minute laufen und zwei Minuten gehen. Jede Woche wurden die Laufphasen länger. Nach drei Monaten konnte ich 30 Minuten am Stück laufen.\n\nAm meisten geholfen hat mir die Gruppe. Wenn es geregnet hat oder ich müde war, wäre ich allein bestimmt zu Hause geblieben. Aber ich wusste: Die anderen warten auf mich.\n\nAm Tag des Rennens war ich furchtbar aufgeregt und konnte kaum etwas frühstücken. Nach 15 Kilometern taten mir die Beine weh, aber die Zuschauer am Straßenrand haben mich angefeuert. Ich brauchte zwei Stunden und zwanzig Minuten – nicht schnell, aber ich war im Ziel!\n\nUnd die Wette? Mein Kollege musste mich zum Essen einladen. Nächstes Jahr will er mitlaufen.\n\nEuer Felix",
+     "items": [
+      {
+       "p": "Felix war schon vor einem Jahr ein guter Läufer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No corría ni 2 km."
+      },
+      {
+       "p": "Eine Wette war der Grund für den Vereinsbeitritt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Su compañero le retó."
+      },
+      {
+       "p": "Am Anfang ist Felix nur gelaufen, ohne Pausen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Alternaba correr y caminar."
+      },
+      {
+       "p": "Die Gruppe hat Felix motiviert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le esperaban."
+      },
+      {
+       "p": "Vor dem Rennen hat Felix viel gefrühstückt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Casi nada."
+      },
+      {
+       "p": "Felix' Kollege möchte nächstes Jahr auch laufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere correr."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Hallo zusammen,\n\nmeine Wohnung ist 38 Quadratmeter groß, und lange hatte ich das Gefühl, darin zu ersticken. Überall standen Kisten, die Schränke waren voll, und trotzdem fand ich nie, was ich suchte. Im Frühling habe ich beschlossen: Jetzt wird ausgemistet!\n\nIch bin nach einer einfachen Methode vorgegangen: Jeden Tag ein Bereich, zum Beispiel eine Schublade oder ein Regal. Bei jedem Gegenstand habe ich mich gefragt: Habe ich das im letzten Jahr benutzt? Wenn nicht, kam es weg.\n\nAm schwierigsten war es bei Büchern und Kleidung. Viele Sachen hatten einen persönlichen Wert, zum Beispiel ein Pullover, den meine Oma gestrickt hat. Den habe ich natürlich behalten. Aber die zwanzig T-Shirts, die ich nie anziehe, habe ich in die Kleiderspende gebracht.\n\nVerkauft habe ich vor allem Elektrogeräte und Möbel – insgesamt für fast 700 Euro im Internet. Davon habe ich mir ein neues, kleineres Sofa gekauft, das viel besser in die Wohnung passt.\n\nDas Ergebnis: Meine Wohnung wirkt doppelt so groß. Ich putze schneller und fühle mich viel ruhiger. Mein neues Motto: Für jedes neue Teil, das ins Haus kommt, muss ein altes gehen.\n\nEure Miriam",
+     "items": [
+      {
+       "p": "Miriam fühlte sich in ihrer Wohnung eingeengt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se sentía ahogada."
+      },
+      {
+       "p": "Sie hat an einem Tag die ganze Wohnung aufgeräumt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Un área cada día."
+      },
+      {
+       "p": "Alle persönlichen Dinge hat sie weggegeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Se quedó el jersey de la abuela."
+      },
+      {
+       "p": "Kleidung hat sie verschenkt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A la donación de ropa."
+      },
+      {
+       "p": "Mit dem Geld vom Verkauf hat sie ein Möbelstück gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un sofá más pequeño."
+      },
+      {
+       "p": "Miriam kauft jetzt gar nichts Neues mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Por cada cosa nueva, una fuera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t1-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 12,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Lesen Sie den Text und die Aufgaben 1 bis 6. Wählen Sie: Sind die Aussagen Richtig oder Falsch?",
+     "texto": "Liebe Leserinnen und Leser,\n\nvor kurzem bin ich 30 geworden, und zu meinem Geburtstag habe ich mir etwas Besonderes geschenkt: einen Fallschirmsprung. Ich habe furchtbare Höhenangst, und genau deshalb wollte ich es machen.\n\nDer Tag begann mit einer Schulung von etwa einer Stunde. Wir haben gelernt, wie man sich beim Sprung hält und wie man landet. Ich bin nicht allein gesprungen, sondern mit einem erfahrenen Springer, der hinter mir befestigt war – einem sogenannten Tandemsprung.\n\nIm Flugzeug war ich so nervös, dass meine Hände zitterten. Als die Tür aufging und ich nach unten sah, wollte ich nur noch zurück. Aber da war es schon zu spät: Mein Tandempartner hat gezählt, und wir sind gesprungen.\n\nDie ersten Sekunden waren unbeschreiblich – laut, windig und unglaublich schnell. Erst als sich der Fallschirm geöffnet hatte, konnte ich die Aussicht genießen. Man sieht die Felder, Dörfer und sogar die Alpen in der Ferne.\n\nDie Landung war weicher, als ich gedacht hatte. Danach war ich den ganzen Tag wie im Rausch. Ein Video vom Sprung habe ich auch gekauft, auch wenn es mit 90 Euro ziemlich teuer war.\n\nOb meine Höhenangst jetzt weg ist? Leider nein. Auf einer Leiter bekomme ich immer noch weiche Knie.\n\nEure Carla",
+     "items": [
+      {
+       "p": "Carla wollte den Sprung machen, obwohl sie Höhenangst hat.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Precisamente por eso."
+      },
+      {
+       "p": "Vor dem Sprung gab es eine kurze Vorbereitung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una hora de formación."
+      },
+      {
+       "p": "Carla ist allein gesprungen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Salto en tándem."
+      },
+      {
+       "p": "Im Flugzeug war Carla ganz ruhig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le temblaban las manos."
+      },
+      {
+       "p": "Das Video war billig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "90 euros, caro."
+      },
+      {
+       "p": "Seit dem Sprung hat Carla keine Höhenangst mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sigue teniéndola."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
