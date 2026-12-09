@@ -60,7 +60,7 @@ public class Prueba {
     /** Lo que se sabe de lo seleccionado. */
     static class Resultado {
         String texto, lema, articulo, plural, traduccion, tradLema, nivel;
-        boolean palabra, oficial, sustantivo, error;
+        boolean palabra, oficial, sustantivo, error, propio;   // propio: nombre de lugar o persona (Kleinbrunn)
         final List<String[]> sentidos = new ArrayList<>();   // {tipo, "ir · andar · caminar"}
         final List<String[]> enMazos = new ArrayList<>();    // {mazo, traducción}
         String aleman() {
@@ -324,6 +324,12 @@ public class Prueba {
             linea(a, c, "No se ha podido traducir. Comprueba la conexión a internet.", 14.5f, UI.ROJO, 12);
             return;
         }
+        if (r.propio) {
+            // Un nombre no se traduce ni se estudia: solo se dice qué es.
+            linea(a, c, "Nombre propio", 19, UI.TINTA, 12).setTypeface(Typeface.DEFAULT_BOLD);
+            linea(a, c, "Un lugar, una persona o una marca. No tiene nivel ni hace falta aprenderlo.", 14, UI.GRIS, 5);
+            return;
+        }
         TextView tr = linea(a, c, r.traduccion, r.palabra ? 19 : 16, UI.TINTA, 12);
         if (r.palabra) tr.setTypeface(Typeface.DEFAULT_BOLD);
         for (String[] s : r.sentidos) {
@@ -354,7 +360,7 @@ public class Prueba {
         }
         if (r.palabra) {
             int i = est.length();
-            est.append("\n").append(r.nivel == null ? "Nivel sin datos: poco frecuente, C1 o más"
+            est.append("\n").append(r.nivel == null ? "Sin nivel en las listas: palabra poco frecuente"
                     : "Nivel " + r.nivel + (r.oficial ? " · lista oficial Goethe" : " · aproximado por frecuencia"));
             est.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), i, est.length(), 0);
         }
@@ -533,6 +539,10 @@ public class Prueba {
             } catch (Exception e) {
                 try { r.traduccion = mymemory(sel); } catch (Exception e2) { r.error = true; }
             }
+            // Nombre propio: con mayúscula, sin nivel en las listas y la traducción lo deja igual (Kleinbrunn, Herr Maier).
+            if (palabra && r.nivel == null && Character.isUpperCase(sel.charAt(0))
+                    && (r.propio || r.traduccion != null && r.traduccion.trim().equalsIgnoreCase(sel))) r.propio = true;
+            else r.propio = false;
             if (!r.error) CACHE.put(clave, r);
         }
         enMazos(col, r);
@@ -565,6 +575,7 @@ public class Prueba {
                         Matcher m = Pattern.compile("\\{\\{Grundformverweis[^|}]*\\|([^|}]+)").matcher(txt);
                         boolean base = txt.contains("{{Wortart|Substantiv|Deutsch}}") || txt.contains("{{Wortart|Verb|Deutsch}}")
                                 || txt.contains("{{Wortart|Adjektiv|Deutsch}}") || txt.contains("{{Wortart|Adverb|Deutsch}}");
+                        if (!base && txt.matches("(?s).*\\{\\{Wortart\\|(Toponym|Vorname|Nachname|Eigenname)\\|Deutsch\\}\\}.*")) r.propio = true;
                         if (!base && m.find()) r.lema = m.group(1).trim();
                         else r.lema = p;
                         break;

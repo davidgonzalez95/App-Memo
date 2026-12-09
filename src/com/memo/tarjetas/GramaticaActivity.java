@@ -25,10 +25,13 @@ import java.util.Locale;
 import java.util.Random;
 
 /**
- * Un tema de gramática en dos pantallas:
- *  - Teoría: explicación corta y sencilla, tablas y ejemplos (se puede tocar cada palabra alemana).
- *  - Practicar (extra "practica"): los ejercicios de uno en uno, como tarjetas. Al tocar una opción
+ * Gramática en cuatro modos:
+ *  - Teoría (extra "id"): explicación corta y sencilla, tablas y ejemplos (se puede tocar cada palabra alemana).
+ *  - Practicar un tema (extras "id" + "practica"): sus ejercicios de uno en uno. Al tocar una opción
  *    se corrige y se explica; al final, la nota y repetir solo los fallos.
+ *  - Mezcla (extra "mezcla" + "nivel" y opcional "cat"): una tanda de 20 ejercicios de todos los temas del nivel.
+ *  - Repaso (extra "repaso" + "nivel" y opcional "cat"): tarjetas de gramática con repetición espaciada:
+ *    la frase con el hueco, piensas la respuesta, la ves y dices qué tal (Otra vez · Bien · Fácil).
  */
 public class GramaticaActivity extends Activity {
 
@@ -47,20 +50,29 @@ public class GramaticaActivity extends Activity {
         }
     };
 
-    // Práctica: orden de los ejercicios, opciones barajadas, respuesta de la tarjeta actual.
-    List<Integer> cola = new ArrayList<>();
-    int[][] orden;
+    // Práctica: cola de {índice del tema, índice del ejercicio}, opciones barajadas, respuesta de la tarjeta actual.
+    static final int TANDA = 20;
+    List<int[]> cola = new ArrayList<>();
+    final java.util.Map<String, int[]> orden = new java.util.HashMap<>();
     int pos, elegida = -1, bien;
-    List<Integer> fallos = new ArrayList<>();
+    List<int[]> fallos = new ArrayList<>();
+    boolean mezcla, repaso, vuelta, repite;   // vuelta: en el repaso, la respuesta ya se ve; repite: tanda de solo los fallos
+    String nivel, cat;
+    int vistas, otraVez;              // repaso: tarjetas contestadas y las que volvieron a la cola
+    java.util.Map<String, int[]> srs;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         UI.aplicaTema(this);
         UI.barras(this);
         Lecciones.carga(this);
+        mezcla = getIntent().getBooleanExtra("mezcla", false);
+        repaso = getIntent().getBooleanExtra("repaso", false);
+        nivel = getIntent().getStringExtra("nivel");
+        cat = getIntent().getStringExtra("cat");
         tema = Lecciones.tema(getIntent().getStringExtra("id"));
-        if (tema == null) { finish(); return; }
-        practica = getIntent().getBooleanExtra("practica", false);
+        if (tema == null && !mezcla && !repaso) { finish(); return; }
+        practica = getIntent().getBooleanExtra("practica", false) || mezcla;
         Prueba.carga(this);
         tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { @Override public void onInit(int st) { ttsListo = st == TextToSpeech.SUCCESS; } });
 
@@ -72,7 +84,7 @@ public class GramaticaActivity extends Activity {
         View atras = UI.icono(this, "atras");
         atras.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
         cab.addView(atras);
-        titulo = UI.texto(this, (practica ? "Practicar · " : "Gramática · ") + tema.nivel, 15, UI.GRIS);
+        titulo = UI.texto(this, repaso ? "Repaso" : (practica ? "Practicar · " : "Gramática · ") + (tema != null ? tema.nivel : nivel), 15, UI.GRIS);
         cab.addView(titulo, UI.lpPeso(1));
         raiz.addView(cab);
         raiz.addView(UI.linea(this));
@@ -88,7 +100,7 @@ public class GramaticaActivity extends Activity {
         raiz.addView(pie);
         setContentView(raiz);
 
-        if (practica) empieza(null); else teoria();
+        if (repaso) empiezaRepaso(); else if (practica) empieza(null); else teoria();
     }
 
     @Override protected void onDestroy() {
@@ -103,7 +115,7 @@ public class GramaticaActivity extends Activity {
         TextView ti = UI.texto(this, tema.titulo, 21, UI.TINTA);
         ti.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         contenido.addView(ti);
-        TextView cat = UI.texto(this, tema.cat + " · " + tema.nivel, 13.5f, UI.GRIS);
+        TextView cat = UI.texto(this, (tema.para.isEmpty() ? "" : tema.para + "\n") + tema.cat + " · " + tema.nivel, 13.5f, UI.GRIS);
         contenido.addView(cat);
         UI.margen(cat, this, 0, 4, 0, 6);
         for (Lecciones.Bloque bl : tema.teoria) {
@@ -209,23 +221,81 @@ public class GramaticaActivity extends Activity {
 
     // ------------------------------------------------------------------ práctica en tarjetas
 
-    /** Empieza con todos los ejercicios (barajados) o solo con los indicados (repetir fallos). */
-    void empieza(List<Integer> solo) {
-        Random r = new Random();
-        int n = tema.ej.size();
-        orden = new int[n][];
-        for (int i = 0; i < n; i++) {
-            int m = tema.ej.get(i).opciones.length;
-            orden[i] = new int[m];
-            for (int k = 0; k < m; k++) orden[i][k] = k;
-            for (int k = m - 1; k > 0; k--) { int j = r.nextInt(k + 1); int x = orden[i][k]; orden[i][k] = orden[i][j]; orden[i][j] = x; }
+    Lecciones.Tema temaDe(int[] c) { return Lecciones.temas.get(c[0]); }
+    Lecciones.Ejercicio ejDe(int[] c) { return temaDe(c).ej.get(c[1]); }
+
+    /** Opciones barajadas, siempre en el mismo orden para el mismo ejercicio durante la sesión. */
+    int[] ordenDe(int[] c) {
+        String k = c[0] + "#" + c[1];
+        int[] o = orden.get(k);
+        if (o == null) {
+            Random r = new Random();
+            int m = ejDe(c).opciones.length;
+            o = new int[m];
+            for (int i = 0; i < m; i++) o[i] = i;
+            for (int i = m - 1; i > 0; i--) { int j = r.nextInt(i + 1); int x = o[i]; o[i] = o[j]; o[j] = x; }
+            orden.put(k, o);
         }
+        return o;
+    }
+
+    /**
+     * Empieza con todos los ejercicios (barajados) o solo con los indicados (repetir fallos).
+     * Un tema: todos sus ejercicios. Mezcla: una tanda de 20 de todos los temas del nivel o del grupo.
+     */
+    void empieza(List<int[]> solo) {
+        Random r = new Random();
+        orden.clear();
+        repite = solo != null;
         cola = new ArrayList<>();
-        if (solo != null) cola.addAll(solo); else for (int i = 0; i < n; i++) cola.add(i);
+        if (solo != null) cola.addAll(solo);
+        else if (!mezcla) {
+            int ti = Lecciones.temas.indexOf(tema);
+            for (int i = 0; i < tema.ej.size(); i++) cola.add(new int[]{ti, i});
+        } else {
+            for (int ti = 0; ti < Lecciones.temas.size(); ti++) {
+                Lecciones.Tema t = Lecciones.temas.get(ti);
+                if (Lecciones.entra(t, nivel, cat)) for (int i = 0; i < t.ej.size(); i++) cola.add(new int[]{ti, i});
+            }
+            Collections.shuffle(cola, r);
+            if (cola.size() > TANDA) cola = new ArrayList<>(cola.subList(0, TANDA));
+        }
         Collections.shuffle(cola, r);
         pos = 0; bien = 0; elegida = -1;
         fallos = new ArrayList<>();
+        if (cola.isEmpty()) { finish(); return; }
         tarjeta();
+    }
+
+    /** Barra fina de avance arriba de la tarjeta. */
+    void avance(final float hecho) {
+        View avance = new View(this) {
+            final android.graphics.Paint pa = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas cv) {
+                pa.setColor(UI.LINEA); cv.drawRect(0, 0, getWidth(), getHeight(), pa);
+                pa.setColor(UI.VERDE); cv.drawRect(0, 0, getWidth() * hecho, getHeight(), pa);
+            }
+        };
+        contenido.addView(avance, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
+    }
+
+    /** La frase con el hueco: vacío, o relleno con la respuesta en verde. */
+    TextView frase(Lecciones.Ejercicio e, boolean rellena, float sp) {
+        SpannableStringBuilder s = new SpannableStringBuilder();
+        int h = e.frase.indexOf("___");
+        if (h < 0) s.append(e.frase);
+        else {
+            s.append(e.frase.substring(0, h));
+            int ini = s.length();
+            s.append(rellena ? e.opciones[e.correcta] : "______");
+            s.setSpan(new ForegroundColorSpan(rellena ? UI.VERDE : UI.GRIS), ini, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            if (rellena) s.setSpan(new StyleSpan(Typeface.BOLD), ini, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            s.append(e.frase.substring(h + 3));
+        }
+        TextView fr = UI.texto(this, "", sp, UI.TINTA);
+        fr.setText(s);
+        fr.setLineSpacing(UI.dp(this, 4), 1f);
+        return fr;
     }
 
     void tarjeta() {
@@ -233,42 +303,22 @@ public class GramaticaActivity extends Activity {
         pie.removeAllViews();
         scroll.scrollTo(0, 0);
         if (pos >= cola.size()) { resumen(); return; }
-        final int i = cola.get(pos);
-        Lecciones.Ejercicio e = tema.ej.get(i);
+        final int[] c = cola.get(pos);
+        final Lecciones.Tema t = temaDe(c);
+        Lecciones.Ejercicio e = ejDe(c);
         boolean hecho = elegida >= 0;
         boolean ok = hecho && elegida == e.correcta;
         titulo.setText("Practicar · " + (pos + 1) + " de " + cola.size());
-        // Avance: raya fina.
-        View avance = new View(this) {
-            final android.graphics.Paint pa = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            @Override protected void onDraw(android.graphics.Canvas cv) {
-                pa.setColor(UI.LINEA); cv.drawRect(0, 0, getWidth(), getHeight(), pa);
-                pa.setColor(UI.VERDE); cv.drawRect(0, 0, getWidth() * (pos + (elegida >= 0 ? 1f : 0f)) / cola.size(), getHeight(), pa);
-            }
-        };
-        contenido.addView(avance, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
-        TextView te = UI.texto(this, tema.titulo, 13, UI.GRIS);
+        avance((pos + (hecho ? 1f : 0f)) / cola.size());
+        // En la mezcla cada frase es de un tema distinto: se dice cuál (y su nivel si se mezclan niveles).
+        TextView te = UI.texto(this, t.titulo + (mezcla && "Todos".equals(nivel) ? " · " + t.nivel : ""), 13, UI.GRIS);
         contenido.addView(te);
         UI.margen(te, this, 0, 14, 0, 0);
-        // La frase, con el hueco: relleno en verde al contestar.
-        SpannableStringBuilder s = new SpannableStringBuilder();
-        int h = e.frase.indexOf("___");
-        if (h < 0) s.append(e.frase);
-        else {
-            s.append(e.frase.substring(0, h));
-            int ini = s.length();
-            s.append(hecho ? e.opciones[e.correcta] : "______");
-            s.setSpan(new ForegroundColorSpan(hecho ? UI.VERDE : UI.GRIS), ini, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            if (hecho) s.setSpan(new StyleSpan(Typeface.BOLD), ini, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            s.append(e.frase.substring(h + 3));
-        }
-        TextView fr = UI.texto(this, "", 21, UI.TINTA);
-        fr.setText(s);
-        fr.setLineSpacing(UI.dp(this, 4), 1f);
+        TextView fr = frase(e, hecho, 21);
         contenido.addView(fr);
         UI.margen(fr, this, 0, 18, 0, 22);
-        for (int k = 0; k < orden[i].length; k++) {
-            final int o = orden[i][k];
+        int[] ord = ordenDe(c);
+        for (final int o : ord) {
             int fondo = UI.BLANCO, borde = UI.BORDE, color = UI.TINTA;
             String marca = "";
             if (hecho) {
@@ -285,7 +335,7 @@ public class GramaticaActivity extends Activity {
                 UI.pulsable(op);
                 op.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                     elegida = o;
-                    if (o == tema.ej.get(i).correcta) bien++; else fallos.add(i);
+                    if (o == ejDe(c).correcta) bien++; else fallos.add(c);
                     tarjeta();
                 } });
             }
@@ -302,6 +352,7 @@ public class GramaticaActivity extends Activity {
             ex.setLineSpacing(UI.dp(this, 3), 1f);
             contenido.addView(ex);
             UI.margen(ex, this, 0, 18, 0, 0);
+            if (mezcla) enlaceTeoria(t);
             TextView sig = UI.boton(this, pos + 1 < cola.size() ? "Siguiente" : "Ver resultado", true);
             sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { pos++; elegida = -1; tarjeta(); } });
             pie.addView(sig, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -312,39 +363,212 @@ public class GramaticaActivity extends Activity {
         }
     }
 
+    /** «Ver la teoría de …»: abre el tema sin perder la tanda. */
+    void enlaceTeoria(final Lecciones.Tema t) {
+        TextView v = UI.texto(this, "Ver la teoría: " + t.titulo, 14.5f, UI.VERDE);
+        v.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 6));
+        UI.pulsable(v);
+        v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+            startActivity(new Intent(GramaticaActivity.this, GramaticaActivity.class).putExtra("id", t.id));
+        } });
+        contenido.addView(v);
+    }
+
     void resumen() {
         int total = cola.size();
         int pct = Math.round(100f * bien / Math.max(1, total));
-        boolean completa = total == tema.ej.size();
         Ajustes aj = Col.get(this).aj;
-        int antes = Lecciones.nota(aj, tema.id);
-        if (completa) Lecciones.guardaNota(aj, tema.id, pct, bien, total);
+        boolean completa = !mezcla && total == tema.ej.size();
+        String sub;
+        if (mezcla) {
+            // Al historial (Progreso › Gramática) por tema, sin tocar la mejor nota de cada uno.
+            if (!repite) {
+                java.util.Map<String, int[]> porTema = new java.util.LinkedHashMap<>();
+                for (int[] c : cola) {
+                    String id = temaDe(c).id;
+                    int[] x = porTema.get(id);
+                    if (x == null) porTema.put(id, x = new int[2]);
+                    x[1]++;
+                    boolean mal = false;
+                    for (int[] f : fallos) if (f[0] == c[0] && f[1] == c[1]) mal = true;
+                    if (!mal) x[0]++;
+                }
+                for (java.util.Map.Entry<String, int[]> en : porTema.entrySet()) Lecciones.anotaHist(aj, en.getKey(), en.getValue()[0], en.getValue()[1]);
+            }
+            sub = pct + " % · ejercicios de " + (cat != null ? cat.toLowerCase(Locale.ROOT) : "todo " + ("Todos".equals(nivel) ? "A1–C1" : "el nivel " + nivel));
+        } else {
+            int antes = Lecciones.nota(aj, tema.id);
+            if (completa) Lecciones.guardaNota(aj, tema.id, pct, bien, total);
+            sub = !completa ? "Repaso de los fallos (no cambia tu nota)"
+                    : antes < 0 ? "Primera vez: " + pct + " %"
+                    : pct > antes ? pct + " %: mejoras tu nota (antes " + antes + " %)" : pct + " % · tu mejor nota: " + Math.max(antes, pct) + " %";
+        }
         titulo.setText("Practicar · resultado");
         TextView t = UI.texto(this, bien + " de " + total + " bien", 22, pct >= 60 ? UI.VERDE : UI.ROJO);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         contenido.addView(t);
         UI.margen(t, this, 0, 10, 0, 0);
-        String sub = !completa ? "Repaso de los fallos (no cambia tu nota)"
-                : antes < 0 ? "Primera vez: " + pct + " %"
-                : pct > antes ? pct + " %: mejoras tu nota (antes " + antes + " %)" : pct + " % · tu mejor nota: " + Math.max(antes, pct) + " %";
         TextView s = UI.texto(this, sub, 15, UI.GRIS);
         contenido.addView(s);
         UI.margen(s, this, 0, 4, 0, 0);
+        // En la mezcla: qué temas fallaste, para ir a su teoría.
+        if (mezcla && !fallos.isEmpty()) {
+            java.util.Set<Lecciones.Tema> malos = new java.util.LinkedHashSet<>();
+            for (int[] f : fallos) malos.add(temaDe(f));
+            TextView h = UI.texto(this, "Temas que fallaste", 13, UI.GRIS);
+            contenido.addView(h);
+            UI.margen(h, this, 0, 22, 0, 0);
+            for (Lecciones.Tema m : malos) enlaceTeoria(m);
+        }
         if (!fallos.isEmpty()) {
-            final List<Integer> f = new ArrayList<>(fallos);
+            final List<int[]> f = new ArrayList<>(fallos);
             TextView rf = UI.boton(this, "Repetir los " + f.size() + " fallos", true);
             rf.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { empieza(f); } });
             pie.addView(rf, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        TextView otra = UI.boton(this, "Empezar otra vez", fallos.isEmpty());
+        TextView otra = UI.boton(this, mezcla ? "Otra tanda de " + TANDA : "Empezar otra vez", fallos.isEmpty());
         otra.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { empieza(null); } });
         pie.addView(otra, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (!fallos.isEmpty()) UI.margen(otra, this, 0, 8, 0, 0);
-        TextView teo = UI.texto(this, "Volver a la teoría", 15, UI.VERDE);
+        TextView teo = UI.texto(this, mezcla ? "Terminar" : "Volver a la teoría", 15, UI.VERDE);
         teo.setGravity(Gravity.CENTER);
         teo.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 4));
         UI.pulsable(teo);
         teo.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
         pie.addView(teo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    // ------------------------------------------------------------------ repaso: tarjetas de gramática
+
+    /** Las que tocan hoy y hasta 15 nuevas, de todos los temas del nivel mezclados. */
+    void empiezaRepaso() {
+        Ajustes aj = Col.get(this).aj;
+        srs = Lecciones.srs(aj);
+        List<int[]>[] r = Lecciones.repaso(aj, nivel, cat);
+        Random rnd = new Random();
+        Collections.shuffle(r[0], rnd);
+        // Las nuevas en orden de los temas (primero lo más básico), pero mezclando dentro de cada grupo de 15.
+        List<int[]> nuevas = new ArrayList<>(r[1].subList(0, Math.min(Lecciones.NUEVAS, r[1].size())));
+        Collections.shuffle(nuevas, rnd);
+        cola = new ArrayList<>(r[0]);
+        cola.addAll(nuevas);
+        pos = 0; vistas = 0; otraVez = 0; vuelta = false;
+        orden.clear();
+        tarjetaRepaso();
+    }
+
+    void tarjetaRepaso() {
+        contenido.removeAllViews();
+        pie.removeAllViews();
+        scroll.scrollTo(0, 0);
+        if (pos >= cola.size()) { finRepaso(); return; }
+        final int[] c = cola.get(pos);
+        final Lecciones.Tema t = temaDe(c);
+        final Lecciones.Ejercicio e = ejDe(c);
+        final String clave = t.id + "#" + c[1];
+        final int[] st = srs.get(clave);
+        titulo.setText("Repaso · quedan " + (cola.size() - pos));
+        avance(pos / (float) cola.size());
+        // Cabecera de la tarjeta: el grupo en verde y el tema; así se distingue de las de vocabulario.
+        TextView gr = UI.texto(this, t.cat.toUpperCase(Locale.ROOT) + "  ·  " + t.nivel, 11.5f, UI.VERDE);
+        gr.setTypeface(gr.getTypeface(), Typeface.BOLD);
+        gr.setLetterSpacing(0.08f);
+        contenido.addView(gr);
+        UI.margen(gr, this, 0, 18, 0, 0);
+        TextView tt = UI.texto(this, t.titulo + (st == null ? "  ·  nueva" : ""), 14, UI.GRIS);
+        contenido.addView(tt);
+        UI.margen(tt, this, 0, 3, 0, 0);
+        TextView fr = frase(e, vuelta, 23);
+        contenido.addView(fr);
+        UI.margen(fr, this, 0, 26, 0, 0);
+        if (!vuelta) {
+            TextView q = UI.texto(this, "Piensa qué va en el hueco y luego mira la respuesta.", 14, UI.GRIS);
+            contenido.addView(q);
+            UI.margen(q, this, 0, 24, 0, 0);
+            // Pista: las opciones, solo si las pides.
+            final TextView pista = UI.texto(this, "Ver opciones", 14.5f, UI.VERDE);
+            pista.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 8));
+            UI.pulsable(pista);
+            pista.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                StringBuilder b = new StringBuilder();
+                for (int o : ordenDe(c)) b.append(b.length() == 0 ? "" : "   ·   ").append(e.opciones[o]);
+                pista.setText(b);
+                pista.setTextColor(UI.TINTA);
+                pista.setOnClickListener(null);
+            } });
+            contenido.addView(pista);
+            TextView ver = UI.boton(this, "Mostrar respuesta", true);
+            ver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vuelta = true; tarjetaRepaso(); } });
+            pie.addView(ver, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return;
+        }
+        View sep = UI.linea(this);
+        contenido.addView(sep);
+        UI.margen(sep, this, 0, 22, 0, 16);
+        TextView ex = UI.texto(this, e.explicacion, 15.5f, UI.TINTA);
+        ex.setLineSpacing(UI.dp(this, 3), 1f);
+        contenido.addView(ex);
+        enlaceTeoria(t);
+        // Otra vez · Bien · Fácil, con cuándo vuelve cada una (como en el estudio de tarjetas).
+        LinearLayout fila = UI.fila(this);
+        String[] nom = {"Otra vez", "Bien", "Fácil"};
+        int[] col = {UI.ROJO, UI.VERDE, UI.AZUL};
+        for (int k = 0; k < 3; k++) {
+            final int resp = k;
+            final int caja = Lecciones.caja(st, k);
+            int dias = k == 0 ? 0 : Lecciones.DIAS[Math.max(1, caja)];
+            LinearLayout b = UI.columna(this);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
+            b.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
+            TextView n = UI.negrita(this, nom[k], 15, col[k]);
+            n.setGravity(Gravity.CENTER);
+            b.addView(n);
+            TextView d = UI.texto(this, k == 0 ? "ahora" : Lecciones.dias(dias), 12, UI.GRIS);
+            d.setGravity(Gravity.CENTER);
+            b.addView(d);
+            UI.pulsable(b);
+            final int diasF = dias;
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                srs.put(clave, new int[]{resp == 0 ? 0 : Math.max(1, caja), Lecciones.hoy() + diasF});
+                Lecciones.guardaSrs(Col.get(GramaticaActivity.this).aj, srs);
+                Lecciones.anotaHist(Col.get(GramaticaActivity.this).aj, t.id, resp == 0 ? 0 : 1, 1);
+                vistas++;
+                if (resp == 0) { otraVez++; cola.add(Math.min(cola.size(), pos + 4), c); }   // vuelve dentro de unas tarjetas
+                pos++;
+                vuelta = false;
+                tarjetaRepaso();
+            } });
+            LinearLayout.LayoutParams lp = UI.lpPeso(1);
+            if (k > 0) lp.leftMargin = UI.dp(this, 8);
+            fila.addView(b, lp);
+        }
+        pie.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    void finRepaso() {
+        titulo.setText("Repaso");
+        Ajustes aj = Col.get(this).aj;
+        List<int[]>[] r = Lecciones.repaso(aj, nivel, cat);
+        TextView t = UI.texto(this, vistas == 0 ? "Nada que repasar hoy" : "Hecho por hoy", 22, UI.TINTA);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        contenido.addView(t);
+        UI.margen(t, this, 0, 10, 0, 0);
+        String sub = vistas == 0 ? "Todas las tarjetas de gramática de aquí están al día."
+                : vistas + (vistas == 1 ? " respuesta" : " respuestas") + (otraVez > 0 ? " · " + otraVez + " con «Otra vez»" : "");
+        TextView s = UI.texto(this, sub, 15, UI.GRIS);
+        contenido.addView(s);
+        UI.margen(s, this, 0, 4, 0, 0);
+        if (!r[1].isEmpty()) {
+            TextView mas = UI.boton(this, "Seguir con " + Math.min(Lecciones.NUEVAS, r[1].size()) + " nuevas más", true);
+            mas.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { empiezaRepaso(); } });
+            pie.addView(mas, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        TextView fin = UI.texto(this, "Terminar", 15, UI.VERDE);
+        fin.setGravity(Gravity.CENTER);
+        fin.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 4));
+        UI.pulsable(fin);
+        fin.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
+        pie.addView(fin, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 }

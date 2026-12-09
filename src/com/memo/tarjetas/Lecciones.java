@@ -17,7 +17,7 @@ public class Lecciones {
     public static class Bloque { public String p, k, de, es; public String[][] tabla; }
     public static class Ejercicio { public String frase, explicacion; public String[] opciones; public int correcta; }
     public static class Tema {
-        public String id, nivel, cat, titulo, resumen;
+        public String id, nivel, cat, titulo, para, resumen;   // para: qué es, en palabras sencillas
         public List<Bloque> teoria = new ArrayList<>();
         public List<Ejercicio> ej = new ArrayList<>();
     }
@@ -50,6 +50,7 @@ public class Lecciones {
                 t.titulo = o.getString("titulo");
                 t.cat = o.optString("cat", "");
                 t.resumen = o.optString("resumen", "");
+                t.para = o.optString("para", "");
                 JSONArray te = o.getJSONArray("teoria");
                 for (int k = 0; k < te.length(); k++) {
                     JSONObject x = te.getJSONObject(k);
@@ -121,6 +122,78 @@ public class Lecciones {
         for (String x : aj.texto("gramHist", "").split("\n")) { String[] p = x.split("\\|"); if (p.length == 4) r.add(p); }
         return r;
     }
+
+    /** Línea de historial sin tocar la mejor nota (práctica mezclada de varios temas). */
+    public static void anotaHist(Ajustes aj, String id, int bien, int total) {
+        String h = aj.texto("gramHist", "");
+        String linea = (System.currentTimeMillis() / 86400000L) + "|" + id + "|" + bien + "|" + total;
+        h = h.isEmpty() ? linea : h + "\n" + linea;
+        String[] ls = h.split("\n");
+        if (ls.length > 2000) h = android.text.TextUtils.join("\n", java.util.Arrays.copyOfRange(ls, ls.length - 2000, ls.length));
+        aj.pon("gramHist", h);
+    }
+
+    /** ¿Entra el tema en el filtro? nivel "Todos" o A1…; cat null = todas. */
+    public static boolean entra(Tema t, String nivel, String cat) {
+        return (nivel == null || nivel.equals("Todos") || nivel.equals(t.nivel)) && (cat == null || cat.equals(t.cat));
+    }
+
+    // ------------------------------------------------------------------ repaso espaciado (tarjetas de gramática)
+
+    /**
+     * Cada ejercicio es una tarjeta de gramática con su propia caja (0–6). Acertar la sube y la aleja
+     * (1, 3, 7, 16, 35, 80 días); «Otra vez» la devuelve a la caja 0 y sale otra vez hoy.
+     * Se guarda en el ajuste gramSRS: "tema#ejercicio|caja|díaQueToca" por línea.
+     */
+    public static final int[] DIAS = {0, 1, 3, 7, 16, 35, 80};
+    public static final int NUEVAS = 15;   // nuevas por sesión
+
+    public static int hoy() {
+        long t = System.currentTimeMillis();
+        return (int) ((t + java.util.TimeZone.getDefault().getOffset(t)) / 86400000L);
+    }
+
+    public static java.util.Map<String, int[]> srs(Ajustes aj) {
+        java.util.Map<String, int[]> m = new java.util.HashMap<>();
+        for (String l : aj.texto("gramSRS", "").split("\n")) {
+            String[] x = l.split("\\|");
+            if (x.length == 3) try { m.put(x[0], new int[]{Integer.parseInt(x[1]), Integer.parseInt(x[2])}); } catch (NumberFormatException e) { }
+        }
+        return m;
+    }
+
+    public static void guardaSrs(Ajustes aj, java.util.Map<String, int[]> m) {
+        StringBuilder b = new StringBuilder();
+        for (java.util.Map.Entry<String, int[]> e : m.entrySet())
+            b.append(e.getKey()).append('|').append(e.getValue()[0]).append('|').append(e.getValue()[1]).append('\n');
+        aj.pon("gramSRS", b.toString());
+    }
+
+    /** {temaIdx, ejIdx} de las tarjetas que tocan hoy y de las nuevas (todas), en orden de la lista. */
+    public static List<int[]>[] repaso(Ajustes aj, String nivel, String cat) {
+        java.util.Map<String, int[]> m = srs(aj);
+        int h = hoy();
+        List<int[]> toca = new ArrayList<>(), nuevas = new ArrayList<>();
+        for (int ti = 0; ti < temas.size(); ti++) {
+            Tema t = temas.get(ti);
+            if (!entra(t, nivel, cat)) continue;
+            for (int i = 0; i < t.ej.size(); i++) {
+                int[] st = m.get(t.id + "#" + i);
+                if (st == null) nuevas.add(new int[]{ti, i});
+                else if (st[1] <= h) toca.add(new int[]{ti, i});
+            }
+        }
+        @SuppressWarnings("unchecked") List<int[]>[] r = new List[]{toca, nuevas};
+        return r;
+    }
+
+    /** Días hasta la próxima vez según la respuesta: 0 otra vez, 1 bien, 2 fácil. */
+    public static int caja(int[] st, int respuesta) {
+        int c = st == null ? 0 : st[0];
+        return respuesta == 0 ? 0 : Math.min(DIAS.length - 1, c + respuesta);
+    }
+
+    public static String dias(int d) { return d <= 0 ? "hoy" : d == 1 ? "1 día" : d < 45 ? d + " días" : Math.round(d / 30f) + " meses"; }
 
     public static Tema temaPorId(String id) { return tema(id); }
 }

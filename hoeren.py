@@ -127,7 +127,7 @@ def main():
         with wave.open(wav, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", *(["-c:a", "libopus", "-b:a", "20k", "-application", "voip"] if SOLO_NUEVOS else ["-c:a", "libvorbis", "-q:a", "3"]), ogg], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", *(["-c:a", "libopus", "-b:a", "16k", "-application", "voip"] if SOLO_NUEVOS else ["-c:a", "libvorbis", "-q:a", "3"]), ogg], check=True)
         os.remove(wav)
         open(ogg + ".md5", "w").write(huella)
         print(nombre, asig, "%.0fs" % (len(x) / SR), flush=True)
