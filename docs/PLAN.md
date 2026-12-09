@@ -30,23 +30,22 @@ Memo es una app Android de tarjetas tipo Anki con exámenes Goethe y telc (A1-C1
 
 Hecho cuando: ESPEC.md cubre todas las clases Java (lista final de clases y dónde se describe cada una), ESTADO.md existe, commit y push en `flutter`. Termina con un resumen de 5 líneas de lo más arriesgado para la reescritura.
 
-## Fase 1. Voces de los Hören
+## Fase 1. Voces de los Hören con Azure (muchas voces)
 
-Memo trae audios de examen pregrabados (`res/raw/hoeren_*.ogg`) hechos con voces Piper por `hoeren.py`. Hay voces que no permiten vender la app.
+David quiere MUCHAS voces distintas, como en los exámenes reales. Con voces libres de Piper solo quedan 2 válidas para vender (thorsten y kerstin son CC0; pavoque es no comercial; eva_k y karlsson, dudosas), así que Piper queda descartado. Se regraban todos los Hören de A1, A2 y B1 con Azure Speech (voces neuronales), en el nivel de pago Standard S0, que es el que permite uso comercial del audio.
 
-Lo que se sabe:
-- pavoque-low tiene licencia CC BY-NC-SA (no comercial): hay que sacarla de todos los audios.
-- thorsten-high y kerstin-medium son CC0.
-- eva_k-x-low y karlsson-low vienen de M-AILABS: licencia sin comprobar.
-- David quiere muchas voces distintas, como en los exámenes reales, también en A1 y A2.
+Datos (9-dic-2026): A1-B1 son 1.660 audios y unos 290.000 caracteres. Azure tiene unas 22 voces alemanas: de-DE (Katja, Conrad, Amala, Bernd, Klaus, Tanja, Seraphina, Florian y más), de-AT (Ingrid, Jonas) y de-CH (Leni, Jan). Compruébalo todo en la lista oficial de Microsoft Learn el día que lo hagas.
 
-1. Saca `docs/voces.csv`: cada audio, su nivel y las voces que usa (replica la elección aleatoria de hoeren.py).
-2. Comprueba en las fichas de huggingface.co/rhasspy/piper-voices (MODEL_CARD) la licencia de cada voz alemana de Piper. Apunta en `docs/voces.md` la licencia y el enlace de cada una. Una voz solo vale si su licencia permite uso comercial sin duda.
-3. Cambia hoeren.py para usar solo voces válidas, con el máximo de voces distintas por nivel, y regraba los audios afectados de A1, A2 y B1 (B2 y C1 no se tocan). Mantén lo que ya funciona: pausas de 0,5/1,0/0,7 s, fundido de 15 ms al final de cada frase, kerstin-medium como mujer principal.
-4. Comprueba la calidad con faster-whisper: WER medio por nivel (A1-B1), que no pase del 8 %. Apunta los 10 audios con peor WER.
-5. Si con las voces válidas quedan menos de 2 hombres y 2 mujeres, no improvises: para, explica en `docs/voces.md` cuántas quedan y propón Azure TTS (capa gratis de 0,5 M de caracteres al mes) con lo que costaría. No lo contrates.
+Antes de empezar, David habrá puesto en el entorno de la sesión las variables AZURE_SPEECH_KEY y AZURE_SPEECH_REGION. Si no están, para y dile cómo crearlas (portal.azure.com > Speech service > nivel Standard S0 > Keys and Endpoint) y que añada a la red del entorno el dominio <región>.tts.speech.microsoft.com. La clave nunca va al repo ni al log.
 
-Hecho cuando: ningún audio usa una voz sin licencia comercial (lo demuestra voces.csv), WER medio por nivel anotado, ESTADO.md al día, commit y push. Dile a David qué 5 audios escuchar primero.
+1. Lista con la API de Azure (voices/list) todas las voces de de-DE, de-AT y de-CH, con sexo y si son neuronales o HD. Apunta en `docs/voces.md` cuáles usas, el precio por millón de caracteres que diga hoy la web de Azure y el coste total estimado. Si pasa de 20 $, para y pregunta.
+2. Cambia hoeren.py para que sintetice con Azure (SSML, una petición por frase o por turno) y conserve lo que ya funciona: pausas de 0,5 s entre frases, 1,0 s entre turnos y 0,7 s en monólogos, y fundido de 15 ms al final de cada frase.
+3. Reparto de voces: cada hablante de un audio (F1, M2...) recibe una voz distinta de su sexo; dentro de un mismo audio nunca se repite voz; en cada nivel se usan todas las voces de forma pareja (reparto con semilla fija, reproducible). Las voces de Austria y Suiza salen también, sobre todo en B1, como en los exámenes reales. Guarda el reparto en `docs/voces.csv` (audio, nivel, hablante, voz).
+4. Regraba los 1.660 audios de A1-B1 a OGG como los actuales. Guarda caché para no pagar dos veces la misma frase si hay que repetir.
+5. Calidad: WER medio por nivel con faster-whisper; que no pase del 8 %. Apunta los 10 peores y repítelos con otra voz si fallan.
+6. Ningún audio de A1-B1 debe quedar con pavoque, eva_k ni karlsson.
+
+Hecho cuando: los 1.660 audios regrabados, voces.csv demuestra el reparto, coste real apuntado en voces.md, WER por nivel anotado, ESTADO.md al día, commit y push. Dile a David qué 5 audios escuchar primero (con voces distintas, incluida una de Austria y una de Suiza).
 
 ## Fase 2. Textos, marcas y política de fotos
 
@@ -65,7 +64,7 @@ David estudia con la app y lo primero es que A1, A2 y B1 estén bien. Trabaja po
 
 1. Formato: para Goethe A1 (Start Deutsch 1), A2 y B1, y telc A1, A2 y B1, compara cada módulo con la información oficial pública (goethe.de y telc.net: descripción del examen y modelo de muestra): número de Teile, número de ítems, tipo de ejercicio, tiempo, escuchas permitidas y puntos. Cita la página de cada dato. Apunta las diferencias en calidad.md y corrígelas en los generadores (goethe_*.py, telc_*.py, lesen/, resto/); regenera examenes.json con contenido2.py.
 2. Contenido de los 20 modelos por módulo de A1-B1: alemán correcto, vocabulario y estructuras del nivel (listas de vocabulario de Goethe del nivel), una sola respuesta correcta, que la trampa explicada sea verdad, que las respuestas no sigan un patrón (siempre b, siempre la más larga) y sin temas repetidos entre modelos. Por cada fallo: modelo, Teil y arreglo.
-3. Si cambias el texto de un Hören, regraba solo ese audio con las voces válidas de la fase 1 y comprueba su WER.
+3. Si cambias el texto de un Hören, regraba solo ese audio con Azure y el reparto de voces de la fase 1, y comprueba su WER.
 4. Gramática: revisa herramientas/gramatica/ (temas_a1.py, temas_a2.py, temas_b1.py, sencillo_a.py, sencillo_b.py): que estén todos los temas de A1-B1, sin errores y con ejemplos correctos. Lista lo que falte y añádelo.
 5. Ejercicios de tarjetas de A1-B1: revisa los que haya en el repo con los mismos criterios.
 6. Sprechen (oral) queda fuera por decisión de David: no lo propongas.
