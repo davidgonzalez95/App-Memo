@@ -1,14 +1,8 @@
-[0;93m2026-12-09 17:43:29.711636854 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-09 22:03:13.627204220 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Traceback (most recent call last):
-  File "/home/runner/work/App-Memo/App-Memo/.github/scripts/prueba_voces.py", line 32, in <module>
-    seg, _ = m.transcribe(w, language="de")
-             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
-    audio = decode_audio(audio, sampling_rate=sampling_rate)
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
-    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "av/container/core.py", line 479, in av.container.core.open
-    def open(
-TypeError: open() got an unexpected keyword argument 'metadata_errors'
+   de_DE-thorsten-high | Ich möchte bitte ein Brot und zwei Brötchen. -> Ich möchte bitte einen Brot und zwei Brötchen.
+   de_DE-thorsten-high | Der Zug nach München hat heute zwanzig Minuten Verspätung. -> Der Zug nach München hat heute 20 Minuten für Spätung.
+   de_DE-thorsten-high | Können Sie mich bitte morgen um neun Uhr zurückrufen? -> Können Sie mich bitte morgen um 9 Uhr zurückrufen?
+   de_DE-thorsten-high | Nicht vergessen: Die Praxis ist am Mittwoch geschlossen. -> Nicht vergessen, die Praxis ist damit woch geschlossen.
+   de_DE-thorsten-high | Die Wohnung hat drei Zimmer, eine Küche und einen Balkon. -> Die Wohnung hat drei Zimmer, eine Küche und ein Balkon.
+de_DE-thorsten-high                           WER 11.3 %
