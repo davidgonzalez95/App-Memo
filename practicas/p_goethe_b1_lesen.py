@@ -958,4 +958,223 @@ T4(20,"In einem Forum geht es um die Frage: Sollen Feuerwerke an Silvester verbo
   ("Erika, 74, Gotha","Als Kind habe ich mit meinem Vater Raketen angezündet. Das sind meine schönsten Erinnerungen. Das möchte ich meinen Enkeln nicht wegnehmen.",False,"Bonitos recuerdos."),
   ("Lars, 46, Händler, Paderborn","Für Geschäfte wie meins ist das Feuerwerk ein wichtiger Teil des Umsatzes. Ein Verbot würde Arbeitsplätze kosten.",False,"Costaría empleos."),
   ("Miriam, 37, Mutter, Augsburg","Am Neujahrsmorgen liegt überall Müll, und die Luft ist schlechter als an jedem anderen Tag. Wir können doch auch ohne Knallerei feiern.",True,"Se puede celebrar sin.")]),
+T5(1,"Benutzungsordnung der Stadtbibliothek","""
+1. Ausleihe: Mit einem gültigen Leseausweis können Sie bis zu 20 Medien gleichzeitig ausleihen. Der Ausweis kostet für Erwachsene 15 Euro im Jahr; Kinder und Jugendliche bis 18 Jahre zahlen nichts.
+2. Leihfrist: Bücher können Sie vier Wochen behalten, DVDs und Spiele eine Woche. Eine Verlängerung ist zweimal möglich, online oder an der Theke, wenn kein anderer Leser das Medium vorbestellt hat.
+3. Gebühren: Bei verspäteter Rückgabe zahlen Sie pro Medium und Öffnungstag 0,20 Euro. Ab einer offenen Summe von 10 Euro ist keine weitere Ausleihe möglich.
+4. Verlust und Beschädigung: Verlorene oder beschädigte Medien müssen Sie ersetzen. Bitte versuchen Sie nicht, Schäden selbst zu reparieren, sondern melden Sie diese an der Theke.
+5. Arbeitsplätze: Die Computerarbeitsplätze im ersten Stock können Sie für zwei Stunden pro Tag reservieren. Essen ist in den Räumen nicht erlaubt; Getränke in verschlossenen Flaschen sind erlaubt.
+""","Sie sind neu in der Stadt und möchten die Stadtbibliothek benutzen.",
+ [("Wer bekommt den Leseausweis kostenlos?",["Leser unter 18 Jahren.","Alle neuen Leser im ersten Jahr.","Leser, die mehr als 20 Medien ausleihen."],"Niños y jóvenes hasta 18 no pagan."),
+  ("Eine DVD …",["dürfen Sie sieben Tage behalten.","können Sie nicht verlängern.","müssen Sie vorbestellen."],"DVDs: una semana."),
+  ("Was passiert, wenn Sie 12 Euro Gebühren nicht bezahlt haben?",["Sie können nichts mehr ausleihen.","Ihr Ausweis wird gesperrt und kostet neu 15 Euro.","Sie dürfen nur noch Bücher ausleihen."],"A partir de 10 € no se presta más."),
+  ("Ein Buch ist beim Lesen kaputtgegangen. Was sollen Sie tun?",["Es an der Theke melden.","Es selbst kleben.","Ein neues Buch kaufen und abgeben."],"No repararlo; avisar en el mostrador.")]),
+T5(2,"Hausordnung – Wohnanlage Lindenhof","""
+Ruhezeiten: Von 22 bis 7 Uhr sowie an Sonn- und Feiertagen ganztägig ist auf die Nachtruhe bzw. Sonntagsruhe Rücksicht zu nehmen. Laute Arbeiten wie Bohren sind nur werktags von 8 bis 12 und von 14 bis 19 Uhr erlaubt.
+Treppenhaus: Das Treppenhaus wird wöchentlich abwechselnd von den Mietern gereinigt; der Plan hängt im Eingang. Fahrräder und Kinderwagen dürfen dort nicht abgestellt werden – nutzen Sie bitte den Fahrradkeller.
+Müll: Glas wird in die Container an der Straße gebracht, nicht in die Hoftonnen. Sperrmüll muss bei der Stadt angemeldet werden.
+Grillen: Auf den Balkonen ist nur das Grillen mit Elektrogrills erlaubt. Für Holzkohle steht der Grillplatz im Hof zur Verfügung; bitte tragen Sie sich vorher in die Liste beim Hausmeister ein.
+Haustiere: Kleintiere sind erlaubt. Für Hunde und Katzen ist die schriftliche Zustimmung der Hausverwaltung nötig.
+""","Sie ziehen in eine Wohnung im Lindenhof ein und lesen die Hausordnung.",
+ [("Wann dürfen Sie in Ihrer Wohnung bohren?",["Am Mittwoch um 15 Uhr.","Am Sonntag um 10 Uhr.","Am Samstag um 13 Uhr."],"Días laborables 8–12 y 14–19 (13 h es pausa)."),
+  ("Wo stellen Sie Ihr Fahrrad ab?",["Im Keller.","Im Treppenhaus.","Im Hof neben den Tonnen."],"Sótano de bicicletas."),
+  ("Sie möchten mit Holzkohle grillen. Was müssen Sie tun?",["Sich beim Hausmeister eintragen.","Einen Elektrogrill kaufen.","Die Hausverwaltung schriftlich fragen."],"Lista del conserje."),
+  ("Sie möchten eine Katze haben. Was gilt?",["Sie brauchen eine schriftliche Erlaubnis.","Das ist ohne Weiteres erlaubt.","Katzen sind verboten."],"Permiso por escrito.")]),
+T5(3,"Teilnahmebedingungen – Sprachkurse der Volkshochschule","""
+Anmeldung: Die Anmeldung ist online, telefonisch oder persönlich möglich und verbindlich. Sie erhalten keine Anmeldebestätigung; Sie werden nur benachrichtigt, wenn ein Kurs ausfällt oder voll ist.
+Bezahlung: Die Kursgebühr wird zwei Wochen vor Kursbeginn von Ihrem Konto abgebucht. Barzahlung ist nicht möglich. Studierende, Rentner und Arbeitssuchende erhalten gegen Nachweis 25 % Ermäßigung.
+Rücktritt: Bis zehn Tage vor Kursbeginn können Sie kostenlos zurücktreten. Danach wird die volle Gebühr fällig, außer Sie nennen eine Ersatzperson.
+Einstufung: Wenn Sie nicht wissen, welcher Kurs für Sie richtig ist, kommen Sie zur kostenlosen Beratung jeden Dienstag von 16 bis 18 Uhr.
+Zertifikat: Eine Teilnahmebescheinigung erhalten Sie, wenn Sie mindestens 80 % der Termine besucht haben.
+""","Sie möchten an der Volkshochschule einen Spanischkurs besuchen.",
+ [("Sie haben sich angemeldet und keine Nachricht bekommen. Das bedeutet:",["Sie haben einen Platz im Kurs.","Die Anmeldung hat nicht funktioniert.","Sie müssen noch einmal anrufen."],"Solo avisan si se cancela o está lleno."),
+  ("Wie bezahlen Sie den Kurs?",["Das Geld wird von Ihrem Konto genommen.","Bar am ersten Kurstag.","Per Überweisung nach Kursende."],"Domiciliación."),
+  ("Fünf Tage vor Kursbeginn können Sie nicht teilnehmen. Was können Sie tun, um nicht zu zahlen?",["Eine andere Person schicken.","Kostenlos absagen.","Eine Ermäßigung beantragen."],"Persona sustituta."),
+  ("Wann bekommen Sie eine Bescheinigung?",["Wenn Sie fast immer da waren.","Nach einem Test am Kursende.","Nach der Beratung am Dienstag."],"Mínimo 80 % de asistencia.")]),
+T5(4,"Regeln für die Benutzung des Hallenbads","""
+Eintritt: Kinder unter 7 Jahren dürfen das Bad nur in Begleitung einer Person ab 16 Jahren besuchen. Die Eintrittskarte gilt für drei Stunden; bei Überschreitung wird am Ausgang nachgezahlt.
+Hygiene: Vor dem Baden ist gründliches Duschen ohne Badekleidung Pflicht. Straßenschuhe sind im Barfußbereich nicht erlaubt.
+Sprunganlage: Das Springen vom Drei-Meter-Brett ist nur möglich, wenn die Bademeister die Anlage geöffnet haben. Es darf immer nur eine Person auf dem Brett sein.
+Bahnen: Die Bahnen 1 und 2 sind für Sportschwimmer reserviert. Hier wird im Kreis geschwommen, immer rechts.
+Wertsachen: Für Wertsachen stehen kostenlose Schließfächer im Eingangsbereich bereit. Das Bad haftet nicht für Gegenstände in den Umkleiden.
+Fotografieren und Filmen ist im gesamten Bad verboten.
+""","Sie gehen zum ersten Mal mit Ihrer Familie in ein Hallenbad.",
+ [("Ihr Sohn ist 6. Wer muss mitkommen?",["Eine Person, die mindestens 16 ist.","Ein Elternteil.","Eine Person über 18."],"Acompañante desde 16 años."),
+  ("Sie bleiben vier Stunden im Bad. Was passiert?",["Sie bezahlen beim Verlassen mehr.","Sie müssen eine neue Karte kaufen, bevor die Zeit vorbei ist.","Nichts, die Karte gilt den ganzen Tag."],"Se paga la diferencia a la salida."),
+  ("Wo schwimmen Sie, wenn Sie gemütlich baden möchten?",["Nicht auf Bahn 1 oder 2.","Nur auf Bahn 1.","Auf allen Bahnen, aber rechts."],"1 y 2 reservadas a nadadores deportivos."),
+  ("Wo lassen Sie Ihr Handy am besten?",["In einem Fach am Eingang.","In der Umkleide.","Beim Bademeister."],"Taquillas gratuitas en la entrada.")]),
+T5(5,"Mitgliedsbedingungen – Fitnessstudio","""
+Vertrag: Die Mitgliedschaft läuft mindestens zwölf Monate und verlängert sich danach automatisch um jeweils einen Monat. Sie kann mit einer Frist von einem Monat gekündigt werden; die Kündigung muss schriftlich erfolgen.
+Pause: Bei Krankheit oder Schwangerschaft kann die Mitgliedschaft gegen ärztliches Attest unterbrochen werden. Die Pause wird an das Vertragsende angehängt.
+Kurse: Alle Gruppenkurse sind im Beitrag enthalten. Für Kurse mit begrenzter Teilnehmerzahl (z. B. Spinning) ist eine Anmeldung über die App nötig. Wer dreimal ohne Absage nicht erscheint, kann zwei Wochen lang keine Kurse buchen.
+Training: Bitte benutzen Sie an allen Geräten ein Handtuch. Nach dem Training sind die Geräte zu reinigen.
+Probetraining: Ein Probetraining ist einmal kostenlos möglich, nur nach Terminvereinbarung.
+""","Sie überlegen, Mitglied in einem Fitnessstudio zu werden.",
+ [("Wie lange müssen Sie am Anfang mindestens Mitglied bleiben?",["Ein Jahr.","Einen Monat.","Bis Sie schriftlich kündigen."],"Mínimo doce meses."),
+  ("Sie haben sich das Bein gebrochen. Was können Sie tun?",["Mit einer Bescheinigung vom Arzt eine Pause machen.","Sofort ohne Frist kündigen.","Die Kurse kostenlos verschieben."],"Pausa con certificado médico."),
+  ("Für einen Spinningkurs …",["müssen Sie sich vorher anmelden.","müssen Sie extra bezahlen.","brauchen Sie ein Probetraining."],"Inscripción por la app."),
+  ("Was passiert, wenn Sie mehrmals angemeldet sind und nicht kommen?",["Sie dürfen eine Zeit lang keine Kurse reservieren.","Sie müssen eine Gebühr bezahlen.","Ihr Vertrag wird gekündigt."],"Dos semanas sin reservar.")]),
+T5(6,"Allgemeine Geschäftsbedingungen – Fahrradverleih am Bahnhof","""
+Ausleihe: Für die Ausleihe benötigen Sie einen gültigen Personalausweis oder Reisepass. Kinder unter 14 Jahren können Räder nur zusammen mit einem Erwachsenen ausleihen.
+Preise: Ein Rad kostet 12 Euro pro Tag, ein E-Bike 25 Euro. Ab drei Tagen gibt es 10 % Rabatt. Helme verleihen wir kostenlos.
+Kaution: Bei der Ausleihe ist eine Kaution von 50 Euro zu hinterlegen, für E-Bikes 150 Euro. Sie erhalten die Kaution bei der Rückgabe zurück, wenn das Rad unbeschädigt ist.
+Rückgabe: Die Räder sind bis 19 Uhr zurückzugeben. Eine Rückgabe außerhalb der Öffnungszeiten ist nicht möglich; in diesem Fall wird ein weiterer Tag berechnet.
+Pannen: Bei einer Panne rufen Sie bitte unsere Servicenummer an. Reparaturen, die Sie selbst in einer Werkstatt durchführen lassen, werden nicht erstattet.
+""","Sie möchten im Urlaub ein Fahrrad leihen.",
+ [("Was müssen Sie zur Ausleihe mitbringen?",["Einen Ausweis.","Einen Helm.","Eine Kreditkarte."],"DNI o pasaporte."),
+  ("Wann bekommen Sie einen günstigeren Preis?",["Wenn Sie das Rad mehrere Tage leihen.","Wenn Sie ein E-Bike nehmen.","Wenn Sie keinen Helm brauchen."],"10 % desde tres días."),
+  ("Sie bringen das Rad um 20 Uhr zurück. Was passiert?",["Sie bezahlen einen Tag mehr.","Sie verlieren die Kaution.","Sie werfen den Schlüssel in den Briefkasten."],"Se cobra otro día."),
+  ("Ihr Reifen ist kaputt. Was sollen Sie tun?",["Beim Verleih anrufen.","Ihn in einer Werkstatt reparieren lassen.","Das Rad sofort zurückbringen."],"Llamar al servicio.")]),
+T5(7,"Hinweise für Patientinnen und Patienten – Praxis Dr. Ahrens","""
+Termine: Bitte vereinbaren Sie Termine telefonisch oder online. Ohne Termin behandeln wir nur akute Notfälle; dann müssen Sie mit längeren Wartezeiten rechnen.
+Absagen: Können Sie einen Termin nicht wahrnehmen, sagen Sie bitte spätestens 24 Stunden vorher ab. Bei wiederholtem Nichterscheinen behalten wir uns vor, keine weiteren Termine zu vergeben.
+Rezepte: Wiederholungsrezepte für Dauermedikamente können Sie telefonisch bestellen und am nächsten Werktag ab 14 Uhr abholen.
+Versichertenkarte: Bitte bringen Sie bei jedem ersten Besuch im Quartal Ihre Versichertenkarte mit.
+Telefonzeiten: Montag bis Freitag 8 bis 11 Uhr. Außerhalb dieser Zeiten ist die Praxis telefonisch nicht erreichbar; nachts und am Wochenende wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter 116 117.
+""","Sie sind neu bei einer Hausarztpraxis.",
+ [("Sie haben seit gestern Fieber und keinen Termin. Was gilt?",["Sie werden behandelt, müssen aber vielleicht lange warten.","Sie müssen zuerst online einen Termin machen.","Die Praxis behandelt Sie nicht."],"Urgencias sin cita, con espera."),
+  ("Sie brauchen Ihre Blutdrucktabletten wieder. Was tun Sie?",["Anrufen und das Rezept am nächsten Tag holen.","Sofort in die Praxis gehen.","Einen Termin vereinbaren."],"Receta por teléfono."),
+  ("Wann müssen Sie Ihre Karte zeigen?",["Beim ersten Besuch in einem Quartal.","Bei jedem Besuch.","Nur beim allerersten Besuch."],"Primera visita del trimestre."),
+  ("Sie fühlen sich am Samstagabend sehr krank. Was tun Sie?",["Die 116 117 anrufen.","Die Praxis anrufen.","Bis Montag um 8 Uhr warten."],"Servicio de guardia.")]),
+T5(8,"Regeln für die Teilnahme am Stadtlauf","""
+Anmeldung: Die Anmeldung erfolgt ausschließlich online bis zum 30. April. Nachmeldungen am Lauftag sind nur für den 5-km-Lauf möglich und kosten 5 Euro mehr.
+Startnummer: Die Startnummern werden am Vortag zwischen 14 und 19 Uhr im Rathaus ausgegeben. Bringen Sie dafür die Anmeldebestätigung und einen Ausweis mit. Die Startnummer muss gut sichtbar vorne getragen werden.
+Altersgrenzen: Für den 10-km-Lauf müssen Teilnehmer mindestens 14 Jahre alt sein. Jugendliche unter 18 brauchen eine Einverständniserklärung der Eltern.
+Kleiderbeutel: Taschen können am Start abgegeben werden und stehen im Ziel zur Abholung bereit.
+Abbruch: Läufer, die nach zwei Stunden das Ziel noch nicht erreicht haben, werden von der Strecke genommen.
+""","Sie möchten beim Stadtlauf mitlaufen.",
+ [("Sie entscheiden sich erst am Lauftag. Was ist möglich?",["Die kurze Strecke laufen und mehr bezahlen.","Online noch für 10 km anmelden.","Ohne Startnummer mitlaufen."],"Solo 5 km y 5 € más."),
+  ("Wann holen Sie die Startnummer ab?",["Am Tag vor dem Lauf.","Am Start.","Am 30. April."],"La víspera."),
+  ("Ihre Tochter ist 15 und möchte 10 km laufen. Was braucht sie?",["Eine Erlaubnis der Eltern.","Nichts, sie ist alt genug.","Eine Begleitung durch einen Erwachsenen."],"Menores de 18: autorización."),
+  ("Was passiert mit Ihrer Tasche?",["Sie bekommen sie am Ende der Strecke zurück.","Sie müssen sie zum Start zurückholen.","Sie bleibt im Rathaus."],"Se recoge en la meta.")]),
+T5(9,"Nutzungsbedingungen – Carsharing","""
+Registrierung: Für die Nutzung benötigen Sie einen Führerschein, den Sie seit mindestens einem Jahr besitzen. Die Registrierung ist kostenlos; der Führerschein wird einmalig in einer Station geprüft.
+Buchung: Fahrzeuge können bis zu 30 Tage im Voraus gebucht werden. Eine Stornierung ist bis eine Stunde vor Fahrtbeginn kostenlos.
+Tanken: Ist der Tank weniger als ein Viertel voll, tanken Sie bitte mit der Tankkarte im Handschuhfach. Dafür erhalten Sie eine Gutschrift von 15 Freiminuten.
+Rückgabe: Das Fahrzeug ist am gleichen Standort zurückzugeben, an dem die Fahrt begonnen hat. Bei verspäteter Rückgabe werden 10 Euro pro angefangene halbe Stunde berechnet.
+Sauberkeit: Rauchen und der Transport von Tieren ohne Transportbox sind nicht gestattet.
+""","Sie möchten in Ihrer Stadt Carsharing nutzen.",
+ [("Was müssen Sie für die Anmeldung tun?",["Einmal mit dem Führerschein zu einer Station gehen.","Eine Gebühr bezahlen.","Eine Probefahrt machen."],"Se revisa el carné una vez."),
+  ("Sie brauchen das Auto doch nicht. Wann können Sie ohne Kosten absagen?",["Bis eine Stunde vor der Fahrt.","Bis 30 Tage vorher.","Gar nicht."],"Hasta una hora antes."),
+  ("Wenn Sie tanken, …",["bekommen Sie Zeit geschenkt.","müssen Sie das Benzin selbst bezahlen.","müssen Sie den Tank ganz füllen."],"15 minutos gratis."),
+  ("Wo stellen Sie das Auto nach der Fahrt ab?",["Dort, wo Sie es geholt haben.","An jeder Station in der Stadt.","Vor Ihrer Wohnung."],"Mismo lugar.")]),
+T5(10,"Regeln im Kleingartenverein Sonnenblick","""
+Nutzung: Mindestens ein Drittel der Gartenfläche muss für den Anbau von Obst und Gemüse genutzt werden. Das Übernachten im Gartenhaus ist nur an Wochenenden erlaubt.
+Gemeinschaftsarbeit: Jedes Mitglied leistet pro Jahr sechs Stunden Gemeinschaftsarbeit, zum Beispiel beim Pflegen der Wege. Wer diese Stunden nicht leistet, zahlt 15 Euro pro fehlende Stunde.
+Ruhe: Rasenmähen ist werktags von 9 bis 13 und von 15 bis 19 Uhr erlaubt, samstags bis 17 Uhr, sonntags nicht.
+Wasser: Das Wasser wird im November abgestellt und im April wieder angestellt. Den Verbrauch lesen Sie bitte selbst ab und tragen ihn bis 15. Oktober in die Liste am Vereinshaus ein.
+Gäste: Gäste sind willkommen. Für Feiern mit mehr als 20 Personen ist das Vereinshaus zu mieten.
+""","Sie haben einen Kleingarten gepachtet.",
+ [("Was müssen Sie in Ihrem Garten anbauen?",["Auf einem Teil Obst und Gemüse.","Nur Blumen und Rasen.","Auf der ganzen Fläche Gemüse."],"Al menos un tercio."),
+  ("Sie haben im letzten Jahr nur vier Stunden mitgearbeitet. Was passiert?",["Sie bezahlen 30 Euro.","Sie müssen die Stunden nachholen.","Sie verlieren den Garten."],"2 horas × 15 €."),
+  ("Wann dürfen Sie den Rasen mähen?",["Am Samstag um 16 Uhr.","Am Sonntag um 10 Uhr.","Am Montag um 14 Uhr."],"Sábado hasta las 17."),
+  ("Sie möchten Ihren Geburtstag mit 30 Gästen feiern. Was tun Sie?",["Das Vereinshaus mieten.","Im Garten feiern.","Den Vorstand um Erlaubnis bitten."],"Más de 20 personas: alquilar.")]),
+T5(11,"Hinweise für Gäste – Jugendherberge am See","""
+Anreise: Die Zimmer sind ab 15 Uhr bezugsfertig. Gepäck können Sie schon ab 9 Uhr im Gepäckraum abstellen. Bei Anreise nach 22 Uhr informieren Sie uns bitte vorher, da die Rezeption dann nicht mehr besetzt ist.
+Abreise: Am Abreisetag müssen die Zimmer bis 10 Uhr geräumt sein. Bitte ziehen Sie die Bettwäsche ab und bringen Sie sie zur Rezeption.
+Mahlzeiten: Das Frühstück ist im Preis enthalten (7 bis 9 Uhr). Lunchpakete für Ausflüge bestellen Sie bitte bis 18 Uhr am Vortag.
+Ruhe: Ab 22 Uhr gilt Nachtruhe im ganzen Haus. Der Aufenthaltsraum ist bis Mitternacht geöffnet.
+Mitgliedschaft: Übernachten können nur Mitglieder des Jugendherbergswerks. Eine Mitgliedschaft können Sie direkt bei der Ankunft erwerben.
+""","Sie machen mit Freunden eine Reise und übernachten in einer Jugendherberge.",
+ [("Sie kommen um 11 Uhr an. Was können Sie machen?",["Ihre Taschen abgeben.","In Ihr Zimmer gehen.","Nichts, die Herberge ist geschlossen."],"Equipaje desde las 9."),
+  ("Ihr Zug kommt erst um 23 Uhr an. Was sollen Sie tun?",["Vorher Bescheid sagen.","An der Rezeption klingeln.","In einem Hotel schlafen."],"Avisar antes."),
+  ("Sie möchten morgen ein Lunchpaket mitnehmen. Wann bestellen Sie es?",["Heute bis zum frühen Abend.","Morgen beim Frühstück.","Bei der Ankunft."],"Hasta las 18 h del día anterior."),
+  ("Sie sind kein Mitglied. Was gilt?",["Sie können bei der Ankunft Mitglied werden.","Sie dürfen nicht übernachten.","Sie zahlen einen höheren Preis."],"Se hace socio al llegar.")]),
+T5(12,"Bedingungen für den Online-Einkauf – Möbelhaus","""
+Lieferung: Kleine Artikel werden mit der Post geliefert, kostenlos ab einem Bestellwert von 50 Euro. Große Möbel liefert unsere Spedition für 49 Euro bis in die Wohnung. Den Liefertermin vereinbart die Spedition telefonisch mit Ihnen.
+Aufbau: Auf Wunsch bauen wir Ihre Möbel gegen eine Gebühr von 10 % des Warenwerts auf, mindestens aber für 30 Euro.
+Rückgabe: Sie können Artikel innerhalb von 30 Tagen ohne Angabe von Gründen zurückgeben, wenn sie unbenutzt und nicht aufgebaut sind. Die Rücksendung kleiner Artikel ist kostenlos; große Möbel holen wir für 49 Euro ab.
+Mängel: Beschädigungen müssen Sie innerhalb von drei Tagen nach der Lieferung melden, am besten mit Fotos.
+""","Sie bestellen Möbel im Internet.",
+ [("Sie bestellen Kissen für 35 Euro. Was zahlen Sie für die Lieferung?",["Versandkosten, weil Sie unter 50 Euro bleiben.","Nichts.","49 Euro."],"Gratis solo desde 50 €."),
+  ("Ein Regal kostet 200 Euro. Was kostet der Aufbau?",["30 Euro.","20 Euro.","Nichts."],"10 % son 20 €, pero el mínimo es 30 €."),
+  ("Sie haben einen Schrank aufgebaut und er gefällt Ihnen nicht. Was gilt?",["Sie können ihn nicht mehr zurückgeben.","Sie können ihn innerhalb von 30 Tagen zurückgeben.","Die Rückgabe kostet 49 Euro."],"Montado ya no se devuelve."),
+  ("Der Tisch ist bei der Lieferung zerkratzt. Was tun Sie?",["Es schnell mit Fotos melden.","Ihn innerhalb von 30 Tagen zurückschicken.","Die Spedition anrufen."],"Avisar en tres días con fotos.")]),
+T5(13,"Regeln für Studierende im Wohnheim","""
+Mietzahlung: Die Miete ist bis zum dritten Werktag des Monats zu überweisen. Strom, Wasser und Internet sind in der Miete enthalten.
+Küche: Jede Etage teilt sich eine Küche. Die Bewohner reinigen sie abwechselnd nach einem Plan. Lebensmittel im Kühlschrank müssen mit dem Namen beschriftet sein; unbeschriftete Lebensmittel werden freitags entsorgt.
+Besuch: Gäste dürfen höchstens drei Nächte hintereinander übernachten. Längere Besuche sind beim Hausmeister anzumelden.
+Untervermietung: Wer ein Auslandssemester macht, darf sein Zimmer untervermieten, aber nur an andere Studierende und nur mit Zustimmung der Verwaltung.
+Kündigung: Die Kündigung ist zum Ende eines Semesters möglich, mit einer Frist von drei Monaten.
+""","Sie ziehen in ein Studentenwohnheim.",
+ [("Was müssen Sie neben der Miete extra bezahlen?",["Nichts, alles ist inklusive.","Den Strom.","Das Internet."],"Todo incluido."),
+  ("Was passiert mit Ihrem Joghurt ohne Namen?",["Er wird am Freitag weggeworfen.","Jeder darf ihn essen.","Der Hausmeister schreibt Ihnen."],"Se tira el viernes."),
+  ("Ihre Schwester besucht Sie eine Woche. Was müssen Sie tun?",["Den Besuch beim Hausmeister melden.","Nichts.","Eine Gebühr bezahlen."],"Más de tres noches: avisar."),
+  ("Sie gehen für ein Semester nach Spanien. Was ist erlaubt?",["Das Zimmer an einen Studenten zu vermieten, wenn die Verwaltung zustimmt.","Das Zimmer an Freunde zu geben.","Das Zimmer sofort zu kündigen."],"Subalquiler a estudiantes con permiso.")]),
+T5(14,"Bedingungen für die Kinderbetreuung im Ferienprogramm","""
+Anmeldung: Das Ferienprogramm richtet sich an Kinder von 6 bis 12 Jahren. Die Anmeldung ist wochenweise möglich und muss bis spätestens zwei Wochen vor Beginn erfolgen.
+Betreuungszeiten: Die Kinder werden von 8 bis 16 Uhr betreut. Eine Frühbetreuung ab 7 Uhr kann gegen einen Aufpreis von 10 Euro pro Woche gebucht werden.
+Verpflegung: Mittagessen ist im Preis enthalten. Bitte geben Sie Allergien bei der Anmeldung an. Ein Frühstück und Getränke geben Sie Ihrem Kind bitte mit.
+Abholung: Kinder dürfen nur von den Eltern oder von Personen abgeholt werden, die auf dem Anmeldeformular genannt sind. Soll Ihr Kind allein nach Hause gehen, brauchen wir eine schriftliche Erklärung.
+Krankheit: Bei Krankheit wird der Beitrag nur mit ärztlichem Attest zurückerstattet.
+""","Ihr Sohn soll in den Sommerferien am Ferienprogramm der Stadt teilnehmen.",
+ [("Ihr Sohn soll schon um 7:30 Uhr kommen. Was gilt?",["Sie bezahlen etwas mehr.","Das ist nicht möglich.","Das ist ohne Kosten möglich."],"Desde las 7 con suplemento."),
+  ("Was muss Ihr Sohn mitbringen?",["Etwas zum Frühstücken und Trinken.","Ein Mittagessen.","Nichts."],"Desayuno y bebida."),
+  ("Die Nachbarin möchte Ihren Sohn abholen. Was gilt?",["Sie muss auf dem Formular stehen.","Sie muss einen Ausweis zeigen.","Das ist nicht erlaubt."],"Solo personas del formulario."),
+  ("Ihr Sohn ist eine Woche krank. Wann bekommen Sie das Geld zurück?",["Wenn Sie eine Bescheinigung vom Arzt bringen.","Nie.","Immer."],"Con certificado médico.")]),
+T5(15,"Benutzungsordnung der Gemeinschaftswerkstatt","""
+Zugang: Die Werkstatt steht allen Mitgliedern offen. Für die Benutzung der Maschinen ist eine Einweisung Pflicht; sie findet jeden ersten Samstag im Monat statt und kostet 20 Euro.
+Öffnungszeiten: Dienstag bis Freitag 16 bis 21 Uhr, Samstag 10 bis 18 Uhr. An Feiertagen bleibt die Werkstatt geschlossen.
+Material: Holz und Schrauben können Sie mitbringen oder vor Ort kaufen. Reste dürfen in der Restekiste kostenlos mitgenommen werden.
+Sicherheit: An den Maschinen müssen Schutzbrille und feste Schuhe getragen werden. Kinder unter 14 Jahren dürfen nur in Begleitung eines Erwachsenen und nicht an den Maschinen arbeiten.
+Aufräumen: Jeder räumt seinen Arbeitsplatz auf und fegt ihn, bevor er geht. Werkzeug wird an seinen Platz zurückgehängt.
+""","Sie möchten in einer offenen Werkstatt ein Regal bauen.",
+ [("Was müssen Sie tun, bevor Sie die Säge benutzen?",["An einem Termin zur Einführung teilnehmen.","Ein Formular unterschreiben.","Einen Mitarbeiter fragen."],"Formación obligatoria."),
+  ("Wann können Sie in der Werkstatt arbeiten?",["Am Mittwochabend.","Am Montagnachmittag.","Am Sonntagvormittag."],"Martes a viernes 16–21."),
+  ("Woher bekommen Sie das Holz?",["Sie können es mitbringen oder dort kaufen.","Es ist kostenlos.","Nur aus der Restekiste."],"Traerlo o comprarlo."),
+  ("Ihr Sohn (12) möchte mitkommen. Was darf er?",["Mit Ihnen kommen, aber keine Maschinen benutzen.","Allein kommen.","Mit Ihnen an der Säge arbeiten."],"Sin máquinas.")]),
+T5(16,"Teilnahmebedingungen – Kochkurse","""
+Anmeldung und Zahlung: Melden Sie sich bitte online an. Die Kursgebühr ist innerhalb einer Woche nach der Anmeldung zu bezahlen, sonst wird der Platz wieder freigegeben.
+Zutaten: Alle Lebensmittel sind in der Gebühr enthalten. Getränke zum Essen werden extra berechnet. Bitte bringen Sie eine Schürze und Behälter für Reste mit.
+Ernährung: Vegetarische Varianten sind bei allen Kursen möglich, wenn Sie das bei der Anmeldung angeben. Bei Allergien sprechen Sie bitte vorher mit der Kursleitung.
+Absage durch Teilnehmer: Bis sieben Tage vorher erstatten wir die Gebühr abzüglich 10 Euro Bearbeitungsgebühr. Später ist keine Erstattung möglich; Sie können aber einen Gutschein für einen anderen Kurs erhalten, wenn Sie bis 48 Stunden vorher absagen.
+Absage durch die Kochschule: Bei weniger als sechs Teilnehmern kann der Kurs abgesagt werden. Sie erhalten dann den vollen Betrag zurück.
+""","Sie möchten einen Kochkurs machen.",
+ [("Was passiert, wenn Sie nach der Anmeldung zehn Tage nicht bezahlen?",["Sie verlieren Ihren Platz.","Sie zahlen eine Gebühr von 10 Euro.","Sie bezahlen bar im Kurs."],"Se libera la plaza tras una semana."),
+  ("Was müssen Sie im Kurs extra bezahlen?",["Die Getränke.","Die Lebensmittel.","Die Schürze."],"Bebidas aparte."),
+  ("Sie sagen drei Tage vor dem Kurs ab. Was bekommen Sie?",["Einen Gutschein.","Ihr Geld minus 10 Euro.","Nichts."],"Entre 7 días y 48 h: vale."),
+  ("Es haben sich nur vier Personen angemeldet. Was kann passieren?",["Der Kurs fällt aus und Sie bekommen alles zurück.","Der Kurs wird teurer.","Sie bekommen einen Gutschein."],"Menos de seis: se cancela con reembolso.")]),
+T5(17,"Regeln für die Nutzung des Gemeinschaftsraums","""
+Reservierung: Der Gemeinschaftsraum im Erdgeschoss kann von allen Mietern für private Feiern reserviert werden. Die Reservierung erfolgt über die Liste beim Hausmeister, höchstens zwei Monate im Voraus.
+Kosten: Die Nutzung kostet 30 Euro pro Tag. Zusätzlich ist eine Kaution von 100 Euro zu zahlen, die Sie nach der Übergabe des sauberen Raums zurückerhalten.
+Ausstattung: Tische, Stühle und Geschirr für 40 Personen sind vorhanden. Eine Küche mit Kühlschrank und Herd darf benutzt werden.
+Ende: Feiern müssen um 23 Uhr beendet sein. Danach ist der Raum bis 24 Uhr aufzuräumen.
+Schlüssel: Den Schlüssel erhalten Sie am Tag der Feier ab 10 Uhr beim Hausmeister und geben ihn am nächsten Tag bis 12 Uhr zurück.
+""","Sie möchten den Gemeinschaftsraum in Ihrem Haus für eine Feier nutzen.",
+ [("Wie reservieren Sie den Raum?",["Sie tragen sich beim Hausmeister ein.","Sie rufen die Hausverwaltung an.","Sie reservieren online."],"Lista del conserje."),
+  ("Wann bekommen Sie die 100 Euro zurück?",["Wenn Sie den Raum sauber übergeben.","Sofort nach der Feier.","Nie, sie gehören zur Miete."],"Tras entregar limpio."),
+  ("Sie erwarten 50 Gäste. Was müssen Sie beachten?",["Es gibt nicht für alle Geschirr und Stühle.","Sie müssen den Raum zwei Tage mieten.","Der Raum ist zu klein und darf nicht benutzt werden."],"Material para 40."),
+  ("Bis wann dürfen Sie feiern?",["Bis 23 Uhr.","Bis Mitternacht.","Bis 12 Uhr am nächsten Tag."],"Fin a las 23 h.")]),
+T5(18,"Informationen zum Wochenmarkt für Verkäufer","""
+Standplatz: Standplätze werden für ein ganzes Jahr vergeben. Bewerbungen sind bis zum 31. Oktober für das folgende Jahr beim Ordnungsamt einzureichen. Tagesplätze werden am Markttag ab 6:30 Uhr vom Marktmeister vergeben, solange Plätze frei sind.
+Gebühren: Die Gebühr beträgt 2 Euro pro Meter Verkaufsfläche und Markttag. Strom kostet 3 Euro pro Tag extra.
+Aufbau und Abbau: Der Aufbau ist ab 6 Uhr möglich; um 7:30 Uhr muss er abgeschlossen sein. Fahrzeuge müssen danach den Platz verlassen. Der Abbau beginnt um 13 Uhr.
+Sauberkeit: Jeder Händler nimmt seinen Müll selbst mit. Wer seinen Platz nicht sauber hinterlässt, zahlt eine Reinigungsgebühr.
+""","Sie möchten auf dem Wochenmarkt selbst gemachte Marmelade verkaufen.",
+ [("Sie möchten nur einmal ausprobieren, ob sich der Verkauf lohnt. Was tun Sie?",["Am Markttag früh zum Marktmeister gehen.","Bis Oktober eine Bewerbung schicken.","Das Ordnungsamt anrufen."],"Puesto de un día."),
+  ("Ihr Stand ist 3 Meter breit und Sie brauchen Strom. Was zahlen Sie pro Tag?",["9 Euro.","6 Euro.","5 Euro."],"3×2 + 3 = 9 €."),
+  ("Wann muss Ihr Auto weg sein?",["Ab 7:30 Uhr.","Ab 6 Uhr.","Ab 13 Uhr."],"Montaje terminado a las 7:30."),
+  ("Was machen Sie mit Ihrem Müll?",["Sie nehmen ihn mit nach Hause.","Sie lassen ihn am Stand.","Sie geben ihn dem Marktmeister."],"Cada uno se lo lleva.")]),
+T5(19,"Teilnahmebedingungen – Stadtführungen","""
+Öffentliche Führungen: Die Altstadtführung findet von April bis Oktober täglich um 11 Uhr statt, im Winter nur samstags. Treffpunkt ist der Brunnen vor dem Rathaus. Eine Anmeldung ist nicht nötig; Tickets kaufen Sie direkt bei der Stadtführerin.
+Preise: Erwachsene 9 Euro, Kinder ab 6 Jahren 4 Euro, Kinder unter 6 kostenlos. Mit der Gästekarte Ihres Hotels erhalten Sie 2 Euro Ermäßigung.
+Gruppen: Für Gruppen ab 10 Personen bieten wir private Führungen in mehreren Sprachen an. Diese müssen mindestens eine Woche vorher in der Touristeninformation gebucht werden.
+Wetter: Die Führungen finden bei jedem Wetter statt. Bei Unwetter kann die Führerin die Tour abbrechen; dann erhalten Sie die Hälfte des Preises zurück.
+Barrierefreiheit: Die Altstadt hat viele Treppen. Für Rollstuhlfahrer gibt es eine eigene Route, die Sie bitte vorher anmelden.
+""","Sie sind im Juli als Touristin in der Stadt und möchten an einer Stadtführung teilnehmen.",
+ [("Wie bekommen Sie ein Ticket?",["Sie kaufen es am Treffpunkt.","Sie buchen es eine Woche vorher.","Sie bekommen es im Hotel."],"Directamente a la guía."),
+  ("Sie haben eine Gästekarte. Was kostet die Führung für Sie?",["7 Euro.","9 Euro.","4 Euro."],"9 − 2 = 7 €."),
+  ("Es regnet. Was passiert?",["Die Führung findet trotzdem statt.","Sie bekommen die Hälfte zurück.","Die Führung wird verschoben."],"Con cualquier tiempo."),
+  ("Ihr Vater sitzt im Rollstuhl. Was sollten Sie tun?",["Vorher Bescheid geben.","Eine private Führung buchen.","Am Brunnen nach einem Aufzug fragen."],"Ruta propia con aviso previo.")]),
+T5(20,"Hinweise zur Mülltrennung – Stadtreinigung","""
+Biotonne: In die braune Tonne gehören Obst- und Gemüsereste, Kaffeefilter und Gartenabfälle. Plastiktüten, auch kompostierbare, sind nicht erlaubt; bitte benutzen Sie Papiertüten.
+Gelbe Tonne: Hier werfen Sie Verpackungen aus Plastik, Metall und Getränkekartons ein. Die Verpackungen müssen nicht gespült werden, sollten aber leer sein.
+Papier: Kartons bitte flach zusammenfalten. Verschmutztes Papier, zum Beispiel Pizzakartons mit Essensresten, gehört in den Restmüll.
+Sperrmüll: Zweimal im Jahr holen wir kostenlos bis zu drei Kubikmeter Sperrmüll ab. Termine vereinbaren Sie online oder telefonisch. Elektrogeräte werden gesondert abgeholt.
+Sondermüll: Farben, Batterien und Medikamente geben Sie bitte am Schadstoffmobil ab, das jeden ersten Mittwoch im Monat auf dem Marktplatz steht.
+""","Sie sind neu in Deutschland und möchten Ihren Müll richtig trennen.",
+ [("Worin sammeln Sie Ihre Küchenabfälle für die braune Tonne?",["In Papiertüten.","In kompostierbaren Plastiktüten.","In gelben Säcken."],"Bolsas de papel."),
+  ("Was müssen Sie mit einem leeren Joghurtbecher machen?",["Sie können ihn ungespült in die gelbe Tonne werfen.","Sie müssen ihn zuerst spülen.","Er gehört in den Restmüll."],"No hace falta lavarlo."),
+  ("Wohin kommt ein fettiger Pizzakarton?",["In den Restmüll.","Ins Altpapier.","In die Biotonne."],"Papel sucio: resto."),
+  ("Sie haben alte Batterien. Was tun Sie?",["Sie bringen sie zum Marktplatz.","Sie geben sie mit dem Sperrmüll ab.","Sie werfen sie in die gelbe Tonne."],"Punto móvil de residuos peligrosos.")]),
 ]

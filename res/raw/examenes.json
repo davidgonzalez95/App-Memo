@@ -223911,6 +223911,1186 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 1",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie sind neu in der Stadt und möchten die Stadtbibliothek benutzen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Benutzungsordnung der Stadtbibliothek\n\n1. Ausleihe: Mit einem gültigen Leseausweis können Sie bis zu 20 Medien gleichzeitig ausleihen. Der Ausweis kostet für Erwachsene 15 Euro im Jahr; Kinder und Jugendliche bis 18 Jahre zahlen nichts.\n2. Leihfrist: Bücher können Sie vier Wochen behalten, DVDs und Spiele eine Woche. Eine Verlängerung ist zweimal möglich, online oder an der Theke, wenn kein anderer Leser das Medium vorbestellt hat.\n3. Gebühren: Bei verspäteter Rückgabe zahlen Sie pro Medium und Öffnungstag 0,20 Euro. Ab einer offenen Summe von 10 Euro ist keine weitere Ausleihe möglich.\n4. Verlust und Beschädigung: Verlorene oder beschädigte Medien müssen Sie ersetzen. Bitte versuchen Sie nicht, Schäden selbst zu reparieren, sondern melden Sie diese an der Theke.\n5. Arbeitsplätze: Die Computerarbeitsplätze im ersten Stock können Sie für zwei Stunden pro Tag reservieren. Essen ist in den Räumen nicht erlaubt; Getränke in verschlossenen Flaschen sind erlaubt.",
+     "items": [
+      {
+       "p": "Wer bekommt den Leseausweis kostenlos?",
+       "o": [
+        "Leser unter 18 Jahren.",
+        "Leser, die mehr als 20 Medien ausleihen.",
+        "Alle neuen Leser im ersten Jahr."
+       ],
+       "c": 0,
+       "exp": "Niños y jóvenes hasta 18 no pagan."
+      },
+      {
+       "p": "Eine DVD …",
+       "o": [
+        "können Sie nicht verlängern.",
+        "dürfen Sie sieben Tage behalten.",
+        "müssen Sie vorbestellen."
+       ],
+       "c": 1,
+       "exp": "DVDs: una semana."
+      },
+      {
+       "p": "Was passiert, wenn Sie 12 Euro Gebühren nicht bezahlt haben?",
+       "o": [
+        "Sie können nichts mehr ausleihen.",
+        "Sie dürfen nur noch Bücher ausleihen.",
+        "Ihr Ausweis wird gesperrt und kostet neu 15 Euro."
+       ],
+       "c": 0,
+       "exp": "A partir de 10 € no se presta más."
+      },
+      {
+       "p": "Ein Buch ist beim Lesen kaputtgegangen. Was sollen Sie tun?",
+       "o": [
+        "Es an der Theke melden.",
+        "Ein neues Buch kaufen und abgeben.",
+        "Es selbst kleben."
+       ],
+       "c": 0,
+       "exp": "No repararlo; avisar en el mostrador."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 2",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie ziehen in eine Wohnung im Lindenhof ein und lesen die Hausordnung. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hausordnung – Wohnanlage Lindenhof\n\nRuhezeiten: Von 22 bis 7 Uhr sowie an Sonn- und Feiertagen ganztägig ist auf die Nachtruhe bzw. Sonntagsruhe Rücksicht zu nehmen. Laute Arbeiten wie Bohren sind nur werktags von 8 bis 12 und von 14 bis 19 Uhr erlaubt.\nTreppenhaus: Das Treppenhaus wird wöchentlich abwechselnd von den Mietern gereinigt; der Plan hängt im Eingang. Fahrräder und Kinderwagen dürfen dort nicht abgestellt werden – nutzen Sie bitte den Fahrradkeller.\nMüll: Glas wird in die Container an der Straße gebracht, nicht in die Hoftonnen. Sperrmüll muss bei der Stadt angemeldet werden.\nGrillen: Auf den Balkonen ist nur das Grillen mit Elektrogrills erlaubt. Für Holzkohle steht der Grillplatz im Hof zur Verfügung; bitte tragen Sie sich vorher in die Liste beim Hausmeister ein.\nHaustiere: Kleintiere sind erlaubt. Für Hunde und Katzen ist die schriftliche Zustimmung der Hausverwaltung nötig.",
+     "items": [
+      {
+       "p": "Wann dürfen Sie in Ihrer Wohnung bohren?",
+       "o": [
+        "Am Sonntag um 10 Uhr.",
+        "Am Samstag um 13 Uhr.",
+        "Am Mittwoch um 15 Uhr."
+       ],
+       "c": 2,
+       "exp": "Días laborables 8–12 y 14–19 (13 h es pausa)."
+      },
+      {
+       "p": "Wo stellen Sie Ihr Fahrrad ab?",
+       "o": [
+        "Im Hof neben den Tonnen.",
+        "Im Keller.",
+        "Im Treppenhaus."
+       ],
+       "c": 1,
+       "exp": "Sótano de bicicletas."
+      },
+      {
+       "p": "Sie möchten mit Holzkohle grillen. Was müssen Sie tun?",
+       "o": [
+        "Einen Elektrogrill kaufen.",
+        "Die Hausverwaltung schriftlich fragen.",
+        "Sich beim Hausmeister eintragen."
+       ],
+       "c": 2,
+       "exp": "Lista del conserje."
+      },
+      {
+       "p": "Sie möchten eine Katze haben. Was gilt?",
+       "o": [
+        "Sie brauchen eine schriftliche Erlaubnis.",
+        "Katzen sind verboten.",
+        "Das ist ohne Weiteres erlaubt."
+       ],
+       "c": 0,
+       "exp": "Permiso por escrito."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 3",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten an der Volkshochschule einen Spanischkurs besuchen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Teilnahmebedingungen – Sprachkurse der Volkshochschule\n\nAnmeldung: Die Anmeldung ist online, telefonisch oder persönlich möglich und verbindlich. Sie erhalten keine Anmeldebestätigung; Sie werden nur benachrichtigt, wenn ein Kurs ausfällt oder voll ist.\nBezahlung: Die Kursgebühr wird zwei Wochen vor Kursbeginn von Ihrem Konto abgebucht. Barzahlung ist nicht möglich. Studierende, Rentner und Arbeitssuchende erhalten gegen Nachweis 25 % Ermäßigung.\nRücktritt: Bis zehn Tage vor Kursbeginn können Sie kostenlos zurücktreten. Danach wird die volle Gebühr fällig, außer Sie nennen eine Ersatzperson.\nEinstufung: Wenn Sie nicht wissen, welcher Kurs für Sie richtig ist, kommen Sie zur kostenlosen Beratung jeden Dienstag von 16 bis 18 Uhr.\nZertifikat: Eine Teilnahmebescheinigung erhalten Sie, wenn Sie mindestens 80 % der Termine besucht haben.",
+     "items": [
+      {
+       "p": "Sie haben sich angemeldet und keine Nachricht bekommen. Das bedeutet:",
+       "o": [
+        "Sie haben einen Platz im Kurs.",
+        "Sie müssen noch einmal anrufen.",
+        "Die Anmeldung hat nicht funktioniert."
+       ],
+       "c": 0,
+       "exp": "Solo avisan si se cancela o está lleno."
+      },
+      {
+       "p": "Wie bezahlen Sie den Kurs?",
+       "o": [
+        "Per Überweisung nach Kursende.",
+        "Das Geld wird von Ihrem Konto genommen.",
+        "Bar am ersten Kurstag."
+       ],
+       "c": 1,
+       "exp": "Domiciliación."
+      },
+      {
+       "p": "Fünf Tage vor Kursbeginn können Sie nicht teilnehmen. Was können Sie tun, um nicht zu zahlen?",
+       "o": [
+        "Kostenlos absagen.",
+        "Eine Ermäßigung beantragen.",
+        "Eine andere Person schicken."
+       ],
+       "c": 2,
+       "exp": "Persona sustituta."
+      },
+      {
+       "p": "Wann bekommen Sie eine Bescheinigung?",
+       "o": [
+        "Nach der Beratung am Dienstag.",
+        "Nach einem Test am Kursende.",
+        "Wenn Sie fast immer da waren."
+       ],
+       "c": 2,
+       "exp": "Mínimo 80 % de asistencia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 4",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie gehen zum ersten Mal mit Ihrer Familie in ein Hallenbad. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln für die Benutzung des Hallenbads\n\nEintritt: Kinder unter 7 Jahren dürfen das Bad nur in Begleitung einer Person ab 16 Jahren besuchen. Die Eintrittskarte gilt für drei Stunden; bei Überschreitung wird am Ausgang nachgezahlt.\nHygiene: Vor dem Baden ist gründliches Duschen ohne Badekleidung Pflicht. Straßenschuhe sind im Barfußbereich nicht erlaubt.\nSprunganlage: Das Springen vom Drei-Meter-Brett ist nur möglich, wenn die Bademeister die Anlage geöffnet haben. Es darf immer nur eine Person auf dem Brett sein.\nBahnen: Die Bahnen 1 und 2 sind für Sportschwimmer reserviert. Hier wird im Kreis geschwommen, immer rechts.\nWertsachen: Für Wertsachen stehen kostenlose Schließfächer im Eingangsbereich bereit. Das Bad haftet nicht für Gegenstände in den Umkleiden.\nFotografieren und Filmen ist im gesamten Bad verboten.",
+     "items": [
+      {
+       "p": "Ihr Sohn ist 6. Wer muss mitkommen?",
+       "o": [
+        "Eine Person, die mindestens 16 ist.",
+        "Ein Elternteil.",
+        "Eine Person über 18."
+       ],
+       "c": 0,
+       "exp": "Acompañante desde 16 años."
+      },
+      {
+       "p": "Sie bleiben vier Stunden im Bad. Was passiert?",
+       "o": [
+        "Sie bezahlen beim Verlassen mehr.",
+        "Nichts, die Karte gilt den ganzen Tag.",
+        "Sie müssen eine neue Karte kaufen, bevor die Zeit vorbei ist."
+       ],
+       "c": 0,
+       "exp": "Se paga la diferencia a la salida."
+      },
+      {
+       "p": "Wo schwimmen Sie, wenn Sie gemütlich baden möchten?",
+       "o": [
+        "Nicht auf Bahn 1 oder 2.",
+        "Nur auf Bahn 1.",
+        "Auf allen Bahnen, aber rechts."
+       ],
+       "c": 0,
+       "exp": "1 y 2 reservadas a nadadores deportivos."
+      },
+      {
+       "p": "Wo lassen Sie Ihr Handy am besten?",
+       "o": [
+        "Beim Bademeister.",
+        "In der Umkleide.",
+        "In einem Fach am Eingang."
+       ],
+       "c": 2,
+       "exp": "Taquillas gratuitas en la entrada."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 5",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie überlegen, Mitglied in einem Fitnessstudio zu werden. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Mitgliedsbedingungen – Fitnessstudio\n\nVertrag: Die Mitgliedschaft läuft mindestens zwölf Monate und verlängert sich danach automatisch um jeweils einen Monat. Sie kann mit einer Frist von einem Monat gekündigt werden; die Kündigung muss schriftlich erfolgen.\nPause: Bei Krankheit oder Schwangerschaft kann die Mitgliedschaft gegen ärztliches Attest unterbrochen werden. Die Pause wird an das Vertragsende angehängt.\nKurse: Alle Gruppenkurse sind im Beitrag enthalten. Für Kurse mit begrenzter Teilnehmerzahl (z. B. Spinning) ist eine Anmeldung über die App nötig. Wer dreimal ohne Absage nicht erscheint, kann zwei Wochen lang keine Kurse buchen.\nTraining: Bitte benutzen Sie an allen Geräten ein Handtuch. Nach dem Training sind die Geräte zu reinigen.\nProbetraining: Ein Probetraining ist einmal kostenlos möglich, nur nach Terminvereinbarung.",
+     "items": [
+      {
+       "p": "Wie lange müssen Sie am Anfang mindestens Mitglied bleiben?",
+       "o": [
+        "Ein Jahr.",
+        "Bis Sie schriftlich kündigen.",
+        "Einen Monat."
+       ],
+       "c": 0,
+       "exp": "Mínimo doce meses."
+      },
+      {
+       "p": "Sie haben sich das Bein gebrochen. Was können Sie tun?",
+       "o": [
+        "Sofort ohne Frist kündigen.",
+        "Mit einer Bescheinigung vom Arzt eine Pause machen.",
+        "Die Kurse kostenlos verschieben."
+       ],
+       "c": 1,
+       "exp": "Pausa con certificado médico."
+      },
+      {
+       "p": "Für einen Spinningkurs …",
+       "o": [
+        "müssen Sie extra bezahlen.",
+        "brauchen Sie ein Probetraining.",
+        "müssen Sie sich vorher anmelden."
+       ],
+       "c": 2,
+       "exp": "Inscripción por la app."
+      },
+      {
+       "p": "Was passiert, wenn Sie mehrmals angemeldet sind und nicht kommen?",
+       "o": [
+        "Sie müssen eine Gebühr bezahlen.",
+        "Ihr Vertrag wird gekündigt.",
+        "Sie dürfen eine Zeit lang keine Kurse reservieren."
+       ],
+       "c": 2,
+       "exp": "Dos semanas sin reservar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 6",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten im Urlaub ein Fahrrad leihen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Allgemeine Geschäftsbedingungen – Fahrradverleih am Bahnhof\n\nAusleihe: Für die Ausleihe benötigen Sie einen gültigen Personalausweis oder Reisepass. Kinder unter 14 Jahren können Räder nur zusammen mit einem Erwachsenen ausleihen.\nPreise: Ein Rad kostet 12 Euro pro Tag, ein E-Bike 25 Euro. Ab drei Tagen gibt es 10 % Rabatt. Helme verleihen wir kostenlos.\nKaution: Bei der Ausleihe ist eine Kaution von 50 Euro zu hinterlegen, für E-Bikes 150 Euro. Sie erhalten die Kaution bei der Rückgabe zurück, wenn das Rad unbeschädigt ist.\nRückgabe: Die Räder sind bis 19 Uhr zurückzugeben. Eine Rückgabe außerhalb der Öffnungszeiten ist nicht möglich; in diesem Fall wird ein weiterer Tag berechnet.\nPannen: Bei einer Panne rufen Sie bitte unsere Servicenummer an. Reparaturen, die Sie selbst in einer Werkstatt durchführen lassen, werden nicht erstattet.",
+     "items": [
+      {
+       "p": "Was müssen Sie zur Ausleihe mitbringen?",
+       "o": [
+        "Einen Ausweis.",
+        "Eine Kreditkarte.",
+        "Einen Helm."
+       ],
+       "c": 0,
+       "exp": "DNI o pasaporte."
+      },
+      {
+       "p": "Wann bekommen Sie einen günstigeren Preis?",
+       "o": [
+        "Wenn Sie das Rad mehrere Tage leihen.",
+        "Wenn Sie keinen Helm brauchen.",
+        "Wenn Sie ein E-Bike nehmen."
+       ],
+       "c": 0,
+       "exp": "10 % desde tres días."
+      },
+      {
+       "p": "Sie bringen das Rad um 20 Uhr zurück. Was passiert?",
+       "o": [
+        "Sie verlieren die Kaution.",
+        "Sie werfen den Schlüssel in den Briefkasten.",
+        "Sie bezahlen einen Tag mehr."
+       ],
+       "c": 2,
+       "exp": "Se cobra otro día."
+      },
+      {
+       "p": "Ihr Reifen ist kaputt. Was sollen Sie tun?",
+       "o": [
+        "Beim Verleih anrufen.",
+        "Das Rad sofort zurückbringen.",
+        "Ihn in einer Werkstatt reparieren lassen."
+       ],
+       "c": 0,
+       "exp": "Llamar al servicio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 7",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie sind neu bei einer Hausarztpraxis. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hinweise für Patientinnen und Patienten – Praxis Dr. Ahrens\n\nTermine: Bitte vereinbaren Sie Termine telefonisch oder online. Ohne Termin behandeln wir nur akute Notfälle; dann müssen Sie mit längeren Wartezeiten rechnen.\nAbsagen: Können Sie einen Termin nicht wahrnehmen, sagen Sie bitte spätestens 24 Stunden vorher ab. Bei wiederholtem Nichterscheinen behalten wir uns vor, keine weiteren Termine zu vergeben.\nRezepte: Wiederholungsrezepte für Dauermedikamente können Sie telefonisch bestellen und am nächsten Werktag ab 14 Uhr abholen.\nVersichertenkarte: Bitte bringen Sie bei jedem ersten Besuch im Quartal Ihre Versichertenkarte mit.\nTelefonzeiten: Montag bis Freitag 8 bis 11 Uhr. Außerhalb dieser Zeiten ist die Praxis telefonisch nicht erreichbar; nachts und am Wochenende wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter 116 117.",
+     "items": [
+      {
+       "p": "Sie haben seit gestern Fieber und keinen Termin. Was gilt?",
+       "o": [
+        "Sie werden behandelt, müssen aber vielleicht lange warten.",
+        "Sie müssen zuerst online einen Termin machen.",
+        "Die Praxis behandelt Sie nicht."
+       ],
+       "c": 0,
+       "exp": "Urgencias sin cita, con espera."
+      },
+      {
+       "p": "Sie brauchen Ihre Blutdrucktabletten wieder. Was tun Sie?",
+       "o": [
+        "Sofort in die Praxis gehen.",
+        "Anrufen und das Rezept am nächsten Tag holen.",
+        "Einen Termin vereinbaren."
+       ],
+       "c": 1,
+       "exp": "Receta por teléfono."
+      },
+      {
+       "p": "Wann müssen Sie Ihre Karte zeigen?",
+       "o": [
+        "Beim ersten Besuch in einem Quartal.",
+        "Bei jedem Besuch.",
+        "Nur beim allerersten Besuch."
+       ],
+       "c": 0,
+       "exp": "Primera visita del trimestre."
+      },
+      {
+       "p": "Sie fühlen sich am Samstagabend sehr krank. Was tun Sie?",
+       "o": [
+        "Die Praxis anrufen.",
+        "Bis Montag um 8 Uhr warten.",
+        "Die 116 117 anrufen."
+       ],
+       "c": 2,
+       "exp": "Servicio de guardia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 8",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten beim Stadtlauf mitlaufen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln für die Teilnahme am Stadtlauf\n\nAnmeldung: Die Anmeldung erfolgt ausschließlich online bis zum 30. April. Nachmeldungen am Lauftag sind nur für den 5-km-Lauf möglich und kosten 5 Euro mehr.\nStartnummer: Die Startnummern werden am Vortag zwischen 14 und 19 Uhr im Rathaus ausgegeben. Bringen Sie dafür die Anmeldebestätigung und einen Ausweis mit. Die Startnummer muss gut sichtbar vorne getragen werden.\nAltersgrenzen: Für den 10-km-Lauf müssen Teilnehmer mindestens 14 Jahre alt sein. Jugendliche unter 18 brauchen eine Einverständniserklärung der Eltern.\nKleiderbeutel: Taschen können am Start abgegeben werden und stehen im Ziel zur Abholung bereit.\nAbbruch: Läufer, die nach zwei Stunden das Ziel noch nicht erreicht haben, werden von der Strecke genommen.",
+     "items": [
+      {
+       "p": "Sie entscheiden sich erst am Lauftag. Was ist möglich?",
+       "o": [
+        "Ohne Startnummer mitlaufen.",
+        "Die kurze Strecke laufen und mehr bezahlen.",
+        "Online noch für 10 km anmelden."
+       ],
+       "c": 1,
+       "exp": "Solo 5 km y 5 € más."
+      },
+      {
+       "p": "Wann holen Sie die Startnummer ab?",
+       "o": [
+        "Am 30. April.",
+        "Am Tag vor dem Lauf.",
+        "Am Start."
+       ],
+       "c": 1,
+       "exp": "La víspera."
+      },
+      {
+       "p": "Ihre Tochter ist 15 und möchte 10 km laufen. Was braucht sie?",
+       "o": [
+        "Nichts, sie ist alt genug.",
+        "Eine Begleitung durch einen Erwachsenen.",
+        "Eine Erlaubnis der Eltern."
+       ],
+       "c": 2,
+       "exp": "Menores de 18: autorización."
+      },
+      {
+       "p": "Was passiert mit Ihrer Tasche?",
+       "o": [
+        "Sie bleibt im Rathaus.",
+        "Sie bekommen sie am Ende der Strecke zurück.",
+        "Sie müssen sie zum Start zurückholen."
+       ],
+       "c": 1,
+       "exp": "Se recoge en la meta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 9",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten in Ihrer Stadt Carsharing nutzen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Nutzungsbedingungen – Carsharing\n\nRegistrierung: Für die Nutzung benötigen Sie einen Führerschein, den Sie seit mindestens einem Jahr besitzen. Die Registrierung ist kostenlos; der Führerschein wird einmalig in einer Station geprüft.\nBuchung: Fahrzeuge können bis zu 30 Tage im Voraus gebucht werden. Eine Stornierung ist bis eine Stunde vor Fahrtbeginn kostenlos.\nTanken: Ist der Tank weniger als ein Viertel voll, tanken Sie bitte mit der Tankkarte im Handschuhfach. Dafür erhalten Sie eine Gutschrift von 15 Freiminuten.\nRückgabe: Das Fahrzeug ist am gleichen Standort zurückzugeben, an dem die Fahrt begonnen hat. Bei verspäteter Rückgabe werden 10 Euro pro angefangene halbe Stunde berechnet.\nSauberkeit: Rauchen und der Transport von Tieren ohne Transportbox sind nicht gestattet.",
+     "items": [
+      {
+       "p": "Was müssen Sie für die Anmeldung tun?",
+       "o": [
+        "Eine Probefahrt machen.",
+        "Eine Gebühr bezahlen.",
+        "Einmal mit dem Führerschein zu einer Station gehen."
+       ],
+       "c": 2,
+       "exp": "Se revisa el carné una vez."
+      },
+      {
+       "p": "Sie brauchen das Auto doch nicht. Wann können Sie ohne Kosten absagen?",
+       "o": [
+        "Bis eine Stunde vor der Fahrt.",
+        "Bis 30 Tage vorher.",
+        "Gar nicht."
+       ],
+       "c": 0,
+       "exp": "Hasta una hora antes."
+      },
+      {
+       "p": "Wenn Sie tanken, …",
+       "o": [
+        "müssen Sie das Benzin selbst bezahlen.",
+        "bekommen Sie Zeit geschenkt.",
+        "müssen Sie den Tank ganz füllen."
+       ],
+       "c": 1,
+       "exp": "15 minutos gratis."
+      },
+      {
+       "p": "Wo stellen Sie das Auto nach der Fahrt ab?",
+       "o": [
+        "Vor Ihrer Wohnung.",
+        "An jeder Station in der Stadt.",
+        "Dort, wo Sie es geholt haben."
+       ],
+       "c": 2,
+       "exp": "Mismo lugar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 10",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie haben einen Kleingarten gepachtet. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln im Kleingartenverein Sonnenblick\n\nNutzung: Mindestens ein Drittel der Gartenfläche muss für den Anbau von Obst und Gemüse genutzt werden. Das Übernachten im Gartenhaus ist nur an Wochenenden erlaubt.\nGemeinschaftsarbeit: Jedes Mitglied leistet pro Jahr sechs Stunden Gemeinschaftsarbeit, zum Beispiel beim Pflegen der Wege. Wer diese Stunden nicht leistet, zahlt 15 Euro pro fehlende Stunde.\nRuhe: Rasenmähen ist werktags von 9 bis 13 und von 15 bis 19 Uhr erlaubt, samstags bis 17 Uhr, sonntags nicht.\nWasser: Das Wasser wird im November abgestellt und im April wieder angestellt. Den Verbrauch lesen Sie bitte selbst ab und tragen ihn bis 15. Oktober in die Liste am Vereinshaus ein.\nGäste: Gäste sind willkommen. Für Feiern mit mehr als 20 Personen ist das Vereinshaus zu mieten.",
+     "items": [
+      {
+       "p": "Was müssen Sie in Ihrem Garten anbauen?",
+       "o": [
+        "Auf einem Teil Obst und Gemüse.",
+        "Nur Blumen und Rasen.",
+        "Auf der ganzen Fläche Gemüse."
+       ],
+       "c": 0,
+       "exp": "Al menos un tercio."
+      },
+      {
+       "p": "Sie haben im letzten Jahr nur vier Stunden mitgearbeitet. Was passiert?",
+       "o": [
+        "Sie müssen die Stunden nachholen.",
+        "Sie verlieren den Garten.",
+        "Sie bezahlen 30 Euro."
+       ],
+       "c": 2,
+       "exp": "2 horas × 15 €."
+      },
+      {
+       "p": "Wann dürfen Sie den Rasen mähen?",
+       "o": [
+        "Am Montag um 14 Uhr.",
+        "Am Samstag um 16 Uhr.",
+        "Am Sonntag um 10 Uhr."
+       ],
+       "c": 1,
+       "exp": "Sábado hasta las 17."
+      },
+      {
+       "p": "Sie möchten Ihren Geburtstag mit 30 Gästen feiern. Was tun Sie?",
+       "o": [
+        "Den Vorstand um Erlaubnis bitten.",
+        "Im Garten feiern.",
+        "Das Vereinshaus mieten."
+       ],
+       "c": 2,
+       "exp": "Más de 20 personas: alquilar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 11",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie machen mit Freunden eine Reise und übernachten in einer Jugendherberge. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hinweise für Gäste – Jugendherberge am See\n\nAnreise: Die Zimmer sind ab 15 Uhr bezugsfertig. Gepäck können Sie schon ab 9 Uhr im Gepäckraum abstellen. Bei Anreise nach 22 Uhr informieren Sie uns bitte vorher, da die Rezeption dann nicht mehr besetzt ist.\nAbreise: Am Abreisetag müssen die Zimmer bis 10 Uhr geräumt sein. Bitte ziehen Sie die Bettwäsche ab und bringen Sie sie zur Rezeption.\nMahlzeiten: Das Frühstück ist im Preis enthalten (7 bis 9 Uhr). Lunchpakete für Ausflüge bestellen Sie bitte bis 18 Uhr am Vortag.\nRuhe: Ab 22 Uhr gilt Nachtruhe im ganzen Haus. Der Aufenthaltsraum ist bis Mitternacht geöffnet.\nMitgliedschaft: Übernachten können nur Mitglieder des Jugendherbergswerks. Eine Mitgliedschaft können Sie direkt bei der Ankunft erwerben.",
+     "items": [
+      {
+       "p": "Sie kommen um 11 Uhr an. Was können Sie machen?",
+       "o": [
+        "In Ihr Zimmer gehen.",
+        "Ihre Taschen abgeben.",
+        "Nichts, die Herberge ist geschlossen."
+       ],
+       "c": 1,
+       "exp": "Equipaje desde las 9."
+      },
+      {
+       "p": "Ihr Zug kommt erst um 23 Uhr an. Was sollen Sie tun?",
+       "o": [
+        "In einem Hotel schlafen.",
+        "Vorher Bescheid sagen.",
+        "An der Rezeption klingeln."
+       ],
+       "c": 1,
+       "exp": "Avisar antes."
+      },
+      {
+       "p": "Sie möchten morgen ein Lunchpaket mitnehmen. Wann bestellen Sie es?",
+       "o": [
+        "Morgen beim Frühstück.",
+        "Bei der Ankunft.",
+        "Heute bis zum frühen Abend."
+       ],
+       "c": 2,
+       "exp": "Hasta las 18 h del día anterior."
+      },
+      {
+       "p": "Sie sind kein Mitglied. Was gilt?",
+       "o": [
+        "Sie dürfen nicht übernachten.",
+        "Sie können bei der Ankunft Mitglied werden.",
+        "Sie zahlen einen höheren Preis."
+       ],
+       "c": 1,
+       "exp": "Se hace socio al llegar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 12",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie bestellen Möbel im Internet. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Bedingungen für den Online-Einkauf – Möbelhaus\n\nLieferung: Kleine Artikel werden mit der Post geliefert, kostenlos ab einem Bestellwert von 50 Euro. Große Möbel liefert unsere Spedition für 49 Euro bis in die Wohnung. Den Liefertermin vereinbart die Spedition telefonisch mit Ihnen.\nAufbau: Auf Wunsch bauen wir Ihre Möbel gegen eine Gebühr von 10 % des Warenwerts auf, mindestens aber für 30 Euro.\nRückgabe: Sie können Artikel innerhalb von 30 Tagen ohne Angabe von Gründen zurückgeben, wenn sie unbenutzt und nicht aufgebaut sind. Die Rücksendung kleiner Artikel ist kostenlos; große Möbel holen wir für 49 Euro ab.\nMängel: Beschädigungen müssen Sie innerhalb von drei Tagen nach der Lieferung melden, am besten mit Fotos.",
+     "items": [
+      {
+       "p": "Sie bestellen Kissen für 35 Euro. Was zahlen Sie für die Lieferung?",
+       "o": [
+        "Versandkosten, weil Sie unter 50 Euro bleiben.",
+        "Nichts.",
+        "49 Euro."
+       ],
+       "c": 0,
+       "exp": "Gratis solo desde 50 €."
+      },
+      {
+       "p": "Ein Regal kostet 200 Euro. Was kostet der Aufbau?",
+       "o": [
+        "Nichts.",
+        "30 Euro.",
+        "20 Euro."
+       ],
+       "c": 1,
+       "exp": "10 % son 20 €, pero el mínimo es 30 €."
+      },
+      {
+       "p": "Sie haben einen Schrank aufgebaut und er gefällt Ihnen nicht. Was gilt?",
+       "o": [
+        "Sie können ihn innerhalb von 30 Tagen zurückgeben.",
+        "Die Rückgabe kostet 49 Euro.",
+        "Sie können ihn nicht mehr zurückgeben."
+       ],
+       "c": 2,
+       "exp": "Montado ya no se devuelve."
+      },
+      {
+       "p": "Der Tisch ist bei der Lieferung zerkratzt. Was tun Sie?",
+       "o": [
+        "Es schnell mit Fotos melden.",
+        "Die Spedition anrufen.",
+        "Ihn innerhalb von 30 Tagen zurückschicken."
+       ],
+       "c": 0,
+       "exp": "Avisar en tres días con fotos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 13",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie ziehen in ein Studentenwohnheim. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln für Studierende im Wohnheim\n\nMietzahlung: Die Miete ist bis zum dritten Werktag des Monats zu überweisen. Strom, Wasser und Internet sind in der Miete enthalten.\nKüche: Jede Etage teilt sich eine Küche. Die Bewohner reinigen sie abwechselnd nach einem Plan. Lebensmittel im Kühlschrank müssen mit dem Namen beschriftet sein; unbeschriftete Lebensmittel werden freitags entsorgt.\nBesuch: Gäste dürfen höchstens drei Nächte hintereinander übernachten. Längere Besuche sind beim Hausmeister anzumelden.\nUntervermietung: Wer ein Auslandssemester macht, darf sein Zimmer untervermieten, aber nur an andere Studierende und nur mit Zustimmung der Verwaltung.\nKündigung: Die Kündigung ist zum Ende eines Semesters möglich, mit einer Frist von drei Monaten.",
+     "items": [
+      {
+       "p": "Was müssen Sie neben der Miete extra bezahlen?",
+       "o": [
+        "Das Internet.",
+        "Nichts, alles ist inklusive.",
+        "Den Strom."
+       ],
+       "c": 1,
+       "exp": "Todo incluido."
+      },
+      {
+       "p": "Was passiert mit Ihrem Joghurt ohne Namen?",
+       "o": [
+        "Der Hausmeister schreibt Ihnen.",
+        "Er wird am Freitag weggeworfen.",
+        "Jeder darf ihn essen."
+       ],
+       "c": 1,
+       "exp": "Se tira el viernes."
+      },
+      {
+       "p": "Ihre Schwester besucht Sie eine Woche. Was müssen Sie tun?",
+       "o": [
+        "Nichts.",
+        "Den Besuch beim Hausmeister melden.",
+        "Eine Gebühr bezahlen."
+       ],
+       "c": 1,
+       "exp": "Más de tres noches: avisar."
+      },
+      {
+       "p": "Sie gehen für ein Semester nach Spanien. Was ist erlaubt?",
+       "o": [
+        "Das Zimmer an einen Studenten zu vermieten, wenn die Verwaltung zustimmt.",
+        "Das Zimmer sofort zu kündigen.",
+        "Das Zimmer an Freunde zu geben."
+       ],
+       "c": 0,
+       "exp": "Subalquiler a estudiantes con permiso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 14",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Ihr Sohn soll in den Sommerferien am Ferienprogramm der Stadt teilnehmen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Bedingungen für die Kinderbetreuung im Ferienprogramm\n\nAnmeldung: Das Ferienprogramm richtet sich an Kinder von 6 bis 12 Jahren. Die Anmeldung ist wochenweise möglich und muss bis spätestens zwei Wochen vor Beginn erfolgen.\nBetreuungszeiten: Die Kinder werden von 8 bis 16 Uhr betreut. Eine Frühbetreuung ab 7 Uhr kann gegen einen Aufpreis von 10 Euro pro Woche gebucht werden.\nVerpflegung: Mittagessen ist im Preis enthalten. Bitte geben Sie Allergien bei der Anmeldung an. Ein Frühstück und Getränke geben Sie Ihrem Kind bitte mit.\nAbholung: Kinder dürfen nur von den Eltern oder von Personen abgeholt werden, die auf dem Anmeldeformular genannt sind. Soll Ihr Kind allein nach Hause gehen, brauchen wir eine schriftliche Erklärung.\nKrankheit: Bei Krankheit wird der Beitrag nur mit ärztlichem Attest zurückerstattet.",
+     "items": [
+      {
+       "p": "Ihr Sohn soll schon um 7:30 Uhr kommen. Was gilt?",
+       "o": [
+        "Das ist ohne Kosten möglich.",
+        "Das ist nicht möglich.",
+        "Sie bezahlen etwas mehr."
+       ],
+       "c": 2,
+       "exp": "Desde las 7 con suplemento."
+      },
+      {
+       "p": "Was muss Ihr Sohn mitbringen?",
+       "o": [
+        "Etwas zum Frühstücken und Trinken.",
+        "Nichts.",
+        "Ein Mittagessen."
+       ],
+       "c": 0,
+       "exp": "Desayuno y bebida."
+      },
+      {
+       "p": "Die Nachbarin möchte Ihren Sohn abholen. Was gilt?",
+       "o": [
+        "Sie muss einen Ausweis zeigen.",
+        "Das ist nicht erlaubt.",
+        "Sie muss auf dem Formular stehen."
+       ],
+       "c": 2,
+       "exp": "Solo personas del formulario."
+      },
+      {
+       "p": "Ihr Sohn ist eine Woche krank. Wann bekommen Sie das Geld zurück?",
+       "o": [
+        "Immer.",
+        "Wenn Sie eine Bescheinigung vom Arzt bringen.",
+        "Nie."
+       ],
+       "c": 1,
+       "exp": "Con certificado médico."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 15",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten in einer offenen Werkstatt ein Regal bauen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Benutzungsordnung der Gemeinschaftswerkstatt\n\nZugang: Die Werkstatt steht allen Mitgliedern offen. Für die Benutzung der Maschinen ist eine Einweisung Pflicht; sie findet jeden ersten Samstag im Monat statt und kostet 20 Euro.\nÖffnungszeiten: Dienstag bis Freitag 16 bis 21 Uhr, Samstag 10 bis 18 Uhr. An Feiertagen bleibt die Werkstatt geschlossen.\nMaterial: Holz und Schrauben können Sie mitbringen oder vor Ort kaufen. Reste dürfen in der Restekiste kostenlos mitgenommen werden.\nSicherheit: An den Maschinen müssen Schutzbrille und feste Schuhe getragen werden. Kinder unter 14 Jahren dürfen nur in Begleitung eines Erwachsenen und nicht an den Maschinen arbeiten.\nAufräumen: Jeder räumt seinen Arbeitsplatz auf und fegt ihn, bevor er geht. Werkzeug wird an seinen Platz zurückgehängt.",
+     "items": [
+      {
+       "p": "Was müssen Sie tun, bevor Sie die Säge benutzen?",
+       "o": [
+        "Ein Formular unterschreiben.",
+        "An einem Termin zur Einführung teilnehmen.",
+        "Einen Mitarbeiter fragen."
+       ],
+       "c": 1,
+       "exp": "Formación obligatoria."
+      },
+      {
+       "p": "Wann können Sie in der Werkstatt arbeiten?",
+       "o": [
+        "Am Montagnachmittag.",
+        "Am Sonntagvormittag.",
+        "Am Mittwochabend."
+       ],
+       "c": 2,
+       "exp": "Martes a viernes 16–21."
+      },
+      {
+       "p": "Woher bekommen Sie das Holz?",
+       "o": [
+        "Es ist kostenlos.",
+        "Nur aus der Restekiste.",
+        "Sie können es mitbringen oder dort kaufen."
+       ],
+       "c": 2,
+       "exp": "Traerlo o comprarlo."
+      },
+      {
+       "p": "Ihr Sohn (12) möchte mitkommen. Was darf er?",
+       "o": [
+        "Mit Ihnen kommen, aber keine Maschinen benutzen.",
+        "Allein kommen.",
+        "Mit Ihnen an der Säge arbeiten."
+       ],
+       "c": 0,
+       "exp": "Sin máquinas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 16",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten einen Kochkurs machen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Teilnahmebedingungen – Kochkurse\n\nAnmeldung und Zahlung: Melden Sie sich bitte online an. Die Kursgebühr ist innerhalb einer Woche nach der Anmeldung zu bezahlen, sonst wird der Platz wieder freigegeben.\nZutaten: Alle Lebensmittel sind in der Gebühr enthalten. Getränke zum Essen werden extra berechnet. Bitte bringen Sie eine Schürze und Behälter für Reste mit.\nErnährung: Vegetarische Varianten sind bei allen Kursen möglich, wenn Sie das bei der Anmeldung angeben. Bei Allergien sprechen Sie bitte vorher mit der Kursleitung.\nAbsage durch Teilnehmer: Bis sieben Tage vorher erstatten wir die Gebühr abzüglich 10 Euro Bearbeitungsgebühr. Später ist keine Erstattung möglich; Sie können aber einen Gutschein für einen anderen Kurs erhalten, wenn Sie bis 48 Stunden vorher absagen.\nAbsage durch die Kochschule: Bei weniger als sechs Teilnehmern kann der Kurs abgesagt werden. Sie erhalten dann den vollen Betrag zurück.",
+     "items": [
+      {
+       "p": "Was passiert, wenn Sie nach der Anmeldung zehn Tage nicht bezahlen?",
+       "o": [
+        "Sie bezahlen bar im Kurs.",
+        "Sie zahlen eine Gebühr von 10 Euro.",
+        "Sie verlieren Ihren Platz."
+       ],
+       "c": 2,
+       "exp": "Se libera la plaza tras una semana."
+      },
+      {
+       "p": "Was müssen Sie im Kurs extra bezahlen?",
+       "o": [
+        "Die Schürze.",
+        "Die Lebensmittel.",
+        "Die Getränke."
+       ],
+       "c": 2,
+       "exp": "Bebidas aparte."
+      },
+      {
+       "p": "Sie sagen drei Tage vor dem Kurs ab. Was bekommen Sie?",
+       "o": [
+        "Ihr Geld minus 10 Euro.",
+        "Einen Gutschein.",
+        "Nichts."
+       ],
+       "c": 1,
+       "exp": "Entre 7 días y 48 h: vale."
+      },
+      {
+       "p": "Es haben sich nur vier Personen angemeldet. Was kann passieren?",
+       "o": [
+        "Der Kurs fällt aus und Sie bekommen alles zurück.",
+        "Der Kurs wird teurer.",
+        "Sie bekommen einen Gutschein."
+       ],
+       "c": 0,
+       "exp": "Menos de seis: se cancela con reembolso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 17",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten den Gemeinschaftsraum in Ihrem Haus für eine Feier nutzen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Regeln für die Nutzung des Gemeinschaftsraums\n\nReservierung: Der Gemeinschaftsraum im Erdgeschoss kann von allen Mietern für private Feiern reserviert werden. Die Reservierung erfolgt über die Liste beim Hausmeister, höchstens zwei Monate im Voraus.\nKosten: Die Nutzung kostet 30 Euro pro Tag. Zusätzlich ist eine Kaution von 100 Euro zu zahlen, die Sie nach der Übergabe des sauberen Raums zurückerhalten.\nAusstattung: Tische, Stühle und Geschirr für 40 Personen sind vorhanden. Eine Küche mit Kühlschrank und Herd darf benutzt werden.\nEnde: Feiern müssen um 23 Uhr beendet sein. Danach ist der Raum bis 24 Uhr aufzuräumen.\nSchlüssel: Den Schlüssel erhalten Sie am Tag der Feier ab 10 Uhr beim Hausmeister und geben ihn am nächsten Tag bis 12 Uhr zurück.",
+     "items": [
+      {
+       "p": "Wie reservieren Sie den Raum?",
+       "o": [
+        "Sie rufen die Hausverwaltung an.",
+        "Sie reservieren online.",
+        "Sie tragen sich beim Hausmeister ein."
+       ],
+       "c": 2,
+       "exp": "Lista del conserje."
+      },
+      {
+       "p": "Wann bekommen Sie die 100 Euro zurück?",
+       "o": [
+        "Nie, sie gehören zur Miete.",
+        "Sofort nach der Feier.",
+        "Wenn Sie den Raum sauber übergeben."
+       ],
+       "c": 2,
+       "exp": "Tras entregar limpio."
+      },
+      {
+       "p": "Sie erwarten 50 Gäste. Was müssen Sie beachten?",
+       "o": [
+        "Der Raum ist zu klein und darf nicht benutzt werden.",
+        "Sie müssen den Raum zwei Tage mieten.",
+        "Es gibt nicht für alle Geschirr und Stühle."
+       ],
+       "c": 2,
+       "exp": "Material para 40."
+      },
+      {
+       "p": "Bis wann dürfen Sie feiern?",
+       "o": [
+        "Bis Mitternacht.",
+        "Bis 23 Uhr.",
+        "Bis 12 Uhr am nächsten Tag."
+       ],
+       "c": 1,
+       "exp": "Fin a las 23 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 18",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie möchten auf dem Wochenmarkt selbst gemachte Marmelade verkaufen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Informationen zum Wochenmarkt für Verkäufer\n\nStandplatz: Standplätze werden für ein ganzes Jahr vergeben. Bewerbungen sind bis zum 31. Oktober für das folgende Jahr beim Ordnungsamt einzureichen. Tagesplätze werden am Markttag ab 6:30 Uhr vom Marktmeister vergeben, solange Plätze frei sind.\nGebühren: Die Gebühr beträgt 2 Euro pro Meter Verkaufsfläche und Markttag. Strom kostet 3 Euro pro Tag extra.\nAufbau und Abbau: Der Aufbau ist ab 6 Uhr möglich; um 7:30 Uhr muss er abgeschlossen sein. Fahrzeuge müssen danach den Platz verlassen. Der Abbau beginnt um 13 Uhr.\nSauberkeit: Jeder Händler nimmt seinen Müll selbst mit. Wer seinen Platz nicht sauber hinterlässt, zahlt eine Reinigungsgebühr.",
+     "items": [
+      {
+       "p": "Sie möchten nur einmal ausprobieren, ob sich der Verkauf lohnt. Was tun Sie?",
+       "o": [
+        "Am Markttag früh zum Marktmeister gehen.",
+        "Bis Oktober eine Bewerbung schicken.",
+        "Das Ordnungsamt anrufen."
+       ],
+       "c": 0,
+       "exp": "Puesto de un día."
+      },
+      {
+       "p": "Ihr Stand ist 3 Meter breit und Sie brauchen Strom. Was zahlen Sie pro Tag?",
+       "o": [
+        "6 Euro.",
+        "5 Euro.",
+        "9 Euro."
+       ],
+       "c": 2,
+       "exp": "3×2 + 3 = 9 €."
+      },
+      {
+       "p": "Wann muss Ihr Auto weg sein?",
+       "o": [
+        "Ab 6 Uhr.",
+        "Ab 7:30 Uhr.",
+        "Ab 13 Uhr."
+       ],
+       "c": 1,
+       "exp": "Montaje terminado a las 7:30."
+      },
+      {
+       "p": "Was machen Sie mit Ihrem Müll?",
+       "o": [
+        "Sie geben ihn dem Marktmeister.",
+        "Sie lassen ihn am Stand.",
+        "Sie nehmen ihn mit nach Hause."
+       ],
+       "c": 2,
+       "exp": "Cada uno se lo lleva."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 19",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie sind im Juli als Touristin in der Stadt und möchten an einer Stadtführung teilnehmen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Teilnahmebedingungen – Stadtführungen\n\nÖffentliche Führungen: Die Altstadtführung findet von April bis Oktober täglich um 11 Uhr statt, im Winter nur samstags. Treffpunkt ist der Brunnen vor dem Rathaus. Eine Anmeldung ist nicht nötig; Tickets kaufen Sie direkt bei der Stadtführerin.\nPreise: Erwachsene 9 Euro, Kinder ab 6 Jahren 4 Euro, Kinder unter 6 kostenlos. Mit der Gästekarte Ihres Hotels erhalten Sie 2 Euro Ermäßigung.\nGruppen: Für Gruppen ab 10 Personen bieten wir private Führungen in mehreren Sprachen an. Diese müssen mindestens eine Woche vorher in der Touristeninformation gebucht werden.\nWetter: Die Führungen finden bei jedem Wetter statt. Bei Unwetter kann die Führerin die Tour abbrechen; dann erhalten Sie die Hälfte des Preises zurück.\nBarrierefreiheit: Die Altstadt hat viele Treppen. Für Rollstuhlfahrer gibt es eine eigene Route, die Sie bitte vorher anmelden.",
+     "items": [
+      {
+       "p": "Wie bekommen Sie ein Ticket?",
+       "o": [
+        "Sie bekommen es im Hotel.",
+        "Sie kaufen es am Treffpunkt.",
+        "Sie buchen es eine Woche vorher."
+       ],
+       "c": 1,
+       "exp": "Directamente a la guía."
+      },
+      {
+       "p": "Sie haben eine Gästekarte. Was kostet die Führung für Sie?",
+       "o": [
+        "9 Euro.",
+        "7 Euro.",
+        "4 Euro."
+       ],
+       "c": 1,
+       "exp": "9 − 2 = 7 €."
+      },
+      {
+       "p": "Es regnet. Was passiert?",
+       "o": [
+        "Die Führung wird verschoben.",
+        "Die Führung findet trotzdem statt.",
+        "Sie bekommen die Hälfte zurück."
+       ],
+       "c": 1,
+       "exp": "Con cualquier tiempo."
+      },
+      {
+       "p": "Ihr Vater sitzt im Rollstuhl. Was sollten Sie tun?",
+       "o": [
+        "Vorher Bescheid geben.",
+        "Am Brunnen nach einem Aufzug fragen.",
+        "Eine private Führung buchen."
+       ],
+       "c": 0,
+       "exp": "Ruta propia con aviso previo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t5-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 5 · Übung 20",
+   "minutos": 10,
+   "practica": true,
+   "teil": 5,
+   "teile": [
+    {
+     "titulo": "Teil 5",
+     "consigna": "Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Sie sind neu in Deutschland und möchten Ihren Müll richtig trennen. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+     "texto": "Hinweise zur Mülltrennung – Stadtreinigung\n\nBiotonne: In die braune Tonne gehören Obst- und Gemüsereste, Kaffeefilter und Gartenabfälle. Plastiktüten, auch kompostierbare, sind nicht erlaubt; bitte benutzen Sie Papiertüten.\nGelbe Tonne: Hier werfen Sie Verpackungen aus Plastik, Metall und Getränkekartons ein. Die Verpackungen müssen nicht gespült werden, sollten aber leer sein.\nPapier: Kartons bitte flach zusammenfalten. Verschmutztes Papier, zum Beispiel Pizzakartons mit Essensresten, gehört in den Restmüll.\nSperrmüll: Zweimal im Jahr holen wir kostenlos bis zu drei Kubikmeter Sperrmüll ab. Termine vereinbaren Sie online oder telefonisch. Elektrogeräte werden gesondert abgeholt.\nSondermüll: Farben, Batterien und Medikamente geben Sie bitte am Schadstoffmobil ab, das jeden ersten Mittwoch im Monat auf dem Marktplatz steht.",
+     "items": [
+      {
+       "p": "Worin sammeln Sie Ihre Küchenabfälle für die braune Tonne?",
+       "o": [
+        "In gelben Säcken.",
+        "In Papiertüten.",
+        "In kompostierbaren Plastiktüten."
+       ],
+       "c": 1,
+       "exp": "Bolsas de papel."
+      },
+      {
+       "p": "Was müssen Sie mit einem leeren Joghurtbecher machen?",
+       "o": [
+        "Sie können ihn ungespült in die gelbe Tonne werfen.",
+        "Sie müssen ihn zuerst spülen.",
+        "Er gehört in den Restmüll."
+       ],
+       "c": 0,
+       "exp": "No hace falta lavarlo."
+      },
+      {
+       "p": "Wohin kommt ein fettiger Pizzakarton?",
+       "o": [
+        "In den Restmüll.",
+        "In die Biotonne.",
+        "Ins Altpapier."
+       ],
+       "c": 0,
+       "exp": "Papel sucio: resto."
+      },
+      {
+       "p": "Sie haben alte Batterien. Was tun Sie?",
+       "o": [
+        "Sie geben sie mit dem Sperrmüll ab.",
+        "Sie werfen sie in die gelbe Tonne.",
+        "Sie bringen sie zum Marktplatz."
+       ],
+       "c": 2,
+       "exp": "Punto móvil de residuos peligrosos."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
