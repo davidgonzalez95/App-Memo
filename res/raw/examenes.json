@@ -238503,6 +238503,2586 @@
      }
     }
    ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p1",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Ein Jahr Auszeit vom Beruf“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Kerstin\nNach zwölf Jahren als Projektleiterin war ich völlig ausgebrannt. Mein Arbeitgeber hat mir ein Sabbatjahr ermöglicht, allerdings ohne Gehalt. Ich hatte jahrelang gespart und bin mit meinem Mann durch Südamerika gereist. Rückblickend war es die beste Entscheidung meines Lebens. Seit ich zurück bin, arbeite ich nur noch dreißig Stunden pro Woche, weil ich gemerkt habe, dass mir Zeit wichtiger ist als Geld.\n\nb · Holger\nEine Auszeit klingt romantisch, aber man sollte die Folgen nicht unterschätzen. Ich habe mir vor drei Jahren ein halbes Jahr freigenommen, um ein Haus zu renovieren. Als ich zurückkam, war meine Stelle mit jemand anderem besetzt, und ich musste in eine andere Abteilung wechseln. Finanziell hat es uns auch lange belastet. Ich würde es nicht wieder tun.\n\nc · Mareike\nIch habe meine Auszeit genutzt, um mich beruflich neu zu orientieren. Zehn Jahre lang war ich Bankkauffrau, obwohl mich Zahlen nie wirklich interessiert haben. Während des Jahres habe ich Praktika in einer Gärtnerei und in einem Kindergarten gemacht. Heute mache ich eine Ausbildung zur Erzieherin. Meine Eltern finden das unvernünftig, aber ich bin endlich zufrieden.\n\nd · Jürgen\nAls Selbstständiger ist ein Sabbatjahr praktisch unmöglich. Wenn ich ein Jahr weg bin, sind meine Kunden weg. Ich mache deshalb jedes Jahr vier Wochen am Stück Urlaub, ohne Handy und ohne E-Mails. Meine Kunden wissen das und planen entsprechend. Für mich ist das eine gute Lösung, auch wenn ich manchmal neidisch auf Freunde bin, die länger reisen können.",
+     "beispiel": {
+      "p": "Wer hat während der Auszeit einen anderen Beruf kennengelernt?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hatte nach der Rückkehr eine andere Position im Betrieb?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Holger tuvo que cambiar de departamento."
+      },
+      {
+       "p": "Wer hat das Geld für die Auszeit vorher zurückgelegt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Kerstin ahorró durante años."
+      },
+      {
+       "p": "Wer erzählt, dass die Familie die Entscheidung kritisch sieht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Los padres de Mareike."
+      },
+      {
+       "p": "Wer hat in seiner Auszeit handwerklich gearbeitet?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Renovó una casa."
+      },
+      {
+       "p": "Wer meint, dass eine lange Pause in seiner Situation nicht möglich ist?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Jürgen es autónomo."
+      },
+      {
+       "p": "Wer arbeitet seit der Auszeit weniger Stunden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Treinta horas."
+      },
+      {
+       "p": "Wer ist während der Auszeit nicht allein gereist?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Con su marido."
+      },
+      {
+       "p": "Wer bereut die Auszeit?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "No lo repetiría."
+      },
+      {
+       "p": "Wer ist im Urlaub für niemanden erreichbar?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Sin móvil ni correo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p2",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Kinder und Taschengeld“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Yvonne\nUnsere Kinder bekommen kein festes Taschengeld. Wenn sie etwas brauchen, sprechen wir darüber und entscheiden gemeinsam. So vermeiden wir, dass sie ihr Geld für Unsinn ausgeben. Meine Schwester findet das zu streng, aber bisher funktioniert es gut, und die Kinder beschweren sich selten.\n\nb · Malte\nIch halte Taschengeld für unverzichtbar. Kinder lernen nur durch eigene Fehler, mit Geld umzugehen. Mein Sohn hat mit acht sein ganzes Monatsgeld am ersten Tag für Süßigkeiten ausgegeben und danach drei Wochen lang nichts mehr gehabt. Seitdem plant er viel besser. Inzwischen spart er sogar für eine Spielkonsole.\n\nc · Derya\nBei uns gibt es Taschengeld, aber die Kinder müssen dafür im Haushalt helfen: Müll rausbringen, Spülmaschine ausräumen, den Hund ausführen. Ich finde, so lernen sie, dass Geld nicht vom Himmel fällt. Eine Freundin, die Pädagogin ist, hält das allerdings für falsch. Sie meint, Hilfe in der Familie sollte selbstverständlich sein.\n\nd · Rainer\nAls Großvater beobachte ich das Thema mit einem gewissen Abstand. Meine Enkel bekommen von ihren Eltern Taschengeld, und ich lege jeden Monat einen kleinen Betrag auf ein Sparbuch für sie. Früher bekamen wir so etwas gar nicht. Wir haben in den Ferien auf Bauernhöfen gearbeitet, um uns etwas zu kaufen.",
+     "beispiel": {
+      "p": "Wer verbindet Taschengeld mit Aufgaben zu Hause?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer entscheidet zusammen mit den Kindern über Ausgaben?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Yvonne lo habla con ellos."
+      },
+      {
+       "p": "Wer erzählt von einem Fehler, aus dem ein Kind gelernt hat?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Las golosinas."
+      },
+      {
+       "p": "Wer spart Geld für die Kinder?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Rainer, libreta de ahorro."
+      },
+      {
+       "p": "Wer musste als Kind selbst Geld verdienen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Trabajaba en granjas."
+      },
+      {
+       "p": "Wessen Vorgehen wird von einer Verwandten kritisiert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Su hermana lo ve muy estricto."
+      },
+      {
+       "p": "Wessen Kind legt Geld für einen größeren Wunsch zurück?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "La consola."
+      },
+      {
+       "p": "Wer berichtet von einer Expertenmeinung, die der eigenen widerspricht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "La amiga pedagoga."
+      },
+      {
+       "p": "Wer sieht das Thema aus der Sicht einer anderen Generation?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Como abuelo."
+      },
+      {
+       "p": "Wer möchte verhindern, dass Kinder Geld verschwenden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Evitar tonterías."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p3",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Leben ohne eigenes Auto“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Bastian\nVor zwei Jahren haben wir unser Auto abgeschafft, weil es die meiste Zeit nur auf der Straße stand. Seitdem nutzen wir Carsharing und für Urlaube einen Mietwagen. Wir sparen dadurch mehrere hundert Euro im Monat. Am Anfang war es ungewohnt, jede Fahrt zu planen, aber inzwischen vermissen wir nichts.\n\nb · Gudrun\nAuf dem Land, wo ich wohne, wäre ein Leben ohne Auto eine Katastrophe. Der Bus fährt dreimal am Tag, der nächste Supermarkt ist acht Kilometer entfernt. Die Leute in der Stadt, die uns erklären, wir sollten aufs Auto verzichten, haben keine Ahnung von unserem Alltag.\n\nc · Selin\nIch habe nie einen Führerschein gemacht und vermisse auch nichts. In der Stadt komme ich mit Fahrrad und Straßenbahn überall hin. Nur wenn ich meine Eltern im Schwarzwald besuche, wird es kompliziert. Dann holt mich mein Vater am Bahnhof ab. Das ist mir manchmal unangenehm, weil er schon über siebzig ist.\n\nd · Frank\nIch habe mein Auto verkauft und mir ein Lastenrad gekauft. Damit bringe ich die Kinder in den Kindergarten und erledige den Wocheneinkauf. Die Nachbarn haben anfangs gelacht, jetzt haben schon drei Familien in unserer Straße eins. Im Winter ist es allerdings manchmal hart, wenn es regnet und kalt ist.",
+     "beispiel": {
+      "p": "Wer hat noch nie selbst ein Auto gefahren?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer leiht sich für längere Reisen ein Auto?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Coche de alquiler en vacaciones."
+      },
+      {
+       "p": "Wer fühlt sich von Menschen aus der Stadt missverstanden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "No conocen su vida."
+      },
+      {
+       "p": "Wer braucht für bestimmte Besuche Hilfe von der Familie?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Su padre la recoge."
+      },
+      {
+       "p": "Wer hat andere Menschen zum Nachmachen gebracht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Tres familias."
+      },
+      {
+       "p": "Wer nennt finanzielle Vorteile?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Ahorran cientos de euros."
+      },
+      {
+       "p": "Wer hat kaum Alternativen zum Auto?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Bus tres veces al día."
+      },
+      {
+       "p": "Wer musste sich erst an die neue Situation gewöhnen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Planificar cada viaje."
+      },
+      {
+       "p": "Wer transportiert Kinder ohne Auto?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Bicicleta de carga."
+      },
+      {
+       "p": "Wer findet das Wetter manchmal problematisch?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Invierno."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p4",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Digitale Medien im Unterricht“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Annette\nAls Lehrerin an einem Gymnasium arbeite ich seit drei Jahren mit Tablets. Die Schüler können Texte gemeinsam bearbeiten und Videos zu ihren Projekten drehen. Was mir Sorgen macht: Viele können kaum noch mit der Hand schreiben. Deshalb lasse ich Aufsätze weiterhin auf Papier schreiben.\n\nb · Moritz\nIch bin siebzehn und finde, dass meine Schule digital völlig hinterherhängt. Wir haben zwar ein Whiteboard, aber das funktioniert meistens nicht. Und die Lehrer wissen oft selbst nicht, wie man es bedient. Zu Hause lerne ich viel mit Erklärvideos im Internet, die sind oft besser als der Unterricht.\n\nc · Christine\nMein Sohn ist in der dritten Klasse und hat seit diesem Jahr ein eigenes Tablet von der Schule. Ich bin skeptisch. Er sitzt ohnehin schon zu viel vor Bildschirmen. Im Elternrat haben wir durchgesetzt, dass die Geräte in der Schule bleiben und nicht mit nach Hause genommen werden.\n\nd · Helmut\nIch habe vierzig Jahre unterrichtet, bevor ich in Rente ging. Jede Generation hatte ihre neue Technik, die angeblich alles verändern sollte: erst das Fernsehen, dann der Computer. Am Ende kommt es immer auf den Lehrer an. Ein guter Lehrer begeistert mit Kreide genauso wie mit einem Tablet.",
+     "beispiel": {
+      "p": "Wer arbeitet nicht mehr an einer Schule?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 3,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer besteht darauf, dass auch mit der Hand geschrieben wird?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Redacciones en papel."
+      },
+      {
+       "p": "Wer bemängelt die fehlenden Kenntnisse der Lehrkräfte?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "No saben manejarlo."
+      },
+      {
+       "p": "Wer hat eine Regel an der Schule mitbestimmt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Consejo de padres."
+      },
+      {
+       "p": "Wer meint, dass die Person des Lehrers entscheidend ist?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Tiza o tablet."
+      },
+      {
+       "p": "Wer lernt außerhalb der Schule mit Videos?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Vídeos explicativos."
+      },
+      {
+       "p": "Wer befürchtet, dass Kinder zu viel Zeit am Bildschirm verbringen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Ya pasa demasiado."
+      },
+      {
+       "p": "Wer erinnert daran, dass es früher ähnliche Erwartungen gab?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Televisión, ordenador."
+      },
+      {
+       "p": "Wer nutzt digitale Geräte für gemeinsame Arbeit?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Editar textos juntos."
+      },
+      {
+       "p": "Wer berichtet von technischen Problemen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "La pizarra no funciona."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p5",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Zusammenleben mit den Nachbarn“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Lena\nIn unserem Haus wohnen zwölf Parteien, und wir haben eine Chatgruppe gegründet. Dort leihen wir uns Werkzeug, informieren über Pakete oder organisieren das jährliche Hoffest. Seitdem kenne ich fast alle Nachbarn mit Namen. Nur ein älterer Herr macht nicht mit, weil er kein Smartphone hat. Ihm stecken wir die Infos in den Briefkasten.\n\nb · Ralf\nIch hatte jahrelang Streit mit meinem Nachbarn wegen seiner Hecke, die mir das Licht nahm. Wir haben sogar einen Anwalt eingeschaltet. Am Ende hat ein Schlichter vermittelt, und wir haben einen Kompromiss gefunden. Freunde werden wir nicht mehr, aber wir grüßen uns wieder.\n\nc · Pınar\nAls ich vor zwei Jahren eingezogen bin, habe ich mich bei allen Nachbarn mit selbst gebackenem Kuchen vorgestellt. Viele waren überrascht, weil das in Deutschland nicht so üblich ist. Inzwischen passen wir gegenseitig auf unsere Kinder auf, und ich habe zwei richtige Freundinnen im Haus gefunden.\n\nd · Werner\nIch lebe seit vierzig Jahren in derselben Wohnung. Früher kannte man jeden im Haus, heute ziehen ständig Leute ein und aus. Viele junge Leute grüßen nicht einmal. Ich bedaure das sehr, denn gerade als alter Mensch braucht man manchmal Hilfe, zum Beispiel beim Tragen der Einkäufe.",
+     "beispiel": {
+      "p": "Wer hat Nachbarn mit einem Geschenk kennengelernt?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer nutzt eine digitale Möglichkeit, um mit Nachbarn zu kommunizieren?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Grupo de chat."
+      },
+      {
+       "p": "Wer hatte einen ernsten Konflikt mit einem Nachbarn?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "La seta."
+      },
+      {
+       "p": "Wer bemerkt, dass sich die Hausgemeinschaft verändert hat?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Mucha gente nueva."
+      },
+      {
+       "p": "Wer hat dank der Nachbarn neue Freundschaften geschlossen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Dos amigas."
+      },
+      {
+       "p": "Wer erwähnt eine Lösung durch eine dritte Person?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Mediador."
+      },
+      {
+       "p": "Wer achtet darauf, dass niemand ausgeschlossen wird?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Buzón para el señor mayor."
+      },
+      {
+       "p": "Wer wünscht sich mehr Unterstützung im Alltag?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Ayuda con la compra."
+      },
+      {
+       "p": "Wer hat mit den Nachbarn Kinderbetreuung organisiert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Cuidan de los niños."
+      },
+      {
+       "p": "Wer hat für einen Streit professionelle Hilfe gesucht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Un abogado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p6",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Lebenslanges Lernen“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Ilse\nMit 68 habe ich angefangen, an der Universität Kunstgeschichte als Gasthörerin zu studieren. Die jungen Studenten waren anfangs etwas irritiert, aber inzwischen fragen sie mich oft nach meiner Meinung. Prüfungen muss ich keine schreiben, das genieße ich sehr.\n\nb · Tarek\nMein Arbeitgeber bezahlt jedes Jahr eine Weiterbildung. Letztes Jahr habe ich einen Kurs in Projektmanagement gemacht und wurde danach befördert. Ohne diese Kurse wäre ich in meinem Beruf längst nicht mehr auf dem neuesten Stand, denn die Technik ändert sich ständig.\n\nc · Sabrina\nIch würde gern eine Fremdsprache lernen, aber mit zwei kleinen Kindern und einem Vollzeitjob fehlt mir einfach die Zeit. Ich habe es mit einer App versucht, aber nach zwei Wochen aufgegeben. Vielleicht klappt es, wenn die Kinder größer sind.\n\nd · Volker\nIch halte nicht viel von all diesen Kursen. Das meiste habe ich im Beruf gelernt, durch Erfahrung und durch ältere Kollegen. Jetzt gebe ich mein Wissen an unsere Auszubildenden weiter. Das ist für mich die beste Form des Lernens.",
+     "beispiel": {
+      "p": "Wer lernt, ohne Prüfungen ablegen zu müssen?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat durch eine Weiterbildung beruflich Karriere gemacht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Ascenso."
+      },
+      {
+       "p": "Wer hat einen Versuch abgebrochen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "La app."
+      },
+      {
+       "p": "Wer bringt jüngeren Menschen etwas bei?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "A los aprendices."
+      },
+      {
+       "p": "Wer wird von jüngeren Menschen um Rat gefragt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Los estudiantes."
+      },
+      {
+       "p": "Wessen Weiterbildung wird von der Firma finanziert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "El empleador paga."
+      },
+      {
+       "p": "Wer verschiebt sein Vorhaben auf später?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Cuando crezcan los niños."
+      },
+      {
+       "p": "Wer schätzt das Lernen durch Praxis am meisten?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Experiencia."
+      },
+      {
+       "p": "Wer betont, dass sich sein Arbeitsfeld schnell verändert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "La técnica cambia."
+      },
+      {
+       "p": "Wer hat erst im Ruhestand mit einem Studium begonnen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "A los 68."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p7",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Vegetarisch leben“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Nico\nSeit fünf Jahren esse ich kein Fleisch mehr. Der Auslöser war ein Dokumentarfilm über Massentierhaltung. Am Anfang hatte ich Angst, dass mir etwas fehlt, aber meine Blutwerte sind besser als vorher. Meine Familie hat sich inzwischen daran gewöhnt, und an Weihnachten gibt es jetzt immer ein vegetarisches Hauptgericht.\n\nb · Brigitte\nIch koche seit dreißig Jahren in einer Kantine. Früher wollten alle Schnitzel, heute fragen die Gäste nach Gemüsecurry und Linsen. Wir haben unsere Speisekarte umgestellt: Jeden Tag gibt es nur noch ein Fleischgericht. Die Beschwerden kamen vor allem von älteren Kollegen.\n\nc · Arne\nIch esse wenig Fleisch, aber ganz verzichten möchte ich nicht. Ich kaufe es nur beim Metzger im Dorf, der die Tiere von Höfen aus der Umgebung bezieht. Das ist teurer, aber ich weiß, woher es kommt. Fleisch aus dem Supermarkt kaufe ich gar nicht mehr.\n\nd · Ji-woo\nAls ich aus Korea nach Deutschland kam, war ich überrascht, wie viele vegetarische Produkte es hier gibt. In meiner Heimat ist das noch selten. Ich koche jetzt oft koreanische Gerichte ohne Fleisch und habe sogar einen kleinen Blog darüber gestartet, der erstaunlich viele Leser hat.",
+     "beispiel": {
+      "p": "Wer verändert beruflich das Essensangebot?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer wurde durch einen Film zum Umdenken gebracht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Documental."
+      },
+      {
+       "p": "Wer achtet besonders auf die Herkunft der Lebensmittel?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Carnicero del pueblo."
+      },
+      {
+       "p": "Wer vergleicht die Situation mit einem anderen Land?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Corea."
+      },
+      {
+       "p": "Wer erzählt, dass sich die Wünsche der Kunden verändert haben?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Antes schnitzel, ahora curry."
+      },
+      {
+       "p": "Wer berichtet von gesundheitlichen Verbesserungen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Análisis de sangre."
+      },
+      {
+       "p": "Wer teilt seine Rezepte im Internet?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Blog."
+      },
+      {
+       "p": "Wer bezahlt bewusst mehr für bestimmte Produkte?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Más caro."
+      },
+      {
+       "p": "Wer erwähnt Widerstand gegen eine Änderung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Quejas de compañeros mayores."
+      },
+      {
+       "p": "Wessen Familie hat ihre Gewohnheiten angepasst?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Navidad vegetariana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p8",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Ehrenamtliche Arbeit“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Kathrin\nJeden Samstag arbeite ich in einer Kleiderkammer, wo gespendete Kleidung an Bedürftige verteilt wird. Was mich manchmal ärgert: Manche Leute spenden kaputte oder schmutzige Sachen. Das bedeutet für uns zusätzliche Arbeit, denn wir müssen alles sortieren und viel wegwerfen.\n\nb · Dennis\nIch bin seit meinem sechzehnten Lebensjahr bei der freiwilligen Feuerwehr. Viele meiner Freunde verstehen nicht, warum ich nachts aufstehe, um zu Einsätzen zu fahren, ohne Geld dafür zu bekommen. Aber das Gefühl, wirklich helfen zu können, ist unbezahlbar. Mein Arbeitgeber stellt mich für Einsätze frei.\n\nc · Ursula\nNach dem Tod meines Mannes war ich sehr einsam. Eine Freundin hat mich überredet, als Lesepatin in einer Grundschule mitzumachen. Zweimal pro Woche lese ich mit Kindern, die Schwierigkeiten haben. Die Kinder haben mir mindestens so viel gegeben wie ich ihnen.\n\nd · Marcel\nEhrenamt ist schön und gut, aber ich finde, der Staat macht es sich zu leicht. In vielen Bereichen, etwa in der Pflege oder bei den Tafeln, ersetzen Freiwillige Arbeit, die eigentlich bezahlt werden müsste. Ich engagiere mich deshalb lieber politisch, damit sich etwas grundsätzlich ändert.",
+     "beispiel": {
+      "p": "Wer hat nach einem Verlust eine neue Aufgabe gefunden?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer kritisiert die Qualität mancher Spenden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Ropa rota o sucia."
+      },
+      {
+       "p": "Wer hat schon als Jugendlicher angefangen, sich zu engagieren?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Desde los dieciséis."
+      },
+      {
+       "p": "Wer bekommt Unterstützung von seinem Chef?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Le libera para emergencias."
+      },
+      {
+       "p": "Wer glaubt, dass Freiwillige staatliche Aufgaben übernehmen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "El Estado lo tiene fácil."
+      },
+      {
+       "p": "Wer arbeitet mit Kindern?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Madrina de lectura."
+      },
+      {
+       "p": "Wer wurde von jemand anderem zum Ehrenamt gebracht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Una amiga la convenció."
+      },
+      {
+       "p": "Wer trifft auf Unverständnis im Freundeskreis?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Sus amigos no lo entienden."
+      },
+      {
+       "p": "Wer sucht eine Veränderung auf einem anderen Weg?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Compromiso político."
+      },
+      {
+       "p": "Wer muss viel aussortieren?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Clasificar y tirar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p9",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Wohnen im Alter“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Gerd\nMeine Frau und ich haben unser großes Haus verkauft und sind in eine kleine Wohnung in der Stadt gezogen. Die Treppen und der Garten wurden uns zu viel. Jetzt haben wir Ärzte, Geschäfte und das Theater zu Fuß erreichbar. Die Kinder waren traurig wegen des Hauses, haben die Entscheidung aber akzeptiert.\n\nb · Marianne\nIch wohne mit fünf anderen Frauen über siebzig in einer Wohngemeinschaft. Jede hat ihr eigenes Zimmer mit Bad, die Küche und das Wohnzimmer teilen wir. Für schwere Arbeiten haben wir gemeinsam eine Haushaltshilfe engagiert. So kann keine von uns vereinsamen.\n\nc · Torsten\nIch bin Altenpfleger und erlebe täglich, wie schwer der Umzug ins Heim für viele ist. Die meisten möchten so lange wie möglich zu Hause bleiben. Mit ambulanter Pflege, einem Hausnotruf und etwas Umbau in der Wohnung ist das heute oft möglich. Leider wissen viele Familien nicht, welche Unterstützung es gibt.\n\nd · Elfriede\nIch bin neunzig und wohne noch immer in meinem Haus, in dem ich meine Kinder großgezogen habe. Meine Enkelin wohnt im ersten Stock und schaut jeden Tag nach mir. Ins Heim gehe ich nur, wenn es gar nicht mehr anders geht. Hier hängen zu viele Erinnerungen.",
+     "beispiel": {
+      "p": "Wer teilt sich den Haushalt mit Gleichaltrigen?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat sich für eine kleinere Wohnung entschieden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Vendieron la casa."
+      },
+      {
+       "p": "Wer spricht aus beruflicher Erfahrung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Cuidador de mayores."
+      },
+      {
+       "p": "Wer lebt mit einem Familienmitglied unter einem Dach?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "La nieta arriba."
+      },
+      {
+       "p": "Wer bezahlt gemeinsam mit anderen Hilfe für den Haushalt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Asistenta compartida."
+      },
+      {
+       "p": "Wer schätzt die kurzen Wege in der Stadt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Todo a pie."
+      },
+      {
+       "p": "Wer meint, dass viele über Hilfsangebote schlecht informiert sind?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "No saben qué ayuda hay."
+      },
+      {
+       "p": "Wer möchte wegen emotionaler Bindung nicht umziehen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Recuerdos."
+      },
+      {
+       "p": "Wessen Entscheidung hat bei der Familie Traurigkeit ausgelöst?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Los hijos."
+      },
+      {
+       "p": "Wer möchte Einsamkeit verhindern?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Ninguna se queda sola."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p10",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Haustiere in der Mietwohnung“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Patrick\nAls ich einen Hund anschaffen wollte, hat mein Vermieter sofort nein gesagt. Ich habe mich dann rechtlich beraten lassen und erfahren, dass ein generelles Verbot im Mietvertrag nicht zulässig ist. Nach einem Gespräch hat er schließlich zugestimmt, unter der Bedingung, dass der Hund nicht größer als kniehoch wird.\n\nb · Anja\nIch vermiete selbst zwei Wohnungen und erlaube grundsätzlich Katzen, aber keine Hunde. Ein Mieter hatte einmal einen Hund, der tagelang allein war und gebellt hat. Die Nachbarn haben sich ständig beschwert, und am Ende musste ich den Boden erneuern lassen.\n\nc · Ole\nMeine Katze lebt nur in der Wohnung, sie geht nie raus. Viele finden das grausam, aber ich wohne an einer stark befahrenen Straße. Ich habe ihr einen großen Kratzbaum gekauft und den Balkon mit einem Netz gesichert. Sie scheint sehr zufrieden zu sein.\n\nd · Heike\nIch bin allergisch gegen Katzen, und mein Nachbar hat drei. Im Treppenhaus bekomme ich manchmal Atemnot. Ich habe mit ihm gesprochen, und er lüftet jetzt regelmäßig und hält die Wohnungstür geschlossen. Das hat schon sehr geholfen.",
+     "beispiel": {
+      "p": "Wer hat einen Nachbarn um mehr Rücksicht gebeten?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 3,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat sich über seine Rechte informiert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Asesoramiento legal."
+      },
+      {
+       "p": "Wer hat als Vermieterin schlechte Erfahrungen gemacht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Perro que ladraba."
+      },
+      {
+       "p": "Wer schützt sein Tier vor dem Straßenverkehr?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Calle con mucho tráfico."
+      },
+      {
+       "p": "Wer leidet gesundheitlich unter den Tieren anderer?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Alergia."
+      },
+      {
+       "p": "Wer musste eine Bedingung akzeptieren?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Perro no más alto que la rodilla."
+      },
+      {
+       "p": "Wer erwähnt Kritik an seiner Haltung des Tieres?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Muchos lo ven cruel."
+      },
+      {
+       "p": "Wer erlaubt nur bestimmte Tiere?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Gatos sí, perros no."
+      },
+      {
+       "p": "Wer hat Reparaturen bezahlen müssen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Renovar el suelo."
+      },
+      {
+       "p": "Wer hat Umbauten für sein Tier gemacht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Red en el balcón."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p11",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Reisen mit dem Zug statt mit dem Flugzeug“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Svenja\nLetzten Sommer bin ich mit dem Nachtzug nach Rom gefahren statt zu fliegen. Die Fahrt war ein Erlebnis für sich: Ich habe im Schlafwagen nette Leute kennengelernt und morgens die Alpen gesehen. Allerdings war das Ticket fast doppelt so teuer wie ein Flug.\n\nb · Lutz\nIch reise beruflich viel innerhalb Europas. Wenn möglich nehme ich den Zug, weil ich dort arbeiten kann. Im Flugzeug verliere ich durch Sicherheitskontrollen und Wartezeiten zu viel Zeit. Nur für Strecken über acht Stunden steige ich noch ins Flugzeug.\n\nc · Esra\nMit zwei kleinen Kindern ist der Zug für uns die einzige Möglichkeit. Die Kinder können herumlaufen, spielen und müssen nicht stundenlang angeschnallt sitzen. Ärgerlich ist nur, dass Züge oft verspätet sind und wir einmal deshalb eine Fähre verpasst haben.\n\nd · Ludger\nIch verstehe den Trend, aber für mich kommt das nicht in Frage. Ich habe nur zwei Wochen Urlaub im Jahr und möchte nicht zwei Tage davon im Zug verbringen. Dafür versuche ich, im Alltag umweltfreundlich zu leben: Ich fahre mit dem Rad zur Arbeit und esse wenig Fleisch.",
+     "beispiel": {
+      "p": "Wer ist mit einem Schlafwagen gereist?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 0,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer nutzt die Reisezeit zum Arbeiten?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Trabaja en el tren."
+      },
+      {
+       "p": "Wer hat wegen einer Verspätung eine Verbindung nicht bekommen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Un ferry."
+      },
+      {
+       "p": "Wer möchte seine Urlaubstage nicht mit langen Reisen verlieren?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Solo dos semanas."
+      },
+      {
+       "p": "Wer fand den Zug deutlich teurer?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Casi el doble."
+      },
+      {
+       "p": "Wer findet den Zug für Kinder angenehmer?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Pueden moverse."
+      },
+      {
+       "p": "Wer gleicht seine Flugreisen auf andere Weise aus?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Bici, poca carne."
+      },
+      {
+       "p": "Wer fliegt nur noch bei sehr langen Entfernungen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Más de ocho horas."
+      },
+      {
+       "p": "Wer hat auf der Reise neue Bekanntschaften gemacht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Gente simpática."
+      },
+      {
+       "p": "Wer kritisiert die Abläufe am Flughafen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Controles y esperas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p12",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Freundschaften im Erwachsenenalter“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Julian\nSeit ich Vater bin, sehe ich meine alten Freunde kaum noch. Wir schreiben uns zwar Nachrichten, aber treffen ist schwierig. Neue Freunde habe ich vor allem über den Kindergarten gefunden. Mit anderen Vätern gehe ich jetzt einmal im Monat in eine Kneipe.\n\nb · Doris\nMeine beste Freundin kenne ich seit der ersten Klasse. Wir wohnen inzwischen sechshundert Kilometer voneinander entfernt, aber wir telefonieren jeden Sonntag eine Stunde. Einmal im Jahr fahren wir zusammen in den Urlaub, nur wir beide. Das ist uns heilig.\n\nc · Kemal\nNach meinem Umzug nach Stuttgart kannte ich niemanden. Ich habe mich dann in einem Laufverein angemeldet, obwohl ich eigentlich gar nicht gern laufe. Aber nach dem Training gehen wir immer zusammen essen, und so habe ich schnell Anschluss gefunden.\n\nd · Gabi\nIch habe gelernt, dass nicht jede Freundschaft für immer halten muss. Eine Freundin hat sich über Jahre nur gemeldet, wenn sie Hilfe brauchte. Irgendwann habe ich den Kontakt beendet. Das war schmerzhaft, aber heute fühle ich mich besser.",
+     "beispiel": {
+      "p": "Wer hat neue Freunde durch einen Sport kennengelernt?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat wegen der Familie weniger Zeit für alte Freunde?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Es padre."
+      },
+      {
+       "p": "Wer pflegt eine Freundschaft trotz großer Entfernung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "600 km."
+      },
+      {
+       "p": "Wer hat eine Freundschaft bewusst beendet?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Solo llamaba para pedir ayuda."
+      },
+      {
+       "p": "Wer hat Kontakte über die Kinder geknüpft?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Guardería."
+      },
+      {
+       "p": "Wer macht etwas, das ihm eigentlich keinen Spaß macht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "No le gusta correr."
+      },
+      {
+       "p": "Wer hat feste Rituale mit einer Freundin?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Domingos y viaje anual."
+      },
+      {
+       "p": "Wer war in einer neuen Stadt zunächst allein?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "No conocía a nadie."
+      },
+      {
+       "p": "Wer fühlte sich ausgenutzt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Solo cuando necesitaba algo."
+      },
+      {
+       "p": "Wer kennt eine Freundin seit der Kindheit?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Primer curso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p13",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Arbeiten im Ausland“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Ramona\nIch habe drei Jahre als Krankenschwester in Norwegen gearbeitet. Das Gehalt war deutlich höher als in Deutschland, und die Arbeitsbedingungen waren besser. Zurückgekommen bin ich nur, weil meine Mutter krank wurde. Manchmal denke ich darüber nach, wieder zu gehen.\n\nb · Fabian\nMeine Firma hat mich für zwei Jahre nach Shanghai geschickt. Die ersten Monate waren hart: Ich konnte die Sprache nicht, und die Arbeitskultur war ganz anders. Die Firma hat mir zum Glück einen Sprachkurs bezahlt. Am Ende wollte ich gar nicht mehr zurück.\n\nc · Olga\nIch bin vor zehn Jahren aus der Ukraine nach Deutschland gekommen. Mein Diplom als Ingenieurin wurde zuerst nicht anerkannt, deshalb habe ich zwei Jahre in einem Lager gearbeitet. Heute arbeite ich wieder in meinem Beruf. Ich rate allen, sich früh um die Anerkennung der Abschlüsse zu kümmern.\n\nd · Tim\nNach dem Studium wollte ich unbedingt ins Ausland, aber es hat nie geklappt. Erst fehlte das Geld, dann kam die Familie. Heute arbeite ich in einem internationalen Team in Frankfurt. Ich spreche jeden Tag Englisch und habe Kollegen aus zwölf Ländern. Das ist fast wie im Ausland.",
+     "beispiel": {
+      "p": "Wer hat zeitweise unter seiner Qualifikation gearbeitet?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer ist aus familiären Gründen zurückgekehrt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Madre enferma."
+      },
+      {
+       "p": "Wer wurde vom Arbeitgeber ins Ausland geschickt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Shanghái."
+      },
+      {
+       "p": "Wer hatte am Anfang mit der fremden Arbeitsweise zu kämpfen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Cultura distinta."
+      },
+      {
+       "p": "Wer gibt anderen Zuwanderern einen Tipp?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Reconocimiento de títulos."
+      },
+      {
+       "p": "Wer hat seinen Wunsch, im Ausland zu arbeiten, nicht verwirklicht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Nunca salió."
+      },
+      {
+       "p": "Wer könnte sich vorstellen, noch einmal ins Ausland zu gehen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Piensa volver."
+      },
+      {
+       "p": "Wer wurde beim Sprachenlernen unterstützt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Curso pagado."
+      },
+      {
+       "p": "Wer erlebt internationale Zusammenarbeit im eigenen Land?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Equipo internacional."
+      },
+      {
+       "p": "Wer verdiente im Ausland mehr?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Sueldo más alto."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p14",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Ordnung und Aufräumen“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Claudia\nVor einem Jahr habe ich radikal aussortiert: Kleidung, Bücher, Küchengeräte. Über die Hälfte meiner Sachen habe ich verschenkt oder verkauft. Seitdem fühle ich mich freier und brauche viel weniger Zeit zum Putzen. Nur meine Plattensammlung konnte ich nicht weggeben.\n\nb · Markus\nIch bin eher chaotisch, und meine Partnerin ist das Gegenteil. Das führte am Anfang zu vielen Streitereien. Jetzt haben wir eine Regel: Mein Arbeitszimmer darf so unordentlich sein, wie ich will, der Rest der Wohnung bleibt ordentlich. Seitdem ist Ruhe.\n\nc · Hannelore\nWir haben die Wohnung meiner verstorbenen Eltern ausräumen müssen. Fünfzig Jahre Leben in Kisten zu packen, war emotional sehr schwer. Ich habe mir danach vorgenommen, meinen Kindern so etwas nicht zu hinterlassen, und sortiere jetzt regelmäßig aus.\n\nd · Ben\nIch arbeite als professioneller Aufräumberater. Meine Kunden sind oft Menschen, die nach einer Trennung oder einem Umzug überfordert sind. Mein wichtigster Rat: Nicht alles an einem Tag schaffen wollen, sondern jeden Tag eine Schublade.",
+     "beispiel": {
+      "p": "Wer hilft anderen beruflich beim Aufräumen?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 3,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat sich von vielen Dingen getrennt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Más de la mitad."
+      },
+      {
+       "p": "Wer hat mit seiner Partnerin einen Kompromiss gefunden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Su despacho."
+      },
+      {
+       "p": "Wer möchte die eigenen Kinder entlasten?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "No dejarles eso."
+      },
+      {
+       "p": "Wer empfiehlt, in kleinen Schritten vorzugehen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Un cajón al día."
+      },
+      {
+       "p": "Wer hat eine Sammlung behalten?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Discos."
+      },
+      {
+       "p": "Wer hatte wegen Unordnung Konflikte?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Discusiones."
+      },
+      {
+       "p": "Wer musste den Besitz anderer Menschen ausräumen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Padres fallecidos."
+      },
+      {
+       "p": "Wer spart seitdem Zeit im Haushalt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Menos limpieza."
+      },
+      {
+       "p": "Wer erwähnt, dass große Lebensveränderungen Chaos verursachen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Separación, mudanza."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p15",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Musik machen in der Freizeit“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Peter\nIch spiele seit vierzig Jahren Trompete in einer Blaskapelle. Wir treten bei Dorffesten und Hochzeiten auf. Leider finden wir kaum noch junge Musiker. Die meisten Mitglieder sind über fünfzig, und ich mache mir Sorgen um die Zukunft der Kapelle.\n\nb · Sophie\nMit 35 habe ich angefangen, Klavier zu lernen. Als Kind durfte ich nicht, weil meine Eltern kein Geld dafür hatten. Jetzt nehme ich jede Woche Unterricht und übe jeden Abend eine halbe Stunde. Mein Ziel ist es, einmal ein Stück von Chopin zu spielen.\n\nc · Leon\nIch mache elektronische Musik am Computer. Dafür braucht man kein Instrument zu lernen, nur ein gutes Gehör und viel Geduld. Einige meiner Stücke habe ich im Internet veröffentlicht, und ein Lied wurde sogar in einem Werbefilm verwendet.\n\nd · Ute\nIn unserem Chor singen Menschen aus fünfzehn Ländern. Wir singen Lieder in vielen Sprachen, und jeder bringt Lieder aus seiner Heimat mit. Der Chor ist für mich mehr als Musik: Hier sind echte Freundschaften entstanden, und viele Neuankömmlinge haben hier ihre ersten Kontakte in Deutschland gefunden.",
+     "beispiel": {
+      "p": "Wer hat als Erwachsener angefangen, ein Instrument zu lernen?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer befürchtet, dass seine Gruppe keinen Nachwuchs findet?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Pocos jóvenes."
+      },
+      {
+       "p": "Wer braucht kein klassisches Instrument?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Ordenador."
+      },
+      {
+       "p": "Wer erzählt von einem kommerziellen Erfolg?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Anuncio."
+      },
+      {
+       "p": "Wer hat ein konkretes musikalisches Ziel?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Chopin."
+      },
+      {
+       "p": "Wer musiziert mit Menschen verschiedener Herkunft?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Quince países."
+      },
+      {
+       "p": "Wer tritt bei Feiern öffentlich auf?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Fiestas y bodas."
+      },
+      {
+       "p": "Wer konnte als Kind aus finanziellen Gründen nicht lernen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Sus padres no tenían dinero."
+      },
+      {
+       "p": "Wer betont die soziale Bedeutung der Musik?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Amistades."
+      },
+      {
+       "p": "Wer übt täglich?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Cada noche."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p16",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Second-Hand statt neu kaufen“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Miriam\nIch kaufe seit Jahren fast alles gebraucht: Kleidung, Möbel, sogar meinen Laptop. Das schont nicht nur die Umwelt, sondern auch meinen Geldbeutel. Nur bei Unterwäsche und Schuhen mache ich eine Ausnahme.\n\nb · Stefan\nIch habe einmal ein gebrauchtes Handy über eine Internetplattform gekauft, und nach zwei Wochen war der Akku kaputt. Der Verkäufer hat nicht mehr geantwortet. Seitdem kaufe ich Elektronik nur noch neu oder bei Händlern, die eine Garantie geben.\n\nc · Fatma\nIch betreibe einen kleinen Laden für Kinderkleidung aus zweiter Hand. Eltern bringen Sachen, aus denen ihre Kinder herausgewachsen sind, und bekommen dafür einen Teil des Verkaufspreises. Das Geschäft läuft besser, als ich erwartet hatte, vor allem seit die Preise für neue Kleidung gestiegen sind.\n\nd · Rolf\nFür mich ist Second-Hand ein Hobby. Ich gehe jedes Wochenende auf Flohmärkte und suche alte Möbel, die ich restauriere. Einige behalte ich, andere verkaufe ich weiter. Meine Frau sagt, unsere Garage sei inzwischen ein Museum.",
+     "beispiel": {
+      "p": "Wer verdient Geld mit gebrauchter Kleidung?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer kauft bestimmte Produkte trotzdem neu?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Ropa interior y zapatos."
+      },
+      {
+       "p": "Wer hatte eine schlechte Erfahrung mit einem privaten Verkäufer?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "El móvil."
+      },
+      {
+       "p": "Wer repariert alte Gegenstände selbst?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Restaura muebles."
+      },
+      {
+       "p": "Wer nennt Umwelt- und Spargründe?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Medio ambiente y bolsillo."
+      },
+      {
+       "p": "Wer achtet heute auf eine Garantie?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Solo con garantía."
+      },
+      {
+       "p": "Wer profitiert von steigenden Preisen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Su negocio va mejor."
+      },
+      {
+       "p": "Wessen Partnerin kommentiert die Sammlung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "«Museo»."
+      },
+      {
+       "p": "Wer beteiligt Kunden am Verkaufserlös?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Parte del precio."
+      },
+      {
+       "p": "Wer hat sogar ein technisches Gerät gebraucht gekauft und ist zufrieden?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Su portátil."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p17",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Die Vier-Tage-Woche“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Andreas\nUnsere Firma hat letztes Jahr die Vier-Tage-Woche eingeführt, bei gleichem Gehalt. Ich war skeptisch, aber wir schaffen tatsächlich genauso viel wie vorher. Wir haben unnötige Meetings abgeschafft und arbeiten konzentrierter. Am freien Freitag kümmere ich mich um meinen Vater.\n\nb · Nadine\nAls Ärztin im Krankenhaus kann ich davon nur träumen. Wir haben schon jetzt zu wenig Personal. Wenn alle nur noch vier Tage arbeiten, bricht das System zusammen. Ich finde, solche Modelle funktionieren nur in Büros.\n\nc · Carsten\nIch habe meine Arbeitszeit selbst auf vier Tage reduziert, allerdings mit weniger Gehalt. Für mich ist das in Ordnung, weil unsere Kinder schon aus dem Haus sind und wir weniger brauchen. Den zusätzlichen Tag nutze ich für mein Ehrenamt im Sportverein.\n\nd · Melanie\nIch habe es ausprobiert, aber für mich war es nichts. Die vier Tage waren so voll, dass ich abends total erschöpft war. Jetzt arbeite ich wieder fünf Tage, dafür kürzer. Das passt besser zu meinem Rhythmus.",
+     "beispiel": {
+      "p": "Wer arbeitet in einem Beruf, für den das Modell schwer umsetzbar ist?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 1,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer bekommt trotz weniger Arbeitstagen das gleiche Gehalt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Mismo sueldo."
+      },
+      {
+       "p": "Wer verdient wegen der kürzeren Woche weniger?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Menos sueldo."
+      },
+      {
+       "p": "Wer ist zum alten Modell zurückgekehrt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Cinco días más cortos."
+      },
+      {
+       "p": "Wer erzählt, dass die Arbeit effizienter organisiert wird?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Menos reuniones."
+      },
+      {
+       "p": "Wer kümmert sich am freien Tag um ein Familienmitglied?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Su padre."
+      },
+      {
+       "p": "Wer befürchtet Probleme wegen Personalmangels?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "El sistema colapsa."
+      },
+      {
+       "p": "Wer engagiert sich am zusätzlichen freien Tag?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Club deportivo."
+      },
+      {
+       "p": "Wer fühlte sich durch lange Arbeitstage zu müde?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Agotada."
+      },
+      {
+       "p": "Wer braucht finanziell weniger, weil die Kinder ausgezogen sind?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Hijos fuera de casa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p18",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Urlaub zu Hause“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Jens\nDieses Jahr sind wir nicht verreist, sondern haben unsere eigene Region erkundet. Wir haben Burgen besucht, sind Kanu gefahren und haben auf einem Bauernhof übernachtet. Die Kinder fanden es genauso spannend wie Spanien letztes Jahr.\n\nb · Ingrid\nFür mich ist Urlaub zu Hause keine Erholung. Ich sehe ständig, was im Haushalt noch zu tun ist, und am Ende putze ich doch die Fenster. Ich muss weg, um wirklich abzuschalten, auch wenn es nur ein paar Tage an der Ostsee sind.\n\nc · Ahmet\nIch arbeite in einem Hotel und habe in der Hauptsaison nie frei. Meinen Urlaub nehme ich im November, wenn kaum jemand reist. Dann bleibe ich meistens zu Hause, schlafe lange und treffe Freunde, die ich im Sommer nie sehe.\n\nd · Lara\nIch habe in meinem Urlaub zu Hause etwas Neues gelernt: Ich habe einen Töpferkurs in meiner Stadt besucht. Jeden Tag drei Stunden, eine Woche lang. Es war entspannender als jeder Strandurlaub, und jetzt habe ich selbst gemachte Tassen im Schrank.",
+     "beispiel": {
+      "p": "Wer hat einen Kurs besucht?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 3,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer hat mit der Familie Ausflüge in der Umgebung gemacht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Castillos, canoa."
+      },
+      {
+       "p": "Wer kann sich zu Hause nicht entspannen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Ve lo que falta por hacer."
+      },
+      {
+       "p": "Wer hat zu einer ungewöhnlichen Jahreszeit Urlaub?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Noviembre."
+      },
+      {
+       "p": "Wer nutzt den Urlaub, um soziale Kontakte zu pflegen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Amigos."
+      },
+      {
+       "p": "Wer vergleicht den Urlaub mit einer früheren Reise?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "España."
+      },
+      {
+       "p": "Wer hat etwas Praktisches hergestellt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Tazas."
+      },
+      {
+       "p": "Wer erledigt im Urlaub doch Hausarbeit?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Las ventanas."
+      },
+      {
+       "p": "Wer arbeitet in der Tourismusbranche?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Hotel."
+      },
+      {
+       "p": "Wer fand den Urlaub erholsamer als einen Strandurlaub?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Más relajante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p19",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Leben in einer kleinen Wohnung“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Tobias\nIch lebe in einem Mikroapartment mit 22 Quadratmetern mitten in München. Mehr kann ich mir nicht leisten. Das Bett klappe ich tagsüber an die Wand, damit ich Platz zum Arbeiten habe. Besuch kann ich kaum einladen, deshalb treffe ich Freunde meistens draußen.\n\nb · Paula\nWir sind zu viert in einer Dreizimmerwohnung. Die Kinder teilen sich ein Zimmer, und sie streiten ständig. Wir suchen seit zwei Jahren etwas Größeres, aber die Mieten sind unbezahlbar. Jetzt überlegen wir, aus der Stadt wegzuziehen.\n\nc · Edgar\nIch habe mir bewusst ein Tiny House gebaut, auf einem Grundstück am Waldrand. Weniger Platz bedeutet weniger Besitz und weniger Sorgen. Ich wollte schon lange einfacher leben. Die Baugenehmigung zu bekommen, war allerdings ein langer Kampf mit den Behörden.\n\nd · Silvia\nAls Innenarchitektin berate ich oft Menschen mit kleinen Wohnungen. Mit hellen Farben, Spiegeln und Möbeln, die man mehrfach nutzen kann, wirkt ein Raum viel größer. Viele Leute machen den Fehler, zu viele große Möbel zu kaufen.",
+     "beispiel": {
+      "p": "Wer hat sich freiwillig für wenig Wohnraum entschieden?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 2,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer trifft Bekannte selten in der eigenen Wohnung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Fuera."
+      },
+      {
+       "p": "Wer hat Konflikte wegen Platzmangel in der Familie?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Los niños discuten."
+      },
+      {
+       "p": "Wer hatte Schwierigkeiten mit der Verwaltung?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Permiso de obra."
+      },
+      {
+       "p": "Wer gibt Tipps, wie man Räume optisch vergrößert?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Espejos, colores claros."
+      },
+      {
+       "p": "Wer denkt über einen Umzug aufs Land nach?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Salir de la ciudad."
+      },
+      {
+       "p": "Wer nutzt Möbel, die man verstellen kann?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Cama abatible."
+      },
+      {
+       "p": "Wer kritisiert einen häufigen Fehler?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Muebles grandes."
+      },
+      {
+       "p": "Wer wohnt wegen hoher Kosten so klein?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "No puede pagar más."
+      },
+      {
+       "p": "Wer hängt weniger an materiellen Dingen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Menos posesiones."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t1-p20",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 18,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einem Forum Beiträge zum Thema „Ernährung von Kindern“. Auf welche der vier Personen (a–d) treffen die Aussagen 1 bis 9 zu? Die Personen können mehrmals gewählt werden.",
+     "texto": "a · Sandra\nMeine Kinder essen am liebsten Nudeln mit Tomatensoße, jeden Tag, wenn es nach ihnen ginge. Ich habe aufgehört, dagegen zu kämpfen. Stattdessen verstecke ich Gemüse in der Soße. Sie merken es nicht, und ich habe ein gutes Gewissen.\n\nb · Michael\nBei uns gilt eine Regel: Man muss alles mindestens einmal probieren. Wenn es dann nicht schmeckt, ist das in Ordnung. So haben unsere Kinder schon viele Gerichte entdeckt, die sie eigentlich nicht essen wollten, zum Beispiel Fisch und Spinat.\n\nc · Katja\nAls Kinderärztin sehe ich immer mehr übergewichtige Kinder. Das Problem sind weniger die Mahlzeiten als die süßen Getränke und Snacks zwischendurch. Ich rate Eltern, zu Hause nur Wasser und ungesüßten Tee anzubieten.\n\nd · Robert\nWir kochen am Wochenende immer gemeinsam mit den Kindern. Sie schneiden Gemüse, rühren den Teig und dürfen auch selbst Rezepte aussuchen. Was sie selbst gekocht haben, essen sie viel lieber. Außerdem lernen sie dabei viel über Lebensmittel.",
+     "beispiel": {
+      "p": "Wer bezieht die Kinder in die Zubereitung ein?",
+      "o": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "c": 3,
+      "exp": ""
+     },
+     "items": [
+      {
+       "p": "Wer bringt Gemüse heimlich ins Essen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Lo esconde en la salsa."
+      },
+      {
+       "p": "Wer verlangt, dass jedes Gericht probiert wird?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Probar una vez."
+      },
+      {
+       "p": "Wer spricht aus medizinischer Sicht?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Pediatra."
+      },
+      {
+       "p": "Wer sieht das Hauptproblem in Getränken?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Bebidas dulces."
+      },
+      {
+       "p": "Wer hat einen Konflikt um das Essen aufgegeben?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 0,
+       "exp": "Dejó de luchar."
+      },
+      {
+       "p": "Wessen Kinder haben neue Lieblingsgerichte entdeckt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 1,
+       "exp": "Pescado y espinacas."
+      },
+      {
+       "p": "Wer lässt die Kinder selbst Gerichte auswählen?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Recetas."
+      },
+      {
+       "p": "Wer sieht im Kochen auch einen Lerneffekt?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 3,
+       "exp": "Aprenden sobre alimentos."
+      },
+      {
+       "p": "Wer empfiehlt bestimmte Getränke?",
+       "o": [
+        "a",
+        "b",
+        "c",
+        "d"
+       ],
+       "c": 2,
+       "exp": "Agua y té sin azúcar."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
