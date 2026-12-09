@@ -68,7 +68,7 @@ David estudia con la app y lo primero es que A1, A2 y B1 estén bien. Trabaja po
 3. Si cambias el texto de un Hören, regraba solo ese audio con las voces válidas de la fase 1 y comprueba su WER.
 4. Gramática: revisa herramientas/gramatica/ (temas_a1.py, temas_a2.py, temas_b1.py, sencillo_a.py, sencillo_b.py): que estén todos los temas de A1-B1, sin errores y con ejemplos correctos. Lista lo que falte y añádelo.
 5. Ejercicios de tarjetas de A1-B1: revisa los que haya en el repo con los mismos criterios.
-6. Sprechen: hoy no hay ningún módulo oral. No lo hagas: escribe en calidad.md qué haría falta para A1-B1 y pregunta a David.
+6. Sprechen (oral) queda fuera por decisión de David: no lo propongas.
 
 Hecho cuando: calidad.md tiene la tabla oficial de cada módulo con fuentes y la lista de fallos corregidos, examenes.json regenerado, un test valida que cada modelo de A1-B1 tiene los Teile e ítems de la tabla oficial, ESTADO.md al día, commit y push. Lista para David lo que hayas cambiado y lo que no hayas podido resolver.
 
