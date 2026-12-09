@@ -3,6 +3,6 @@ de_DE-thorsten-high <- de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 de_DE-kerstin-medium <- de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx
 voice-de-eva_k-x-low/de-eva_k-x-low <- de/de_DE/eva_k/x_low/de_DE-eva_k-x_low.onnx
-voice-de-pavoque-low/de-pavoque-low <- de/de_DE/pavoque/low/de_DE-pavoque-low.onnx
+de_DE-ramona-low <- de/de_DE/ramona/low/de_DE-ramona-low.onnx
 voice-de-karlsson-low/de-karlsson-low <- de/de_DE/karlsson/low/de_DE-karlsson-low.onnx
-['de_DE-kerstin-medium.onnx', 'de_DE-kerstin-medium.onnx.json', 'de_DE-thorsten-high.onnx', 'de_DE-thorsten-high.onnx.json', 'voice-de-eva_k-x-low', 'voice-de-karlsson-low', 'voice-de-pavoque-low']
+['de_DE-kerstin-medium.onnx', 'de_DE-kerstin-medium.onnx.json', 'de_DE-ramona-low.onnx', 'de_DE-ramona-low.onnx.json', 'de_DE-thorsten-high.onnx', 'de_DE-thorsten-high.onnx.json', 'voice-de-eva_k-x-low', 'voice-de-karlsson-low']
