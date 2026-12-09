@@ -198727,6 +198727,1386 @@
      }
     }
    ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Bus voller Bücher\n\nSeit drei Monaten hält jeden Dienstag ein bunter Bus auf dem Marktplatz von Hohenfeld. Es ist kein normaler Bus: Drinnen stehen über 3000 Bücher, Spiele und Filme. Die Stadtbibliothek hat ihn gekauft, weil viele Dörfer in der Region keine eigene Bibliothek haben.\n\n„Früher mussten die Leute 25 Kilometer in die Stadt fahren, um sich ein Buch zu leihen“, erzählt die Fahrerin und Bibliothekarin Sandra Lenz. „Für ältere Menschen ohne Auto war das fast unmöglich.“ Jetzt kommen jeden Dienstag zwischen 40 und 60 Besucher. Am beliebtesten sind Kinderbücher und Krimis.\n\nDer Ausweis ist für Kinder kostenlos, Erwachsene bezahlen zwölf Euro im Jahr. Wer ein bestimmtes Buch möchte, kann es im Internet oder am Telefon bestellen. Frau Lenz bringt es dann in der nächsten Woche mit.\n\nNicht alle sind zufrieden: Die Händler auf dem Wochenmarkt finden, dass der Bus zu viel Platz braucht. Die Stadt sucht deshalb jetzt einen neuen Parkplatz in der Nähe der Kirche.",
+     "items": [
+      {
+       "p": "Die Stadtbibliothek hat den Bus gekauft, weil …",
+       "o": [
+        "die Bücher zu teuer waren.",
+        "die Bibliothek in der Stadt zu klein ist.",
+        "es in vielen Dörfern keine Bibliothek gibt."
+       ],
+       "c": 2,
+       "exp": "Muchos pueblos no tienen biblioteca propia."
+      },
+      {
+       "p": "Früher …",
+       "o": [
+        "kam schon einmal pro Monat ein Bus.",
+        "war der Weg zur Bibliothek für viele zu weit.",
+        "gab es auf dem Marktplatz eine Bibliothek."
+       ],
+       "c": 1,
+       "exp": "Tenían que ir 25 km a la ciudad."
+      },
+      {
+       "p": "Am liebsten leihen die Leute …",
+       "o": [
+        "Kochbücher.",
+        "Filme und Spiele.",
+        "Bücher für Kinder und Krimis."
+       ],
+       "c": 2,
+       "exp": "«Am beliebtesten sind Kinderbücher und Krimis»."
+      },
+      {
+       "p": "Ein bestimmtes Buch …",
+       "o": [
+        "kann man bestellen und bekommt es eine Woche später.",
+        "muss man selbst in der Stadt abholen.",
+        "kostet zwölf Euro."
+       ],
+       "c": 0,
+       "exp": "Se pide por internet o teléfono y lo trae la semana siguiente. Los 12 euros son el carné anual."
+      },
+      {
+       "p": "Die Händler auf dem Markt …",
+       "o": [
+        "verkaufen jetzt auch Bücher.",
+        "freuen sich über mehr Kunden.",
+        "möchten, dass der Bus woanders parkt."
+       ],
+       "c": 2,
+       "exp": "Dicen que ocupa demasiado sitio; la ciudad busca otro aparcamiento."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Opa lernt Smartphone\n\nWie schreibe ich eine Nachricht? Wie mache ich ein Foto und schicke es meinen Enkeln? Solche Fragen hören die Schülerinnen und Schüler der Realschule Am Bach jeden Mittwochnachmittag. Dann kommen Senioren aus dem Stadtteil in die Schule und lernen von den Jugendlichen, wie ihr Handy funktioniert.\n\nDie Idee hatte die Lehrerin Petra Haas. „Meine Mutter hat mich jeden Abend angerufen, weil sie mit ihrem neuen Telefon nicht zurechtkam“, erzählt sie lachend. „Da habe ich gedacht: Meine Schüler können das viel besser erklären als ich.“\n\nDer Kurs kostet nichts. Die Schüler bekommen dafür kein Geld, aber eine Bescheinigung für ihre Bewerbungen. Für den 15-jährigen Malik ist das nicht das Wichtigste. „Herr Kowalski hat mir gestern erzählt, wie er als Kind ohne Strom gelebt hat. Das war spannender als jede Geschichtsstunde.“\n\nIm Moment gibt es zwölf Plätze. Weil so viele Senioren kommen möchten, plant die Schule einen zweiten Kurs am Freitag.",
+     "items": [
+      {
+       "p": "Im Kurs lernen ältere Menschen, …",
+       "o": [
+        "wie man einen Computer repariert.",
+        "wie man Fotos druckt.",
+        "wie sie ihr Handy benutzen."
+       ],
+       "c": 2,
+       "exp": "Aprenden a usar el móvil."
+      },
+      {
+       "p": "Frau Haas hatte die Idee, weil …",
+       "o": [
+        "sie selbst ein neues Telefon hatte.",
+        "ihre Schüler zu viel mit dem Handy spielten.",
+        "ihre Mutter oft Hilfe mit dem Telefon brauchte."
+       ],
+       "c": 2,
+       "exp": "Su madre la llamaba cada noche."
+      },
+      {
+       "p": "Die Schüler …",
+       "o": [
+        "bekommen ein Papier für ihre Bewerbungen.",
+        "müssen den Kurs machen.",
+        "bekommen zehn Euro pro Stunde."
+       ],
+       "c": 0,
+       "exp": "Una Bescheinigung (certificado)."
+      },
+      {
+       "p": "Malik findet am Kurs besonders interessant, …",
+       "o": [
+        "dass er Geld verdient.",
+        "dass er keine Hausaufgaben hat.",
+        "was die Senioren von früher erzählen."
+       ],
+       "c": 2,
+       "exp": "Las historias de cuando el señor era niño."
+      },
+      {
+       "p": "Die Schule möchte …",
+       "o": [
+        "nur noch Jugendliche einladen.",
+        "noch einen Kurs anbieten.",
+        "den Kurs teurer machen."
+       ],
+       "c": 1,
+       "exp": "Un segundo curso el viernes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Tauschen statt kaufen\n\nEin Werkzeug, das man nur zweimal im Jahr braucht, muss man nicht kaufen – das findet Jonas Weber. Der 31-jährige Ingenieur hat im Keller seines Wohnhauses in Leipzig einen kleinen Raum eingerichtet: Hier stehen Bohrmaschinen, Leitern, ein Zelt, eine Nähmaschine und sogar ein Rasenmäher. Alle Nachbarn können die Dinge kostenlos ausleihen.\n\n„Am Anfang habe ich nur meine eigenen Sachen hingestellt“, sagt Weber. „Dann haben andere Nachbarn auch etwas gebracht.“ Heute gibt es über 80 Dinge. Was man ausleihen will, schreibt man in eine Liste an der Tür. Nach spätestens einer Woche muss man es zurückbringen.\n\nProbleme gab es bisher kaum. Nur einmal war eine Bohrmaschine kaputt. Der Nachbar hat sie aber selbst reparieren lassen.\n\nJetzt möchten auch Bewohner aus anderen Häusern in der Straße mitmachen. Dafür ist der Keller aber zu klein. Weber hat deshalb bei der Stadt gefragt, ob er einen leeren Laden an der Ecke nutzen darf. Eine Antwort hat er noch nicht.",
+     "items": [
+      {
+       "p": "Jonas Weber meint, man soll …",
+       "o": [
+        "selten benutzte Dinge nicht kaufen.",
+        "alle Werkzeuge selbst haben.",
+        "alte Sachen wegwerfen."
+       ],
+       "c": 0,
+       "exp": "Lo que se usa dos veces al año no hace falta comprarlo."
+      },
+      {
+       "p": "Die ersten Sachen im Raum …",
+       "o": [
+        "gehörten Jonas Weber.",
+        "kamen aus einem Laden.",
+        "hat die Stadt bezahlt."
+       ],
+       "c": 0,
+       "exp": "Al principio solo puso sus cosas."
+      },
+      {
+       "p": "Wer etwas ausleihen möchte, …",
+       "o": [
+        "schreibt es auf eine Liste.",
+        "muss etwas bezahlen.",
+        "ruft Herrn Weber an."
+       ],
+       "c": 0,
+       "exp": "Se apunta en una lista en la puerta."
+      },
+      {
+       "p": "Die kaputte Bohrmaschine …",
+       "o": [
+        "hat Herr Weber weggeworfen.",
+        "war schon vorher kaputt.",
+        "hat der Nachbar reparieren lassen."
+       ],
+       "c": 2,
+       "exp": "El vecino la mandó arreglar."
+      },
+      {
+       "p": "Herr Weber sucht …",
+       "o": [
+        "neue Werkzeuge.",
+        "Hilfe im Keller.",
+        "einen größeren Raum."
+       ],
+       "c": 2,
+       "exp": "Pregunta por un local vacío porque el sótano es pequeño."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Im Winter schwimmen? Ja, bitte!\n\nDraußen sind es zwei Grad, das Wasser im See hat vier Grad. Trotzdem stehen jeden Sonntagmorgen um neun Uhr etwa zwanzig Menschen in Badekleidung am Ufer des Ammersees. Sie gehören zum Verein „Eisbären“, der seit fünf Jahren im Winter schwimmen geht.\n\n„Natürlich ist es am Anfang furchtbar kalt“, lacht Vereinschefin Monika Graf, 58. „Aber danach fühlt man sich fantastisch. Ich war seit Jahren nicht mehr erkältet.“ Länger als zwei oder drei Minuten bleibt aber niemand im Wasser. Danach gibt es heißen Tee und Kuchen im Vereinshaus.\n\nÄrzte warnen: Nicht jeder sollte im Winter schwimmen. Wer Probleme mit dem Herzen hat, muss vorher zum Arzt gehen. Neue Mitglieder dürfen außerdem nie allein ins Wasser, sondern immer nur mit einer erfahrenen Person.\n\nWer es ausprobieren möchte, kann an einem Sonntag einfach vorbeikommen. Wichtig sind eine Mütze und warme Schuhe für danach.",
+     "items": [
+      {
+       "p": "Die „Eisbären“ schwimmen im Winter …",
+       "o": [
+        "jeden Sonntag.",
+        "nur bei Sonne.",
+        "jeden Tag."
+       ],
+       "c": 0,
+       "exp": "Cada domingo a las nueve."
+      },
+      {
+       "p": "Frau Graf sagt, …",
+       "o": [
+        "dass sie lange im Wasser bleibt.",
+        "dass sie kaum noch krank ist.",
+        "dass sie das Wasser nicht mag."
+       ],
+       "c": 1,
+       "exp": "No se resfría desde hace años."
+      },
+      {
+       "p": "Nach dem Schwimmen …",
+       "o": [
+        "gehen sie sofort nach Hause.",
+        "trinken die Mitglieder Tee.",
+        "schwimmen sie noch einmal."
+       ],
+       "c": 1,
+       "exp": "Té y pastel en la casa del club."
+      },
+      {
+       "p": "Menschen mit Herzproblemen …",
+       "o": [
+        "schwimmen nur im Sommer.",
+        "dürfen nicht in den Verein.",
+        "sollen zuerst mit einem Arzt sprechen."
+       ],
+       "c": 2,
+       "exp": "Deben ir antes al médico."
+      },
+      {
+       "p": "Neue Mitglieder …",
+       "o": [
+        "dürfen nur zuschauen.",
+        "müssen eine Prüfung machen.",
+        "gehen mit erfahrenen Schwimmern ins Wasser."
+       ],
+       "c": 2,
+       "exp": "Nunca solos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Frühstück für Schulkinder\n\nJeden Morgen um sieben Uhr schließt Renate Böhm die Tür der Grundschule in Neustadt auf. Die 67-Jährige ist nicht Lehrerin, sondern ehrenamtliche Helferin. Zusammen mit fünf anderen Rentnerinnen macht sie Frühstück für Kinder, die zu Hause nichts essen.\n\n„Viele Eltern arbeiten früh und haben keine Zeit“, erklärt Frau Böhm. „Und manche Kinder haben morgens einfach keinen Hunger, aber in der Pause dann schon.“ Es gibt Brot, Käse, Obst und Müsli. Süßigkeiten gibt es nicht.\n\nDas Essen bezahlt ein Supermarkt aus dem Ort, der es auch jeden Montag bringt. Die Kinder müssen nichts bezahlen. Etwa 35 Kinder kommen jeden Tag.\n\nDie Lehrer sind sehr froh über das Projekt. „Die Kinder sind im Unterricht viel ruhiger und können sich besser konzentrieren“, sagt die Schulleiterin. Ein Problem gibt es aber: In den Ferien gibt es kein Frühstück. Frau Böhm sucht deshalb einen anderen Ort, zum Beispiel das Jugendzentrum.",
+     "items": [
+      {
+       "p": "Frau Böhm …",
+       "o": [
+        "arbeitet ohne Geld an der Schule.",
+        "kocht für ihre Enkel.",
+        "ist Lehrerin an der Schule."
+       ],
+       "c": 0,
+       "exp": "Es voluntaria (ehrenamtlich)."
+      },
+      {
+       "p": "Manche Kinder frühstücken nicht zu Hause, weil …",
+       "o": [
+        "ihre Eltern früh zur Arbeit gehen.",
+        "das Essen zu teuer ist.",
+        "sie zu spät aufstehen."
+       ],
+       "c": 0,
+       "exp": "Los padres trabajan temprano."
+      },
+      {
+       "p": "Zum Frühstück gibt es …",
+       "o": [
+        "keine Süßigkeiten.",
+        "nur Müsli.",
+        "warmes Essen."
+       ],
+       "c": 0,
+       "exp": "«Süßigkeiten gibt es nicht»."
+      },
+      {
+       "p": "Das Essen …",
+       "o": [
+        "bezahlen die Eltern.",
+        "kaufen die Lehrer.",
+        "bezahlt ein Geschäft aus dem Ort."
+       ],
+       "c": 2,
+       "exp": "Lo paga un supermercado."
+      },
+      {
+       "p": "In den Ferien …",
+       "o": [
+        "gibt es noch kein Frühstück.",
+        "ist das Frühstück im Jugendzentrum.",
+        "kommen mehr Kinder."
+       ],
+       "c": 0,
+       "exp": "No hay desayuno; buscan sitio. El centro juvenil es solo una idea."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Hilfe beim Umzug von Tieren\n\nWenn eine neue Straße gebaut wird, haben nicht nur Menschen Probleme. Auch Frösche und Kröten müssen über die Straße, wenn sie im Frühling zu ihren Seen wandern. Viele werden dabei von Autos überfahren.\n\nIn Bergheim helfen deshalb jedes Jahr im März Freiwillige. Sie bauen kleine Zäune neben der Straße. Die Tiere können nicht darüber springen und fallen in Eimer. Morgens und abends tragen die Helfer die Eimer über die Straße und lassen die Tiere frei.\n\n„Im letzten Jahr haben wir über 4000 Tiere gerettet“, sagt Organisator Felix Brand. Mitmachen kann jeder ab zehn Jahren. Kinder müssen aber mit einem Erwachsenen kommen. Man braucht eine Taschenlampe und gelbe Kleidung, damit die Autofahrer einen sehen.\n\nDie Gemeinde plant jetzt einen Tunnel unter der Straße. Dann brauchen die Tiere keine Hilfe mehr. Bis dahin dauert es aber noch mindestens zwei Jahre.",
+     "items": [
+      {
+       "p": "Viele Frösche sterben, weil …",
+       "o": [
+        "sie über die Straße müssen.",
+        "es keine Zäune gibt.",
+        "die Seen zu kalt sind."
+       ],
+       "c": 0,
+       "exp": "Los atropellan al cruzar."
+      },
+      {
+       "p": "Die Helfer …",
+       "o": [
+        "fangen die Tiere mit Netzen.",
+        "bauen einen Tunnel.",
+        "tragen die Tiere über die Straße."
+       ],
+       "c": 2,
+       "exp": "Llevan los cubos al otro lado."
+      },
+      {
+       "p": "Kinder können helfen, …",
+       "o": [
+        "nur am Wochenende.",
+        "wenn ein Erwachsener mitkommt.",
+        "wenn sie älter als 14 sind."
+       ],
+       "c": 1,
+       "exp": "Desde los diez años con un adulto."
+      },
+      {
+       "p": "Die Helfer brauchen …",
+       "o": [
+        "ein Auto.",
+        "einen Eimer von zu Hause.",
+        "Kleidung, die man gut sieht."
+       ],
+       "c": 2,
+       "exp": "Ropa amarilla y linterna."
+      },
+      {
+       "p": "Der Tunnel …",
+       "o": [
+        "ist schon da.",
+        "ist zu teuer.",
+        "ist noch nicht fertig."
+       ],
+       "c": 2,
+       "exp": "Faltan al menos dos años."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Café, in dem man reparieren kann\n\nEinmal im Monat wird das Gemeindehaus in Kirchdorf zur Werkstatt. Beim „Reparatur-Café“ bringen Leute kaputte Toaster, Lampen, Fahrräder oder Kleidung mit. Ehrenamtliche Helfer – Elektriker, Schneiderinnen, Fahrradmechaniker – reparieren sie zusammen mit den Besitzern.\n\n„Wir wollen nicht nur reparieren, sondern zeigen, wie es geht“, sagt Organisatorin Lisa Huber. „Viele Leute denken, sie können das nicht. Aber oft ist es ganz einfach.“ Die Reparatur ist kostenlos. Wer möchte, kann etwas Geld in eine Kasse legen. Davon kauft der Verein Werkzeug.\n\nNicht alles kann man retten. „Bei manchen modernen Geräten bekommt man keine Ersatzteile“, ärgert sich Frau Huber. Trotzdem gehen etwa zwei Drittel der Sachen repariert nach Hause.\n\nUnd natürlich gibt es auch Kaffee und Kuchen. Den Kuchen backen die Besucher selbst. Das nächste Reparatur-Café ist am Samstag, dem 8. April, von 14 bis 17 Uhr.",
+     "items": [
+      {
+       "p": "Im Reparatur-Café …",
+       "o": [
+        "kann man neue Geräte kaufen.",
+        "arbeiten nur Elektriker.",
+        "reparieren Besucher ihre Sachen mit Hilfe."
+       ],
+       "c": 2,
+       "exp": "Arreglan junto con los dueños."
+      },
+      {
+       "p": "Frau Huber möchte, dass die Leute …",
+       "o": [
+        "lernen, selbst zu reparieren.",
+        "mehr Geld spenden.",
+        "neue Sachen kaufen."
+       ],
+       "c": 0,
+       "exp": "Quieren enseñar cómo se hace."
+      },
+      {
+       "p": "Das Geld in der Kasse …",
+       "o": [
+        "bekommen die Helfer.",
+        "ist für den Kuchen.",
+        "ist für neues Werkzeug."
+       ],
+       "c": 2,
+       "exp": "Con él compran herramientas."
+      },
+      {
+       "p": "Manche Geräte kann man nicht reparieren, weil …",
+       "o": [
+        "die Helfer keine Zeit haben.",
+        "sie zu alt sind.",
+        "es keine Teile dafür gibt."
+       ],
+       "c": 2,
+       "exp": "No hay piezas de recambio."
+      },
+      {
+       "p": "Den Kuchen …",
+       "o": [
+        "bringen die Gäste mit.",
+        "kauft der Verein.",
+        "backt Frau Huber."
+       ],
+       "c": 0,
+       "exp": "Lo hacen los visitantes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Wohnen mit Studenten\n\nGertrud Mayer ist 79 Jahre alt und wohnt allein in einem großen Haus in Freiburg. Seit einem Jahr ist sie nicht mehr allein: Der Student Tomás aus Chile wohnt bei ihr. Er bezahlt keine Miete. Dafür hilft er im Haushalt: Er kauft ein, mäht den Rasen und bringt den Müll raus.\n\nDas Projekt heißt „Wohnen für Hilfe“. Die Regel ist einfach: Pro Quadratmeter Zimmer hilft der Student eine Stunde im Monat. Tomás hat ein Zimmer mit 20 Quadratmetern, also hilft er 20 Stunden im Monat. Pflege, zum Beispiel beim Waschen, gehört aber nicht dazu.\n\n„Am Anfang war ich unsicher“, sagt Frau Mayer. „Ein fremder Mann in meinem Haus! Aber Tomás ist sehr höflich und ruhig.“ Am liebsten kochen die beiden am Sonntag zusammen. Dann lernt Frau Mayer chilenische Gerichte und Tomás lernt deutsche.\n\nIm Sommer ist Tomás mit dem Studium fertig. Frau Mayer möchte dann wieder einen Studenten aufnehmen.",
+     "items": [
+      {
+       "p": "Tomás …",
+       "o": [
+        "bezahlt für sein Zimmer kein Geld.",
+        "bezahlt eine kleine Miete.",
+        "wohnt in einem Studentenwohnheim."
+       ],
+       "c": 0,
+       "exp": "No paga alquiler."
+      },
+      {
+       "p": "Wie lange hilft Tomás im Monat?",
+       "o": [
+        "eine Stunde",
+        "jeden Tag",
+        "20 Stunden"
+       ],
+       "c": 2,
+       "exp": "Una hora por metro cuadrado: 20 m²."
+      },
+      {
+       "p": "Zu Tomás' Aufgaben gehört nicht …",
+       "o": [
+        "der Einkauf.",
+        "Frau Mayer beim Waschen zu helfen.",
+        "die Gartenarbeit."
+       ],
+       "c": 1,
+       "exp": "El cuidado personal no entra."
+      },
+      {
+       "p": "Am Sonntag …",
+       "o": [
+        "besucht Tomás seine Familie.",
+        "geht Frau Mayer in die Kirche.",
+        "kochen die beiden zusammen."
+       ],
+       "c": 2,
+       "exp": "Cocinan juntos."
+      },
+      {
+       "p": "Nach dem Sommer …",
+       "o": [
+        "möchte Frau Mayer wieder mit einem Studenten wohnen.",
+        "bleibt Tomás bei Frau Mayer.",
+        "zieht Frau Mayer in ein Altenheim."
+       ],
+       "c": 0,
+       "exp": "Quiere acoger a otro estudiante."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Garten auf dem Dach\n\nAuf dem Dach des Kaufhauses Lindner mitten in der Stadt wachsen seit diesem Frühling Tomaten, Salat und Kräuter. Den Garten haben Mitarbeiter des Kaufhauses zusammen mit Schülern einer nahen Schule angelegt.\n\n„Viele Kinder in der Stadt wissen nicht, wie Gemüse wächst“, sagt die Biologielehrerin Anja Roth. Zweimal pro Woche kommen ihre Schüler auf das Dach, gießen die Pflanzen und lernen dabei viel über die Natur. Was sie ernten, verkauft das Kaufhaus im Restaurant im fünften Stock. Das Geld bekommt die Schule für Ausflüge.\n\nGanz einfach war es nicht: Zuerst musste ein Fachmann prüfen, ob das Dach die schwere Erde tragen kann. Außerdem ist es oben sehr windig. Deshalb gibt es jetzt eine Wand aus Glas.\n\nAm Samstag dürfen auch Kunden den Garten besuchen. Der Eintritt ist frei, man muss sich aber vorher an der Information im Erdgeschoss anmelden.",
+     "items": [
+      {
+       "p": "Den Garten haben … gemacht.",
+       "o": [
+        "nur Schüler",
+        "Mitarbeiter und Schüler",
+        "Kunden des Kaufhauses"
+       ],
+       "c": 1,
+       "exp": "Empleados junto con alumnos."
+      },
+      {
+       "p": "Die Schüler kommen …",
+       "o": [
+        "zweimal in der Woche.",
+        "nur am Samstag.",
+        "jeden Tag."
+       ],
+       "c": 0,
+       "exp": "Dos veces por semana."
+      },
+      {
+       "p": "Mit dem Geld aus dem Restaurant …",
+       "o": [
+        "macht die Schule Ausflüge.",
+        "bezahlt man die Lehrerin.",
+        "kauft das Kaufhaus Pflanzen."
+       ],
+       "c": 0,
+       "exp": "Para excursiones."
+      },
+      {
+       "p": "Die Glaswand gibt es, weil …",
+       "o": [
+        "das Dach schwer ist.",
+        "Kunden nicht hineingehen sollen.",
+        "es auf dem Dach viel Wind gibt."
+       ],
+       "c": 2,
+       "exp": "Hace mucho viento."
+      },
+      {
+       "p": "Kunden, die den Garten sehen möchten, …",
+       "o": [
+        "müssen sich anmelden.",
+        "müssen Eintritt bezahlen.",
+        "können jeden Tag kommen."
+       ],
+       "c": 0,
+       "exp": "Inscribirse en información; solo el sábado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Der Bürgermeister fährt Rad\n\nSeit einem Jahr hat der Bürgermeister von Lindau kein Dienstauto mehr. Thomas Krüger fährt mit dem Fahrrad zu seinen Terminen – auch im Winter und bei Regen. „Wenn ich von den Bürgern verlange, dass sie das Auto stehen lassen, muss ich selbst ein Vorbild sein“, sagt er.\n\nGanz ohne Probleme ist das nicht. Für weite Fahrten, zum Beispiel in die Landeshauptstadt, nimmt Krüger den Zug. Und einmal kam er zu einer wichtigen Sitzung zu spät, weil er einen Platten hatte. „Seitdem habe ich immer Werkzeug dabei“, lacht er.\n\nDas gesparte Geld – etwa 30.000 Euro im Jahr – nutzt die Stadt für neue Radwege. Zwei Kilometer sind schon fertig, weitere sollen nächstes Jahr kommen.\n\nNicht alle finden die Idee gut. Einige Ladenbesitzer in der Innenstadt haben Angst, dass weniger Kunden kommen, wenn es weniger Parkplätze gibt. Die Stadt will deshalb im Herbst mit ihnen sprechen.",
+     "items": [
+      {
+       "p": "Herr Krüger fährt Fahrrad, weil …",
+       "o": [
+        "er Sport machen muss.",
+        "er ein gutes Beispiel geben will.",
+        "er kein Auto hat."
+       ],
+       "c": 1,
+       "exp": "Quiere ser un ejemplo (Vorbild)."
+      },
+      {
+       "p": "Für weite Reisen …",
+       "o": [
+        "nimmt er ein Taxi.",
+        "leiht er ein Auto.",
+        "fährt er mit dem Zug."
+       ],
+       "c": 2,
+       "exp": "Toma el tren."
+      },
+      {
+       "p": "Einmal kam Herr Krüger zu spät, weil …",
+       "o": [
+        "sein Fahrrad kaputt war.",
+        "es stark geregnet hat.",
+        "der Zug Verspätung hatte."
+       ],
+       "c": 0,
+       "exp": "Pinchó una rueda."
+      },
+      {
+       "p": "Das gesparte Geld …",
+       "o": [
+        "bezahlt neue Radwege.",
+        "ist für neue Parkplätze.",
+        "bekommen die Geschäfte."
+       ],
+       "c": 0,
+       "exp": "Para carriles bici."
+      },
+      {
+       "p": "Manche Geschäftsleute …",
+       "o": [
+        "haben neue Kunden.",
+        "sind gegen weniger Parkplätze.",
+        "fahren jetzt auch Rad."
+       ],
+       "c": 1,
+       "exp": "Temen perder clientes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Musik im Treppenhaus\n\nJeden ersten Freitag im Monat wird das Treppenhaus der Gartenstraße 12 in Kassel zum Konzertsaal. Die Idee hatte Ole Brandt, ein junger Cellist, der im dritten Stock wohnt. „Im Treppenhaus ist der Klang wunderbar“, erzählt er. „Und viele Nachbarn kannten sich vorher gar nicht.“\n\nZuerst spielte Ole allein. Inzwischen machen auch andere Hausbewohner mit: Eine Rentnerin singt, zwei Kinder spielen Flöte. Die Zuschauer sitzen auf den Treppen, und jeder bringt etwas zu trinken mit.\n\nAm Anfang gab es auch Kritik. Ein älterer Herr aus dem Erdgeschoss fand die Musik zu laut. Ole hat mit ihm gesprochen. Jetzt endet das Konzert immer um 21 Uhr – und der Nachbar kommt selbst jedes Mal.\n\nWeil inzwischen auch Leute aus anderen Häusern kommen, ist es oft zu voll. Ole möchte deshalb im Sommer ein Konzert im Hof machen. Dafür braucht er aber noch die Erlaubnis vom Vermieter.",
+     "items": [
+      {
+       "p": "Ole Brandt spielt im Treppenhaus, weil …",
+       "o": [
+        "er keine Wohnung hat.",
+        "der Vermieter es möchte.",
+        "die Musik dort gut klingt."
+       ],
+       "c": 2,
+       "exp": "El sonido es maravilloso."
+      },
+      {
+       "p": "Heute spielen …",
+       "o": [
+        "auch andere Bewohner mit.",
+        "nur Ole.",
+        "nur Profis."
+       ],
+       "c": 0,
+       "exp": "Una jubilada canta, dos niños tocan la flauta."
+      },
+      {
+       "p": "Der Nachbar aus dem Erdgeschoss …",
+       "o": [
+        "kommt jetzt selbst zu den Konzerten.",
+        "ist ausgezogen.",
+        "hat die Polizei gerufen."
+       ],
+       "c": 0,
+       "exp": "Ahora acaba a las 21 h y él va."
+      },
+      {
+       "p": "Die Zuschauer …",
+       "o": [
+        "bringen Getränke mit.",
+        "sitzen auf Stühlen.",
+        "bezahlen Eintritt."
+       ],
+       "c": 0,
+       "exp": "Cada uno trae algo de beber."
+      },
+      {
+       "p": "Für das Konzert im Hof …",
+       "o": [
+        "muss der Vermieter ja sagen.",
+        "sucht Ole Stühle.",
+        "braucht Ole mehr Musiker."
+       ],
+       "c": 0,
+       "exp": "Necesita el permiso del casero."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Kinder kochen für Kinder\n\nIn der Kita „Sonnenschein“ in Rostock gibt es seit einem halben Jahr etwas Besonderes: Einmal pro Woche kochen die Kinder das Mittagessen selbst. Natürlich nicht allein – die Köchin Martina Lehmann hilft ihnen.\n\n„Die Kinder schneiden Gemüse, waschen Salat und rühren die Suppe“, erzählt sie. „Messer sind kein Problem, wenn man ihnen zeigt, wie man sie benutzt.“ Die Kinder sind zwischen vier und sechs Jahre alt.\n\nDie Eltern waren zuerst skeptisch. Inzwischen sind viele begeistert: „Mein Sohn hat früher nie Gemüse gegessen“, erzählt eine Mutter. „Jetzt isst er alles, was er selbst gekocht hat.“\n\nDas Gemüse kommt von einem Bauernhof in der Nähe. Im Herbst fahren die Kinder dorthin und helfen bei der Ernte. Nächstes Jahr möchte die Kita einen eigenen kleinen Garten anlegen. Das Geld dafür sammeln die Eltern auf dem Sommerfest.",
+     "items": [
+      {
+       "p": "Wie oft kochen die Kinder?",
+       "o": [
+        "einmal pro Woche",
+        "einmal im Monat",
+        "jeden Tag"
+       ],
+       "c": 0,
+       "exp": "Una vez por semana."
+      },
+      {
+       "p": "Frau Lehmann meint, Messer …",
+       "o": [
+        "sind für Kinder verboten.",
+        "benutzt nur sie.",
+        "sind kein Problem, wenn man es richtig erklärt."
+       ],
+       "c": 2,
+       "exp": "Si se les enseña."
+      },
+      {
+       "p": "Eine Mutter erzählt, dass ihr Sohn …",
+       "o": [
+        "jetzt Gemüse isst.",
+        "sich geschnitten hat.",
+        "nicht mehr kochen will."
+       ],
+       "c": 0,
+       "exp": "Ahora come todo lo que cocina."
+      },
+      {
+       "p": "Im Herbst …",
+       "o": [
+        "gibt es ein Sommerfest.",
+        "bauen die Kinder einen Garten.",
+        "helfen die Kinder auf einem Bauernhof."
+       ],
+       "c": 2,
+       "exp": "Ayudan en la cosecha."
+      },
+      {
+       "p": "Den Garten …",
+       "o": [
+        "bezahlt das Geld vom Sommerfest.",
+        "gibt es schon.",
+        "schenkt der Bauernhof."
+       ],
+       "c": 0,
+       "exp": "Los padres recaudan en la fiesta."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Hotel, in dem alle arbeiten können\n\nDas Hotel „Lichtblick“ in Bamberg sieht aus wie viele andere Hotels: 30 Zimmer, ein Restaurant, ein kleiner Garten. Aber hier arbeiten 15 Menschen mit Behinderung zusammen mit 10 Kollegen ohne Behinderung.\n\n„Unsere Gäste merken das oft gar nicht“, sagt Hotelchef Markus Fink. „Und wenn doch, finden sie es toll.“ Die Mitarbeiter arbeiten an der Rezeption, in der Küche und beim Putzen. Jeder macht das, was er gut kann.\n\nLena Vogt, 24, arbeitet seit zwei Jahren im Frühstücksraum. „Früher war ich in einer Werkstatt und habe den ganzen Tag Schrauben sortiert“, erzählt sie. „Hier spreche ich mit Menschen aus der ganzen Welt.“\n\nDas Hotel bekommt etwas Geld von der Stadt, muss aber wie jedes andere Hotel Gewinn machen. Im letzten Jahr hat das funktioniert: Fast immer waren alle Zimmer besetzt. Jetzt plant Herr Fink ein zweites Hotel in Nürnberg.",
+     "items": [
+      {
+       "p": "Im Hotel arbeiten …",
+       "o": [
+        "Menschen mit und ohne Behinderung zusammen.",
+        "nur Studenten.",
+        "nur Menschen mit Behinderung."
+       ],
+       "c": 0,
+       "exp": "15 con discapacidad y 10 sin."
+      },
+      {
+       "p": "Die Gäste …",
+       "o": [
+        "finden das Hotel meistens gut.",
+        "sind nur aus Bamberg.",
+        "beschweren sich oft."
+       ],
+       "c": 0,
+       "exp": "Lo encuentran genial."
+      },
+      {
+       "p": "Frau Vogt …",
+       "o": [
+        "kommt aus dem Ausland.",
+        "hatte früher eine weniger interessante Arbeit.",
+        "arbeitet an der Rezeption."
+       ],
+       "c": 1,
+       "exp": "Antes clasificaba tornillos."
+      },
+      {
+       "p": "Das Hotel …",
+       "o": [
+        "muss Geld verdienen.",
+        "hat kein Restaurant.",
+        "bekommt alles von der Stadt."
+       ],
+       "c": 0,
+       "exp": "Debe tener beneficios."
+      },
+      {
+       "p": "Herr Fink möchte …",
+       "o": [
+        "noch ein Hotel eröffnen.",
+        "mehr Zimmer bauen.",
+        "das Hotel verkaufen."
+       ],
+       "c": 0,
+       "exp": "Un segundo hotel en Núremberg."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Weniger Müll im Supermarkt\n\nIm Supermarkt von Familie Arslan in Bremen gibt es fast keine Verpackungen. Nudeln, Reis, Nüsse und sogar Öl stehen in großen Behältern. Die Kunden bringen ihre eigenen Gläser und Dosen mit und füllen ein, so viel sie brauchen.\n\n„Viele ältere Kunden sagen: Das ist wie früher!“, lacht Inhaberin Derya Arslan. Wer keine Gläser dabeihat, kann im Laden welche kaufen oder kostenlos gebrauchte nehmen, die andere Kunden gebracht haben.\n\nBilliger ist das Einkaufen hier nicht immer. „Unsere Produkte sind meistens bio und kommen aus der Region. Das kostet etwas mehr“, erklärt Frau Arslan. Dafür muss man nicht mehr kaufen, als man wirklich braucht.\n\nAm Anfang kamen vor allem junge Leute. Inzwischen kaufen auch Familien und Rentner hier ein. Seit Kurzem bringt Frau Arslan Bestellungen sogar mit dem Lastenrad nach Hause – natürlich auch ohne Plastik.",
+     "items": [
+      {
+       "p": "Im Supermarkt …",
+       "o": [
+        "kann man nur Obst kaufen.",
+        "gibt es nur Plastikverpackungen.",
+        "füllen die Kunden die Waren in eigene Gefäße."
+       ],
+       "c": 2,
+       "exp": "Traen sus tarros."
+      },
+      {
+       "p": "Wer kein Glas dabeihat, …",
+       "o": [
+        "kann ein gebrauchtes bekommen.",
+        "kann nichts kaufen.",
+        "bekommt eine Plastiktüte."
+       ],
+       "c": 0,
+       "exp": "Puede coger uno usado gratis."
+      },
+      {
+       "p": "Die Preise …",
+       "o": [
+        "sind immer niedriger.",
+        "sind manchmal höher als im normalen Supermarkt.",
+        "sind für Rentner billiger."
+       ],
+       "c": 1,
+       "exp": "No siempre es más barato: bio y regional."
+      },
+      {
+       "p": "Heute kaufen hier …",
+       "o": [
+        "Menschen jeden Alters ein.",
+        "nur Familien ein.",
+        "nur junge Leute ein."
+       ],
+       "c": 0,
+       "exp": "Familias y jubilados también."
+      },
+      {
+       "p": "Frau Arslan liefert jetzt …",
+       "o": [
+        "mit dem Auto.",
+        "nur am Wochenende.",
+        "mit einem Fahrrad."
+       ],
+       "c": 2,
+       "exp": "Con bici de carga (Lastenrad)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Dorf rettet seinen Laden\n\nAls der letzte Lebensmittelladen in Oberwald vor zwei Jahren schloss, mussten die 600 Einwohner zum Einkaufen zwölf Kilometer weit fahren. Für viele Ältere ohne Auto war das ein großes Problem.\n\nDann hatte die Bürgermeisterin eine Idee: Die Einwohner kaufen den Laden zusammen. 180 Familien haben je 100 Euro bezahlt. Heute gehört ihnen der „Dorfladen Oberwald“. Zwei Verkäuferinnen sind fest angestellt, außerdem helfen Freiwillige.\n\nIm Laden gibt es nicht nur Lebensmittel. Man kann auch Pakete abgeben, Zeitungen kaufen und Kaffee trinken. „Der Laden ist wieder ein Treffpunkt für das ganze Dorf“, sagt die Bürgermeisterin.\n\nViele Produkte kommen von Bauern aus der Umgebung: Eier, Milch, Honig und Kartoffeln. Nur am Sonntag ist der Laden geschlossen. Gewinn macht er noch nicht, aber er verliert auch kein Geld mehr.",
+     "items": [
+      {
+       "p": "Nach dem Schließen des Ladens …",
+       "o": [
+        "zogen viele Leute weg.",
+        "mussten die Leute weit zum Einkaufen fahren.",
+        "gab es einen Bus zum Supermarkt."
+       ],
+       "c": 1,
+       "exp": "Doce kilómetros."
+      },
+      {
+       "p": "Der neue Laden …",
+       "o": [
+        "gehört der Bürgermeisterin.",
+        "gehört den Familien im Dorf.",
+        "gehört einem Supermarkt."
+       ],
+       "c": 1,
+       "exp": "Lo compraron 180 familias."
+      },
+      {
+       "p": "Im Laden kann man auch …",
+       "o": [
+        "zum Arzt gehen.",
+        "Kleidung kaufen.",
+        "Pakete abgeben."
+       ],
+       "c": 2,
+       "exp": "Paquetes, prensa y café."
+      },
+      {
+       "p": "Viele Lebensmittel …",
+       "o": [
+        "sind sehr billig.",
+        "kommen von Bauern aus der Nähe.",
+        "kommen aus dem Ausland."
+       ],
+       "c": 1,
+       "exp": "De agricultores de la zona."
+      },
+      {
+       "p": "Finanziell …",
+       "o": [
+        "hat der Laden große Probleme.",
+        "verliert der Laden kein Geld mehr.",
+        "macht der Laden viel Gewinn."
+       ],
+       "c": 1,
+       "exp": "No gana todavía, pero ya no pierde."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Lernen im Wald\n\nKein Klassenzimmer, keine Tische, keine Tafel: Die Schüler der Klasse 3b in Würzburg haben jeden Donnerstag Unterricht im Wald. Bei jedem Wetter sind sie von acht bis zwölf Uhr draußen.\n\n„Im Wald lernen die Kinder Mathe mit Stöcken und Steinen“, erklärt Lehrerin Julia Sommer. „Sie messen Bäume, zählen Blätter und schreiben Geschichten über Tiere.“ Die Kinder lieben den Waldtag. Viele sind danach müde, aber glücklich.\n\nAm Anfang hatten einige Eltern Angst, dass ihre Kinder krank werden. „Aber das Gegenteil ist passiert“, sagt Frau Sommer. „Die Kinder sind seltener erkältet als früher.“ Wichtig ist nur die richtige Kleidung: Regenjacke, Gummistiefel und im Winter eine warme Mütze.\n\nDie Schule möchte das Projekt ausbauen. Ab dem nächsten Schuljahr sollen alle dritten Klassen einen Waldtag bekommen. Dafür sucht die Schule noch einen zweiten Förster, der die Lehrer begleitet.",
+     "items": [
+      {
+       "p": "Die Klasse 3b ist im Wald …",
+       "o": [
+        "nur im Sommer.",
+        "jeden Tag.",
+        "einmal pro Woche."
+       ],
+       "c": 2,
+       "exp": "Cada jueves."
+      },
+      {
+       "p": "Im Wald lernen die Kinder …",
+       "o": [
+        "auch Mathematik.",
+        "nur Sport.",
+        "nur über Tiere."
+       ],
+       "c": 0,
+       "exp": "Matemáticas con palos y piedras."
+      },
+      {
+       "p": "Einige Eltern dachten zuerst, …",
+       "o": [
+        "dass die Kinder krank werden.",
+        "dass der Wald zu weit ist.",
+        "dass die Kinder nichts lernen."
+       ],
+       "c": 0,
+       "exp": "Temían que enfermaran."
+      },
+      {
+       "p": "Heute …",
+       "o": [
+        "haben viele Kinder Schnupfen.",
+        "sind die Kinder weniger oft erkältet.",
+        "bleiben die Kinder bei Regen drin."
+       ],
+       "c": 1,
+       "exp": "Lo contrario."
+      },
+      {
+       "p": "Die Schule sucht …",
+       "o": [
+        "Regenjacken.",
+        "neue Lehrer.",
+        "noch einen Förster."
+       ],
+       "c": 2,
+       "exp": "Un segundo guarda forestal."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Mit 70 zum ersten Mal am Computer\n\nHelga Peters ist 72 Jahre alt und hat vor zwei Jahren zum ersten Mal einen Computer benutzt. Heute schreibt sie jeden Tag E-Mails an ihre Enkel in Kanada und macht Videoanrufe mit ihrer Schwester in Spanien.\n\nGelernt hat sie es im „Internet-Café 60 plus“ im Bürgerhaus. Dort helfen Jugendliche älteren Menschen zweimal pro Woche beim Umgang mit Computer, Tablet und Handy. „Die Jungen sind sehr geduldig“, sagt Frau Peters. „Sie erklären alles zehnmal, wenn es sein muss.“\n\nInzwischen hilft Frau Peters selbst anderen Senioren. „Viele haben Angst, etwas kaputt zu machen“, erzählt sie. „Ich sage dann: Das habe ich am Anfang auch gedacht.“\n\nDas Internet-Café ist kostenlos. Die Computer hat eine Firma aus der Stadt geschenkt. Das einzige Problem: Es gibt nur sechs Computer, aber oft kommen zwanzig Leute. Deshalb bittet das Bürgerhaus um Spenden für weitere Geräte.",
+     "items": [
+      {
+       "p": "Frau Peters benutzt den Computer, um …",
+       "o": [
+        "zu arbeiten.",
+        "mit ihrer Familie im Ausland Kontakt zu haben.",
+        "einzukaufen."
+       ],
+       "c": 1,
+       "exp": "Escribe a sus nietos y llama a su hermana."
+      },
+      {
+       "p": "Die Jugendlichen im Internet-Café …",
+       "o": [
+        "erklären alles mit viel Geduld.",
+        "sind Lehrer.",
+        "verkaufen Computer."
+       ],
+       "c": 0,
+       "exp": "Muy pacientes."
+      },
+      {
+       "p": "Heute …",
+       "o": [
+        "arbeitet Frau Peters im Café.",
+        "hilft Frau Peters auch anderen.",
+        "hat Frau Peters keine Angst mehr vor Hunden."
+       ],
+       "c": 1,
+       "exp": "Ayuda a otros mayores."
+      },
+      {
+       "p": "Die Computer …",
+       "o": [
+        "hat eine Firma geschenkt.",
+        "hat das Bürgerhaus gekauft.",
+        "bringen die Senioren mit."
+       ],
+       "c": 0,
+       "exp": "Regalo de una empresa."
+      },
+      {
+       "p": "Das Bürgerhaus braucht …",
+       "o": [
+        "mehr Jugendliche.",
+        "mehr Computer.",
+        "einen größeren Raum."
+       ],
+       "c": 1,
+       "exp": "Solo hay seis; pide donaciones."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Schwimmbad für alle\n\nLange war das alte Hallenbad in Sonnberg geschlossen. Die Stadt hatte kein Geld für die Reparatur. Doch die Bürger wollten nicht aufgeben: Sie gründeten einen Verein, sammelten Spenden und arbeiteten an vielen Wochenenden selbst im Bad.\n\nNach drei Jahren war es so weit: Im Oktober wurde das Bad wieder eröffnet. Heute arbeiten dort zwei bezahlte Bademeister und viele Freiwillige, zum Beispiel an der Kasse oder im Café.\n\nBesonders wichtig ist das Bad für die Schulen. „Vorher mussten die Kinder für den Schwimmunterricht mit dem Bus in die nächste Stadt fahren. Das hat jedes Mal eine Stunde gedauert“, erzählt Vereinschef Paul Krause.\n\nDer Eintritt ist günstig: Erwachsene zahlen drei Euro, Kinder einen Euro. Am Montag ist das Bad geschlossen, weil an diesem Tag geputzt wird. Im nächsten Jahr will der Verein eine Sauna bauen.",
+     "items": [
+      {
+       "p": "Das Bad war geschlossen, weil …",
+       "o": [
+        "es zu alt war, um es zu reparieren.",
+        "die Stadt kein Geld hatte.",
+        "es zu wenig Besucher gab."
+       ],
+       "c": 1,
+       "exp": "No había dinero para la reparación."
+      },
+      {
+       "p": "Die Bürger …",
+       "o": [
+        "haben die Stadt verklagt.",
+        "haben ein neues Bad gebaut.",
+        "haben bei der Reparatur selbst geholfen."
+       ],
+       "c": 2,
+       "exp": "Trabajaron los fines de semana."
+      },
+      {
+       "p": "Im Bad arbeiten …",
+       "o": [
+        "auch Leute ohne Lohn.",
+        "nur Bademeister.",
+        "Schüler."
+       ],
+       "c": 0,
+       "exp": "Muchos voluntarios."
+      },
+      {
+       "p": "Früher hatten die Schulkinder Schwimmunterricht …",
+       "o": [
+        "in einer anderen Stadt.",
+        "im See.",
+        "gar nicht."
+       ],
+       "c": 0,
+       "exp": "En la ciudad vecina, una hora en bus."
+      },
+      {
+       "p": "Am Montag …",
+       "o": [
+        "wird das Bad gereinigt.",
+        "ist das Bad nur für Kinder.",
+        "ist der Eintritt frei."
+       ],
+       "c": 0,
+       "exp": "Día de limpieza."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Ein Fahrrad für jeden\n\nIn der Werkstatt „Rad & Tat“ in Dortmund stehen über hundert alte Fahrräder. Die Leute haben sie gespendet, weil sie sie nicht mehr brauchen. Jeden Samstag reparieren Freiwillige die Räder – zusammen mit jungen Menschen, die neu in Deutschland sind.\n\n„Viele Geflüchtete haben kein Geld für ein Busticket“, sagt Organisator Karim Haddad. „Mit dem Fahrrad können sie zum Deutschkurs oder zur Arbeit fahren.“ Wer ein Rad möchte, muss bei der Reparatur mithelfen. So lernt er gleichzeitig, wie man es selbst repariert.\n\nAuch Deutsch lernen die Teilnehmer in der Werkstatt. „Schraube, Reifen, Kette – diese Wörter vergisst hier niemand“, lacht Haddad.\n\nBis heute hat der Verein über 600 Fahrräder verschenkt. Jetzt sucht er dringend einen größeren Raum, denn die alte Garage ist zu klein. Außerdem braucht er Helfer, die Erfahrung mit Elektrorädern haben.",
+     "items": [
+      {
+       "p": "Die Fahrräder in der Werkstatt …",
+       "o": [
+        "sind neu.",
+        "hat der Verein gekauft.",
+        "haben Leute geschenkt."
+       ],
+       "c": 2,
+       "exp": "Donadas."
+      },
+      {
+       "p": "Herr Haddad sagt, die Räder helfen, …",
+       "o": [
+        "Sport zu machen.",
+        "zum Kurs oder zur Arbeit zu kommen.",
+        "Geld zu verdienen."
+       ],
+       "c": 1,
+       "exp": "Para ir al curso o al trabajo."
+      },
+      {
+       "p": "Wer ein Fahrrad bekommen möchte, …",
+       "o": [
+        "muss zehn Euro bezahlen.",
+        "muss Deutsch sprechen.",
+        "muss bei der Reparatur helfen."
+       ],
+       "c": 2,
+       "exp": "Tiene que ayudar a repararla."
+      },
+      {
+       "p": "In der Werkstatt lernen die Teilnehmer auch …",
+       "o": [
+        "Auto fahren.",
+        "neue deutsche Wörter.",
+        "kochen."
+       ],
+       "c": 1,
+       "exp": "Tornillo, rueda, cadena…"
+      },
+      {
+       "p": "Der Verein braucht …",
+       "o": [
+        "einen größeren Ort.",
+        "Geld für Tickets.",
+        "mehr alte Fahrräder."
+       ],
+       "c": 0,
+       "exp": "Un local más grande y expertos en e-bikes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-lesen-t1-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "lesen",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+     "texto": "Briefe gegen die Einsamkeit\n\nWann haben Sie den letzten Brief mit der Hand geschrieben? Für die Schüler der Gesamtschule Lindenhof ist das kein Problem: Jede Woche schreiben sie Briefe an Bewohner des Altenheims „Abendrot“.\n\nDas Projekt begann während einer Grippewelle, als im Altenheim keine Besucher erlaubt waren. „Viele alte Menschen waren damals sehr einsam“, erzählt die Deutschlehrerin Sabine Kurz. Ihre Schüler schrieben die ersten Briefe als Hausaufgabe. Die Senioren antworteten – und so entstanden richtige Brieffreundschaften.\n\nHeute schreiben 45 Schüler regelmäßig. Sie erzählen von der Schule, ihren Hobbys und ihren Familien. Die Senioren berichten von ihrer Kindheit und geben manchmal Tipps für die Liebe.\n\nEinmal im Jahr treffen sich alle zu einem großen Fest im Altenheim. „Das ist immer sehr emotional“, sagt Frau Kurz. „Manche haben sich ein Jahr lang geschrieben und sehen sich zum ersten Mal.“",
+     "items": [
+      {
+       "p": "Die Schüler schreiben Briefe an …",
+       "o": [
+        "ihre Großeltern.",
+        "ältere Menschen in einem Heim.",
+        "Schüler in anderen Ländern."
+       ],
+       "c": 1,
+       "exp": "A residentes del asilo."
+      },
+      {
+       "p": "Das Projekt begann, als …",
+       "o": [
+        "die Schule einen Wettbewerb machte.",
+        "man im Altenheim niemanden besuchen durfte.",
+        "die Senioren um Briefe baten."
+       ],
+       "c": 1,
+       "exp": "Durante una ola de gripe sin visitas."
+      },
+      {
+       "p": "Die ersten Briefe …",
+       "o": [
+        "haben die Senioren geschrieben.",
+        "waren eine Aufgabe für die Schule.",
+        "waren E-Mails."
+       ],
+       "c": 1,
+       "exp": "Como deberes."
+      },
+      {
+       "p": "Die Senioren schreiben über …",
+       "o": [
+        "das Essen im Heim.",
+        "Politik.",
+        "ihre Kindheit."
+       ],
+       "c": 2,
+       "exp": "Su infancia y consejos de amor."
+      },
+      {
+       "p": "Beim Fest …",
+       "o": [
+        "bekommen die Schüler Noten.",
+        "treffen sich manche zum ersten Mal.",
+        "schreiben alle Briefe."
+       ],
+       "c": 1,
+       "exp": "Se ven por primera vez."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
