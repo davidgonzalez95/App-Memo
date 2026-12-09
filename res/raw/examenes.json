@@ -244606,6 +244606,243 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b2-lesen-t3-p18",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie den Text und die Aufgaben 16 bis 21. Welche Antwort ist richtig?",
+     "texto": "Die Wiederentdeckung des Briefes\n\nIn Zeiten von Messengern und E-Mails schreibt kaum noch jemand Briefe. Umso überraschender ist der Erfolg eines kleinen Vereins aus Göttingen. Er bringt Menschen zusammen, die sich gegenseitig Briefe schreiben möchten – ganz altmodisch, mit Papier, Umschlag und Briefmarke. Über 3000 Mitglieder hat der Verein inzwischen, die jüngste ist zwölf, der älteste 96.\nGegründet hat ihn die Lehrerin Petra Simon. Sie hatte bemerkt, dass ihre Schüler kaum noch in der Lage waren, einen längeren zusammenhängenden Text zu schreiben. „Sie konnten in Sekunden zehn Nachrichten tippen, aber ein Brief an die Großmutter war für sie eine Qual.“ Also begann sie, ihre Klasse mit einer Klasse in Österreich Briefe austauschen zu lassen. Die Begeisterung war so groß, dass auch Eltern und Großeltern mitmachen wollten.\nWas macht den Reiz aus? Viele Mitglieder sprechen von Langsamkeit. Ein Brief braucht Tage, bis er ankommt, und die Antwort noch einmal so lange. „Man denkt mehr nach, bevor man schreibt“, sagt eine Teilnehmerin. „Und man freut sich so sehr, wenn ein Umschlag im Briefkasten liegt.“\nManche Brieffreundschaften dauern schon Jahre. Einige Mitglieder haben sich inzwischen persönlich kennengelernt. Ein Paar hat sich sogar über den Verein gefunden und im letzten Jahr geheiratet.\nGanz ohne Technik kommt der Verein allerdings nicht aus. Die Vermittlung der Brieffreunde läuft über eine Internetseite, auf der man seine Interessen angibt. Simon sieht darin keinen Widerspruch. „Das Internet ist gut, um Menschen zu finden. Um sie wirklich kennenzulernen, ist der Brief besser.“",
+     "items": [
+      {
+       "p": "Was ist das Besondere an dem Verein?",
+       "o": [
+        "Er unterrichtet Kinder im Schreiben am Computer.",
+        "Er verkauft alte Briefmarken.",
+        "Die Mitglieder schreiben sich Briefe auf Papier."
+       ],
+       "c": 2,
+       "exp": "Cartas a la antigua."
+      },
+      {
+       "p": "Warum hat Petra Simon den Verein gegründet?",
+       "o": [
+        "Sie wollte selbst Brieffreunde finden.",
+        "Ihre Schüler hatten Probleme mit längeren Texten.",
+        "Sie suchte Kontakt nach Österreich."
+       ],
+       "c": 1,
+       "exp": "No sabían escribir textos largos."
+      },
+      {
+       "p": "Wie entwickelte sich das Schulprojekt?",
+       "o": [
+        "Die Schüler verloren schnell das Interesse.",
+        "Es wurde von der Schule verboten.",
+        "Auch Familienmitglieder wollten teilnehmen."
+       ],
+       "c": 2,
+       "exp": "Padres y abuelos."
+      },
+      {
+       "p": "Was schätzen die Mitglieder am Briefeschreiben?",
+       "o": [
+        "Dass man schnell eine Antwort bekommt.",
+        "Dass es langsam ist.",
+        "Dass es billig ist."
+       ],
+       "c": 1,
+       "exp": "La lentitud."
+      },
+      {
+       "p": "Was erfährt man über einige Mitglieder?",
+       "o": [
+        "Sie schreiben nur noch E-Mails.",
+        "Zwei von ihnen haben geheiratet.",
+        "Sie haben einen eigenen Verein gegründet."
+       ],
+       "c": 1,
+       "exp": "Una pareja se casó."
+      },
+      {
+       "p": "Welche Rolle spielt das Internet für den Verein?",
+       "o": [
+        "Es wird vollständig abgelehnt.",
+        "Die Briefe werden online verschickt.",
+        "Es hilft, passende Brieffreunde zu finden."
+       ],
+       "c": 2,
+       "exp": "Para encontrar gente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t3-p19",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie den Text und die Aufgaben 16 bis 21. Welche Antwort ist richtig?",
+     "texto": "Arbeiten, wo andere Urlaub machen\n\nMorgens eine Videokonferenz, mittags ein Bad im Meer, nachmittags E-Mails auf der Terrasse: So stellen sich viele das Leben als sogenannter digitaler Nomade vor. Immer mehr Menschen, deren Beruf nur einen Laptop und eine Internetverbindung erfordert, arbeiten für einige Monate von Orten wie Lissabon, Bali oder den Kanarischen Inseln aus.\nPhilipp Wendt, ein 31-jähriger Programmierer aus Köln, lebt seit zwei Jahren so. „Am Anfang fühlte es sich an wie ein endloser Urlaub“, erzählt er. „Aber nach ein paar Monaten merkt man, dass Arbeit eben Arbeit bleibt, egal wo man sitzt.“ Die Zeitverschiebung macht ihm manchmal zu schaffen: Wenn seine Kollegen in Deutschland eine Besprechung haben, ist es auf Bali schon Abend.\nAuch soziale Kontakte sind schwierig. Freundschaften mit anderen Nomaden sind oft oberflächlich, weil alle nach ein paar Wochen weiterziehen. „Ich vermisse es, einen Stammtisch zu haben oder Freunde, die einfach spontan vorbeikommen.“\nFür die Gastländer ist das Phänomen zwiespältig. Einerseits bringen die Nomaden Geld in die lokale Wirtschaft. Andererseits steigen in beliebten Vierteln die Mieten, weil Vermieter lieber an gut verdienende Ausländer vermieten. In Lissabon protestieren Anwohner bereits dagegen.\nRechtlich ist vieles ungeklärt. Wer länger in einem Land arbeitet, muss unter Umständen dort Steuern zahlen. Einige Länder bieten inzwischen spezielle Visa für digitale Nomaden an. Wendt plant, im nächsten Jahr nach Deutschland zurückzukehren. „Ich möchte wieder irgendwo ankommen“, sagt er.",
+     "items": [
+      {
+       "p": "Was brauchen digitale Nomaden für ihre Arbeit?",
+       "o": [
+        "Vor allem einen Computer und Internet.",
+        "Eine Arbeitserlaubnis für jedes Land.",
+        "Ein eigenes Büro im Ausland."
+       ],
+       "c": 0,
+       "exp": "Portátil e internet."
+      },
+      {
+       "p": "Was hat Philipp Wendt mit der Zeit festgestellt?",
+       "o": [
+        "Er verdient mehr Geld.",
+        "Die Arbeit fühlt sich überall gleich an.",
+        "Er arbeitet im Ausland weniger."
+       ],
+       "c": 1,
+       "exp": "El trabajo sigue siendo trabajo."
+      },
+      {
+       "p": "Welches praktische Problem nennt Wendt?",
+       "o": [
+        "Die hohen Flugpreise.",
+        "Das schlechte Internet.",
+        "Die unterschiedlichen Uhrzeiten."
+       ],
+       "c": 2,
+       "exp": "Diferencia horaria."
+      },
+      {
+       "p": "Warum sind Freundschaften schwierig?",
+       "o": [
+        "Die Einheimischen sind unfreundlich.",
+        "Er hat keine Zeit für Freunde.",
+        "Die anderen Nomaden bleiben nur kurz."
+       ],
+       "c": 2,
+       "exp": "Se marchan a las pocas semanas."
+      },
+      {
+       "p": "Welchen Nachteil haben die Gastländer?",
+       "o": [
+        "Die Nomaden zahlen keine Miete.",
+        "Die Mieten werden teurer.",
+        "Es kommen weniger Touristen."
+       ],
+       "c": 1,
+       "exp": "Suben los alquileres."
+      },
+      {
+       "p": "Was plant Wendt?",
+       "o": [
+        "Eine eigene Firma im Ausland zu gründen.",
+        "Wieder in Deutschland zu leben.",
+        "Ein Visum für Bali zu beantragen."
+       ],
+       "c": 1,
+       "exp": "Volver."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b2-lesen-t3-p20",
+   "examen": "goethe",
+   "nivel": "B2",
+   "modulo": "lesen",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Lesen Sie den Text und die Aufgaben 16 bis 21. Welche Antwort ist richtig?",
+     "texto": "Das Museum, das zu den Menschen kommt\n\nViele Menschen gehen nie ins Museum. Sie finden es langweilig, zu teuer oder glauben, dass Kunst nichts mit ihrem Leben zu tun hat. Das Landesmuseum in Oldenburg hat deshalb ein ungewöhnliches Projekt gestartet: Statt darauf zu warten, dass die Besucher kommen, geht das Museum zu ihnen.\nEin umgebauter Lastwagen fährt seit einem Jahr durch kleine Orte in Niedersachsen. Im Inneren gibt es eine kleine Ausstellung mit Gemälden, alten Werkzeugen und Fotografien aus der Region. Die Originale bleiben aus Sicherheitsgründen im Museum, gezeigt werden hochwertige Nachbildungen. Dazu gibt es Bildschirme, auf denen man Details vergrößern kann.\n„Wir halten an Marktplätzen, vor Schulen und Supermärkten“, erklärt die Projektleiterin Hanna Behrens. „Viele Leute kommen eher zufällig herein und bleiben dann eine halbe Stunde.“ Besonders beliebt sei eine Station, an der Besucher eigene alte Fotos mitbringen und scannen lassen können. Die schönsten Bilder werden später im Museum ausgestellt.\nNicht alle im Museum waren von der Idee begeistert. Einige Kollegen fürchteten, dass Kunst auf diese Weise zu stark vereinfacht werde. Behrens sieht das anders. „Wir wollen die Menschen neugierig machen. Wenn jemand danach ins Museum kommt, haben wir unser Ziel erreicht.“\nDie ersten Zahlen geben ihr recht. Der Lastwagen hatte im ersten Jahr über 20.000 Besucher, und die Zahl der Museumsbesucher aus ländlichen Regionen ist deutlich gestiegen. Das Projekt soll nun um zwei Jahre verlängert werden.",
+     "items": [
+      {
+       "p": "Warum wurde das Projekt gestartet?",
+       "o": [
+        "Weil viele Menschen nicht ins Museum gehen.",
+        "Weil das Museum zu viele Kunstwerke hat.",
+        "Weil das Museum renoviert wird."
+       ],
+       "c": 0,
+       "exp": "Llegar a quien no va."
+      },
+      {
+       "p": "Was zeigt die Ausstellung im Lastwagen?",
+       "o": [
+        "Nur moderne Kunst.",
+        "Nachbildungen von Kunstwerken.",
+        "Die wertvollsten Originale."
+       ],
+       "c": 1,
+       "exp": "Réplicas."
+      },
+      {
+       "p": "Wo hält der Lastwagen?",
+       "o": [
+        "An Orten, wo viele Menschen sind.",
+        "Auf Autobahnraststätten.",
+        "Nur vor Museen."
+       ],
+       "c": 0,
+       "exp": "Plazas, escuelas, supermercados."
+      },
+      {
+       "p": "Was können Besucher an einer Station machen?",
+       "o": [
+        "Selbst malen.",
+        "Bilder kaufen.",
+        "Eigene alte Fotos digitalisieren lassen."
+       ],
+       "c": 2,
+       "exp": "Escanear fotos."
+      },
+      {
+       "p": "Was kritisierten einige Kollegen?",
+       "o": [
+        "Die Kunst werde zu sehr vereinfacht.",
+        "Das Projekt sei zu teuer.",
+        "Der Lastwagen sei zu klein."
+       ],
+       "c": 0,
+       "exp": "Simplificación."
+      },
+      {
+       "p": "Was zeigen die ersten Ergebnisse?",
+       "o": [
+        "Der Lastwagen wird verkauft.",
+        "Mehr Menschen vom Land besuchen das Museum.",
+        "Das Projekt hatte kaum Besucher."
+       ],
+       "c": 1,
+       "exp": "Aumento de visitantes rurales."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
