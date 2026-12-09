@@ -236423,6 +236423,2086 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie sind vor kurzem in eine neue Stadt gezogen. Ihre Freundin Carla möchte wissen, wie es Ihnen dort gefällt. Schreiben Sie Carla eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie Ihre neue Wohnung.",
+       "Was gefällt Ihnen an der Stadt, was nicht?",
+       "Laden Sie Carla ein."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Carla,\nvielen Dank für deine Nachricht! Seit drei Wochen wohne ich jetzt in Leipzig. Meine Wohnung ist klein, aber hell, und sie hat einen Balkon mit Blick auf einen Park. Die Stadt gefällt mir sehr gut, weil es viele Cafés und Kinos gibt und man überall mit dem Fahrrad hinfahren kann. Nur die Leute sind am Anfang etwas zurückhaltend, ich kenne noch nicht viele. Hast du Lust, mich im Mai zu besuchen? Dann zeige ich dir meine Lieblingsorte.\nLiebe Grüße\nMaria",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben letzten Samstag an einem Stadtlauf teilgenommen. Ihr Freund Erik konnte nicht kommen. Schreiben Sie Erik eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie den Lauf.",
+       "Wie ist es Ihnen ergangen?",
+       "Schlagen Sie vor, zusammen zu trainieren."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Erik,\nschade, dass du am Samstag nicht beim Stadtlauf warst! Es war ein toller Tag. Über zweitausend Leute sind mitgelaufen, und an der Strecke standen viele Zuschauer, die uns angefeuert haben. Ich bin die zehn Kilometer in einer Stunde gelaufen. Am Ende hatte ich Schmerzen in den Beinen, aber ich war sehr stolz. Nächstes Jahr möchte ich schneller sein. Wollen wir ab nächster Woche zusammen trainieren? Wir könnten zweimal pro Woche im Park laufen.\nViele Grüße\nAhmed",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Nadine hat Ihnen ein Buch zum Geburtstag geschenkt. Sie haben es jetzt gelesen. Schreiben Sie Nadine eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich für das Geschenk.",
+       "Was hat Ihnen am Buch gefallen?",
+       "Empfehlen Sie Nadine auch etwas."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Nadine,\nnoch einmal vielen Dank für das Buch, das du mir zum Geburtstag geschenkt hast! Ich habe es in nur einer Woche gelesen, weil es so spannend war. Am besten hat mir die Hauptfigur gefallen, eine alte Frau, die allein durch Europa reist. Ihre Erlebnisse waren manchmal lustig und manchmal traurig. Jetzt möchte ich dir auch etwas empfehlen: einen Film über eine Bäckerin in Paris. Er läuft gerade im Kino. Vielleicht können wir ihn zusammen ansehen?\nLiebe Grüße\nSofia",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben einen neuen Hund. Ihr Freund Martin weiß das noch nicht. Schreiben Sie Martin eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie, woher der Hund kommt.",
+       "Wie hat sich Ihr Alltag verändert?",
+       "Fragen Sie Martin um einen Gefallen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Martin,\nich habe eine große Neuigkeit: Seit zwei Wochen habe ich einen Hund! Er heißt Bruno und kommt aus dem Tierheim. Er ist drei Jahre alt und sehr lieb. Mein Alltag hat sich ziemlich verändert. Ich stehe jetzt jeden Morgen eine halbe Stunde früher auf, weil wir spazieren gehen. Dafür bin ich viel mehr draußen und fühle mich fitter. Im Juli fahre ich aber für eine Woche zu meinen Eltern. Könntest du Bruno in dieser Zeit nehmen? Du magst doch Hunde.\nViele Grüße\nPaolo",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben an einem Wochenende in einem Kloster Ruhe gesucht. Ihre Kollegin und Freundin Jasmin interessiert sich dafür. Schreiben Sie Jasmin eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Wie war das Wochenende?",
+       "Was haben Sie dort gemacht?",
+       "Geben Sie Jasmin einen Rat."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Jasmin,\ndu hast gefragt, wie mein Wochenende im Kloster war. Es war wirklich erholsam! Das Kloster liegt mitten im Wald, und es gibt dort kein Internet. Am Anfang war das komisch, aber schon nach einem Tag habe ich es genossen. Wir haben lange Spaziergänge gemacht, im Garten geholfen und sehr einfach, aber gut gegessen. Abends habe ich viel gelesen. Wenn du auch fahren möchtest, solltest du früh buchen, weil die Zimmer schnell weg sind. Und nimm warme Schuhe mit!\nLiebe Grüße\nElena",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Sebastian hat Sie gefragt, ob Sie ihm beim Umzug helfen können. Sie haben leider keine Zeit. Schreiben Sie Sebastian eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Entschuldigen Sie sich.",
+       "Erklären Sie, warum Sie nicht helfen können.",
+       "Bieten Sie eine andere Hilfe an."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Sebastian,\nvielen Dank für deine Nachricht. Es tut mir wirklich leid, aber am Samstag kann ich dir beim Umzug nicht helfen. Meine Schwester heiratet an diesem Tag, und ich bin schon seit Freitag bei meiner Familie in Köln. Ich hätte dir sehr gern geholfen! Aber vielleicht kann ich dir anders helfen: Am Sonntagabend bin ich zurück und könnte am Montag nach der Arbeit kommen, um die Kartons auszupacken. Und ich kann dir meine Bohrmaschine leihen.\nViele Grüße\nTomasz",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben einen Sprachkurs im Ausland gemacht. Ihre Freundin Lea möchte auch einen Kurs machen. Schreiben Sie Lea eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Wo waren Sie und wie lange?",
+       "Wie hat Ihnen der Kurs gefallen?",
+       "Geben Sie Lea Tipps."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Lea,\nich bin wieder zurück! Ich war vier Wochen in Málaga und habe dort einen Spanischkurs gemacht. Es war eine tolle Zeit. Der Unterricht war jeden Vormittag, und die Lehrerin war sehr gut. Am Nachmittag haben wir Ausflüge gemacht oder waren am Strand. Ich habe bei einer Gastfamilie gewohnt und musste deshalb immer Spanisch sprechen. Das hat mir am meisten geholfen. Mein Tipp: Wohn auf jeden Fall bei einer Familie und nicht im Hotel. Und buch den Kurs nicht im August, da ist es sehr heiß.\nLiebe Grüße\nAnja",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Kai hat eine neue Stelle bekommen und feiert am Freitag. Sie können nicht kommen. Schreiben Sie Kai eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Gratulieren Sie Kai.",
+       "Warum können Sie nicht kommen?",
+       "Schlagen Sie ein anderes Treffen vor."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Kai,\nherzlichen Glückwunsch zu deiner neuen Stelle! Ich freue mich sehr für dich, weil ich weiß, wie lange du gesucht hast. Leider kann ich am Freitag nicht zu deiner Feier kommen. Meine Mutter hat sich das Bein gebrochen, und ich fahre am Wochenende zu ihr, um ihr im Haushalt zu helfen. Das tut mir wirklich leid. Wollen wir nächste Woche zusammen essen gehen? Ich lade dich ein, und du erzählst mir alles über deinen neuen Job.\nViele Grüße\nIgor",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben vor einem Monat mit einem neuen Hobby angefangen: Sie singen in einem Chor. Ihre Freundin Mia weiß davon noch nichts. Schreiben Sie Mia eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie von dem Chor.",
+       "Warum haben Sie angefangen?",
+       "Laden Sie Mia zu einem Konzert ein."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Mia,\nstell dir vor, ich singe jetzt in einem Chor! Wir sind dreißig Leute und proben jeden Dienstagabend in einer Kirche. Wir singen alte Volkslieder, aber auch moderne Popsongs. Ich habe angefangen, weil ich nach der Arbeit oft gestresst war und etwas für mich machen wollte. Beim Singen vergesse ich alle Sorgen. Außerdem habe ich schon nette Leute kennengelernt. Am zwölften Dezember geben wir unser erstes Konzert. Kommst du? Der Eintritt ist frei.\nLiebe Grüße\nLaura",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben bei einem Wettbewerb eine Reise gewonnen. Sie dürfen eine Person mitnehmen. Schreiben Sie Ihrem Freund Daniel. Schreiben Sie Daniel eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie, was Sie gewonnen haben.",
+       "Was kann man dort machen?",
+       "Fragen Sie, ob Daniel mitkommen möchte."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Daniel,\nich habe tolle Neuigkeiten: Ich habe bei einem Radiowettbewerb eine Reise nach Wien gewonnen! Drei Nächte in einem schönen Hotel im Zentrum, mit Frühstück. In Wien kann man so viel machen: Museen besuchen, in den alten Kaffeehäusern Kuchen essen oder abends in die Oper gehen. Ich darf eine Person mitnehmen, und ich habe sofort an dich gedacht. Die Reise ist im März, das genaue Datum können wir selbst wählen. Hast du Lust mitzukommen? Sag mir bald Bescheid!\nViele Grüße\nKarim",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben am Wochenende auf dem Flohmarkt etwas Besonderes gekauft. Ihre Freundin Svenja sammelt alte Sachen. Schreiben Sie Svenja eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Was haben Sie gekauft?",
+       "Erzählen Sie, wie Sie es gefunden haben.",
+       "Schlagen Sie einen gemeinsamen Flohmarktbesuch vor."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Svenja,\nrate mal, was ich am Samstag auf dem Flohmarkt gefunden habe: eine alte Kamera aus den sechziger Jahren! Sie funktioniert sogar noch. Eigentlich wollte ich nur ein paar Teller kaufen, aber dann habe ich an einem kleinen Stand die Kamera gesehen. Der Verkäufer wollte zuerst vierzig Euro, am Ende habe ich sie für fünfundzwanzig bekommen. Ich weiß, dass du alte Sachen liebst. Nächsten Monat ist wieder Flohmarkt am Hafen. Wollen wir zusammen hingehen? Wir könnten danach frühstücken.\nLiebe Grüße\nHanna",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie waren mit Ihrer Familie in einem Freizeitpark. Ihr Freund Robert möchte mit seinen Kindern auch hinfahren. Schreiben Sie Robert eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Wie war der Tag im Park?",
+       "Was hat den Kindern am besten gefallen?",
+       "Geben Sie Robert Tipps."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Robert,\nam Sonntag waren wir im Freizeitpark, und es war ein super Tag, auch wenn es sehr voll war. Wir waren von zehn bis sieben dort und sind fast alles gefahren. Den Kindern hat die Wildwasserbahn am besten gefallen. Sie sind fünfmal gefahren und waren danach ganz nass! Ich habe ein paar Tipps für dich: Kauf die Karten im Internet, dann sind sie billiger und du musst nicht an der Kasse warten. Und komm früh, weil die Schlangen am Nachmittag sehr lang sind.\nViele Grüße\nYusuf",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Ina hat Sie gefragt, ob Sie mit ihr ein Wochenende in die Berge fahren. Sie möchten lieber ans Meer. Schreiben Sie Ina eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich für die Idee.",
+       "Erklären Sie, warum Sie lieber ans Meer möchten.",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Ina,\nvielen Dank für deine Idee mit dem Wochenende! Ich möchte sehr gern mit dir wegfahren. Allerdings würde ich lieber ans Meer als in die Berge fahren. Ich war im Sommer schon zwei Wochen in den Alpen wandern und habe jetzt Lust auf Wasser und Wind. Außerdem habe ich Probleme mit dem Knie und kann im Moment nicht so gut bergauf gehen. Was hältst du von Rügen? Dort gibt es schöne Strände, und man kann mit dem Fahrrad über die Insel fahren.\nLiebe Grüße\nNora",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben zum ersten Mal selbst Brot gebacken. Ihr Freund Felix backt schon lange. Schreiben Sie Felix eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie, wie es war.",
+       "Was ist nicht so gut gelungen?",
+       "Bitten Sie Felix um Rat."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Felix,\nstell dir vor, ich habe am Sonntag zum ersten Mal Brot gebacken! Ich habe ein einfaches Rezept aus dem Internet genommen, mit Mehl, Wasser, Hefe und Salz. Das Backen hat viel Spaß gemacht, und die ganze Wohnung hat wunderbar gerochen. Leider ist das Brot nicht so hoch geworden wie auf dem Foto, und innen war es etwas feucht. Du backst ja schon seit Jahren. Was habe ich falsch gemacht? Hast du vielleicht ein besseres Rezept für Anfänger?\nViele Grüße\nLucas",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Clara hat ein Baby bekommen. Sie haben das Baby noch nicht gesehen. Schreiben Sie Clara eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Gratulieren Sie Clara.",
+       "Fragen Sie nach dem Baby und der Familie.",
+       "Schlagen Sie einen Besuch vor."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Clara,\nherzlichen Glückwunsch zur Geburt eurer Tochter! Ich habe mich so gefreut, als ich die Nachricht gelesen habe. Wie geht es dir und der kleinen Emma? Schläft sie schon ein bisschen in der Nacht, oder seid ihr sehr müde? Und wie geht es deinem Mann? Ich bin sicher, er ist ein stolzer Papa. Ich würde euch sehr gern besuchen, aber natürlich nur, wenn es euch passt. Wie wäre es nächsten Samstagnachmittag? Ich bringe Kuchen mit und koche euch auch gern etwas.\nGanz liebe Grüße\nVera",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben eine Woche Urlaub zu Hause gemacht. Ihr Freund Ben fragt, was Sie gemacht haben. Schreiben Sie Ben eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie Ihre Woche.",
+       "Was war gut an einem Urlaub zu Hause?",
+       "Was planen Sie für den nächsten Urlaub?"
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Ben,\ndu hast gefragt, was ich im Urlaub gemacht habe. Ich bin dieses Mal zu Hause geblieben. Ich habe endlich mein Zimmer gestrichen, viele Bücher gelesen und Ausflüge in die Umgebung gemacht. Einmal bin ich mit dem Fahrrad zu einem See gefahren, den ich noch nicht kannte. Gut war, dass ich keinen Stress mit Koffern und Flughäfen hatte, und es war viel billiger. Trotzdem möchte ich nächstes Jahr wieder verreisen, vielleicht nach Portugal. Willst du mitkommen?\nViele Grüße\nOmar",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Jonas hat Ihnen geschrieben, dass er Probleme mit seinem Chef hat. Antworten Sie ihm. Schreiben Sie Jonas eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Zeigen Sie Verständnis.",
+       "Erzählen Sie von einer ähnlichen Erfahrung.",
+       "Geben Sie Jonas einen Rat."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Jonas,\nes tut mir leid, dass du so viel Ärger mit deinem Chef hast. Ich kann gut verstehen, dass dich das ärgert, wenn er nie zufrieden ist. Mir ist vor ein paar Jahren etwas Ähnliches passiert. Meine damalige Chefin hat mich oft vor allen Kollegen kritisiert. Am Ende habe ich um ein Gespräch gebeten und ruhig gesagt, wie ich mich fühle. Danach wurde es viel besser. Vielleicht solltest du auch einmal offen mit ihm sprechen. Und wenn das nicht hilft, kannst du immer noch eine neue Stelle suchen.\nViele Grüße\nDimitri",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben in Ihrer Wohnung eine Party gemacht. Ihre Freundin Anke war krank und konnte nicht kommen. Schreiben Sie Anke eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie die Party.",
+       "Was ist Lustiges passiert?",
+       "Fragen Sie, wie es Anke geht."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Anke,\nschade, dass du am Samstag nicht bei meiner Party sein konntest! Es waren fast zwanzig Leute da, und wir haben bis drei Uhr morgens gefeiert. Jeder hat etwas zu essen mitgebracht, deshalb gab es ein riesiges Buffet. Das Lustigste war, als mein Nachbar um Mitternacht geklingelt hat. Wir dachten, er will sich über die Musik beschweren, aber er wollte nur mitfeiern! Wie geht es dir jetzt? Bist du wieder gesund? Ich kann dir gern Suppe vorbeibringen.\nLiebe Grüße\nJulia",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie machen gerade einen Führerschein. Ihre Freundin Melanie hat ihren Führerschein schon lange. Schreiben Sie Melanie eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie, wie die Fahrstunden sind.",
+       "Was ist für Sie schwierig?",
+       "Fragen Sie Melanie, ob sie mit Ihnen üben kann."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Liebe Melanie,\nich mache gerade meinen Führerschein! Ich habe schon zwölf Fahrstunden gehabt. Mein Fahrlehrer ist sehr geduldig, und meistens macht es mir Spaß. Am schwierigsten finde ich das Einparken. Ich brauche immer drei oder vier Versuche, und hinter mir hupen dann die anderen Autos. Auch auf der Autobahn bin ich noch sehr nervös. In vier Wochen habe ich die Prüfung. Könntest du vielleicht am Wochenende mit mir auf einem leeren Parkplatz üben? Das wäre wirklich toll.\nLiebe Grüße\nAylin",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t1-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 20,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben einen Kochkurs für italienisches Essen besucht. Ihr Freund Stefan kocht gern. Schreiben Sie Stefan eine E-Mail (circa 80 Wörter). Schreiben Sie etwas zu allen drei Punkten. Achten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge der Inhaltspunkte, Schluss). Zeit: 20 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie vom Kurs.",
+       "Was haben Sie gelernt?",
+       "Laden Sie Stefan zum Essen ein."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Lieber Stefan,\nich muss dir unbedingt von meinem Kochkurs erzählen! Ich war vier Abende in einer Kochschule und habe gelernt, wie man italienisch kocht. Der Koch kam aus Neapel und war sehr lustig. Am meisten habe ich gelernt, wie man frische Nudeln selbst macht. Das ist gar nicht so schwer, man braucht nur Mehl, Eier und etwas Geduld. Jetzt möchte ich das natürlich zu Hause ausprobieren. Hast du am Freitag Zeit? Ich koche für dich, und du bringst den Wein mit!\nViele Grüße\nGiorgos",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 1",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Homeoffice“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nBernd: „Im Homeoffice arbeitet niemand richtig. Die Leute sitzen auf dem Sofa und schauen fern. Alle sollten wieder ins Büro kommen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich kann Bernds Meinung nicht teilen. Natürlich gibt es Menschen, die sich zu Hause leicht ablenken lassen. Aber viele arbeiten im Homeoffice sogar mehr, weil sie keine Zeit im Stau verlieren und weniger gestört werden. Außerdem können Eltern Familie und Beruf besser verbinden. Trotzdem finde ich, dass man sich regelmäßig im Büro treffen sollte, damit das Team zusammenbleibt. Ich selbst arbeite zwei Tage pro Woche zu Hause und bin an diesen Tagen viel konzentrierter.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 2",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Tempolimit auf der Autobahn“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nSandra: „Ein Tempolimit von 130 auf der Autobahn ist längst überfällig. Es macht die Straßen sicherer und schützt die Umwelt.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich stimme Sandra zu. Auf deutschen Autobahnen fahren manche Leute viel zu schnell, und das ist gefährlich für alle anderen. Mit einem Tempolimit würde es weniger schwere Unfälle geben. Außerdem verbrauchen Autos bei hoher Geschwindigkeit viel mehr Benzin, das ist schlecht für die Umwelt. Andererseits verstehe ich, dass einige Menschen gern schnell fahren und das als Freiheit sehen. Ich selbst fahre meistens nur 120 und komme trotzdem pünktlich an. Ich fühle mich so viel entspannter.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 3",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Soziale Netzwerke“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nJonas: „Ohne soziale Netzwerke wäre ich total allein. Dort habe ich alle meine Freunde und erfahre, was in der Welt passiert.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Jonas teilweise. Soziale Netzwerke sind praktisch, um mit Freunden in Kontakt zu bleiben, besonders wenn sie weit weg wohnen. Aber ich glaube, dass man dort keine echten Freundschaften pflegen kann. Ein Treffen im Café ist viel persönlicher als ein Kommentar unter einem Foto. Außerdem sind viele Nachrichten in den Netzwerken falsch. Ich selbst habe mein Profil letztes Jahr gelöscht. Am Anfang war es komisch, aber jetzt telefoniere ich mehr mit meinen Freunden und fühle mich besser.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 4",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Teure Markenkleidung“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nLisa: „Ich kaufe nur Markenkleidung. Die Qualität ist besser, und man sieht einfach gut aus. Billige Sachen gehen sofort kaputt.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich sehe das anders als Lisa. Es stimmt zwar, dass billige Kleidung manchmal schnell kaputtgeht. Aber teure Marken bedeuten nicht immer gute Qualität. Oft bezahlt man nur für den Namen. Außerdem werden auch viele Markenkleider in Fabriken mit schlechten Arbeitsbedingungen hergestellt. Ich finde es wichtiger, weniger zu kaufen und die Sachen lange zu tragen. Ich kaufe viel auf Flohmärkten und in Secondhand-Läden. Dort finde ich schöne Kleidung für wenig Geld, und es ist gut für die Umwelt.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 5",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Kinder und Computerspiele“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nHerr Lange: „Computerspiele machen Kinder aggressiv und dumm. Eltern sollten sie ganz verbieten.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich finde die Meinung von Herrn Lange zu streng. Natürlich ist es nicht gut, wenn Kinder den ganzen Tag vor dem Bildschirm sitzen. Aber nicht alle Spiele sind schlecht. Es gibt Spiele, bei denen Kinder logisch denken, planen oder mit anderen zusammenarbeiten müssen. Ein Verbot macht die Spiele nur noch interessanter. Besser sind klare Regeln, zum Beispiel eine Stunde pro Tag. Mein Neffe spielt gern, aber er macht auch Sport und trifft seine Freunde. Ich sehe da kein Problem.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 6",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Fahrrad statt Auto“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nPetra: „In der Stadt sollte jeder Fahrrad fahren. Autos machen nur Lärm und Dreck und nehmen allen den Platz weg.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich stimme Petra zum großen Teil zu. In der Stadt ist das Fahrrad oft schneller als das Auto, und man tut gleichzeitig etwas für die Gesundheit. Außerdem wäre die Luft besser, wenn mehr Menschen Rad fahren würden. Allerdings kann nicht jeder das Fahrrad nehmen. Ältere Menschen, Menschen mit Behinderung oder Handwerker mit viel Werkzeug brauchen manchmal ein Auto. Ich selbst fahre jeden Tag mit dem Rad zur Arbeit, auch im Winter. Nur für den Großeinkauf leihe ich mir das Auto meiner Eltern.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 7",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Leben in einer Wohngemeinschaft“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nTobias: „Eine WG ist nur etwas für Studenten. Als Erwachsener braucht man seine eigene Wohnung.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich bin nicht ganz der Meinung von Tobias. Es stimmt, dass in einer WG viele Studenten wohnen. Aber heute leben auch viele Berufstätige und sogar Rentner zusammen. Die Mieten in den Städten sind so hoch, dass eine WG für viele die einzige Lösung ist. Außerdem ist man nicht allein und kann Aufgaben im Haushalt teilen. Natürlich braucht man Regeln, sonst gibt es Streit. Ich habe mit dreißig in einer WG gewohnt und hatte eine wunderbare Zeit. Wir sind bis heute gute Freunde.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 8",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Mit Kindern reisen“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nFrau Krüger: „Reisen mit kleinen Kindern ist nur Stress. Man sollte warten, bis die Kinder älter sind.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Frau Krüger, denn mit kleinen Kindern zu reisen ist wirklich anstrengend. Man muss viel einpacken, und die Kinder brauchen ihren normalen Rhythmus. Trotzdem finde ich, dass man nicht warten muss. Kinder lernen auf Reisen viel Neues, zum Beispiel andere Sprachen und Kulturen. Wichtig ist, das Reiseziel gut zu wählen. Eine kurze Fahrt an die Ostsee ist besser als ein langer Flug. Wir sind mit unserem Sohn schon mit zwei Jahren nach Dänemark gefahren, und es war ein schöner Urlaub.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 9",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Rauchen in der Öffentlichkeit“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nDieter: „Ich rauche seit vierzig Jahren. Jetzt darf man fast nirgends mehr rauchen. Das ist gegen die Freiheit.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich kann Dieter nicht zustimmen. Jeder darf selbst entscheiden, ob er raucht, aber man darf andere Menschen nicht stören oder krank machen. Passivrauchen ist besonders für Kinder gefährlich. Deshalb finde ich die Rauchverbote in Restaurants und auf Spielplätzen richtig. Raucher können ja draußen rauchen, wo niemand gestört wird. Mein Vater hat früher auch viel geraucht. Seit die Verbote gekommen sind, raucht er weniger, und vor einem Jahr hat er ganz aufgehört. Darüber ist unsere ganze Familie froh.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 10",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Bücher oder E-Books“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nMarie: „Ein echtes Buch kann man nicht ersetzen. E-Books haben keine Seele.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Marie gut, denn ein Buch aus Papier hat etwas Besonderes. Man kann die Seiten fühlen, und ein volles Bücherregal sieht schön aus. Andererseits haben E-Books viele Vorteile. Auf einem kleinen Gerät haben hunderte Bücher Platz, das ist im Urlaub sehr praktisch. Außerdem kann man die Schrift größer machen, was für ältere Menschen wichtig ist. Ich selbst lese zu Hause am liebsten richtige Bücher, aber auf Reisen nehme ich immer meinen E-Reader mit. Beides hat also seinen Platz.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 11",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Haushaltsarbeit in der Partnerschaft“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nUwe: „Bei uns macht meine Frau den Haushalt, ich verdiene das Geld. So war es immer, und so funktioniert es gut.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich finde Uwes Meinung altmodisch. Heute arbeiten in den meisten Familien beide Partner, deshalb sollten sie auch die Hausarbeit teilen. Es ist nicht fair, wenn eine Person nach der Arbeit noch kochen, putzen und die Kinder betreuen muss. Natürlich kann jedes Paar selbst entscheiden, wie es leben möchte. Wenn beide zufrieden sind, ist das in Ordnung. Bei uns kocht mein Mann, weil er es besser kann, und ich kümmere mich um die Wäsche und das Bad. So hat jeder seine Aufgaben, und wir streiten nicht.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 12",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Geschenke zu Weihnachten“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nIngrid: „Weihnachten ist nur noch Konsum. Wir sollten aufhören, uns so viele Geschenke zu machen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich gebe Ingrid zum Teil recht. Vor Weihnachten sind die Geschäfte voll, und viele Menschen kaufen Dinge, die niemand braucht. Das kostet viel Geld und ist schlecht für die Umwelt. Trotzdem finde ich Geschenke nicht schlecht. Es macht Freude, jemandem etwas Schönes zu schenken. Wichtig ist nur, dass das Geschenk persönlich ist. In unserer Familie schenkt jeder nur noch einer Person etwas, das wir vorher auslosen. Oft schenken wir auch Zeit, zum Beispiel einen gemeinsamen Ausflug. Das gefällt mir viel besser.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 13",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Tiere in der Stadt“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nKlaus: „Hunde gehören nicht in die Stadt. Überall liegt Hundekot, und die Tiere haben keinen Platz zum Laufen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Klaus, denn es ist wirklich ärgerlich, wenn Hundebesitzer den Kot nicht wegmachen. Aber das ist ein Problem der Menschen, nicht der Tiere. Die meisten Hundebesitzer sind verantwortungsvoll. Außerdem gibt es in vielen Städten große Parks und Hundewiesen, wo die Tiere frei laufen können. Für viele allein lebende oder ältere Menschen ist ein Hund ein wichtiger Begleiter. Meine Nachbarin ist achtzig und geht nur wegen ihres Hundes jeden Tag spazieren. Das hält sie gesund.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 14",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Schönheitsoperationen“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nNina: „Wenn jemand mit seinem Aussehen nicht zufrieden ist, soll er sich operieren lassen. Das ist heute ganz normal.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich sehe das kritischer als Nina. Natürlich darf jeder selbst über seinen Körper entscheiden. Aber jede Operation ist ein Risiko, und manchmal geht etwas schief. Außerdem glaube ich, dass viele junge Menschen durch Fotos im Internet unter Druck stehen. Die Bilder dort sind oft bearbeitet und zeigen kein echtes Aussehen. Wer mit sich selbst unzufrieden ist, sollte zuerst mit jemandem darüber sprechen. Eine Freundin von mir wollte sich die Nase operieren lassen. Heute ist sie froh, dass sie es nicht getan hat.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 15",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Sommerferien“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nFrau Albers: „Sechs Wochen Sommerferien sind zu lang. Die Kinder vergessen alles, und die Eltern wissen nicht, wohin mit ihnen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Frau Albers, denn für berufstätige Eltern sind sechs Wochen wirklich ein Problem. Kaum jemand hat so viel Urlaub. Trotzdem finde ich lange Ferien wichtig. Kinder brauchen Zeit, um sich zu erholen und zu spielen. Sie lernen nicht nur in der Schule, sondern auch, wenn sie draußen sind oder etwas Neues ausprobieren. Statt kürzerer Ferien brauchen wir mehr gute Angebote, zum Beispiel Ferienlager oder Programme in der Stadt. Als Kind habe ich die langen Sommer geliebt.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 16",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Kantinenessen“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nSimon: „Das Essen in unserer Firmenkantine ist ungesund und langweilig. Die Firma sollte mehr für gutes Essen bezahlen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich gebe Simon recht. Viele Menschen essen fast jeden Tag in der Kantine, deshalb ist gutes Essen dort sehr wichtig. Wer mittags nur fettiges Essen bekommt, ist am Nachmittag müde und arbeitet schlechter. Davon hat auch die Firma nichts. Mehr Salat, Gemüse und vegetarische Gerichte wären nicht viel teurer. Außerdem könnten die Mitarbeiter Vorschläge machen. In meiner Firma gibt es einen Briefkasten für Ideen, und seitdem ist das Essen besser geworden. Jetzt gibt es jeden Tag eine Suppe.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 17",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Ehrlichkeit“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nMartin: „Manchmal muss man lügen, um andere nicht zu verletzen. Kleine Lügen sind völlig in Ordnung.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich stimme Martin teilweise zu. Wenn mir eine Freundin ihr neues Kleid zeigt und sehr glücklich ist, sage ich nicht, dass es mir nicht gefällt. Solche kleinen Lügen machen das Leben manchmal leichter. Aber bei wichtigen Dingen finde ich Ehrlichkeit besser, auch wenn es wehtut. Wenn man zu oft lügt, verliert man das Vertrauen der anderen. Ich habe einmal einem Kollegen nicht gesagt, dass sein Projekt Fehler hatte. Später hatte er große Probleme, und ich habe mich schlecht gefühlt.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 18",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Wohnen auf dem Dorf“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nLaura: „Auf dem Dorf ist es langweilig. Es gibt nichts zu tun, und alle wissen alles über dich.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich sehe das anders als Laura. Es stimmt, dass es auf dem Dorf weniger Kinos und Restaurants gibt. Aber dafür hat man Ruhe, Natur und viel Platz. Dass die Leute sich kennen, finde ich eher positiv. Man hilft sich gegenseitig, und Kinder können sicher draußen spielen. Langweilig ist es nur, wenn man selbst nichts macht. In vielen Dörfern gibt es Vereine, Feste und Chöre. Ich bin vor zwei Jahren aus der Stadt aufs Land gezogen und habe dort mehr Freunde gefunden als vorher.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 19",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Fernsehen“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nHerr Wolf: „Fernsehen ist heute überflüssig. Alles, was man braucht, findet man im Internet.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich bin nicht ganz der Meinung von Herrn Wolf. Für viele junge Leute ist das Internet wirklich wichtiger als das Fernsehen. Aber ältere Menschen schauen noch gern fern, weil es einfach ist und keine Technik braucht. Außerdem gibt es im Fernsehen gute Nachrichtensendungen, die gut recherchiert sind. Im Internet findet man dagegen viele falsche Informationen. Ich selbst schaue Filme meistens im Internet, aber die Nachrichten am Abend und große Fußballspiele sehe ich immer noch im Fernsehen mit meiner Familie.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t2-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 20",
+   "minutos": 25,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Fernsehen eine Diskussionssendung zum Thema „Pünktlichkeit“ gesehen. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:\n\nCarlos: „Die Deutschen nehmen Pünktlichkeit viel zu ernst. Fünf oder zehn Minuten zu spät ist doch kein Problem.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter). Zeit: 25 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Reagieren Sie auf die Meinung.",
+       "Nennen Sie Gründe für Ihre Meinung.",
+       "Erzählen Sie von Ihren Erfahrungen."
+      ],
+      "palabras": [
+       70,
+       100
+      ],
+      "modelo": "Ich verstehe Carlos, denn in vielen Ländern ist man entspannter mit der Zeit. Trotzdem finde ich Pünktlichkeit wichtig. Wenn ich zu spät komme, muss der andere auf mich warten, und seine Zeit ist genauso wertvoll wie meine. Bei der Arbeit oder beim Arzt kann Verspätung sogar Probleme machen. Bei Freunden ist es natürlich anders, da sind zehn Minuten nicht schlimm. Wichtig ist, kurz Bescheid zu sagen. Ich habe am Anfang in Deutschland auch gelernt, immer eine Nachricht zu schicken, wenn ich später komme.",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 1",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihre Deutschlehrerin, Frau Schröder, hat für Freitag einen Test angekündigt. Sie sind an diesem Tag auf einer Hochzeit in Ihrer Heimat. Schreiben Sie an Frau Schröder. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Entschuldigen Sie sich und erklären Sie den Grund.",
+       "Fragen Sie nach einem anderen Termin."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Liebe Frau Schröder,\nleider kann ich am Freitag nicht zum Test kommen, weil meine Schwester in Polen heiratet. Das tut mir sehr leid. Könnte ich den Test vielleicht in der nächsten Woche nachschreiben?\nMit freundlichen Grüßen\nAgnieszka Nowak",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 2",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihr Nachbar, Herr Busch, hat Ihnen während Ihres Urlaubs die Post aus dem Briefkasten genommen. Schreiben Sie ihm. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich.",
+       "Laden Sie ihn ein."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Lieber Herr Busch,\nvielen herzlichen Dank, dass Sie in den letzten zwei Wochen meine Post genommen haben. Das war sehr nett von Ihnen. Ich möchte Sie gern am Sonntag zu Kaffee und Kuchen einladen. Passt es Ihnen um 15 Uhr?\nViele Grüße\nRosa Fernández",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 3",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihre Chefin, Frau Dr. Engel, hat Sie zu einem wichtigen Meeting am Montag eingeladen. Sie haben an diesem Tag einen Arzttermin. Schreiben Sie an Frau Dr. Engel. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erklären Sie das Problem.",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Frau Dr. Engel,\nvielen Dank für die Einladung zum Meeting am Montag. Leider habe ich um 10 Uhr einen wichtigen Termin beim Arzt, den ich nicht verschieben kann. Ich könnte aber ab 12 Uhr dabei sein. Wäre das möglich?\nMit freundlichen Grüßen\nMehmet Kaya",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 4",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben einen Platz in einem Kochkurs bei der Volkshochschule. Sie werden für drei Wochen krank geschrieben. Schreiben Sie an die Kursleiterin, Frau Ziegler. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erklären Sie die Situation.",
+       "Fragen Sie, ob Sie die Termine nachholen können."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Frau Ziegler,\nleider muss ich Ihnen mitteilen, dass ich in den nächsten drei Wochen nicht zum Kochkurs kommen kann, weil ich am Knie operiert werde. Gibt es eine Möglichkeit, die Termine in einem späteren Kurs nachzuholen?\nMit freundlichen Grüßen\nOlga Smirnova",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 5",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Der Hausmeister, Herr Kraft, hat in Ihrer Wohnung das kaputte Fenster schnell repariert. Schreiben Sie ihm. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich.",
+       "Sagen Sie, dass es noch ein kleines Problem gibt."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrter Herr Kraft,\nvielen Dank, dass Sie mein Fenster so schnell repariert haben. Jetzt ist es in der Wohnung endlich wieder warm. Leider tropft im Bad noch der Wasserhahn. Könnten Sie ihn sich nächste Woche einmal ansehen?\nMit freundlichen Grüßen\nLinh Nguyen",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 6",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Die Lehrerin Ihres Sohnes, Frau Wagner, möchte Sie zu einem Gespräch treffen. Der vorgeschlagene Termin ist am Dienstag um 14 Uhr. Da arbeiten Sie. Schreiben Sie an Frau Wagner. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, dass Sie nicht kommen können.",
+       "Schlagen Sie einen anderen Termin vor."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Frau Wagner,\nvielen Dank für Ihre Einladung zum Gespräch über Luca. Leider muss ich am Dienstag bis 17 Uhr arbeiten. Wäre auch ein Termin am Donnerstag nach 16 Uhr möglich? Mein Mann könnte dann auch mitkommen.\nMit freundlichen Grüßen\nGiulia Romano",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 7",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben in einem Hotel übernachtet und dort Ihr Ladekabel vergessen. Schreiben Sie an die Rezeption. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie, was Sie vergessen haben.",
+       "Bitten Sie, es Ihnen zu schicken."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe vom 3. bis 5. Mai in Zimmer 214 übernachtet und dort mein weißes Ladekabel vergessen. Es liegt wahrscheinlich neben dem Bett. Könnten Sie es mir bitte schicken? Die Kosten übernehme ich gern.\nMit freundlichen Grüßen\nDavid Costa",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 8",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihre Kollegin, Frau Mertens, hat Sie gefragt, ob Sie am Samstag ihre Schicht übernehmen können. Sie können nicht. Schreiben Sie ihr. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie ab und nennen Sie den Grund.",
+       "Bieten Sie eine andere Lösung an."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Liebe Frau Mertens,\nes tut mir leid, aber am Samstag kann ich Ihre Schicht leider nicht übernehmen. Ich habe meinen Eltern versprochen, ihnen beim Umzug zu helfen. Aber am Sonntag hätte ich Zeit, falls Ihnen das hilft.\nViele Grüße\nPetra Horvat",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 9",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben im Internet ein Fahrrad gekauft. Es ist nach zwei Wochen noch nicht angekommen. Schreiben Sie an den Kundenservice. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie das Problem.",
+       "Fragen Sie, was Sie jetzt tun sollen."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nam 2. März habe ich bei Ihnen ein Fahrrad bestellt und bezahlt (Bestellnummer 48213). Leider ist es bis heute nicht angekommen. Können Sie mir bitte sagen, wo das Paket ist und wann ich es bekomme?\nMit freundlichen Grüßen\nNikos Papadopoulos",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 10",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihr Vermieter, Herr Albrecht, hat Ihnen geschrieben, dass am Mittwoch Handwerker in Ihre Wohnung kommen. Sie sind an diesem Tag zu Hause. Schreiben Sie ihm. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bestätigen Sie den Termin.",
+       "Stellen Sie eine Frage zu den Arbeiten."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrter Herr Albrecht,\nvielen Dank für Ihre Nachricht. Am Mittwoch bin ich den ganzen Tag zu Hause, die Handwerker können also gern kommen. Wie lange werden die Arbeiten ungefähr dauern? Und muss ich vorher die Möbel im Bad wegräumen?\nMit freundlichen Grüßen\nAmira Haddad",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 11",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie sind Mitglied in einem Tennisverein. Sie ziehen in eine andere Stadt und möchten Ihre Mitgliedschaft beenden. Schreiben Sie an den Vorsitzenden, Herrn Pohl. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Kündigen Sie und nennen Sie den Grund.",
+       "Bedanken Sie sich für die schöne Zeit."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrter Herr Pohl,\nhiermit kündige ich meine Mitgliedschaft im Tennisverein zum 30. Juni, weil ich beruflich nach Hamburg ziehe. Ich möchte mich herzlich für die schöne Zeit und die netten Spiele bedanken.\nMit freundlichen Grüßen\nIvana Marković",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 12",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihre Bekannte, Frau Dr. Hoffmann, hat Sie zu ihrem 60. Geburtstag eingeladen. Sie kommen gern. Schreiben Sie ihr. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich und sagen Sie zu.",
+       "Fragen Sie, ob Sie etwas mitbringen sollen."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Liebe Frau Dr. Hoffmann,\nherzlichen Dank für die Einladung zu Ihrem 60. Geburtstag! Ich komme sehr gern und freue mich schon auf den Abend. Kann ich etwas mitbringen, zum Beispiel einen Salat oder einen Kuchen?\nViele Grüße\nSamir Haddad",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 13",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben bei einer Sprachschule einen Kurs gebucht. Die Kursgebühr wurde zweimal von Ihrem Konto abgebucht. Schreiben Sie an die Sprachschule. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie das Problem.",
+       "Bitten Sie um eine Lösung."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe bei Ihnen den Deutschkurs B1 für September gebucht. Leider wurde die Kursgebühr von 390 Euro zweimal von meinem Konto abgebucht. Bitte überweisen Sie mir den Betrag zurück.\nMit freundlichen Grüßen\nCarmen López",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 14",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihr Kollege, Herr Schäfer, geht in Rente. Sie können bei seiner Abschiedsfeier nicht dabei sein. Schreiben Sie ihm. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Entschuldigen Sie sich.",
+       "Wünschen Sie ihm alles Gute."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Lieber Herr Schäfer,\nleider kann ich bei Ihrer Abschiedsfeier am Freitag nicht dabei sein, weil ich auf einer Dienstreise in München bin. Das tut mir sehr leid. Ich wünsche Ihnen für Ihren Ruhestand alles Gute, viel Gesundheit und Zeit für Ihre Enkel!\nHerzliche Grüße\nAnna Berg",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 15",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie möchten für einen Ausflug mit Ihrem Verein einen Raum in einem Restaurant reservieren. Schreiben Sie an das Restaurant. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, wann und für wie viele Personen.",
+       "Fragen Sie nach einem vegetarischen Menü."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich möchte für Samstag, den 14. Juni, um 13 Uhr einen Raum für 25 Personen reservieren. Wir sind ein Wanderverein. Bieten Sie auch ein vegetarisches Menü an? Einige Mitglieder essen kein Fleisch.\nMit freundlichen Grüßen\nKlaus Meier",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 16",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Die Nachbarin über Ihnen, Frau Lorenz, hat Sie gebeten, ihre Katze zu füttern, während sie im Urlaub ist. Sie haben leider keine Zeit. Schreiben Sie ihr. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie höflich ab.",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Liebe Frau Lorenz,\nich würde Ihnen gern helfen, aber leider bin ich in dieser Zeit selbst für eine Woche verreist. Vielleicht kann Herr Weber aus dem Erdgeschoss die Katze füttern? Er hat mir einmal erzählt, dass er Tiere sehr mag.\nViele Grüße\nYuki Tanaka",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 17",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben bei einer Firma ein Vorstellungsgespräch gehabt. Die Personalchefin, Frau Neumann, hat Ihnen die Stelle angeboten. Schreiben Sie ihr. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich und nehmen Sie das Angebot an.",
+       "Fragen Sie nach Ihrem ersten Arbeitstag."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Frau Neumann,\nvielen Dank für Ihr Angebot. Ich freue mich sehr und nehme die Stelle gern an. Könnten Sie mir bitte noch mitteilen, wann mein erster Arbeitstag ist und wann ich an diesem Tag im Büro sein soll?\nMit freundlichen Grüßen\nFatima Benali",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie haben in einem Geschäft eine Jacke gekauft. Zu Hause merken Sie, dass ein Knopf fehlt. Schreiben Sie an das Geschäft. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie das Problem.",
+       "Fragen Sie, was Sie tun können."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nam Samstag habe ich bei Ihnen eine blaue Winterjacke gekauft. Zu Hause habe ich gesehen, dass ein Knopf fehlt. Kann ich die Jacke umtauschen, oder haben Sie einen passenden Knopf für mich?\nMit freundlichen Grüßen\nMarek Wiśniewski",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Ihr Professor, Herr Dr. Lang, hat Sie gebeten, in seinem Seminar ein Referat zu halten. Sie brauchen mehr Zeit. Schreiben Sie ihm. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Erklären Sie Ihr Problem.",
+       "Bitten Sie um einen späteren Termin."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Sehr geehrter Herr Dr. Lang,\nvielen Dank, dass ich im Seminar ein Referat halten darf. Leider habe ich für das Thema noch nicht genug Literatur in der Bibliothek gefunden. Könnte ich das Referat zwei Wochen später halten, also am 20. November?\nMit freundlichen Grüßen\nChen Wei",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-schreiben-t3-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "schreiben",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 15,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Die Kita Ihrer Tochter sucht Eltern, die beim Sommerfest helfen. Schreiben Sie an die Leiterin, Frau Brandt. Schreiben Sie eine E-Mail (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss. Zeit: 15 Minuten.",
+     "escribir": {
+      "puntos": [
+       "Bieten Sie Ihre Hilfe an.",
+       "Sagen Sie, was Sie machen könnten."
+      ],
+      "palabras": [
+       35,
+       55
+      ],
+      "modelo": "Liebe Frau Brandt,\nich habe gelesen, dass Sie für das Sommerfest noch Hilfe suchen. Ich helfe sehr gern. Ich könnte zum Beispiel zwei Kuchen backen und am Nachmittag beim Kinderschminken helfen. Bitte sagen Sie mir, wann ich da sein soll.\nViele Grüße\nNadia Petrova",
+      "revision": [
+       "Están todos los puntos de la tarea",
+       "Registro correcto: du con amigos, Sie en la carta formal",
+       "Conectores y orden del verbo (weil, dass, deshalb, außerdem, trotzdem)",
+       "Aufgabe 2: opinión con argumentos (Meiner Meinung nach…, einerseits… andererseits…)",
+       "Número de palabras cercano al pedido"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
