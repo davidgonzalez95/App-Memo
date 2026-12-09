@@ -1,3 +1,4 @@
+import os
 # Ayudas para los Modellsätze de Schreiben (misma estructura que los sets de Schreiben de examenes.json).
 def F(p,r,exp=""):
     """Campo libre del formulario: r = respuestas aceptadas."""
@@ -11,7 +12,8 @@ def FORM(titulo,consigna,texto,beispiel,items):
     t["items"]=items; return t
 def ESC(titulo,consigna,puntos,palabras,modelo,revision,texto=None):
     n=len(modelo.split())
-    assert palabras[0]<=n<=palabras[1]+10,(titulo,consigna[:40],n,palabras)
+    if os.environ.get("CUENTA") and not palabras[0]<=n<=palabras[1]+10: print("LONGITUD",titulo,n,palabras,modelo[:60].replace("\n"," "))
+    else: assert palabras[0]<=n<=palabras[1]+10,(titulo,consigna[:40],n,palabras)
     t={"titulo":titulo,"consigna":consigna}
     if texto: t["texto"]=texto
     t["escribir"]={"puntos":puntos,"palabras":palabras,"modelo":modelo,"revision":revision}
