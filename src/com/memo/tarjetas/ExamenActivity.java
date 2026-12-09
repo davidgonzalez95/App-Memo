@@ -89,22 +89,33 @@ public class ExamenActivity extends Activity {
         tTitulo.setEllipsize(android.text.TextUtils.TruncateAt.END);
         cab.addView(tTitulo, UI.lpPeso(1));
         prueba = aj.si("exPrueba", false);
-        tPrueba = UI.texto(this, "Prueba", 14, UI.GRIS);
-        tPrueba.setPadding(UI.dp(this, 10), UI.dp(this, 8), UI.dp(this, 12), UI.dp(this, 8));
-        UI.pulsable(tPrueba);
-        tPrueba.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-            prueba = !prueba;
-            aj.pon("exPrueba", prueba);
-            rotulaPrueba();
-            if (prueba) android.widget.Toast.makeText(ExamenActivity.this, "Modo prueba: toca una palabra para traducirla, o mantén pulsado para elegir una frase.", android.widget.Toast.LENGTH_LONG).show();
-            if (m != null && contenido.getChildCount() > 0) pintaSinSaltar();
-        } });
+        // Interruptor de verdad, para que se vea si está encendido o no (antes era solo la palabra «Prueba»).
+        final android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setText("Prueba");
+        sw.setTextSize(14);
+        sw.setSwitchPadding(UI.dp(this, 8));
+        sw.setChecked(prueba);
+        sw.setPadding(UI.dp(this, 8), UI.dp(this, 6), UI.dp(this, 10), UI.dp(this, 6));
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean si) {
+                prueba = si;
+                aj.pon("exPrueba", prueba);
+                rotulaPrueba();
+                if (m != null && contenido.getChildCount() > 0) pintaSinSaltar();
+            }
+        });
+        tPrueba = sw;
         rotulaPrueba();
         cab.addView(tPrueba);
         tReloj = UI.texto(this, "", 15, UI.GRIS);
         tReloj.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         cab.addView(tReloj);
         raiz.addView(cab);
+        avisoPrueba = UI.texto(this, "Modo prueba: toca una palabra para ver su traducción y añadirla a tus mazos. Mantén pulsado para traducir una frase.", 13, UI.VERDE);
+        avisoPrueba.setBackgroundColor(UI.VERDE_SUAVE);
+        avisoPrueba.setPadding(UI.dp(this, 16), UI.dp(this, 8), UI.dp(this, 16), UI.dp(this, 8));
+        raiz.addView(avisoPrueba, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        rotulaPrueba();
         // Teil 1, Teil 2… para saltar a cada parte.
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
@@ -178,9 +189,17 @@ public class ExamenActivity extends Activity {
     void rotulaPrueba() {
         tPrueba.setTextColor(prueba ? UI.VERDE : UI.GRIS);
         tPrueba.setTypeface(prueba ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-        tPrueba.setPaintFlags(prueba ? tPrueba.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG : tPrueba.getPaintFlags() & ~android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+        if (tPrueba instanceof android.widget.Switch) {
+            android.widget.Switch sw = (android.widget.Switch) tPrueba;
+            sw.setThumbTintList(android.content.res.ColorStateList.valueOf(prueba ? UI.VERDE : UI.BORDE));
+            sw.setTrackTintList(android.content.res.ColorStateList.valueOf(prueba ? UI.VERDE_CLARO : UI.LINEA));
+        }
         tPrueba.setContentDescription(prueba ? "Modo prueba activado" : "Modo prueba desactivado");
+        // Franja bajo la cabecera mientras está encendido: qué se puede hacer.
+        if (avisoPrueba != null) avisoPrueba.setVisibility(prueba ? View.VISIBLE : View.GONE);
     }
+
+    TextView avisoPrueba;
 
     /** Texto del examen: en modo prueba se puede tocar para traducir. */
     TextView traducible(TextView t) {
@@ -301,6 +320,9 @@ public class ExamenActivity extends Activity {
                 if (o == q.c) { fondo = UI.VERDE_SUAVE; borde = UI.VERDE; }
                 else if (o == resp[ti][k]) { fondo = UI.ROJO_SUAVE; borde = UI.ROJO; }
             } else if (o == resp[ti][k]) { fondo = UI.AZUL_SUAVE; borde = UI.AZUL; }
+            // La elegida se tiene que ver de un vistazo: relleno azul entero (antes, solo un borde fino).
+            final boolean elegida = !entregado && o == resp[ti][k];
+            final boolean tuya = entregado && o == resp[ti][k];
             View.OnClickListener al = entregado ? null : new View.OnClickListener() {
                 @Override public void onClick(View v) { resp[ti][k] = op; pintaSinSaltar(); }
             };
@@ -318,8 +340,10 @@ public class ExamenActivity extends Activity {
                 LinearLayout f = UI.columna(this);
                 f.setGravity(Gravity.CENTER);
                 f.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 8));
-                f.setBackground(UI.borde(fondo, borde, 10, this));
-                f.addView(UI.texto(this, letra, 13, UI.GRIS));
+                f.setBackground(grueso(fondo, borde, elegida || tuya || (entregado && o == q.c)));
+                TextView lt = UI.texto(this, (elegida || tuya ? "● " : "") + letra, 13, elegida ? UI.AZUL : UI.GRIS);
+                if (elegida) lt.setTypeface(Typeface.DEFAULT_BOLD);
+                f.addView(lt);
                 if (soloTexto) {
                     TextView d = UI.texto(this, dibujo, 15, UI.TINTA);
                     d.setGravity(Gravity.CENTER);
@@ -330,9 +354,12 @@ public class ExamenActivity extends Activity {
                 if (fila.getChildCount() > 0) lp.leftMargin = UI.dp(this, 8);
                 fila.addView(f, lp);
             } else {
-                TextView v = UI.texto(this, (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 15, UI.TINTA);
+                String marca = elegida ? "✓  " : tuya && o != q.c ? "✗  " : entregado && o == q.c ? "✓  " : "";
+                TextView v = UI.texto(this, (letras ? "" : marca) + (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 15,
+                        elegida ? UI.BLANCO : UI.TINTA);
                 v.setPadding(UI.dp(this, 14), UI.dp(this, 11), UI.dp(this, 14), UI.dp(this, 11));
-                v.setBackground(UI.borde(fondo, borde, 10, this));
+                if (elegida) { v.setBackground(UI.redondo(UI.AZUL, 10, this)); v.setTypeface(Typeface.DEFAULT_BOLD); }
+                else v.setBackground(grueso(fondo, borde, tuya || (entregado && o == q.c)));
                 if (al != null) { UI.pulsable(v); v.setOnClickListener(al); }
                 if (prueba && !letras) Prueba.traducibleLargo(this, v, voz);
                 if (letras) {
@@ -361,6 +388,13 @@ public class ExamenActivity extends Activity {
             UI.margen(e, this, 0, 8, 0, 0);
             e.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         }
+    }
+
+    /** Fondo de una opción; con borde de 2 dp para la elegida y la correcta, 1 dp para las demás. */
+    android.graphics.drawable.GradientDrawable grueso(int fondo, int borde, boolean marcada) {
+        android.graphics.drawable.GradientDrawable g = UI.redondo(fondo, 10, this);
+        g.setStroke(UI.dp(this, marcada ? 2 : 1), borde);
+        return g;
     }
 
     /** Separa "🍎🍌 Äpfel" en los dibujos (emojis del JSON) y el texto. */

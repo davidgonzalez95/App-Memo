@@ -35,6 +35,7 @@ public class CapturaActivity extends Activity {
     /** Palabras marcadas para añadir de golpe: forma base → vista de su casilla. */
     final Map<String, TextView> marcadas = new java.util.LinkedHashMap<>();
     final Map<String, TextView> casillas = new HashMap<>();
+    final Map<String, TextView> palabrasVista = new HashMap<>();
     boolean conFoto = true, anadiendo;
     TextView titulo;
     TextToSpeech tts;
@@ -291,9 +292,11 @@ public class CapturaActivity extends Activity {
     // ------------------------------------------------------------------ el texto y sus palabras
 
     void muestra(String t0) {
+        // Palabras partidas a final de línea (Woh-/nung) y saltos de línea de la foto dentro de un párrafo.
+        t0 = t0.replaceAll("([\\p{L}])[-‐­]\\s*\n\\s*([\\p{Ll}])", "$1$2").replaceAll("(?<=[\\p{L},;])\n(?=[\\p{L}])", " ");
         texto = t0.length() > MAX ? t0.substring(0, MAX) : t0;
         contenido.removeAllViews();
-        TextView ayuda = UI.texto(this, "Toca una palabra para traducirla y añadirla. Mantén pulsado para una frase.", 13.5f, UI.GRIS);
+        TextView ayuda = UI.texto(this, "Marca las palabras que quieras y pulsa «Añadir»: cada una será una tarjeta con su traducción y su foto. Toca una palabra para ver su traducción antes.", 13.5f, UI.GRIS);
         contenido.addView(ayuda);
         final LinearLayout nuevas = UI.columna(this);
         contenido.addView(nuevas, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -329,6 +332,31 @@ public class CapturaActivity extends Activity {
 
     static final String[] ORDEN = {"A1", "A2", "B1", "B2", "C1", "C2", "?"};
 
+    /** Forma base aproximada quitando terminaciones (Häusern → Haus no, pero schönen → schön, Kindern → Kind). */
+    static String base(String w) {
+        if (Prueba.NIVEL.containsKey(w)) return w;
+        String[] fin = {"ern", "em", "en", "er", "es", "st", "te", "ten", "e", "n", "s", "t"};
+        for (String f : fin) {
+            if (w.length() - f.length() < 3 || !w.endsWith(f)) continue;
+            String r = w.substring(0, w.length() - f.length());
+            if (Prueba.NIVEL.containsKey(r)) return r;
+            if (Prueba.NIVEL.containsKey(r + "en")) return r + "en";   // machte → machen
+            if (Prueba.NIVEL.containsKey(r + "n")) return r + "n";
+        }
+        if (w.startsWith("ge") && w.length() > 5) {   // gemacht → machen, gekauft → kaufen
+            String r = w.substring(2).replaceAll("(t|en)$", "");
+            if (Prueba.NIVEL.containsKey(r + "en")) return r + "en";
+        }
+        return w;
+    }
+
+    /** ¿Parece una palabra de verdad y no un trozo mal leído de la foto? */
+    static boolean pareceDe(String w) {
+        if (w.length() < 4 || !w.matches("[A-ZÄÖÜa-zäöüß][a-zäöüß]+(?:-[A-ZÄÖÜa-zäöüß][a-zäöüß]+)*")) return false;
+        if (!w.matches(".*[aeiouäöüy].*")) return false;
+        return !w.matches(".*(.)\\1\\1.*");   // tres letras iguales seguidas: basura del escaneo
+    }
+
     /** {palabra tal cual, forma base, nivel o "?"} de lo que no está en ningún mazo, por nivel. */
     static List<String[]> palabrasNuevas(Col col, String texto) {
         Set<String> tengo = new HashSet<>();
@@ -345,14 +373,18 @@ public class CapturaActivity extends Activity {
             String w = m.group();
             if (w.length() < 3 || w.equals(w.toUpperCase(Locale.GERMAN)) && w.length() < 5) continue;   // siglas
             String bajo = w.toLowerCase(Locale.GERMAN);
-            String lema = Prueba.esOficial(bajo) ? bajo : Prueba.LEMA.containsKey(bajo) ? Prueba.LEMA.get(bajo) : bajo;
+            String lema = Prueba.esOficial(bajo) ? bajo : Prueba.LEMA.containsKey(bajo) ? Prueba.LEMA.get(bajo) : base(bajo);
             if (vistas.containsKey(lema) || tengo.contains(lema) || tengo.contains(bajo)) continue;
             String[] nv = Prueba.NIVEL.get(lema);
             if (nv == null) nv = Prueba.NIVEL.get(bajo);
             String nivel = nv == null ? "?" : nv[1].startsWith("g") ? nv[0] : ORDEN[Math.max(3, java.util.Arrays.asList(ORDEN).indexOf(nv[0]))];
             // Sustantivo de la lista oficial: con mayúscula, como en el texto.
             String muestra = nv != null && nv[1].contains("N") ? lema.substring(0, 1).toUpperCase(Locale.GERMAN) + lema.substring(1) : lema;
-            if (nv == null) muestra = w;   // nombres propios y palabras raras: tal cual
+            if (nv == null) {
+                // Sin nivel (compuestas, palabras raras): salen al final, en «Otras», si parecen palabras.
+                if (!pareceDe(w)) continue;
+                muestra = w;
+            }
             vistas.put(lema, new String[]{w, muestra, nivel});
         }
         List<String[]> r = new ArrayList<>(vistas.values());
@@ -367,20 +399,38 @@ public class CapturaActivity extends Activity {
 
     void pintaNuevas(LinearLayout c, List<String[]> l) {
         c.removeAllViews();
-        int conNivel = 0;
-        for (String[] x : l) if (!x[2].equals("?")) conNivel++;
-        TextView s = seccion(conNivel == 0 ? "Todas las palabras ya están en tus mazos" : "No están en tus mazos · " + conNivel);
+        TextView s = seccion(l.isEmpty() ? "Todas las palabras ya están en tus mazos" : "No están en tus mazos · " + l.size());
         c.addView(s);
         String nivel = null;
         int puestas = 0;
         LinearLayout fila = null;
         for (final String[] x : l) {
-            if (x[2].equals("?")) continue;   // sin nivel: nombres propios, erratas del escaneo… se tocan en el texto
             if (!x[2].equals(nivel)) {
                 nivel = x[2];
-                TextView n = UI.negrita(this, nivel, 13, UI.GRIS);
-                c.addView(n);
-                UI.margen(n, this, 2, puestas == 0 ? 0 : 12, 0, 4);
+                // Cabecera del nivel con «Marcar todas»: para hacer muchas tarjetas de golpe.
+                LinearLayout cab = UI.fila(this);
+                cab.setGravity(Gravity.CENTER_VERTICAL);
+                TextView n = UI.negrita(this, nivel.equals("?") ? "Otras (sin nivel)" : nivel, 13, UI.GRIS);
+                cab.addView(n, UI.lpPeso(1));
+                final String esteNivel = nivel;
+                final List<String[]> todas = l;
+                TextView mt = UI.texto(this, "Marcar todas", 13.5f, UI.VERDE);
+                mt.setPadding(UI.dp(this, 10), UI.dp(this, 6), 0, UI.dp(this, 6));
+                UI.pulsable(mt);
+                mt.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    if (anadiendo) return;
+                    boolean todasMarcadas = true;
+                    for (String[] y : todas) if (y[2].equals(esteNivel) && casillas.containsKey(y[1]) && !marcadas.containsKey(y[1])) todasMarcadas = false;
+                    for (String[] y : todas) {
+                        if (!y[2].equals(esteNivel) || !casillas.containsKey(y[1])) continue;
+                        if (todasMarcadas) marcadas.remove(y[1]); else if (!marcadas.containsKey(y[1])) marcadas.put(y[1], palabrasVista.get(y[1]));
+                        pintaCasilla(casillas.get(y[1]), marcadas.containsKey(y[1]));
+                    }
+                    pintaBarra();
+                } });
+                cab.addView(mt);
+                c.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(cab, this, 2, puestas == 0 ? 0 : 12, 0, 2);
                 fila = null;
             }
             // Las palabras de un nivel, seguidas y separadas por «·», como una línea de texto que se puede tocar.
@@ -400,6 +450,7 @@ public class CapturaActivity extends Activity {
             lc.rightMargin = UI.dp(this, 14);
             r.addView(cas, lc);
             final TextView w = UI.texto(this, x[1], 15.5f, UI.TINTA);
+            palabrasVista.put(x[1], w);
             w.setPadding(0, UI.dp(this, 9), UI.dp(this, 2), UI.dp(this, 9));
             UI.pulsable(w);
             w.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {

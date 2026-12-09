@@ -30,14 +30,14 @@ public class Graficos {
         public Barras(Context c) {
             super(c);
             // Ejes como los de Anki: línea con marcas, sin rejilla; el acumulado es un área gris.
-            t.setColor(UI.azul ? 0xFFFFFFFF : UI.oscuro ? 0xFFBDBDBD : 0xFF555555);
+            t.setColor(UI.azul ? 0xFFDDE5F2 : UI.oscuro ? 0xFFBDBDBD : 0xFF555555);
             t.setTextSize(UI.dp(c, 10));
-            g.setColor(UI.azul ? 0xFFD6E3F7 : UI.oscuro ? 0xFF8A8A8A : 0xFF9E9E9E);
+            g.setColor(UI.azul ? 0xFFA7B4CB : UI.oscuro ? 0xFF8A8A8A : 0xFF9E9E9E);
             g.setStrokeWidth(Math.max(1, UI.dp(c, 0.8f)));
-            linea.setColor(UI.azul ? 0xAAFFFFFF : UI.oscuro ? 0x66FFFFFF : 0x55000000);
+            linea.setColor(UI.azul ? 0x66FFFFFF : UI.oscuro ? 0x66FFFFFF : 0x55000000);
             linea.setStyle(Paint.Style.STROKE);
             linea.setStrokeWidth(UI.dp(c, 0.8f));
-            area.setColor(UI.azul ? 0x2EFFFFFF : UI.oscuro ? 0x22FFFFFF : 0x16000000);
+            area.setColor(UI.azul ? 0x22FFFFFF : UI.oscuro ? 0x22FFFFFF : 0x16000000);
             marca.setColor(0x1A2E6B52);
         }
 
@@ -330,7 +330,7 @@ public class Graficos {
             java.util.List<Integer> vals = new java.util.ArrayList<>();
             if (porDia != null) vals.addAll(porDia.values());
             java.util.Collections.sort(vals);
-            int vacio = UI.azul ? 0xFF3A66AE : UI.oscuro ? 0xFF3A3A3D : 0xFFEBEDF0;
+            int vacio = UI.azul ? 0xFF26406E : UI.oscuro ? 0xFF3A3A3D : 0xFFEBEDF0;
             RectF r = new RectF();
             for (int sem = 0; sem < 53; sem++) {
                 for (int i = 0; i < 7; i++) {

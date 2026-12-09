@@ -14,6 +14,10 @@ from temas_a2 import A2
 from temas_b1 import B1
 from temas_b2 import B2
 from temas_c1 import C1
+from sencillo_a import SENCILLO as SA, CATEGORIAS
+from sencillo_b import SENCILLO as SB
+
+SENCILLO = dict(SA, **SB)
 
 NIVELES = [("A1", A1), ("A2", A2), ("B1", B1), ("B2", B2), ("C1", C1)]
 
@@ -31,6 +35,8 @@ def valida(t):
             for fila in b[1]:
                 if len(fila) != ancho:
                     err.append("tabla desigual: %r" % (fila,))
+        elif b[0] == "k":
+            assert isinstance(b[1], str)
         elif b[0] == "e":
             if len(b) != 3:
                 err.append("ejemplo mal: %r" % (b,))
@@ -57,19 +63,28 @@ def main():
             if t["id"] in ids:
                 print("id repetido", t["id"]); malos += 1
             ids.add(t["id"])
+            # Teoría sencilla (sencillo_a/b.py): título claro, categoría y explicación sin jerga.
+            s = SENCILLO.get(t["id"])
+            if s is None:
+                print("sin teoría sencilla:", t["id"]); malos += 1; continue
+            if s["cat"] not in CATEGORIAS:
+                print("categoría desconocida:", t["id"], s["cat"]); malos += 1
+            for e in valida(dict(t, teoria=s["teoria"])):
+                print(nivel, t["id"], "(sencillo)", e); malos += 1
             teoria = []
-            for b in t["teoria"]:
+            for b in s["teoria"]:
                 if b[0] == "p": teoria.append({"p": b[1]})
+                elif b[0] == "k": teoria.append({"k": b[1]})
                 elif b[0] == "t": teoria.append({"t": b[1]})
                 else: teoria.append({"e": [b[1], b[2]]})
-            temas.append(dict(id=t["id"], nivel=nivel, titulo=t["titulo"], resumen=t["resumen"],
+            temas.append(dict(id=t["id"], nivel=nivel, cat=s["cat"], titulo=s["titulo"], resumen=t["resumen"],
                               teoria=teoria,
                               ej=[dict(f=f, o=o, c=c, x=x) for f, o, c, x in t["ej"]]))
     if malos:
         sys.exit("%d errores" % malos)
     destino = os.path.join(aqui, "..", "..", "res", "raw", "gramatica.json")
     with open(destino, "w", encoding="utf-8") as f:
-        json.dump(dict(niveles=[n for n, _ in NIVELES], temas=temas), f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(dict(niveles=[n for n, _ in NIVELES], categorias=CATEGORIAS, temas=temas), f, ensure_ascii=False, separators=(",", ":"))
     print(len(temas), "temas,", sum(len(t["ej"]) for t in temas), "ejercicios ->", os.path.normpath(destino))
 
 

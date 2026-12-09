@@ -54,7 +54,7 @@ public class Ficha {
 
     /** Grupos del filtro de Tarjetas, en el orden en que se ofrecen. */
     public static final String[] GRUPOS = {"Sustantivos", "Verbos", "Phrasal verbs", "Adjetivos", "Adverbios", "Preposiciones",
-            "Conjunciones", "Pronombres", "Determinantes", "Números", "Exclamaciones", "Expresiones", "Frases", "Sin tipo"};
+            "Conjunciones", "Pronombres", "Determinantes", "Números", "Exclamaciones", "Expresiones", "Frases", "Prefijos y sufijos", "Sin tipo"};
 
     static String grupo(String t) {
         if (t.isEmpty()) return "Sin tipo";
@@ -72,6 +72,7 @@ public class Ficha {
             case "Exclamación": return "Exclamaciones";
             case "Expresión": return "Expresiones";
             case "Frase": return "Frases";
+            case "Prefijo": return "Prefijos y sufijos";
             default: return "Sin tipo";
         }
     }

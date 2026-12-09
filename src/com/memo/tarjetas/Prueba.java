@@ -361,6 +361,7 @@ public class Prueba {
         TextView te = linea(a, c, est, 14, UI.TINTA, 0);
         te.setLineSpacing(UI.dp(a, 3), 1f);
         if (!r.enMazos.isEmpty()) return;
+        if (!r.palabra) return;   // una frase entera no es una tarjeta: se traduce, pero no se guarda
         final Col col = Col.get(a);
         if (col.vacia() || col.mazos.isEmpty()) return;
         // Añadir: primero solo el botón; al tocarlo se abre la tarjeta para retocarla.

@@ -258,7 +258,7 @@ public class Imagenes {
         }
         String tipo = Texto.tipo(campos[0], campos[1]);
         // Frases, adverbios y expresiones largas no tienen una foto que ayude: mejor sin imagen.
-        if (tipo == null || tipo.equals("Frase") || tipo.equals("Adverbio")) return null;
+        if (tipo == null || tipo.equals("Frase") || tipo.equals("Adverbio") || tipo.equals("Prefijo")) return null;
         String es = Texto.esBusqueda(campos[1], tipo);
         if (es == null) return null;
         String[] s = Texto.sustantivo(Texto.plano(campos[0]));
@@ -353,6 +353,53 @@ public class Imagenes {
             String low = th.toLowerCase(Locale.ROOT);
             if (low.contains(".svg") || low.contains("map") || low.contains("karte") || low.contains("flag") || low.contains("coat_of_arms") || low.contains("wappen")) continue;
             return th;
+        }
+        return null;
+    }
+
+    /**
+     * Foto (P18) del elemento de Wikidata que se llama "palabra" en "idioma" y tiene como nombre o alias
+     * en español alguna de "esperadas". Misma idea que confirmada(): si no coincide el significado, null.
+     */
+    static String deWikidata(String idioma, String palabra, java.util.List<String> esperadas) throws Exception {
+        if (palabra == null || palabra.trim().isEmpty()) return null;
+        String api = "https://www.wikidata.org/w/api.php?format=json";
+        JSONObject b = new JSONObject(new String(baja(api + "&action=wbsearchentities&type=item&limit=6&language=" + idioma
+                + "&uselang=" + idioma + "&search=" + URLEncoder.encode(palabra.trim(), "UTF-8")), "UTF-8"));
+        JSONArray r = b.optJSONArray("search");
+        if (r == null || r.length() == 0) return null;
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0; i < r.length(); i++) { if (ids.length() > 0) ids.append('|'); ids.append(r.getJSONObject(i).optString("id")); }
+        JSONObject e = new JSONObject(new String(baja(api + "&action=wbgetentities&props=labels|aliases|claims&languages=es|" + idioma
+                + "&ids=" + URLEncoder.encode(ids.toString(), "UTF-8")), "UTF-8")).optJSONObject("entities");
+        if (e == null) return null;
+        java.util.Set<String> buenas = new java.util.HashSet<>();
+        for (String x : esperadas) { String n = norma(x); if (!n.isEmpty()) buenas.add(n); }
+        String buscada = norma(palabra);
+        for (String id : ids.toString().split("\\|")) {
+            JSONObject en = e.optJSONObject(id);
+            if (en == null) continue;
+            // El nombre en su idioma tiene que ser la palabra (no basta con que salga en la búsqueda).
+            JSONObject lab = en.optJSONObject("labels");
+            String propio = lab != null && lab.optJSONObject(idioma) != null ? norma(lab.getJSONObject(idioma).optString("value")) : "";
+            if (!propio.equals(buscada)) continue;
+            java.util.List<String> nombres = new java.util.ArrayList<>();
+            if (lab != null && lab.optJSONObject("es") != null) nombres.add(lab.getJSONObject("es").optString("value"));
+            JSONObject al = en.optJSONObject("aliases");
+            JSONArray als = al == null ? null : al.optJSONArray("es");
+            if (als != null) for (int i = 0; i < als.length(); i++) nombres.add(als.getJSONObject(i).optString("value"));
+            boolean ok = false;
+            for (String n : nombres) { String m = norma(n); if (buenas.contains(m) || buenas.contains(m + "s") || (m.endsWith("s") && buenas.contains(m.substring(0, m.length() - 1)))) ok = true; }
+            if (!ok) continue;
+            JSONObject cl = en.optJSONObject("claims");
+            JSONArray p18 = cl == null ? null : cl.optJSONArray("P18");
+            if (p18 == null || p18.length() == 0) continue;
+            JSONObject dv = p18.getJSONObject(0).optJSONObject("mainsnak") == null ? null : p18.getJSONObject(0).getJSONObject("mainsnak").optJSONObject("datavalue");
+            String fichero = dv == null ? null : dv.optString("value", null);
+            if (fichero == null) continue;
+            String low = fichero.toLowerCase(Locale.ROOT);
+            if (low.endsWith(".svg") || low.contains("map") || low.contains("karte") || low.contains("flag") || low.contains("wappen")) continue;
+            return "https://commons.wikimedia.org/wiki/Special:FilePath/" + URLEncoder.encode(fichero.replace(' ', '_'), "UTF-8").replace("+", "_") + "?width=500";
         }
         return null;
     }
@@ -472,6 +519,8 @@ public class Imagenes {
             java.util.List<String> otra = java.util.Collections.singletonList(pal[0]);
             String url = confirmada(lang, pal[0], "es", es);
             if (url == null) url = confirmada("es", pal[1], lang, otra);
+            // Wikidata: el concepto cuyo nombre en alemán/inglés es la palabra y en español la traducción.
+            if (url == null && "s".equals(pal[2])) url = deWikidata(lang, pal[0], es);
             return url != null && guarda(a, col, nid, url);
         } catch (Exception e) {
             return false;

@@ -105,7 +105,7 @@ public class Estadisticas {
     /** Fondo de cada gráfica, el de AnkiDroid. */
     static int TARJ = 0;
     LinearLayout seccion(String titulo, String explica) {
-        TARJ = UI.azul ? 0xFF2C5AA0 : UI.oscuro ? 0xFF2F2F31 : 0xFFFFFFFF;
+        TARJ = UI.azul ? 0xFF1B2D4E : UI.oscuro ? 0xFF2F2F31 : 0xFFFFFFFF;
         // Cada gráfica en su tarjeta, como en AnkiDroid: título grande a la izquierda y explicación centrada.
         LinearLayout s = UI.columna(c);
         s.setPadding(UI.dp(c, 18), UI.dp(c, 16), UI.dp(c, 18), UI.dp(c, 18));
@@ -113,12 +113,12 @@ public class Estadisticas {
         // Plana, con borde fino y esquinas apenas redondeadas (la sombra solo salía por abajo en el tema claro).
         g.setColor(TARJ);
         g.setCornerRadius(UI.dp(c, 4));
-        g.setStroke(Math.max(1, UI.dp(c, 1)), UI.azul ? 0xFF4D78BD : UI.oscuro ? 0xFF3A3B42 : 0xFFDDDCD8);
+        g.setStroke(Math.max(1, UI.dp(c, 1)), UI.azul ? 0xFF2B4068 : UI.oscuro ? 0xFF3A3B42 : 0xFFDDDCD8);
         s.setBackground(g);
         TextView t = UI.texto(c, titulo, 27, UI.TINTA);
         s.addView(t);
         View raya = new View(c);
-        raya.setBackgroundColor(UI.azul ? 0xFF6E92CC : UI.oscuro ? 0xFF55565A : 0xFFD6D6D6);
+        raya.setBackgroundColor(UI.azul ? 0xFF3B5482 : UI.oscuro ? 0xFF55565A : 0xFFD6D6D6);
         s.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, UI.dp(c, 1))));
         UI.margen(raya, c, 0, 10, 0, 0);
         if (explica != null) {
@@ -136,7 +136,7 @@ public class Estadisticas {
     View segmentos(String[] ops, int actual, final Elige al) {
         LinearLayout f = UI.fila(c);
         f.setGravity(Gravity.CENTER);
-        int azul = UI.azul ? 0xFFFFFFFF : UI.oscuro ? 0xFF9CC4FF : 0xFF1A73E8;
+        int azul = UI.azul ? 0xFF8DB8FF : UI.oscuro ? 0xFF9CC4FF : 0xFF1A73E8;
         for (int i = 0; i < ops.length; i++) {
             final int k = i;
             LinearLayout op = UI.fila(c);
@@ -373,7 +373,7 @@ public class Estadisticas {
         TextView ant = UI.texto(c, "◄", 12, UI.TINTA), sig = UI.texto(c, "►", 12, UI.TINTA);
         for (TextView x : new TextView[]{ant, sig}) {
             x.setGravity(Gravity.CENTER);
-            x.setBackground(UI.borde(UI.azul ? 0xFF234E92 : UI.oscuro ? 0xFF242426 : 0xFFF2F2F2, UI.azul ? 0xFF6E92CC : UI.oscuro ? 0xFF55565A : 0xFFCCCCCC, 5, c));
+            x.setBackground(UI.borde(UI.azul ? 0xFF20355A : UI.oscuro ? 0xFF242426 : 0xFFF2F2F2, UI.azul ? 0xFF3B5482 : UI.oscuro ? 0xFF55565A : 0xFFCCCCCC, 5, c));
             UI.pulsable(x);
         }
         TextView a = UI.texto(c, String.valueOf(anio), 14, UI.TINTA);
@@ -411,7 +411,7 @@ public class Estadisticas {
         pon(s, cal, 12);
         // Al tocar un día sale el detalle, como el globo de Anki.
         final LinearLayout det = UI.columna(c);
-        det.setBackground(UI.redondo(UI.azul ? 0xFF234E92 : UI.oscuro ? 0xFF232325 : 0xFFF3F3F3, 8, c));
+        det.setBackground(UI.redondo(UI.azul ? 0xFF20355A : UI.oscuro ? 0xFF232325 : 0xFFF3F3F3, 8, c));
         det.setPadding(UI.dp(c, 12), UI.dp(c, 10), UI.dp(c, 12), UI.dp(c, 12));
         det.setVisibility(View.GONE);
         cal.oyente = new Graficos.Calendario.OyenteDia() {
