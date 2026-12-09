@@ -204647,6 +204647,1406 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben heute Geburtstag und machen am Abend eine kleine Feier. Ihr Freund Ole weiß das noch nicht. Schreiben Sie Ole eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Laden Sie ihn ein.",
+       "Sagen Sie, wann und wo.",
+       "Bitten Sie ihn, etwas mitzubringen."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Ole,\nheute habe ich Geburtstag und feiere am Abend bei mir. Komm doch auch! Wir fangen um acht an. Kannst du bitte Chips mitbringen?\nLG Pia",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie sind im Zug. Der Zug hat Verspätung. Ihre Kollegin Frau Brandt wartet im Büro auf Sie. Schreiben Sie ihr eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Entschuldigen Sie sich.",
+       "Warum kommen Sie später?",
+       "Wann sind Sie da?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Frau Brandt,\nentschuldigen Sie bitte, ich komme heute später. Mein Zug hat eine halbe Stunde Verspätung. Ich bin gegen zehn Uhr im Büro.\nViele Grüße\nAli Demir",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben im Supermarkt Ihre Nachbarin Frau Kurz getroffen. Sie hat Ihnen ihre Tasche gegeben, aber vergessen, ihren Schirm mitzunehmen. Schreiben Sie ihr eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was haben Sie?",
+       "Wo ist der Gegenstand jetzt?",
+       "Wann kann sie ihn holen?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Frau Kurz,\nSie haben im Supermarkt Ihren Schirm bei mir vergessen. Er ist jetzt in meiner Wohnung. Sie können ihn heute ab 17 Uhr abholen.\nViele Grüße\nIrina",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie möchten mit Ihrer Freundin Jana am Samstag schwimmen gehen. Schreiben Sie Jana eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Machen Sie den Vorschlag.",
+       "Sagen Sie, wohin Sie gehen möchten.",
+       "Wann treffen Sie sich?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hi Jana,\nhast du Lust, am Samstag schwimmen zu gehen? Ich möchte ins Freibad am See, da ist es schön. Treffen wir uns um zwei am Eingang?\nLiebe Grüße\nMarta",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Sohn ist krank und kann heute nicht zum Fußballtraining. Schreiben Sie dem Trainer, Herrn Koch, eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was ist passiert?",
+       "Wie lange fehlt Ihr Sohn?",
+       "Fragen Sie nach dem Spiel am Wochenende."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Lieber Herr Koch,\nmein Sohn Leon hat Fieber und kann heute nicht zum Training kommen. Er bleibt wohl bis Freitag zu Hause. Darf er am Sonntag trotzdem mitspielen?\nGruß Anna Weber",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben einen neuen Kühlschrank bestellt. Der Lieferant kommt morgen. Sie sind nicht zu Hause. Schreiben Sie Ihrem Mitbewohner Paul eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was kommt morgen?",
+       "Wann kommt der Lieferant?",
+       "Was soll Paul machen?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Paul,\nmorgen kommt der neue Kühlschrank. Der Lieferant kommt zwischen acht und zehn Uhr. Kannst du bitte zu Hause sein und ihm die Küche zeigen?\nDanke! Jonas",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie waren gestern bei Ihrer Freundin Lisa zum Essen. Schreiben Sie Lisa eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich.",
+       "Was hat Ihnen besonders gefallen?",
+       "Laden Sie Lisa zu sich ein."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Lisa,\nvielen Dank für den schönen Abend gestern! Dein Gemüsecurry war wirklich super. Nächste Woche koche ich für dich. Hast du am Freitag Zeit?\nLG Sara",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie sind im Kaufhaus und sehen eine Jacke für Ihren Bruder Tim. Schreiben Sie Tim eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was haben Sie gesehen?",
+       "Wie viel kostet es?",
+       "Fragen Sie nach seiner Größe."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hi Tim,\nich bin gerade im Kaufhaus und sehe eine tolle Winterjacke für dich. Sie kostet nur 49 Euro. Welche Größe hast du? M oder L?\nGruß Nora",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie kommen heute nicht zum Deutschkurs. Schreiben Sie Ihrer Kurskollegin Mei eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, dass Sie nicht kommen.",
+       "Warum nicht?",
+       "Bitten Sie Mei um etwas."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Mei,\nich kann heute leider nicht zum Kurs kommen. Ich habe einen Termin beim Jobcenter. Kannst du mir bitte die Hausaufgaben schicken?\nDanke! Pedro",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie sind mit Ihrem Freund Max im Café verabredet. Sie warten schon zwanzig Minuten. Schreiben Sie Max eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Wo sind Sie?",
+       "Fragen Sie, wo er ist.",
+       "Was machen Sie jetzt?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Max,\nich sitze schon seit zwanzig Minuten im Café Mondschein. Wo bist du? Hast du unseren Termin vergessen? Ich warte noch zehn Minuten, dann gehe ich.\nGruß Tom",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Nachbarin Frau Yilmaz hat gestern Ihre Blumen gegossen. Schreiben Sie ihr eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich.",
+       "Erzählen Sie kurz von Ihrer Reise.",
+       "Was bringen Sie ihr mit?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Frau Yilmaz,\nvielen Dank, dass Sie meine Blumen gegossen haben! Der Urlaub in Portugal war wunderschön. Ich habe Ihnen Schokolade und Kaffee mitgebracht.\nViele Grüße\nLaura",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie möchten am Sonntag mit Ihrer Familie in den Zoo. Ihre Schwester Eva soll mitkommen. Schreiben Sie Eva eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Laden Sie Eva ein.",
+       "Wie fahren Sie hin?",
+       "Was soll Eva mitbringen?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Eva,\nwir gehen am Sonntag mit den Kindern in den Zoo. Kommst du mit? Wir fahren um zehn mit der S-Bahn. Bring bitte etwas zu trinken mit.\nKuss Katrin",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben bei der Arbeit Ihren Schlüssel verloren. Schreiben Sie Ihrem Partner Daniel eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was ist passiert?",
+       "Fragen Sie, wann er nach Hause kommt.",
+       "Wo warten Sie?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Daniel,\nich habe meinen Schlüssel bei der Arbeit verloren! Wann kommst du heute nach Hause? Ich warte im Café gegenüber von unserem Haus.\nLiebe Grüße\nSandra",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben eine Wohnung gefunden. Schreiben Sie Ihrer Freundin Ana eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie die Neuigkeit.",
+       "Beschreiben Sie die Wohnung.",
+       "Wann ziehen Sie um?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hi Ana,\nich habe endlich eine Wohnung gefunden! Sie hat zwei Zimmer und einen schönen Balkon, mitten in der Stadt. Ich ziehe am ersten Mai um.\nLG Lea",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie sind beim Bäcker und wollen für das Frühstück am Wochenende einkaufen. Ihr Mitbewohner Ben hat auch Wünsche. Schreiben Sie Ben eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Wo sind Sie?",
+       "Was haben Sie schon?",
+       "Fragen Sie, was er möchte."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Ben,\nich bin gerade beim Bäcker. Ich habe schon sechs Brötchen und einen Apfelkuchen. Möchtest du noch etwas? Vielleicht ein Croissant?\nGruß Mia",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Kollegin Petra hat morgen ihren letzten Arbeitstag. Schreiben Sie Ihren Kollegen Jens eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Erinnern Sie Jens daran.",
+       "Machen Sie einen Vorschlag für ein Geschenk.",
+       "Fragen Sie, ob er Geld gibt."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Jens,\nmorgen ist Petras letzter Tag! Sollen wir ihr zusammen einen Blumenstrauß und ein Buch schenken? Gibst du auch zehn Euro dazu?\nViele Grüße\nAnke",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie wollen heute Abend mit Ihrer Freundin Rosa ins Theater gehen. Sie sind sehr müde. Schreiben Sie Rosa eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie ab.",
+       "Warum?",
+       "Was machen Sie mit der Karte?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Liebe Rosa,\nes tut mir leid, aber ich komme heute nicht mit ins Theater. Ich bin total müde. Möchtest du meine Karte für deine Schwester haben?\nLG Ines",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie suchen einen Babysitter für Samstagabend. Ihre Nachbarin hat eine Tochter (17), Lara. Schreiben Sie Lara eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Was möchten Sie?",
+       "Wann und wie lange?",
+       "Was bezahlen Sie?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Lara,\nhättest du am Samstagabend Zeit, auf unsere Kinder aufzupassen? Wir gehen von sieben bis elf Uhr aus. Wir bezahlen zehn Euro pro Stunde.\nViele Grüße\nFrau Kaya",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben heute Ihre Führerscheinprüfung bestanden. Schreiben Sie Ihrem Vater eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Erzählen Sie die Neuigkeit.",
+       "Wie war die Prüfung?",
+       "Was möchten Sie am Wochenende machen?"
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Hallo Papa,\nich habe den Führerschein! Die Prüfung war nicht leicht, aber ich habe keinen Fehler gemacht. Darf ich am Wochenende dein Auto fahren?\nDein Elias",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t1-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 10,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Sie haben einen Termin beim Friseur. Sie schaffen es nicht pünktlich. Schreiben Sie dem Friseursalon eine SMS.",
+     "escribir": {
+      "puntos": [
+       "Entschuldigen Sie sich.",
+       "Warum kommen Sie zu spät?",
+       "Fragen Sie nach einem neuen Termin."
+      ],
+      "palabras": [
+       20,
+       30
+      ],
+      "modelo": "Guten Tag,\nentschuldigen Sie bitte, ich schaffe meinen Termin um 15 Uhr nicht. Mein Bus fährt heute nicht. Haben Sie morgen Nachmittag noch einen Termin frei?\nGruß Olga Petrova",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p1",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 1",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Kursleiterin, Frau Brenner, hat Sie zu einem Grillabend für alle Kursteilnehmer eingeladen. Sie können nicht kommen. Schreiben Sie Frau Brenner.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich für die Einladung.",
+       "Erklären Sie, warum Sie nicht kommen können.",
+       "Machen Sie einen Vorschlag für ein anderes Treffen."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Frau Brenner,\nvielen Dank für Ihre Einladung zum Grillabend. Leider kann ich nicht kommen, weil meine Eltern mich an diesem Wochenende besuchen. Vielleicht können wir nach dem letzten Kurs zusammen einen Kaffee trinken?\nViele Grüße\nAhmed Saleh",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p2",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 2",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben in einem Hotel übernachtet und Ihr Ladekabel vergessen. Schreiben Sie an das Hotel.",
+     "escribir": {
+      "puntos": [
+       "Wann waren Sie dort?",
+       "Was haben Sie vergessen und wo?",
+       "Bitten Sie, es Ihnen zu schicken."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe vom 3. bis 5. Juni bei Ihnen in Zimmer 214 gewohnt. Leider habe ich mein Ladekabel neben dem Bett vergessen. Könnten Sie es mir bitte schicken? Ich bezahle natürlich das Porto.\nMit freundlichen Grüßen\nKarin Vogel",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p3",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 3",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Freund Martin hat Ihnen geschrieben: Er möchte im Sommer eine Woche zu Ihnen kommen. Antworten Sie Martin.",
+     "escribir": {
+      "puntos": [
+       "Freuen Sie sich und sagen Sie, wann es passt.",
+       "Was können Sie zusammen machen?",
+       "Fragen Sie, wie er anreist."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Lieber Martin,\ntoll, dass du kommen willst! Am besten passt es mir in der letzten Juliwoche, da habe ich Urlaub. Wir können wandern gehen und an den See fahren. Kommst du mit dem Zug oder mit dem Auto?\nViele Grüße\nPaolo",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p4",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 4",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Nachbar, Herr Lindner, hört jeden Abend sehr laut Musik. Schreiben Sie ihm eine Nachricht.",
+     "escribir": {
+      "puntos": [
+       "Beschreiben Sie das Problem.",
+       "Warum ist das für Sie schwierig?",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Lieber Herr Lindner,\nleider ist Ihre Musik am Abend oft sehr laut. Ich muss jeden Morgen um fünf Uhr aufstehen und kann dann nicht schlafen. Könnten Sie die Musik nach 22 Uhr bitte leiser machen?\nViele Grüße\nNadia Rossi",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p5",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 5",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten einen Kochkurs machen. Schreiben Sie an die Kochschule „Pfeffer & Salz“.",
+     "escribir": {
+      "puntos": [
+       "Welchen Kurs möchten Sie machen?",
+       "Fragen Sie nach Terminen.",
+       "Fragen Sie, was Sie mitbringen müssen."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich interessiere mich für Ihren Kurs „Italienisch kochen“. Ich arbeite tagsüber und habe nur am Abend oder am Wochenende Zeit. Gibt es dann Termine? Muss ich etwas mitbringen?\nMit freundlichen Grüßen\nLeyla Arslan",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p6",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 6",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Freundin Clara hat ein Baby bekommen. Schreiben Sie Clara.",
+     "escribir": {
+      "puntos": [
+       "Gratulieren Sie.",
+       "Fragen Sie, wie es ihr und dem Baby geht.",
+       "Wann möchten Sie sie besuchen?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Clara,\nherzlichen Glückwunsch zu eurer kleinen Tochter! Ich freue mich so für euch. Wie geht es dir und Emma? Habt ihr schon ein bisschen geschlafen? Darf ich euch am Wochenende besuchen?\nAlles Liebe\nJulia",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p7",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 7",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben bei einem Online-Shop Schuhe bestellt. Sie haben falsche Schuhe bekommen. Schreiben Sie an den Shop.",
+     "escribir": {
+      "puntos": [
+       "Was haben Sie bestellt?",
+       "Was haben Sie bekommen?",
+       "Was soll der Shop jetzt machen?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe am 10. März schwarze Sportschuhe in Größe 42 bestellt. Heute habe ich aber braune Schuhe in Größe 40 bekommen. Bitte schicken Sie mir die richtigen Schuhe.\nMit freundlichen Grüßen\nDiego Ruiz",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p8",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 8",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Chefin, Frau Wolf, möchte, dass Sie am Samstag arbeiten. Schreiben Sie Frau Wolf.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, ob Sie kommen können.",
+       "Erklären Sie, warum (nicht).",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Frau Wolf,\nleider kann ich am Samstag nicht arbeiten, weil mein Bruder heiratet. Ich könnte aber am Freitag länger bleiben oder am nächsten Samstag kommen. Ist das für Sie in Ordnung?\nViele Grüße\nMarco Bianchi",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p9",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 9",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben eine Anzeige gesehen: Ein Verein sucht Helfer für ein Stadtfest. Schreiben Sie an den Verein.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, dass Sie helfen möchten.",
+       "Was können Sie gut?",
+       "Wann haben Sie Zeit?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe Ihre Anzeige gelesen und möchte beim Stadtfest helfen. Ich kann gut backen und habe schon oft an einer Kasse gearbeitet. Ich habe am Samstag den ganzen Tag Zeit.\nMit freundlichen Grüßen\nSun Hee Kim",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p10",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 10",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Freund Felix hat Ihnen Fotos von seinem Urlaub geschickt. Antworten Sie Felix.",
+     "escribir": {
+      "puntos": [
+       "Bedanken Sie sich für die Fotos.",
+       "Welches Foto gefällt Ihnen am besten und warum?",
+       "Erzählen Sie von Ihren Urlaubsplänen."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Lieber Felix,\ndanke für die schönen Fotos! Am besten gefällt mir das Foto vom Strand mit dem Sonnenuntergang, weil die Farben so toll sind. Ich fahre im August nach Kroatien. Ich freue mich schon sehr!\nLiebe Grüße\nAnja",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p11",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 11",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie können eine Rechnung nicht pünktlich bezahlen. Schreiben Sie an Ihren Stromanbieter.",
+     "escribir": {
+      "puntos": [
+       "Um welche Rechnung geht es?",
+       "Warum können Sie nicht pünktlich bezahlen?",
+       "Machen Sie einen Vorschlag."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe Ihre Rechnung vom 1. Februar über 180 Euro bekommen. Leider kann ich sie nicht pünktlich bezahlen, weil ich gerade meine Arbeit verloren habe. Kann ich in drei Raten bezahlen?\nMit freundlichen Grüßen\nIvan Petrov",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p12",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 12",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten mit Ihrer Kollegin Frau Haas eine Fahrgemeinschaft bilden. Schreiben Sie Frau Haas.",
+     "escribir": {
+      "puntos": [
+       "Machen Sie den Vorschlag.",
+       "Wann fahren Sie morgens los?",
+       "Wie möchten Sie die Kosten teilen?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Frau Haas,\nwir wohnen ja beide in Neustadt. Wollen wir zusammen zur Arbeit fahren? Ich fahre jeden Morgen um 7.15 Uhr los. Wir könnten abwechselnd fahren, dann bezahlt jeder sein Benzin selbst.\nViele Grüße\nPetra Lang",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p13",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 13",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben im Kino Ihre Jacke vergessen. Schreiben Sie an das Kino.",
+     "escribir": {
+      "puntos": [
+       "Wann waren Sie dort?",
+       "Beschreiben Sie die Jacke.",
+       "Wann können Sie die Jacke abholen?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich war am Freitagabend in der Vorstellung um 20 Uhr in Saal 2. Dort habe ich meine Jacke vergessen. Sie ist grün und hat eine Kapuze. Kann ich sie morgen Nachmittag abholen?\nMit freundlichen Grüßen\nTim Becker",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p14",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 14",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Freundin Sabine zieht in eine andere Stadt. Schreiben Sie Sabine.",
+     "escribir": {
+      "puntos": [
+       "Sagen Sie, wie Sie sich fühlen.",
+       "Bieten Sie Hilfe beim Umzug an.",
+       "Wann können Sie sie besuchen?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Sabine,\nich bin sehr traurig, dass du nach Köln ziehst. Ich werde dich vermissen! Soll ich dir beim Umzug helfen? Ich kann Kisten packen. Im Oktober besuche ich dich bestimmt.\nDeine Kerstin",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p15",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 15",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten in einem Fitnessstudio trainieren. Schreiben Sie an das Studio „FitAktiv“.",
+     "escribir": {
+      "puntos": [
+       "Stellen Sie sich kurz vor.",
+       "Fragen Sie nach Kursen.",
+       "Fragen Sie nach den Kosten."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich heiße Omar Haddad und bin 34 Jahre alt. Ich möchte gern bei Ihnen trainieren. Welche Kurse bieten Sie am Abend an? Und wie viel kostet die Mitgliedschaft im Monat?\nMit freundlichen Grüßen\nOmar Haddad",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p16",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 16",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Lehrerin hat Sie gefragt, wie Ihnen der Deutschkurs gefällt. Antworten Sie ihr.",
+     "escribir": {
+      "puntos": [
+       "Was gefällt Ihnen?",
+       "Was ist für Sie schwierig?",
+       "Was wünschen Sie sich?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Frau Klein,\nder Kurs gefällt mir sehr gut, besonders die Gespräche in kleinen Gruppen. Schwierig sind für mich die Artikel. Ich würde gern mehr Hörübungen machen, weil ich bald eine Prüfung habe.\nViele Grüße\nMaria Santos",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p17",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 17",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben in einer Ferienwohnung Urlaub gemacht. Etwas war nicht in Ordnung. Schreiben Sie an die Vermieterin, Frau Busch.",
+     "escribir": {
+      "puntos": [
+       "Was hat Ihnen gefallen?",
+       "Was war nicht in Ordnung?",
+       "Was wünschen Sie sich?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Liebe Frau Busch,\nvielen Dank für die schöne Woche in Ihrer Ferienwohnung. Die Lage am See war wunderbar. Leider hat das WLAN nicht funktioniert. Vielleicht können Sie das für die nächsten Gäste reparieren lassen?\nViele Grüße\nFamilie Novak",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p18",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 18",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten einen Platz für Ihr Kind im Sportverein. Schreiben Sie an den Verein.",
+     "escribir": {
+      "puntos": [
+       "Wer ist Ihr Kind?",
+       "Welchen Sport möchte es machen?",
+       "Fragen Sie nach einem Probetraining."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nmein Sohn Luca ist acht Jahre alt und spielt sehr gern Fußball. Er möchte gern in Ihrem Verein trainieren. Kann er einmal zu einem Probetraining kommen? Wann trainiert die Mannschaft?\nMit freundlichen Grüßen\nGiulia Conti",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p19",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 19",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Kollege Herr Meier war drei Wochen krank. Morgen kommt er wieder. Schreiben Sie ihm.",
+     "escribir": {
+      "puntos": [
+       "Freuen Sie sich.",
+       "Was ist in der Zeit passiert?",
+       "Laden Sie ihn zum Mittagessen ein."
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Lieber Herr Meier,\nschön, dass Sie morgen wieder da sind! In der Zeit hat unser Team einen neuen Kollegen bekommen, Herrn Kaya. Möchten Sie morgen mit uns in der Kantine zu Mittag essen?\nViele Grüße\nSabine Roth",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a2-schreiben-t2-p20",
+   "examen": "goethe",
+   "nivel": "A2",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 20",
+   "minutos": 15,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben in der Zeitung gelesen, dass ein Café eine Aushilfe sucht. Schreiben Sie an das Café.",
+     "escribir": {
+      "puntos": [
+       "Warum schreiben Sie?",
+       "Welche Erfahrung haben Sie?",
+       "Wann können Sie arbeiten?"
+      ],
+      "palabras": [
+       30,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich habe Ihre Anzeige in der Zeitung gelesen und möchte gern als Aushilfe bei Ihnen arbeiten. Ich habe schon zwei Jahre in einer Bäckerei gearbeitet. Ich kann am Wochenende und am Montag arbeiten.\nMit freundlichen Grüßen\nLina Haddad",
+      "revision": [
+       "Están los tres puntos (y las dos cosas de un punto doble)",
+       "du o Sie en todo el texto, también dein/Ihr y dir/Ihnen",
+       "Saludo con coma y despedida que encaja con el registro",
+       "Verbo al final después de weil; justo detrás de deshalb",
+       "Número de palabras dentro del rango"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
