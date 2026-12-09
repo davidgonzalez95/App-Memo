@@ -16,6 +16,7 @@ from temas_b2 import B2
 from temas_c1 import C1
 from sencillo_a import SENCILLO as SA, CATEGORIAS
 from sencillo_b import SENCILLO as SB
+from titulos import TITULOS
 
 SENCILLO = dict(SA, **SB)
 
@@ -77,7 +78,8 @@ def main():
                 elif b[0] == "k": teoria.append({"k": b[1]})
                 elif b[0] == "t": teoria.append({"t": b[1]})
                 else: teoria.append({"e": [b[1], b[2]]})
-            temas.append(dict(id=t["id"], nivel=nivel, cat=s["cat"], titulo=s["titulo"], resumen=t["resumen"],
+            tit, para = TITULOS[t["id"]]
+            temas.append(dict(id=t["id"], nivel=nivel, cat=s["cat"], titulo=tit, para=para, resumen=t["resumen"],
                               teoria=teoria,
                               ej=[dict(f=f, o=o, c=c, x=x) for f, o, c, x in t["ej"]]))
     if malos:

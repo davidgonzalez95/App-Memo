@@ -439,6 +439,59 @@ public class MainActivity extends Activity {
         final LinearLayout c = pg[2];
         final String nivel = col.aj.texto("gramNivel", "Todos");
         final String cat = col.aj.texto("gramCat", "Todos");
+        // Dos secciones: Temas (leer la teoría) y Ejercicios (practicar y repasar sin entrar en cada tema).
+        final boolean ejercicios = col.aj.texto("gramVista", "temas").equals("ejercicios");
+        LinearLayout secc = UI.fila(this);
+        secc.setGravity(Gravity.BOTTOM);
+        String[] nombres = {"Temas", "Ejercicios"};
+        for (int i = 0; i < 2; i++) {
+            final boolean esEj = i == 1;
+            final boolean activa = esEj == ejercicios;
+            // Pestaña de texto; la raya verde de la activa se dibuja debajo del propio texto (sin vistas anidadas).
+            final int grosor = UI.dp(this, 2);
+            TextView tx = new TextView(this) {
+                final android.graphics.Paint pr = new android.graphics.Paint();
+                @Override protected void onDraw(android.graphics.Canvas cv) {
+                    super.onDraw(cv);
+                    if (!activa) return;
+                    pr.setColor(UI.VERDE);
+                    cv.drawRect(0, getHeight() - grosor, getWidth(), getHeight(), pr);
+                }
+            };
+            tx.setText(nombres[i]);
+            tx.setTextSize(15.5f * UI.ESCALA);
+            tx.setTextColor(activa ? UI.TINTA : UI.GRIS);
+            tx.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            tx.setSingleLine(true);
+            tx.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 9));
+            UI.pulsable(tx);
+            tx.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                col.aj.pon("gramVista", esEj ? "ejercicios" : "temas");
+                pinta();
+            } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = UI.dp(this, 28);
+            secc.addView(tx, lp);
+        }
+        LinearLayout.LayoutParams lps = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lps.topMargin = UI.dp(this, 6);
+        secc.setLayoutParams(lps);
+        fijo.addView(secc);
+        if (ejercicios) {
+            TextView fn = desplegable(nivel.equals("Todos") ? "Todos los niveles" : "Nivel " + nivel, new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Hoja h = new Hoja(MainActivity.this, "Nivel");
+                    h.opcion("Todos los niveles", nivel.equals("Todos") ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("gramNivel", "Todos"); pinta(); } });
+                    for (final String n : Lecciones.niveles)
+                        h.opcion(n, n.equals(nivel) ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("gramNivel", n); pinta(); } });
+                    h.muestra();
+                }
+            });
+            fijo.addView(fn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            ((LinearLayout.LayoutParams) fn.getLayoutParams()).topMargin = UI.dp(this, 12);
+            ejerciciosGramatica(c, nivel);
+            return pg[0];
+        }
         final android.widget.EditText q = UI.campo(this, "Buscar: adjetivos, dativo, pasado…");
         q.setText(gramBusca);
         fijo.addView(q);
@@ -481,6 +534,105 @@ public class MainActivity extends Activity {
         return pg[0];
     }
 
+    /**
+     * Gramática › Ejercicios: practicar sin entrar en la teoría.
+     *  - Repaso: tarjetas de gramática con repetición espaciada (las que tocan hoy + nuevas).
+     *  - Mezclar todo el nivel: tanda de 20 de todos sus temas.
+     *  - Por grupo y por tema: mezclar un grupo (casos, verbos…) o practicar un tema suelto.
+     */
+    void ejerciciosGramatica(LinearLayout c, final String nivel) {
+        c.removeAllViews();
+        java.util.List<int[]>[] rep = Lecciones.repaso(col.aj, nivel, null);
+        int total = 0, temas = 0;
+        for (Lecciones.Tema t : Lecciones.temas) if (Lecciones.entra(t, nivel, null)) { total += t.ej.size(); temas++; }
+        final String nv = nivel.equals("Todos") ? "A1–C1" : nivel;
+        // Repaso tipo tarjeta.
+        TextView h1 = seccionGram("Repaso en tarjetas");
+        c.addView(h1);
+        UI.margen(h1, this, 0, 18, 0, 6);
+        int nuevas = Math.min(Lecciones.NUEVAS, rep[1].size());
+        TextView d1 = UI.texto(this, rep[0].isEmpty() && nuevas == 0 ? "Todo al día en " + nv + "."
+                : rep[0].size() + " para repasar hoy · " + nuevas + " nuevas", 15, UI.TINTA);
+        c.addView(d1);
+        TextView e1 = UI.texto(this, "Ves la frase con el hueco, piensas la respuesta, la miras y dices qué tal te ha ido. Lo que aciertas vuelve más tarde; lo que fallas, pronto.", 13, UI.GRIS);
+        e1.setLineSpacing(UI.dp(this, 2), 1f);
+        c.addView(e1);
+        UI.margen(e1, this, 0, 4, 0, 12);
+        if (!rep[0].isEmpty() || nuevas > 0) {
+            TextView b1 = UI.boton(this, "Repasar " + (rep[0].size() + nuevas) + " tarjetas", true);
+            b1.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("repaso", true).putExtra("nivel", nivel));
+            } });
+            c.addView(b1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        // Mezcla de todo el nivel.
+        TextView h2 = seccionGram("Practicar mezclado");
+        c.addView(h2);
+        UI.margen(h2, this, 0, 28, 0, 0);
+        c.addView(filaGram("Todo " + (nivel.equals("Todos") ? "A1–C1" : "el nivel " + nivel), temas + " temas · " + total + " ejercicios · tandas de 20", null, new Runnable() { @Override public void run() {
+            startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("mezcla", true).putExtra("nivel", nivel));
+        } }));
+        // Por grupo (mezcla del grupo) y sus temas (práctica de un tema, sin la teoría).
+        TextView h3 = seccionGram("Por tema");
+        c.addView(h3);
+        UI.margen(h3, this, 0, 28, 0, 0);
+        for (final String k : Lecciones.categorias) {
+            java.util.List<Lecciones.Tema> ts = new java.util.ArrayList<>();
+            int n = 0;
+            for (Lecciones.Tema t : Lecciones.temas) if (Lecciones.entra(t, nivel, k)) { ts.add(t); n += t.ej.size(); }
+            if (ts.isEmpty()) continue;
+            LinearLayout cab = UI.fila(this);
+            cab.setGravity(Gravity.CENTER_VERTICAL);
+            TextView nk = UI.negrita(this, k, 15.5f, UI.TINTA);
+            cab.addView(nk, UI.lpPeso(1));
+            if (ts.size() > 1) {
+                TextView mz = UI.texto(this, "Mezclar " + n, 14, UI.VERDE);
+                mz.setPadding(UI.dp(this, 10), UI.dp(this, 8), 0, UI.dp(this, 8));
+                UI.pulsable(mz);
+                mz.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("mezcla", true).putExtra("nivel", nivel).putExtra("cat", k));
+                } });
+                cab.addView(mz);
+            }
+            c.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(cab, this, 0, 16, 0, 0);
+            for (final Lecciones.Tema t : ts) {
+                int nota = Lecciones.nota(col.aj, t.id);
+                c.addView(filaGram(t.titulo, t.nivel + " · " + t.ej.size() + " ejercicios", nota < 0 ? null : nota + " %", new Runnable() { @Override public void run() {
+                    startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("id", t.id).putExtra("practica", true));
+                } }));
+            }
+        }
+    }
+
+    TextView seccionGram(String t) {
+        TextView h = UI.texto(this, t.toUpperCase(java.util.Locale.ROOT), 11.5f, UI.GRIS);
+        h.setTypeface(h.getTypeface(), Typeface.BOLD);
+        h.setLetterSpacing(0.08f);
+        return h;
+    }
+
+    View filaGram(String titulo, String sub, String derecha, final Runnable al) {
+        LinearLayout f = UI.fila(this);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setPadding(0, UI.dp(this, 11), 0, UI.dp(this, 11));
+        LinearLayout iz = UI.columna(this);
+        iz.addView(UI.texto(this, titulo, 15.5f, UI.TINTA));
+        TextView s = UI.texto(this, sub, 13, UI.GRIS);
+        iz.addView(s);
+        f.addView(iz, UI.lpPeso(1));
+        if (derecha != null) {
+            int pct = Integer.parseInt(derecha.replace(" %", ""));
+            f.addView(UI.texto(this, derecha, 14.5f, pct >= 60 ? UI.VERDE : UI.ROJO));
+        }
+        TextView fl = UI.texto(this, "  ›", 20, UI.GRIS);
+        f.addView(fl);
+        UI.pulsable(f);
+        f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { al.run(); } });
+        f.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return f;
+    }
+
     /** Lista de temas filtrada; agrupada por tema (categoría) cuando se ven todos. */
     void listaGramatica(LinearLayout c, String nivel, String cat, String busca) {
         c.removeAllViews();
@@ -490,7 +642,7 @@ public class MainActivity extends Activity {
             if (!nivel.equals("Todos") && !nivel.equals(t.nivel)) continue;
             if (!cat.equals("Todos") && !cat.equals(t.cat)) continue;
             if (!b.isEmpty()) {
-                String todo = Espanol.sinTildes((t.titulo + " " + t.resumen + " " + t.cat).toLowerCase(java.util.Locale.ROOT));
+                String todo = Espanol.sinTildes((t.titulo + " " + t.para + " " + t.resumen + " " + t.cat).toLowerCase(java.util.Locale.ROOT));
                 boolean ok = true;
                 for (String w : b.split("\\s+")) {
                     // "adjetivos" encuentra "adjetivo": basta la raíz de la palabra buscada.
@@ -534,7 +686,7 @@ public class MainActivity extends Activity {
                 TextView n = UI.texto(this, t.titulo, 16, UI.TINTA);
                 n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
                 iz.addView(n);
-                TextView sub = UI.texto(this, t.nivel + " · " + t.resumen, 13, UI.GRIS);
+                TextView sub = UI.texto(this, t.nivel + " · " + (t.para.isEmpty() ? t.resumen : t.para), 13, UI.GRIS);
                 sub.setMaxLines(1);
                 sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 iz.addView(sub);
@@ -627,17 +779,20 @@ public class MainActivity extends Activity {
         UI.margen(sw, this, 12, 0, 0, 0);
         fp.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sw.toggle(); } });
         h.anade(fp);
-        // Practicar un Teil: ejercicios sueltos de una sola parte, distintos de los exámenes completos.
-        final java.util.List<Examen.Modelo> pr = Examen.practicas(examen, nivel, mo.id, 0);
-        if (!pr.isEmpty()) {
-            int hechas = 0;
-            for (Examen.Modelo e : pr) if (Examen.nota(col.aj, e.id) >= 0) hechas++;
-            h.opcion("Practicar un Teil", hechas + " de " + pr.size() + " hechas", new Runnable() { @Override public void run() { eligeTeil(examen, nivel, mo); } });
-        }
-        for (final Examen.Modelo e : Examen.de(examen, nivel, mo.id)) {
-            int n = Examen.nota(col.aj, e.id);
-            h.opcion(e.titulo, n < 0 ? "sin hacer" : "mejor nota " + n + " %", new Runnable() { @Override public void run() { abreExamen(e.id); } });
-        }
+        // Dos caminos: el examen completo del módulo (modelos) o un Teil suelto (20 ejercicios propios por Teil).
+        final java.util.List<Examen.Modelo> modelos = Examen.de(examen, nivel, mo.id);
+        int hechos = 0;
+        for (Examen.Modelo e : modelos) if (Examen.nota(col.aj, e.id) >= 0) hechos++;
+        h.opcion("Examen completo", modelos.size() + " modelos · " + hechos + " hechos", new Runnable() { @Override public void run() {
+            Hoja h2 = new Hoja(MainActivity.this, mo.nombre + " · examen completo");
+            for (final Examen.Modelo e : modelos) {
+                int n = Examen.nota(col.aj, e.id);
+                h2.opcion(e.titulo, n < 0 ? "sin hacer" : "mejor nota " + n + " %", new Runnable() { @Override public void run() { abreExamen(e.id); } });
+            }
+            h2.muestra();
+        } });
+        int nt = modelos.isEmpty() ? 0 : modelos.get(0).teile.size();
+        if (nt > 0) h.opcion("Por Teil", "Teil 1–" + nt + " por separado", new Runnable() { @Override public void run() { eligeTeil(examen, nivel, mo, modelos.get(0)); } });
         h.muestra();
     }
 
@@ -647,23 +802,24 @@ public class MainActivity extends Activity {
         startActivity(new Intent(MainActivity.this, ExamenActivity.class).putStringArrayListExtra("ids", ids));
     }
 
-    /** Practicar un Teil: primero qué Teil, luego cuál de sus ejercicios. */
-    void eligeTeil(final String examen, final String nivel, final Examen.Modulo mo) {
-        Hoja h = new Hoja(this, mo.nombre + " · practicar un Teil");
-        java.util.TreeMap<Integer, java.util.List<Examen.Modelo>> por = new java.util.TreeMap<>();
-        for (Examen.Modelo e : Examen.practicas(examen, nivel, mo.id, 0)) {
-            if (!por.containsKey(e.teil)) por.put(e.teil, new java.util.ArrayList<Examen.Modelo>());
-            por.get(e.teil).add(e);
-        }
-        for (final java.util.Map.Entry<Integer, java.util.List<Examen.Modelo>> en : por.entrySet()) {
+    /** Por Teil: primero qué Teil, luego cuál de sus ejercicios (distintos de los exámenes completos). */
+    void eligeTeil(final String examen, final String nivel, final Examen.Modulo mo, Examen.Modelo modelo) {
+        Hoja h = new Hoja(this, mo.nombre + " · por Teil");
+        for (int i = 1; i <= modelo.teile.size(); i++) {
+            final int teil = i;
+            final java.util.List<Examen.Modelo> pr = Examen.practicas(examen, nivel, mo.id, teil);
             int hechas = 0;
-            for (Examen.Modelo e : en.getValue()) if (Examen.nota(col.aj, e.id) >= 0) hechas++;
-            String nombre = "Teil " + en.getKey();
-            Examen.Teil t0 = en.getValue().get(0).teile.isEmpty() ? null : en.getValue().get(0).teile.get(0);
-            if (t0 != null && t0.titulo != null && !t0.titulo.isEmpty()) nombre = t0.titulo;
-            h.opcion(nombre, hechas + " de " + en.getValue().size(), new Runnable() { @Override public void run() {
-                Hoja h2 = new Hoja(MainActivity.this, mo.nombre + " · Teil " + en.getKey());
-                for (final Examen.Modelo e : en.getValue()) {
+            for (Examen.Modelo e : pr) if (Examen.nota(col.aj, e.id) >= 0) hechas++;
+            String nombre = "Teil " + teil;
+            String t = modelo.teile.get(i - 1).titulo;
+            if (t != null && !t.isEmpty() && !t.equalsIgnoreCase(nombre)) nombre = t.startsWith("Teil") ? t : nombre + " · " + t;
+            h.opcion(nombre, pr.isEmpty() ? "en preparación" : hechas + " de " + pr.size() + " hechos", new Runnable() { @Override public void run() {
+                if (pr.isEmpty()) {
+                    android.widget.Toast.makeText(MainActivity.this, "Los ejercicios de este Teil aún no están; llegan en la próxima versión.", android.widget.Toast.LENGTH_LONG).show();
+                    return;
+                }
+                Hoja h2 = new Hoja(MainActivity.this, mo.nombre + " · Teil " + teil);
+                for (final Examen.Modelo e : pr) {
                     int n = Examen.nota(col.aj, e.id);
                     h2.opcion(e.titulo, n < 0 ? "sin hacer" : "mejor " + n + " %", new Runnable() { @Override public void run() { abreExamen(e.id); } });
                 }
@@ -2106,7 +2262,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 3.7", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 3.9", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -111,16 +111,16 @@ public class ExamenActivity extends Activity {
         tReloj.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         cab.addView(tReloj);
         raiz.addView(cab);
-        avisoPrueba = UI.texto(this, "Modo prueba: toca una palabra para ver su traducción y añadirla a tus mazos. Mantén pulsado para traducir una frase.", 13, UI.VERDE);
+        avisoPrueba = UI.texto(this, "Modo prueba: toca una palabra para traducirla y añadirla a tus mazos; mantén pulsado para traducir una frase.", 13, UI.VERDE);
         avisoPrueba.setBackgroundColor(UI.VERDE_SUAVE);
-        avisoPrueba.setPadding(UI.dp(this, 16), UI.dp(this, 8), UI.dp(this, 16), UI.dp(this, 8));
+        avisoPrueba.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 10));
         raiz.addView(avisoPrueba, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         rotulaPrueba();
         // Teil 1, Teil 2… para saltar a cada parte.
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         pestanas = UI.fila(this);
-        pestanas.setPadding(UI.dp(this, 16), 0, UI.dp(this, 16), UI.dp(this, 10));
+        pestanas.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 10));   // arriba también: si no, pegado a la franja del modo prueba
         hs.addView(pestanas);
         raiz.addView(hs);
         raiz.addView(UI.linea(this));
