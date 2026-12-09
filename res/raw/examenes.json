@@ -222101,6 +222101,2790 @@
    ]
   },
   {
+   "id": "goethe-b1-hoeren-t3-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 1",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in der Straßenbahn und hören, wie sich zwei Kollegen unterhalten.",
+     "audio": {
+      "id": "gb1t3p1",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Morgen, Claudia! Du fährst ja auch mit der Bahn. Ist dein Auto kaputt?"
+       ],
+       [
+        "F1",
+        "Nein, ich habe es verkauft. Seit wir in die Stadt gezogen sind, brauchen wir es kaum noch."
+       ],
+       [
+        "M1",
+        "Ihr seid umgezogen? Ich dachte, ihr wohnt so schön im Grünen."
+       ],
+       [
+        "F1",
+        "Ja, das Haus war toll, aber jeden Tag eine Stunde Fahrt zur Arbeit. Das hat mich müde gemacht. Jetzt wohnen wir in einer Wohnung, nur zehn Minuten von der Firma."
+       ],
+       [
+        "M1",
+        "Und die Kinder? Vermissen sie den Garten nicht?"
+       ],
+       [
+        "F1",
+        "Am Anfang schon. Aber hier gibt es einen großen Park direkt vor der Tür, und die Schule ist um die Ecke. Unser Sohn geht jetzt allein hin, das findet er super."
+       ],
+       [
+        "M1",
+        "Und wie ist es mit dem Einkaufen ohne Auto?"
+       ],
+       [
+        "F1",
+        "Die großen Sachen bestellen wir im Internet. Den Rest kaufe ich auf dem Markt am Samstag."
+       ],
+       [
+        "M1",
+        "Klingt gut. Ich überlege auch, ob ich mein Auto verkaufe. Aber am Wochenende fahre ich gern in die Berge."
+       ],
+       [
+        "F1",
+        "Dafür kannst du doch ein Auto mieten. Wir machen das zwei- oder dreimal im Jahr, und es ist viel billiger als ein eigenes."
+       ],
+       [
+        "M1",
+        "Hm, gute Idee. Darüber muss ich mal mit meiner Frau sprechen."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Claudia hat ihr Auto nicht mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo vendió."
+      },
+      {
+       "p": "Claudia hat früher nah an der Firma gewohnt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Una hora de viaje."
+      },
+      {
+       "p": "Die Kinder haben jetzt keinen Platz zum Spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hay un parque delante."
+      },
+      {
+       "p": "Claudias Sohn geht ohne Begleitung zur Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Va solo."
+      },
+      {
+       "p": "Claudia kauft alles im Internet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo grande; el resto en el mercado."
+      },
+      {
+       "p": "Claudias Familie mietet manchmal ein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos o tres veces al año."
+      },
+      {
+       "p": "Der Kollege hat schon entschieden, sein Auto zu verkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo tiene que hablar con su mujer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 2",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einem Café und hören ein Gespräch zwischen zwei Freundinnen.",
+     "audio": {
+      "id": "gb1t3p2",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Na, Petra, wie war dein erster Monat im neuen Job?"
+       ],
+       [
+        "F2",
+        "Ehrlich gesagt anstrengender, als ich gedacht hatte. Ich muss so viel Neues lernen. Aber die Kollegen sind sehr nett."
+       ],
+       [
+        "F1",
+        "Und dein Chef?"
+       ],
+       [
+        "F2",
+        "Der ist viel unterwegs, ich sehe ihn fast nie. Meistens arbeite ich mit Frau Lindner zusammen. Sie erklärt mir alles ganz geduldig."
+       ],
+       [
+        "F1",
+        "Arbeitest du immer noch so lange wie in der alten Firma?"
+       ],
+       [
+        "F2",
+        "Nein, zum Glück nicht. Um fünf ist Schluss, und Überstunden gibt es fast keine. Dafür muss ich jetzt einmal im Monat für zwei Tage nach Hamburg fahren."
+       ],
+       [
+        "F1",
+        "Oh, das ist doch spannend!"
+       ],
+       [
+        "F2",
+        "Ja, schon. Nur mein Freund findet es nicht so toll. Er muss dann allein mit dem Hund raus."
+       ],
+       [
+        "F1",
+        "Ach, der Arme. Und wie kommst du zur Arbeit?"
+       ],
+       [
+        "F2",
+        "Mit dem Fahrrad. Es sind nur fünfzehn Minuten. Bei Regen nehme ich den Bus."
+       ],
+       [
+        "F1",
+        "Das klingt doch alles gut. Sollen wir am Samstag zusammen schwimmen gehen?"
+       ],
+       [
+        "F2",
+        "Am Samstag kann ich leider nicht, da besuche ich meine Eltern. Aber Sonntag hätte ich Zeit."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Petra findet die neue Arbeit leichter als erwartet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Más cansada."
+      },
+      {
+       "p": "Petra arbeitet oft mit ihrem Chef zusammen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Casi nunca lo ve."
+      },
+      {
+       "p": "Frau Lindner hilft Petra viel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le explica todo."
+      },
+      {
+       "p": "Petra arbeitet jetzt weniger lange als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Termina a las cinco."
+      },
+      {
+       "p": "Petra muss regelmäßig auf Geschäftsreise gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hamburgo cada mes."
+      },
+      {
+       "p": "Petra fährt jeden Tag mit dem Bus zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En bici; bus solo si llueve."
+      },
+      {
+       "p": "Petra und ihre Freundin gehen am Samstag schwimmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Ella puede el domingo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 3",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind im Zug und hören ein Gespräch zwischen einem älteren Mann und einer jungen Frau.",
+     "audio": {
+      "id": "gb1t3p3",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Entschuldigung, ist der Platz hier noch frei?"
+       ],
+       [
+        "F1",
+        "Ja, natürlich. Warten Sie, ich nehme meine Tasche weg."
+       ],
+       [
+        "M1",
+        "Danke. Fahren Sie auch bis München?"
+       ],
+       [
+        "F1",
+        "Nein, ich steige in Augsburg aus. Ich besuche meine Großmutter, sie hat morgen Geburtstag. Sie wird neunzig."
+       ],
+       [
+        "M1",
+        "Neunzig! Wie schön. Lebt sie noch allein?"
+       ],
+       [
+        "F1",
+        "Ja, in ihrer eigenen Wohnung. Sie kocht noch selbst und geht jeden Tag spazieren. Nur zum Einkaufen hilft ihr eine Nachbarin."
+       ],
+       [
+        "M1",
+        "Das ist toll. Ich bin vierundsiebzig und fahre zu meinem Sohn. Er hat gerade ein Haus gekauft, und ich helfe ihm beim Renovieren."
+       ],
+       [
+        "F1",
+        "Sie renovieren noch selbst?"
+       ],
+       [
+        "M1",
+        "Ja, ich war mein ganzes Leben Elektriker. Die Elektrik im Haus mache ich, das Streichen machen die Jungen."
+       ],
+       [
+        "F1",
+        "Da hat Ihr Sohn aber Glück."
+       ],
+       [
+        "M1",
+        "Na ja, er bezahlt mich mit gutem Essen. Seine Frau kocht fantastisch. Was machen Sie eigentlich beruflich?"
+       ],
+       [
+        "F1",
+        "Ich studiere noch, Medizin, im vierten Semester. Später möchte ich Kinderärztin werden."
+       ],
+       [
+        "M1",
+        "Sehr schön. Da brauchen wir dringend junge Leute."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Die junge Frau fährt nach München.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Baja en Augsburgo."
+      },
+      {
+       "p": "Die Großmutter feiert bald Geburtstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mañana cumple noventa."
+      },
+      {
+       "p": "Die Großmutter braucht beim Einkaufen Hilfe.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La vecina."
+      },
+      {
+       "p": "Der Mann besucht seine Tochter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A su hijo."
+      },
+      {
+       "p": "Der Mann streicht die Wände im Haus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Él hace la electricidad."
+      },
+      {
+       "p": "Der Sohn bezahlt seinen Vater mit Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Con buena comida."
+      },
+      {
+       "p": "Die junge Frau studiert Medizin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cuarto semestre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 4",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind auf einem Elternabend und hören, wie zwei Eltern sich vor Beginn unterhalten.",
+     "audio": {
+      "id": "gb1t3p4",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Hallo, Sie sind doch die Mutter von Jonas, oder? Ich bin Frau Aksoy, die Mutter von Elif."
+       ],
+       [
+        "F2",
+        "Ach, hallo! Ja, ich bin Sabine. Elif ist bei Jonas immer Thema, er erzählt ständig von ihr."
+       ],
+       [
+        "F1",
+        "Wirklich? Die beiden sitzen ja auch nebeneinander. Wissen Sie, worum es heute geht?"
+       ],
+       [
+        "F2",
+        "Ich glaube, um die Klassenfahrt. Die soll im Juni an die Ostsee gehen, fünf Tage."
+       ],
+       [
+        "F1",
+        "Fünf Tage? Das ist lang. Elif war noch nie so lange ohne uns weg."
+       ],
+       [
+        "F2",
+        "Jonas auch nicht. Aber ich denke, das tut ihnen gut. Und es fahren ja drei Lehrer mit."
+       ],
+       [
+        "F1",
+        "Wissen Sie, wie viel das kostet?"
+       ],
+       [
+        "F2",
+        "Ich habe gehört, ungefähr zweihundertfünfzig Euro. Aber man kann in Raten bezahlen."
+       ],
+       [
+        "F1",
+        "Das ist gut. Wir haben gerade ein neues Auto gekauft, da ist das Geld etwas knapp."
+       ],
+       [
+        "F2",
+        "Ach, und noch etwas: Die Lehrerin sucht einen Elternteil, der mitfährt. Hätten Sie Lust?"
+       ],
+       [
+        "F1",
+        "Ich? Leider kann ich mir im Juni keinen Urlaub nehmen. Aber mein Mann vielleicht, er ist Lehrer und hat dann schon Ferien."
+       ],
+       [
+        "F2",
+        "Super, fragen Sie ihn doch!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Jonas und Elif kennen sich gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se sientan juntos."
+      },
+      {
+       "p": "Die Klassenfahrt dauert eine Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cinco días."
+      },
+      {
+       "p": "Elif war schon oft lange ohne Eltern weg.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Nunca."
+      },
+      {
+       "p": "Mit den Kindern fahren drei Lehrer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tres profesores."
+      },
+      {
+       "p": "Man muss die Fahrt auf einmal bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A plazos."
+      },
+      {
+       "p": "Frau Aksoy kann im Juni nicht mitfahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No tiene vacaciones."
+      },
+      {
+       "p": "Herr Aksoy arbeitet in einer Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Es profesor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 5",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einer Arztpraxis im Wartezimmer und hören ein Gespräch zwischen zwei Patienten.",
+     "audio": {
+      "id": "gb1t3p5",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Puh, heute ist es aber voll. Warten Sie auch schon so lange?"
+       ],
+       [
+        "F1",
+        "Seit einer Stunde. Ich hatte eigentlich einen Termin um neun."
+       ],
+       [
+        "M1",
+        "Ich habe keinen Termin. Ich habe mir gestern beim Fußball das Knie verletzt."
+       ],
+       [
+        "F1",
+        "Oh, das tut mir leid. Spielen Sie im Verein?"
+       ],
+       [
+        "M1",
+        "Ja, schon seit zwanzig Jahren. Aber vielleicht sollte ich langsam aufhören. Das ist schon die dritte Verletzung dieses Jahr."
+       ],
+       [
+        "F1",
+        "Oder Sie machen einen anderen Sport. Ich bin früher gelaufen und habe dann Probleme mit dem Rücken bekommen. Jetzt gehe ich schwimmen, das ist viel besser."
+       ],
+       [
+        "M1",
+        "Schwimmen ist nichts für mich, das ist mir zu langweilig. Vielleicht Radfahren."
+       ],
+       [
+        "F1",
+        "Und was macht Ihr Knie? Können Sie laufen?"
+       ],
+       [
+        "M1",
+        "Es geht. Meine Frau hat mich hergefahren. Sie wartet draußen im Auto."
+       ],
+       [
+        "F1",
+        "Ich bin hier wegen einer Impfung. Ich fahre nächsten Monat nach Thailand."
+       ],
+       [
+        "M1",
+        "Schön! Urlaub?"
+       ],
+       [
+        "F1",
+        "Nein, beruflich. Ich arbeite für eine Firma, die Möbel aus Asien importiert."
+       ],
+       [
+        "M1",
+        "Interessant. Oh, ich glaube, Sie werden aufgerufen."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Die Frau hat einen Termin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las nueve."
+      },
+      {
+       "p": "Der Mann hat sich bei der Arbeit verletzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Jugando al fútbol."
+      },
+      {
+       "p": "Der Mann hat sich dieses Jahr schon öfter verletzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tercera vez."
+      },
+      {
+       "p": "Die Frau hatte vom Laufen Rückenschmerzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por eso nada."
+      },
+      {
+       "p": "Der Mann möchte mit dem Schwimmen anfangen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le aburre."
+      },
+      {
+       "p": "Der Mann ist allein zum Arzt gefahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le trajo su mujer."
+      },
+      {
+       "p": "Die Frau macht in Thailand Urlaub.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Viaje de trabajo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 6",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einem Geschäft und hören ein Gespräch zwischen einer Kundin und einem Verkäufer.",
+     "audio": {
+      "id": "gb1t3p6",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Guten Tag, ich habe letzte Woche diese Kaffeemaschine bei Ihnen gekauft. Sie funktioniert leider nicht richtig."
+       ],
+       [
+        "M1",
+        "Oh, das tut mir leid. Was ist denn das Problem?"
+       ],
+       [
+        "F1",
+        "Sie macht den Kaffee nicht heiß genug. Am ersten Tag war alles in Ordnung, aber seit Montag ist der Kaffee nur noch lauwarm."
+       ],
+       [
+        "M1",
+        "Haben Sie den Kassenbon dabei?"
+       ],
+       [
+        "F1",
+        "Ja, hier."
+       ],
+       [
+        "M1",
+        "Gut. Ich kann Ihnen die Maschine umtauschen oder Ihnen das Geld zurückgeben. Was möchten Sie?"
+       ],
+       [
+        "F1",
+        "Eigentlich gefällt mir die Maschine sehr gut. Haben Sie noch eine?"
+       ],
+       [
+        "M1",
+        "Moment, ich schaue nach. Nein, leider nicht in Schwarz, nur noch in Rot."
+       ],
+       [
+        "F1",
+        "Rot passt nicht in meine Küche. Wann bekommen Sie wieder schwarze?"
+       ],
+       [
+        "M1",
+        "Vermutlich nächste Woche. Ich kann eine für Sie reservieren und Sie anrufen, wenn sie da ist."
+       ],
+       [
+        "F1",
+        "Das wäre nett. Und bis dahin?"
+       ],
+       [
+        "M1",
+        "Wir haben hier eine Leihmaschine. Die können Sie mitnehmen und zurückbringen, wenn Sie die neue abholen."
+       ],
+       [
+        "F1",
+        "Wunderbar, vielen Dank. Ihr Service ist wirklich gut."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Die Kaffeemaschine war von Anfang an kaputt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El primer día funcionaba."
+      },
+      {
+       "p": "Der Kaffee ist zu kalt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo tibio."
+      },
+      {
+       "p": "Die Kundin hat den Kassenbon vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo trae."
+      },
+      {
+       "p": "Die Kundin möchte ihr Geld zurück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Quiere la misma máquina."
+      },
+      {
+       "p": "Es gibt im Moment keine schwarze Maschine.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo roja."
+      },
+      {
+       "p": "Der Verkäufer ruft die Kundin an, wenn die neue Maschine da ist.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La reserva y avisa."
+      },
+      {
+       "p": "Die Kundin bekommt bis dahin keine Maschine.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Le dejan una de préstamo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 7",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind im Bus und hören ein Gespräch zwischen zwei Studenten.",
+     "audio": {
+      "id": "gb1t3p7",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Hey, Nora! Wohin fährst du?"
+       ],
+       [
+        "F1",
+        "Zur Uni, ich habe gleich eine Prüfung in Statistik. Ich bin total nervös."
+       ],
+       [
+        "M1",
+        "Statistik? Die habe ich letztes Jahr geschrieben. Die ist nicht so schwer, wie alle sagen."
+       ],
+       [
+        "F1",
+        "Hoffentlich. Ich habe die ganze Woche gelernt, aber ich verstehe das Thema immer noch nicht richtig."
+       ],
+       [
+        "M1",
+        "Habt ihr keine Lerngruppe?"
+       ],
+       [
+        "F1",
+        "Doch, aber die haben sich nur zweimal getroffen. Die meisten hatten keine Zeit, weil sie nebenbei arbeiten."
+       ],
+       [
+        "M1",
+        "Das kenne ich. Ich arbeite auch zwanzig Stunden pro Woche in einem Café. Aber in den Prüfungswochen nehme ich frei."
+       ],
+       [
+        "F1",
+        "Ich arbeite gar nicht. Meine Eltern bezahlen mir das Studium. Aber ich mache dafür ein Praktikum bei einer Zeitung."
+       ],
+       [
+        "M1",
+        "Bei einer Zeitung? Willst du Journalistin werden?"
+       ],
+       [
+        "F1",
+        "Vielleicht. Ich schreibe jetzt schon kleine Artikel über Veranstaltungen in der Stadt."
+       ],
+       [
+        "M1",
+        "Cool! Schreib doch mal etwas über unser Theaterstück. Wir spielen nächsten Freitag im Studentenzentrum."
+       ],
+       [
+        "F1",
+        "Gern, schick mir die Infos. Oh, ich muss hier aussteigen. Drück mir die Daumen!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Nora hat heute eine Prüfung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estadística."
+      },
+      {
+       "p": "Der Student findet die Prüfung sehr schwer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No es tan difícil."
+      },
+      {
+       "p": "Noras Lerngruppe hat sich oft getroffen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo dos veces."
+      },
+      {
+       "p": "Der Student arbeitet neben dem Studium.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Veinte horas en un café."
+      },
+      {
+       "p": "Nora verdient ihr Geld selbst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Pagan sus padres."
+      },
+      {
+       "p": "Nora schreibt schon für eine Zeitung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pequeños artículos."
+      },
+      {
+       "p": "Das Theaterstück ist an diesem Freitag in der Stadthalle.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El próximo viernes en el centro de estudiantes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 8",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind auf einer Party und hören ein Gespräch zwischen zwei Gästen.",
+     "audio": {
+      "id": "gb1t3p8",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Hallo, ich bin Miriam. Woher kennst du Tobias?"
+       ],
+       [
+        "M1",
+        "Hallo, ich bin Erik. Wir haben zusammen studiert, in Freiburg. Und du?"
+       ],
+       [
+        "F1",
+        "Ich bin seine Nachbarin. Wir wohnen im selben Haus, er direkt über mir."
+       ],
+       [
+        "M1",
+        "Ach, dann hörst du ihn sicher Gitarre spielen."
+       ],
+       [
+        "F1",
+        "Jeden Abend! Aber er spielt gut, deshalb stört es mich nicht."
+       ],
+       [
+        "M1",
+        "Was machst du beruflich?"
+       ],
+       [
+        "F1",
+        "Ich bin Tierärztin. Ich habe eine kleine Praxis hier im Viertel."
+       ],
+       [
+        "M1",
+        "Toll! Ich habe einen Hund, der gerade ziemlich krank ist. Mein Tierarzt ist leider in Rente gegangen."
+       ],
+       [
+        "F1",
+        "Dann komm doch mal vorbei. Was hat er denn?"
+       ],
+       [
+        "M1",
+        "Er frisst seit ein paar Tagen fast nichts und ist sehr müde. Er ist schon zwölf."
+       ],
+       [
+        "F1",
+        "Das solltest du schnell untersuchen lassen. Ich kann dir morgen früh einen Termin geben, um halb neun."
+       ],
+       [
+        "M1",
+        "Morgen muss ich arbeiten, aber ich frage meine Mutter, ob sie mit ihm kommt."
+       ],
+       [
+        "F1",
+        "Kein Problem. Hier ist meine Karte."
+       ],
+       [
+        "M1",
+        "Danke! Und jetzt hole ich uns etwas zu trinken. Was möchtest du?"
+       ],
+       [
+        "F1",
+        "Ein Wasser, bitte. Ich muss noch fahren."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Erik und Tobias haben zusammen studiert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En Friburgo."
+      },
+      {
+       "p": "Miriam wohnt über Tobias.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Él vive encima de ella."
+      },
+      {
+       "p": "Tobias' Gitarrenspiel stört Miriam.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No le molesta."
+      },
+      {
+       "p": "Miriam arbeitet als Tierärztin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tiene consulta."
+      },
+      {
+       "p": "Eriks Hund ist noch jung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tiene doce años."
+      },
+      {
+       "p": "Erik bringt den Hund morgen selbst zur Praxis.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Quizá su madre."
+      },
+      {
+       "p": "Miriam trinkt keinen Alkohol, weil sie Auto fahren muss.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Agua porque conduce."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 9",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind auf dem Markt und hören ein Gespräch zwischen einer Kundin und einem Gemüsehändler.",
+     "audio": {
+      "id": "gb1t3p9",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Guten Morgen, Frau Schubert! Wie immer Tomaten?"
+       ],
+       [
+        "F1",
+        "Guten Morgen, Herr Weber. Heute brauche ich mehr als sonst. Am Sonntag kommt die ganze Familie, wir sind zwölf Personen."
+       ],
+       [
+        "M1",
+        "Oh, ein Fest?"
+       ],
+       [
+        "F1",
+        "Meine Tochter heiratet nächsten Monat, und wir lernen endlich die Familie ihres Verlobten kennen."
+       ],
+       [
+        "M1",
+        "Na, herzlichen Glückwunsch! Was möchten Sie denn kochen?"
+       ],
+       [
+        "F1",
+        "Ich dachte an eine Gemüselasagne. Der Vater ist Vegetarier."
+       ],
+       [
+        "M1",
+        "Dann empfehle ich Ihnen Zucchini und Auberginen, die sind heute ganz frisch. Die Tomaten sind leider etwas teurer geworden, wegen des schlechten Wetters."
+       ],
+       [
+        "F1",
+        "Macht nichts. Geben Sie mir zwei Kilo Tomaten, drei Zucchini und zwei Auberginen."
+       ],
+       [
+        "M1",
+        "Gern. Und Kräuter? Ich habe frisches Basilikum."
+       ],
+       [
+        "F1",
+        "Das habe ich im Garten. Aber Salat bräuchte ich noch, zwei Köpfe."
+       ],
+       [
+        "M1",
+        "Bitte sehr. Das macht zusammen vierzehn Euro fünfzig. Wissen Sie was, die Salate schenke ich Ihnen zur Hochzeit."
+       ],
+       [
+        "F1",
+        "Ach, das ist aber nett! Vielen Dank!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Frau Schubert kauft heute mehr als normalerweise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Viene la familia."
+      },
+      {
+       "p": "Die Hochzeit der Tochter ist am Sonntag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El mes que viene."
+      },
+      {
+       "p": "Ein Gast isst kein Fleisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El padre es vegetariano."
+      },
+      {
+       "p": "Die Tomaten kosten heute weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Más caros."
+      },
+      {
+       "p": "Herr Weber empfiehlt Zucchini und Auberginen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Muy frescos."
+      },
+      {
+       "p": "Frau Schubert kauft Basilikum.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Lo tiene en el jardín."
+      },
+      {
+       "p": "Frau Schubert muss für den Salat nicht bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se lo regala."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 10",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einem Fitnessstudio und hören ein Gespräch zwischen einem Trainer und einem neuen Mitglied.",
+     "audio": {
+      "id": "gb1t3p10",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Hallo, ich bin Felix, dein Trainer. Du bist neu hier, oder?"
+       ],
+       [
+        "F1",
+        "Ja, ich heiße Sandra. Das ist mein erstes Mal in einem Fitnessstudio."
+       ],
+       [
+        "M1",
+        "Super. Was möchtest du erreichen?"
+       ],
+       [
+        "F1",
+        "Ich arbeite den ganzen Tag am Computer und habe oft Rückenschmerzen. Mein Arzt hat gesagt, ich soll Sport machen."
+       ],
+       [
+        "M1",
+        "Da bist du hier richtig. Wir machen zuerst einen kleinen Test, dann schreibe ich dir einen Trainingsplan."
+       ],
+       [
+        "F1",
+        "Wie oft soll ich denn kommen?"
+       ],
+       [
+        "M1",
+        "Am Anfang zweimal pro Woche, je eine Stunde. Mehr ist nicht nötig. Wichtig ist, dass du regelmäßig kommst."
+       ],
+       [
+        "F1",
+        "Gut. Und kann ich auch an Kursen teilnehmen?"
+       ],
+       [
+        "M1",
+        "Natürlich. Für deinen Rücken empfehle ich den Pilates-Kurs am Dienstagabend. Der ist im Beitrag enthalten."
+       ],
+       [
+        "F1",
+        "Dienstag habe ich leider Englischkurs."
+       ],
+       [
+        "M1",
+        "Dann gibt es noch einen am Samstagvormittag."
+       ],
+       [
+        "F1",
+        "Das passt. Muss ich mich anmelden?"
+       ],
+       [
+        "M1",
+        "Ja, über die App. Die Plätze sind schnell weg."
+       ],
+       [
+        "F1",
+        "Okay. Und was soll ich mitbringen?"
+       ],
+       [
+        "M1",
+        "Ein großes Handtuch und eine Flasche Wasser. Duschen kannst du hier."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Sandra war schon oft in einem Fitnessstudio.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Es la primera vez."
+      },
+      {
+       "p": "Sandra hat Probleme mit dem Rücken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Trabaja al ordenador."
+      },
+      {
+       "p": "Felix macht zuerst einen Plan, dann einen Test.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Primero el test."
+      },
+      {
+       "p": "Am Anfang soll Sandra zweimal pro Woche trainieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos veces."
+      },
+      {
+       "p": "Der Pilates-Kurs kostet extra.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Incluido."
+      },
+      {
+       "p": "Sandra geht am Samstag zum Pilates.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El martes tiene inglés."
+      },
+      {
+       "p": "Für den Kurs muss man sich anmelden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la app."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 11",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in der Mittagspause und hören ein Gespräch zwischen zwei Kollegen.",
+     "audio": {
+      "id": "gb1t3p11",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Sag mal, Stefan, du siehst so braun aus. Warst du im Urlaub?"
+       ],
+       [
+        "M1",
+        "Ja, zwei Wochen in Kroatien, mit dem Wohnmobil."
+       ],
+       [
+        "F1",
+        "Mit dem Wohnmobil? Habt ihr eins gekauft?"
+       ],
+       [
+        "M1",
+        "Nein, gemietet. Wir wollten erst mal ausprobieren, ob uns das gefällt."
+       ],
+       [
+        "F1",
+        "Und? Hat es euch gefallen?"
+       ],
+       [
+        "M1",
+        "Den Kindern auf jeden Fall. Jeden Tag ein anderer Strand! Meiner Frau war es manchmal zu eng, vor allem, als es drei Tage geregnet hat."
+       ],
+       [
+        "F1",
+        "Oh je. Und das Fahren? So ein Wohnmobil ist doch groß."
+       ],
+       [
+        "M1",
+        "Am Anfang hatte ich etwas Angst, aber nach einem Tag ging es gut. Nur das Parken in den Städten war schwierig."
+       ],
+       [
+        "F1",
+        "Und war es teuer?"
+       ],
+       [
+        "M1",
+        "Die Miete schon, ungefähr hundertzwanzig Euro pro Tag. Aber wir haben fast immer selbst gekocht und kein Hotel gebraucht."
+       ],
+       [
+        "F1",
+        "Wir fahren dieses Jahr nicht weg. Wir renovieren unser Bad."
+       ],
+       [
+        "M1",
+        "Auch nicht schlecht. Dann habt ihr wenigstens lange etwas davon."
+       ],
+       [
+        "F1",
+        "Hoffentlich. Im Moment haben wir nur eine Dusche im Keller."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Stefan war in Kroatien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos semanas."
+      },
+      {
+       "p": "Stefans Familie hat ein Wohnmobil gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Alquilado."
+      },
+      {
+       "p": "Den Kindern hat der Urlaub gefallen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada día una playa."
+      },
+      {
+       "p": "Stefans Frau fand das Wohnmobil immer bequem.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "A veces estrecho."
+      },
+      {
+       "p": "Das Parken war für Stefan kein Problem.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Difícil en las ciudades."
+      },
+      {
+       "p": "Die Familie hat oft im Restaurant gegessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cocinaban ellos."
+      },
+      {
+       "p": "Die Kollegin macht dieses Jahr keine Reise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Reforma el baño."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 12",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einer Buchhandlung und hören ein Gespräch zwischen einem Kunden und einer Verkäuferin.",
+     "audio": {
+      "id": "gb1t3p12",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Entschuldigung, können Sie mir helfen? Ich suche ein Geschenk für meine Nichte."
+       ],
+       [
+        "F1",
+        "Gern. Wie alt ist sie denn?"
+       ],
+       [
+        "M1",
+        "Sie wird vierzehn. Sie liest sehr gern, aber ich weiß nicht, was sie schon hat."
+       ],
+       [
+        "F1",
+        "Was für Bücher mag sie denn? Fantasy, Krimis, Liebesgeschichten?"
+       ],
+       [
+        "M1",
+        "Ich glaube, Fantasy. Sie hat mir mal von einer Reihe mit Drachen erzählt."
+       ],
+       [
+        "F1",
+        "Ah, da gibt es gerade einen neuen Band, der ist erst letzte Woche erschienen. Den hat sie bestimmt noch nicht."
+       ],
+       [
+        "M1",
+        "Klingt gut. Was kostet er?"
+       ],
+       [
+        "F1",
+        "Neunzehn Euro neunzig. Wenn Sie nicht sicher sind, können Sie das Buch innerhalb von zwei Wochen umtauschen. Ich lege Ihnen einen Beleg dazu."
+       ],
+       [
+        "M1",
+        "Sehr gut. Können Sie es als Geschenk einpacken?"
+       ],
+       [
+        "F1",
+        "Natürlich, das kostet nichts. Möchten Sie noch eine Karte dazu?"
+       ],
+       [
+        "M1",
+        "Ja, gern. Ach, und ich brauche noch etwas für mich. Haben Sie Reiseführer für Schottland?"
+       ],
+       [
+        "F1",
+        "Die stehen im ersten Stock, gleich neben der Treppe. Ich packe das Geschenk inzwischen ein."
+       ],
+       [
+        "M1",
+        "Danke, ich bin gleich wieder da."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Der Kunde sucht ein Geschenk für seine Tochter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Para su sobrina."
+      },
+      {
+       "p": "Die Nichte liest gern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mucho."
+      },
+      {
+       "p": "Der Kunde weiß genau, welche Bücher die Nichte schon hat.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No lo sabe."
+      },
+      {
+       "p": "Das neue Buch ist erst vor kurzem erschienen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La semana pasada."
+      },
+      {
+       "p": "Man kann das Buch umtauschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos semanas."
+      },
+      {
+       "p": "Für das Einpacken muss man bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Gratis."
+      },
+      {
+       "p": "Die Reiseführer sind im Erdgeschoss.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Primer piso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 13",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind im Treppenhaus und hören ein Gespräch zwischen zwei Nachbarn.",
+     "audio": {
+      "id": "gb1t3p13",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Guten Abend, Herr Yilmaz! Ist das Ihr neues Fahrrad?"
+       ],
+       [
+        "M1",
+        "Guten Abend, Frau Krause! Ja, ein E-Bike. Ich fahre jetzt damit zur Arbeit."
+       ],
+       [
+        "F1",
+        "Ist das nicht weit? Sie arbeiten doch am Flughafen."
+       ],
+       [
+        "M1",
+        "Fünfzehn Kilometer. Mit dem E-Bike brauche ich vierzig Minuten, mit dem Auto im Stau oft genauso lange."
+       ],
+       [
+        "F1",
+        "Und wenn es regnet?"
+       ],
+       [
+        "M1",
+        "Dann ziehe ich eine Regenhose an. Nur bei Schnee nehme ich den Bus."
+       ],
+       [
+        "F1",
+        "Sie sind aber konsequent! Wo stellen Sie das Fahrrad ab? Im Keller ist doch kaum Platz."
+       ],
+       [
+        "M1",
+        "Das ist das Problem. Es ist zu schwer, um es jeden Tag die Treppe runterzutragen. Ich wollte den Hausverwalter fragen, ob wir im Hof einen Fahrradständer bekommen können."
+       ],
+       [
+        "F1",
+        "Das wäre toll. Mein Sohn hätte auch gern einen Platz für sein Rad. Sollen wir zusammen einen Brief schreiben?"
+       ],
+       [
+        "M1",
+        "Gute Idee! Vielleicht unterschreiben auch die anderen Nachbarn."
+       ],
+       [
+        "F1",
+        "Ich mache morgen eine Liste und hänge sie unten an die Tür."
+       ],
+       [
+        "M1",
+        "Prima. Und bis dahin lasse ich das Rad hier im Flur, wenn das für Sie in Ordnung ist."
+       ],
+       [
+        "F1",
+        "Kein Problem, solange man noch vorbeikommt."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Herr Yilmaz fährt mit dem Fahrrad zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "E-bike."
+      },
+      {
+       "p": "Mit dem Fahrrad ist Herr Yilmaz viel langsamer als mit dem Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Igual por los atascos."
+      },
+      {
+       "p": "Bei Regen fährt Herr Yilmaz mit dem Bus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo con nieve."
+      },
+      {
+       "p": "Im Keller ist viel Platz für Fahrräder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Casi no hay sitio."
+      },
+      {
+       "p": "Herr Yilmaz möchte einen Fahrradständer im Hof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo pedirá al administrador."
+      },
+      {
+       "p": "Frau Krause schreibt den Brief allein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hará una lista para todos."
+      },
+      {
+       "p": "Das Fahrrad bleibt vorerst im Flur.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mientras tanto."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 14",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einem Restaurant und hören ein Gespräch zwischen zwei Freunden.",
+     "audio": {
+      "id": "gb1t3p14",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Und, Leon, wie ist es in der neuen WG?"
+       ],
+       [
+        "M2",
+        "Super! Viel besser als allein. Wir sind zu viert: zwei Studentinnen, ein Krankenpfleger und ich."
+       ],
+       [
+        "M1",
+        "Und wie ist es mit dem Putzen? Bei uns gab es da immer Streit."
+       ],
+       [
+        "M2",
+        "Wir haben einen Putzplan. Jede Woche ist jemand anderes für Küche und Bad verantwortlich. Das funktioniert ziemlich gut."
+       ],
+       [
+        "M1",
+        "Kocht ihr zusammen?"
+       ],
+       [
+        "M2",
+        "Nicht jeden Tag, aber sonntags immer. Jeder ist mal dran. Letzten Sonntag habe ich Spaghetti gemacht, das kann ich am besten."
+       ],
+       [
+        "M1",
+        "Und ist es nicht laut? Der Krankenpfleger arbeitet doch sicher auch nachts."
+       ],
+       [
+        "M2",
+        "Ja, er hat oft Nachtschicht und schläft dann am Tag. Da müssen wir leise sein. Aber das ist kein Problem, ich bin tagsüber sowieso an der Uni."
+       ],
+       [
+        "M1",
+        "Was zahlst du denn?"
+       ],
+       [
+        "M2",
+        "Vierhundertzwanzig Euro mit allem. Mein altes Apartment hat fast sechshundert gekostet."
+       ],
+       [
+        "M1",
+        "Nicht schlecht. Bei uns wird übrigens bald ein Zimmer frei, falls du jemanden kennst."
+       ],
+       [
+        "M2",
+        "Ich frage mal meine Schwester. Die sucht gerade."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Leon wohnt jetzt mit drei anderen Personen zusammen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Son cuatro."
+      },
+      {
+       "p": "In Leons WG gibt es oft Streit wegen des Putzens.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El plan funciona."
+      },
+      {
+       "p": "Die Mitbewohner kochen jeden Tag zusammen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Los domingos."
+      },
+      {
+       "p": "Leon hat am Sonntag gekocht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Espaguetis."
+      },
+      {
+       "p": "Der Krankenpfleger schläft manchmal am Tag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Turno de noche."
+      },
+      {
+       "p": "Leon zahlt jetzt mehr Miete als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Menos: 420 frente a casi 600."
+      },
+      {
+       "p": "Leons Schwester sucht eine Wohnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La preguntará."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 15",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind am Bahnhof und hören ein Gespräch zwischen einer Frau und einem Mann, die auf den Zug warten.",
+     "audio": {
+      "id": "gb1t3p15",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Entschuldigung, wissen Sie, ob der Zug nach Köln Verspätung hat? Auf der Anzeige steht nichts."
+       ],
+       [
+        "M1",
+        "Ja, ich habe es eben in der App gesehen: zwanzig Minuten."
+       ],
+       [
+        "F1",
+        "Oh nein, dann verpasse ich meinen Anschlusszug in Köln."
+       ],
+       [
+        "M1",
+        "Wohin müssen Sie denn?"
+       ],
+       [
+        "F1",
+        "Nach Brüssel. Ich habe dort morgen früh ein Vorstellungsgespräch."
+       ],
+       [
+        "M1",
+        "Da haben Sie doch noch Zeit. Es fährt bestimmt später noch ein Zug."
+       ],
+       [
+        "F1",
+        "Ja, aber ich habe ein Hotel gebucht und wollte heute Abend noch in Ruhe die Unterlagen lesen."
+       ],
+       [
+        "M1",
+        "Das verstehe ich. Sie könnten auch in Köln übernachten und morgen ganz früh fahren."
+       ],
+       [
+        "F1",
+        "Nein, das ist mir zu riskant. Ich frage am Schalter, welche Verbindung am besten ist."
+       ],
+       [
+        "M1",
+        "Gute Idee. Sie haben übrigens Recht auf eine Entschädigung, wenn Sie mehr als eine Stunde zu spät ankommen."
+       ],
+       [
+        "F1",
+        "Wirklich? Das wusste ich nicht. Wie macht man das?"
+       ],
+       [
+        "M1",
+        "Ganz einfach, mit einem Formular im Internet. Ich habe das schon oft gemacht, ich fahre jede Woche diese Strecke."
+       ],
+       [
+        "F1",
+        "Danke für den Tipp! Und viel Glück auch Ihnen."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Der Zug nach Köln kommt pünktlich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Veinte minutos tarde."
+      },
+      {
+       "p": "Die Frau muss in Köln umsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Enlace a Bruselas."
+      },
+      {
+       "p": "Die Frau fährt in den Urlaub.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Entrevista de trabajo."
+      },
+      {
+       "p": "Die Frau möchte am Abend noch etwas vorbereiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Leer los papeles."
+      },
+      {
+       "p": "Die Frau will in Köln übernachten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Demasiado arriesgado."
+      },
+      {
+       "p": "Bei großer Verspätung bekommt man Geld zurück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más de una hora."
+      },
+      {
+       "p": "Der Mann fährt zum ersten Mal diese Strecke.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Cada semana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 16",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einem Kurs an der Volkshochschule und hören in der Pause ein Gespräch zwischen zwei Teilnehmerinnen.",
+     "audio": {
+      "id": "gb1t3p16",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Sag mal, Irina, warum machst du eigentlich diesen Fotokurs?"
+       ],
+       [
+        "F2",
+        "Mein Mann hat mir zum Geburtstag eine richtig gute Kamera geschenkt, und ich wusste nicht, wie sie funktioniert. Immer nur automatisch fotografieren war mir zu langweilig."
+       ],
+       [
+        "F1",
+        "Bei mir ist es anders. Ich habe einen kleinen Onlineshop und verkaufe selbstgemachten Schmuck. Für die Seite brauche ich schöne Fotos."
+       ],
+       [
+        "F2",
+        "Oh, wie toll! Machst du das hauptberuflich?"
+       ],
+       [
+        "F1",
+        "Nein, noch nicht. Ich arbeite halbtags in einer Bank. Aber vielleicht irgendwann."
+       ],
+       [
+        "F2",
+        "Und lernst du hier, was du brauchst?"
+       ],
+       [
+        "F1",
+        "Teilweise. Die Lehrerin ist super, aber sie fotografiert vor allem draußen, Landschaften und so. Für Produktfotos bräuchte ich eher einen Kurs über Licht im Studio."
+       ],
+       [
+        "F2",
+        "Frag sie doch mal. Vielleicht kann sie dir einen Tipp geben."
+       ],
+       [
+        "F1",
+        "Gute Idee. Und was fotografierst du am liebsten?"
+       ],
+       [
+        "F2",
+        "Meine Enkel! Aber die bleiben nie still sitzen, deshalb werden die Fotos immer unscharf."
+       ],
+       [
+        "F1",
+        "Das haben wir doch letzte Woche gelernt, mit der kurzen Belichtungszeit."
+       ],
+       [
+        "F2",
+        "Ja, aber ich habe es noch nicht ausprobiert. Am Wochenende kommen sie zu Besuch, dann übe ich."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Irina hat die Kamera selbst gekauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Regalo de su marido."
+      },
+      {
+       "p": "Die andere Frau verkauft Schmuck im Internet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tienda online."
+      },
+      {
+       "p": "Die andere Frau verdient ihr Geld nur mit dem Schmuck.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Trabaja media jornada en un banco."
+      },
+      {
+       "p": "Die Lehrerin fotografiert gern Landschaften.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sobre todo fuera."
+      },
+      {
+       "p": "Im Kurs lernt die Frau alles, was sie für ihren Shop braucht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo en parte."
+      },
+      {
+       "p": "Irinas Fotos von den Enkeln sind oft nicht scharf.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No se están quietos."
+      },
+      {
+       "p": "Irina hat den Tipp aus dem Kurs schon ausprobiert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Aún no."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 17",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind auf einem Spielplatz und hören ein Gespräch zwischen einer Mutter und einem Vater.",
+     "audio": {
+      "id": "gb1t3p17",
+      "veces": 1,
+      "lineas": [
+       [
+        "M1",
+        "Ist das Ihre Tochter, die da so hoch klettert?"
+       ],
+       [
+        "F1",
+        "Ja, das ist Lotte. Sie hat überhaupt keine Angst. Manchmal macht mich das nervös."
+       ],
+       [
+        "M1",
+        "Mein Sohn ist genau das Gegenteil. Er bleibt lieber im Sandkasten. Wie alt ist Lotte?"
+       ],
+       [
+        "F1",
+        "Fünf. Im Sommer kommt sie in die Schule."
+       ],
+       [
+        "M1",
+        "Unser Ben auch! Auf welche Schule geht sie?"
+       ],
+       [
+        "F1",
+        "Auf die Grundschule am Park. Und Ben?"
+       ],
+       [
+        "M1",
+        "Wir wissen es noch nicht. Wir ziehen vielleicht um, weil die Wohnung zu klein geworden ist. Wir bekommen im Herbst noch ein Baby."
+       ],
+       [
+        "F1",
+        "Oh, herzlichen Glückwunsch! Und wo sucht ihr?"
+       ],
+       [
+        "M1",
+        "Am liebsten hier im Viertel. Aber es ist so schwer, etwas Bezahlbares zu finden."
+       ],
+       [
+        "F1",
+        "Das kenne ich. Wir haben zwei Jahre gesucht. Fragen Sie mal bei der Wohnungsgenossenschaft in der Lindenstraße. Da haben wir unsere Wohnung gefunden."
+       ],
+       [
+        "M1",
+        "Danke, das mache ich. Kommen Sie oft hierher?"
+       ],
+       [
+        "F1",
+        "Fast jeden Nachmittag, wenn das Wetter gut ist. Ich arbeite nur vormittags."
+       ],
+       [
+        "M1",
+        "Dann sehen wir uns bestimmt wieder. Ben freut sich immer über neue Freunde."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Lotte klettert gern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin miedo."
+      },
+      {
+       "p": "Ben spielt auch lieber auf dem Klettergerüst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Prefiere el arenero."
+      },
+      {
+       "p": "Lotte und Ben kommen im selben Jahr in die Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Este verano."
+      },
+      {
+       "p": "Bens Familie hat schon eine neue Wohnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Aún buscan."
+      },
+      {
+       "p": "Bens Familie bekommt noch ein Kind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En otoño."
+      },
+      {
+       "p": "Die Frau hat ihre Wohnung schnell gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Dos años."
+      },
+      {
+       "p": "Die Frau arbeitet am Nachmittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Solo por la mañana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 18",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind im Krankenhaus und hören ein Gespräch zwischen einem Patienten und einer Krankenschwester.",
+     "audio": {
+      "id": "gb1t3p18",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Guten Morgen, Herr Pohl! Wie haben Sie geschlafen?"
+       ],
+       [
+        "M1",
+        "Nicht so gut. Mein Zimmernachbar hat die ganze Nacht geschnarcht."
+       ],
+       [
+        "F1",
+        "Oh, das tut mir leid. Ich kann Ihnen Ohrstöpsel bringen. Haben Sie noch Schmerzen?"
+       ],
+       [
+        "M1",
+        "Am Bein schon noch ein bisschen, aber weniger als gestern."
+       ],
+       [
+        "F1",
+        "Das ist normal nach so einer Operation. Der Arzt kommt um zehn zur Visite. Wenn alles gut aussieht, dürfen Sie heute zum ersten Mal aufstehen."
+       ],
+       [
+        "M1",
+        "Endlich! Wann kann ich denn nach Hause?"
+       ],
+       [
+        "F1",
+        "Das entscheidet der Arzt, aber normalerweise nach fünf bis sechs Tagen."
+       ],
+       [
+        "M1",
+        "Und danach? Muss ich noch zur Physiotherapie?"
+       ],
+       [
+        "F1",
+        "Ja, sechs Wochen lang, zweimal pro Woche. Das Rezept bekommen Sie bei der Entlassung."
+       ],
+       [
+        "M1",
+        "Kann ich danach wieder Tennis spielen?"
+       ],
+       [
+        "F1",
+        "Das müssen Sie den Arzt fragen. Aber sicher nicht vor drei Monaten."
+       ],
+       [
+        "M1",
+        "Na gut. Ach, noch was: Meine Frau möchte mich heute Abend besuchen. Bis wann geht die Besuchszeit?"
+       ],
+       [
+        "F1",
+        "Bis zwanzig Uhr. Und sie darf Ihnen gern etwas zu essen mitbringen, Sie haben ja keine Diät."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Herr Pohl hat gut geschlafen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El vecino roncaba."
+      },
+      {
+       "p": "Herr Pohl hat heute weniger Schmerzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Menos que ayer."
+      },
+      {
+       "p": "Herr Pohl darf vielleicht heute aufstehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Si todo va bien."
+      },
+      {
+       "p": "Die Krankenschwester entscheidet, wann Herr Pohl nach Hause darf.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "El médico."
+      },
+      {
+       "p": "Herr Pohl braucht nach dem Krankenhaus Physiotherapie.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Seis semanas."
+      },
+      {
+       "p": "Herr Pohl kann in einem Monat wieder Tennis spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "No antes de tres meses."
+      },
+      {
+       "p": "Die Frau darf kein Essen mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Sí puede."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 19",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einer Kantine und hören ein Gespräch zwischen zwei Kolleginnen.",
+     "audio": {
+      "id": "gb1t3p19",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Hast du schon gehört? Herr Albers geht Ende des Jahres in Rente."
+       ],
+       [
+        "F2",
+        "Wirklich? Wer wird denn sein Nachfolger?"
+       ],
+       [
+        "F1",
+        "Das ist noch nicht klar. Die Stelle wird ausgeschrieben. Ich überlege, ob ich mich bewerben soll."
+       ],
+       [
+        "F2",
+        "Du? Das wäre doch super! Du kennst die Abteilung am besten."
+       ],
+       [
+        "F1",
+        "Ja, aber ich habe Angst, dass es zu viel wird. Ich hätte dann zwölf Mitarbeiter und müsste oft länger bleiben."
+       ],
+       [
+        "F2",
+        "Und die Kinder?"
+       ],
+       [
+        "F1",
+        "Mein Mann hat angeboten, weniger zu arbeiten. Er arbeitet sowieso schon zwei Tage von zu Hause."
+       ],
+       [
+        "F2",
+        "Das klingt doch gut. Und mehr Geld wäre es auch."
+       ],
+       [
+        "F1",
+        "Schon, aber das ist für mich nicht das Wichtigste. Ich hätte einfach Lust, mehr zu entscheiden."
+       ],
+       [
+        "F2",
+        "Dann solltest du es versuchen. Bis wann muss die Bewerbung da sein?"
+       ],
+       [
+        "F1",
+        "Bis zum fünfzehnten. Ich will vorher noch mit Herrn Albers sprechen, was er davon hält."
+       ],
+       [
+        "F2",
+        "Gute Idee. Er mag dich doch, er wird dich sicher unterstützen."
+       ],
+       [
+        "F1",
+        "Hoffentlich. Ich gehe gleich nach dem Essen zu ihm."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Herr Albers hört Ende des Jahres auf zu arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se jubila."
+      },
+      {
+       "p": "Es steht schon fest, wer die Stelle bekommt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Aún no."
+      },
+      {
+       "p": "Die Kollegin fürchtet, dass sie mehr arbeiten müsste.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Doce empleados y horas extra."
+      },
+      {
+       "p": "Der Mann der Kollegin möchte weniger arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se ofreció."
+      },
+      {
+       "p": "Für die Kollegin ist das höhere Gehalt am wichtigsten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Quiere decidir más."
+      },
+      {
+       "p": "Die Bewerbung muss bis zum fünfzehnten abgegeben werden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Plazo."
+      },
+      {
+       "p": "Die Kollegin spricht morgen mit Herrn Albers.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Hoy después de comer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-hoeren-t3-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Teil 3 · Übung 20",
+   "minutos": 8,
+   "practica": true,
+   "teil": 3,
+   "teile": [
+    {
+     "titulo": "Teil 3",
+     "consigna": "Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Wählen Sie: Sind die Aussagen Richtig oder Falsch? Sie sind in einer Bäckerei und hören ein Gespräch zwischen der Verkäuferin und einem Stammkunden.",
+     "audio": {
+      "id": "gb1t3p20",
+      "veces": 1,
+      "lineas": [
+       [
+        "F1",
+        "Guten Morgen, Herr Lange! Wie immer zwei Brötchen?"
+       ],
+       [
+        "M1",
+        "Guten Morgen! Heute bitte vier. Meine Tochter ist mit ihrem Freund zu Besuch."
+       ],
+       [
+        "F1",
+        "Ach, schön! Kommt sie aus Berlin?"
+       ],
+       [
+        "M1",
+        "Nein, sie wohnt jetzt in Wien. Sie hat dort eine Stelle an der Universität bekommen."
+       ],
+       [
+        "F1",
+        "Wien ist eine wunderschöne Stadt. Ich war letzten Sommer dort."
+       ],
+       [
+        "M1",
+        "Ich war noch nie da. Aber im Frühling besuchen meine Frau und ich sie."
+       ],
+       [
+        "F1",
+        "Da müssen Sie unbedingt in ein Kaffeehaus gehen. Und den Apfelstrudel probieren!"
+       ],
+       [
+        "M1",
+        "Das mache ich. Sagen Sie, haben Sie heute auch Kuchen? Es ist der Geburtstag des Freundes meiner Tochter."
+       ],
+       [
+        "F1",
+        "Wir haben Käsekuchen und Kirschkuchen. Den Schokoladenkuchen gibt es erst ab zehn."
+       ],
+       [
+        "M1",
+        "Dann nehme ich den Käsekuchen, den ganzen."
+       ],
+       [
+        "F1",
+        "Den ganzen? Das sind sechzehn Stücke!"
+       ],
+       [
+        "M1",
+        "Ja, am Nachmittag kommen noch die Nachbarn."
+       ],
+       [
+        "F1",
+        "Dann viel Spaß beim Feiern! Das macht zweiundzwanzig Euro dreißig."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Herr Lange kauft heute mehr Brötchen als sonst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cuatro en vez de dos."
+      },
+      {
+       "p": "Die Tochter von Herrn Lange wohnt in Berlin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "En Viena."
+      },
+      {
+       "p": "Die Tochter arbeitet an einer Universität.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Puesto nuevo."
+      },
+      {
+       "p": "Herr Lange war schon einmal in Wien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Nunca."
+      },
+      {
+       "p": "Die Verkäuferin empfiehlt, in Wien Kuchen zu essen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Strudel de manzana."
+      },
+      {
+       "p": "Herr Lange kauft Schokoladenkuchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 1,
+       "exp": "Tarta de queso."
+      },
+      {
+       "p": "Am Nachmittag bekommt Herr Lange noch mehr Besuch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los vecinos."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "goethe-b1-lesen-t1-p1",
    "examen": "goethe",
    "nivel": "B1",
