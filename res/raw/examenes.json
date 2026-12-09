@@ -188664,6 +188664,2222 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p1",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 1",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Aylin Demir (29 Jahre) möchte ein Konto bei der Stadtbank eröffnen. Sie kommt aus der Türkei. Sie wohnt in der Gartenstraße 5, 28195 Bremen. Sie arbeitet als Friseurin. Sie möchte eine Bankkarte, aber keine Kreditkarte. Füllen Sie das Formular für Aylin aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Stadtbank Bremen · Kontoeröffnung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Aylin Demir"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "29",
+        "neunundzwanzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Türkei",
+        "die Türkei"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Beruf",
+       "o": [],
+       "r": [
+        "Friseurin"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Gartenstraße 5",
+        "Gartenstr. 5"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Karte",
+       "o": [
+        "Bankkarte",
+        "Kreditkarte"
+       ],
+       "c": 0,
+       "exp": "Quiere tarjeta del banco, no de crédito."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 2",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Kollege Ivan Petrov möchte seinen Sohn Daniel (7 Jahre) im Schwimmkurs anmelden. Daniel kann noch nicht schwimmen. Die Familie wohnt in der Bergstraße 11, 01069 Dresden. Ivans Handynummer ist 0160 448 21 09. Daniel hat nur am Samstag Zeit. Füllen Sie das Formular für Ivan aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Schwimmschule Delphin · Anmeldung Kinderkurs",
+     "beispiel": {
+      "p": "Name des Kindes",
+      "o": [],
+      "r": [
+       "Daniel Petrov"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter des Kindes",
+       "o": [],
+       "r": [
+        "7",
+        "sieben"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Postleitzahl, Wohnort",
+       "o": [],
+       "r": [
+        "01069 Dresden",
+        "Dresden",
+        "01069"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Telefon der Eltern",
+       "o": [],
+       "r": [
+        "0160 448 21 09",
+        "01604482109",
+        "0160 4482109"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Kurs",
+       "o": [
+        "Anfänger",
+        "Fortgeschrittene"
+       ],
+       "c": 0,
+       "exp": "No sabe nadar todavía."
+      },
+      {
+       "p": "Kurstag",
+       "o": [
+        "Mittwoch",
+        "Samstag"
+       ],
+       "c": 1,
+       "exp": "Solo puede el sábado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 3",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Nachbarin Rosa Gómez (61 Jahre) aus Spanien hat im Bus ihre Tasche verloren. Das war am Montag in der Linie 12. Die Tasche ist rot. In der Tasche sind ein Handy und ein Schlüssel. Rosas Telefonnummer ist 0221 33 87 41. Füllen Sie das Formular für Rosa aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Verkehrsbetriebe · Fundsachen",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Rosa Gómez"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Was haben Sie verloren?",
+       "o": [],
+       "r": [
+        "Tasche",
+        "eine Tasche",
+        "Handtasche"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Farbe",
+       "o": [],
+       "r": [
+        "rot"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Wo?",
+       "o": [],
+       "r": [
+        "Bus",
+        "im Bus",
+        "Linie 12",
+        "Bus Linie 12",
+        "im Bus Linie 12"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Wann?",
+       "o": [],
+       "r": [
+        "Montag",
+        "am Montag"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Telefon",
+       "o": [],
+       "r": [
+        "0221 33 87 41",
+        "0221338741",
+        "0221 338741"
+       ],
+       "c": 0,
+       "exp": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 4",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Kenji Sato aus Japan möchte im Fitnessclub einen Kurs machen. Er ist 41 Jahre alt. Er möchte Rückentraining machen, weil er oft Rückenschmerzen hat. Er hat nur abends Zeit. Er möchte jeden Monat bezahlen. Füllen Sie das Formular für Kenji aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Fitnessclub Vital · Kursanmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Kenji Sato"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "41",
+        "einundvierzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Japan"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Kurs",
+       "o": [],
+       "r": [
+        "Rückentraining",
+        "Rücken"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Zeit",
+       "o": [
+        "morgens",
+        "abends"
+       ],
+       "c": 1,
+       "exp": "Solo por la noche."
+      },
+      {
+       "p": "Bezahlung",
+       "o": [
+        "jeden Monat",
+        "einmal im Jahr"
+       ],
+       "c": 0,
+       "exp": "Mensual."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 5",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Kollegin Fatima Benali (35) möchte ein Auto in die Werkstatt bringen. Das Auto ist ein grüner Kleinwagen. Die Bremsen sind kaputt. Sie möchte das Auto am Donnerstag bringen. Ihre E-Mail ist f.benali@post.de. Füllen Sie das Formular für Fatima aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Autowerkstatt Schnell · Terminanfrage",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Fatima Benali"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Farbe des Autos",
+       "o": [],
+       "r": [
+        "grün"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Problem",
+       "o": [],
+       "r": [
+        "Bremsen",
+        "die Bremsen",
+        "Bremsen kaputt",
+        "Die Bremsen sind kaputt."
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Termin (Tag)",
+       "o": [],
+       "r": [
+        "Donnerstag",
+        "am Donnerstag"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "E-Mail",
+       "o": [],
+       "r": [
+        "f.benali@post.de"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Auto",
+       "o": [
+        "Kleinwagen",
+        "Lieferwagen"
+       ],
+       "c": 0,
+       "exp": "Es un coche pequeño."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 6",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Ahmed Saleh aus Ägypten möchte einen Platz im Studentenwohnheim. Er ist 22 Jahre alt und studiert Medizin. Er möchte ab 1. Oktober einziehen. Er möchte ein Einzelzimmer mit Bad. Füllen Sie das Formular für Ahmed aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Studentenwohnheim Am Park · Antrag",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Ahmed Saleh"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "22",
+        "zweiundzwanzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Ägypten"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Studienfach",
+       "o": [],
+       "r": [
+        "Medizin"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Einzug ab",
+       "o": [],
+       "r": [
+        "1. Oktober",
+        "1.10.",
+        "01.10.",
+        "1. 10."
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Zimmer",
+       "o": [
+        "Einzelzimmer",
+        "Doppelzimmer"
+       ],
+       "c": 0,
+       "exp": "Individual."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 7",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Olga Ivanova möchte für ihre Tochter Mila (4 Jahre) einen Platz im Kindergarten. Die Familie wohnt im Ahornweg 9, 90402 Nürnberg. Mila spricht Russisch und ein bisschen Deutsch. Mila soll bis 15 Uhr im Kindergarten bleiben. Füllen Sie das Formular für Olga aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Kindergarten Sonnenblume · Anmeldung",
+     "beispiel": {
+      "p": "Name des Kindes",
+      "o": [],
+      "r": [
+       "Mila Ivanova"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "4",
+        "vier"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Ahornweg 9"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Sprachen",
+       "o": [],
+       "r": [
+        "Russisch und Deutsch",
+        "Russisch, Deutsch",
+        "Russisch"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Abholzeit",
+       "o": [],
+       "r": [
+        "15 Uhr",
+        "15.00 Uhr",
+        "15:00"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Betreuung",
+       "o": [
+        "halbtags",
+        "bis 15 Uhr"
+       ],
+       "c": 1,
+       "exp": "Se queda hasta las 15 h."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 8",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Nachbar Pedro Alves (53) aus Portugal möchte für sich und seine Frau eine Tagesfahrt mit dem Schiff machen. Die Fahrt soll am 20. Juli sein. Sie möchten auf dem Schiff zu Mittag essen. Pedro bezahlt bar. Füllen Sie das Formular für Pedro aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Schifffahrt Bodensee · Buchung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Pedro Alves"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Anzahl der Personen",
+       "o": [],
+       "r": [
+        "2",
+        "zwei"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Datum",
+       "o": [],
+       "r": [
+        "20. Juli",
+        "20.7.",
+        "20.07.",
+        "20. 7."
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Portugal"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Mittagessen",
+       "o": [
+        "ja",
+        "nein"
+       ],
+       "c": 0,
+       "exp": "Quieren comer a bordo."
+      },
+      {
+       "p": "Bezahlung",
+       "o": [
+        "bar",
+        "Karte"
+       ],
+       "c": 0,
+       "exp": "En efectivo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 9",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Kollegin Nadia Rossi aus Italien hat eine neue Wohnung und möchte Internet. Sie wohnt ab 1. Mai in der Feldstraße 2, 24103 Kiel. Sie braucht auch Telefon. Ihre Handynummer ist 0176 210 55 83. Füllen Sie das Formular für Nadia aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Netz-Kiel · Internetanschluss",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Nadia Rossi"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Feldstraße 2",
+        "Feldstr. 2"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Postleitzahl, Ort",
+       "o": [],
+       "r": [
+        "24103 Kiel",
+        "Kiel",
+        "24103"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Beginn",
+       "o": [],
+       "r": [
+        "1. Mai",
+        "1.5.",
+        "01.05.",
+        "1. 5."
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Handynummer",
+       "o": [],
+       "r": [
+        "0176 210 55 83",
+        "01762105583",
+        "0176 2105583"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Telefon",
+       "o": [
+        "ja",
+        "nein"
+       ],
+       "c": 0,
+       "exp": "«Sie braucht auch Telefon»."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 10",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Samuel Mensah aus Ghana möchte einen Gitarrenkurs machen. Er ist 19 Jahre alt. Er spielt schon ein bisschen Gitarre. Er möchte Einzelunterricht. Er hat montags und mittwochs Zeit. Füllen Sie das Formular für Samuel aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Musikschule Saitenklang · Anmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Samuel Mensah"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "19",
+        "neunzehn"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Ghana"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Instrument",
+       "o": [],
+       "r": [
+        "Gitarre"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Tage",
+       "o": [],
+       "r": [
+        "Montag und Mittwoch",
+        "montags und mittwochs",
+        "Mo und Mi",
+        "Montag, Mittwoch"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Unterricht",
+       "o": [
+        "Gruppe",
+        "Einzelunterricht"
+       ],
+       "c": 1,
+       "exp": "Clase individual."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 11",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Ewa Nowak (33) möchte im Reisebüro eine Reise nach Wien buchen. Sie möchte mit dem Zug fahren. Sie reist allein. Sie fährt am 3. August und bleibt vier Nächte. Sie möchte ein Hotel in der Stadtmitte. Füllen Sie das Formular für Ewa aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Reisebüro Fernweh · Reiseanfrage",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Ewa Nowak"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Reiseziel",
+       "o": [],
+       "r": [
+        "Wien"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Abreise",
+       "o": [],
+       "r": [
+        "3. August",
+        "3.8.",
+        "03.08.",
+        "3. 8."
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Nächte",
+       "o": [],
+       "r": [
+        "4",
+        "vier"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Verkehrsmittel",
+       "o": [
+        "Zug",
+        "Flugzeug"
+       ],
+       "c": 0,
+       "exp": "En tren."
+      },
+      {
+       "p": "Personen",
+       "o": [
+        "1",
+        "2"
+       ],
+       "c": 0,
+       "exp": "Viaja sola."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 12",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Kollege Tom Becker möchte sein Fahrrad bei der Polizei als gestohlen melden. Das Fahrrad ist blau und war vor dem Bahnhof. Das war am Freitagabend. Tom wohnt in der Lindenallee 4, 48143 Münster. Füllen Sie das Formular für Tom aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Polizei Münster · Diebstahlanzeige",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Tom Becker"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Was?",
+       "o": [],
+       "r": [
+        "Fahrrad",
+        "ein Fahrrad"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Farbe",
+       "o": [],
+       "r": [
+        "blau"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Wo?",
+       "o": [],
+       "r": [
+        "vor dem Bahnhof",
+        "Bahnhof",
+        "am Bahnhof"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Wann?",
+       "o": [],
+       "r": [
+        "Freitagabend",
+        "am Freitagabend",
+        "Freitag"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Lindenallee 4"
+       ],
+       "c": 0,
+       "exp": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 13",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Nachbarin Leila Karimi (46) aus dem Iran möchte im Stadtgarten ein kleines Stück Land für Gemüse mieten. Sie möchte Tomaten und Salat pflanzen. Sie möchte den Garten ab April. Ihre Telefonnummer ist 0711 92 64 30. Füllen Sie das Formular für Leila aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Gemeinschaftsgarten · Anmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Leila Karimi"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "46",
+        "sechsundvierzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Iran",
+        "der Iran"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Was möchten Sie pflanzen?",
+       "o": [],
+       "r": [
+        "Tomaten und Salat",
+        "Tomaten, Salat",
+        "Gemüse"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Ab wann?",
+       "o": [],
+       "r": [
+        "April",
+        "ab April"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Telefon",
+       "o": [],
+       "r": [
+        "0711 92 64 30",
+        "0711926430",
+        "0711 926430"
+       ],
+       "c": 0,
+       "exp": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 14",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Marco Bianchi möchte einen Tisch im Restaurant „Zum Hirsch“ für den Geburtstag seiner Frau. Sie sind sechs Personen. Sie kommen am Samstag um 19 Uhr. Sie möchten draußen sitzen. Zwei Kinder kommen mit. Füllen Sie das Formular für Marco aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Restaurant Zum Hirsch · Reservierung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Marco Bianchi"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Personen",
+       "o": [],
+       "r": [
+        "6",
+        "sechs"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Tag",
+       "o": [],
+       "r": [
+        "Samstag",
+        "am Samstag"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Uhrzeit",
+       "o": [],
+       "r": [
+        "19 Uhr",
+        "19.00 Uhr",
+        "19:00"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Kinder",
+       "o": [],
+       "r": [
+        "2",
+        "zwei"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Platz",
+       "o": [
+        "drinnen",
+        "draußen"
+       ],
+       "c": 1,
+       "exp": "Fuera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 15",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Kollegin Sun Hee Kim (38) möchte einen Kurs „Erste Hilfe“ machen. Sie kommt aus Südkorea. Sie braucht den Kurs für den Führerschein. Sie möchte den Kurs am Samstag machen. Ihre E-Mail ist sunhee.kim@mail.de. Füllen Sie das Formular für Sun Hee aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Erste-Hilfe-Kurs · Anmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Sun Hee Kim"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "38",
+        "achtunddreißig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Südkorea",
+        "Korea"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Grund",
+       "o": [],
+       "r": [
+        "Führerschein",
+        "für den Führerschein"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "E-Mail",
+       "o": [],
+       "r": [
+        "sunhee.kim@mail.de"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Kurstag",
+       "o": [
+        "Samstag",
+        "Dienstag"
+       ],
+       "c": 0,
+       "exp": "El sábado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 16",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Nachbar Juan Pérez (70) aus Chile möchte beim Seniorentreff einen Computerkurs machen. Er hat zu Hause einen Laptop. Er möchte E-Mails schreiben lernen. Er wohnt in der Kirchgasse 6, 37073 Göttingen. Er hat vormittags Zeit. Füllen Sie das Formular für Juan aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Seniorentreff · Kursanmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Juan Pérez"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "70",
+        "siebzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Chile"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Was möchten Sie lernen?",
+       "o": [],
+       "r": [
+        "E-Mails schreiben",
+        "E-Mails"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Postleitzahl, Ort",
+       "o": [],
+       "r": [
+        "37073 Göttingen",
+        "Göttingen",
+        "37073"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Zeit",
+       "o": [
+        "vormittags",
+        "nachmittags"
+       ],
+       "c": 0,
+       "exp": "Por la mañana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 17",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Amira Haddad möchte einen Hund aus dem Tierheim. Sie wohnt in einem Haus mit Garten. Sie hat zwei Kinder (5 und 8 Jahre). Sie möchte einen kleinen Hund. Ihre Handynummer ist 0157 610 23 48. Füllen Sie das Formular für Amira aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Tierheim Pfotenglück · Fragebogen",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Amira Haddad"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Kinder (Alter)",
+       "o": [],
+       "r": [
+        "5 und 8",
+        "5, 8",
+        "5 und 8 Jahre"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Handynummer",
+       "o": [],
+       "r": [
+        "0157 610 23 48",
+        "01576102348",
+        "0157 6102348"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Wohnung",
+       "o": [
+        "Wohnung",
+        "Haus mit Garten"
+       ],
+       "c": 1,
+       "exp": "Casa con jardín."
+      },
+      {
+       "p": "Hund",
+       "o": [
+        "klein",
+        "groß"
+       ],
+       "c": 0,
+       "exp": "Pequeño."
+      },
+      {
+       "p": "Kinder im Haushalt",
+       "o": [
+        "ja",
+        "nein"
+       ],
+       "c": 0,
+       "exp": "Tiene dos hijos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 18",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Kollege Ali Yilmaz möchte einen Parkausweis für seine Straße. Er wohnt in der Mozartstraße 17, 80336 München. Sein Auto ist ein weißer Kombi mit dem Kennzeichen M-AY 412. Er möchte den Ausweis für ein Jahr. Füllen Sie das Formular für Ali aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Stadt München · Antrag Bewohnerparkausweis",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Ali Yilmaz"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Mozartstraße 17",
+        "Mozartstr. 17"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Postleitzahl",
+       "o": [],
+       "r": [
+        "80336"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Kennzeichen",
+       "o": [],
+       "r": [
+        "M-AY 412",
+        "M AY 412",
+        "M-AY412"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Farbe des Autos",
+       "o": [],
+       "r": [
+        "weiß"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Dauer",
+       "o": [
+        "ein Jahr",
+        "zwei Jahre"
+       ],
+       "c": 0,
+       "exp": "Un año."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 19",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihre Freundin Lucía Fernández aus Mexiko möchte bei einer Stadtführung mitmachen. Sie kommt mit ihrer Mutter. Die Führung soll auf Spanisch sein. Sie möchten am Sonntag um 11 Uhr gehen. Lucía ist 31 Jahre alt. Füllen Sie das Formular für Lucía aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Stadtführungen Bamberg · Anmeldung",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Lucía Fernández"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "31",
+        "einunddreißig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Mexiko"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Personen",
+       "o": [],
+       "r": [
+        "2",
+        "zwei"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Uhrzeit",
+       "o": [],
+       "r": [
+        "11 Uhr",
+        "11.00 Uhr",
+        "11:00"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Sprache",
+       "o": [
+        "Deutsch",
+        "Spanisch"
+       ],
+       "c": 1,
+       "exp": "En español."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t1-p20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 1 · Übung 20",
+   "minutos": 8,
+   "practica": true,
+   "teil": 1,
+   "teile": [
+    {
+     "titulo": "Teil 1",
+     "consigna": "Ihr Freund Dimitri Papadopoulos (26) aus Griechenland möchte im Sportverein Volleyball spielen. Er hat schon in Griechenland Volleyball gespielt. Er wohnt in der Uferstraße 3, 55116 Mainz. Er möchte in der Mannschaft für Männer spielen. Füllen Sie das Formular für Dimitri aus. Schreiben Sie die fünf fehlenden Informationen.",
+     "texto": "Sportverein Mainz · Mitgliedsantrag",
+     "beispiel": {
+      "p": "Name",
+      "o": [],
+      "r": [
+       "Dimitri Papadopoulos"
+      ],
+      "c": 0
+     },
+     "items": [
+      {
+       "p": "Alter",
+       "o": [],
+       "r": [
+        "26",
+        "sechsundzwanzig"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Herkunftsland",
+       "o": [],
+       "r": [
+        "Griechenland"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Sportart",
+       "o": [],
+       "r": [
+        "Volleyball"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Straße, Hausnummer",
+       "o": [],
+       "r": [
+        "Uferstraße 3",
+        "Uferstr. 3"
+       ],
+       "c": 0,
+       "exp": ""
+      },
+      {
+       "p": "Erfahrung",
+       "o": [
+        "ja",
+        "nein"
+       ],
+       "c": 0,
+       "exp": "Ya ha jugado."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p1",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 1",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Freund Felix hat am Samstag Geburtstag und macht eine Party. Sie können nicht kommen. Schreiben Sie Felix eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Gratulieren Sie.",
+       "Warum können Sie nicht kommen?",
+       "Machen Sie einen Vorschlag für ein Treffen."
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Lieber Felix,\nalles Gute zum Geburtstag! Leider kann ich am Samstag nicht zu deiner Party kommen. Meine Eltern besuchen mich. Wollen wir am Montag zusammen essen gehen?\nViele Grüße\nAna",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p2",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 2",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben eine neue Arbeit. Schreiben Sie Ihrer Freundin Julia eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wo arbeiten Sie?",
+       "Was machen Sie dort?",
+       "Wie finden Sie die Kollegen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Liebe Julia,\nich habe eine neue Arbeit! Ich arbeite jetzt in einem Hotel in der Stadtmitte. Ich bin an der Rezeption und spreche mit den Gästen. Die Kollegen sind sehr nett.\nLiebe Grüße\nMarta",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p3",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 3",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten am Sonntag mit Ihrem Freund Daniel ins Kino gehen. Schreiben Sie Daniel eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Welcher Film?",
+       "Wann beginnt der Film?",
+       "Wo treffen Sie sich?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Hallo Daniel,\nmöchtest du am Sonntag mit mir ins Kino gehen? Es gibt einen neuen Krimi. Er beginnt um 20 Uhr. Wir können uns um halb acht vor dem Kino treffen.\nBis bald\nPeter",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p4",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 4",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind neu im Haus. Ihr Paket ist beim Nachbarn, Herrn Schulz. Schreiben Sie Herrn Schulz eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wer sind Sie?",
+       "Was möchten Sie?",
+       "Wann kommen Sie?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrter Herr Schulz,\nich bin Ihre neue Nachbarin aus dem dritten Stock. Der Postbote hat mein Paket bei Ihnen abgegeben. Kann ich es heute Abend abholen? Ich komme gegen 19 Uhr.\nMit freundlichen Grüßen\nIrina Popescu",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p5",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 5",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten am Wochenende mit Ihrer Freundin Sophie in die Berge fahren. Schreiben Sie Sophie eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wohin fahren Sie?",
+       "Wie fahren Sie?",
+       "Was soll Sophie mitbringen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Liebe Sophie,\nhast du am Wochenende Zeit? Ich möchte in die Berge fahren. Wir können am Samstag früh mit dem Zug fahren. Bitte bring gute Schuhe und eine Jacke mit.\nViele Grüße\nKatrin",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p6",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 6",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Kind ist krank und kann heute nicht in die Schule kommen. Schreiben Sie der Lehrerin, Frau Wolf, eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was hat Ihr Kind?",
+       "Wie lange bleibt es zu Hause?",
+       "Fragen Sie nach den Hausaufgaben."
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrte Frau Wolf,\nmein Sohn Luis ist krank. Er hat Fieber und Halsschmerzen. Er bleibt bis Mittwoch zu Hause. Welche Hausaufgaben muss er machen?\nMit freundlichen Grüßen\nCarmen Ruiz",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p7",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 7",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie haben Ihren Schlüssel vergessen und warten vor dem Haus. Schreiben Sie Ihrem Mitbewohner Jan eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was ist passiert?",
+       "Wo sind Sie jetzt?",
+       "Was soll Jan machen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Hallo Jan,\nich habe meinen Schlüssel in der Wohnung vergessen. Jetzt sitze ich im Café gegenüber von unserem Haus. Wann kommst du nach Hause? Bitte ruf mich an!\nDanke\nTim",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p8",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 8",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten eine Wohnung mieten. Sie haben eine Anzeige gelesen. Schreiben Sie dem Vermieter, Herrn Krüger, eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was möchten Sie wissen?",
+       "Wer wohnt mit Ihnen?",
+       "Wann können Sie die Wohnung ansehen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrter Herr Krüger,\nich habe Ihre Anzeige gelesen. Ist die Wohnung noch frei? Wie hoch ist die Miete? Ich wohne mit meiner Frau zusammen. Wir können am Freitagnachmittag kommen.\nMit freundlichen Grüßen\nAdam Kowal",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p9",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 9",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihre Freundin Maria hat Ihnen ein Buch geliehen. Sie möchten es zurückgeben. Schreiben Sie Maria eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wie finden Sie das Buch?",
+       "Wann bringen Sie das Buch?",
+       "Fragen Sie nach einem anderen Buch."
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Liebe Maria,\ndanke für das Buch! Es war sehr spannend. Ich bringe es dir morgen Nachmittag zurück. Hast du noch ein anderes Buch von dieser Autorin für mich?\nLiebe Grüße\nLena",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p10",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 10",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie kommen heute später nach Hause. Schreiben Sie Ihrem Mann Stefan eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Warum kommen Sie später?",
+       "Wann sind Sie zu Hause?",
+       "Was soll Stefan kochen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Lieber Stefan,\nich komme heute später nach Hause. Ich habe noch eine Besprechung im Büro. Ich bin um acht Uhr zu Hause. Kannst du bitte Nudeln mit Tomatensoße kochen?\nKuss\nPetra",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p11",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 11",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten einen Termin beim Friseur. Schreiben Sie dem Friseursalon „Schnittpunkt“ eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was möchten Sie machen lassen?",
+       "Wann haben Sie Zeit?",
+       "Fragen Sie nach dem Preis."
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich möchte meine Haare schneiden und färben lassen. Haben Sie am Donnerstag nach 17 Uhr einen Termin frei? Was kostet das?\nMit freundlichen Grüßen\nNadine Hartmann",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p12",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 12",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie machen einen Deutschkurs. Ihr Kurskollege Ali war heute nicht da. Schreiben Sie Ali eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was haben Sie im Kurs gemacht?",
+       "Was sind die Hausaufgaben?",
+       "Wann ist der nächste Kurs?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Hallo Ali,\nheute haben wir im Kurs über Essen und Trinken gesprochen. Die Hausaufgabe ist Seite 34, Übung 2 und 3. Der nächste Kurs ist am Donnerstag um neun Uhr.\nBis dann\nSandra",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p13",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 13",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie waren mit Ihrer Familie im Restaurant „Seeblick“. Sie haben dort Ihren Regenschirm vergessen. Schreiben Sie dem Restaurant eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wann waren Sie dort?",
+       "Wie sieht der Regenschirm aus?",
+       "Wann können Sie ihn abholen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich war am Samstagabend mit meiner Familie bei Ihnen. Ich habe meinen Regenschirm vergessen. Er ist schwarz und groß. Kann ich ihn morgen Mittag abholen?\nMit freundlichen Grüßen\nGerd Vogel",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p14",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 14",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Ihr Freund Martin möchte Sie besuchen. Schreiben Sie Martin eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wann kann er kommen?",
+       "Wie kommt er zu Ihnen?",
+       "Was machen Sie zusammen?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Lieber Martin,\nschön, dass du mich besuchen willst! Du kannst am nächsten Wochenende kommen. Vom Bahnhof nimmst du den Bus Nummer 3. Am Sonntag können wir zusammen schwimmen gehen.\nViele Grüße\nKarl",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p15",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 15",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten Ihr Fahrrad verkaufen. Schreiben Sie Ihrer Kollegin Anna eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was verkaufen Sie?",
+       "Wie ist das Fahrrad?",
+       "Was kostet es?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Liebe Anna,\ndu suchst doch ein Fahrrad, oder? Ich verkaufe mein Fahrrad. Es ist drei Jahre alt, rot und noch sehr gut. Ich möchte 80 Euro dafür. Möchtest du es ansehen?\nViele Grüße\nBirgit",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p16",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 16",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie können am Freitag nicht zur Arbeit kommen. Schreiben Sie Ihrer Chefin, Frau Lorenz, eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Warum kommen Sie nicht?",
+       "Wer macht Ihre Arbeit?",
+       "Wann sind Sie wieder da?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrte Frau Lorenz,\nich kann am Freitag leider nicht zur Arbeit kommen. Meine Tochter heiratet. Mein Kollege Herr Uhl macht meine Arbeit. Am Montag bin ich wieder im Büro.\nMit freundlichen Grüßen\nIgor Lenz",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p17",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 17",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind im Supermarkt. Sie wissen nicht, was Ihre Mitbewohnerin Hanna braucht. Schreiben Sie Hanna eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wo sind Sie?",
+       "Was haben Sie schon gekauft?",
+       "Was braucht Hanna?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Hallo Hanna,\nich bin gerade im Supermarkt. Ich habe schon Brot, Käse und Milch gekauft. Brauchst du noch etwas? Vielleicht Obst oder Joghurt? Schreib mir schnell!\nBis gleich\nLea",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p18",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 18",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten am Samstag Ihre Wohnung streichen. Schreiben Sie Ihrem Freund Paul eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Was möchten Sie machen?",
+       "Wann beginnen Sie?",
+       "Was bekommt Paul für die Hilfe?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Lieber Paul,\nam Samstag möchte ich mein Wohnzimmer streichen. Kannst du mir helfen? Wir beginnen um zehn Uhr. Danach lade ich dich zum Essen ein.\nViele Grüße\nMehmet",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p19",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 19",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie möchten im Sportverein Tischtennis spielen. Schreiben Sie dem Verein eine E-Mail. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wer sind Sie?",
+       "Was möchten Sie wissen?",
+       "Wann haben Sie Zeit?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Sehr geehrte Damen und Herren,\nich heiße Chen Wei und bin 25 Jahre alt. Ich möchte gern Tischtennis spielen. Wann ist das Training und was kostet es? Ich habe dienstags und donnerstags Zeit.\nMit freundlichen Grüßen\nChen Wei",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo formal (Sehr geehrte/r…,) y despedida (Mit freundlichen Grüßen)",
+       "«Sie» en todo el texto (Ihnen, Ihr)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goethe-a1-schreiben-t2-p20",
+   "examen": "goethe",
+   "nivel": "A1",
+   "modulo": "schreiben",
+   "titulo": "Teil 2 · Übung 20",
+   "minutos": 12,
+   "practica": true,
+   "teil": 2,
+   "teile": [
+    {
+     "titulo": "Teil 2",
+     "consigna": "Sie sind im Urlaub am Meer. Schreiben Sie Ihren Eltern eine Nachricht. Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie nicht Anrede und Gruß.",
+     "escribir": {
+      "puntos": [
+       "Wo sind Sie?",
+       "Was machen Sie jeden Tag?",
+       "Wann kommen Sie zurück?"
+      ],
+      "palabras": [
+       25,
+       40
+      ],
+      "modelo": "Liebe Mama, lieber Papa,\nich bin jetzt in Italien am Meer. Das Hotel ist sehr schön. Jeden Tag schwimme ich und liege am Strand. Am Sonntag komme ich zurück.\nViele Grüße\nEure Sara",
+      "revision": [
+       "Están los tres puntos",
+       "Saludo (Liebe/Lieber…,) y despedida (Viele Grüße)",
+       "Verbo en segunda posición; pregunta con el verbo delante",
+       "Unas 30 palabras"
+      ]
+     }
+    }
+   ]
   }
  ]
 }
