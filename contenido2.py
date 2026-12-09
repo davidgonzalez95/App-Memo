@@ -53,6 +53,9 @@ sets=SETS_A1+SETS+SETS_B1+SETS_B2+SETS_C1+telc+TELC_RESTO
 sys.path.insert(0,D+'/lesen')
 from todos import LESEN
 sets=sets+[x for x in LESEN if x['id'] not in {s['id'] for s in sets}]
+sys.path.insert(0,D+'/resto')
+from resto_todos import RESTO
+sets=sets+[x for x in RESTO if x['id'] not in {s['id'] for s in sets}]
 
 # Barajar opciones de texto (B1–C1) para que la correcta no caiga siempre en la misma letra.
 import random as _r
