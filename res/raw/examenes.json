@@ -160705,6 +160705,7177 @@
      ]
     }
    ]
+  },
+  {
+   "id": "telc-b1-hoeren-2",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 2",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Wegen Bauarbeiten ist die Autobahn am Wochenende gesperrt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cortada de viernes noche a lunes.",
+       "audio": {
+        "id": "tb1m2-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Und nun die Verkehrsmeldungen. Wegen Bauarbeiten ist die Autobahn zwischen Kassel und Göttingen von Freitagabend 22 Uhr bis Montagmorgen 5 Uhr in Richtung Norden komplett gesperrt. Eine Umleitung ist ausgeschildert. Rechnen Sie mit langen Staus."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Busch soll seine Bestellung im Geschäft abholen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se la llevan a casa el jueves.",
+       "audio": {
+        "id": "tb1m2-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Busch, hier ist Möbel Hartmann. Ihr Esstisch ist jetzt bei uns angekommen. Wir liefern ihn am Donnerstag zwischen 10 und 14 Uhr zu Ihnen nach Hause. Bitte rufen Sie zurück, falls der Termin nicht passt."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Morgen wird es im ganzen Land sonnig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo en el sur; en el norte llueve.",
+       "audio": {
+        "id": "tb1m2-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Das Wetter für morgen: Im Süden scheint überwiegend die Sonne bei Temperaturen bis 24 Grad. Im Norden dagegen ziehen dichte Wolken auf, und am Nachmittag regnet es dort teilweise kräftig."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Konzert findet an einem anderen Ort statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el polideportivo, no en el parque.",
+       "audio": {
+        "id": "tb1m2-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Musikfreunde, wegen der schlechten Wettervorhersage findet das Sommerkonzert am Samstag nicht im Stadtpark statt, sondern in der Sporthalle am Gymnasium. Beginn ist wie geplant um 19 Uhr. Die Karten behalten ihre Gültigkeit."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Mann möchte sein Abonnement kündigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere darse de baja.",
+       "audio": {
+        "id": "tb1m2-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Ja, guten Tag, mein Name ist Peter Lindemann, meine Kundennummer ist 45 87 12. Ich möchte mein Zeitungsabonnement zum Ende des Monats kündigen, weil ich umziehe. Bitte schicken Sie mir eine Bestätigung per E-Mail. Danke."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m2-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Hallo Katrin, schön, dass du Zeit hast. Wie geht es dir in deiner neuen Stadt?"
+       ],
+       [
+        "F1",
+        "Hallo Jens! Danke, ganz gut. Ich wohne jetzt seit vier Monaten in Leipzig. Am Anfang war es nicht leicht, ich kannte ja niemanden."
+       ],
+       [
+        "M1",
+        "Wie hast du Leute kennengelernt?"
+       ],
+       [
+        "F1",
+        "Zuerst nur über die Arbeit. Die Kollegen sind nett, aber nach Feierabend wollen alle nach Hause zu ihren Familien. Dann habe ich mich in einem Chor angemeldet. Das war die beste Idee. Wir proben jeden Mittwoch, und danach gehen wir oft noch etwas trinken."
+       ],
+       [
+        "M1",
+        "Ich wusste gar nicht, dass du singst."
+       ],
+       [
+        "F1",
+        "Habe ich früher in der Schule gemacht, dann lange nicht mehr. Ich war am Anfang sehr nervös, aber niemand muss allein singen."
+       ],
+       [
+        "M1",
+        "Und deine Wohnung?"
+       ],
+       [
+        "F1",
+        "Die ist klein, nur zwei Zimmer, aber sehr zentral. Ich kann alles zu Fuß machen, ein Auto brauche ich nicht mehr. Ich habe es verkauft."
+       ],
+       [
+        "M1",
+        "Wirklich? Du hast doch immer gesagt, ohne Auto geht es nicht."
+       ],
+       [
+        "F1",
+        "Ja, auf dem Land stimmt das. Aber hier gibt es gute Straßenbahnen, und für Ausflüge leihe ich mir manchmal ein Auto."
+       ],
+       [
+        "M1",
+        "Und die Arbeit? Gefällt sie dir?"
+       ],
+       [
+        "F1",
+        "Sehr. Ich habe mehr Verantwortung als vorher und leite ein kleines Team. Der Nachteil ist, dass ich oft Überstunden mache. Aber dafür ist das Gehalt besser."
+       ],
+       [
+        "M1",
+        "Kommst du an Weihnachten nach Hause?"
+       ],
+       [
+        "F1",
+        "Ja, ich komme am 23. und bleibe bis Neujahr. Meine Eltern freuen sich schon."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Katrin wohnt seit einem halben Jahr in Leipzig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cuatro meses."
+      },
+      {
+       "p": "Mit den Kollegen verbringt Katrin viel Freizeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Después del trabajo todos se van a casa."
+      },
+      {
+       "p": "Katrin hat über einen Chor neue Leute kennengelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La mejor idea."
+      },
+      {
+       "p": "Der Chor probt einmal pro Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada miércoles."
+      },
+      {
+       "p": "Katrin muss im Chor manchmal allein singen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nadie canta solo."
+      },
+      {
+       "p": "Katrins Wohnung liegt im Zentrum.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«sehr zentral»."
+      },
+      {
+       "p": "Katrin hat ihr Auto noch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo vendió."
+      },
+      {
+       "p": "Für Ausflüge mietet sie manchmal ein Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«leihe ich mir manchmal ein Auto»."
+      },
+      {
+       "p": "In der neuen Stelle verdient Katrin weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El sueldo es mejor."
+      },
+      {
+       "p": "Katrin verbringt Weihnachten bei ihren Eltern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del 23 a Año Nuevo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug nach Nürnberg fährt heute später ab.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Retraso de 25 minutos.",
+       "audio": {
+        "id": "tb1m2-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Information zu Gleis 6: Der Intercity nach Nürnberg, planmäßige Abfahrt 10 Uhr 34, hat heute circa 25 Minuten Verspätung. Grund ist eine Reparatur am Zug."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Bücherei hat in den Ferien länger geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Abre menos horas.",
+       "audio": {
+        "id": "tb1m2-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Leserinnen und Leser, in den Sommerferien hat die Stadtbücherei verkürzte Öffnungszeiten: dienstags bis freitags von 10 bis 16 Uhr. Samstags und montags bleibt sie geschlossen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man soll den Rasen nicht betreten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hierba recién sembrada.",
+       "audio": {
+        "id": "tb1m2-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Liebe Besucher, bitte betreten Sie die Rasenflächen im Kurpark bis Ende Mai nicht. Das Gras wurde neu gesät. Vielen Dank für Ihr Verständnis."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kunden bekommen heute Rabatt auf alle Waren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo en ropa de invierno.",
+       "audio": {
+        "id": "tb1m2-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kundinnen und Kunden, nur heute: 30 Prozent auf alle Winterjacken und Wintermäntel im ersten Obergeschoss. Andere Waren sind vom Angebot ausgeschlossen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Patienten sollen am Freitag anrufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hay que llamar al servicio de urgencias.",
+       "audio": {
+        "id": "tb1m2-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Sie sind verbunden mit der Praxis Dr. Kraus. Von Freitag bis Sonntag ist die Praxis geschlossen. In dringenden Fällen wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter der Nummer 116 117."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-3",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 3",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Am Dienstag gibt es in der Stadt keinen Busverkehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Huelga todo el día.",
+       "audio": {
+        "id": "tb1m3-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Verkehrsbetriebe informieren: Wegen eines Streiks fahren am Dienstag den ganzen Tag keine Busse und Straßenbahnen. Ab Mittwoch läuft der Verkehr wieder normal."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Klein muss für das Paket zur Post gehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Debe recogerlo en la oficina de correos.",
+       "audio": {
+        "id": "tb1m3-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Hallo Frau Klein, hier ist Ihre Nachbarin, Frau Roth. Der Paketbote war heute da, aber ich war leider auch nicht zu Hause. Er hat einen Zettel geschrieben: Sie können das Paket ab morgen in der Postfiliale am Markt abholen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Gewinnspiel ist nur für Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para todos los oyentes.",
+       "audio": {
+        "id": "tb1m3-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Und jetzt unser Gewinnspiel für alle Hörerinnen und Hörer: Wer weiß, wie viele Brücken unsere Stadt hat? Rufen Sie an unter 0800 30 30 30. Zu gewinnen gibt es zwei Karten für das Theater."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Schwimmhalle ist wegen Reparaturen geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Arreglan la calefacción.",
+       "audio": {
+        "id": "tb1m3-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Das Hallenbad Ost bleibt bis zum 15. März geschlossen. Die Heizungsanlage wird erneuert. Bitte nutzen Sie in dieser Zeit das Hallenbad West."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Anrufer bietet eine Wohnung an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Busca piso.",
+       "audio": {
+        "id": "tb1m3-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, mein Name ist Ahmet Yildiz. Ich habe Ihre Anzeige gelesen. Ich suche eine Zwei-Zimmer-Wohnung für mich und meine Frau. Ist die Wohnung noch frei? Bitte rufen Sie mich zurück."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m3-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F2",
+        "Hallo Michael, du siehst ja richtig erholt aus!"
+       ],
+       [
+        "M2",
+        "Hallo Petra! Ja, ich war gerade zwei Wochen wandern, in den Alpen, von Hütte zu Hütte."
+       ],
+       [
+        "F2",
+        "Zwei Wochen? Allein?"
+       ],
+       [
+        "M2",
+        "Nein, mit meinem Bruder. Wir machen das jedes Jahr, aber dieses Jahr war es zum ersten Mal so lange."
+       ],
+       [
+        "F2",
+        "Und wie viel seid ihr jeden Tag gelaufen?"
+       ],
+       [
+        "M2",
+        "Zwischen fünf und acht Stunden. Am Anfang hatte ich Probleme mit den Füßen, die neuen Schuhe waren noch zu hart. Nach drei Tagen ging es dann."
+       ],
+       [
+        "F2",
+        "Und wo habt ihr übernachtet?"
+       ],
+       [
+        "M2",
+        "In Berghütten. Man schläft da oft mit zwanzig Leuten in einem Raum. Das ist nicht für jeden etwas. Mein Bruder schnarcht auch noch."
+       ],
+       [
+        "F2",
+        "Klingt anstrengend."
+       ],
+       [
+        "M2",
+        "Ja, aber die Landschaft ist unglaublich. Und abends sitzt man zusammen, isst etwas Einfaches und erzählt. Ohne Handy übrigens, auf den meisten Hütten gibt es kein Netz."
+       ],
+       [
+        "F2",
+        "Das wäre für mich schwierig."
+       ],
+       [
+        "M2",
+        "Am ersten Tag habe ich es auch vermisst. Aber dann war es eine Erholung. Ich habe mehr gelesen als im ganzen letzten Jahr."
+       ],
+       [
+        "F2",
+        "Und das Wetter?"
+       ],
+       [
+        "M2",
+        "Meistens gut. Nur an einem Tag hatten wir ein Gewitter. Da sind wir den ganzen Tag in der Hütte geblieben und haben Karten gespielt."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Michael war mit seinem Bruder wandern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con su hermano."
+      },
+      {
+       "p": "Die beiden wandern zum ersten Mal zusammen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo hacen cada año."
+      },
+      {
+       "p": "Michael hatte am Anfang Probleme mit den Schuhen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Eran nuevos y duros."
+      },
+      {
+       "p": "In den Hütten hatten sie ein Zimmer für sich allein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta veinte personas por sala."
+      },
+      {
+       "p": "Michaels Bruder schnarcht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«schnarcht auch noch»."
+      },
+      {
+       "p": "Auf den meisten Hütten konnte man das Handy benutzen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No había cobertura."
+      },
+      {
+       "p": "Michael hat in den Ferien viel gelesen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más que en todo el año."
+      },
+      {
+       "p": "Petra findet die Idee ohne Handy toll.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para ella sería difícil."
+      },
+      {
+       "p": "Das Wetter war fast immer schlecht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi siempre bueno."
+      },
+      {
+       "p": "Bei Gewitter sind sie nicht weitergewandert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se quedaron jugando a las cartas."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Kinder sollen zum Ausgang kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Al punto de encuentro junto a la tienda.",
+       "audio": {
+        "id": "tb1m3-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Achtung, eine Durchsage: Die Schülerinnen und Schüler der Klasse 6a werden gebeten, sich sofort am Treffpunkt neben dem Museumsshop zu versammeln. Ihr Bus fährt in zehn Minuten."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Hörer soll eine andere Nummer wählen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Llamar al otro número.",
+       "audio": {
+        "id": "tb1m3-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Diese Rufnummer ist nicht mehr gültig. Die Stadtwerke erreichen Sie ab sofort unter der Nummer 0421 98 76 50."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Flug nach Lissabon startet von einem anderen Gate.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De la B12 a la C4.",
+       "audio": {
+        "id": "tb1m3-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Passagiere des Fluges nach Lissabon, bitte beachten Sie: Ihr Flug startet heute nicht von Gate B12, sondern von Gate C4."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kunden können heute nur bar bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo con tarjeta.",
+       "audio": {
+        "id": "tb1m3-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kunden, wegen einer technischen Störung können wir heute leider kein Bargeld annehmen. Bitte zahlen Sie mit Karte. Wir bitten um Verständnis."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Führung beginnt in einer halben Stunde.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Empieza en cinco minutos.",
+       "audio": {
+        "id": "tb1m3-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Besucherinnen und Besucher, die nächste Führung durch das Schloss beginnt in fünf Minuten am Eingang. Die Teilnahme ist im Eintrittspreis enthalten."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-4",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 4",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Das Fußballspiel am Samstag fällt aus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se juega, pero un día después.",
+       "audio": {
+        "id": "tb1m4-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Und jetzt der Sport. Das Spiel unserer Stadtmannschaft wurde vom Samstag auf Sonntag verschoben, Anstoß ist um 15 Uhr. Grund ist ein Konzert im Stadion am Samstagabend."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Anruferin möchte einen Termin verschieben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del martes al jueves.",
+       "audio": {
+        "id": "tb1m4-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Guten Tag, hier ist Sabine Kröger. Ich habe am Dienstag um 10 Uhr einen Termin bei Ihnen zum Haareschneiden. Leider kann ich da nicht. Hätten Sie vielleicht am Donnerstag einen Termin frei? Meine Nummer ist 0176 33 21 89."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Morgen soll es schneien.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nieve en todo el país.",
+       "audio": {
+        "id": "tb1m4-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Wetter: In der Nacht sinken die Temperaturen auf minus fünf Grad. Morgen fällt in ganz Deutschland Schnee, vor allem in den Bergen bis zu zwanzig Zentimeter."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das neue Restaurant hat am Wochenende geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Abre todos los días.",
+       "audio": {
+        "id": "tb1m4-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Neu in der Altstadt: das Restaurant Olivo mit Küche aus dem Mittelmeerraum. Wir haben täglich ab 17 Uhr geöffnet, am Wochenende auch mittags. Zur Eröffnung gibt es für jeden Gast ein Glas Wein gratis."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Sprecher sucht seine Katze.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gato perdido.",
+       "audio": {
+        "id": "tb1m4-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Hallo, ich rufe bei Radio Süd an, weil unsere Katze Mimi seit drei Tagen verschwunden ist. Sie ist grau mit weißen Pfoten. Wer sie gesehen hat, ruft bitte an unter 37 45 81."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m4-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Frau Schubert, Sie arbeiten seit zwanzig Jahren als Busfahrerin. Wie sind Sie dazu gekommen?"
+       ],
+       [
+        "F1",
+        "Eigentlich war ich Friseurin. Aber ich hatte Probleme mit der Haut an den Händen, von den Chemikalien. Dann habe ich eine Anzeige gesehen: Busfahrer gesucht, Ausbildung wird bezahlt. Und ich dachte: Warum nicht?"
+       ],
+       [
+        "M1",
+        "Fahren viele Frauen Bus?"
+       ],
+       [
+        "F1",
+        "Damals war ich in meinem Betrieb die einzige Frau. Heute sind wir ungefähr ein Viertel. Es werden immer mehr."
+       ],
+       [
+        "M1",
+        "Was gefällt Ihnen an der Arbeit?"
+       ],
+       [
+        "F1",
+        "Ich bin gern unterwegs und mag den Kontakt mit den Menschen. Ich habe viele Stammgäste, die jeden Morgen um dieselbe Zeit einsteigen. Eine alte Dame bringt mir zu Weihnachten immer Plätzchen."
+       ],
+       [
+        "M1",
+        "Und was ist schwierig?"
+       ],
+       [
+        "F1",
+        "Der Verkehr wird immer schlimmer. Und manche Fahrgäste sind unfreundlich, vor allem wenn der Bus Verspätung hat. Dabei kann ich ja nichts für den Stau."
+       ],
+       [
+        "M1",
+        "Wie sind Ihre Arbeitszeiten?"
+       ],
+       [
+        "F1",
+        "Wir arbeiten im Schichtdienst. Manchmal fange ich um vier Uhr morgens an, manchmal fahre ich bis Mitternacht. Das ist für die Familie nicht immer einfach. Aber meine Kinder sind jetzt groß."
+       ],
+       [
+        "M1",
+        "Würden Sie den Beruf jungen Leuten empfehlen?"
+       ],
+       [
+        "F1",
+        "Ja, auf jeden Fall. Busfahrer werden überall gesucht. Man muss aber ruhig bleiben können, auch wenn es stressig wird."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Frau Schubert hat früher als Friseurin gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Eigentlich war ich Friseurin»."
+      },
+      {
+       "p": "Sie hat den Beruf wegen gesundheitlicher Probleme gewechselt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Problemas de piel."
+      },
+      {
+       "p": "Die Ausbildung zur Busfahrerin musste sie selbst bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La pagaba la empresa."
+      },
+      {
+       "p": "Heute sind in ihrem Betrieb die Hälfte der Fahrer Frauen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una cuarta parte."
+      },
+      {
+       "p": "Frau Schubert kennt viele Fahrgäste.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Clientes habituales."
+      },
+      {
+       "p": "Eine Kundin schenkt ihr jedes Jahr Plätzchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En Navidad."
+      },
+      {
+       "p": "Unfreundliche Fahrgäste gibt es fast nie.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Algunos son antipáticos."
+      },
+      {
+       "p": "Frau Schubert arbeitet immer am Vormittag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Trabaja por turnos."
+      },
+      {
+       "p": "Ihre Kinder sind noch klein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ya son mayores."
+      },
+      {
+       "p": "Sie empfiehlt den Beruf jungen Menschen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«auf jeden Fall»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Kunden sollen ihre Einkaufswagen zurückbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El aviso es sobre el aparcamiento.",
+       "audio": {
+        "id": "tb1m4-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, das Parkhaus schließt heute um 20 Uhr. Bitte holen Sie Ihr Fahrzeug rechtzeitig ab."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Hörer kann die Tickets online kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En la web.",
+       "audio": {
+        "id": "tb1m4-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Karten für das Musical gibt es an der Theaterkasse und im Internet auf unserer Webseite. Telefonische Bestellungen sind leider nicht möglich."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Zug hält heute nicht in Fulda.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin parada en Fulda.",
+       "audio": {
+        "id": "tb1m4-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Achtung, eine Information für Reisende nach Fulda: Dieser Zug hält heute ausnahmsweise nicht in Fulda. Bitte steigen Sie in Kassel um."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Büro ist morgen wieder geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta la semana que viene, cerrado.",
+       "audio": {
+        "id": "tb1m4-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Sie haben das Büro der Firma Lindner erreicht. Wir sind bis einschließlich Freitag im Betriebsurlaub. Ab Montag sind wir wieder für Sie da."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Teilnehmer sollen Sportkleidung mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ropa de deporte y agua.",
+       "audio": {
+        "id": "tb1m4-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Herzlich willkommen beim Gesundheitskurs. Bitte denken Sie nächste Woche an bequeme Sportkleidung und eine Flasche Wasser. Wir treffen uns in Raum 3."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-5",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 5",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Straße am Rathaus ist heute gesperrt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por el mercado navideño.",
+       "audio": {
+        "id": "tb1m5-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wegen des Weihnachtsmarktes ist die Rathausstraße ab heute bis zum 23. Dezember für Autos gesperrt. Busse fahren eine Umleitung über die Schillerstraße."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Pohl hat die Prüfung bestanden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ha aprobado; recoge el certificado.",
+       "audio": {
+        "id": "tb1m5-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Pohl, hier ist die Sprachschule Wortwahl. Ich habe gute Nachrichten: Sie haben die Prüfung bestanden. Ihr Zertifikat können Sie ab nächster Woche im Sekretariat abholen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Bei dem Gewinnspiel kann man eine Reise gewinnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se gana una bicicleta.",
+       "audio": {
+        "id": "tb1m5-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Mitmachen und gewinnen! Beantworten Sie unsere Frage des Tages und gewinnen Sie mit etwas Glück ein neues Fahrrad im Wert von 800 Euro."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Sprecherin möchte Möbel verkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vende un sofá y una mesa.",
+       "audio": {
+        "id": "tb1m5-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, ich rufe wegen Ihrer Sendung Flohmarkt am Telefon an. Ich ziehe um und verkaufe ein Sofa und einen Esstisch, beides gut erhalten. Für zusammen 150 Euro. Meine Nummer ist 0151 22 44 66."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen wird es wärmer als heute.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más frío.",
+       "audio": {
+        "id": "tb1m5-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Wetter: Nach dem sonnigen Tag heute wird es morgen deutlich kühler. Die Temperaturen liegen nur noch bei 12 Grad, und es weht ein kräftiger Wind aus Nordwest."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m5-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F1",
+        "Hallo Martin, wie war dein erstes Jahr als Lehrer?"
+       ],
+       [
+        "M1",
+        "Anstrengend, aber schön. Ich unterrichte Mathe und Sport an einer Gesamtschule."
+       ],
+       [
+        "F1",
+        "War es so, wie du es dir vorgestellt hast?"
+       ],
+       [
+        "M1",
+        "Nicht ganz. Im Studium lernt man viel Theorie, aber wie man mit einer Klasse von dreißig Jugendlichen umgeht, lernt man erst in der Praxis. In den ersten Wochen war es sehr laut in meinen Stunden."
+       ],
+       [
+        "F1",
+        "Und jetzt?"
+       ],
+       [
+        "M1",
+        "Jetzt klappt es besser. Ich habe gemerkt, dass klare Regeln wichtig sind. Und dass man die Schüler ernst nehmen muss. Wenn sie merken, dass man sich für sie interessiert, machen sie auch mehr mit."
+       ],
+       [
+        "F1",
+        "Was ist das Schwierigste?"
+       ],
+       [
+        "M1",
+        "Ehrlich gesagt die Korrekturen. Am Wochenende sitze ich oft stundenlang an den Klassenarbeiten. Und die Eltern. Manche schreiben mir abends um zehn noch E-Mails."
+       ],
+       [
+        "F1",
+        "Antwortest du dann?"
+       ],
+       [
+        "M1",
+        "Am Anfang schon. Jetzt nicht mehr. Ich antworte nur während der Woche bis 18 Uhr. Das habe ich den Eltern beim Elternabend gesagt."
+       ],
+       [
+        "F1",
+        "Und was macht dir am meisten Spaß?"
+       ],
+       [
+        "M1",
+        "Der Sportunterricht. Und die Klassenfahrt im Frühling, wir waren eine Woche an der Ostsee. Das war anstrengend, aber man lernt die Schüler ganz anders kennen."
+       ],
+       [
+        "F1",
+        "Willst du an der Schule bleiben?"
+       ],
+       [
+        "M1",
+        "Ja, unbedingt. Ich habe gerade einen festen Vertrag bekommen."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Martin unterrichtet zwei Fächer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Matemáticas y deporte."
+      },
+      {
+       "p": "Im Studium hat Martin gut gelernt, wie man mit Klassen umgeht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Eso solo se aprende en la práctica."
+      },
+      {
+       "p": "Am Anfang war es in Martins Unterricht unruhig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«sehr laut»."
+      },
+      {
+       "p": "Martin findet klare Regeln wichtig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Las ha descubierto."
+      },
+      {
+       "p": "Die Korrekturen macht Martin in der Schule.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los fines de semana."
+      },
+      {
+       "p": "Manche Eltern schreiben ihm spät am Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las diez."
+      },
+      {
+       "p": "Martin beantwortet E-Mails jetzt auch am Wochenende.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo entre semana hasta las 18."
+      },
+      {
+       "p": "Am meisten Spaß macht ihm der Matheunterricht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El deporte."
+      },
+      {
+       "p": "Die Klassenfahrt ging ans Meer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Al Báltico."
+      },
+      {
+       "p": "Martin hat nur einen befristeten Vertrag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fijo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Passagiere nach Wien sollen sofort zum Gate kommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Último aviso.",
+       "audio": {
+        "id": "tb1m5-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Letzter Aufruf für den Flug nach Wien. Alle Passagiere werden gebeten, sich sofort zum Ausgang D7 zu begeben."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Wochenmarkt findet am Mittwoch nicht statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se traslada a otra plaza.",
+       "audio": {
+        "id": "tb1m5-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Achtung: Der Wochenmarkt am Mittwoch findet wegen Bauarbeiten nicht auf dem Marktplatz statt, sondern auf dem Parkplatz an der Stadthalle."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Bank hat am Samstag geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo el cajero automático.",
+       "audio": {
+        "id": "tb1m5-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Unsere Filiale ist montags bis freitags von 9 bis 16 Uhr geöffnet. Am Wochenende stehen Ihnen unsere Geldautomaten rund um die Uhr zur Verfügung."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Man soll im Zug die Maske tragen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Piden no dejar equipaje en el pasillo.",
+       "audio": {
+        "id": "tb1m5-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Liebe Fahrgäste, bitte lassen Sie Ihr Gepäck nicht im Gang stehen. Nutzen Sie die Ablagen über den Sitzen. Vielen Dank."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Für den Kurs muss man sich vorher anmelden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Inscripción hasta el viernes.",
+       "audio": {
+        "id": "tb1m5-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Der Erste-Hilfe-Kurs findet am Samstag von 9 bis 17 Uhr statt. Eine Anmeldung bis Freitag ist erforderlich. Die Teilnahme kostet 40 Euro."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-6",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 6",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Wegen eines Unfalls gibt es Stau.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Seis kilómetros.",
+       "audio": {
+        "id": "tb1m6-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Auf der B27 zwischen Tübingen und Stuttgart hat sich ein Unfall ereignet. Der Verkehr staut sich auf sechs Kilometern. Bitte fahren Sie vorsichtig."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Möller soll ein Formular unterschreiben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Firmar y devolver.",
+       "audio": {
+        "id": "tb1m6-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Möller, hier ist Ihre Versicherung. Wir haben Ihnen einen Vertrag geschickt. Bitte unterschreiben Sie ihn und senden Sie ihn bis zum Monatsende zurück."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Hörer sollen ihre Lieblingslieder nennen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hacen la lista con los oyentes.",
+       "audio": {
+        "id": "tb1m6-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Am Freitag spielen wir nur Ihre Musik! Schreiben Sie uns, welches Lied Sie am liebsten hören. Die zwanzig beliebtesten Titel spielen wir am Abend."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Kino zeigt jeden Montag Filme in Originalsprache.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los martes.",
+       "audio": {
+        "id": "tb1m6-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Jeden Dienstag zeigen wir im Kino am Markt Filme in Originalsprache mit deutschen Untertiteln. Der Eintritt kostet dann nur sechs Euro."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Mann ruft an, weil er sich beschweren will.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se queja del pedido.",
+       "audio": {
+        "id": "tb1m6-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, mein Name ist Krüger. Ich habe vor zwei Wochen bei Ihnen einen Drucker bestellt, aber er ist immer noch nicht da. Ich habe schon bezahlt. Ich erwarte, dass Sie mich heute noch zurückrufen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m6-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M2",
+        "Frau Yilmaz, Sie haben vor zwei Jahren einen Gemeinschaftsgarten gegründet. Was ist das genau?"
+       ],
+       [
+        "F2",
+        "Das ist ein Garten, den viele Menschen aus dem Stadtteil zusammen bewirtschaften. Jeder kann mitmachen. Wir haben ein Stück Land von der Stadt bekommen, früher war das ein Parkplatz."
+       ],
+       [
+        "M2",
+        "Wie viele Leute machen mit?"
+       ],
+       [
+        "F2",
+        "Ungefähr vierzig, aus ganz verschiedenen Ländern. Das ist das Schöne: Jeder bringt Samen oder Ideen aus seiner Heimat mit. Wir haben Kräuter, die ich vorher gar nicht kannte."
+       ],
+       [
+        "M2",
+        "Wie organisieren Sie die Arbeit?"
+       ],
+       [
+        "F2",
+        "Jeden Samstagvormittag treffen wir uns alle. Unter der Woche gibt es einen Plan, wer gießt. Im Sommer muss man fast jeden Tag gießen."
+       ],
+       [
+        "M2",
+        "Und was passiert mit der Ernte?"
+       ],
+       [
+        "F2",
+        "Die wird geteilt. Wer gearbeitet hat, darf mitnehmen. Und einmal im Jahr machen wir ein großes Erntefest, da kocht jeder etwas aus seinem Land."
+       ],
+       [
+        "M2",
+        "Gab es auch Probleme?"
+       ],
+       [
+        "F2",
+        "Am Anfang schon. Einige Nachbarn waren gegen den Garten, sie hatten Angst vor Lärm. Wir haben sie dann zum Fest eingeladen. Heute macht eine von ihnen selbst mit."
+       ],
+       [
+        "M2",
+        "Und Ihre Pläne?"
+       ],
+       [
+        "F2",
+        "Wir möchten im nächsten Jahr Kurse für Kinder anbieten. Viele Kinder in der Stadt wissen gar nicht, wie eine Kartoffel wächst."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Der Garten liegt auf einem ehemaligen Parkplatz.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Antes era un aparcamiento."
+      },
+      {
+       "p": "Nur Menschen aus Deutschland machen mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De muchos países."
+      },
+      {
+       "p": "Frau Yilmaz kannte alle Kräuter schon vorher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Algunas no las conocía."
+      },
+      {
+       "p": "Die Gruppe trifft sich einmal pro Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sábados por la mañana."
+      },
+      {
+       "p": "Im Sommer muss man fast täglich gießen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«fast jeden Tag»."
+      },
+      {
+       "p": "Die Ernte wird auf dem Markt verkauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se reparte."
+      },
+      {
+       "p": "Beim Erntefest kochen die Teilnehmer Gerichte aus ihren Ländern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada uno de su país."
+      },
+      {
+       "p": "Alle Nachbarn fanden den Garten von Anfang an gut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Algunos estaban en contra."
+      },
+      {
+       "p": "Eine frühere Gegnerin arbeitet heute im Garten mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una de ellas participa."
+      },
+      {
+       "p": "Die Gruppe plant Kurse für Senioren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para niños."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug nach Dortmund fällt heute aus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo cambia de vía.",
+       "audio": {
+        "id": "tb1m6-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Der Regionalexpress nach Dortmund fährt heute ausnahmsweise von Gleis 11 ab. Bitte beachten Sie den Gleiswechsel."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Im Supermarkt ist ein Kind verloren gegangen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Buscan a los padres de Leon.",
+       "audio": {
+        "id": "tb1m6-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Der kleine Leon, fünf Jahre alt, sucht seine Eltern. Er wartet an der Information neben dem Eingang."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Praxis ist in der Mittagszeit geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De 12 a 14 h.",
+       "audio": {
+        "id": "tb1m6-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Praxis Dr. Haller, guten Tag. Wir sind zurzeit nicht erreichbar. Unsere Mittagspause ist von 12 bis 14 Uhr. Bitte rufen Sie später wieder an."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Konzert beginnt früher als geplant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Empieza más tarde.",
+       "audio": {
+        "id": "tb1m6-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Konzertbesucher, wegen technischer Probleme beginnt das Konzert heute erst um 20 Uhr 30. Wir bitten um Ihr Verständnis."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Man kann im Museum fotografieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin flash.",
+       "audio": {
+        "id": "tb1m6-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Gäste, Fotografieren ist in unserem Museum erlaubt, aber bitte ohne Blitz."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-7",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 7",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Hörer können heute Abend Fragen an einen Arzt stellen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Consulta en directo.",
+       "audio": {
+        "id": "tb1m7-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute Abend um 20 Uhr in unserer Sendung Gesund leben: Dr. Bernd Krämer beantwortet Ihre Fragen zum Thema Rückenschmerzen. Rufen Sie an!"
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Autowerkstatt braucht mehr Zeit für die Reparatur.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta el martes.",
+       "audio": {
+        "id": "tb1m7-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Herr Lang, hier ist die Werkstatt Neumann. Bei Ihrem Auto müssen wir noch ein Teil bestellen. Es ist leider erst am Dienstag fertig."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Morgen gibt es Gewitter.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sol y calor.",
+       "audio": {
+        "id": "tb1m7-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Das Wetter für morgen: Sonnig und sehr warm mit bis zu 32 Grad. Erst am Wochenende kann es Gewitter geben."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Frau sucht eine Babysitterin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para los martes.",
+       "audio": {
+        "id": "tb1m7-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Hallo, hier ist Familie Behrens. Wir suchen eine zuverlässige Babysitterin für unsere zwei Kinder, immer dienstags von 16 bis 20 Uhr. Bitte melden Sie sich unter 0172 55 66 77."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Das Fitnessstudio bietet einen kostenlosen Monat an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una semana gratis.",
+       "audio": {
+        "id": "tb1m7-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Neu im Fitnessstudio Aktiv: Testen Sie uns eine Woche lang kostenlos! Einfach vorbeikommen und anmelden."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m7-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F2",
+        "Hallo Stefan, du warst doch letzten Monat in Japan, oder?"
+       ],
+       [
+        "M2",
+        "Ja, drei Wochen. Das war eine Dienstreise, aber am Ende hatte ich noch eine Woche Urlaub."
+       ],
+       [
+        "F2",
+        "Wie war es?"
+       ],
+       [
+        "M2",
+        "Faszinierend. Am Anfang war alles fremd. Ich konnte ja nichts lesen, alle Schilder sind auf Japanisch. Aber in den großen Städten gibt es auch viel auf Englisch."
+       ],
+       [
+        "F2",
+        "Und mit den Kollegen? Hast du Englisch gesprochen?"
+       ],
+       [
+        "M2",
+        "Ja, die Kollegen sprechen sehr gut Englisch. Aber ich hatte vorher ein paar Wörter Japanisch gelernt, und darüber haben sie sich sehr gefreut."
+       ],
+       [
+        "F2",
+        "Was hat dich am meisten überrascht?"
+       ],
+       [
+        "M2",
+        "Wie ruhig es überall ist, sogar in der U-Bahn. Niemand telefoniert. Und wie sauber die Straßen sind, obwohl es kaum Mülleimer gibt. Die Leute nehmen ihren Müll mit nach Hause."
+       ],
+       [
+        "F2",
+        "Und das Essen?"
+       ],
+       [
+        "M2",
+        "Fantastisch. Ich dachte, ich esse jeden Tag Sushi, aber es gibt so viel mehr. Mein Lieblingsessen war eine Nudelsuppe. Nur das Frühstück war für mich schwierig, mit Fisch und Reis am Morgen."
+       ],
+       [
+        "F2",
+        "Was hast du im Urlaub gemacht?"
+       ],
+       [
+        "M2",
+        "Ich bin mit dem Zug in die Berge gefahren und habe in einem traditionellen Gasthaus übernachtet. Man schläft dort auf dem Boden."
+       ],
+       [
+        "F2",
+        "Würdest du wieder hinfahren?"
+       ],
+       [
+        "M2",
+        "Sofort. Ich lerne jetzt sogar richtig Japanisch, einmal pro Woche an der Volkshochschule."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Stefan war nur beruflich in Japan.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La última semana fue de vacaciones."
+      },
+      {
+       "p": "In den großen Städten gibt es auch Schilder auf Englisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«auch viel auf Englisch»."
+      },
+      {
+       "p": "Mit den Kollegen hat Stefan Japanisch gesprochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En inglés."
+      },
+      {
+       "p": "Die Kollegen haben sich über seine japanischen Wörter gefreut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«sehr gefreut»."
+      },
+      {
+       "p": "In der U-Bahn telefonieren viele Leute.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nadie habla por teléfono."
+      },
+      {
+       "p": "Es gibt in Japan sehr viele Mülleimer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi no hay."
+      },
+      {
+       "p": "Stefan hat in Japan jeden Tag Sushi gegessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hay mucho más."
+      },
+      {
+       "p": "Das Frühstück fand Stefan schwierig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pescado y arroz."
+      },
+      {
+       "p": "In dem traditionellen Gasthaus schläft man im Bett.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el suelo."
+      },
+      {
+       "p": "Stefan besucht jetzt einen Japanischkurs.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una vez por semana."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Bus Linie 12 fährt heute eine andere Strecke.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desvío.",
+       "audio": {
+        "id": "tb1m7-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wegen einer Baustelle fährt die Buslinie 12 bis Freitag eine Umleitung. Die Haltestellen Lindenplatz und Schulstraße entfallen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Café im Museum ist heute geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Abierto hasta las 17.",
+       "audio": {
+        "id": "tb1m7-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Besucher, unser Museumscafé im Erdgeschoss hat heute bis 17 Uhr für Sie geöffnet. Probieren Sie unseren hausgemachten Apfelkuchen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man kann die Tickets nur am Automaten kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No hay venta en el bus.",
+       "audio": {
+        "id": "tb1m7-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Bitte beachten Sie: In unseren Bussen werden keine Fahrkarten mehr verkauft. Tickets erhalten Sie an den Automaten an den Haltestellen oder in unserer App."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Elternabend ist am Donnerstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El miércoles.",
+       "audio": {
+        "id": "tb1m7-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Eltern der Klasse 3b, unser Elternabend findet am Mittwoch, dem 12. Oktober, um 19 Uhr im Klassenzimmer statt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Kunden sollen ihre Jacken an der Garderobe abgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Obligatorio en el teatro.",
+       "audio": {
+        "id": "tb1m7-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Theaterbesucher, bitte geben Sie Mäntel und große Taschen an der Garderobe ab. Die Garderobe ist kostenlos."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-8",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 8",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Das Freibad öffnet dieses Jahr später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El 1 de junio en vez de mayo.",
+       "audio": {
+        "id": "tb1m8-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Das Freibad Am See öffnet dieses Jahr wegen Reparaturen erst am 1. Juni und nicht wie gewohnt Mitte Mai."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Schulz soll ihre Bewerbungsunterlagen schicken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La invitan a una entrevista.",
+       "audio": {
+        "id": "tb1m8-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Schulz, hier ist Firma Brenner. Vielen Dank für Ihre Bewerbung. Wir möchten Sie gern zu einem Gespräch einladen. Passt Ihnen der nächste Montag um 10 Uhr?"
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Hörer können Karten für ein Konzert gewinnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos entradas.",
+       "audio": {
+        "id": "tb1m8-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Gewinnen Sie zwei Karten für das Konzert der Band Nordlicht am Samstag! Rufen Sie jetzt an und nennen Sie das Stichwort Sommer."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Bibliothek bietet einen neuen Service an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Libros electrónicos.",
+       "audio": {
+        "id": "tb1m8-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Neu in der Stadtbibliothek: Ab sofort können Sie auch E-Books ausleihen, ganz einfach von zu Hause aus. Sie brauchen nur Ihren Leseausweis."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Anrufer will eine Reise buchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere cancelarla.",
+       "audio": {
+        "id": "tb1m8-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, hier ist Wagner. Ich habe bei Ihnen eine Reise nach Kreta gebucht. Leider ist meine Frau krank geworden. Ich möchte die Reise stornieren. Bitte rufen Sie mich zurück."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m8-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Hallo Anja! Lange nicht gesehen. Was machst du denn jetzt?"
+       ],
+       [
+        "F1",
+        "Hallo Robert! Ich habe vor einem halben Jahr meine eigene Firma gegründet. Ich mache Fotos für Hochzeiten und Familienfeiern."
+       ],
+       [
+        "M1",
+        "Wow, mutig! Du warst doch vorher Sekretärin, oder?"
+       ],
+       [
+        "F1",
+        "Genau, zehn Jahre lang im gleichen Büro. Das Fotografieren war immer mein Hobby. Irgendwann haben Freunde gefragt, ob ich bei ihrer Hochzeit fotografiere. Danach kamen immer mehr Anfragen."
+       ],
+       [
+        "M1",
+        "Und kannst du davon leben?"
+       ],
+       [
+        "F1",
+        "Noch nicht ganz. Ich arbeite deshalb noch zwei Tage pro Woche in einem Fotogeschäft. Aber die Aufträge werden mehr. Im Sommer bin ich fast jedes Wochenende ausgebucht."
+       ],
+       [
+        "M1",
+        "Und im Winter?"
+       ],
+       [
+        "F1",
+        "Da gibt es weniger Hochzeiten. Ich mache dann Fotos für Firmen, zum Beispiel für ihre Internetseiten."
+       ],
+       [
+        "M1",
+        "Was ist am schwierigsten?"
+       ],
+       [
+        "F1",
+        "Die Bürokratie. Steuern, Versicherungen, Rechnungen schreiben. Das hat mir niemand erklärt. Eine Freundin, die Steuerberaterin ist, hilft mir zum Glück."
+       ],
+       [
+        "M1",
+        "Bereust du den Schritt?"
+       ],
+       [
+        "F1",
+        "Nein, überhaupt nicht. Ich verdiene zwar weniger, aber ich bin viel zufriedener. Und ich kann mir die Zeit selbst einteilen."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Anja hat ihre Firma vor einem Jahr gegründet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hace medio año."
+      },
+      {
+       "p": "Anja hat vorher als Sekretärin gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Diez años."
+      },
+      {
+       "p": "Die ersten Aufträge kamen von Freunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una boda de amigos."
+      },
+      {
+       "p": "Anja kann schon gut von ihrer Firma leben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todavía no."
+      },
+      {
+       "p": "Sie arbeitet zusätzlich in einem Fotogeschäft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos días por semana."
+      },
+      {
+       "p": "Im Sommer hat Anja wenig Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi todos los fines de semana."
+      },
+      {
+       "p": "Im Winter fotografiert sie für Firmen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para sus webs."
+      },
+      {
+       "p": "Die Bürokratie findet Anja einfach.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Es lo más difícil."
+      },
+      {
+       "p": "Eine Freundin hilft ihr bei den Steuern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Asesora fiscal."
+      },
+      {
+       "p": "Anja verdient jetzt mehr als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gana menos."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Flug nach Madrid hat Verspätung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una hora.",
+       "audio": {
+        "id": "tb1m8-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Information zum Flug nach Madrid: Der Abflug verzögert sich um etwa eine Stunde. Neue Abflugzeit ist 15 Uhr 40."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Kunden können heute nicht mit Karte bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo no se acepta efectivo grande.",
+       "audio": {
+        "id": "tb1m8-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, bitte beachten Sie, dass wir heute keine 200- und 500-Euro-Scheine annehmen können. Kartenzahlung ist wie immer möglich."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Patienten sollen ihre Versicherungskarte mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada trimestre.",
+       "audio": {
+        "id": "tb1m8-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Patienten, bitte denken Sie daran, bei Ihrem ersten Besuch im Quartal Ihre Versicherungskarte mitzubringen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Das Schwimmbad ist am Montag nur für Schulen geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la mañana, colegios.",
+       "audio": {
+        "id": "tb1m8-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Am Montagvormittag ist das Hallenbad ausschließlich für Schulklassen geöffnet. Ab 14 Uhr sind alle Badegäste willkommen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Zug fährt heute bis Hamburg.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Termina en Hannover.",
+       "audio": {
+        "id": "tb1m8-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Achtung, eine Durchsage: Dieser Zug endet heute in Hannover. Reisende nach Hamburg nutzen bitte den Anschlusszug auf Gleis 8."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-9",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 9",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "In der Innenstadt gibt es heute ein Fest.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fiesta del vino.",
+       "audio": {
+        "id": "tb1m9-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Heute und morgen feiert die Altstadt ihr Weinfest. Ab 14 Uhr gibt es Musik, Essen und Wein aus der Region. Die Innenstadt ist für Autos gesperrt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Graf soll einen neuen Termin vereinbaren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La doctora está enferma.",
+       "audio": {
+        "id": "tb1m9-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Graf, hier ist die Praxis Dr. Bauer. Ihr Termin morgen fällt leider aus, die Ärztin ist krank. Bitte rufen Sie uns an, um einen neuen Termin zu vereinbaren."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung heute ist über Reisen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sobre cocina.",
+       "audio": {
+        "id": "tb1m9-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "In unserer Sendung Kochen mit Klaus geht es heute um schnelle Gerichte für Berufstätige. Schicken Sie uns Ihre Lieblingsrezepte!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Frau bietet Nachhilfe an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En matemáticas.",
+       "audio": {
+        "id": "tb1m9-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, ich bin Studentin und gebe Nachhilfe in Mathematik für Schüler der Klassen 5 bis 10. 15 Euro pro Stunde. Ich komme auch gern zu Ihnen nach Hause."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Am Wochenende bleibt es trocken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lloverá el domingo.",
+       "audio": {
+        "id": "tb1m9-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Wetter: Am Samstag noch freundlich mit Sonne und Wolken, am Sonntag dann Regen im ganzen Land."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m9-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F1",
+        "Hallo Thomas, du siehst gut aus. Hast du abgenommen?"
+       ],
+       [
+        "M1",
+        "Ja, zehn Kilo in einem Jahr."
+       ],
+       [
+        "F1",
+        "Toll! Wie hast du das gemacht? Eine Diät?"
+       ],
+       [
+        "M1",
+        "Nein, keine Diät. Ich habe einfach ein paar Gewohnheiten geändert. Zum Beispiel fahre ich jetzt mit dem Fahrrad zur Arbeit statt mit dem Auto. Das sind jeden Tag zwanzig Minuten Bewegung, hin und zurück vierzig."
+       ],
+       [
+        "F1",
+        "Auch im Winter?"
+       ],
+       [
+        "M1",
+        "Ja, außer bei Schnee. Mit der richtigen Kleidung ist das kein Problem."
+       ],
+       [
+        "F1",
+        "Und beim Essen?"
+       ],
+       [
+        "M1",
+        "Ich koche wieder mehr selbst. Früher habe ich mittags oft Fast Food gekauft. Jetzt nehme ich mir am Abend vorher etwas mit. Und ich trinke keine Limonade mehr, nur noch Wasser."
+       ],
+       [
+        "F1",
+        "Das ist alles?"
+       ],
+       [
+        "M1",
+        "Fast. Ich gehe auch früher schlafen. Ich habe gelesen, dass Menschen, die zu wenig schlafen, mehr essen. Bei mir stimmt das. Wenn ich müde bin, habe ich abends immer Lust auf Chips."
+       ],
+       [
+        "F1",
+        "Und Sport?"
+       ],
+       [
+        "M1",
+        "Ich gehe einmal pro Woche schwimmen. Ins Fitnessstudio wollte ich nicht, das ist mir zu langweilig."
+       ],
+       [
+        "F1",
+        "Du motivierst mich. Vielleicht fange ich auch mit dem Fahrrad an."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Thomas hat in einem Jahr zehn Kilo abgenommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Diez kilos."
+      },
+      {
+       "p": "Thomas hat eine strenge Diät gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sin dieta."
+      },
+      {
+       "p": "Thomas fährt jetzt mit dem Fahrrad zur Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En lugar del coche."
+      },
+      {
+       "p": "Bei Schnee fährt er nicht mit dem Fahrrad.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Excepto con nieve."
+      },
+      {
+       "p": "Mittags isst Thomas jetzt in der Kantine.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lleva comida de casa."
+      },
+      {
+       "p": "Thomas trinkt keine Limonade mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo agua."
+      },
+      {
+       "p": "Thomas schläft jetzt weniger als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se acuesta antes."
+      },
+      {
+       "p": "Wenn er müde ist, hat er Lust auf Chips.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la noche."
+      },
+      {
+       "p": "Thomas trainiert im Fitnessstudio.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le aburre; nada."
+      },
+      {
+       "p": "Die Frau will vielleicht auch Fahrrad fahren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quizá empiece."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug nach Bremen ist heute sehr voll.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Recomiendan otro tren.",
+       "audio": {
+        "id": "tb1m9-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Liebe Fahrgäste, der Intercity nach Bremen ist heute stark ausgelastet. Wenn möglich, nutzen Sie bitte den Zug eine Stunde später."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Bücherei schließt heute früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 15 por una fiesta.",
+       "audio": {
+        "id": "tb1m9-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Wegen einer Betriebsfeier schließt die Stadtbücherei heute bereits um 15 Uhr. Morgen sind wir wieder wie gewohnt für Sie da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man darf im Park grillen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Prohibido.",
+       "audio": {
+        "id": "tb1m9-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M2",
+          "Wir weisen darauf hin, dass Grillen im Stadtpark verboten ist. Grillplätze finden Sie am Seeufer."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Fahrgäste sollen am Bahnhof umsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En la plaza del mercado.",
+       "audio": {
+        "id": "tb1m9-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Nächste Haltestelle: Marktplatz. Hier bitte umsteigen in die Linie 3 Richtung Bahnhof."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Sprachkurs beginnt eine Woche später.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El 14 en vez del 7.",
+       "audio": {
+        "id": "tb1m9-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Liebe Kursteilnehmer, der Französischkurs beginnt nicht am 7., sondern erst am 14. März. Der Kursraum bleibt gleich."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-10",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 10",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Polizei sucht Zeugen eines Unfalls.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Accidente con bicicleta.",
+       "audio": {
+        "id": "tb1m10-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Polizei sucht Zeugen für einen Unfall von gestern Abend an der Kreuzung Hauptstraße und Bergweg. Ein Radfahrer wurde dabei leicht verletzt. Hinweise bitte an jede Polizeidienststelle."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Weber hat etwas in der Bahn vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un paraguas.",
+       "audio": {
+        "id": "tb1m10-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Weber, hier ist das Fundbüro der Verkehrsbetriebe. Ihr Regenschirm wurde in der Straßenbahn gefunden. Sie können ihn bei uns abholen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung beantwortet Fragen zum Thema Garten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Rosas y verduras.",
+       "audio": {
+        "id": "tb1m10-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute in Grüne Ecke: Unsere Expertin beantwortet Ihre Fragen zu Rosen, Tomaten und allem, was im Garten wächst."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Anrufer möchte ein Zimmer reservieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pide información sobre el precio.",
+       "audio": {
+        "id": "tb1m10-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Guten Tag, hier ist Krause. Ich interessiere mich für Ihre Ferienwohnung im August. Können Sie mir bitte sagen, was eine Woche kostet? Ich buche dann vielleicht später."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen wird es neblig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Niebla por la mañana.",
+       "audio": {
+        "id": "tb1m10-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Das Wetter: Morgen früh in vielen Regionen dichter Nebel. Am Nachmittag wird es freundlicher, bei 15 Grad."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m10-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M2",
+        "Hallo Julia, ich habe gehört, du hast ein Jahr Pause gemacht?"
+       ],
+       [
+        "F2",
+        "Ja, ein Sabbatjahr. Meine Firma bietet das an. Man verdient vier Jahre lang etwas weniger und hat dann ein Jahr frei, mit Gehalt."
+       ],
+       [
+        "M2",
+        "Und was hast du gemacht?"
+       ],
+       [
+        "F2",
+        "Zuerst war ich drei Monate in Südamerika. Ich habe in Peru einen Spanischkurs gemacht und bin dann mit dem Bus durch mehrere Länder gereist."
+       ],
+       [
+        "M2",
+        "Allein?"
+       ],
+       [
+        "F2",
+        "Am Anfang ja, aber man trifft unterwegs so viele Leute. Ich war nie lange allein."
+       ],
+       [
+        "M2",
+        "Und danach?"
+       ],
+       [
+        "F2",
+        "Danach habe ich ein Praktikum in einem Tierheim gemacht, hier in der Nähe. Das wollte ich schon immer. Ich bin jetzt auch Patin für einen alten Hund dort."
+       ],
+       [
+        "M2",
+        "Und den Rest der Zeit?"
+       ],
+       [
+        "F2",
+        "Ich habe die Küche in meiner Wohnung renoviert und viel gelesen. Und ich habe angefangen zu malen."
+       ],
+       [
+        "M2",
+        "Und jetzt? Ist es schwer, wieder zu arbeiten?"
+       ],
+       [
+        "F2",
+        "Die erste Woche war hart. Das frühe Aufstehen! Aber ich habe mich auf meine Kollegen gefreut. Und ich habe viel mehr Energie als vorher."
+       ],
+       [
+        "M2",
+        "Würdest du es wieder machen?"
+       ],
+       [
+        "F2",
+        "Auf jeden Fall. Ich würde jedem raten, so eine Pause zu machen, wenn es möglich ist."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Während des Sabbatjahres bekommt Julia kein Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con sueldo."
+      },
+      {
+       "p": "Julia war drei Monate in Südamerika.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tres meses."
+      },
+      {
+       "p": "In Peru hat sie einen Sprachkurs gemacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Español."
+      },
+      {
+       "p": "Julia war während der Reise oft allein.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Conoció a mucha gente."
+      },
+      {
+       "p": "Das Praktikum war im Ausland.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cerca de casa."
+      },
+      {
+       "p": "Julia kümmert sich jetzt um einen Hund aus dem Tierheim.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Es madrina de un perro viejo."
+      },
+      {
+       "p": "Julia hat ihr Bad renoviert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La cocina."
+      },
+      {
+       "p": "Sie hat mit dem Malen begonnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«angefangen zu malen»."
+      },
+      {
+       "p": "Die erste Arbeitswoche war leicht für sie.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fue dura."
+      },
+      {
+       "p": "Julia empfiehlt anderen ein Sabbatjahr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«jedem raten»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Kunden sollen an die Kasse kommen, weil der Laden schließt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En diez minutos.",
+       "audio": {
+        "id": "tb1m10-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, in zehn Minuten schließen wir. Bitte begeben Sie sich zu den Kassen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Wanderung am Sonntag findet statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se cancela por tormenta.",
+       "audio": {
+        "id": "tb1m10-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Wanderfreunde, die Wanderung am Sonntag muss leider ausfallen. Für den ganzen Tag sind Gewitter angekündigt."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Hörer erreicht das Bürgeramt nur vormittags.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "De 8 a 12.",
+       "audio": {
+        "id": "tb1m10-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Sie sind mit dem Bürgeramt verbunden. Wir sind telefonisch montags bis freitags von 8 bis 12 Uhr erreichbar."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Bus hält heute nicht an der Universität.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No para.",
+       "audio": {
+        "id": "tb1m10-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wegen einer Veranstaltung hält die Linie 5 heute nicht an der Haltestelle Universität. Bitte steigen Sie an der Haltestelle Stadtbad aus."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Man kann im Zoo heute Tiere füttern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Prohibido dar comida.",
+       "audio": {
+        "id": "tb1m10-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Zoobesucher, bitte füttern Sie die Tiere nicht. Falsches Futter kann sie krank machen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-11",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 11",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Viele Schulen bleiben morgen geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la nieve.",
+       "audio": {
+        "id": "tb1m11-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wegen des starken Schneefalls fällt morgen in vielen Schulen des Landkreises der Unterricht aus. Eltern finden Informationen auf der Internetseite des Landkreises."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Lorenz soll bei der Bank vorbeikommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para firmar.",
+       "audio": {
+        "id": "tb1m11-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Lorenz, hier ist die Stadtbank, Frau Engel. Ihr Kredit ist genehmigt. Bitte kommen Sie in den nächsten Tagen vorbei, um den Vertrag zu unterschreiben."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Interview ist mit einer Sportlerin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con un cocinero.",
+       "audio": {
+        "id": "tb1m11-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Gleich bei uns im Studio: Sternekoch Martin Felder. Er verrät uns, was er an Weihnachten kocht."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Frau sucht ihren Hund.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ha encontrado uno.",
+       "audio": {
+        "id": "tb1m11-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, ich habe heute Morgen im Park einen kleinen braunen Hund gefunden. Er hat kein Halsband. Er ist jetzt bei mir. Wer ihn vermisst, ruft bitte an unter 31 22 87."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen ist es windig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Viento fuerte en la costa.",
+       "audio": {
+        "id": "tb1m11-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Wetter für morgen: wechselhaft mit Schauern. An der Küste weht ein stürmischer Wind."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m11-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F1",
+        "Hallo Ali, wie geht es mit deiner Ausbildung?"
+       ],
+       [
+        "M1",
+        "Sehr gut! Ich bin jetzt im zweiten Jahr. Ich lerne Koch in einem Hotel."
+       ],
+       [
+        "F1",
+        "Macht es dir Spaß?"
+       ],
+       [
+        "M1",
+        "Meistens ja. Kochen war immer meine Leidenschaft. Aber die Arbeitszeiten sind hart. Ich arbeite oft abends und am Wochenende."
+       ],
+       [
+        "F1",
+        "Und was machst du genau?"
+       ],
+       [
+        "M1",
+        "Am Anfang musste ich vor allem Gemüse schneiden und die Küche sauber machen. Jetzt darf ich schon Vorspeisen allein zubereiten. Und letzte Woche habe ich zum ersten Mal ein Dessert für eine Hochzeit gemacht."
+       ],
+       [
+        "F1",
+        "Toll! Und die Berufsschule?"
+       ],
+       [
+        "M1",
+        "Die ist zwei Tage pro Woche. Da lernen wir Theorie, zum Beispiel über Hygiene und Ernährung. Das ist nicht so spannend, aber wichtig."
+       ],
+       [
+        "F1",
+        "Verdienst du genug?"
+       ],
+       [
+        "M1",
+        "Für eine Ausbildung ist es okay. Ich wohne noch bei meinen Eltern, sonst wäre es schwierig."
+       ],
+       [
+        "F1",
+        "Was willst du nach der Ausbildung machen?"
+       ],
+       [
+        "M1",
+        "Ich möchte ins Ausland, vielleicht nach Frankreich oder Italien, um andere Küchen kennenzulernen. Und irgendwann möchte ich ein eigenes Restaurant."
+       ],
+       [
+        "F1",
+        "Dann komme ich als erster Gast!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Ali ist im ersten Ausbildungsjahr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Segundo año."
+      },
+      {
+       "p": "Ali macht eine Ausbildung zum Koch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En un hotel."
+      },
+      {
+       "p": "Ali arbeitet nie am Wochenende.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A menudo sí."
+      },
+      {
+       "p": "Am Anfang musste er vor allem einfache Arbeiten machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cortar verdura, limpiar."
+      },
+      {
+       "p": "Ali darf jetzt Vorspeisen allein machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«Vorspeisen allein»."
+      },
+      {
+       "p": "Er hat ein Hochzeitsmenü komplett allein gekocht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo un postre."
+      },
+      {
+       "p": "Die Berufsschule ist drei Tage pro Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos días."
+      },
+      {
+       "p": "Ali wohnt bei seinen Eltern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todavía."
+      },
+      {
+       "p": "Nach der Ausbildung möchte Ali im Ausland arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Francia o Italia."
+      },
+      {
+       "p": "Ali hat schon ein eigenes Restaurant.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Algún día."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Passagiere sollen ihre Bordkarten bereithalten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Embarque.",
+       "audio": {
+        "id": "tb1m11-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wir beginnen jetzt mit dem Einsteigen für den Flug nach Athen. Bitte halten Sie Ihre Bordkarte und Ihren Ausweis bereit."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Sauna ist heute nur für Frauen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los martes.",
+       "audio": {
+        "id": "tb1m11-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Badegäste, unsere Sauna ist jeden Dienstag nur für Frauen geöffnet. Heute, am Donnerstag, ist gemischte Sauna."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man kann online einen Termin buchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por internet.",
+       "audio": {
+        "id": "tb1m11-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Termine bei der Kfz-Zulassungsstelle können Sie nur noch online vereinbaren. Ohne Termin ist kein Besuch möglich."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Gottesdienst beginnt um zehn Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 11.",
+       "audio": {
+        "id": "tb1m11-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Der Gottesdienst am Sonntag beginnt ausnahmsweise erst um 11 Uhr. Anschließend gibt es Kaffee im Gemeindehaus."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Im Kaufhaus gibt es heute Musik.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un grupo en directo.",
+       "audio": {
+        "id": "tb1m11-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Heute um 15 Uhr im Erdgeschoss: Live-Musik mit der Band Sonntagskinder. Kommen Sie vorbei!"
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-12",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 12",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Polizei warnt vor falschen Handwerkern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Estafadores.",
+       "audio": {
+        "id": "tb1m12-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Polizei warnt: Im Stadtgebiet geben sich Betrüger als Handwerker aus und bitten ältere Menschen um Bargeld. Lassen Sie keine Unbekannten in Ihre Wohnung."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Klose bekommt ihr Geld zurück.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Devolución.",
+       "audio": {
+        "id": "tb1m12-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Klose, hier ist der Kundenservice von Elektro Bach. Wir haben Ihre Reklamation geprüft. Sie bekommen den Kaufpreis zurück, das Geld ist in einer Woche auf Ihrem Konto."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Heute Abend spielt ein Orchester im Radio.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Es una lectura.",
+       "audio": {
+        "id": "tb1m12-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute Abend um 21 Uhr lesen wir Ihnen aus dem neuen Roman von Hanna Brecht vor. Machen Sie es sich gemütlich!"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Mann möchte sein Fahrrad verkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por 200 euros.",
+       "audio": {
+        "id": "tb1m12-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Ich verkaufe mein Mountainbike, drei Jahre alt, sehr guter Zustand. Preis: 200 Euro. Bitte melden Sie sich abends unter 0160 47 47 12."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen scheint im Süden die Sonne.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lluvia en el sur.",
+       "audio": {
+        "id": "tb1m12-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Morgen im Norden viel Sonne, im Süden dagegen Regen und Temperaturen unter zehn Grad."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m12-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M2",
+        "Hallo Sabine, was machst du denn mit so vielen Kisten?"
+       ],
+       [
+        "F2",
+        "Hallo Klaus. Ich räume den Keller auf. Wir haben so viele Sachen, die wir nicht mehr brauchen."
+       ],
+       [
+        "M2",
+        "Und was machst du damit? Wegwerfen?"
+       ],
+       [
+        "F2",
+        "Nein, das meiste nicht. Die Kinderkleidung bringe ich in einen Second-Hand-Laden. Die Bücher gebe ich der Bücherei, die verkaufen sie auf ihrem Bücherflohmarkt."
+       ],
+       [
+        "M2",
+        "Und die Möbel?"
+       ],
+       [
+        "F2",
+        "Die verkaufe ich im Internet. Gestern habe ich schon einen alten Schrank verkauft, für 50 Euro. Ein junges Paar hat ihn abgeholt."
+       ],
+       [
+        "M2",
+        "Warum machst du das alles jetzt?"
+       ],
+       [
+        "F2",
+        "Wir ziehen im Sommer um, in eine kleinere Wohnung. Die Kinder sind ausgezogen, wir brauchen nicht mehr so viel Platz."
+       ],
+       [
+        "M2",
+        "Ach so. Und wohin?"
+       ],
+       [
+        "F2",
+        "In die Innenstadt. Dann können wir alles zu Fuß machen. Mein Mann freut sich besonders, er will das Auto abgeben."
+       ],
+       [
+        "M2",
+        "Und vermisst du nicht den Garten?"
+       ],
+       [
+        "F2",
+        "Ein bisschen. Aber die neue Wohnung hat einen großen Balkon. Da pflanze ich Kräuter und Tomaten."
+       ],
+       [
+        "M2",
+        "Wenn du Hilfe beim Umzug brauchst, sag Bescheid."
+       ],
+       [
+        "F2",
+        "Danke, das ist lieb!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Sabine räumt den Dachboden auf.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El sótano."
+      },
+      {
+       "p": "Sabine wirft das meiste weg.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Casi nada."
+      },
+      {
+       "p": "Die Kinderkleidung bringt sie in einen Second-Hand-Laden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ropa infantil."
+      },
+      {
+       "p": "Die Bücher bekommt die Bücherei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para su mercadillo."
+      },
+      {
+       "p": "Den Schrank hat sie verschenkt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo vendió por 50."
+      },
+      {
+       "p": "Sabine zieht in eine größere Wohnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Más pequeña."
+      },
+      {
+       "p": "Die Kinder wohnen nicht mehr zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se han ido."
+      },
+      {
+       "p": "Die neue Wohnung liegt im Zentrum.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el centro."
+      },
+      {
+       "p": "Sabines Mann möchte kein Auto mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere deshacerse del coche."
+      },
+      {
+       "p": "Die neue Wohnung hat einen Garten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un balcón grande."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug hat einen Wagen weniger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Falta el vagón 9.",
+       "audio": {
+        "id": "tb1m12-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Bitte beachten Sie: Der Zug nach Frankfurt fährt heute ohne den Wagen 9. Reisende mit Reservierung in Wagen 9 nehmen bitte in Wagen 8 Platz."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Schwimmkurse sind schon ausgebucht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quedan plazas.",
+       "audio": {
+        "id": "tb1m12-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Für unsere Schwimmkurse für Kinder im Herbst gibt es noch freie Plätze. Anmeldung an der Kasse."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Arztpraxis zieht um.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nueva dirección.",
+       "audio": {
+        "id": "tb1m12-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Bitte beachten Sie: Ab dem 1. April finden Sie unsere Praxis in der Goethestraße 12, im zweiten Stock."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Besucher können das Schloss nur mit Führung besichtigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo con visita guiada.",
+       "audio": {
+        "id": "tb1m12-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Das Schloss kann nur im Rahmen einer Führung besichtigt werden. Führungen beginnen jede volle Stunde."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Das Fundbüro ist heute geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Abre hasta las 18.",
+       "audio": {
+        "id": "tb1m12-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Das Fundbüro im Rathaus hat heute bis 18 Uhr geöffnet. Bitte bringen Sie Ihren Ausweis mit."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-13",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 13",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Flughafen ist wegen Nebel geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo retrasos.",
+       "audio": {
+        "id": "tb1m13-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wegen dichten Nebels kommt es am Flughafen heute Morgen zu Verspätungen. Der Flugbetrieb läuft jedoch weiter. Bitte informieren Sie sich bei Ihrer Fluggesellschaft."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Kuhn soll sein Auto umparken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mañana limpian la calle.",
+       "audio": {
+        "id": "tb1m13-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Herr Kuhn, hier ist Frau Peters vom Erdgeschoss. Morgen wird die Straße gereinigt. Bitte stellen Sie Ihr Auto heute Abend auf den Parkplatz hinter dem Haus."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "In der Sendung geht es um Geld sparen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ahorrar energía y dinero.",
+       "audio": {
+        "id": "tb1m13-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Heute in Geld und Alltag: Wie Sie im Winter beim Heizen sparen können. Unser Experte gibt Tipps."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Anruferin sucht eine Wohnung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Busca un compañero de piso.",
+       "audio": {
+        "id": "tb1m13-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, wir sind eine WG mit drei Studentinnen und suchen ab Oktober eine neue Mitbewohnerin. Das Zimmer hat 15 Quadratmeter und kostet 380 Euro."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Am Wochenende soll es regnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sábado y domingo.",
+       "audio": {
+        "id": "tb1m13-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Das Wetter: Am Samstag und Sonntag regnet es fast überall. Erst ab Montag kommt die Sonne zurück."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m13-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F2",
+        "Hallo Markus, hast du schon gehört? Unser Sportverein feiert nächstes Jahr sein hundertjähriges Jubiläum."
+       ],
+       [
+        "M2",
+        "Ja, ich bin doch im Organisationsteam. Wir planen ein großes Fest im Juni."
+       ],
+       [
+        "F2",
+        "Ach, wirklich? Was ist denn geplant?"
+       ],
+       [
+        "M2",
+        "Am Samstag gibt es ein Turnier für alle Abteilungen, Fußball, Volleyball und Tischtennis. Jeder kann mitmachen, auch Nichtmitglieder."
+       ],
+       [
+        "F2",
+        "Und am Abend?"
+       ],
+       [
+        "M2",
+        "Eine Party in der Turnhalle mit einer Band. Der Eintritt ist frei, aber wir verkaufen Essen und Getränke."
+       ],
+       [
+        "F2",
+        "Und am Sonntag?"
+       ],
+       [
+        "M2",
+        "Am Sonntag gibt es einen Familientag mit Spielen für Kinder. Und wir machen eine Ausstellung mit alten Fotos aus hundert Jahren Vereinsgeschichte."
+       ],
+       [
+        "F2",
+        "Schön. Woher habt ihr die Fotos?"
+       ],
+       [
+        "M2",
+        "Viele Mitglieder haben uns welche gebracht. Ein alter Herr hat uns sogar Fotos von 1950 gegeben, da war sein Vater Trainer."
+       ],
+       [
+        "F2",
+        "Braucht ihr noch Hilfe?"
+       ],
+       [
+        "M2",
+        "Ja, unbedingt! Wir brauchen Leute für den Kuchenverkauf und für den Aufbau am Freitag."
+       ],
+       [
+        "F2",
+        "Ich kann gern einen Kuchen backen. Am Freitag arbeite ich aber."
+       ],
+       [
+        "M2",
+        "Super, danke!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Der Verein wird hundert Jahre alt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Centenario."
+      },
+      {
+       "p": "Das Fest ist im Juli.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En junio."
+      },
+      {
+       "p": "Beim Turnier dürfen nur Mitglieder mitmachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "También no socios."
+      },
+      {
+       "p": "Für die Party muss man Eintritt bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Entrada gratis."
+      },
+      {
+       "p": "Am Sonntag gibt es Angebote für Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Juegos."
+      },
+      {
+       "p": "Die Fotos für die Ausstellung kommen von Mitgliedern.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Muchos las trajeron."
+      },
+      {
+       "p": "Ein Mann hat Fotos seines Vaters gegeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fue entrenador."
+      },
+      {
+       "p": "Das Organisationsteam braucht keine Hilfe mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Necesitan gente."
+      },
+      {
+       "p": "Die Frau backt einen Kuchen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se ofrece."
+      },
+      {
+       "p": "Die Frau hilft beim Aufbau am Freitag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El viernes trabaja."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Bus fährt heute nur bis zum Bahnhof.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Termina en la estación.",
+       "audio": {
+        "id": "tb1m13-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wegen eines Unfalls endet die Linie 7 heute am Hauptbahnhof. Fahrgäste in Richtung Klinikum nutzen bitte die Linie 9."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Kunden können im Supermarkt Pfandflaschen zurückgeben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El aparato está averiado.",
+       "audio": {
+        "id": "tb1m13-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, unser Pfandautomat ist leider defekt. Bitte geben Sie Ihre Flaschen an der Kasse ab."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Abendvorstellung ist ausverkauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No quedan entradas.",
+       "audio": {
+        "id": "tb1m13-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Für die Vorstellung heute Abend gibt es keine Karten mehr. Für morgen sind noch Restkarten erhältlich."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Praxis ist im August geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En septiembre.",
+       "audio": {
+        "id": "tb1m13-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Unsere Praxis ist vom 1. bis 20. September wegen Urlaub geschlossen. Die Vertretung übernimmt Dr. Wendt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Kurs findet heute in einem anderen Raum statt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sala 204.",
+       "audio": {
+        "id": "tb1m13-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Der Englischkurs findet heute ausnahmsweise in Raum 204 statt."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-14",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 14",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Heute gibt es in der Stadt einen Marathon.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Calles cortadas.",
+       "audio": {
+        "id": "tb1m14-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Wegen des Stadtmarathons sind heute Vormittag zahlreiche Straßen in der Innenstadt gesperrt. Busse fahren mit Verspätungen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Busch hat einen Preis gewonnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un viaje.",
+       "audio": {
+        "id": "tb1m14-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Herzlichen Glückwunsch, Frau Busch! Hier ist Radio Sonne. Sie haben bei unserem Gewinnspiel ein Wochenende in Hamburg gewonnen. Bitte rufen Sie uns zurück."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung ist für Kinder.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para personas mayores.",
+       "audio": {
+        "id": "tb1m14-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Gleich bei uns: Fit im Alter. Unsere Trainerin zeigt Ihnen einfache Übungen für Seniorinnen und Senioren."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Anrufer bietet Hilfe beim Umzug an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con su furgoneta.",
+       "audio": {
+        "id": "tb1m14-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, ich habe einen Transporter und helfe bei Umzügen. Günstig und schnell. Rufen Sie mich an: 0157 66 55 44."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen wird es heiß.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fresco.",
+       "audio": {
+        "id": "tb1m14-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Morgen wird es kühl mit höchstens 14 Grad. Nehmen Sie eine Jacke mit."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m14-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Hallo Eva, du arbeitest jetzt von zu Hause, oder?"
+       ],
+       [
+        "F1",
+        "Ja, seit einem Jahr. Meine Firma hat das Büro in der Stadt verkleinert. Jetzt bin ich nur noch einmal pro Woche dort."
+       ],
+       [
+        "M1",
+        "Und gefällt dir das?"
+       ],
+       [
+        "F1",
+        "Meistens. Ich spare jeden Tag zwei Stunden Fahrzeit. Die Zeit nutze ich für Sport. Ich gehe jetzt morgens joggen."
+       ],
+       [
+        "M1",
+        "Und die Nachteile?"
+       ],
+       [
+        "F1",
+        "Manchmal fühle ich mich einsam. Im Büro konnte man in der Pause mit den Kollegen reden. Jetzt sehe ich sie nur am Bildschirm."
+       ],
+       [
+        "M1",
+        "Hast du ein eigenes Arbeitszimmer?"
+       ],
+       [
+        "F1",
+        "Nein, leider nicht. Ich arbeite im Wohnzimmer. Am Anfang war das schwierig, weil mein Mann auch oft zu Hause arbeitet. Jetzt haben wir einen Plan, wer wann telefoniert."
+       ],
+       [
+        "M1",
+        "Und am Abend? Kannst du abschalten?"
+       ],
+       [
+        "F1",
+        "Das war am Anfang ein Problem. Ich habe oft bis spät gearbeitet. Jetzt mache ich um fünf den Computer aus und räume ihn weg. Dann ist Feierabend."
+       ],
+       [
+        "M1",
+        "Gute Idee. Möchtest du wieder ins Büro?"
+       ],
+       [
+        "F1",
+        "Vielleicht zwei Tage pro Woche. Das wäre für mich die beste Mischung."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Eva arbeitet seit einem Jahr von zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Un año."
+      },
+      {
+       "p": "Eva geht nie mehr ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una vez por semana."
+      },
+      {
+       "p": "Durch das Homeoffice spart sie Zeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos horas diarias."
+      },
+      {
+       "p": "Eva macht morgens Sport.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Correr."
+      },
+      {
+       "p": "Eva hat mehr Kontakt mit Kollegen als früher.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se siente sola a veces."
+      },
+      {
+       "p": "Eva hat ein eigenes Arbeitszimmer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Trabaja en el salón."
+      },
+      {
+       "p": "Evas Mann arbeitet auch oft zu Hause.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por eso hay un plan."
+      },
+      {
+       "p": "Am Anfang hat Eva oft zu lange gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta tarde."
+      },
+      {
+       "p": "Jetzt arbeitet sie bis acht Uhr abends.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Apaga a las cinco."
+      },
+      {
+       "p": "Eva möchte gern wieder jeden Tag ins Büro.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quizá dos días."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Fahrgäste sollen auf der rechten Seite aussteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la izquierda.",
+       "audio": {
+        "id": "tb1m14-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Nächster Halt: Hauptbahnhof. Ausstieg in Fahrtrichtung links."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Tierarztpraxis hat einen Notdienst.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por las noches.",
+       "audio": {
+        "id": "tb1m14-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Tierarztpraxis Dr. Sommer. Außerhalb unserer Sprechzeiten erreichen Sie den tierärztlichen Notdienst unter 0800 77 88 99."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Festival wird verschoben.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se celebra como previsto.",
+       "audio": {
+        "id": "tb1m14-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Trotz des Regens findet das Festival wie geplant statt. Bitte bringen Sie wetterfeste Kleidung mit."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Man kann die Tickets an der Abendkasse kaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desde las 19.",
+       "audio": {
+        "id": "tb1m14-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Restkarten für das Theaterstück gibt es ab 19 Uhr an der Abendkasse."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Bibliothek ist am Samstag länger offen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta las 18.",
+       "audio": {
+        "id": "tb1m14-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Ab sofort hat die Stadtbibliothek auch samstags bis 18 Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-15",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 15",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Bürger können ihre Meinung zu einem Bauprojekt sagen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Reunión informativa.",
+       "audio": {
+        "id": "tb1m15-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Stadt lädt alle Bürgerinnen und Bürger zu einer Informationsveranstaltung über den geplanten Neubau des Hallenbads ein. Am Donnerstag um 19 Uhr im Rathaus. Fragen und Vorschläge sind willkommen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Arndt soll sein Paket zurückschicken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le mandan uno nuevo.",
+       "audio": {
+        "id": "tb1m15-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Arndt. Hier ist der Kundenservice. Es tut uns leid, dass die Lampe kaputt bei Ihnen angekommen ist. Wir schicken Ihnen kostenlos eine neue. Die alte können Sie behalten."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Hörer sollen Fotos schicken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Del otoño.",
+       "audio": {
+        "id": "tb1m15-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Unser Fotowettbewerb: Schicken Sie uns Ihr schönstes Herbstfoto! Die besten Bilder zeigen wir auf unserer Internetseite."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Anruferin möchte einen Tisch reservieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para seis personas.",
+       "audio": {
+        "id": "tb1m15-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Guten Tag, hier ist Hoffmann. Ich möchte für Samstagabend einen Tisch für sechs Personen reservieren, um 19 Uhr. Bitte bestätigen Sie mir das."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen gibt es im Norden Schnee.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lluvia.",
+       "audio": {
+        "id": "tb1m15-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Morgen im Norden Regen, im Süden in höheren Lagen Schnee."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m15-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F1",
+        "Hallo Jonas, du siehst müde aus."
+       ],
+       [
+        "M1",
+        "Ja, unser Baby ist jetzt drei Monate alt und schläft noch nicht durch."
+       ],
+       [
+        "F1",
+        "Ach ja, herzlichen Glückwunsch noch mal! Wie heißt sie?"
+       ],
+       [
+        "M1",
+        "Lina. Sie ist wirklich süß, aber anstrengend."
+       ],
+       [
+        "F1",
+        "Bist du in Elternzeit?"
+       ],
+       [
+        "M1",
+        "Ja, ich habe sechs Monate genommen. Meine Frau war die ersten drei Monate zu Hause, jetzt arbeitet sie wieder halbtags und ich bin zu Hause."
+       ],
+       [
+        "F1",
+        "Und wie findest du das?"
+       ],
+       [
+        "M1",
+        "Toll, aber ich hätte nie gedacht, wie viel Arbeit ein Baby ist. Wickeln, füttern, spazieren gehen, Wäsche waschen. Der Tag ist so schnell vorbei."
+       ],
+       [
+        "F1",
+        "Was sagen deine Kollegen?"
+       ],
+       [
+        "M1",
+        "Die meisten fanden es gut. Mein Chef war am Anfang skeptisch, aber jetzt hat er selbst gesagt, dass er das beim nächsten Kind auch machen würde."
+       ],
+       [
+        "F1",
+        "Hast du Hilfe?"
+       ],
+       [
+        "M1",
+        "Meine Schwiegermutter kommt zweimal pro Woche. Dann kann ich in Ruhe einkaufen oder einfach mal schlafen."
+       ],
+       [
+        "F1",
+        "Und danach? Gehst du wieder Vollzeit arbeiten?"
+       ],
+       [
+        "M1",
+        "Nein, wir wollen beide in Teilzeit arbeiten, jeder dreißig Stunden. Dann hat Lina beide Eltern gleich viel."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Das Baby schläft schon die ganze Nacht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todavía no."
+      },
+      {
+       "p": "Jonas ist sechs Monate in Elternzeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Seis meses."
+      },
+      {
+       "p": "Jonas' Frau arbeitet zurzeit Vollzeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Media jornada."
+      },
+      {
+       "p": "Jonas hatte nicht erwartet, dass ein Baby so viel Arbeit macht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nunca lo habría pensado."
+      },
+      {
+       "p": "Alle Kollegen fanden die Elternzeit schlecht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "La mayoría bien."
+      },
+      {
+       "p": "Der Chef hat seine Meinung geändert.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ahora también lo haría."
+      },
+      {
+       "p": "Jonas' Mutter hilft zweimal pro Woche.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Su suegra."
+      },
+      {
+       "p": "Wenn er Hilfe hat, kann Jonas schlafen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«einfach mal schlafen»."
+      },
+      {
+       "p": "Nach der Elternzeit arbeitet Jonas wieder Vollzeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los dos media jornada larga."
+      },
+      {
+       "p": "Beide Eltern wollen gleich viel arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Treinta horas cada uno."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Kunden bekommen heute ein Geschenk.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una bolsa de tela.",
+       "audio": {
+        "id": "tb1m15-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Zur Eröffnung unseres neuen Geschäfts bekommt jeder Kunde heute eine Einkaufstasche aus Stoff geschenkt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Der Zug nach Köln kommt pünktlich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con retraso.",
+       "audio": {
+        "id": "tb1m15-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Der ICE aus München nach Köln hat circa 15 Minuten Verspätung."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Rathaus ist am Freitagnachmittag geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo mañana.",
+       "audio": {
+        "id": "tb1m15-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Das Bürgerbüro im Rathaus ist freitags nur von 8 bis 12 Uhr geöffnet."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Teilnehmer der Stadtführung treffen sich am Brunnen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En la plaza.",
+       "audio": {
+        "id": "tb1m15-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Die Stadtführung beginnt um 14 Uhr am Brunnen auf dem Marktplatz. Bitte seien Sie pünktlich."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Man soll im Krankenhaus das Handy ausschalten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo en la UCI.",
+       "audio": {
+        "id": "tb1m15-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Besucher, Handys dürfen im Krankenhaus benutzt werden, außer auf der Intensivstation."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-16",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 16",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Im Park wird ein neuer Spielplatz gebaut.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Listo en verano.",
+       "audio": {
+        "id": "tb1m16-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Im Stadtpark entsteht ein neuer Spielplatz. Die Bauarbeiten beginnen am Montag und sollen bis zum Sommer fertig sein."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Neumann muss eine Rechnung bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Factura pendiente.",
+       "audio": {
+        "id": "tb1m16-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Neumann, hier ist die Buchhaltung von Elektro Hahn. Ihre Rechnung vom März ist noch offen. Bitte überweisen Sie den Betrag bis Ende der Woche."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung heute ist über Musik.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sobre libros.",
+       "audio": {
+        "id": "tb1m16-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Bei Bücherwelt stellen wir Ihnen heute die neuen Romane des Herbstes vor."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Anrufer verkauft Kinderkleidung.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Busca.",
+       "audio": {
+        "id": "tb1m16-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Hallo, wir suchen günstige Kinderkleidung in Größe 110. Wer etwas abzugeben hat, ruft bitte an."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen ist es sonnig und warm.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta 25 grados.",
+       "audio": {
+        "id": "tb1m16-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Morgen überall Sonnenschein bei bis zu 25 Grad."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m16-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M2",
+        "Hallo Frau Kaiser, Sie waren ja lange nicht beim Chor."
+       ],
+       [
+        "F2",
+        "Hallo Herr Brandt. Ja, ich war im Krankenhaus. Ich hatte eine Operation am Knie."
+       ],
+       [
+        "M2",
+        "Oh, das tut mir leid. Geht es Ihnen jetzt besser?"
+       ],
+       [
+        "F2",
+        "Ja, viel besser. Ich war eine Woche im Krankenhaus und dann drei Wochen in einer Reha-Klinik."
+       ],
+       [
+        "M2",
+        "Wie war die Reha?"
+       ],
+       [
+        "F2",
+        "Anstrengend. Jeden Tag Physiotherapie und Übungen im Wasser. Aber die Leute dort waren sehr nett. Ich habe eine Frau kennengelernt, die auch gern singt. Wir telefonieren jetzt jede Woche."
+       ],
+       [
+        "M2",
+        "Können Sie wieder normal laufen?"
+       ],
+       [
+        "F2",
+        "Fast. Lange Strecken gehen noch nicht, und Treppen sind schwierig. Ich mache jeden Tag meine Übungen zu Hause."
+       ],
+       [
+        "M2",
+        "Und das Konzert im Dezember? Singen Sie mit?"
+       ],
+       [
+        "F2",
+        "Auf jeden Fall! Darauf freue ich mich schon. Ich muss nur sitzen, das hat der Dirigent schon erlaubt."
+       ],
+       [
+        "M2",
+        "Schön. Wir haben Sie vermisst."
+       ],
+       [
+        "F2",
+        "Und ich Sie alle! Ich habe zu Hause immer die Lieder geübt."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Frau Kaiser war wegen einer Knieoperation im Krankenhaus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Rodilla."
+      },
+      {
+       "p": "Sie war drei Wochen im Krankenhaus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una semana, luego tres de rehabilitación."
+      },
+      {
+       "p": "In der Reha hatte sie jeden Tag Therapie.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Fisioterapia."
+      },
+      {
+       "p": "Frau Kaiser hat in der Reha eine Freundin gefunden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hablan cada semana."
+      },
+      {
+       "p": "Sie kann schon wieder lange Wanderungen machen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Distancias largas aún no."
+      },
+      {
+       "p": "Treppen sind für sie noch schwierig.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Escaleras."
+      },
+      {
+       "p": "Frau Kaiser macht keine Übungen mehr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada día en casa."
+      },
+      {
+       "p": "Sie singt beim Konzert im Dezember nicht mit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sí, sentada."
+      },
+      {
+       "p": "Der Dirigent hat erlaubt, dass sie sitzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Lo ha permitido."
+      },
+      {
+       "p": "Frau Kaiser hat zu Hause die Lieder geübt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«immer geübt»."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Flug nach Rom wurde gestrichen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cancelado.",
+       "audio": {
+        "id": "tb1m16-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Der Flug nach Rom um 13 Uhr 05 ist annulliert. Bitte wenden Sie sich an den Schalter Ihrer Fluggesellschaft."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Kunden können heute bis 22 Uhr einkaufen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta las 20.",
+       "audio": {
+        "id": "tb1m16-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Kunden, wegen der Inventur schließen wir heute bereits um 20 Uhr."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sprechstunde der Lehrerin ist am Dienstag.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Martes 10-11.",
+       "audio": {
+        "id": "tb1m16-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Frau Schäfer hat ihre Sprechstunde dienstags von 10 bis 11 Uhr im Raum 12."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Fahrräder dürfen im Zug nicht mitgenommen werden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Con billete propio.",
+       "audio": {
+        "id": "tb1m16-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Fahrräder können in diesem Zug mitgenommen werden. Bitte lösen Sie dafür eine Fahrradkarte."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Ausstellung ist bis Ende des Monats zu sehen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Hasta el 30.",
+       "audio": {
+        "id": "tb1m16-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Die Fotoausstellung im Rathaus ist noch bis zum 30. Juni geöffnet. Der Eintritt ist frei."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-17",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 17",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Stadt pflanzt neue Bäume.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Doscientos árboles.",
+       "audio": {
+        "id": "tb1m17-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Stadt will in diesem Herbst zweihundert neue Bäume pflanzen. Bürgerinnen und Bürger können Patenschaften übernehmen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Fischer hat seinen Termin vergessen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No vino ayer.",
+       "audio": {
+        "id": "tb1m17-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Guten Tag, Herr Fischer, hier ist die Zahnarztpraxis Kühn. Sie hatten gestern um 9 Uhr einen Termin und sind nicht gekommen. Bitte melden Sie sich für einen neuen Termin."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Radiosendung gibt Tipps für Reisen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vacaciones en tren.",
+       "audio": {
+        "id": "tb1m17-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Gleich bei Reisezeit: Wie Sie günstig mit dem Zug durch Europa reisen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Frau möchte einen Kurs absagen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere apuntarse.",
+       "audio": {
+        "id": "tb1m17-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Hallo, ich möchte mich für den Töpferkurs am Mittwoch anmelden. Gibt es noch einen Platz? Mein Name ist Lea Brandt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen fällt die Temperatur unter null.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Heladas.",
+       "audio": {
+        "id": "tb1m17-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "In der Nacht gibt es Frost, morgen früh bis minus vier Grad. Vorsicht auf den Straßen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m17-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F2",
+        "Hallo Tim, du lernst jetzt Gitarre?"
+       ],
+       [
+        "M2",
+        "Ja, seit drei Monaten. Ich wollte das schon immer, und jetzt mit vierzig habe ich endlich angefangen."
+       ],
+       [
+        "F2",
+        "Super! Hast du einen Lehrer?"
+       ],
+       [
+        "M2",
+        "Am Anfang habe ich mit Videos im Internet gelernt. Aber das hat nicht gut funktioniert, ich habe viele Fehler gemacht. Jetzt habe ich einmal pro Woche Unterricht in einer Musikschule."
+       ],
+       [
+        "F2",
+        "Und wie viel übst du?"
+       ],
+       [
+        "M2",
+        "Jeden Abend eine halbe Stunde. Meine Nachbarn sind zum Glück tolerant."
+       ],
+       [
+        "F2",
+        "Was spielst du?"
+       ],
+       [
+        "M2",
+        "Vor allem alte Rocklieder, die ich als Jugendlicher gehört habe. Mein Lehrer möchte, dass ich auch klassische Stücke lerne, aber das finde ich schwer."
+       ],
+       [
+        "F2",
+        "Ist es schwieriger, wenn man älter ist?"
+       ],
+       [
+        "M2",
+        "Ein bisschen. Die Finger sind nicht mehr so beweglich. Aber man ist geduldiger als ein Kind. Und ich übe freiwillig, nicht weil meine Eltern es wollen."
+       ],
+       [
+        "F2",
+        "Spielst du auch mit anderen zusammen?"
+       ],
+       [
+        "M2",
+        "Noch nicht. Aber die Musikschule hat eine Band für Erwachsene. Vielleicht mache ich nächstes Jahr mit."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Tim lernt seit drei Monaten Gitarre.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tres meses."
+      },
+      {
+       "p": "Tim hat als Kind schon Gitarre gespielt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Empezó a los cuarenta."
+      },
+      {
+       "p": "Mit den Videos hat Tim gut gelernt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Muchos errores."
+      },
+      {
+       "p": "Tim hat einmal pro Woche Unterricht.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En una escuela de música."
+      },
+      {
+       "p": "Tim übt jeden Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Media hora."
+      },
+      {
+       "p": "Die Nachbarn beschweren sich oft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Son tolerantes."
+      },
+      {
+       "p": "Tim spielt gern klassische Musik.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Le cuesta; prefiere rock."
+      },
+      {
+       "p": "Tim findet, dass Erwachsene geduldiger sind.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«geduldiger»."
+      },
+      {
+       "p": "Tim spielt schon in einer Band.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Todavía no."
+      },
+      {
+       "p": "Die Musikschule hat eine Band für Erwachsene.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quizá el año que viene."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Gäste sollen um 8 Uhr frühstücken.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Desayuno de 7 a 10.",
+       "audio": {
+        "id": "tb1m17-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Hotelgäste, das Frühstück wird täglich von 7 bis 10 Uhr im Wintergarten serviert."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die U-Bahn fährt heute Nacht länger.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por el concierto.",
+       "audio": {
+        "id": "tb1m17-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wegen des Konzerts im Stadion fahren die U-Bahnen heute bis 2 Uhr nachts."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Das Bürgerbüro braucht einen Termin.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo con cita.",
+       "audio": {
+        "id": "tb1m17-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Bitte beachten Sie: Das Bürgerbüro empfängt Besucher nur noch mit Termin."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Kunden können die Tasche kostenlos bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cuestan 20 céntimos.",
+       "audio": {
+        "id": "tb1m17-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Plastiktüten gibt es bei uns nicht mehr kostenlos. Eine Papiertüte kostet 20 Cent."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Kindergarten ist am Freitag geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por formación.",
+       "audio": {
+        "id": "tb1m17-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Eltern, am Freitag bleibt der Kindergarten wegen einer Fortbildung des Teams geschlossen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-18",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 18",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Feuerwehr sucht Freiwillige.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Voluntarios.",
+       "audio": {
+        "id": "tb1m18-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Freiwillige Feuerwehr sucht neue Mitglieder. Am Samstag ist Tag der offenen Tür in der Feuerwache an der Bahnhofstraße."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Haas soll ihre Brille abholen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ya está lista.",
+       "audio": {
+        "id": "tb1m18-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Haas, hier ist Optik Sehwerk. Ihre neue Brille ist fertig. Sie können sie ab morgen abholen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung beschäftigt sich mit Haustieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Perros.",
+       "audio": {
+        "id": "tb1m18-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "In Tierisch gut geht es heute um Hunde: Wie erziehe ich meinen Welpen?"
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Anrufer sucht eine Arbeit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Ofrece empleo.",
+       "audio": {
+        "id": "tb1m18-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Wir suchen für unser Restaurant eine Aushilfe für das Wochenende. Erfahrung ist nicht nötig. Bitte melden Sie sich bei Herrn Vogt."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen gibt es den ganzen Tag Regen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Solo por la mañana.",
+       "audio": {
+        "id": "tb1m18-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Morgen am Vormittag noch Regen, ab Mittag wird es trocken und freundlich."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m18-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M1",
+        "Hallo Lisa, wie war dein Auslandssemester?"
+       ],
+       [
+        "F1",
+        "Super! Ich war fünf Monate in Schweden, an der Universität in Uppsala."
+       ],
+       [
+        "M1",
+        "Wie hast du dich verständigt? Sprichst du Schwedisch?"
+       ],
+       [
+        "F1",
+        "Am Anfang gar nicht. Die Kurse waren auf Englisch. Aber ich habe einen Schwedischkurs gemacht, und am Ende konnte ich im Supermarkt einkaufen und kleine Gespräche führen."
+       ],
+       [
+        "M1",
+        "Wie hast du gewohnt?"
+       ],
+       [
+        "F1",
+        "In einem Studentenwohnheim. Ich hatte ein eigenes Zimmer, aber die Küche haben wir zu zehnt geteilt. Das war manchmal chaotisch, aber auch lustig. Wir haben oft zusammen gekocht."
+       ],
+       [
+        "M1",
+        "Und das Wetter? Es ist doch sehr dunkel im Winter."
+       ],
+       [
+        "F1",
+        "Ja, im Dezember war es um drei Uhr nachmittags schon dunkel. Das war am Anfang schwer. Aber die Schweden machen es sich gemütlich, mit Kerzen überall."
+       ],
+       [
+        "M1",
+        "Was hat dir am meisten gefallen?"
+       ],
+       [
+        "F1",
+        "Die Natur. Wir sind am Wochenende oft in den Wald gegangen. Und das Verhältnis zu den Professoren. Man sagt du zu allen, auch zu den Professoren."
+       ],
+       [
+        "M1",
+        "Würdest du dort leben wollen?"
+       ],
+       [
+        "F1",
+        "Vielleicht. Ich möchte nach dem Studium auf jeden Fall noch einmal für ein Praktikum hin."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Lisa war ein Jahr in Schweden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cinco meses."
+      },
+      {
+       "p": "Die Kurse an der Uni waren auf Englisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En inglés."
+      },
+      {
+       "p": "Am Ende konnte Lisa einfache Gespräche auf Schwedisch führen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Pequeñas conversaciones."
+      },
+      {
+       "p": "Lisa hat in einer Wohngemeinschaft in der Stadt gewohnt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Residencia de estudiantes."
+      },
+      {
+       "p": "Die Küche haben zehn Studenten geteilt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "«zu zehnt»."
+      },
+      {
+       "p": "Im Dezember wurde es sehr früh dunkel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las tres."
+      },
+      {
+       "p": "Die Dunkelheit war für Lisa nie ein Problem.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Al principio fue duro."
+      },
+      {
+       "p": "Am Wochenende war sie oft in der Natur.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "En el bosque."
+      },
+      {
+       "p": "Die Professoren muss man siezen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Se tutea a todos."
+      },
+      {
+       "p": "Lisa möchte noch einmal für ein Praktikum nach Schweden.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tras la carrera."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug nach Berlin fährt heute von Gleis 2.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cambio de vía.",
+       "audio": {
+        "id": "tb1m18-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Gleisänderung: Der Intercity nach Berlin fährt heute von Gleis 2 statt von Gleis 5."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Die Bücherei ist wegen Umbau geschlossen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos semanas.",
+       "audio": {
+        "id": "tb1m18-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Die Stadtbücherei bleibt wegen Umbauarbeiten vom 1. bis 14. August geschlossen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Der Eintritt ins Museum ist heute frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El primer domingo de mes.",
+       "audio": {
+        "id": "tb1m18-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Jeden ersten Sonntag im Monat ist der Eintritt in unser Museum frei. Heute gelten die normalen Preise."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Patienten können online Rezepte bestellen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por la web.",
+       "audio": {
+        "id": "tb1m18-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Folgerezepte können Sie ab sofort auch über unsere Internetseite bestellen."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Der Bus fährt heute alle zehn Minuten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cada veinte.",
+       "audio": {
+        "id": "tb1m18-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Wegen der Ferien fährt die Linie 4 heute nur alle zwanzig Minuten."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-19",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 19",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "In der Stadt gibt es einen neuen Radweg.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Inauguración.",
+       "audio": {
+        "id": "tb1m19-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Heute wurde der neue Radweg zwischen Innenstadt und Universität eröffnet. Er ist fünf Kilometer lang und vom Autoverkehr getrennt."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Herr Ludwig soll einen Ausweis mitbringen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Para recoger el paquete.",
+       "audio": {
+        "id": "tb1m19-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "F2",
+          "Hallo Herr Ludwig, hier ist die Postfiliale. Ein Einschreiben liegt für Sie bereit. Bitte bringen Sie zur Abholung Ihren Personalausweis mit."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung heute ist über Gesundheit.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dormir bien.",
+       "audio": {
+        "id": "tb1m19-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Heute in Gesund leben: Was hilft bei Schlafproblemen? Unsere Ärztin beantwortet Ihre Fragen."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Frau verschenkt Möbel.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Gratis.",
+       "audio": {
+        "id": "tb1m19-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Ich habe ein Bett und einen Schrank zu verschenken. Selbst abholen, bis Freitag. Telefon 0176 12 13 14."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen ist es windstill.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Viento fuerte.",
+       "audio": {
+        "id": "tb1m19-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Morgen weht ein kräftiger Wind aus Westen, an der Küste mit Sturmböen."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m19-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "F1",
+        "Hallo Paul, ich habe gehört, du hast dein Auto verkauft?"
+       ],
+       [
+        "M1",
+        "Ja, letzten Monat. Ich benutze jetzt Carsharing."
+       ],
+       [
+        "F1",
+        "Wie funktioniert das?"
+       ],
+       [
+        "M1",
+        "Ich bin Mitglied bei einem Verein. Es gibt in der Stadt zwanzig Autos, die man über eine App reservieren kann. Man bezahlt pro Stunde und pro Kilometer."
+       ],
+       [
+        "F1",
+        "Ist das nicht teuer?"
+       ],
+       [
+        "M1",
+        "Für mich nicht. Ich habe das Auto nur selten gebraucht, vielleicht einmal pro Woche zum Einkaufen. Trotzdem musste ich Versicherung, Steuer und Reparaturen bezahlen. Jetzt spare ich im Monat ungefähr 150 Euro."
+       ],
+       [
+        "F1",
+        "Und wenn du ein Auto brauchst und keins ist frei?"
+       ],
+       [
+        "M1",
+        "Das ist mir erst einmal passiert, an einem Samstag vor Weihnachten. Da habe ich ein Taxi genommen."
+       ],
+       [
+        "F1",
+        "Und für den Urlaub?"
+       ],
+       [
+        "M1",
+        "Da fahre ich mit dem Zug. Oder ich miete ein Auto bei einer normalen Autovermietung."
+       ],
+       [
+        "F1",
+        "Und die Arbeit?"
+       ],
+       [
+        "M1",
+        "Da fahre ich mit dem Fahrrad, das habe ich vorher auch schon gemacht. Ich vermisse das Auto überhaupt nicht."
+       ],
+       [
+        "F1",
+        "Klingt gut. Ich brauche mein Auto aber jeden Tag, ich wohne auf dem Land."
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Paul hat sein Auto letztes Jahr verkauft.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "El mes pasado."
+      },
+      {
+       "p": "Die Autos kann man mit einer App reservieren.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por app."
+      },
+      {
+       "p": "Man bezahlt nur pro Kilometer.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por hora y kilómetro."
+      },
+      {
+       "p": "Paul hat sein Auto früher täglich benutzt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Una vez por semana."
+      },
+      {
+       "p": "Paul spart jetzt Geld.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Unos 150 € al mes."
+      },
+      {
+       "p": "Einmal war kein Auto frei.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Antes de Navidad."
+      },
+      {
+       "p": "In den Urlaub fährt Paul mit dem Carsharing-Auto.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Tren o coche de alquiler."
+      },
+      {
+       "p": "Zur Arbeit fährt Paul mit dem Fahrrad.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Como antes."
+      },
+      {
+       "p": "Paul vermisst sein Auto manchmal.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Nada."
+      },
+      {
+       "p": "Die Frau braucht ihr Auto täglich.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Vive en el campo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Fahrgäste sollen in Wagen 3 umsteigen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los vagones se separan.",
+       "audio": {
+        "id": "tb1m19-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Achtung: In Hannover wird der Zug geteilt. Die Wagen 1 bis 5 fahren nach Hamburg, die Wagen 6 bis 10 nach Bremen."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Restaurant serviert heute keinen Fisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No ha llegado.",
+       "audio": {
+        "id": "tb1m19-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Liebe Gäste, leider können wir heute keine Fischgerichte anbieten. Die Lieferung ist nicht angekommen."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Man kann beim Kurs noch mitmachen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quedan plazas.",
+       "audio": {
+        "id": "tb1m19-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Für den Nähkurs am Donnerstag gibt es noch drei freie Plätze."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Schwimmhalle schließt um 21 Uhr.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 22.",
+       "audio": {
+        "id": "tb1m19-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Die Schwimmhalle ist heute bis 22 Uhr geöffnet. Letzter Einlass ist um 21 Uhr."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Besucher sollen den Notausgang frei halten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "No bloquear.",
+       "audio": {
+        "id": "tb1m19-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Liebe Besucher, bitte stellen Sie keine Taschen vor die Notausgänge."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telc-b1-hoeren-20",
+   "examen": "telc",
+   "nivel": "B1",
+   "modulo": "hoeren",
+   "titulo": "Modellsatz 20",
+   "minutos": 30,
+   "teile": [
+    {
+     "titulo": "Teil 1 · Globalverstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text nur einmal. Entscheiden Sie beim Hören, ob die Aussagen 1–5 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Die Stadtwerke erhöhen die Preise.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Agua más cara.",
+       "audio": {
+        "id": "tb1m20-1-1",
+        "veces": 1,
+        "lineas": [
+         [
+          "N1",
+          "Die Stadtwerke erhöhen ab Januar den Wasserpreis um fünf Prozent. Grund sind höhere Kosten für die Reinigung."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Frau Lange hat eine Wohnung bekommen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Firma el lunes.",
+       "audio": {
+        "id": "tb1m20-1-2",
+        "veces": 1,
+        "lineas": [
+         [
+          "M2",
+          "Guten Tag, Frau Lange, hier ist die Hausverwaltung Kurz. Wir haben uns für Sie entschieden. Die Wohnung gehört Ihnen. Bitte kommen Sie am Montag zur Vertragsunterzeichnung."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Sendung heute ist über Fußball.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Sobre baloncesto.",
+       "audio": {
+        "id": "tb1m20-1-3",
+        "veces": 1,
+        "lineas": [
+         [
+          "F1",
+          "Heute in Sport am Abend: Alles über das Basketballspiel unserer Stadtmannschaft gestern."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Der Anrufer bietet Nachhilfe in Englisch an.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Profesor jubilado.",
+       "audio": {
+        "id": "tb1m20-1-4",
+        "veces": 1,
+        "lineas": [
+         [
+          "M1",
+          "Ich bin pensionierter Englischlehrer und gebe Nachhilfe. Rufen Sie mich an: 0341 55 77 99."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Morgen gibt es Gewitter am Abend.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Al final del día.",
+       "audio": {
+        "id": "tb1m20-1-5",
+        "veces": 1,
+        "lineas": [
+         [
+          "M3",
+          "Morgen zunächst sonnig und schwül, am Abend kräftige Gewitter."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 2 · Detailverstehen",
+     "consigna": "Sie hören jetzt ein Gespräch. Sie hören das Gespräch zweimal. Entscheiden Sie beim Hören, ob die Aussagen 6–15 richtig oder falsch sind.",
+     "audio": {
+      "id": "tb1m20-2",
+      "veces": 2,
+      "lineas": [
+       [
+        "M2",
+        "Hallo Frau Becker, ich habe gehört, Sie gehen in Rente?"
+       ],
+       [
+        "F2",
+        "Ja, Ende des Monats. Nach 42 Jahren im Beruf."
+       ],
+       [
+        "M2",
+        "Wo haben Sie gearbeitet?"
+       ],
+       [
+        "F2",
+        "Immer in derselben Apotheke, hier in der Stadt. Ich habe dort meine Ausbildung gemacht und bin geblieben."
+       ],
+       [
+        "M2",
+        "Was hat sich in dieser Zeit verändert?"
+       ],
+       [
+        "F2",
+        "Sehr viel. Früher haben wir viele Medikamente selbst gemischt. Heute kommt fast alles fertig. Und alles läuft über den Computer. Am Anfang hatte ich Angst davor, aber dann ging es gut."
+       ],
+       [
+        "M2",
+        "Was werden Sie vermissen?"
+       ],
+       [
+        "F2",
+        "Die Kunden. Viele kenne ich seit Jahrzehnten. Ich habe Kinder gesehen, die jetzt selbst mit ihren Kindern kommen."
+       ],
+       [
+        "M2",
+        "Und was haben Sie vor?"
+       ],
+       [
+        "F2",
+        "Zuerst mache ich eine lange Reise mit meinem Mann, nach Kanada. Da wohnt unser Sohn. Wir bleiben zwei Monate."
+       ],
+       [
+        "M2",
+        "Und danach?"
+       ],
+       [
+        "F2",
+        "Ich möchte mich ehrenamtlich engagieren, vielleicht in der Bücherei. Und ich will endlich Italienisch lernen."
+       ],
+       [
+        "M2",
+        "Langweilig wird es Ihnen also nicht."
+       ],
+       [
+        "F2",
+        "Bestimmt nicht!"
+       ]
+      ],
+      "titulo": "Gespräch"
+     },
+     "items": [
+      {
+       "p": "Frau Becker geht Ende des Jahres in Rente.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Final de mes."
+      },
+      {
+       "p": "Frau Becker hat 42 Jahre gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "42 años."
+      },
+      {
+       "p": "Sie hat in verschiedenen Apotheken gearbeitet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Siempre en la misma."
+      },
+      {
+       "p": "Früher wurden mehr Medikamente selbst hergestellt.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Mezclados por ellos."
+      },
+      {
+       "p": "Mit dem Computer hatte sie nie Probleme.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Al principio tenía miedo."
+      },
+      {
+       "p": "Sie wird die Kunden vermissen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Los clientes."
+      },
+      {
+       "p": "Ihr Sohn wohnt in Kanada.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por eso el viaje."
+      },
+      {
+       "p": "Die Reise dauert zwei Wochen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Dos meses."
+      },
+      {
+       "p": "Sie möchte ehrenamtlich arbeiten.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quizá en la biblioteca."
+      },
+      {
+       "p": "Frau Becker spricht schon gut Italienisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Quiere aprenderlo."
+      }
+     ]
+    },
+    {
+     "titulo": "Teil 3 · Selektives Verstehen",
+     "consigna": "Sie hören jetzt fünf kurze Texte. Sie hören jeden Text zweimal. Entscheiden Sie beim Hören, ob die Aussagen 16–20 richtig oder falsch sind.",
+     "items": [
+      {
+       "p": "Der Zug nach München fällt heute aus.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Cancelado por avería.",
+       "audio": {
+        "id": "tb1m20-3-1",
+        "veces": 2,
+        "lineas": [
+         [
+          "N1",
+          "Wegen einer technischen Störung fällt der Zug nach München um 16 Uhr 10 aus. Bitte nutzen Sie den nächsten Zug um 17 Uhr 10."
+         ]
+        ],
+        "titulo": "Text 1"
+       }
+      },
+      {
+       "p": "Das Kaufhaus hat am Sonntag geöffnet.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Domingo comercial.",
+       "audio": {
+        "id": "tb1m20-3-2",
+        "veces": 2,
+        "lineas": [
+         [
+          "F2",
+          "Am kommenden Sonntag ist verkaufsoffener Sonntag. Wir sind von 13 bis 18 Uhr für Sie da."
+         ]
+        ],
+        "titulo": "Text 2"
+       }
+      },
+      {
+       "p": "Die Mitglieder sollen ihren Beitrag bar bezahlen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Por transferencia.",
+       "audio": {
+        "id": "tb1m20-3-3",
+        "veces": 2,
+        "lineas": [
+         [
+          "M1",
+          "Liebe Mitglieder, bitte überweisen Sie Ihren Jahresbeitrag bis Ende Februar auf das Vereinskonto."
+         ]
+        ],
+        "titulo": "Text 3"
+       }
+      },
+      {
+       "p": "Die Führung ist auch auf Englisch.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "A las 15 h.",
+       "audio": {
+        "id": "tb1m20-3-4",
+        "veces": 2,
+        "lineas": [
+         [
+          "F1",
+          "Unsere Stadtführung um 15 Uhr wird auf Englisch angeboten."
+         ]
+        ],
+        "titulo": "Text 4"
+       }
+      },
+      {
+       "p": "Die Kinder dürfen im Wasser spielen.",
+       "o": [
+        "Richtig",
+        "Falsch"
+       ],
+       "c": 0,
+       "exp": "Prohibido bañarse.",
+       "audio": {
+        "id": "tb1m20-3-5",
+        "veces": 2,
+        "lineas": [
+         [
+          "M3",
+          "Achtung: Das Baden im See ist wegen Algen zurzeit verboten."
+         ]
+        ],
+        "titulo": "Text 5"
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
