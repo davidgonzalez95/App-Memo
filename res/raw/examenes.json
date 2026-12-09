@@ -222271,6 +222271,1646 @@
      ]
     }
    ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p1",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 1",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Tempolimit?",
+     "texto": "In einer Zeitschrift lesen Sie Kommentare zu einem Artikel über ein Tempolimit auf Autobahnen.\n\n20 · Markus, 45, Kassel\nIch fahre beruflich jeden Tag 200 Kilometer. Mit 130 km/h wäre ich zwar etwas länger unterwegs, aber viel entspannter. Die meisten Unfälle passieren doch, weil einige viel zu schnell fahren.\n\n21 · Sabine, 34, Ulm\nIch verstehe die Diskussion nicht. Auf vielen Strecken gibt es ohnehin schon Begrenzungen. Wo die Straße frei ist, sollte jeder selbst entscheiden dürfen, wie schnell er fährt.\n\n22 · Kemal, 29, Dortmund\nEin Tempolimit spart Benzin und schützt das Klima. Andere Länder haben es längst, und dort funktioniert es problemlos. Es wird Zeit, dass wir nachziehen.\n\n23 · Ute, 61, Rostock\nIch fahre selten Autobahn, aber wenn, dann habe ich Angst vor den Rasern, die von hinten mit Lichthupe kommen. Eine klare Grenze für alle würde mir das Fahren erleichtern.\n\n24 · Florian, 38, München\nUnsere Autobahnen gehören zu den sichersten der Welt. Das zeigt doch, dass wir keine neuen Regeln brauchen. Mehr Kontrollen von Lkw wären viel sinnvoller.\n\n25 · Jana, 23, Leipzig\nIch habe gerade meinen Führerschein gemacht und finde das schnelle Fahren eigentlich spannend. Trotzdem: Wenn ein Limit Leben rettet, ist mein Spaß weniger wichtig.\n\n26 · Herbert, 70, Bonn\nJetzt wollen sie uns auch noch das letzte Stück Freiheit nehmen. Ich fahre seit fünfzig Jahren ohne Unfall – auch mit 180.",
+     "items": [
+      {
+       "p": "Markus",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Estaría más relajado; menos accidentes."
+      },
+      {
+       "p": "Sabine",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Que cada uno decida."
+      },
+      {
+       "p": "Kemal",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ahorra y protege el clima."
+      },
+      {
+       "p": "Ute",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Una norma clara le ayudaría."
+      },
+      {
+       "p": "Florian",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No hacen falta nuevas reglas."
+      },
+      {
+       "p": "Jana",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Si salva vidas, a favor."
+      },
+      {
+       "p": "Herbert",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Le quitan libertad."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p2",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 2",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für die Abschaffung von Hausaufgaben?",
+     "texto": "In einem Online-Forum diskutieren Leserinnen und Leser, ob Hausaufgaben in der Grundschule abgeschafft werden sollen.\n\n20 · Petra, 41, Kiel\nMeine Tochter sitzt jeden Nachmittag zwei Stunden an den Aufgaben und weint oft. Kinder brauchen nach der Schule Zeit zum Spielen. Lernen sollte in der Schule passieren.\n\n21 · Thomas, 52, Lehrer, Göttingen\nOhne Übung zu Hause vergessen viele Kinder schnell, was sie gelernt haben. Kurze Aufgaben von zwanzig Minuten halte ich für sinnvoll.\n\n22 · Aylin, 36, Essen\nNicht alle Eltern können ihren Kindern helfen. Hausaufgaben machen die Unterschiede zwischen den Familien nur größer. Deshalb sollte man darauf verzichten.\n\n23 · Robert, 45, Erfurt\nIch habe als Kind auch Hausaufgaben gemacht, und es hat mir nicht geschadet. Kinder lernen dabei, selbstständig zu arbeiten.\n\n24 · Mia, 16, Schülerin, Mainz\nIn meiner Grundschule gab es eine Hausaufgabenzeit in der Schule mit Betreuung. Das war super, weil ich zu Hause dann wirklich frei hatte. So sollte es überall sein.\n\n25 · Gerda, 67, Oma, Trier\nIch hole meinen Enkel oft ab und sehe, wie müde er ist. Trotzdem glaube ich, dass ein bisschen Lesen und Rechnen zu Hause wichtig ist.\n\n26 · Lukas, 33, Freiburg\nStudien zeigen, dass Hausaufgaben in der Grundschule kaum etwas bringen. Warum halten wir dann daran fest? Weg damit.",
+     "items": [
+      {
+       "p": "Petra",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aprender en la escuela; tiempo para jugar."
+      },
+      {
+       "p": "Thomas",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Sin práctica se olvida."
+      },
+      {
+       "p": "Aylin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aumentan las diferencias."
+      },
+      {
+       "p": "Robert",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Enseñan a trabajar solo."
+      },
+      {
+       "p": "Mia",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Mejor en la escuela."
+      },
+      {
+       "p": "Gerda",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Algo en casa es importante."
+      },
+      {
+       "p": "Lukas",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No sirven; fuera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p3",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 3",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Sonntagsöffnung?",
+     "texto": "Eine Zeitung fragt: Sollen Supermärkte auch sonntags öffnen dürfen?\n\n20 · Nadine, 27, Hamburg\nIch arbeite Schicht und habe unter der Woche kaum Zeit. Am Sonntag einzukaufen wäre für mich eine große Erleichterung.\n\n21 · Wolfgang, 58, Verkäufer, Hannover\nIch arbeite schon samstags bis 20 Uhr. Der Sonntag ist der einzige Tag, den ich mit meiner Familie verbringen kann. Den möchte ich nicht verlieren.\n\n22 · Elif, 31, Köln\nIn anderen Ländern ist das ganz normal. Niemand muss am Sonntag einkaufen, aber wer möchte, sollte die Möglichkeit haben.\n\n23 · Pfarrer Klaus, 64, Passau\nEine Gesellschaft braucht gemeinsame Ruhezeiten. Wenn alles immer geöffnet ist, gibt es keinen Tag mehr, an dem alle zur Ruhe kommen.\n\n24 · Svenja, 22, Studentin, Jena\nEhrlich gesagt vergesse ich ständig etwas und muss dann zur Tankstelle, wo alles doppelt so teuer ist. Ich fände es praktisch, wenn wenigstens einige Läden sonntags offen wären.\n\n25 · Dieter, 49, Ladenbesitzer, Celle\nFür kleine Geschäfte wie meins wäre das das Ende. Ich kann nicht sieben Tage arbeiten, und die großen Ketten würden uns die letzten Kunden wegnehmen.\n\n26 · Monika, 55, Gießen\nDer Sonntag ist bei uns Familientag mit Ausflügen. Einkaufen kann man an sechs Tagen genug. Ich sehe keinen Grund für eine Änderung.",
+     "items": [
+      {
+       "p": "Nadine",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Le facilitaría la vida."
+      },
+      {
+       "p": "Wolfgang",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Quiere el domingo libre."
+      },
+      {
+       "p": "Elif",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Debería existir la opción."
+      },
+      {
+       "p": "Pfarrer Klaus",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Hace falta descanso común."
+      },
+      {
+       "p": "Svenja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Sería práctico."
+      },
+      {
+       "p": "Dieter",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Sería el fin de las tiendas pequeñas."
+      },
+      {
+       "p": "Monika",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No ve razón para cambiar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p4",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 4",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für höhere Fleischpreise?",
+     "texto": "In einem Magazin geht es um die Frage: Soll Fleisch teurer werden, damit die Tiere besser leben?\n\n20 · Ralf, 50, Landwirt, Oldenburg\nIch würde meinen Tieren gern mehr Platz geben, aber bei den heutigen Preisen ist das unmöglich. Wenn die Kunden mehr bezahlen, profitieren am Ende die Tiere.\n\n21 · Simone, 39, Bochum\nIch habe drei Kinder und muss genau rechnen. Für Familien wie uns wäre Fleisch dann ein Luxus. Das finde ich ungerecht.\n\n22 · Ben, 26, Berlin\nFleisch ist viel zu billig. Ein Kilo Hähnchen für drei Euro – da kann etwas nicht stimmen. Lieber weniger Fleisch essen, dafür besseres.\n\n23 · Hildegard, 72, Regensburg\nWir haben früher auch nur sonntags Fleisch gegessen, und es war etwas Besonderes. Ich hätte nichts dagegen, wenn es wieder so wäre.\n\n24 · Andreas, 44, Wuppertal\nHöhere Preise allein helfen den Tieren nicht. Das Geld landet bei den Supermärkten. Wir brauchen strengere Gesetze, keine teureren Würste.\n\n25 · Leonie, 19, Vegetarierin, Tübingen\nIch esse kein Fleisch, aber ich finde, wer es isst, sollte den echten Preis zahlen. Auch die Umwelt leidet unter der Massentierhaltung.\n\n26 · Jürgen, 61, Metzger, Fulda\nMeine Kunden kaufen schon jetzt weniger. Wenn es noch teurer wird, fahren sie über die Grenze zum Einkaufen. Das hilft niemandem.",
+     "items": [
+      {
+       "p": "Ralf",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Más precio, mejor para los animales."
+      },
+      {
+       "p": "Simone",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Injusto para familias."
+      },
+      {
+       "p": "Ben",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Demasiado barato."
+      },
+      {
+       "p": "Hildegard",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No le importaría."
+      },
+      {
+       "p": "Andreas",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Mejor leyes que precios."
+      },
+      {
+       "p": "Leonie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Pagar el precio real."
+      },
+      {
+       "p": "Jürgen",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Comprarían fuera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p5",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 5",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für eine autofreie Innenstadt?",
+     "texto": "Eine Stadtzeitung fragt ihre Leser: Soll die Innenstadt autofrei werden?\n\n20 · Claudia, 37, Münster\nSeit unsere Straße für Autos gesperrt ist, spielen die Kinder draußen und die Cafés haben Tische auf dem Gehweg. Das sollte in der ganzen Innenstadt so sein.\n\n21 · Erwin, 74, Paderborn\nIch kann nicht mehr gut laufen. Wenn ich nicht mehr mit dem Auto in die Stadt fahren darf, komme ich zu keinem Arzt mehr.\n\n22 · Tim, 30, Fahrradkurier, Bremen\nJeden Tag sehe ich, wie gefährlich es für Radfahrer zwischen den Autos ist. Weniger Autos bedeuten mehr Sicherheit und bessere Luft.\n\n23 · Karin, 48, Boutique-Besitzerin, Lübeck\nViele meiner Kundinnen kommen aus den Dörfern mit dem Auto. Ohne Parkplätze bleiben sie weg und kaufen im Internet.\n\n24 · Yusuf, 35, Mannheim\nIch war skeptisch, als man es bei uns ausprobiert hat. Aber nach einem Jahr muss ich sagen: Die Stadt ist ruhiger und schöner geworden. Ich will nicht zurück.\n\n25 · Brigitte, 56, Heilbronn\nEine Fußgängerzone ist schön, aber eine ganze Innenstadt ohne Autos? Lieferanten, Handwerker, Taxis – das funktioniert einfach nicht.\n\n26 · Max, 21, Student, Konstanz\nMit guten Bussen und Leihfahrrädern braucht in der Stadt niemand ein eigenes Auto. Die Straßen gehören den Menschen.",
+     "items": [
+      {
+       "p": "Claudia",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Su calle mejoró."
+      },
+      {
+       "p": "Erwin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No podría ir al médico."
+      },
+      {
+       "p": "Tim",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Más seguridad."
+      },
+      {
+       "p": "Karin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Perdería clientas."
+      },
+      {
+       "p": "Yusuf",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ha cambiado de opinión."
+      },
+      {
+       "p": "Brigitte",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No funciona."
+      },
+      {
+       "p": "Max",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Las calles para la gente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p6",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 6",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Trinkgeld?",
+     "texto": "In einer Zeitschrift diskutieren Leser darüber, ob man in Restaurants Trinkgeld geben sollte.\n\n20 · Sandra, 25, Kellnerin, Düsseldorf\nOhne Trinkgeld könnte ich meine Miete nicht bezahlen. Der Lohn in der Gastronomie ist niedrig, und das Trinkgeld zeigt mir, dass die Gäste zufrieden waren.\n\n21 · Holger, 47, Würzburg\nIch finde, Restaurants sollten ihre Mitarbeiter anständig bezahlen. Warum soll ich als Gast dafür verantwortlich sein? Ich gebe aus Prinzip nichts.\n\n22 · Ingrid, 66, Bamberg\nFür einen guten Service gebe ich gern zehn Prozent. Das gehört für mich zur Höflichkeit.\n\n23 · Paul, 29, Aachen\nIch runde normalerweise auf. Wenn die Bedienung aber unfreundlich ist, gibt es natürlich nichts. Trinkgeld muss man sich verdienen.\n\n24 · Lisa, 33, Stuttgart\nIch habe in Japan gelebt, wo Trinkgeld als unhöflich gilt. Seitdem finde ich das System hier seltsam. Ein fairer Preis auf der Karte wäre ehrlicher.\n\n25 · Hans, 59, Koch, Augsburg\nIn der Küche sehen wir vom Trinkgeld meistens nichts. Es geht nur an den Service. Solange das so ist, halte ich nichts davon.\n\n26 · Melanie, 40, Wiesbaden\nKleine Gesten machen den Alltag freundlicher. Ich gebe auch dem Friseur und dem Taxifahrer etwas.",
+     "items": [
+      {
+       "p": "Sandra",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo necesita."
+      },
+      {
+       "p": "Holger",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Por principio no da."
+      },
+      {
+       "p": "Ingrid",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Cortesía."
+      },
+      {
+       "p": "Paul",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo da si el servicio es bueno."
+      },
+      {
+       "p": "Lisa",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Prefiere precio justo."
+      },
+      {
+       "p": "Hans",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Injusto con la cocina."
+      },
+      {
+       "p": "Melanie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Gestos amables."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p7",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 7",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Handyverbot an Schulen?",
+     "texto": "Ein Online-Magazin fragt: Sollen Handys an Schulen ganz verboten werden?\n\n20 · Frank, 46, Schulleiter, Kassel\nSeit wir die Handys morgens einsammeln, reden die Schüler in der Pause wieder miteinander. Es gibt weniger Streit und weniger Mobbing.\n\n21 · Lea, 15, Schülerin, Halle\nWir lernen im Unterricht doch auch mit Apps. Ein komplettes Verbot ist altmodisch. Man sollte lieber lernen, vernünftig damit umzugehen.\n\n22 · Martina, 42, Mutter, Potsdam\nIch möchte meinen Sohn erreichen können, wenn etwas passiert. Ein Verbot macht mir Sorgen.\n\n23 · Osman, 38, Lehrer, Gelsenkirchen\nDie Kinder können sich kaum noch konzentrieren, weil ständig etwas vibriert. Ich bin froh über jede Stunde ohne Handy.\n\n24 · Greta, 17, Schülerin, Lüneburg\nAm Anfang fand ich das Verbot an unserer Schule schrecklich. Inzwischen genieße ich die Pause ohne Bildschirm. Ehrlich gesagt bin ich jetzt dafür.\n\n25 · Stefan, 51, Vater, Saarbrücken\nDas Problem ist nicht die Schule, sondern was die Kinder zu Hause machen. Ein Verbot in der Schule ändert daran gar nichts.\n\n26 · Doris, 63, Rentnerin, Siegen\nIn der Schule soll gelernt werden. Telefonieren und spielen kann man danach. Ich verstehe nicht, warum man darüber überhaupt diskutiert.",
+     "items": [
+      {
+       "p": "Frank",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Han mejorado las pausas."
+      },
+      {
+       "p": "Lea",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Aprender a usarlo."
+      },
+      {
+       "p": "Martina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Quiere poder localizarlo."
+      },
+      {
+       "p": "Osman",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Concentración."
+      },
+      {
+       "p": "Greta",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ahora a favor."
+      },
+      {
+       "p": "Stefan",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No cambia nada."
+      },
+      {
+       "p": "Doris",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "En la escuela se aprende."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p8",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 8",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Verbot von Ferienwohnungen?",
+     "texto": "In einer Zeitung lesen Sie Meinungen zur Frage: Sollen Großstädte Ferienwohnungen für Touristen verbieten?\n\n20 · Anna, 32, Berlin\nIch suche seit einem Jahr eine Wohnung. In meinem Haus sind vier Wohnungen nur für Touristen. Das kann nicht richtig sein.\n\n21 · Georg, 55, Vermieter, Dresden\nIch vermiete meine kleine Wohnung an Feriengäste und bessere damit meine Rente auf. Warum sollte der Staat mir das verbieten?\n\n22 · Kathrin, 44, Hamburg\nNachts rollen ständig Koffer durch das Treppenhaus und ich kenne meine Nachbarn nicht mehr. Ich bin froh, dass unsere Stadt jetzt strenge Regeln hat.\n\n23 · Mehmet, 28, Reisender, Bielefeld\nHotels sind für Familien oft zu teuer. Ferienwohnungen machen Reisen für viele erst möglich. Ein Verbot wäre ein Fehler.\n\n24 · Sophie, 36, Frankfurt\nMan muss nicht alles verbieten. Wer ein Zimmer in seiner eigenen Wohnung vermietet, schadet niemandem. Nur ganze Wohnungen sollte man nicht dauerhaft an Touristen geben.\n\n25 · Werner, 67, München\nDie Mieten sind hier so hoch, dass meine Kinder weggezogen sind. Jede Wohnung, die zurück auf den Markt kommt, hilft.\n\n26 · Laura, 24, Studentin, Heidelberg\nIn meiner Straße wohnen kaum noch Menschen, nur noch Gäste. Wohnungen sind zum Wohnen da – das sollte ein Gesetz klarmachen.",
+     "items": [
+      {
+       "p": "Anna",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Faltan pisos."
+      },
+      {
+       "p": "Georg",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Complementa su pensión."
+      },
+      {
+       "p": "Kathrin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Contenta con las reglas."
+      },
+      {
+       "p": "Mehmet",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Viajar sería caro."
+      },
+      {
+       "p": "Sophie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No prohibirlo todo."
+      },
+      {
+       "p": "Werner",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Cada piso ayuda."
+      },
+      {
+       "p": "Laura",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Las viviendas para vivir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p9",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 9",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Pflichtjahr?",
+     "texto": "Ein Magazin fragt: Sollte jeder Mensch einmal im Leben ein soziales Jahr machen müssen?\n\n20 · Rainer, 60, Kiel\nIch habe damals Zivildienst im Krankenhaus gemacht und dort mehr gelernt als in der Schule. Allen jungen Menschen würde das guttun.\n\n21 · Emma, 18, Abiturientin, Ulm\nIch will nach der Schule direkt studieren. Wer sich engagieren will, kann das freiwillig tun. Zwang ist der falsche Weg.\n\n22 · Sabine, 49, Pflegerin, Leipzig\nIn der Pflege fehlen überall Leute. Junge Helfer könnten uns entlasten und gleichzeitig sehen, wie wichtig dieser Beruf ist.\n\n23 · Jonas, 22, Rostock\nEin Jahr ohne richtigen Lohn? Viele müssen Geld verdienen, um ihre Familie zu unterstützen. Für die wäre das unfair.\n\n24 · Elke, 53, Lehrerin, Kassel\nViele meiner Schüler wissen nach dem Abschluss nicht, was sie wollen. Ein Jahr in einem sozialen Bereich hilft bei der Orientierung. Ich fände es gut, wenn alle das machen müssten.\n\n25 · Moritz, 30, Augsburg\nEin Pflichtjahr kostet den Staat Milliarden. Das Geld sollte man lieber in bessere Löhne für Pflegekräfte stecken.\n\n26 · Fatma, 41, Duisburg\nMein Sohn hat freiwillig ein Jahr in einer Behindertenwerkstatt gearbeitet und ist viel reifer geworden. Trotzdem: Er hat es gewollt, das war das Entscheidende. Pflicht halte ich für falsch.",
+     "items": [
+      {
+       "p": "Rainer",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aprendió mucho."
+      },
+      {
+       "p": "Emma",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Mejor voluntario."
+      },
+      {
+       "p": "Sabine",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ayudaría en cuidados."
+      },
+      {
+       "p": "Jonas",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Injusto para quien necesita ingresos."
+      },
+      {
+       "p": "Elke",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ayuda a orientarse."
+      },
+      {
+       "p": "Moritz",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Mejor pagar a profesionales."
+      },
+      {
+       "p": "Fatma",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Lo decisivo fue que quiso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p10",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 10",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Smartphone vor 12?",
+     "texto": "In einem Forum geht es um die Frage, ob man Kindern ein eigenes Smartphone vor dem 12. Lebensjahr geben sollte.\n\n20 · Nina, 35, Mutter, Bonn\nMeine Tochter fährt allein mit dem Bus zur Schule. Mit dem Handy kann sie mich anrufen, wenn etwas ist. Das beruhigt mich sehr.\n\n21 · Dr. Weber, 50, Kinderarzt, Köln\nIch sehe immer mehr Kinder mit Schlafproblemen und schlechten Augen. Vor zwölf brauchen Kinder kein Smartphone, ein einfaches Telefon reicht.\n\n22 · Tobias, 40, Vater, Erlangen\nAlle in der Klasse haben eins. Wenn mein Sohn keins hat, ist er ausgeschlossen. Ich habe ihm mit zehn eins gekauft, mit klaren Regeln.\n\n23 · Christa, 64, Oma, Marburg\nKinder sollen draußen spielen und auf Bäume klettern. Die Bildschirme kommen später noch früh genug.\n\n24 · Lina, 13, Schülerin, Hagen\nIch habe meins mit elf bekommen und nutze es vor allem für die Schule und um mit meiner Oma zu telefonieren. Ich verstehe nicht, warum Erwachsene so viel Angst davor haben.\n\n25 · Sven, 43, Lehrer, Gera\nWas Kinder im Internet sehen, können Eltern kaum kontrollieren. Ich rate allen Eltern, so lange wie möglich zu warten.\n\n26 · Hanna, 29, Medienpädagogin, Mainz\nEin Verbot hilft nicht. Kinder müssen den Umgang lernen, und das geht am besten früh und mit Begleitung durch die Eltern.",
+     "items": [
+      {
+       "p": "Nina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Le tranquiliza."
+      },
+      {
+       "p": "Dr. Weber",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Basta un móvil simple."
+      },
+      {
+       "p": "Tobias",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Le compró uno."
+      },
+      {
+       "p": "Christa",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Que jueguen fuera."
+      },
+      {
+       "p": "Lina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No entiende el miedo."
+      },
+      {
+       "p": "Sven",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Esperar lo más posible."
+      },
+      {
+       "p": "Hanna",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aprender pronto con ayuda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p11",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 11",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Homeoffice?",
+     "texto": "Eine Zeitschrift fragt: Ist Homeoffice die Zukunft der Arbeit?\n\n20 · Julia, 34, Grafikerin, Leipzig\nIch spare jeden Tag anderthalb Stunden Fahrzeit und kann mich zu Hause viel besser konzentrieren. Ins Büro gehe ich nur noch, wenn es nötig ist.\n\n21 · Bernd, 57, Abteilungsleiter, Bochum\nIdeen entstehen beim Kaffee in der Küche, nicht in Videokonferenzen. Seit alle zu Hause arbeiten, fehlt meinem Team der Zusammenhalt.\n\n22 · Selin, 28, Frankfurt\nMeine Wohnung ist klein, ich arbeite am Küchentisch und abends kann ich nicht abschalten. Für mich ist das keine Lösung.\n\n23 · Martin, 42, Vater, Freiburg\nEndlich kann ich meine Kinder von der Schule abholen. Die Arbeit erledige ich trotzdem – nur eben zu anderen Zeiten.\n\n24 · Gisela, 60, Buchhalterin, Kassel\nIch war skeptisch, aber nach zwei Jahren muss ich sagen: Es funktioniert. Ich möchte nie wieder fünf Tage die Woche ins Büro.\n\n25 · Philipp, 25, Berufsanfänger, Hamburg\nAls Neuer lerne ich am meisten, wenn ich erfahrenen Kollegen zuschaue. Zu Hause fühle ich mich allein gelassen.\n\n26 · Ahmed, 39, Programmierer, Nürnberg\nUnsere Firma hat ihr Büro verkleinert und das Geld in bessere Technik gesteckt. Alle sind zufriedener. Ich glaube, so wird es überall kommen.",
+     "items": [
+      {
+       "p": "Julia",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Ahorra tiempo y se concentra."
+      },
+      {
+       "p": "Bernd",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Falta cohesión."
+      },
+      {
+       "p": "Selin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No puede desconectar."
+      },
+      {
+       "p": "Martin",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Concilia con familia."
+      },
+      {
+       "p": "Gisela",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Funciona."
+      },
+      {
+       "p": "Philipp",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Se siente solo."
+      },
+      {
+       "p": "Ahmed",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Así será en todas partes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p12",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 12",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Fremdsprachen im Kindergarten?",
+     "texto": "In einer Zeitung lesen Sie Leserbriefe zum Thema: Sollen Kinder im Kindergarten eine Fremdsprache lernen?\n\n20 · Carla, 33, Erzieherin, Darmstadt\nIn unserer Kita singen wir englische Lieder und spielen Spiele. Die Kinder haben riesigen Spaß und lernen ganz nebenbei.\n\n21 · Volker, 48, Vater, Cottbus\nKinder sollen im Kindergarten spielen, nicht lernen. Für Schule ist später noch genug Zeit.\n\n22 · Irina, 37, Mutter, Bremen\nMein Sohn wächst mit Russisch und Deutsch auf. Noch eine Sprache wäre für ihn zu viel. Er sollte erst einmal Deutsch richtig lernen.\n\n23 · Prof. Lange, 55, Sprachforscherin, Potsdam\nKleine Kinder lernen Sprachen so leicht wie nie wieder. Es wäre schade, diese Zeit nicht zu nutzen.\n\n24 · Kai, 30, Vater, Kiel\nIch spreche selbst schlecht Englisch und habe das immer bereut. Wenn meine Tochter früh anfängt, hat sie es später leichter.\n\n25 · Renate, 62, Erzieherin, Zwickau\nUns fehlt schon jetzt Personal für das Wichtigste. Woher sollen die Englischlehrer kommen? Das ist unrealistisch.\n\n26 · Daniel, 41, Wien\nBei uns in der Kita gibt es eine Erzieherin aus England. Die Kinder verstehen sie nach ein paar Monaten ohne Probleme. Ich kann das nur empfehlen.",
+     "items": [
+      {
+       "p": "Carla",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aprenden jugando."
+      },
+      {
+       "p": "Volker",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Que jueguen."
+      },
+      {
+       "p": "Irina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Sería demasiado."
+      },
+      {
+       "p": "Prof. Lange",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Es la mejor edad."
+      },
+      {
+       "p": "Kai",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Le será más fácil."
+      },
+      {
+       "p": "Renate",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No es realista."
+      },
+      {
+       "p": "Daniel",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo recomienda."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p13",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 13",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für Hunde in Restaurants?",
+     "texto": "Ein Stadtmagazin fragt: Sollen Hunde in Restaurants erlaubt sein?\n\n20 · Petra, 50, Hundebesitzerin, Köln\nMein Hund liegt ruhig unter dem Tisch und stört niemanden. Wenn er nicht mitdarf, gehe ich eben nicht essen.\n\n21 · Mario, 44, Restaurantbesitzer, Dortmund\nBei uns sind Hunde willkommen. Wir stellen sogar Wassernäpfe auf. Viele Gäste kommen gerade deshalb zu uns.\n\n22 · Sarah, 27, Allergikerin, Essen\nIch bekomme sofort Atemprobleme, wenn ein Hund in der Nähe ist. Ich möchte in Ruhe essen können.\n\n23 · Klaus, 68, Ludwigshafen\nWo gegessen wird, haben Tiere nichts verloren. Das ist eine Frage der Hygiene.\n\n24 · Vanessa, 35, Bielefeld\nAuf der Terrasse finde ich Hunde in Ordnung, aber im Innenraum nicht. Da sitzt man zu eng zusammen.\n\n25 · Jens, 39, Kellner, Rostock\nDie meisten Hunde benehmen sich besser als manche Kinder. Ich habe noch nie Probleme mit einem Hund gehabt.\n\n26 · Ulrike, 58, Hannover\nIn Frankreich und Italien ist das ganz normal. Ich verstehe nicht, warum wir hier so streng sind.",
+     "items": [
+      {
+       "p": "Petra",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Su perro no molesta."
+      },
+      {
+       "p": "Mario",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Son bienvenidos."
+      },
+      {
+       "p": "Sarah",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Alergia."
+      },
+      {
+       "p": "Klaus",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Higiene."
+      },
+      {
+       "p": "Vanessa",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Dentro no."
+      },
+      {
+       "p": "Jens",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Se portan bien."
+      },
+      {
+       "p": "Ulrike",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Normal en otros países."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p14",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 14",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Rauchverbot im Freien?",
+     "texto": "In einem Forum diskutieren Leser: Sollte das Rauchen auf Spielplätzen und an Bushaltestellen verboten werden?\n\n20 · Mandy, 31, Mutter, Magdeburg\nAuf dem Spielplatz finde ich ständig Zigarettenstummel im Sand. Mein Kleiner steckt alles in den Mund. Ein Verbot ist dringend nötig.\n\n21 · Horst, 63, Raucher, Wuppertal\nDrinnen darf man schon nirgends mehr rauchen, jetzt auch noch draußen? Irgendwann reicht es.\n\n22 · Tanja, 40, Ärztin, Mainz\nAuch im Freien ist Passivrauchen schädlich, wenn man dicht nebeneinander steht, zum Beispiel an der Haltestelle. Ich unterstütze das Verbot.\n\n23 · Rolf, 52, Nichtraucher, Kassel\nIch rauche selbst nicht, aber ich finde, man kann nicht alles verbieten. Ein bisschen Rücksicht würde reichen.\n\n24 · Lena, 20, Studentin, Gießen\nWer rauchen will, kann ein paar Meter zur Seite gehen. Das ist doch keine große Sache. Ich wäre froh über klare Regeln.\n\n25 · Günter, 70, Halle\nWer soll das denn kontrollieren? Die Polizei hat Wichtigeres zu tun. Solche Gesetze stehen nur auf dem Papier.\n\n26 · Eva, 45, Erzieherin, Ulm\nKinder ahmen Erwachsene nach. Wenn sie überall Raucher sehen, halten sie das für normal. Deshalb gehören Zigaretten nicht auf den Spielplatz.",
+     "items": [
+      {
+       "p": "Mandy",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Colillas en la arena."
+      },
+      {
+       "p": "Horst",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Ya basta."
+      },
+      {
+       "p": "Tanja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo apoya."
+      },
+      {
+       "p": "Rolf",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Basta con respeto."
+      },
+      {
+       "p": "Lena",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Reglas claras."
+      },
+      {
+       "p": "Günter",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No se puede controlar."
+      },
+      {
+       "p": "Eva",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Los niños imitan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p15",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 15",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für freien Eintritt in Museen?",
+     "texto": "Eine Zeitung fragt: Sollen Museen keinen Eintritt mehr kosten?\n\n20 · Felix, 24, Student, Göttingen\nFür Studenten sind 15 Euro pro Museum viel Geld. Kultur sollte für alle zugänglich sein, nicht nur für die, die es sich leisten können.\n\n21 · Dr. Krämer, 58, Museumsdirektorin, Stuttgart\nOhne Eintrittsgelder könnten wir keine großen Ausstellungen mehr zeigen. Ich halte das für unrealistisch.\n\n22 · Birgit, 46, Lehrerin, Chemnitz\nIn London sind viele Museen kostenlos, und sie sind voll mit Familien und Schulklassen. Das wünsche ich mir auch für uns.\n\n23 · Norbert, 66, Rentner, Braunschweig\nWas nichts kostet, ist nichts wert. Ein kleiner Eintritt zeigt, dass Kunst einen Wert hat.\n\n24 · Aisha, 33, Mutter, Offenbach\nMit drei Kindern gehen wir selten ins Museum, weil es zu teuer ist. Ein freier Sonntag im Monat wäre schon ein Anfang – aber ganz kostenlos wäre natürlich am besten.\n\n25 · Matthias, 37, Leverkusen\nDie Steuerzahler bezahlen schon genug. Wer ins Museum will, soll auch dafür bezahlen.\n\n26 · Charlotte, 29, Künstlerin, Weimar\nMuseen gehören uns allen. Sie sollten offen sein wie Bibliotheken oder Parks.",
+     "items": [
+      {
+       "p": "Felix",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Cultura para todos."
+      },
+      {
+       "p": "Dr. Krämer",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Sin ingresos no hay exposiciones."
+      },
+      {
+       "p": "Birgit",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo desea."
+      },
+      {
+       "p": "Norbert",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Lo gratis no se valora."
+      },
+      {
+       "p": "Aisha",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Lo mejor, gratis."
+      },
+      {
+       "p": "Matthias",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Que pague quien va."
+      },
+      {
+       "p": "Charlotte",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Abiertos como parques."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p16",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 16",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für den Verzicht aufs Fliegen?",
+     "texto": "In einer Zeitschrift lesen Sie Kommentare zum Thema: Sollte man im Urlaub aufs Fliegen verzichten?\n\n20 · Jakob, 26, Freiburg\nIch bin letztes Jahr mit dem Zug nach Italien gefahren. Die Reise war Teil des Urlaubs, und ich hatte ein gutes Gewissen. Fliegen will ich nicht mehr.\n\n21 · Silke, 43, Hannover\nMit zwei Wochen Urlaub kann ich nicht zwei Tage im Zug sitzen. Ich fliege einmal im Jahr und spare dafür an anderer Stelle.\n\n22 · Erik, 51, Pilot, Frankfurt\nNatürlich verdiene ich mein Geld mit dem Fliegen. Aber ehrlich: Für kurze Strecken innerhalb Deutschlands sollte niemand mehr ins Flugzeug steigen.\n\n23 · Maria, 38, Augsburg\nMeine Familie lebt in Brasilien. Soll ich meine Mutter nie wieder sehen? Solche Forderungen kann nur stellen, wer alle Verwandten in der Nähe hat.\n\n24 · Lotte, 19, Bremen\nIch mache bei einer Klimagruppe mit. Wir haben uns alle vorgenommen, fünf Jahre lang nicht zu fliegen. Es geht – man muss nur wollen.\n\n25 · Wilhelm, 72, Bad Homburg\nIch habe mein Leben lang gearbeitet. Jetzt möchte ich die Welt sehen, solange ich noch kann. Ein schlechtes Gewissen habe ich dabei nicht.\n\n26 · Paula, 34, Dresden\nSeit wir Kinder haben, machen wir Urlaub an der Ostsee oder in den Bergen. Das ist entspannter als jeder Flug, und die Kinder lieben es. Ich vermisse das Fliegen nicht.",
+     "items": [
+      {
+       "p": "Jakob",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No quiere volar más."
+      },
+      {
+       "p": "Silke",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Vuela una vez al año."
+      },
+      {
+       "p": "Erik",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Nadie debería volar en trayectos cortos."
+      },
+      {
+       "p": "Maria",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Su familia está lejos."
+      },
+      {
+       "p": "Lotte",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Se puede."
+      },
+      {
+       "p": "Wilhelm",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Quiere ver el mundo."
+      },
+      {
+       "p": "Paula",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No lo echa de menos."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p17",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 17",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für die Abschaffung von Noten?",
+     "texto": "Ein Online-Magazin fragt: Sollen Schulnoten abgeschafft werden?\n\n20 · Susanne, 45, Grundschullehrerin, Kiel\nBei uns bekommen die Kinder bis zur vierten Klasse ausführliche Berichte statt Noten. Sie lernen mit mehr Freude und haben weniger Angst.\n\n21 · Herr Brandt, 59, Personalchef, Essen\nWenn ich Bewerbungen lese, brauche ich Zahlen, die man vergleichen kann. Ohne Noten wäre das unmöglich.\n\n22 · Leon, 16, Schüler, Würzburg\nIch lerne nur für die Note und vergesse danach alles. Das ist doch nicht der Sinn der Schule.\n\n23 · Anja, 39, Mutter, Bochum\nEine Zwei oder eine Vier versteht jeder sofort. Lange Texte über mein Kind lese ich ehrlich gesagt nicht gern.\n\n24 · Paulina, 22, Lehramtsstudentin, Jena\nEine Note sagt nichts darüber, was ein Kind schon kann und was es noch üben muss. Wir brauchen bessere Rückmeldungen.\n\n25 · Dieter, 64, Rentner, Lübeck\nIm Leben wird man auch ständig bewertet. Kinder müssen lernen, damit umzugehen.\n\n26 · Mira, 14, Schülerin, Hamm\nIch bin schlecht in Mathe und habe jedes Mal Bauchschmerzen vor der Arbeit. Ohne Noten hätte ich vielleicht mehr Mut, Fragen zu stellen.",
+     "items": [
+      {
+       "p": "Susanne",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Aprenden con más alegría."
+      },
+      {
+       "p": "Herr Brandt",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Necesita comparar."
+      },
+      {
+       "p": "Leon",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Solo aprende para la nota."
+      },
+      {
+       "p": "Anja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Prefiere números."
+      },
+      {
+       "p": "Paulina",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No informan bien."
+      },
+      {
+       "p": "Dieter",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "La vida también evalúa."
+      },
+      {
+       "p": "Mira",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Tendría más valor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p18",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 18",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für einen fleischfreien Tag?",
+     "texto": "In einer Zeitung lesen Sie Meinungen zur Frage: Soll es in Kantinen einen fleischfreien Tag geben?\n\n20 · Oliver, 36, Ingenieur, Ingolstadt\nIch esse gern Fleisch, aber einmal pro Woche verzichten tut niemandem weh. Unsere Kantine macht das seit einem Jahr, und das vegetarische Essen ist richtig gut.\n\n21 · Heike, 52, Sachbearbeiterin, Gera\nIch möchte selbst entscheiden, was auf meinen Teller kommt. Von der Firma lasse ich mir das nicht vorschreiben.\n\n22 · Samuel, 28, Koch, Mannheim\nFür uns in der Küche ist das eine schöne Herausforderung. Wir probieren neue Rezepte aus, und die Kollegen sind oft überrascht, wie lecker es ist.\n\n23 · Rüdiger, 61, Bauarbeiter, Kassel\nWer den ganzen Tag schwer arbeitet, braucht ein ordentliches Stück Fleisch. Salat macht mich nicht satt.\n\n24 · Johanna, 30, Ärztin, Münster\nDie meisten Menschen essen zu viel Fleisch. Ein fester Tag ohne ist ein kleiner Schritt in die richtige Richtung.\n\n25 · Peter, 47, Betriebsrat, Wolfsburg\nLieber jeden Tag eine gute vegetarische Alternative anbieten als einen Pflichttag. Mit Zwang erreicht man nur Widerstand.\n\n26 · Amelie, 25, Studentin, Kiel\nIn unserer Mensa gibt es montags nur vegetarisch. Am Anfang haben einige gemeckert, jetzt ist der Montag der beliebteste Tag.",
+     "items": [
+      {
+       "p": "Oliver",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "No hace daño a nadie."
+      },
+      {
+       "p": "Heike",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Quiere decidir ella."
+      },
+      {
+       "p": "Samuel",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Reto positivo."
+      },
+      {
+       "p": "Rüdiger",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Necesita carne."
+      },
+      {
+       "p": "Johanna",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Paso correcto."
+      },
+      {
+       "p": "Peter",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Mejor alternativa diaria."
+      },
+      {
+       "p": "Amelie",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "El día más popular."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p19",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 19",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für längeres Arbeiten im Alter?",
+     "texto": "Eine Zeitschrift fragt: Sollten Rentner länger arbeiten dürfen, wenn sie wollen?\n\n20 · Heinz, 68, Schreiner, Bayreuth\nIch arbeite noch drei Tage in der Woche in meiner alten Werkstatt. Das hält mich fit, und die Jungen fragen mich gern um Rat.\n\n21 · Gabriele, 63, Krankenschwester, Bremen\nNach vierzig Jahren Schichtdienst bin ich körperlich am Ende. Ich zähle die Tage bis zur Rente.\n\n22 · Matthias, 35, Personalberater, Köln\nUns fehlen überall Fachkräfte. Wer möchte, sollte ohne Hindernisse weiterarbeiten können. Das hilft allen.\n\n23 · Ilse, 70, Rentnerin, Erfurt\nIch habe genug gearbeitet und genieße jetzt meine Enkel und meinen Garten. Mir fehlt nichts.\n\n24 · Hakan, 45, Mönchengladbach\nMein Vater ist nach der Rente plötzlich krank geworden, weil ihm die Aufgabe fehlte. Ich finde es gut, wenn ältere Menschen weitermachen können.\n\n25 · Svenja, 27, Arbeitssuchende, Halle\nIch finde seit Monaten keine Stelle. Wenn die Älteren nicht gehen, bleibt für uns Junge nichts übrig.\n\n26 · Elisabeth, 66, Ärztin, Heidelberg\nIch arbeite noch zwei Tage in einer Praxis auf dem Land. Ohne mich müssten die Patienten 40 Kilometer fahren. Natürlich mache ich weiter, solange ich gesund bin.",
+     "items": [
+      {
+       "p": "Heinz",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Le mantiene en forma."
+      },
+      {
+       "p": "Gabriele",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Cuenta los días."
+      },
+      {
+       "p": "Matthias",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Faltan profesionales."
+      },
+      {
+       "p": "Ilse",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Disfruta su jubilación."
+      },
+      {
+       "p": "Hakan",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Les da una tarea."
+      },
+      {
+       "p": "Svenja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "No quedan puestos para jóvenes."
+      },
+      {
+       "p": "Elisabeth",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Sigue mientras esté sana."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goethe-b1-lesen-t4-p20",
+   "examen": "goethe",
+   "nivel": "B1",
+   "modulo": "lesen",
+   "titulo": "Teil 4 · Übung 20",
+   "minutos": 12,
+   "practica": true,
+   "teil": 4,
+   "teile": [
+    {
+     "titulo": "Teil 4",
+     "consigna": "Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Feuerwerksverbot?",
+     "texto": "In einem Forum geht es um die Frage: Sollen Feuerwerke an Silvester verboten werden?\n\n20 · Corinna, 41, Tierärztin, Celle\nIn der Silvesternacht kommen jedes Jahr Hunde und Katzen in Panik zu uns. Manche laufen weg und werden überfahren. Ich bin klar für ein Verbot.\n\n21 · Manfred, 55, Saarlouis\nDas Feuerwerk um Mitternacht ist eine alte Tradition. Ein Abend im Jahr – das muss man aushalten können.\n\n22 · Ronja, 23, Studentin, Kiel\nIch finde Feuerwerk schön, aber die Böller auf der Straße sind gefährlich. Ein großes Feuerwerk von der Stadt für alle wäre die beste Lösung.\n\n23 · Dennis, 33, Feuerwehrmann, Gelsenkirchen\nIn keiner Nacht haben wir so viele Einsätze wie an Silvester. Verletzte Hände, brennende Balkone – das muss nicht sein.\n\n24 · Erika, 74, Gotha\nAls Kind habe ich mit meinem Vater Raketen angezündet. Das sind meine schönsten Erinnerungen. Das möchte ich meinen Enkeln nicht wegnehmen.\n\n25 · Lars, 46, Händler, Paderborn\nFür Geschäfte wie meins ist das Feuerwerk ein wichtiger Teil des Umsatzes. Ein Verbot würde Arbeitsplätze kosten.\n\n26 · Miriam, 37, Mutter, Augsburg\nAm Neujahrsmorgen liegt überall Müll, und die Luft ist schlechter als an jedem anderen Tag. Wir können doch auch ohne Knallerei feiern.",
+     "items": [
+      {
+       "p": "Corinna",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Por los animales."
+      },
+      {
+       "p": "Manfred",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Tradición."
+      },
+      {
+       "p": "Ronja",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Mejor uno organizado por la ciudad."
+      },
+      {
+       "p": "Dennis",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Demasiadas emergencias."
+      },
+      {
+       "p": "Erika",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Bonitos recuerdos."
+      },
+      {
+       "p": "Lars",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 1,
+       "exp": "Costaría empleos."
+      },
+      {
+       "p": "Miriam",
+       "o": [
+        "Ja",
+        "Nein"
+       ],
+       "c": 0,
+       "exp": "Se puede celebrar sin."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
