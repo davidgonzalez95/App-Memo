@@ -21,9 +21,11 @@ jobs:
       - name: Herramientas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q piper-tts numpy huggingface_hub
+          pip install -q piper-tts numpy huggingface_hub faster-whisper
       - name: Voces
         run: python3 .github/scripts/voces.py "$HOME/voces" 2>&1 | tee voces-log.txt
+      - name: Prueba de voces con Whisper
+        run: python3 .github/scripts/prueba_voces.py "$HOME/voces" 2>&1 | tee voces-prueba-log.txt
       - name: Grabar los audios nuevos (Opus)
         run: |
           mkdir -p salida
@@ -33,7 +35,7 @@ jobs:
       - name: Guardar en la rama
         if: always()
         run: |
-          mkdir -p .github/logs && cp voces-log.txt hoeren-log.txt .github/logs/ 2>/dev/null || true
+          mkdir -p .github/logs && cp voces-log.txt voces-prueba-log.txt hoeren-log.txt .github/logs/ 2>/dev/null || true
           cp salida/*.ogg res/raw/ 2>/dev/null || true
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

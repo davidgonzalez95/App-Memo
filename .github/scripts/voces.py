@@ -4,7 +4,7 @@ from huggingface_hub import list_repo_files, hf_hub_download
 D = sys.argv[1]; os.makedirs(D, exist_ok=True)
 # nombre en hoeren.py -> (hablante, calidad preferida)
 QUIERO = {"de_DE-thorsten-high": ("thorsten", "high"), "de_DE-kerstin-medium": ("kerstin", "medium"),
-          "voice-de-eva_k-x-low/de-eva_k-x-low": ("eva_k", "x_low"), "voice-de-pavoque-low/de-pavoque-low": ("pavoque", "low"),
+          "voice-de-eva_k-x-low/de-eva_k-x-low": ("eva_k", "x_low"), "de_DE-ramona-low": ("ramona", "low"),
           "voice-de-karlsson-low/de-karlsson-low": ("karlsson", "low")}
 fs = [f for f in list_repo_files("rhasspy/piper-voices") if f.startswith("de/de_DE/") and f.endswith(".onnx")]
 print("disponibles:", fs, flush=True)

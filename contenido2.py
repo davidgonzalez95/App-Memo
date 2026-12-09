@@ -56,6 +56,9 @@ sets=sets+[x for x in LESEN if x['id'] not in {s['id'] for s in sets}]
 sys.path.insert(0,D+'/resto')
 from resto_todos import RESTO
 sets=sets+[x for x in RESTO if x['id'] not in {s['id'] for s in sets}]
+sys.path.insert(0,D+'/practicas')
+from todas import PRACTICAS
+sets=sets+PRACTICAS
 
 # Barajar opciones de texto (B1–C1) para que la correcta no caiga siempre en la misma letra.
 import random as _r
