@@ -20,7 +20,8 @@ for l in open(ELEG, encoding="utf-8"):
     ok = False
     for intento in range(8):
         try:
-            r = S.get(c["url"], timeout=40)
+            url = c["url"].replace("/330px-", "/500px-") if "upload.wikimedia.org" in c["url"] else c["url"]
+            r = S.get(url, timeout=40)
             if r.status_code in (429, 503, 502): time.sleep(10 * (intento + 1)); continue
             im = Image.open(io.BytesIO(r.content)).convert("RGB"); ok = True; break
         except Exception:
@@ -29,6 +30,6 @@ for l in open(ELEG, encoding="utf-8"):
     im.thumbnail((480, 480), Image.LANCZOS)
     im.save(os.path.join(SAL, nid + ".jpg"), quality=82)
     lic.write("\t".join([nid, c["licencia"], c.get("autor", "").replace("\t", " "), c.get("pagina") or "", c["fuente"], c.get("titulo", "").replace("\t", " ")]) + "\n")
-    time.sleep(0.2)
+    time.sleep(0.6)
 lic.close()
 print("fin, fallos:", mal)

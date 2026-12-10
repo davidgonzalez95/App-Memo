@@ -13,10 +13,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 TSV, SAL = sys.argv[1:3]
 os.makedirs(SAL + "/tiras", exist_ok=True)
+# Miniaturas solo en tamaños estándar (330/500): los demás Wikimedia los limita mucho.
 UA = "MemoFlashcards/2.0 (private vocabulary app; image licence review; contact via GitHub davidgonzalez95)"
 S = requests.Session(); S.headers["User-Agent"] = UA
 CERROJO = threading.Lock(); ULT = {}
-RITMO = {"wiki": 0.35, "ov": 1.2, "img": 0.15}
+RITMO = {"wiki": 0.5, "ov": 1.5, "img": 0.4}  # Wikimedia frena a los que van deprisa
 
 
 def get(url, tipo="wiki", **kw):
@@ -89,7 +90,7 @@ def commons_info(info, titulo, fuente):
 def commons_busca(q, n=30, depicts=False):
     r = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "generator": "search",
             "gsrnamespace": 6, "gsrlimit": n, "gsrsearch": q + " filetype:bitmap", "prop": "imageinfo",
-            "iiprop": "url|mime|extmetadata", "iiurlwidth": 480,
+            "iiprop": "url|mime|extmetadata", "iiurlwidth": 330,
             "iiextmetadatafilter": "License|LicenseShortName|NonFree|Artist|ImageDescription|Categories"})
     if r is None or r.status_code != 200: return []
     pags = (r.json().get("query") or {}).get("pages") or {}
@@ -108,7 +109,7 @@ def commons_ficheros(titulos):
     for i in range(0, len(titulos), 40):
         lote = titulos[i:i + 40]
         r = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "titles": "|".join(lote),
-                "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": 480,
+                "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": 330,
                 "iiextmetadatafilter": "License|LicenseShortName|NonFree|Artist|ImageDescription|Categories"})
         if r is None or r.status_code != 200: continue
         q = r.json().get("query") or {}
@@ -219,7 +220,7 @@ def main():
         nid, mazo, de, es, consulta, hact = f
         cands, vistas = [], set()
 
-        def mete(c, max_tot=9):
+        def mete(c, max_tot=7):
             if c and c["url"] and c["url"] not in vistas and len(cands) < max_tot:
                 vistas.add(c["url"]); cands.append(c)
         for o in consulta.split("|"):
