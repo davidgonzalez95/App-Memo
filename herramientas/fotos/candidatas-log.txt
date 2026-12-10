@@ -8,3 +8,18 @@ HTTP 429 wiki Retry-After 54 https://www.wikidata.org/w/api.php
 HTTP 429 wiki Retry-After 54 https://www.wikidata.org/w/api.php
 HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+artículos 805 qids 800 ficheros libres 682 de 1864
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 54 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 54 https://commons.wikimedia.org/w/api.php
+/home/runner/work/App-Memo/App-Memo/herramientas/fotos/candidatas.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  g = im.convert("L").resize((9, 8), Image.LANCZOS); px = list(g.getdata()); b = 0
+HTTP 429 wiki Retry-After 51 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 47 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/603ae73d-4c39-4419-90b3-00a78b07206c/thumb/
+10 hechas
