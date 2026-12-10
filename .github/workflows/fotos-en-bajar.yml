@@ -1,0 +1,23 @@
+# Baja las fotos ya revisadas de inglés C1/C2 y las guarda en esta rama (assets/fotos_en).
+name: Bajar fotos inglés
+on:
+  push:
+    branches: [fotos-en-bajar]
+    paths: ['herramientas/fotos_en/bajar.py', '.github/workflows/fotos-en-bajar.yml']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q requests pillow
+      - run: python3 herramientas/fotos_en/bajar.py 2>&1 | tee herramientas/fotos_en/log-bajar.txt | tail -40
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add assets/fotos_en herramientas/fotos_en/log-bajar.txt
+          git commit -qm "Fotos inglés C1/C2 bajadas" || exit 0
+          git push origin HEAD:fotos-en-bajar
