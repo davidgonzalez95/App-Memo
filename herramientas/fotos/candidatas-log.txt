@@ -495,3 +495,30 @@ HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
 540 hechas
 HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+550 hechas
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/c4c89742-c3ec-476e-b257-d3fbb5321063/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/e74315eb-88cb-4b18-b9be-91c12de350ad/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/ccb685fa-2e97-4f57-b316-7bc9fb52e314/thumb/
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+560 hechas
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 40 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/4501a97b-1c78-40db-8f3e-8a451e3fe354/thumb/
+HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/54f928a3-2a9e-40b8-bbd0-8970ddefcd5c/thumb/
+HTTP 429 wiki Retry-After 36 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 34 https://commons.wikimedia.org/w/api.php
