@@ -1,0 +1,36 @@
+742 palabras, 742 pendientes
+artículos 296 qids 296 ficheros libres 245 de 579
+/home/runner/work/App-Memo/App-Memo/herramientas/fotos_en/candidatas.py:177: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  g = im.convert("L").resize((9, 8), Image.LANCZOS); px = list(g.getdata()); b = 0
+25 hechas
+50 hechas
+75 hechas
+100 hechas
+125 hechas
+150 hechas
+175 hechas
+200 hechas
+/home/runner/.local/lib/python3.14/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+225 hechas
+250 hechas
+275 hechas
+300 hechas
+325 hechas
+350 hechas
+375 hechas
+400 hechas
+425 hechas
+450 hechas
+475 hechas
+500 hechas
+525 hechas
+550 hechas
+575 hechas
+600 hechas
+625 hechas
+650 hechas
+675 hechas
+700 hechas
+725 hechas
+fin 742 sin candidatas: 179
