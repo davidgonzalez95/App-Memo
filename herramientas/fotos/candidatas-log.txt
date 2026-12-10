@@ -1301,3 +1301,10 @@ HTTP 429 ov Retry-After 37496 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 37494 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 37433 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 37430 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37376 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37374 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37313 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37310 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37256 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 37254 https://api.openverse.org/v1/images/
+terminó con error o por tiempo
