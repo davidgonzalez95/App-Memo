@@ -84,3 +84,36 @@ HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
 HTTP 424 img https://api.openverse.org/v1/images/d987fc55-d46a-4e69-adaf-bf54bf145f34/thumb/
+HTTP 429 wiki Retry-After 47 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
+80 hechas
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/d6624efb-e756-4c23-8fcf-72ba5e21e842/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/9e50b7c6-046b-4bcf-a5a0-80b61257ead2/thumb/
+90 hechas
+HTTP 429 wiki Retry-After 26 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 21 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/68cc6a8d-501f-4b4b-9085-e58debc8eddb/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/68cc6a8d-501f-4b4b-9085-e58debc8eddb/thumb/
+HTTP 429 wiki Retry-After 18 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 17 https://commons.wikimedia.org/w/api.php
+100 hechas
+HTTP 429 wiki Retry-After 32 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 27 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 27 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 26 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/456b706d-6e41-4f70-b6d3-d019a391f9d5/thumb/
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/9db18eab-dfe7-40d8-b411-23c502476c91/thumb/
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+110 hechas
+HTTP 429 wiki Retry-After 37 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/a887b483-2957-45d1-8f57-a5f1db9e0a66/thumb/
+HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 40 https://commons.wikimedia.org/w/api.php
+120 hechas
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
