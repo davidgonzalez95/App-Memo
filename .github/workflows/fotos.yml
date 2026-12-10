@@ -1,0 +1,34 @@
+# Busca candidatas de foto libres (dominio público o CC0) para cada palabra de los mazos de alemán
+# y deja el resultado en esta misma rama (herramientas/fotos/salida) para revisarlas a mano.
+name: Fotos candidatas
+on:
+  push:
+    branches: [fotos-revision]
+    paths: ['herramientas/fotos/palabras.tsv', 'herramientas/fotos/candidatas.py', '.github/workflows/fotos.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fotos-revision
+  cancel-in-progress: false
+jobs:
+  candidatas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - name: Herramientas
+        run: pip install -q requests pillow
+      - name: Buscar
+        run: |
+          cd herramientas/fotos
+          timeout 320m python3 candidatas.py palabras.tsv salida > candidatas-log.txt 2>&1 || echo "terminó con error o por tiempo" >> candidatas-log.txt
+          tail -5 candidatas-log.txt
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add herramientas/fotos/salida herramientas/fotos/candidatas-log.txt
+          git commit -m "Fotos: candidatas libres (PD/CC0)" || exit 0
+          git pull --rebase origin fotos-revision
+          git push origin HEAD:fotos-revision
