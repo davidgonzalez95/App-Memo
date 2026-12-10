@@ -1,0 +1,29 @@
+# Baja las fotos elegidas (herramientas/fotos/elegidas.tsv) y las guarda en esta rama (herramientas/fotos/fotos).
+name: Fotos elegidas
+on:
+  push:
+    branches: [fotos-revision]
+    paths: ['herramientas/fotos/elegidas.tsv']
+permissions:
+  contents: write
+concurrency:
+  group: fotos-revision
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q requests pillow
+      - name: Bajar
+        run: cd herramientas/fotos && python3 descarga.py salida/candidatas.json elegidas.tsv fotos > descarga-log.txt 2>&1; tail -3 descarga-log.txt
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add herramientas/fotos/fotos herramientas/fotos/descarga-log.txt
+          git commit -m "Fotos: elegidas bajadas (PD/CC0)" || exit 0
+          git pull --rebase origin fotos-revision
+          git push origin HEAD:fotos-revision
