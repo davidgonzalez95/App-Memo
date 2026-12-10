@@ -48,11 +48,15 @@ public class MainActivity extends Activity {
         UI.barras(this);
         UI.cargaSonidos(this);
         col = Col.get(this);
-        // 4.2: las fotos automáticas se buscaban con el primer resultado de Commons y muchas no tenían que ver con la
-        // palabra. Se quitan una vez (no las elegidas a mano ni las del mazo) y se vuelven a buscar con el método nuevo.
-        if (!col.aj.si("fotosRevisadas42", false)) {
+        // 4.4: todas las fotos que puso Memo (las automáticas, las memo_<nid>.jpg que metimos en los mazos de alemán con
+        // fotos_mazo.py y las elegidas en el buscador antes de la 4.1) se bajaron cuando se aceptaban licencias con
+        // derechos (CC BY, BY-SA…) y con una búsqueda que cogía el primer resultado. Se quitan una vez y se vuelven a
+        // buscar solo entre fotos de dominio público o CC0 que encajen con la palabra. Las imágenes que traían los mazos
+        // de otros (AnkiDroid, 4000 Essential) no tienen nombre memo_ y no se tocan.
+        if (!col.aj.si("fotosRevisadas44", false)) {
+            col.aj.pon("fotosRevisadas44", true);
             col.aj.pon("fotosRevisadas42", true);
-            new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaAutomaticas(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
+            new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaConDerechos(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
         }
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
         LinearLayout raiz = UI.columna(this);
@@ -2276,7 +2280,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.3", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.4", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
