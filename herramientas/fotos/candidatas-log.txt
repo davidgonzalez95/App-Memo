@@ -1018,3 +1018,13 @@ HTTP 429 ov Retry-After 45919 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 45918 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 45847 https://api.openverse.org/v1/images/
 HTTP 429 ov Retry-After 45845 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45799 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45797 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45727 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45725 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45679 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45677 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45607 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45605 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45559 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 45557 https://api.openverse.org/v1/images/
