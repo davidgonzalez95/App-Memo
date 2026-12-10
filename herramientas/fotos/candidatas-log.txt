@@ -1,1 +1,10 @@
+prueba commons 200
+prueba openverse 200
 1866 palabras, 1866 pendientes
+artículos a mirar 810
+HTTP 429 wiki Retry-After 46 https://en.wikipedia.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://en.wikipedia.org/w/api.php
+HTTP 429 wiki Retry-After 54 https://www.wikidata.org/w/api.php
+HTTP 429 wiki Retry-After 54 https://www.wikidata.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 55 https://commons.wikimedia.org/w/api.php
