@@ -998,3 +998,13 @@ HTTP 424 img https://api.openverse.org/v1/images/491536ae-96e2-499e-a168-00f4390
 HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
 HTTP 429 ov Retry-After 46445 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46399 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46398 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46327 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46325 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46279 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46278 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46207 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46205 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46159 https://api.openverse.org/v1/images/
+HTTP 429 ov Retry-After 46158 https://api.openverse.org/v1/images/
