@@ -226,3 +226,26 @@ HTTP 424 img https://api.openverse.org/v1/images/b068d0bd-0ab4-4765-b386-cab9907
 HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 41 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/cfad9dbd-fe80-4488-b90d-7518c4fc951b/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/81cee304-2060-4924-a829-2e0d62453121/thumb/
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+250 hechas
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 40 https://commons.wikimedia.org/w/api.php
+260 hechas
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 37 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/a6278ef6-52d2-497d-a264-16f811f1c04c/thumb/
+270 hechas
+HTTP 429 wiki Retry-After 35 https://commons.wikimedia.org/w/api.php
