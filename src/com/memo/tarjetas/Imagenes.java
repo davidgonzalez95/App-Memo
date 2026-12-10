@@ -338,7 +338,18 @@ public class Imagenes {
         try { return java.net.URLDecoder.decode(t[k], "UTF-8"); } catch (Exception e) { return null; }
     }
 
-    /** Fotos de Openverse (Flickr, museos…): busca por lo que muestra la foto, no por el nombre del fichero. {url, mime} */
+    /** Para la foto automática: la primera de Openverse cuyo título o etiquetas contienen al menos la mitad
+     *  de las palabras buscadas (y no es un mapa, logo…), o null. */
+    static String deOpenverseRelevante(String q) throws Exception {
+        List<String[]> r = deOpenverse(q, 20);
+        for (String[] f : r) {
+            String texto = f.length > 2 ? f[2] : "";
+            if (!fea(texto, q) && relevancia(texto, q) >= 0.5) return f[0];
+        }
+        return null;
+    }
+
+    /** Fotos de Openverse (Flickr, museos…): busca por lo que muestra la foto, no por el nombre del fichero. {url, mime, título y etiquetas} */
     static List<String[]> deOpenverse(String q, int n) throws Exception {
         List<String[]> r = new ArrayList<>();
         String url = "https://api.openverse.org/v1/images/?mature=false&license=cc0,pdm&extension=jpg,png&page_size=" + n + "&q=" + URLEncoder.encode(q, "UTF-8");
@@ -353,21 +364,41 @@ public class Imagenes {
             if (th.isEmpty()) th = o.optString("url", "");
             if (th.isEmpty()) continue;
             String ft = o.optString("filetype", "jpg");
-            r.add(new String[]{th, "png".equals(ft) ? "image/png" : "image/jpeg"});
+            StringBuilder tx = new StringBuilder(o.optString("title", ""));
+            JSONArray tags = o.optJSONArray("tags");
+            if (tags != null) for (int k = 0; k < tags.length(); k++) { JSONObject tg = tags.optJSONObject(k); if (tg != null) tx.append(' ').append(tg.optString("name", "")); }
+            r.add(new String[]{th, "png".equals(ft) ? "image/png" : "image/jpeg", tx.toString()});
         }
         return r;
     }
 
-    /** Primera foto (jpg/png) que da la busqueda de Wikimedia Commons, o null. */
+    /** La foto de Commons que mejor encaja con la búsqueda, o null. Antes se cogía el primer resultado libre,
+     *  y con búsquedas genéricas («City», «Play») salían mapas, carteles o cosas sin relación. Ahora el título,
+     *  la descripción o las categorías del fichero tienen que contener al menos la mitad de las palabras buscadas,
+     *  y se descartan mapas, escudos, logos, sellos, escaneos de páginas y grabados. */
     static String deCommons(String q) throws Exception {
         if (q == null || q.trim().isEmpty()) return null;
+        return mejorDeCommons(q + " filetype:bitmap", q, 40);
+    }
+
+    /** Fotos que Commons marca como «representa» (P180) el concepto de Wikidata qid: es la foto de esa cosa, no una
+     *  que solo comparte el nombre. */
+    static String deCommonsRepresenta(String qid) throws Exception {
+        if (qid == null || !qid.matches("Q\\d+")) return null;
+        return mejorDeCommons("haswbstatement:P180=" + qid + " filetype:bitmap", null, 30);
+    }
+
+    /** Ejecuta la búsqueda y elige: con "relevante" != null, la de más palabras en común (mínimo la mitad);
+     *  sin él, la primera libre que no sea fea. */
+    static String mejorDeCommons(String busqueda, String relevante, int n) throws Exception {
         String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
-                + "&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|mime|extmetadata&iiextmetadatafilter=License|LicenseShortName|NonFree&iiurlwidth=500&gsrsearch="
-                + URLEncoder.encode(q + " filetype:bitmap", "UTF-8");
+                + "&gsrnamespace=6&gsrlimit=" + n + "&prop=imageinfo&iiprop=url|mime|extmetadata"
+                + "&iiextmetadatafilter=License|LicenseShortName|NonFree|ObjectName|ImageDescription|Categories&iiurlwidth=500&gsrsearch="
+                + URLEncoder.encode(busqueda, "UTF-8");
         JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
         JSONObject pags = j.optJSONObject("query") == null ? null : j.getJSONObject("query").optJSONObject("pages");
         if (pags == null) return null;
-        String mejor = null; int idx = 999;
+        String mejor = null; int idx = 999; double punt = -1;
         java.util.Iterator<String> it = pags.keys();
         while (it.hasNext()) {
             JSONObject p = pags.getJSONObject(it.next());
@@ -377,9 +408,53 @@ public class Imagenes {
             String mime = info.optString("mime");
             if (!mime.equals("image/jpeg") && !mime.equals("image/png")) continue;
             if (!sinDerechos(info)) continue;
-            if (p.optInt("index", 99) < idx) { idx = p.optInt("index", 99); mejor = info.optString("thumburl", null); }
+            String texto = p.optString("title", "") + " " + meta(info, "ObjectName") + " " + meta(info, "ImageDescription") + " " + meta(info, "Categories");
+            if (fea(texto, relevante == null ? "" : relevante)) continue;
+            double r = relevante == null ? 1 : relevancia(texto, relevante);
+            if (relevante != null && r < 0.5) continue;
+            int i = p.optInt("index", 99);
+            if (r > punt || (r == punt && i < idx)) { punt = r; idx = i; mejor = info.optString("thumburl", null); }
         }
         return mejor;
+    }
+
+    static String meta(JSONObject info, String campo) {
+        JSONObject em = info.optJSONObject("extmetadata");
+        JSONObject c = em == null ? null : em.optJSONObject(campo);
+        return c == null ? "" : c.optString("value", "").replaceAll("<[^>]+>", " ");
+    }
+
+    static final java.util.Set<String> VACIAS_EN = new java.util.HashSet<>(java.util.Arrays.asList(
+            "a", "an", "the", "of", "with", "and", "or", "on", "in", "at", "to", "for", "from", "by", "into", "over", "under",
+            "his", "her", "their", "its", "is", "are", "being", "some", "two", "three", "while", "near", "next", "using"));
+
+    /** Parte de las palabras de la búsqueda (sin las vacías) que aparecen en el texto: 0..1. Plurales y -ing cuentan. */
+    static double relevancia(String texto, String q) {
+        String t = " " + Espanol.sinTildes(texto.toLowerCase(Locale.ROOT)).replaceAll("[^a-z0-9]+", " ") + " ";
+        int total = 0, dan = 0;
+        for (String w : Espanol.sinTildes(q.toLowerCase(Locale.ROOT)).split("[^a-z0-9]+")) {
+            if (w.length() < 2 || VACIAS_EN.contains(w)) continue;
+            total++;
+            String raiz = w.length() > 4 ? w.replaceAll("(ies|es|s|ing|ed)$", "") : w;
+            if (raiz.length() < 3) raiz = w;
+            if (t.contains(" " + raiz)) dan++;
+        }
+        return total == 0 ? 0 : dan / (double) total;
+    }
+
+    /** Ficheros que casi nunca explican una palabra: mapas, escudos, logos, sellos, páginas escaneadas, grabados… */
+    static final String[] FEAS = {"map", "karte", "plan", "diagram", "chart", "graph", "logo", "coat of arms", "wappen", "emblem",
+            "flag", "stamp", "briefmarke", "postcard", "ansichtskarte", "scan", "page", "seite", "manuscript", "document",
+            "book cover", "title page", "poster", "plakat", "advert", "engraving", "lithograph", "woodcut", "etching", "kupferstich",
+            "icon", "symbol", "screenshot", "text", "infobox", "signature", "unterschrift", "patent", "blueprint", "schematic"};
+
+    static boolean fea(String texto, String q) {
+        String t = " " + texto.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9äöüß]+", " ") + " ";
+        String b = " " + q.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9äöüß]+", " ") + " ";
+        // Palabra entera (o su plural): «plan» no quita «plant» ni «planet», «map» no quita «maple».
+        for (String f : FEAS)
+            if ((t.contains(" " + f + " ") || t.contains(" " + f + "s ")) && !b.contains(" " + f + " ") && !b.contains(" " + f + "s ")) return true;
+        return false;
     }
 
     static String norma(String s) {
@@ -506,6 +581,60 @@ public class Imagenes {
         return n;
     }
 
+    /**
+     * Foto de un artículo de la Wikipedia inglesa, de verdad de esa cosa y libre (dominio público o CC0):
+     * 1) la foto principal del artículo, si es libre; 2) la foto (P18) de su elemento de Wikidata; 3) una foto
+     * de Commons marcada como «representa» ese elemento. La mayoría de fotos de los artículos son CC BY-SA, así que
+     * antes se acababa en la búsqueda de Commons por texto, que traía fotos que no tenían que ver.
+     */
+    static String deArticulo(String titulo) throws Exception {
+        if (titulo == null || titulo.trim().isEmpty()) return null;
+        String url = "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages|pageprops"
+                + "&piprop=thumbnail&pithumbsize=500&ppprop=disambiguation|wikibase_item&titles=" + URLEncoder.encode(titulo.trim(), "UTF-8");
+        JSONObject j = new JSONObject(new String(baja(url), "UTF-8"));
+        JSONObject q = j.optJSONObject("query");
+        if (q == null || q.optJSONObject("pages") == null) return null;
+        JSONObject pags = q.getJSONObject("pages");
+        java.util.Iterator<String> it = pags.keys();
+        while (it.hasNext()) {
+            JSONObject p = pags.getJSONObject(it.next());
+            if (p.has("missing")) continue;
+            JSONObject pp = p.optJSONObject("pageprops");
+            if (pp != null && pp.has("disambiguation")) continue;
+            JSONObject th = p.optJSONObject("thumbnail");
+            String src = th == null ? null : th.optString("source", null);
+            if (src != null && !src.toLowerCase(Locale.ROOT).contains(".svg") && !fea(ficheroDeUrl(src) == null ? "" : ficheroDeUrl(src), titulo) && urlSinDerechos(src)) return src;
+            String qid = pp == null ? null : pp.optString("wikibase_item", null);
+            if (qid == null) continue;
+            String f = fotoDeWikidata(qid, titulo);
+            if (f != null) return f;
+            f = deCommonsRepresenta(qid);
+            if (f != null) return f;
+        }
+        return null;
+    }
+
+    /** Foto (P18) libre del elemento qid de Wikidata, o null. */
+    static String fotoDeWikidata(String qid, String titulo) throws Exception {
+        JSONObject e = new JSONObject(new String(baja("https://www.wikidata.org/w/api.php?format=json&action=wbgetentities&props=claims&ids="
+                + URLEncoder.encode(qid, "UTF-8")), "UTF-8")).optJSONObject("entities");
+        JSONObject en = e == null ? null : e.optJSONObject(qid);
+        JSONObject cl = en == null ? null : en.optJSONObject("claims");
+        JSONArray p18 = cl == null ? null : cl.optJSONArray("P18");
+        if (p18 == null) return null;
+        for (int i = 0; i < p18.length(); i++) {
+            JSONObject ms = p18.getJSONObject(i).optJSONObject("mainsnak");
+            JSONObject dv = ms == null ? null : ms.optJSONObject("datavalue");
+            String fichero = dv == null ? null : dv.optString("value", null);
+            if (fichero == null) continue;
+            String low = fichero.toLowerCase(Locale.ROOT);
+            if (low.endsWith(".svg") || low.endsWith(".gif") || low.endsWith(".tif") || low.endsWith(".tiff") || fea(fichero, titulo)) continue;
+            if (!ficheroSinDerechos(fichero)) continue;
+            return "https://commons.wikimedia.org/wiki/Special:FilePath/" + URLEncoder.encode(fichero.replace(' ', '_'), "UTF-8").replace("+", "_") + "?width=500";
+        }
+        return null;
+    }
+
     /** URL de la imagen principal del articulo, o null. Se salta las paginas de desambiguacion. */
     static String deWikipedia(String idioma, String titulo) throws Exception {
         if (titulo == null || titulo.isEmpty()) return null;
@@ -578,11 +707,14 @@ public class Imagenes {
                 for (String op : elegida.split("\\|")) {
                     op = op.trim();
                     if (op.isEmpty()) continue;
-                    String url;
+                    String url = null;
                     if (op.startsWith("c:")) {
-                        url = deCommons(op.substring(2).trim());
-                        if (url == null) try { List<String[]> ov = deOpenverse(op.substring(2).trim(), 3); if (!ov.isEmpty()) url = ov.get(0)[0]; } catch (Exception e) { /* nada */ }
-                    } else url = deWikipedia("en", op);
+                        String bq = op.substring(2).trim();
+                        // «c:Physician», «c:Television set»: es el nombre de un artículo; primero su foto verificada.
+                        if (Character.isUpperCase(bq.charAt(0)) && bq.split("\\s+").length <= 3) url = deArticulo(bq);
+                        if (url == null) url = deCommons(bq);
+                        if (url == null) try { url = deOpenverseRelevante(bq); } catch (Exception e) { /* nada */ }
+                    } else url = deArticulo(op);
                     if (url != null) return guarda(a, col, nid, url);
                 }
                 return false;

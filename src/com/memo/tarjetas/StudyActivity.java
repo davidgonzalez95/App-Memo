@@ -47,6 +47,9 @@ public class StudyActivity extends Activity {
     /** Foto de la tarjeta actual: se encoge lo justo para que la tarjeta quepa sin hacer scroll. */
     ImageView fotoActual;
     float fotoProporcion;
+    /** Alto al que se encogió la foto de esta tarjeta (cid): la otra cara la pinta igual, así no se mueve al girarla. */
+    long fotoCid;
+    int fotoAltoFijo;
     TextToSpeech tts;
     boolean ttsListo;
     MediaPlayer mp;
@@ -176,6 +179,7 @@ public class StudyActivity extends Activity {
     int vistas;
     void siguiente(long saltar) {
         carta = col.siguiente(mazo, saltar);
+        altoCid = -1; fotoCid = 0;
         if (vistas++ % 15 == 0 && mazo != null) { java.util.List<Long> px = col.proximas(mazo, 25); if (carta != null) px.remove(Long.valueOf(carta.nid)); Imagenes.adelanta(this, px); }
         respuesta = false;
         contadores();
@@ -206,6 +210,7 @@ public class StudyActivity extends Activity {
         if (nuevo >= lp.height) return false;
         lp.height = nuevo;
         lp.width = Math.round(nuevo * fotoProporcion);
+        if (carta != null) { fotoCid = carta.id; fotoAltoFijo = nuevo; }
         fotoActual.setLayoutParams(lp);
         return true;
     }
@@ -629,6 +634,11 @@ public class StudyActivity extends Activity {
         int maxAlto = Math.round(getResources().getDisplayMetrics().heightPixels * 0.42f);
         int w = ancho, h = Math.round(ancho * bm.getHeight() / (float) bm.getWidth());
         if (h > maxAlto) { h = maxAlto; w = Math.round(maxAlto * bm.getWidth() / (float) bm.getHeight()); }
+        // La otra cara de esta misma tarjeta ya la encogió: mismo tamaño en las dos caras.
+        if (carta != null && fotoCid == carta.id && fotoAltoFijo > 0 && fotoAltoFijo < h) {
+            w = Math.round(fotoAltoFijo * bm.getWidth() / (float) bm.getHeight());
+            h = fotoAltoFijo;
+        }
         ImageView im = new ImageView(this);
         im.setImageBitmap(bm);
         im.setScaleType(ImageView.ScaleType.FIT_XY);
@@ -717,18 +727,24 @@ public class StudyActivity extends Activity {
             });
             // El botón ocupa lo mismo que la fila de respuestas: si la barra de abajo cambiase de alto al
             // girar la tarjeta, la foto se encogería distinto en cada cara y se movería.
-            abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(altoNatural(b), altoFilaRespuestas())));
+            abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altoAbajo()));
             return;
         }
-        abajo.addView(filaRespuestas(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        abajo.addView(filaRespuestas(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altoAbajo()));
     }
 
-    int altoFila = -1;
-
-    /** Alto que tendrá la fila de los cuatro botones (se mide una vez con una fila de prueba). */
-    int altoFilaRespuestas() {
-        if (altoFila < 0) altoFila = altoNatural(filaRespuestas());
-        return altoFila;
+    /** Alto de la barra de abajo, el mismo en la pregunta y en la respuesta: el mayor entre «Mostrar respuesta» y
+     *  la fila de los cuatro botones de esta tarjeta (los intervalos cambian de una tarjeta a otra, así que se mide
+     *  con los de esta). Si la barra cambiase de alto al girar, la foto se encogería distinto y se movería. */
+    long altoCid = -1;
+    int altoBarra;
+    int altoAbajo() {
+        long cid = carta == null ? 0 : carta.id;
+        if (cid != altoCid) {
+            altoBarra = Math.max(altoNatural(UI.boton(this, "Mostrar respuesta", true)), altoNatural(filaRespuestas()));
+            altoCid = cid;
+        }
+        return altoBarra;
     }
 
     int altoNatural(View v) {
@@ -809,7 +825,7 @@ public class StudyActivity extends Activity {
         int n = cuantasDelMazo();
         Col.Card c = null;
         while (ultimaDelMazo() >= 0) c = sacaUltima();
-        carta = col.carta(c.id);
+        carta = col.carta(c.id); altoCid = -1; fotoCid = 0;
         if (carta == null) { siguiente(0); return; }
         respuesta = false;
         inicio = System.currentTimeMillis();
@@ -822,7 +838,7 @@ public class StudyActivity extends Activity {
         if (respuesta && carta != null) { respuesta = false; pinta(); return; }
         if (!hayDeshacer()) { Toast.makeText(this, "No hay nada que deshacer", Toast.LENGTH_SHORT).show(); return; }
         Col.Card antes = sacaUltima();
-        carta = col.carta(antes.id);
+        carta = col.carta(antes.id); altoCid = -1; fotoCid = 0;
         if (carta == null) { siguiente(0); return; }   // la nota se borro
         respuesta = false;
         inicio = System.currentTimeMillis();
