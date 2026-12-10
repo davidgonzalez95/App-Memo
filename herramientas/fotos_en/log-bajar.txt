@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/App-Memo/App-Memo/herramientas/fotos_en/bajar.py", line 27, in <module>
+    mal += 1; print('MAL', n, url, err, flush=True)
+                                   ^^^
+NameError: name 'err' is not defined
