@@ -29,11 +29,14 @@ def get(url, tipo="wiki", **kw):
             ULT[tipo] = time.time()
         try:
             r = S.get(url, timeout=30, **kw)
-        except Exception:
-            time.sleep(espera); espera = min(120, espera * 2); continue
+        except Exception as e:
+            print("ERROR", tipo, type(e).__name__, url[:120], flush=True)
+            time.sleep(espera); espera = min(60, espera * 2); continue
         if r.status_code in (429, 502, 503):
             ra = r.headers.get("Retry-After")
-            time.sleep(int(ra) if ra and ra.isdigit() else espera); espera = min(300, espera * 2); continue
+            print("HTTP", r.status_code, tipo, "Retry-After", ra, url[:120], flush=True)
+            time.sleep(min(120, int(ra)) if ra and ra.isdigit() else espera); espera = min(120, espera * 2); continue
+        if r.status_code != 200: print("HTTP", r.status_code, tipo, url[:120], flush=True)
         return r
     return None
 
@@ -209,6 +212,7 @@ def main():
     print(len(filas), "palabras,", len(pend), "pendientes", flush=True)
     # 1. Artículos (en lote): foto principal, P18 de Wikidata.
     tits = sorted({o for f in pend for o in f[4].split("|") if o and not o.startswith("c:")})
+    print("artículos a mirar", len(tits), flush=True)
     arts = articulos(tits)
     qids = sorted({v[1] for v in arts.values() if v[1]})
     fotos_q = p18(qids)
@@ -248,7 +252,7 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         for nid, cands in ex.map(una, pend):
             hecho[nid] = cands; n += 1
-            if n % 25 == 0:
+            if n % 10 == 0:
                 json.dump(hecho, open(ruta, "w"), ensure_ascii=False)
                 print(n, "hechas", flush=True)
     json.dump(hecho, open(ruta, "w"), ensure_ascii=False)

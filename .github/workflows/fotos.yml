@@ -20,8 +20,17 @@ jobs:
         run: pip install -q requests pillow
       - name: Buscar
         run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
           cd herramientas/fotos
-          timeout 320m python3 candidatas.py palabras.tsv salida > candidatas-log.txt 2>&1 || echo "terminó con error o por tiempo" >> candidatas-log.txt
+          curl -s -o /dev/null -w "prueba commons %{http_code}\n" -A "MemoFlashcards/2.0" "https://commons.wikimedia.org/w/api.php?action=query&format=json&meta=siteinfo" > candidatas-log.txt
+          curl -s -o /dev/null -w "prueba openverse %{http_code}\n" "https://api.openverse.org/v1/images/?q=dog&license=cc0" >> candidatas-log.txt
+          (timeout 320m python3 candidatas.py palabras.tsv salida >> candidatas-log.txt 2>&1 || echo "terminó con error o por tiempo" >> candidatas-log.txt; touch .fin) &
+          # Cada 5 minutos deja el progreso en la rama, para poder empezar a revisar antes de que acabe.
+          while [ ! -f .fin ]; do
+            for i in $(seq 60); do [ -f .fin ] && break; sleep 5; done
+            git add -A salida candidatas-log.txt && git commit -qm "Fotos: progreso" && (git pull -q --rebase origin fotos-revision && git push -q origin HEAD:fotos-revision) || true
+          done
           tail -5 candidatas-log.txt
       - name: Guardar en la rama
         if: always()
