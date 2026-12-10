@@ -1,0 +1,45 @@
+name: Grabar Hören (voces Piper)
+
+on:
+  push:
+    branches: [hoeren-audio]
+    paths: ['res/raw/examenes.json', '.github/**', 'hoeren.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hoeren-audio
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q piper-tts numpy huggingface_hub faster-whisper
+      - name: Voces
+        run: python3 .github/scripts/voces.py "$HOME/voces" 2>&1 | tee voces-log.txt
+      - name: Prueba de voces con Whisper
+        run: python3 .github/scripts/prueba_voces.py "$HOME/voces" 2>&1 | tee voces-prueba-log.txt
+      - name: Grabar los audios nuevos (Opus)
+        run: |
+          mkdir -p salida
+          timeout 300m python3 hoeren.py "$HOME/voces" salida --nuevos > hoeren-log.txt 2>&1 || echo "hoeren.py terminó con error o por tiempo" >> hoeren-log.txt
+          tail -5 hoeren-log.txt
+          ls salida | wc -l
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          mkdir -p .github/logs && cp voces-log.txt voces-prueba-log.txt hoeren-log.txt .github/logs/ 2>/dev/null || true
+          cp salida/*.ogg res/raw/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add res/raw/*.ogg .github/logs
+          git commit -m "Hören: audios nuevos grabados con Piper (Opus)" || exit 0
+          git pull --rebase origin hoeren-audio
+          git push origin HEAD:hoeren-audio
