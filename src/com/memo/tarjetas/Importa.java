@@ -116,9 +116,10 @@ public class Importa {
             try { Correcciones.aplica(col); } catch (Exception x) { /* nada */ }
             if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
             ajustesDeAnki(col);
+            String fotos = fotosActualizadas > 0 ? " Fotos actualizadas en " + fotosActualizadas + " tarjetas que ya tenías." : "";
             if (nuevas[0] == 0 && nuevas[1] == 0)
-                return "Ya tenías todas esas tarjetas: no se ha añadido nada nuevo. Copiados " + media + " archivos de audio e imagen.";
-            return "Añadidas " + nuevas[0] + " notas y " + nuevas[1] + " tarjetas nuevas (de " + notas + " notas del archivo), con " + media + " archivos de audio e imagen.";
+                return "Ya tenías todas esas tarjetas: no se ha añadido nada nuevo. Copiados " + media + " archivos de audio e imagen." + fotos;
+            return "Añadidas " + nuevas[0] + " notas y " + nuevas[1] + " tarjetas nuevas (de " + notas + " notas del archivo), con " + media + " archivos de audio e imagen." + fotos;
         }
         if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
         ajustesDeAnki(col);
@@ -132,7 +133,38 @@ public class Importa {
         } finally { t.close(); }
     }
 
-    /** Añade un mazo exportado a la coleccion que ya hay, sin pisar lo que existe. */
+    static int fotosActualizadas;
+
+    static final java.util.regex.Pattern IMG_MEMO = java.util.regex.Pattern.compile("<img[^>]*src=[\"']?(?:lumo|memo)_[^\"'>\\s]*[\"']?[^>]*>");
+
+    /** Notas que ya tienes y que en el archivo traen una foto de Memo (memo_…): se cambia solo la foto, sin tocar
+     *  el texto ni el progreso. Así un mazo con las fotos revisadas se importa con «Añadir» y actualiza las fotos. */
+    private static int actualizaFotos(SQLiteDatabase db) {
+        int n = 0;
+        java.util.List<Object[]> cambios = new java.util.ArrayList<>();
+        try (Cursor c = db.rawQuery("SELECT n.id, n.flds, i.flds FROM notes n JOIN imp.notes i ON i.id=n.id WHERE i.flds LIKE '%<img%memo_%' AND i.flds<>n.flds", null)) {
+            while (c.moveToNext()) {
+                java.util.regex.Matcher m = IMG_MEMO.matcher(c.getString(2));
+                StringBuilder nuevas = new StringBuilder();
+                while (m.find()) nuevas.append(m.group());
+                if (nuevas.length() == 0) continue;
+                String[] f = c.getString(1).split("\u001f", -1);
+                for (int k = 0; k < f.length; k++) f[k] = IMG_MEMO.matcher(f[k]).replaceAll("");
+                f[f.length - 1] = f[f.length - 1] + nuevas;
+                String flds = android.text.TextUtils.join("\u001f", f);
+                if (!flds.equals(c.getString(1))) cambios.add(new Object[]{c.getLong(0), flds});
+            }
+        }
+        long ahora = System.currentTimeMillis() / 1000;
+        for (Object[] x : cambios) {
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put("flds", (String) x[1]); v.put("mod", ahora); v.put("usn", -1);
+            n += db.update("notes", v, "id=" + x[0], null);
+        }
+        return n;
+    }
+
+    /** Añade un mazo exportado a la coleccion que ya hay, sin pisar lo que existe (salvo las fotos de Memo, ver actualizaFotos). */
     private static int[] mezcla(Col col, File base) throws Exception {
         SQLiteDatabase db = col.db;
         int n0 = cuenta(db, "SELECT count() FROM notes"), c0 = cuenta(db, "SELECT count() FROM cards");
@@ -157,6 +189,7 @@ public class Importa {
                     db.execSQL("INSERT OR IGNORE INTO " + t + " SELECT * FROM imp." + t);
                 }
             }
+            fotosActualizadas = actualizaFotos(db);
             db.execSQL("INSERT OR IGNORE INTO notes SELECT * FROM imp.notes");
             db.execSQL("INSERT OR IGNORE INTO cards SELECT * FROM imp.cards");
             db.execSQL("INSERT OR IGNORE INTO revlog SELECT * FROM imp.revlog");

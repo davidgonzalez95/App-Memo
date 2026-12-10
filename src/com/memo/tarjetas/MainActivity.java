@@ -56,7 +56,9 @@ public class MainActivity extends Activity {
         if (!col.aj.si("fotosRevisadas44", false)) {
             col.aj.pon("fotosRevisadas44", true);
             col.aj.pon("fotosRevisadas42", true);
-            new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaConDerechos(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
+            // 4.7: las fotos de los mazos de alemán (memo_<nid>.jpg) ya no se borran aquí: se sustituyen importando los
+            // mazos con las fotos revisadas una a una (Importa.actualizaFotos). Solo se quitan las automáticas antiguas.
+            new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaAutomaticas(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
         }
         // 4.5: las fotos de inglés C1/C2 se han revisado a mano una a una (solo PD/CC0). Una vez se quita la foto
         // automática de esas tarjetas; luego se ponen las elegidas, que van dentro del APK (sin esperar a internet).
@@ -2300,7 +2302,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.6", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.7", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
