@@ -1,0 +1,23 @@
+# Compila el APK en cada push a main y lo deja para descargar en la pestaña Actions (artefacto "Memo-<versión>").
+name: APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update && sudo apt-get install -y aapt zipalign apksigner dalvik-exchange android-sdk-platform-23
+      - name: Compilar
+        run: ./build.sh
+      - name: Versión
+        run: echo "V=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Memo-${{ env.V }}
+          path: out/Memo.apk
+          compression-level: 0
+          retention-days: 30
