@@ -698,3 +698,50 @@ HTTP 429 wiki Retry-After 34 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 33 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 33 https://commons.wikimedia.org/w/api.php
 HTTP 429 wiki Retry-After 32 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/1457be91-eded-4169-953c-7de74cf0472a/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/50f4cfb2-fb8e-4b7c-9885-19f7d1af74e9/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/2f980964-751c-4d4d-9106-6cf41b489472/thumb/
+770 hechas
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/7df2f4b7-1f57-4624-a20f-1551d5ded7c6/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/66ff679d-faaf-4f3f-9114-e766555f62b4/thumb/
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 37 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 36 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/4606ce5e-7cbf-4de2-a46a-96684e1284cb/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/1b13ca52-e774-4a9b-ba6a-133c9c951d02/thumb/
+780 hechas
+HTTP 424 img https://api.openverse.org/v1/images/9ad2a76d-ed7a-4ada-a163-b4e794c60e68/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/5f8a18ff-f1d9-44e3-bf36-45d215658cb9/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/1232f279-a6c8-4f7e-92fe-151fad3dcc8e/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/037957e1-972e-4a72-bb86-e9763ec76930/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/4684381c-d917-4ca1-8c23-7fcf531edd2d/thumb/
+HTTP 429 wiki Retry-After 35 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/b5a735a1-5217-4898-9231-1bfabbbd1e03/thumb/
+HTTP 429 wiki Retry-After 33 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 32 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 32 https://commons.wikimedia.org/w/api.php
+790 hechas
+HTTP 424 img https://api.openverse.org/v1/images/4a4b1893-9e7a-4e57-950a-64e2f028abf7/thumb/
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/a6a63038-c55c-4786-8529-f2aabe863211/thumb/
+HTTP 429 wiki Retry-After 35 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 35 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/d4e4a0f2-26a8-4c66-8f7b-98f8893c40ad/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/4d22c343-8c85-4b42-b421-89382c24443c/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/028f9fb2-6583-4e28-b6b9-dfbda62c4ecf/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/8217d017-cbee-4707-a88d-f4ef35564165/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/38bd91d0-55d7-4b81-b3d9-42b803acdd2d/thumb/
+800 hechas
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 img Retry-After 1 https://upload.wikimedia.org/wikipedia/commons/e/ee/Justa_Grata_Honoria.jpg?utm_source=commons.wikimedia.org&utm_campaig
+HTTP 429 img Retry-After 1 https://upload.wikimedia.org/wikipedia/commons/e/ee/Justa_Grata_Honoria.jpg?utm_source=commons.wikimedia.org&utm_campaig
+HTTP 429 wiki Retry-After 34 https://commons.wikimedia.org/w/api.php
+HTTP 429 img Retry-After 1 https://upload.wikimedia.org/wikipedia/commons/e/ee/Justa_Grata_Honoria.jpg?utm_source=commons.wikimedia.org&utm_campaig
+HTTP 429 wiki Retry-After 33 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 31 https://commons.wikimedia.org/w/api.php
