@@ -913,3 +913,48 @@ HTTP 424 img https://api.openverse.org/v1/images/544b0448-e7ba-4773-9135-e9ff6e7
 HTTP 424 img https://api.openverse.org/v1/images/d429dbe5-c7cb-49fe-a496-e9c104db12cf/thumb/
 HTTP 424 img https://api.openverse.org/v1/images/a20a9fc9-b3a4-4ff0-b461-62dfadd5f988/thumb/
 1000 hechas
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/5e546a7b-20b7-4d4f-b25d-60a6fe015bc8/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/3b0f3bd3-3925-49da-ab10-20e983787e45/thumb/
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/1e97985f-82cb-41a6-ae01-f7d9e8a9b011/thumb/
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 45 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+1010 hechas
+HTTP 429 wiki Retry-After 48 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 47 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/d29758f7-8933-46a3-8c0d-52f061e74aa5/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/0339b7b2-76f7-4563-bf8f-dea073422bea/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/85eb4f6b-be04-4bc2-89f3-3fd73016cb7e/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/bccc5cce-aad9-4927-98b7-89515825400b/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/b635c78b-1ce1-4260-89b1-216d2543162e/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/60cbfa44-77da-4fa9-8dfc-be1e396a78c7/thumb/
+HTTP 429 wiki Retry-After 44 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 424 img https://api.openverse.org/v1/images/7884b198-a86f-486f-b3b0-1465ec31f23e/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/9312921d-694e-4e47-ad7b-8ff1760dc26d/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/c487f98f-2b99-4f31-bd37-d9543c34d30e/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/a0c4623f-7a93-4fdb-aa21-93e36ec1b4e8/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/f6791d97-77ea-4c5f-bd10-f8424cab65fd/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/7eaeda4f-32cc-4119-8b3b-a8d32ba82d73/thumb/
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 42 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 37 https://commons.wikimedia.org/w/api.php
+1020 hechas
+HTTP 424 img https://api.openverse.org/v1/images/2bb23c3a-e0c7-4bf6-bd75-6f56551581f5/thumb/
+HTTP 424 img https://api.openverse.org/v1/images/ddfdfd88-36df-4ea5-98f3-e170572aaaf8/thumb/
+HTTP 429 wiki Retry-After 39 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 38 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 36 https://commons.wikimedia.org/w/api.php
+1030 hechas
+HTTP 424 img https://api.openverse.org/v1/images/06266b8f-1d0d-4851-b32d-f4d4d0179ec7/thumb/
+HTTP 429 wiki Retry-After 48 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 47 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 46 https://commons.wikimedia.org/w/api.php
+HTTP 429 wiki Retry-After 43 https://commons.wikimedia.org/w/api.php
