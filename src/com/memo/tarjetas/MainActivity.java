@@ -58,6 +58,22 @@ public class MainActivity extends Activity {
             col.aj.pon("fotosRevisadas42", true);
             new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaConDerechos(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
         }
+        // 4.5: las fotos de inglés C1/C2 se han revisado a mano una a una (solo PD/CC0). Se quita una vez la foto
+        // automática de esas tarjetas para que se ponga la elegida (o ninguna, si no había una libre que encajara).
+        if (!col.aj.si("fotosIngles45", false)) {
+            col.aj.pon("fotosIngles45", true);
+            new Thread(new Runnable() { @Override public void run() {
+                try {
+                    Imagenes.cargaElegidas(MainActivity.this);
+                    java.util.Set<Long> nids = new java.util.HashSet<>();
+                    for (Long nid : Ingles.FORMATO.keySet()) {
+                        String el = Imagenes.ELEGIDA.get(nid);
+                        if (el != null && (el.startsWith("f:") || el.startsWith("u:") || el.equals("-"))) nids.add(nid);
+                    }
+                    Imagenes.quitaAutomaticasDe(MainActivity.this, nids);
+                } catch (Exception e) { /* nada */ }
+            } }).start();
+        }
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
@@ -2280,7 +2296,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.4", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.5", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -27,6 +27,9 @@ public class Ingles {
     /** null si la nota no es de inglés. */
     /** Traducciones al español que faltaban en el mazo (res/raw/traducciones.txt): nota -> español. */
     static final java.util.Map<Long, String> TRAD = new java.util.HashMap<>();
+    /** Formato único de inglés C1/C2 (res/raw/ingles_c.txt): nota -> {nivel, definición, ejemplo, ejemplo}.
+     *  C1_GRAMMAR solo traía palabra, español y tipo; English Vocab traía los ejemplos pegados en un bloque. */
+    static final java.util.Map<Long, String[]> FORMATO = new java.util.HashMap<>();
     static boolean cargado;
 
     public static synchronized void carga(android.content.Context ctx) {
@@ -41,11 +44,28 @@ public class Ingles {
                 if (i > 0) try { TRAD.put(Long.parseLong(l.substring(0, i)), l.substring(i + 1)); } catch (NumberFormatException e) { /* nada */ }
             }
         } catch (Exception e) { /* sin traducciones */ }
+        int idf = ctx.getResources().getIdentifier("ingles_c", "raw", ctx.getPackageName());
+        if (idf == 0) return;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(ctx.getResources().openRawResource(idf), "UTF-8"))) {
+            String l;
+            while ((l = r.readLine()) != null) {
+                if (l.startsWith("#")) continue;
+                String[] t = l.split("\t", -1);
+                if (t.length >= 5) try { FORMATO.put(Long.parseLong(t[0]), new String[]{t[1], t[2], t[3], t[4]}); } catch (NumberFormatException e) { /* nada */ }
+            }
+        } catch (Exception e) { /* sin formato */ }
     }
 
     public static Ingles de(Col.Model m, String[] c, long nid) {
         Ingles e = de(m, c);
         if (e != null && e.espRaw.isEmpty() && TRAD.containsKey(nid)) { e.espRaw = TRAD.get(nid); e.espanol = e.espRaw; }
+        String[] fo = e == null ? null : FORMATO.get(nid);
+        if (fo != null) {
+            if (!fo[0].isEmpty()) e.nivel = fo[0];
+            if (!fo[1].isEmpty()) e.definicion = mayus1(fo[1]);
+            e.ejemplos.clear();
+            for (int i = 2; i < 4; i++) if (!fo[i].isEmpty()) e.ejemplos.add(fo[i]);
+        }
         return e;
     }
 
