@@ -1,6 +1,6 @@
 """Prueba cada voz de hoeren.py con Whisper: si no se entiende bien (WER > 15 %), la apunta en voces_mal.txt
 y hoeren.py no la usa. Uso: python3 prueba_voces.py <carpeta_voces>"""
-import os, re, sys, wave
+import os, re, sys
 import numpy as np
 VOCES = sys.argv[1]
 sys.argv = ["hoeren.py", VOCES, "/tmp/x"]
@@ -26,10 +26,10 @@ for k, v in voces.items():
     errs = 0; pal = 0
     for i, f in enumerate(FRASES):
         a = h.habla(v, f, 1.0)
-        w = "/tmp/prueba.wav"
-        with wave.open(w, "wb") as o:
-            o.setnchannels(1); o.setsampwidth(2); o.setframerate(h.SR); o.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
-        seg, _ = m.transcribe(w, language="de")
+        # A 16 kHz en memoria: así faster-whisper no usa av para leer el archivo.
+        a = np.asarray(a, dtype=np.float32)
+        x = np.interp(np.arange(0, len(a), h.SR / 16000.0), np.arange(len(a)), a).astype(np.float32)
+        seg, _ = m.transcribe(x, language="de")
         oido = " ".join(s.text for s in seg)
         e = wer(norm(f), norm(oido)); errs += e * len(norm(f)); pal += len(norm(f))
         if e > 0: print("  ", k, "|", f, "->", oido.strip(), flush=True)

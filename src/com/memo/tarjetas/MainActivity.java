@@ -48,6 +48,12 @@ public class MainActivity extends Activity {
         UI.barras(this);
         UI.cargaSonidos(this);
         col = Col.get(this);
+        // 4.2: las fotos automáticas se buscaban con el primer resultado de Commons y muchas no tenían que ver con la
+        // palabra. Se quitan una vez (no las elegidas a mano ni las del mazo) y se vuelven a buscar con el método nuevo.
+        if (!col.aj.si("fotosRevisadas42", false)) {
+            col.aj.pon("fotosRevisadas42", true);
+            new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaAutomaticas(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
+        }
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
@@ -2168,6 +2174,7 @@ public class MainActivity extends Activity {
                 h.muestra();
             }
         });
+        interruptor(t, "Separar tarjetas hermanas", "ES→DE y DE→ES de una palabra no salen el mismo día, como en Anki", "enterrarHermanas", aj.si("enterrarHermanas", true));
         } else if (sec == 1) {
         texto(t, "Pasos de aprendizaje", "En minutos: 60 720 = 1 h y 12 h", "pasos", aj.pasosTexto());
         texto(t, "Pasos al fallar", "En minutos", "pasosRe", col.aj.pasosReaprender().length == 0 ? "10" : unir(aj.pasosReaprender()));
@@ -2269,7 +2276,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.2", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.4", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -403,7 +403,35 @@ public class Col {
         String ids = enLista(idsSubarbol(d));
         long ahora = System.currentTimeMillis() / 1000;
         int hoy = hoyCol();
-        String sel = "SELECT id,nid,did,ord,type,queue,due,ivl,factor,reps,lapses,left,flags,odid,mod FROM cards WHERE did IN " + ids + " AND id<>" + saltar;
+        String base = "SELECT id,nid,did,ord,type,queue,due,ivl,factor,reps,lapses,left,flags,odid,mod FROM cards WHERE did IN " + ids;
+        // Nunca dos tarjetas de la misma nota seguidas (ES→DE y DE→ES de «Erfolg»): primero se busca sin las
+        // hermanas de las últimas notas vistas; solo si no queda otra cosa, se aceptan.
+        if (!recientes.isEmpty()) {
+            Card k = siguiente0(d, base + " AND nid NOT IN " + enLista(new ArrayList<>(recientes)), saltar, ahora, hoy);
+            if (k != null) return k;
+        }
+        return siguiente0(d, base, saltar, ahora, hoy);
+    }
+
+    /** Notas de las últimas tarjetas respondidas (la más reciente al final). */
+    final java.util.LinkedList<Long> recientes = new java.util.LinkedList<>();
+    static final int RECIENTES = 6;
+
+    void vista(long nid) {
+        recientes.remove(Long.valueOf(nid));
+        recientes.addLast(nid);
+        while (recientes.size() > RECIENTES) recientes.removeFirst();
+    }
+
+    /** Orden aleatorio dentro del mismo día de vencimiento (como «Fecha y luego aleatorio» de Anki): una semilla
+     *  por día, así el orden no cambia al salir y volver a entrar, pero cada día es distinto. */
+    String azar() {
+        long s = (inicioDia() / 86400000L) * 7919L % 99989L + 1;
+        return "((id % 99991) * " + s + ") % 99991";
+    }
+
+    private Card siguiente0(Deck d, String base, long saltar, long ahora, int hoy) {
+        String sel = base + " AND id<>" + saltar;
         // 1. Aprendiendo con la hora cumplida.
         Card k = una(sel + " AND queue=1 AND due<=" + ahora + " ORDER BY due LIMIT 1");
         if (k != null) return k;
@@ -411,10 +439,10 @@ public class Col {
         int orden = aj.entero("ordenCola", 1);
         if (orden != 0) {
             // Rojas también las de aprendizaje de más de un día (queue 3).
-            k = una(sel + " AND queue=3 AND due<=" + hoy + " ORDER BY due LIMIT 1");
+            k = una(sel + " AND queue=3 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
             String nuevas = sel + " AND queue=0 ORDER BY due, ord LIMIT 1";
-            String repaso = sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due, ord LIMIT 1";
+            String repaso = sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1";
             String[] cola = orden == 1 ? new String[]{nuevas, repaso} : new String[]{repaso, nuevas};
             boolean[] hay = orden == 1 ? new boolean[]{d.n > 0, d.r > 0} : new boolean[]{d.r > 0, d.n > 0};
             for (int i = 0; i < 2; i++) {
@@ -426,7 +454,7 @@ public class Col {
         // 2. Alternar repasos y nuevas segun lo que quede.
         boolean tocaNueva = d.n > 0 && (d.r == 0 || (d.n * 3 >= d.r && System.currentTimeMillis() % 3 == 0));
         if (!tocaNueva && d.r > 0) {
-            k = una(sel + " AND ((queue=2 AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + ")) ORDER BY due, ord LIMIT 1");
+            k = una(sel + " AND ((queue=2 AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + ")) ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         if (d.n > 0) {
@@ -434,14 +462,14 @@ public class Col {
             if (k != null) return k;
         }
         if (d.r > 0) {
-            k = una(sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due LIMIT 1");
+            k = una(sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         }
         // 3. Aprendiendo que vence en menos de 20 minutos: mejor que acabar.
         k = una(sel + " AND queue=1 AND due<=" + (ahora + 20 * 60) + " ORDER BY due LIMIT 1");
         if (k != null) return k;
-        if (saltar != 0) return una(sel.replace(" AND id<>" + saltar, "") + " AND queue=1 AND due<=" + (ahora + 20 * 60) + " ORDER BY due LIMIT 1");
+        if (saltar != 0) return una(base + " AND queue=1 AND due<=" + (ahora + 20 * 60) + " ORDER BY due LIMIT 1");
         return null;
     }
 
@@ -453,7 +481,7 @@ public class Col {
         int hoy = hoyCol();
         String[] qs = {
             "SELECT nid FROM cards WHERE did IN " + ids + " AND queue=1 AND due<=" + (ahora + 3600) + " ORDER BY due LIMIT " + n,
-            "SELECT nid FROM cards WHERE did IN " + ids + " AND queue IN (2,3) AND due<=" + hoy + " ORDER BY due, ord LIMIT " + n,
+            "SELECT nid FROM cards WHERE did IN " + ids + " AND queue IN (2,3) AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT " + n,
             "SELECT nid FROM cards WHERE did IN " + ids + " AND queue=0 ORDER BY due, ord LIMIT " + n };
         for (String q : qs) {
             Cursor c = db.rawQuery(q, null);
@@ -717,12 +745,28 @@ public class Col {
             r.put("time", Math.min(60000, msPensando));
             r.put("type", tipoLog);
             db.insert("revlog", null, r);
+            // Como Anki: las hermanas (la otra dirección de la misma nota) que tocaban hoy se entierran hasta mañana,
+            // para no preguntar «éxito» y justo después «Erfolg». Se guardan para poder deshacer.
+            if (aj.si("enterrarHermanas", true)) {
+                int hoy = hoyCol();
+                List<long[]> her = new ArrayList<>();
+                Cursor h = db.rawQuery("SELECT id, queue FROM cards WHERE nid=" + k.nid + " AND id<>" + k.id
+                        + " AND (queue=0 OR (queue IN (2,3) AND due<=" + hoy + "))", null);
+                while (h.moveToNext()) her.add(new long[]{h.getLong(0), h.getInt(1)});
+                h.close();
+                for (long[] x : her) db.execSQL("UPDATE cards SET queue=-2, usn=-1 WHERE id=" + x[0]);
+                if (!her.isEmpty()) ENTERRADAS.put(rid, her);
+            }
+            vista(k.nid);
             db.setTransactionSuccessful();
             return rid;
         } finally {
             db.endTransaction();
         }
     }
+
+    /** Hermanas enterradas al responder, por id del revlog: {id, cola que tenían}. */
+    static final Map<Long, List<long[]>> ENTERRADAS = new HashMap<>();
 
     public synchronized void deshace(Card antes, long rid) {
         db.beginTransaction();
@@ -733,6 +777,9 @@ public class Col {
             v.put("reps", antes.reps); v.put("lapses", antes.lapses); v.put("mod", antes.mod);
             db.update("cards", v, "id=" + antes.id, null);
             db.execSQL("DELETE FROM revlog WHERE id=" + rid);
+            List<long[]> her = ENTERRADAS.remove(rid);
+            if (her != null) for (long[] x : her) db.execSQL("UPDATE cards SET queue=" + x[1] + " WHERE id=" + x[0] + " AND queue=-2");
+            recientes.remove(Long.valueOf(antes.nid));
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
