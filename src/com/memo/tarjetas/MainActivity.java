@@ -58,12 +58,15 @@ public class MainActivity extends Activity {
             col.aj.pon("fotosRevisadas42", true);
             new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaConDerechos(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
         }
-        // 4.5: las fotos de inglés C1/C2 se han revisado a mano una a una (solo PD/CC0). Se quita una vez la foto
-        // automática de esas tarjetas para que se ponga la elegida (o ninguna, si no había una libre que encajara).
-        if (!col.aj.si("fotosIngles45", false)) {
-            col.aj.pon("fotosIngles45", true);
-            new Thread(new Runnable() { @Override public void run() {
-                try {
+        // 4.5: las fotos de inglés C1/C2 se han revisado a mano una a una (solo PD/CC0). Una vez se quita la foto
+        // automática de esas tarjetas; luego se ponen las elegidas, que van dentro del APK (sin esperar a internet).
+        // Esto último se repasa en cada arranque (solo copia las que faltan), por si el mazo se importa después.
+        final boolean limpiar = !col.aj.si("fotosIngles45", false);
+        if (limpiar) col.aj.pon("fotosIngles45", true);
+        new Thread(new Runnable() { @Override public void run() {
+            try {
+                Ingles.carga(MainActivity.this);
+                if (limpiar) {
                     Imagenes.cargaElegidas(MainActivity.this);
                     java.util.Set<Long> nids = new java.util.HashSet<>();
                     for (Long nid : Ingles.FORMATO.keySet()) {
@@ -71,9 +74,10 @@ public class MainActivity extends Activity {
                         if (el != null && (el.startsWith("f:") || el.startsWith("u:") || el.equals("-"))) nids.add(nid);
                     }
                     Imagenes.quitaAutomaticasDe(MainActivity.this, nids);
-                } catch (Exception e) { /* nada */ }
-            } }).start();
-        }
+                }
+                Imagenes.ponDelApk(MainActivity.this, new java.util.ArrayList<>(Ingles.FORMATO.keySet()));
+            } catch (Exception e) { /* nada */ }
+        } }).start();
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
@@ -2296,7 +2300,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.5", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.6", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -702,6 +702,7 @@ public class Imagenes {
         String[] pal = elegida != null ? new String[]{""} : palabras(col, col.modeloDe(nid), campos, nid);
         if (pal == null) return false;
         try {
+            if (elegida != null && (elegida.startsWith("f:") || elegida.startsWith("u:")) && deApk(a, col, nid)) return true;
             if (elegida != null) {
                 // "Artículo|Otro artículo|c:búsqueda en Commons": se prueba en orden hasta que uno tenga foto.
                 for (String op : elegida.split("\\|")) {
@@ -894,6 +895,40 @@ public class Imagenes {
                 new File(Col.carpetaMedia(a), "memo_" + nid + "_w.png").delete();
             }
             intentadas.remove(nid);
+        }
+        return n;
+    }
+
+    /** Foto revisada que va dentro del APK (assets/fotos_en/<nid>.jpg): se copia a la colección sin internet. */
+    static boolean deApk(android.content.Context a, Col col, long nid) {
+        byte[] b;
+        try (java.io.InputStream in = a.getAssets().open("fotos_en/" + nid + ".jpg")) {
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384]; int r;
+            while ((r = in.read(buf)) > 0) o.write(buf, 0, r);
+            b = o.toByteArray();
+        } catch (Exception e) { return false; }
+        if (col.modeloDe(nid) == 0) return false;
+        String nombre = "memo_" + nid + "_w.jpg";
+        synchronized (col) {
+            String[] campos = col.campos(nid);
+            for (String f : campos) if (f.contains("<img")) return false;
+            try (FileOutputStream o = new FileOutputStream(new File(Col.carpetaMedia(a), nombre))) { o.write(b); }
+            catch (Exception e) { return false; }
+            int ult = campos.length - 1;
+            campos[ult] = campos[ult] + "<img src=\"" + nombre + "\">";
+            col.guardaCampos(nid, campos);
+        }
+        return true;
+    }
+
+    /** Pone de golpe todas las fotos que van en el APK a las tarjetas que aún no tienen (y no se quitaron a mano). */
+    public static int ponDelApk(android.content.Context a, java.util.Collection<Long> nids) {
+        Col col = Col.get(a);
+        int n = 0;
+        for (long nid : nids) {
+            if (col.aj.si("sinImg_" + nid, false)) continue;
+            if (deApk(a, col, nid)) n++;
         }
         return n;
     }
