@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/home/runner/work/App-Memo/App-Memo/herramientas/fotos_en/candidatas.py", line 261, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/App-Memo/App-Memo/herramientas/fotos_en/candidatas.py", line 206, in main
-    filas = [l.rstrip("\n").split("\t") for l in open(TSV, encoding="utf-8") if l.strip()]
-                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'palabras.tsv'
-terminó con error o por tiempo
