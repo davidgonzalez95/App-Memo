@@ -1,16 +1,13 @@
-pendientes 538
-miniaturas 377 de 411
-MAL 1708514400634 f BachFugueBar.png (200, 'image/png') cannot identify image file <_io.BytesIO object at 0x75c8b0327560>
-MAL 1708514401608 f Rare White Tiger (233657705).jpeg None 'NoneType' object has no attribute 'content'
-MAL 1708514401617 f Barrère Pierre 1690-1755 Ornithologiae.png None 'NoneType' object has no attribute 'content'
-MAL 1708514401731 f Beverly Hotel original 20th and 21st floor plan.png None 'NoneType' object has no attribute 'content'
-MAL 1708514401896 f Consulting a lady doctor.PNG None 'NoneType' object has no attribute 'content'
-MAL 1708514402121 f Сеятели.jpg None 'NoneType' object has no attribute 'content'
-MAL 1708514402512 f Faraday disc machine.png None 'NoneType' object has no attribute 'content'
-MAL 1708514402522 f Bluray-japanese-subtitle-sample.png None 'NoneType' object has no attribute 'content'
-MAL 1708514469568 f Горизонт ладоррез.png None 'NoneType' object has no attribute 'content'
-MAL 1708514469836 f Stopwatch in a Physical Fitness Test.jpg None 'NoneType' object has no attribute 'content'
-MAL 1708514470104 f Voting location in Alabama during 2017 election.jpg None 'NoneType' object has no attribute 'content'
-MAL 1709814737557 f George Alvin Massenburg.png None 'NoneType' object has no attribute 'content'
-se acaba el tiempo; el resto en otra pasada
-bien 22 mal 12 total en assets 719
+pendientes 516
+miniaturas 356 de 389
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+  429 https://upload.wikimedia.org/wikipedia/commons/1/1e/Mi%C3%A8ge_dictionnary_of_ba
+MAL 1712756558964 f Miège dictionnary of barbarous french 1679.png None 'NoneType' object has no attribute 'content'
+  429 https://upload.wikimedia.org/wikipedia/commons/f/f9/Tsunami_evacuation_sign_in_O
+  429 https://upload.wikimedia.org/wikipedia/commons/f/f9/Tsunami_evacuation_sign_in_O
+  429 https://upload.wikimedia.org/wikipedia/commons/f/f9/Tsunami_evacuation_sign_in_O
+bien 515 mal 1 total en assets 1234
