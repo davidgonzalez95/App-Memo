@@ -17,19 +17,19 @@ def get(url, **kw):
         try:
             r = S.get(url, timeout=60, **kw)
             if r.status_code in (429, 503):
-                time.sleep(min(60, int(r.headers.get('Retry-After', 0) or 0) or 10 * (intento + 1))); continue
+                print('  429', url[:80], flush=True); time.sleep(min(60, int(r.headers.get('Retry-After', 0) or 0) or 10 * (intento + 1))); continue
             r.raise_for_status(); return r
         except Exception as e:
             print('  reintento', url[:90], e, flush=True); time.sleep(5 * (intento + 1))
     return None
 
-# Commons: miniatura de 640 px pedida a la API, de 40 en 40 ficheros.
+# Commons: miniatura de 500 px (tamaño estándar; los otros dan 429) pedida a la API, de 40 en 40 ficheros.
 thumb = {}
 fs = [t for t in tareas if t[1] == 'f']
 for i in range(0, len(fs), 40):
     grupo = fs[i:i + 40]
     r = get('https://commons.wikimedia.org/w/api.php', params={'action': 'query', 'format': 'json', 'prop': 'imageinfo',
-            'iiprop': 'url', 'iiurlwidth': 640, 'titles': '|'.join('File:' + t[2] for t in grupo)})
+            'iiprop': 'url', 'iiurlwidth': 500, 'titles': '|'.join('File:' + t[2] for t in grupo)})
     if r is None: continue
     q = r.json().get('query', {}); norm = {x['to']: x['from'] for x in q.get('normalized', [])}
     for p in q.get('pages', {}).values():
@@ -38,6 +38,7 @@ for i in range(0, len(fs), 40):
     time.sleep(1)
 print('miniaturas', len(thumb), 'de', len(fs), flush=True)
 ok = mal = 0
+tareas.sort(key=lambda t: t[1] != 'u')   # primero Openverse, que no limita
 for n, tipo, v in tareas:
     if time.time() > FIN: print('se acaba el tiempo; el resto en otra pasada'); break
     url = thumb.get(v) if tipo == 'f' else v
