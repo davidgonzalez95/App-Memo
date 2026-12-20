@@ -1,0 +1,19 @@
+# Explotas un array con explode y faltan pedidos. ¿Cuáles y por qué?
+> 0 1 3
++ **explode** quita las filas con el array vacío o NULL. **explode_outer** las conserva con NULL.
+
+# ¿Qué añade posexplode?
+> 3
++ Una columna con la posición del elemento dentro del array (0, 1, 2…).
+
+# Después de explotar, ¿cómo sacas los campos del struct?
+> 4 5
+
+# ¿Cómo se explota un array en SQL?
+> 6 7
+
+# Haces count() después de explode. ¿Qué estás contando?
+> 8
+
+# «Tras aplanar, faltan los pedidos sin artículos». ¿Qué cambias?
+> a9:0

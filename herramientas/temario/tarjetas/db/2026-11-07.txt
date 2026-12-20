@@ -1,0 +1,17 @@
+# Tienes un JSON guardado como texto. ¿Qué tres formas hay de leerlo?
+> 0 1 4 6
+
+# ¿Cómo lees un campo del JSON con el operador : y qué devuelve?
+> 2 3
+
+# ¿Qué necesita from_json y qué te da?
+> 4 5
+
+# ¿Qué es VARIANT y por qué es más rápido que leer el texto?
+> 6 7
+
+# Con Auto Loader, ¿adónde van los datos que no encajan en el esquema?
+> 8
+
+# ¿Cómo conviertes un struct en texto JSON?
+> 9

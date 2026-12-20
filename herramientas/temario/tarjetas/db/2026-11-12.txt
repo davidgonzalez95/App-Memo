@@ -1,0 +1,20 @@
+# Escribe silver como tabla Delta en PySpark
+> 0 1
+
+# Lo mismo en SQL
+> 2 3
+
+# ¿Qué hace cada mode() si la tabla ya existe?
+> 4
+
+# Un job diario relee todo bronze y escribe con append. ¿Qué pasa?
+> 6
+
+# overwrite frente a borrar y crear la tabla: ¿qué cambia?
+> 7
+
+# withColumnRenamed con un nombre que no existe: ¿error?
+> 8
+
+# «El job falla el segundo día con table already exists»
+> a9:0

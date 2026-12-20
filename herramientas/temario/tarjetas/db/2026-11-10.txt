@@ -1,0 +1,21 @@
+# ¿Qué es bronze y qué es silver?
+> 0
++ Bronze: lo que llega de la fuente, sin tocar, casi todo texto. Silver: lo mismo limpio y con su tipo.
+
+# Limpia esta tabla de bronze: tipos, fecha y espacios
+> 1 2
+
+# ¿CAST o try_cast? ¿Qué pasa con "N/A"?
+> 4
+
+# Tu fecha viene como 03/11/2026. ¿Qué le pasa a to_date?
+> 5
+
+# ¿Por qué trim antes de un join?
+> 6
+
+# Te has equivocado limpiando silver. ¿De dónde lo regeneras?
+> 7
+
+# «La carga a silver se cae por un valor mal formado y debe seguir con NULL»
+> a8:0

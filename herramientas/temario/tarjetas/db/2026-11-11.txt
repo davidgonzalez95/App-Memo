@@ -1,0 +1,20 @@
+# ¿Qué tres salidas hay con nulos y valores imposibles?
+> 0
+
+# Limpia esta tabla: fuera la fila sin id, país por defecto e importes negativos
+> 1 2 3
+
+# ¿Por qué dropna() a secas es peligroso?
+> 4 6
+
+# ¿Qué hace coalesce(a, b, c)?
+> 8
+
+# when(...) sin otherwise, ¿qué deja?
+> 9
+
+# ¿Cómo buscas nulos? ¿Sirve == None?
+> 10
+
+# WHERE pais != 'ES': ¿qué pasa con las filas con pais NULL?
+> a11:0
