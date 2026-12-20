@@ -5,7 +5,10 @@ Uso: AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=westeurope python3 hoeren_azure.py
   el locutor (N1) es siempre una voz de estudio alemana. Así salen decenas de voces distintas en todo el examen.
 - --max-car: tope de caracteres por ejecución (el plan gratuito F0 da 500.000 al mes). Se cuenta el SSML entero.
 - --hechos: lista de "id huella" ya grabados con Azure; lo que ya está y no ha cambiado no se vuelve a pedir.
-Sale un <salida>/hoeren_<id>.ogg por audio (Opus 16 kbps mono voip, como los de Piper).
+Sale un <salida>/hoeren_<id>.ogg por audio (Opus 12 kbps mono voip).
+- --muestras: solo graba una frase con cada voz en <salida>/muestra_<voz>.ogg, para escucharlas antes de regrabar.
+- Reparto: cada hablante toma la voz de su sexo menos usada hasta ese momento (empates al azar), así todas salen
+  más o menos el mismo número de veces y no se repite ninguna dentro de un audio.
 """
 import hashlib, json, os, random, subprocess, sys, time, urllib.request, urllib.error
 from xml.sax.saxutils import escape
@@ -66,6 +69,20 @@ def main():
         for l in open(HECHOS):
             if l.strip(): a, h = l.split(); hechos[a] = h
     os.makedirs(SALIDA, exist_ok=True); gastado = 0; n = 0
+    if "--muestras" in _args:
+        frase = "Guten Tag! Ich heiße %s. Der Zug nach München hat heute zwanzig Minuten Verspätung, deshalb komme ich etwas später."
+        for v in F + M:
+            nombre = v.split("-")[2].replace("Neural", "")
+            x = '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-DE"><voice name="%s">%s</voice></speak>' % (v, frase % nombre)
+            wav = os.path.join(SALIDA, "muestra_%s.wav" % v)
+            if pide(x, wav):
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-ar", "16000", "-c:a", "libopus",
+                                "-b:a", "12k", "-application", "voip", wav[:-4] + ".ogg"], check=True)
+                os.remove(wav); gastado += len(x)
+        print("muestras:", len(F + M), "voces, caracteres", gastado, flush=True)
+        return
+    # uso por grupo (A1/A2 y B1+), para que en cada grupo todas sus voces salgan lo mismo
+    usos = {g: {v: 0 for v in F + M} for g in ("A", "B")}
     for a, nivel in audios(d):
         aid = a["id"]; rnd = random.Random(aid)
         quien = []
@@ -74,13 +91,17 @@ def main():
         fs, ms = F[:], M[:]; rnd.shuffle(fs); rnd.shuffle(ms)
         if nivel in ("A1", "A2"):  # en A1/A2 solo voces de Alemania, que se entienden mejor
             fs = [v for v in fs if v.startswith("de-DE")] or fs; ms = [v for v in ms if v.startswith("de-DE")] or ms
+        uso = usos["A" if nivel in ("A1", "A2") else "B"]
         asig = {}
         for s in quien:
-            if s.startswith("N"): asig[s] = rnd.choice([v for v in ESTUDIO if v in (fs + ms)] or ESTUDIO)
+            if s.startswith("N"):  # el locutor, siempre una voz de estudio alemana
+                pool = [v for v in ESTUDIO if v in (fs + ms)] or ESTUDIO
+                asig[s] = min(pool, key=lambda v: (uso[v], pool.index(v)))
         for s in quien:
             if s in asig: continue
-            pool = fs if s.startswith("F") else ms
-            asig[s] = next((v for v in pool if v not in asig.values()), pool[0])
+            pool = [v for v in (fs if s.startswith("F") else ms) if v not in asig.values()] or (fs if s.startswith("F") else ms)
+            asig[s] = min(pool, key=lambda v: (uso[v], pool.index(v)))
+        for v in asig.values(): uso[v] += 1
         rate = "-12%" if nivel == "A1" else "-6%" if nivel == "A2" else "0%"
         x = ssml(a["lineas"], asig, rate, 900 if len(quien) > 1 else 600)
         huella = hashlib.md5(x.encode()).hexdigest()[:12]
@@ -92,7 +113,7 @@ def main():
         if not pide(x, wav): print("FALLO", aid, flush=True); continue
         gastado += len(x); n += 1
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "adelay=400,apad=pad_dur=0.6", "-ac", "1", "-ar", "16000",
-                        "-c:a", "libopus", "-b:a", "16k", "-application", "voip", os.path.join(SALIDA, nombre + ".ogg")], check=True)
+                        "-c:a", "libopus", "-b:a", "12k", "-application", "voip", os.path.join(SALIDA, nombre + ".ogg")], check=True)
         os.remove(wav)
         hechos[aid] = huella
         with open(HECHOS, "w") as f:
