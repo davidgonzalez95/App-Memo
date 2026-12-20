@@ -1,21 +1,11 @@
-# ¿Qué es bronze y qué es silver?
-> 0
-+ Bronze: lo que llega de la fuente, sin tocar, casi todo texto. Silver: lo mismo limpio y con su tipo.
+# Bronze y silver
++ **Bronze**: tal cual llega, casi todo texto, no se toca ni se borra.
++ **Silver**: lo mismo limpio y con tipos. Si hay un error, se regenera desde bronze.
 
-# Limpia esta tabla de bronze: tipos, fecha y espacios
-> 1 2
+# CAST y try_cast
++ **CAST**("N/A" AS INT) falla con ANSI (lo normal en Databricks SQL).
++ **try_cast** devuelve **NULL** y la carga sigue.
 
-# ¿CAST o try_cast? ¿Qué pasa con "N/A"?
-> 4
-
-# Tu fecha viene como 03/11/2026. ¿Qué le pasa a to_date?
-> 5
-
-# ¿Por qué trim antes de un join?
-> 6
-
-# Te has equivocado limpiando silver. ¿De dónde lo regeneras?
-> 7
-
-# «La carga a silver se cae por un valor mal formado y debe seguir con NULL»
-> a8:0
+# to_date con patrón
++ Sin patrón espera **yyyy-MM-dd**.
++ 03/11/2026 → to_date(fecha, '**dd/MM/yyyy**') · MM = mes, mm = minutos.

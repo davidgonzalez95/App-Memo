@@ -1,17 +1,10 @@
-# Tienes un JSON guardado como texto. ¿Qué tres formas hay de leerlo?
-> 0 1 4 6
+# JSON guardado como texto
++ **raw:campo** (SQL) → lee sin esquema, devuelve **string** (::double para número).
++ **from_json**(col, esquema) → struct de verdad.
++ **VARIANT** con parse_json → se parsea una vez, consultas más rápidas.
 
-# ¿Cómo lees un campo del JSON con el operador : y qué devuelve?
-> 2 3
+# _rescued_data
++ Con Auto Loader, lo que **no encaja en el esquema** no se pierde: va a esta columna en JSON.
 
-# ¿Qué necesita from_json y qué te da?
-> 4 5
-
-# ¿Qué es VARIANT y por qué es más rápido que leer el texto?
-> 6 7
-
-# Con Auto Loader, ¿adónde van los datos que no encajan en el esquema?
-> 8
-
-# ¿Cómo conviertes un struct en texto JSON?
-> 9
+# to_json
++ Al revés que from_json: **struct → texto JSON**.

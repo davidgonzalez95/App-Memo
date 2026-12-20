@@ -1,20 +1,11 @@
-# ¿Qué tres salidas hay con nulos y valores imposibles?
-> 0
+# dropna y fillna
++ **dropna(subset=["id"])**: quita solo si falta la clave. dropna() a secas borra si falta cualquiera.
++ **fillna**: rellena según el tipo (fillna(0) solo toca numéricas).
 
-# Limpia esta tabla: fuera la fila sin id, país por defecto e importes negativos
-> 1 2 3
+# coalesce y when/otherwise
++ **coalesce(a, b, c)** = primer valor no nulo.
++ **when(...).otherwise(...)** = CASE WHEN. Sin otherwise → NULL.
 
-# ¿Por qué dropna() a secas es peligroso?
-> 4 6
-
-# ¿Qué hace coalesce(a, b, c)?
-> 8
-
-# when(...) sin otherwise, ¿qué deja?
-> 9
-
-# ¿Cómo buscas nulos? ¿Sirve == None?
-> 10
-
-# WHERE pais != 'ES': ¿qué pasa con las filas con pais NULL?
-> a11:0
+# NULL en un filtro
++ WHERE pais **!=** 'ES' también pierde los NULL.
++ Para conservarlos: OR pais **IS NULL**. Nunca == None.

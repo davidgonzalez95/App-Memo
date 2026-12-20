@@ -1,19 +1,11 @@
-# Explotas un array con explode y faltan pedidos. ¿Cuáles y por qué?
-> 0 1 3
-+ **explode** quita las filas con el array vacío o NULL. **explode_outer** las conserva con NULL.
-
-# ¿Qué añade posexplode?
+# explode y explode_outer
 > 3
-+ Una columna con la posición del elemento dentro del array (0, 1, 2…).
++ **explode** pierde arrays vacíos y NULL · **explode_outer** los conserva con NULL.
 
-# Después de explotar, ¿cómo sacas los campos del struct?
-> 4 5
+# Abrir el struct tras explotar
++ PySpark: .select("id", "**it.sku**", "**it.uds**")
++ SQL: **LATERAL VIEW OUTER** explode(p.items) t AS it
++ **inline**(items) = explode + abrir el struct en un paso.
 
-# ¿Cómo se explota un array en SQL?
-> 6 7
-
-# Haces count() después de explode. ¿Qué estás contando?
-> 8
-
-# «Tras aplanar, faltan los pedidos sin artículos». ¿Qué cambias?
-> a9:0
+# count() después de explode
++ Ya no cuenta pedidos: cuenta **líneas** (explotar multiplica filas).
