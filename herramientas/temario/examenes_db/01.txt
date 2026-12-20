@@ -52,7 +52,7 @@
 - CREATE OR REPLACE TABLE ... AS SELECT
 - MERGE INTO without a condition
 ! COPY INTO es idempotente: recuerda qué ficheros ha cargado y no los repite.
-@ s2
+@ 2026-11-08
 
 ? A bronze column raw stores a JSON string such as {"customer": {"city": "Zürich"}, "total": 42.5}. Which SQL expression returns the city without defining a schema?
 = raw:customer.city
@@ -92,7 +92,7 @@
 - Delta Sharing
 - COPY INTO
 ! Lakeflow Connect trae conectores gestionados para fuentes SaaS y bases de datos.
-@ s2
+@ 2026-11-08
 
 ? A bronze column amount is STRING and contains values like '12.50' and 'N/A'. The silver load must not fail and must store invalid values as NULL. Which expression should be used with ANSI mode enabled?
 = try_cast(amount AS DECIMAL(10,2))
@@ -236,7 +236,7 @@
 - Retries with a longer interval
 - A continuous trigger
 ! El umbral de duración avisa sin cortar el run; el timeout lo cancelaría.
-@ s4
+@ 2026-12-25
 
 ? A notebook in a Git folder shows that the remote main branch has new commits from a teammate. What should the engineer do to get them into their working copy?
 = Pull
@@ -252,7 +252,7 @@
 - Clone the jobs manually from the UI
 - A Git folder per workspace with copies of the job JSON
 ! Los bundles describen recursos en databricks.yml y cada target (dev, staging, prod) sobreescribe lo que cambia.
-@ s5
+@ 2026-12-22
 
 ? In a CI pipeline, a bundle variable warehouse_id must be set without editing databricks.yml. How can it be provided?
 = An environment variable named BUNDLE_VAR_warehouse_id
@@ -260,7 +260,7 @@
 - A Spark configuration spark.bundle.warehouse_id
 - A Git tag named warehouse_id
 ! Las variables del bundle se pueden pasar con --var o con variables de entorno BUNDLE_VAR_<nombre>.
-@ s5
+@ 2026-12-22
 
 ? Which command checks a bundle's configuration for errors before deploying it?
 = databricks bundle validate
@@ -268,7 +268,7 @@
 - databricks jobs check
 - databricks workspace verify
 ! bundle validate revisa la configuración; deploy la despliega; run lanza un recurso.
-@ s5
+@ 2026-12-24
 
 ? The team wants changes to production notebooks to be reviewed before they are merged into main. Where does that review happen?
 = In a pull request in the Git provider
@@ -284,7 +284,7 @@
 - The broadcast threshold is too high
 - The driver is out of memory
 ! Una tarea mucho más lenta y con muchos más datos indica sesgo: una clave concentra las filas.
-@ s6
+@ 2026-12-29
 
 ? A join on customer_id is skewed because one customer has 30 % of the rows. Besides AQE skew join handling, which technique spreads that key across more tasks?
 = Salting the key with a random suffix and adjusting the other side to match
@@ -292,7 +292,7 @@
 - Reducing spark.sql.shuffle.partitions
 - Caching the skewed table
 ! El salting reparte la clave grande en varias subclaves.
-@ s6
+@ 2026-12-29
 
 ? The Spark UI shows a large "Spill (Disk)" value for a stage with wide aggregations. What does this indicate?
 = Partitions did not fit in executor memory and data was written to disk
@@ -300,7 +300,7 @@
 - The driver collected too many rows
 - Delta files were compacted during the stage
 ! Spill = no cabía en memoria y se escribió a disco: más particiones o más memoria por tarea.
-@ s6
+@ 2026-12-30
 
 ? A large Delta table is filtered by different columns over time, and the team wants Databricks to manage data layout without choosing partition columns up front. What should they use?
 = Liquid clustering with CLUSTER BY
@@ -308,7 +308,7 @@
 - ZORDER BY on every column
 - Bucketing with 1024 buckets
 ! Liquid clustering sustituye a particionar y Z-ORDER, y las claves se pueden cambiar después.
-@ s6
+@ 2026-12-31
 
 ? Members of group analysts must read every table in main.sales, including tables created later, and nothing else in the catalog. Which grants are the minimum required?
 = GRANT USE CATALOG ON CATALOG main; GRANT USE SCHEMA, SELECT ON SCHEMA main.sales (both TO analysts)
@@ -316,7 +316,7 @@
 - GRANT ALL PRIVILEGES ON SCHEMA main.sales TO analysts
 - GRANT SELECT ON TABLE main.sales.* TO analysts
 ! Hacen falta USE CATALOG y USE SCHEMA; SELECT sobre el esquema se hereda en las tablas futuras.
-@ s7
+@ 2027-01-07
 
 ? A managed table is dropped in Unity Catalog. What happens to its data files?
 = They are deleted by Unity Catalog (recoverable only for a limited time with UNDROP)
@@ -324,7 +324,7 @@
 - They are moved to the external location of the schema
 - Nothing changes until VACUUM is run
 ! En una tabla gestionada UC controla los ficheros y los borra; en una externa los ficheros se quedan.
-@ s7
+@ 2027-01-06
 
 ? Only members of the group hr may see the salary column; everybody else must see NULL. Which feature implements this?
 = A column mask function using is_account_group_member('hr')
@@ -332,7 +332,7 @@
 - A view per group without grants on the table
 - REVOKE SELECT (salary) ON TABLE employees FROM users
 ! Las máscaras de columna devuelven el valor o NULL según quién consulta.
-@ s7
+@ 2027-01-11
 
 ? Sales managers must see only rows of their own region in the table orders. Which Unity Catalog feature applies this to every query on the table?
 = A row filter function attached with ALTER TABLE ... SET ROW FILTER
@@ -340,7 +340,7 @@
 - A GRANT SELECT with a WHERE clause
 - A dynamic partition per region
 ! El filtro de filas se evalúa en cada consulta y decide qué filas ve cada usuario.
-@ s7
+@ 2027-01-12
 
 ? An external Delta table registered in Unity Catalog should become a managed table to benefit from predictive optimization, without rewriting the data by hand. Which command is designed for this?
 = ALTER TABLE ... SET MANAGED

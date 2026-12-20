@@ -14,11 +14,14 @@ def indice_de(ruta):
     return out
 
 def indice_db(ruta):
-    txt = subprocess.run(['pdftotext', '-layout', '-f', '2', '-l', '4', ruta, '-'], capture_output=True, text=True).stdout
+    txt = subprocess.run(['pdftotext', '-layout', '-f', '1', '-l', '4', ruta, '-'], capture_output=True, text=True).stdout
     out = []
     for l in txt.splitlines():
-        m = re.match(r'^\s*(\d+)\s+(nov|dic|oct)\s+(.+?)\s+(\d+)\s*$', l)
-        if m: out.append((2026, MESES[m.group(2)], int(m.group(1)), int(m.group(4))))
+        m = re.match(r'^\s*(\d+)\s+(oct|nov|dic|ene|feb)\s+(.+?)\s+(\d+)\s*$', l)
+        if m:
+            mes = MESES[m.group(2)]
+            # el temario pasa de diciembre a enero: enero y febrero son del año siguiente
+            out.append((2027 if mes <= 2 else 2026, mes, int(m.group(1)), int(m.group(4))))
     return out
 
 def parte(titulo, tipo):
