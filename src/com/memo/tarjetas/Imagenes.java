@@ -936,8 +936,16 @@ public class Imagenes {
                 try { enApk.add(Long.parseLong(x.substring(0, x.length() - 4))); } catch (NumberFormatException e) { /* otro archivo */ }
             }
         } catch (Exception e) { return 0; }
+        enApk.retainAll(new java.util.HashSet<>(nids));
+        if (enApk.isEmpty()) return 0;
+        // 4.13: una sola lectura de las notas en vez de dos consultas por foto (eran unas 7.400 en cada arranque).
         java.util.List<Long> faltan = new java.util.ArrayList<>();
-        for (long nid : nids) if (enApk.contains(nid) && !col.aj.si("sinImg_" + nid, false)) faltan.add(nid);
+        try (android.database.Cursor k = col.db.rawQuery("SELECT id, flds FROM notes", null)) {
+            while (k.moveToNext()) {
+                long nid = k.getLong(0);
+                if (enApk.contains(nid) && !k.getString(1).contains("<img") && !col.aj.si("sinImg_" + nid, false)) faltan.add(nid);
+            }
+        }
         int n = 0;
         for (int i = 0; i < faltan.size(); i += 200) {
             synchronized (col) {

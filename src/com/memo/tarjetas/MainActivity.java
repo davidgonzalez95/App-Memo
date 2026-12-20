@@ -78,7 +78,13 @@ public class MainActivity extends Activity {
                     }
                     Imagenes.quitaAutomaticasDe(MainActivity.this, nids);
                 }
-                Imagenes.ponDelApk(MainActivity.this, new java.util.ArrayList<>(Ingles.FORMATO.keySet()));
+                // 4.13: solo cuando ha cambiado algo desde la última vez (otra versión de la app, notas nuevas
+                // o editadas, un mazo importado). Si no, no queda ninguna foto del APK por poner.
+                String firma = firmaNotas();
+                if (limpiar || !firma.equals(col.aj.texto("fotosApkFirma", ""))) {
+                    Imagenes.ponDelApk(MainActivity.this, new java.util.ArrayList<>(Ingles.FORMATO.keySet()));
+                    col.aj.pon("fotosApkFirma", firmaNotas());
+                }
             } catch (Exception e) { /* nada */ }
             // 4.9: prepara el resumen de cada nota para que la lista de Tarjetas salga al momento.
             try {
@@ -88,6 +94,14 @@ public class MainActivity extends Activity {
                 }
             } catch (Exception e) { /* nada */ }
         } }).start();
+        // 4.13: los exámenes (examenes.json, 7,5 MB) y la gramática se leen en segundo plano al abrir la app.
+        // Antes se leían en el hilo de la pantalla la primera vez que se abría su pestaña, y esta se quedaba parada.
+        Thread pre = new Thread(new Runnable() { @Override public void run() {
+            try { Lecciones.carga(MainActivity.this); } catch (Exception e) { /* se reintenta al abrir la pestaña */ }
+            try { Examen.carga(MainActivity.this); } catch (Exception e) { /* se reintenta al abrir la pestaña */ }
+        } });
+        pre.setPriority(Thread.MIN_PRIORITY + 1);
+        pre.start();
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
@@ -113,6 +127,16 @@ public class MainActivity extends Activity {
             if (u == null && Intent.ACTION_SEND.equals(i.getAction())) u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM);
             if (u != null && (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_SEND.equals(i.getAction()))) preguntaImportar(u);
         }
+    }
+
+    /** Versión de la app + número de notas + última modificación: cambia si se importa, añade o edita algo. */
+    String firmaNotas() {
+        long ver = 0;
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { /* nada */ }
+        try (Cursor k = col.db.rawQuery("SELECT count(*), max(mod) FROM notes", null)) {
+            if (k.moveToFirst()) return ver + ":" + k.getLong(0) + ":" + k.getLong(1);
+        } catch (Exception e) { /* nada */ }
+        return ver + ":?";
     }
 
     static final int AZUL_LOGO = 0xFF2F5EA8;
@@ -1850,8 +1874,9 @@ public class MainActivity extends Activity {
         cuentaRes.setText(tipoFiltro != null ? "Buscando " + tipoFiltro.toLowerCase(Locale.ROOT) + "…" : "Buscando…");
         String w = "1=1";
         if (mazoBusca != null) w += " AND c.did IN " + Col.enLista(col.idsSubarbol(mazoBusca));
-        final String[] args = busqueda.trim().isEmpty() ? null : new String[]{"%" + busqueda.trim() + "%"};
-        if (args != null) w += " AND n.flds LIKE ?";
+        // 4.13: la búsqueda ya no mira el HTML crudo (LIKE sobre flds daba «img», «div»… y no ignoraba tildes):
+        // se compara con el texto limpio de cada nota (Ficha.texto), que se prepara al abrir la app.
+        final String[] palabras = Texto.buscable(busqueda).isEmpty() ? new String[0] : Texto.buscable(busqueda).split(" ");
         final String sql = "SELECT n.id, n.mid, min(c.did), max(c.queue=-1), max(c.ivl), n.flds FROM notes n JOIN cards c ON c.nid=n.id WHERE " + w
                 + " GROUP BY n.id ORDER BY n.id DESC";
         final int gen = ++generacion;
@@ -1862,11 +1887,14 @@ public class MainActivity extends Activity {
                 final java.util.List<String> ff = new java.util.ArrayList<>();
                 final java.util.Map<String, Integer> cg = new java.util.HashMap<>();
                 boolean adelanto = false;
-                try (Cursor k = col.db.rawQuery(sql, args)) {
+                try (Cursor k = col.db.rawQuery(sql, null)) {
+                    sigue:
                     while (k.moveToNext()) {
                         if (gen != generacion) return;
                         String flds = k.getString(5);
-                        String g = Ficha.de(col, k.getLong(0), k.getLong(1), flds).grupo;
+                        Ficha fi = Ficha.de(col, k.getLong(0), k.getLong(1), flds);
+                        for (String p : palabras) if (!fi.texto.contains(p)) continue sigue;
+                        String g = fi.grupo;
                         cg.put(g, cg.containsKey(g) ? cg.get(g) + 1 : 1);
                         if (filtro != null && !filtro.equals(g)) continue;
                         fs.add(new long[]{k.getLong(0), k.getLong(1), k.getLong(2), k.getLong(3), k.getLong(4)});
@@ -1932,7 +1960,11 @@ public class MainActivity extends Activity {
         mostradas = hasta;
     }
 
-    static final android.util.LruCache<String, android.graphics.Bitmap> MINIS = new android.util.LruCache<>(120);
+    /** 4.13: miniaturas de la lista de Tarjetas, limitadas por memoria (1/16 de la que tiene la app) y no por número. */
+    static final android.util.LruCache<String, android.graphics.Bitmap> MINIS =
+            new android.util.LruCache<String, android.graphics.Bitmap>((int) Math.min(Integer.MAX_VALUE, Runtime.getRuntime().maxMemory() / 16)) {
+                @Override protected int sizeOf(String k, android.graphics.Bitmap b) { return b.getAllocationByteCount(); }
+            };
 
     View fichaVista(long[] r, String flds) {
         final long nid = r[0];
@@ -2481,7 +2513,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.12", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.13", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

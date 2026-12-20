@@ -15,9 +15,10 @@ javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath
 mkdir -p out/dex
 dalvik-exchange --dex --multi-dex --output=out/dex out/classes $ML/jars/*.jar
 (cd out/dex && aapt add ../memo.unsigned.apk classes*.dex >/dev/null)
-# Biblioteca nativa del lector (solo ARM: los móviles reales).
+# Biblioteca nativa del lector: solo la de 64 bits (arm64-v8a). El Samsung de David y casi todos los móviles
+# actuales la usan; la de 32 bits (armeabi-v7a, 7 MB) se queda en libs/ pero ya no entra en el APK.
 APK=$PWD/out/memo.unsigned.apk
-(cd $ML && aapt add "$APK" lib/*/*.so >/dev/null)
+(cd $ML && aapt add "$APK" lib/arm64-v8a/*.so >/dev/null)
 zipalign -f 4 out/memo.unsigned.apk out/memo.aligned.apk
 # La llave (memo.keystore) y su contraseña (firma.env) están en el repo privado.
 [ -f firma.env ] && . ./firma.env
