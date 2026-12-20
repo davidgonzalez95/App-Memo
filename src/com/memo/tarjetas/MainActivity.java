@@ -61,8 +61,7 @@ public class MainActivity extends Activity {
             new Thread(new Runnable() { @Override public void run() { try { Imagenes.quitaAutomaticas(MainActivity.this); } catch (Exception e) { /* nada */ } } }).start();
         }
         // 4.5: las fotos de inglés C1/C2 se han revisado a mano una a una (solo PD/CC0). Una vez se quita la foto
-        // automática de esas tarjetas; luego se ponen las elegidas, que van dentro del APK (sin esperar a internet).
-        // Esto último se repasa en cada arranque (solo copia las que faltan), por si el mazo se importa después.
+        // automática de esas tarjetas; las elegidas llegan con los mazos de C1/C2 (desde la 4.14 ya no van en el APK).
         final boolean limpiar = !col.aj.si("fotosIngles45", false);
         if (limpiar) col.aj.pon("fotosIngles45", true);
         new Thread(new Runnable() { @Override public void run() {
@@ -78,13 +77,8 @@ public class MainActivity extends Activity {
                     }
                     Imagenes.quitaAutomaticasDe(MainActivity.this, nids);
                 }
-                // 4.13: solo cuando ha cambiado algo desde la última vez (otra versión de la app, notas nuevas
-                // o editadas, un mazo importado). Si no, no queda ninguna foto del APK por poner.
-                String firma = firmaNotas();
-                if (limpiar || !firma.equals(col.aj.texto("fotosApkFirma", ""))) {
-                    Imagenes.ponDelApk(MainActivity.this, new java.util.ArrayList<>(Ingles.FORMATO.keySet()));
-                    col.aj.pon("fotosApkFirma", firmaNotas());
-                }
+                // 4.14: las fotos revisadas de inglés C1/C2 ya no van dentro del APK (eran 97 MB): vienen en los
+                // mazos Vocabulary C1/C2 y se ponen al importarlos con «Añadir» (Importa.actualizaFotos).
             } catch (Exception e) { /* nada */ }
             // 4.9: prepara el resumen de cada nota para que la lista de Tarjetas salga al momento.
             try {
@@ -127,16 +121,6 @@ public class MainActivity extends Activity {
             if (u == null && Intent.ACTION_SEND.equals(i.getAction())) u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM);
             if (u != null && (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_SEND.equals(i.getAction()))) preguntaImportar(u);
         }
-    }
-
-    /** Versión de la app + número de notas + última modificación: cambia si se importa, añade o edita algo. */
-    String firmaNotas() {
-        long ver = 0;
-        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { /* nada */ }
-        try (Cursor k = col.db.rawQuery("SELECT count(*), max(mod) FROM notes", null)) {
-            if (k.moveToFirst()) return ver + ":" + k.getLong(0) + ":" + k.getLong(1);
-        } catch (Exception e) { /* nada */ }
-        return ver + ":?";
     }
 
     static final int AZUL_LOGO = 0xFF2F5EA8;

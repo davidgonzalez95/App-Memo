@@ -702,7 +702,6 @@ public class Imagenes {
         String[] pal = elegida != null ? new String[]{""} : palabras(col, col.modeloDe(nid), campos, nid);
         if (pal == null) return false;
         try {
-            if (elegida != null && (elegida.startsWith("f:") || elegida.startsWith("u:")) && deApk(a, col, nid)) return true;
             if (elegida != null) {
                 // "Artículo|Otro artículo|c:búsqueda en Commons": se prueba en orden hasta que uno tenga foto.
                 for (String op : elegida.split("\\|")) {
@@ -895,67 +894,6 @@ public class Imagenes {
                 new File(Col.carpetaMedia(a), "memo_" + nid + "_w.png").delete();
             }
             intentadas.remove(nid);
-        }
-        return n;
-    }
-
-    /** Foto revisada que va dentro del APK (assets/fotos_en/<nid>.jpg): se copia a la colección sin internet. */
-    static boolean deApk(android.content.Context a, Col col, long nid) {
-        // Primero lo barato: si la nota no existe o ya tiene foto, no se lee nada del APK.
-        if (col.modeloDe(nid) == 0) return false;
-        for (String f : col.campos(nid)) if (f.contains("<img")) return false;
-        byte[] b;
-        try (java.io.InputStream in = a.getAssets().open("fotos_en/" + nid + ".jpg")) {
-            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
-            byte[] buf = new byte[16384]; int r;
-            while ((r = in.read(buf)) > 0) o.write(buf, 0, r);
-            b = o.toByteArray();
-        } catch (Exception e) { return false; }
-        String nombre = "memo_" + nid + "_w.jpg";
-        synchronized (col) {
-            String[] campos = col.campos(nid);
-            for (String f : campos) if (f.contains("<img")) return false;
-            try (FileOutputStream o = new FileOutputStream(new File(Col.carpetaMedia(a), nombre))) { o.write(b); }
-            catch (Exception e) { return false; }
-            int ult = campos.length - 1;
-            campos[ult] = campos[ult] + "<img src=\"" + nombre + "\">";
-            col.guardaCampos(nid, campos);
-        }
-        return true;
-    }
-
-    /** Pone de golpe todas las fotos que van en el APK a las tarjetas que aún no tienen (y no se quitaron a mano).
-     *  Solo mira las notas que tienen foto en el APK, y lo hace en tandas de 200 dentro de una transacción
-     *  para no bloquear la colección (la lista de Tarjetas busca a la vez). */
-    public static int ponDelApk(android.content.Context a, java.util.Collection<Long> nids) {
-        Col col = Col.get(a);
-        java.util.Set<Long> enApk = new java.util.HashSet<>();
-        try {
-            String[] l = a.getAssets().list("fotos_en");
-            if (l != null) for (String x : l) if (x.endsWith(".jpg")) {
-                try { enApk.add(Long.parseLong(x.substring(0, x.length() - 4))); } catch (NumberFormatException e) { /* otro archivo */ }
-            }
-        } catch (Exception e) { return 0; }
-        enApk.retainAll(new java.util.HashSet<>(nids));
-        if (enApk.isEmpty()) return 0;
-        // 4.13: una sola lectura de las notas en vez de dos consultas por foto (eran unas 7.400 en cada arranque).
-        java.util.List<Long> faltan = new java.util.ArrayList<>();
-        try (android.database.Cursor k = col.db.rawQuery("SELECT id, flds FROM notes", null)) {
-            while (k.moveToNext()) {
-                long nid = k.getLong(0);
-                if (enApk.contains(nid) && !k.getString(1).contains("<img") && !col.aj.si("sinImg_" + nid, false)) faltan.add(nid);
-            }
-        }
-        int n = 0;
-        for (int i = 0; i < faltan.size(); i += 200) {
-            synchronized (col) {
-                col.db.beginTransaction();
-                try {
-                    for (int j = i; j < Math.min(faltan.size(), i + 200); j++) if (deApk(a, col, faltan.get(j))) n++;
-                    col.db.setTransactionSuccessful();
-                } finally { col.db.endTransaction(); }
-            }
-            Thread.yield();
         }
         return n;
     }
