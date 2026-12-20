@@ -901,6 +901,9 @@ public class Imagenes {
 
     /** Foto revisada que va dentro del APK (assets/fotos_en/<nid>.jpg): se copia a la colección sin internet. */
     static boolean deApk(android.content.Context a, Col col, long nid) {
+        // Primero lo barato: si la nota no existe o ya tiene foto, no se lee nada del APK.
+        if (col.modeloDe(nid) == 0) return false;
+        for (String f : col.campos(nid)) if (f.contains("<img")) return false;
         byte[] b;
         try (java.io.InputStream in = a.getAssets().open("fotos_en/" + nid + ".jpg")) {
             java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
@@ -908,7 +911,6 @@ public class Imagenes {
             while ((r = in.read(buf)) > 0) o.write(buf, 0, r);
             b = o.toByteArray();
         } catch (Exception e) { return false; }
-        if (col.modeloDe(nid) == 0) return false;
         String nombre = "memo_" + nid + "_w.jpg";
         synchronized (col) {
             String[] campos = col.campos(nid);
@@ -922,13 +924,30 @@ public class Imagenes {
         return true;
     }
 
-    /** Pone de golpe todas las fotos que van en el APK a las tarjetas que aún no tienen (y no se quitaron a mano). */
+    /** Pone de golpe todas las fotos que van en el APK a las tarjetas que aún no tienen (y no se quitaron a mano).
+     *  Solo mira las notas que tienen foto en el APK, y lo hace en tandas de 200 dentro de una transacción
+     *  para no bloquear la colección (la lista de Tarjetas busca a la vez). */
     public static int ponDelApk(android.content.Context a, java.util.Collection<Long> nids) {
         Col col = Col.get(a);
+        java.util.Set<Long> enApk = new java.util.HashSet<>();
+        try {
+            String[] l = a.getAssets().list("fotos_en");
+            if (l != null) for (String x : l) if (x.endsWith(".jpg")) {
+                try { enApk.add(Long.parseLong(x.substring(0, x.length() - 4))); } catch (NumberFormatException e) { /* otro archivo */ }
+            }
+        } catch (Exception e) { return 0; }
+        java.util.List<Long> faltan = new java.util.ArrayList<>();
+        for (long nid : nids) if (enApk.contains(nid) && !col.aj.si("sinImg_" + nid, false)) faltan.add(nid);
         int n = 0;
-        for (long nid : nids) {
-            if (col.aj.si("sinImg_" + nid, false)) continue;
-            if (deApk(a, col, nid)) n++;
+        for (int i = 0; i < faltan.size(); i += 200) {
+            synchronized (col) {
+                col.db.beginTransaction();
+                try {
+                    for (int j = i; j < Math.min(faltan.size(), i + 200); j++) if (deApk(a, col, faltan.get(j))) n++;
+                    col.db.setTransactionSuccessful();
+                } finally { col.db.endTransaction(); }
+            }
+            Thread.yield();
         }
         return n;
     }

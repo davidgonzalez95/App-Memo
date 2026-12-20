@@ -68,6 +68,7 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() { @Override public void run() {
             try {
                 Ingles.carga(MainActivity.this);
+                Ficha.CACHE.clear(); // lo que se resumió antes de cargar el formato de inglés
                 if (limpiar) {
                     Imagenes.cargaElegidas(MainActivity.this);
                     java.util.Set<Long> nids = new java.util.HashSet<>();
@@ -78,6 +79,13 @@ public class MainActivity extends Activity {
                     Imagenes.quitaAutomaticasDe(MainActivity.this, nids);
                 }
                 Imagenes.ponDelApk(MainActivity.this, new java.util.ArrayList<>(Ingles.FORMATO.keySet()));
+            } catch (Exception e) { /* nada */ }
+            // 4.9: prepara el resumen de cada nota para que la lista de Tarjetas salga al momento.
+            try {
+                Thread.currentThread().setPriority(Thread.MIN_PRIORITY);
+                try (Cursor k = col.db.rawQuery("SELECT id, mid, flds FROM notes", null)) {
+                    while (k.moveToNext()) Ficha.de(col, k.getLong(0), k.getLong(1), k.getString(2));
+                }
             } catch (Exception e) { /* nada */ }
         } }).start();
         if (b != null) { pantalla = b.getInt("pantalla", 0); ajSec = b.getInt("ajSec", -1); }
@@ -1697,6 +1705,7 @@ public class MainActivity extends Activity {
                 final java.util.List<long[]> fs = new java.util.ArrayList<>();
                 final java.util.List<String> ff = new java.util.ArrayList<>();
                 final java.util.Map<String, Integer> cg = new java.util.HashMap<>();
+                boolean adelanto = false;
                 try (Cursor k = col.db.rawQuery(sql, args)) {
                     while (k.moveToNext()) {
                         if (gen != generacion) return;
@@ -1706,11 +1715,25 @@ public class MainActivity extends Activity {
                         if (filtro != null && !filtro.equals(g)) continue;
                         fs.add(new long[]{k.getLong(0), k.getLong(1), k.getLong(2), k.getLong(3), k.getLong(4)});
                         ff.add(flds);
+                        if (!adelanto && fs.size() == 80) {
+                            // Las primeras 80 se enseñan ya; el resto (y la cuenta) llegan al terminar.
+                            adelanto = true;
+                            final java.util.List<long[]> pf = new java.util.ArrayList<>(fs);
+                            final java.util.List<String> pff = new java.util.ArrayList<>(ff);
+                            runOnUiThread(new Runnable() {
+                                @Override public void run() {
+                                    if (gen != generacion || destino != resultados || scrollPendiente > 0 || mostradas > 0) return;
+                                    filas = pf; filasFlds = pff;
+                                    muestraMas();
+                                }
+                            });
+                        }
                     }
                 } catch (Exception e) { /* colección cerrada */ }
                 runOnUiThread(new Runnable() {
                     @Override public void run() {
                         if (gen != generacion || destino != resultados) return;
+                        final boolean yaPintadas = mostradas > 0;
                         filas = fs; filasFlds = ff;
                         cuentaGrupos = cg;
                         if (seleccion != null) {
@@ -1726,7 +1749,7 @@ public class MainActivity extends Activity {
                             TextView v = UI.texto(MainActivity.this, "No hay notas que coincidan.", 14, UI.GRIS);
                             v.setPadding(UI.dp(MainActivity.this, 16), UI.dp(MainActivity.this, 16), UI.dp(MainActivity.this, 16), UI.dp(MainActivity.this, 16));
                             destino.addView(v);
-                        } else {
+                        } else if (!yaPintadas) {
                             muestraMas();
                             if (scrollPendiente > 0 && svTarjetas != null) {
                                 final int y = scrollPendiente;
@@ -2302,7 +2325,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.8", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.9", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -69,6 +69,11 @@ public class Ingles {
         return e;
     }
 
+    static final Pattern P_SENTIDO = Pattern.compile("^(.*?)\\s*\\(([^)]*)\\)\\s*$");
+    static final Pattern P_TRAD = Pattern.compile("(?:<br\\s*/?>)?\\s*\\(([^()]*)\\)\\s*$");
+    static final Pattern P_IMG = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)");
+    static final Pattern P_SONIDO = Pattern.compile("\\[sound:([^\\]]+)\\]");
+
     public static Ingles de(Col.Model m, String[] c) {
         if (m == null) return null;
         int iEn = idx(m, "ENGLISH", "Name", "Word"), iEs = idx(m, "SPANISH", "Spanish"), iTipo = idx(m, "TYPE", "Type", "Part of Speech");
@@ -78,7 +83,7 @@ public class Ingles {
         String w = Texto.plano(f(c, iEn));
         e.enRaw = w;
         e.tipoRaw = Texto.plano(f(c, iTipo));
-        Matcher s = Pattern.compile("^(.*?)\\s*\\(([^)]*)\\)\\s*$").matcher(w);
+        Matcher s = P_SENTIDO.matcher(w);
         if (s.find() && !s.group(1).isEmpty()) { w = s.group(1); e.sentido = minus(s.group(2)); }
         e.palabra = minus(w);
         e.tipo = tipo(Texto.plano(f(c, iTipo)));
@@ -89,7 +94,7 @@ public class Ingles {
         String def = f(c, idx(m, "Definition"));
         String es = Texto.plano(f(c, iEs));
         // 4000 Essential: la traducción va metida en la definición, "(COMPASION / LASTIMA)".
-        Matcher t = Pattern.compile("(?:<br\\s*/?>)?\\s*\\(([^()]*)\\)\\s*$").matcher(def);
+        Matcher t = P_TRAD.matcher(def);
         if (es.isEmpty() && iEs < 0 && t.find() && Texto.todoMayus(t.group(1))) {
             es = t.group(1);
             def = def.substring(0, t.start());
@@ -98,10 +103,10 @@ public class Ingles {
         e.espanol = es.isEmpty() ? null : minus(es);
         String d = Texto.plano(def);
         e.definicion = d.isEmpty() ? null : mayus1(d);
-        Matcher im = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)").matcher(f(c, idx(m, "Image")));
+        Matcher im = P_IMG.matcher(f(c, idx(m, "Image")));
         if (im.find()) e.imagen = im.group(1);
-        else for (String x : c) { Matcher k = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)").matcher(x); if (k.find()) { e.imagen = k.group(1); break; } }
-        Matcher au = Pattern.compile("\\[sound:([^\\]]+)\\]").matcher(f(c, idx(m, "Word Audio")));
+        else for (String x : c) { Matcher k = P_IMG.matcher(x); if (k.find()) { e.imagen = k.group(1); break; } }
+        Matcher au = P_SONIDO.matcher(f(c, idx(m, "Word Audio")));
         if (au.find()) e.audio = au.group(1);
         String ej = f(c, idx(m, "EXAMPLE", "Examples", "Example")).replaceAll("(?i)<br\\s*/?>", "\n");
         for (String x : Texto.plano(ej.replace("\n", " \u0002 ")).split("\\s*\u0002\\s*|\\s{2,}")) {
