@@ -44,8 +44,10 @@ public class Temario {
     public static final String[] NOMBRES = {"Gramática alemana", "Databricks"};
 
     public static class Dia {
-        public String f, g, t, s, clave;
+        public String f, g, t, s, clave, id, tid;
         public JSONArray b, sol;
+        public int nej;                        // ejercicios del día (10 × 10 frases)
+        public String[] rel = new String[0];   // temas de Gramática › Temas relacionados
         public int anio, mes, dia;
         public String resumen;
     }
@@ -74,6 +76,11 @@ public class Temario {
                 d.b = o.getJSONArray("b");
                 d.sol = o.optJSONArray("sol");
                 d.clave = id + ":" + d.f + "|" + d.t;
+                d.tid = id;
+                d.id = o.optString("id", d.f);
+                d.nej = o.optInt("nej", 0);
+                JSONArray r = o.optJSONArray("rel");
+                if (r != null) { d.rel = new String[r.length()]; for (int k = 0; k < r.length(); k++) d.rel[k] = r.getString(k); }
                 String[] p = d.f.split("-");
                 d.anio = Integer.parseInt(p[0]);
                 d.mes = Integer.parseInt(p[1]);
@@ -194,6 +201,15 @@ public class Temario {
     // ---------------- Pintar un día ----------------
 
     /** Pinta los bloques de un día (o de sus soluciones) en la columna. */
+    /** Color del día que se está pintando (titulillos, cajas, código); por defecto el verde de Memo. */
+    static int acento = 0;
+    static int acento() { return acento != 0 ? acento : UI.VERDE; }
+
+    public static void pinta(Activity a, LinearLayout caja, JSONArray bl, int color) {
+        acento = color;
+        try { pinta(a, caja, bl); } finally { acento = 0; }
+    }
+
     public static void pinta(Activity a, LinearLayout caja, JSONArray bl) {
         boolean primero = true;
         for (int i = 0; i < bl.length(); i++) {
@@ -204,7 +220,7 @@ public class Temario {
             int arriba = 10;
             String x = o.optString("x");
             if (t.equals("h") || (t.equals("p") && todoNegrita(x))) {
-                TextView tv = UI.texto(a, plano(x).toUpperCase(new Locale("es", "ES")), 11.5f, UI.VERDE);
+                TextView tv = UI.texto(a, plano(x).toUpperCase(new Locale("es", "ES")), 11.5f, acento());
                 tv.setLetterSpacing(0.08f);
                 tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
                 v = tv;
@@ -272,7 +288,7 @@ public class Temario {
         if (negrita) resto = resto.substring(2);
         LinearLayout f = UI.fila(a);
         f.setGravity(Gravity.TOP);
-        TextView mk = UI.texto(a, marca.equals("•") ? "\u2022" : marca, 15.5f, marca.equals("•") ? UI.VERDE : UI.GRIS);
+        TextView mk = UI.texto(a, marca.equals("•") ? "\u2022" : marca, 15.5f, marca.equals("•") ? acento() : UI.GRIS);
         if (marca.length() > 1) mk.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         f.addView(mk, new LinearLayout.LayoutParams(UI.dp(a, marca.length() > 2 ? 30 : 24), ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView tv = UI.texto(a, "", 15.5f, UI.TINTA);
@@ -286,7 +302,7 @@ public class Temario {
         LinearLayout f = UI.fila(a);
         f.setBackground(UI.redondo(UI.PAPEL, 10, a));
         View barra = new View(a);
-        barra.setBackgroundColor(UI.VERDE);
+        barra.setBackgroundColor(acento());
         f.addView(barra, new LinearLayout.LayoutParams(UI.dp(a, 3), ViewGroup.LayoutParams.MATCH_PARENT));
         HorizontalScrollView hs = new HorizontalScrollView(a);
         hs.setHorizontalScrollBarEnabled(false);
@@ -302,7 +318,7 @@ public class Temario {
     /** Caja de aviso («Trampa», «Apunta», «Respuestas») o nota («Examen»), como el «En corto» de Foco. */
     static View caja(Activity a, String etiqueta, JSONArray bl) {
         LinearLayout c = UI.columna(a);
-        c.setBackground(UI.redondo(UI.VERDE_FONDO, 14, a));
+        c.setBackground(UI.redondo(acento == 0 ? UI.VERDE_FONDO : suave(acento), 14, a));
         c.setPadding(UI.dp(a, 16), UI.dp(a, 12), UI.dp(a, 16), UI.dp(a, 14));
         boolean primero = true;
         if (etiqueta != null && !etiqueta.isEmpty() && !etiqueta.equals("null")) {
@@ -331,7 +347,7 @@ public class Temario {
     }
 
     static TextView rotulo(Activity a, String t) {
-        TextView e = UI.texto(a, t.toUpperCase(new Locale("es", "ES")), 10.5f, UI.VERDE);
+        TextView e = UI.texto(a, t.toUpperCase(new Locale("es", "ES")), 10.5f, acento());
         e.setLetterSpacing(0.1f);
         e.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         return e;
@@ -370,5 +386,417 @@ public class Temario {
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(tl);
         return hs;
+    }
+
+    // ---------------- Ejercicios del día (res/raw/temario_<id>_ej.json) ----------------
+
+    /** Un ejercicio del día: consigna y sus frases, como un tema de Gramática para GramaticaActivity. */
+    static final java.util.Map<String, JSONObject> ejCache = new java.util.HashMap<>();
+
+    static synchronized JSONObject ejDe(Context c, String tid) {
+        JSONObject j = ejCache.get(tid);
+        if (j != null) return j;
+        try {
+            InputStream in = c.getResources().openRawResource(c.getResources().getIdentifier("temario_" + tid + "_ej", "raw", c.getPackageName()));
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            in.close();
+            j = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+        } catch (Exception e) { j = new JSONObject(); }
+        ejCache.put(tid, j);
+        return j;
+    }
+
+    /** Las consignas de los ejercicios del día, en orden. */
+    public static List<String> consignas(Context c, Dia d) {
+        List<String> l = new ArrayList<>();
+        JSONArray a = ejDe(c, d.tid).optJSONArray(d.id);
+        if (a != null) for (int i = 0; i < a.length(); i++) l.add(a.optJSONObject(i).optString("n"));
+        return l;
+    }
+
+    /** Id del ejercicio i del día para GramaticaActivity y su nota (gramNota_<id>); i = -1: los 100 juntos. */
+    public static String idEj(Dia d, int i) { return "dia:" + d.tid + ":" + d.id + "#" + (i < 0 ? "todo" : String.valueOf(i)); }
+
+    /** El ejercicio como tema de Gramática (o null si el id no es de un día). */
+    public static Lecciones.Tema tema(Context c, String id) {
+        if (id == null || !id.startsWith("dia:")) return null;
+        try {
+            String[] p = id.substring(4).split(":", 2);
+            String tid = p[0];
+            String dia = p[1].substring(0, p[1].lastIndexOf('#'));
+            String cual = p[1].substring(p[1].lastIndexOf('#') + 1);
+            Dia d = null;
+            for (Dia x : dias(c, tid)) if (x.id.equals(dia)) d = x;
+            JSONArray a = ejDe(c, tid).optJSONArray(dia);
+            if (d == null || a == null) return null;
+            Lecciones.Tema t = new Lecciones.Tema();
+            t.id = id;
+            t.nivel = d.dia + " " + MESES[d.mes - 1];
+            t.cat = d.g;
+            t.para = d.t;
+            int desde = 0, hasta = a.length();
+            if (!cual.equals("todo")) { desde = Integer.parseInt(cual); hasta = desde + 1; }
+            t.titulo = cual.equals("todo") ? d.t : a.optJSONObject(desde).optString("n");
+            for (int i = desde; i < hasta; i++) {
+                JSONObject ej = a.optJSONObject(i);
+                JSONArray es = ej.optJSONArray("e");
+                for (int k = 0; k < es.length(); k++) {
+                    JSONObject q = es.optJSONObject(k);
+                    Lecciones.Ejercicio e = new Lecciones.Ejercicio();
+                    e.frase = q.optString("f");
+                    e.explicacion = q.optString("x");
+                    JSONArray o = q.optJSONArray("o");
+                    e.opciones = new String[o.length()];
+                    for (int m = 0; m < o.length(); m++) e.opciones[m] = o.optString(m);
+                    e.correcta = q.optInt("c");
+                    t.ej.add(e);
+                }
+                if (cual.equals("todo")) t.titulo = d.t;
+            }
+            return t;
+        } catch (Exception e) { return null; }
+    }
+
+    /** {ejercicios hechos, media de las mejores notas (0–100)} del día. */
+    public static int[] progreso(Ajustes aj, Dia d) {
+        int hechos = 0, suma = 0;
+        for (int i = 0; i < d.nej; i++) {
+            int n = aj.entero("gramNota_" + idEj(d, i), -1);
+            if (n >= 0) { hechos++; suma += n; }
+        }
+        int todo = aj.entero("gramNota_" + idEj(d, -1), -1);
+        int media = d.nej == 0 ? 0 : suma / d.nej;
+        if (todo > media) media = todo;
+        if (todo >= 0 && hechos < d.nej) hechos = d.nej;   // los 100 seguidos cuentan como todos
+        return new int[]{hechos, media};
+    }
+
+    /** Lo que se ve lleno en la marca del día: leer cuenta un 20 %, los ejercicios el 80 %. */
+    public static float avance(Ajustes aj, Dia d, boolean leido) {
+        int[] p = progreso(aj, d);
+        float ej = d.nej == 0 ? (leido ? 1f : 0f) : p[1] / 100f;
+        return d.nej == 0 ? ej : (leido ? 0.2f : 0f) + 0.8f * ej;
+    }
+
+    /** Día hecho: leído y, si tiene ejercicios, todos hechos con media de 80 % o más. */
+    public static boolean hecho(Ajustes aj, Dia d, boolean leido) {
+        if (!leido) return false;
+        if (d.nej == 0) return true;
+        int[] p = progreso(aj, d);
+        return p[0] >= d.nej && p[1] >= 80;
+    }
+
+    // ---------------- Colores por capítulo o sección ----------------
+
+    static final String[] PALETA = {"#2E7D5B", "#2F6FA8", "#8A4FA8", "#B5532A", "#A07812", "#23898A",
+            "#B23A60", "#5E7A1E", "#5458C8", "#C2680F", "#3B83A8", "#7A5A3A"};
+
+    /** Color del capítulo (Kap. N), del repaso o de la sección de Databricks. */
+    public static int color(Dia d) {
+        String g = d.g;
+        String hex;
+        java.util.regex.Matcher m;
+        if ((m = java.util.regex.Pattern.compile("Kap\\. (\\d+)").matcher(g)).find()) hex = PALETA[(Integer.parseInt(m.group(1)) - 1) % PALETA.length];
+        else if (g.startsWith("Repaso A1")) hex = "#5F6F86";
+        else if (g.startsWith("Repaso")) hex = "#C0392B";
+        else if ((m = java.util.regex.Pattern.compile("^(\\d+)\\.").matcher(g)).find()) hex = new String[]{"#5F6F86", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
+        else if ((m = java.util.regex.Pattern.compile("S(\\d+)").matcher(d.t)).find()) hex = new String[]{"#5F6F86", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
+        else hex = "#5F6F86";
+        int c = android.graphics.Color.parseColor(hex);
+        return UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
+    }
+
+    public static int mezcla(int a, int b, float t) {
+        int r = (int) (android.graphics.Color.red(a) * (1 - t) + android.graphics.Color.red(b) * t);
+        int g = (int) (android.graphics.Color.green(a) * (1 - t) + android.graphics.Color.green(b) * t);
+        int bl = (int) (android.graphics.Color.blue(a) * (1 - t) + android.graphics.Color.blue(b) * t);
+        return android.graphics.Color.rgb(r, g, bl);
+    }
+
+    /** El color muy suave para fondos (la caja «En corto»). */
+    public static int suave(int c) { return mezcla(c, UI.BLANCO, UI.oscuro ? 0.82f : 0.9f); }
+
+    // ---------------- Marca del día (como la planta de los logros de Foco) ----------------
+
+    /** Un aro que se llena con lo hecho del día, el número del día dentro; lleno del todo cuando está hecho. */
+    public static class Marca extends View {
+        final int color; final float lleno; final boolean hecho; final String num;
+        final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        float mostrado;
+        public Marca(Context c, int color, float lleno, boolean hecho, String num) {
+            super(c); this.color = color; this.lleno = Math.max(0, Math.min(1, lleno)); this.hecho = hecho; this.num = num;
+            mostrado = this.lleno;
+        }
+        /** Crece desde cero al aparecer (la ficha del día). */
+        public void crece() {
+            android.animation.ValueAnimator an = android.animation.ValueAnimator.ofFloat(0, lleno);
+            an.setDuration(700);
+            an.setInterpolator(new android.view.animation.DecelerateInterpolator());
+            an.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+                @Override public void onAnimationUpdate(android.animation.ValueAnimator a) { mostrado = (float) a.getAnimatedValue(); invalidate(); }
+            });
+            an.start();
+        }
+        @Override protected void onDraw(android.graphics.Canvas cv) {
+            float w = getWidth(), h = getHeight(), r = Math.min(w, h) / 2f;
+            float g = r * 0.16f;
+            android.graphics.RectF o = new android.graphics.RectF(w / 2 - r + g / 2, h / 2 - r + g / 2, w / 2 + r - g / 2, h / 2 + r - g / 2);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            if (hecho) {
+                p.setColor(color);
+                cv.drawCircle(w / 2, h / 2, r - 0.5f, p);
+            } else {
+                p.setColor(suave(color));
+                cv.drawCircle(w / 2, h / 2, r - g, p);
+                p.setStyle(android.graphics.Paint.Style.STROKE);
+                p.setStrokeWidth(g);
+                p.setColor(UI.LINEA);
+                cv.drawArc(o, 0, 360, false, p);
+                p.setColor(color);
+                p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                if (mostrado > 0.005f) cv.drawArc(o, -90, 360 * mostrado, false, p);
+            }
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(hecho ? android.graphics.Color.WHITE : color);
+            p.setTextAlign(android.graphics.Paint.Align.CENTER);
+            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            p.setTextSize(r * (num.length() > 2 ? 0.62f : 0.78f));
+            android.graphics.Paint.FontMetrics fm = p.getFontMetrics();
+            cv.drawText(num, w / 2, h / 2 - (fm.ascent + fm.descent) / 2, p);
+        }
+    }
+
+    // ---------------- Mapa del temario (como el calendario de Foco) ----------------
+
+    public interface AlTocar { void dia(Dia d); }
+
+    /** Cuadrícula por semanas (columnas) y días (filas, lunes arriba): cada día del color de su capítulo, más intenso cuanto más hecho. */
+    public static class Mapa extends View {
+        final List<Dia> dias; final Ajustes aj; final java.util.Set<String> leidos; final AlTocar al;
+        final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        final Calendar lunes0;
+        final int semanas;
+        public Mapa(Context c, List<Dia> dias, Ajustes aj, java.util.Set<String> leidos, AlTocar al) {
+            super(c); this.dias = dias; this.aj = aj; this.leidos = leidos; this.al = al;
+            lunes0 = cal(dias.get(0));
+            lunes0.add(Calendar.DAY_OF_MONTH, -((lunes0.get(Calendar.DAY_OF_WEEK) + 5) % 7));
+            semanas = (int) (diasDesde(cal(dias.get(dias.size() - 1))) / 7) + 1;
+        }
+        long diasDesde(Calendar x) { return Math.round((x.getTimeInMillis() - lunes0.getTimeInMillis()) / 86400000.0); }
+        float lado() { return Math.min((getWidth() - UI.dp(getContext(), 22)) / (float) semanas, UI.dp(getContext(), 22)); }
+        @Override protected void onMeasure(int wm, int hm) {
+            int w = MeasureSpec.getSize(wm);
+            float l = Math.min((w - UI.dp(getContext(), 22)) / (float) semanas, UI.dp(getContext(), 22));
+            setMeasuredDimension(w, (int) (l * 7 + UI.dp(getContext(), 16)));
+        }
+        @Override protected void onDraw(android.graphics.Canvas cv) {
+            float l = lado(), x0 = UI.dp(getContext(), 18), y0 = UI.dp(getContext(), 14), gap = l * 0.14f;
+            // Letras de los días a la izquierda (L, X, V) y meses arriba.
+            p.setColor(UI.GRIS);
+            p.setTextSize(UI.dp(getContext(), 9));
+            p.setTextAlign(android.graphics.Paint.Align.LEFT);
+            String[] letras = {"L", "", "X", "", "V", "", "D"};
+            for (int r = 0; r < 7; r++) if (!letras[r].isEmpty()) cv.drawText(letras[r], 0, y0 + r * l + l * 0.72f, p);
+            int mesAntes = -1;
+            for (int s = 0; s < semanas; s++) {
+                Calendar c = (Calendar) lunes0.clone();
+                c.add(Calendar.DAY_OF_MONTH, s * 7);
+                if (c.get(Calendar.MONTH) != mesAntes) {
+                    mesAntes = c.get(Calendar.MONTH);
+                    cv.drawText(MESES[mesAntes], x0 + s * l, y0 - UI.dp(getContext(), 4), p);
+                }
+            }
+            android.graphics.RectF rr = new android.graphics.RectF();
+            for (Dia d : dias) {
+                long k = diasDesde(cal(d));
+                int s = (int) (k / 7), r = (int) (k % 7);
+                boolean le = leidos.contains(d.clave);
+                float av = avance(aj, d, le);
+                int col = color(d);
+                rr.set(x0 + s * l + gap / 2, y0 + r * l + gap / 2, x0 + (s + 1) * l - gap / 2, y0 + (r + 1) * l - gap / 2);
+                p.setStyle(android.graphics.Paint.Style.FILL);
+                p.setColor(av <= 0 ? suave(col) : mezcla(suave(col), col, 0.35f + 0.65f * av));
+                cv.drawRoundRect(rr, l * 0.18f, l * 0.18f, p);
+                if (esHoy(d)) {
+                    p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeWidth(UI.dp(getContext(), 1.5f));
+                    p.setColor(UI.TINTA);
+                    cv.drawRoundRect(rr, l * 0.18f, l * 0.18f, p);
+                }
+            }
+        }
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (e.getAction() == android.view.MotionEvent.ACTION_DOWN) return true;
+            if (e.getAction() != android.view.MotionEvent.ACTION_UP) return false;
+            float l = lado();
+            int s = (int) ((e.getX() - UI.dp(getContext(), 18)) / l), r = (int) ((e.getY() - UI.dp(getContext(), 14)) / l);
+            if (s < 0 || r < 0 || r > 6) return false;
+            for (Dia d : dias) if (diasDesde(cal(d)) == s * 7L + r) { al.dia(d); return true; }
+            return false;
+        }
+    }
+
+    // ---------------- «En corto»: la idea que se lee primero ----------------
+
+    /** {texto con marcas, índice del bloque del que sale (para no repetirlo), índice del párrafo dentro de la caja o -1}. */
+    public static Object[] enCorto(Dia d) {
+        // Databricks: el «Apunta:» de la caja final. Alemán: el primer párrafo de teoría.
+        for (int i = 0; i < d.b.length(); i++) {
+            JSONObject o = d.b.optJSONObject(i);
+            if (o == null || !o.optString("t").equals("aviso")) continue;
+            JSONArray bl = o.optJSONArray("b");
+            if (bl == null) continue;
+            for (int k = 0; k < bl.length(); k++) {
+                String x = bl.optJSONObject(k).optString("x");
+                if (plano(x).startsWith("Apunta")) return new Object[]{x.replaceFirst("^\u0001[^\u0001]*\u0001\\s*", ""), i, k};
+            }
+        }
+        for (int i = 0; i < d.b.length(); i++) {
+            JSONObject o = d.b.optJSONObject(i);
+            if (o != null && o.optString("t").equals("p") && !todoNegrita(o.optString("x"))) return new Object[]{o.optString("x"), i, -1};
+            if (o != null && !o.optString("t").equals("p")) break;
+        }
+        return null;
+    }
+
+    /** Los bloques del día sin el que ya salió en «En corto». */
+    public static JSONArray sinEnCorto(Dia d, Object[] ec) {
+        if (ec == null) return d.b;
+        int i = (Integer) ec[1], k = (Integer) ec[2];
+        JSONArray r = new JSONArray();
+        try {
+            for (int j = 0; j < d.b.length(); j++) {
+                JSONObject o = d.b.getJSONObject(j);
+                if (j != i) { r.put(o); continue; }
+                if (k < 0) continue;
+                JSONObject c = new JSONObject(o.toString());
+                JSONArray bl = c.getJSONArray("b");
+                JSONArray nb = new JSONArray();
+                for (int m = 0; m < bl.length(); m++) if (m != k) nb.put(bl.get(m));
+                if (nb.length() == 0) continue;
+                c.put("b", nb);
+                r.put(c);
+            }
+        } catch (Exception e) { return d.b; }
+        return r;
+    }
+
+    // ---------------- Tarjetas de repaso (mazos «Temario alemán» y «Databricks») ----------------
+
+    public static String nombreMazo(String tid) { return tid.equals("db") ? "Databricks" : "Temario alemán"; }
+
+    /** Un tipo de nota sencillo (anverso/reverso sin voz) de la colección. */
+    public static Col.Model modeloSimple(Col col) {
+        Col.Model mejor = null;
+        for (Col.Model m : col.modelos.values()) {
+            if (m.cloze || m.campos.size() < 2 || m.plantillas.isEmpty()) continue;
+            String q = m.plantillas.get(0)[1] + m.plantillas.get(0)[2];
+            if (q.contains("tts") || q.contains("{{" + (m.campos.size() > 2 ? m.campos.get(2) : "\u0000") + "}}")) continue;
+            boolean basico = m.name.toLowerCase(Locale.ROOT).matches(".*(basic|básic|basico|básico|einfach).*");
+            if (mejor == null || (basico && !mejor.name.toLowerCase(Locale.ROOT).matches(".*(basic|básic|basico|básico|einfach).*"))) mejor = m;
+        }
+        return mejor != null ? mejor : col.primerModelo();
+    }
+
+    /** Cuántas frases faltan por pasar a tarjetas. */
+    public static int pendientesMazo(Context c, Ajustes aj, String tid) {
+        Set<String> hechos = new HashSet<>(java.util.Arrays.asList(aj.texto("temarioMazo_" + tid, "").split(",")));
+        int n = 0;
+        JSONObject ej = ejDe(c, tid);
+        for (Dia d : dias(c, tid)) {
+            if (hechos.contains(d.id)) continue;
+            JSONArray a = ej.optJSONArray(d.id);
+            if (a != null) for (int i = 0; i < a.length(); i++) n += a.optJSONObject(i).optJSONArray("e").length();
+        }
+        return n;
+    }
+
+    public interface Avance { void va(int hechas, int total); }
+
+    /** Pasa a tarjetas las frases de los días que aún no están: un submazo por semana. Devuelve cuántas añade. */
+    public static int creaMazo(Context c, Col col, String tid, Avance av) {
+        Ajustes aj = col.aj;
+        Set<String> hechos = new HashSet<>(java.util.Arrays.asList(aj.texto("temarioMazo_" + tid, "").split(",")));
+        Col.Model m = modeloSimple(col);
+        if (m == null) return 0;
+        JSONObject ej = ejDe(c, tid);
+        int total = pendientesMazo(c, aj, tid), hechas = 0;
+        StringBuilder lista = new StringBuilder(aj.texto("temarioMazo_" + tid, ""));
+        for (Dia d : dias(c, tid)) {
+            if (hechos.contains(d.id)) continue;
+            JSONArray a = ej.optJSONArray(d.id);
+            if (a == null) continue;
+            long did = col.creaMazo(nombreMazo(tid) + "::" + semana(d));
+            if (did == 0) continue;
+            List<String[]> notas = new ArrayList<>();
+            String pie = "<div style=\"color:#888;font-size:80%;margin-top:14px\">" + esc(rango(d).charAt(0) + rango(d).substring(1).toLowerCase(new Locale("es", "ES"))) + " · " + esc(d.t) + "</div>";
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject e = a.optJSONObject(i);
+                JSONArray es = e.optJSONArray("e");
+                for (int k = 0; k < es.length(); k++) {
+                    JSONObject q = es.optJSONObject(k);
+                    JSONArray o = q.optJSONArray("o");
+                    StringBuilder ops = new StringBuilder();
+                    for (int x = 0; x < o.length(); x++) ops.append(x == 0 ? "" : "<br>").append((char) ('a' + x)).append(") ").append(esc(o.optString(x)));
+                    String frase = esc(q.optString("f")).replace("___", "______").replace("\n", "<br>");
+                    String anverso = "<div style=\"color:#888;font-size:80%\">" + esc(e.optString("n")) + "</div><div style=\"margin-top:8px\">" + frase
+                            + "</div><div style=\"font-size:85%;margin-top:12px;color:#666\">" + ops + "</div>";
+                    String reverso = "<b>" + esc(o.optString(q.optInt("c"))) + "</b><div style=\"margin-top:8px\">" + esc(q.optString("x")) + "</div>" + pie;
+                    notas.add(new String[]{anverso, reverso});
+                }
+            }
+            col.anadeVarias(did, m, notas);
+            hechas += notas.size();
+            if (lista.length() > 0) lista.append(',');
+            lista.append(d.id);
+            aj.pon("temarioMazo_" + tid, lista.toString());
+            if (av != null) av.va(hechas, total);
+        }
+        return hechas;
+    }
+
+    static String esc(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"); }
+
+    // ---------------- Exámenes de Databricks (res/raw/db_examenes.json) ----------------
+
+    static JSONArray examenes;
+
+    public static synchronized JSONArray examenes(Context c) {
+        if (examenes != null) return examenes;
+        try {
+            InputStream in = c.getResources().openRawResource(c.getResources().getIdentifier("db_examenes", "raw", c.getPackageName()));
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            in.close();
+            examenes = new JSONArray(new String(bo.toByteArray(), "UTF-8"));
+        } catch (Exception e) { examenes = new JSONArray(); }
+        return examenes;
+    }
+
+    /** Las secciones del examen oficial (guía de agosto de 2026) y su peso. */
+    public static final String[] SECCIONES = {"Plataforma", "Ingesta y carga", "Transformación y modelado", "Lakeflow Jobs", "CI/CD", "Problemas y optimización", "Gobierno y seguridad"};
+    public static final int[] PESOS = {6, 21, 22, 16, 10, 10, 15};
+
+    /** Sección del examen (0–6) de una pregunta, por el día en que se vio o por su «s<N>». */
+    public static int seccion(Context c, String d) {
+        if (d.startsWith("s")) return Integer.parseInt(d.substring(1)) - 1;
+        for (Dia x : dias(c, "db")) if (x.f.equals(d)) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(\\d+)\\.").matcher(x.g);
+            if (m.find()) return Integer.parseInt(m.group(1)) - 1;
+            m = java.util.regex.Pattern.compile("S(\\d+)").matcher(x.t);
+            if (m.find()) return Integer.parseInt(m.group(1)) - 1;
+        }
+        return 0;
+    }
+
+    /** El día del temario de Databricks con esa fecha, o null. */
+    public static Dia diaDb(Context c, String f) {
+        for (Dia x : dias(c, "db")) if (x.f.equals(f)) return x;
+        return null;
     }
 }
