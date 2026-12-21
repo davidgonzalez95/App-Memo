@@ -1,0 +1,14 @@
+# Las cuatro opciones de la lectura JDBC en paralelo
+> 1
++ **partitionColumn** + **lowerBound** + **upperBound** + **numPartitions**: van siempre juntas.
+
+# ¿Cómo reparte Spark los rangos?
+> 3
++ Paso (stride) = (upperBound − lowerBound) / numPartitions. Una consulta por rango, cada una en una task.
+
+# ¿Se pierden las filas con id > upperBound?
+> 5
++ **No**: los bounds no filtran, solo calculan los cortes. La última partición no tiene tope y se lo lleva todo (**skew**).
+
+# ¿Qué valores poner en lowerBound y upperBound?
++ El **mínimo y el máximo reales** de la columna: SELECT min(id), max(id) antes de leer.

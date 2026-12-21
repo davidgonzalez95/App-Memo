@@ -959,9 +959,10 @@ public class Temario {
         return Math.round(n / 36.5) / 10.0 + " a";
     }
 
-    public static void responde(Ajustes aj, JSONObject s, Carta k, int boton) {
+    public static void responde(Context c, Ajustes aj, JSONObject s, Carta k, int boton, long ms) {
         try {
             JSONArray v = s.optJSONArray(k.cid);
+            anota(c, k.cid, boton, v, intervalo(s, k, boton), ms);
             long ini = v == null ? System.currentTimeMillis() : v.optLong(2);
             double d = intervalo(s, k, boton);
             JSONArray n = new JSONArray();
@@ -971,6 +972,98 @@ public class Temario {
             s.put(k.cid, n);
             aj.pon("temarioSRS", s.toString());
         } catch (Exception e) { /* nada */ }
+    }
+
+
+    // ---------------- Historial de repasos de las tarjetas de teoría (desde la 4.24) ----------------
+    // files/temario_log.txt, una línea por respuesta: ms|cid|botón 1-4|tipo (0 aprendiendo, 1 repaso)|intervalo antes|intervalo nuevo|ms pensando.
+    // Los intervalos van como en el revlog de Anki: días si es positivo, segundos en negativo.
+
+    static void anota(Context c, String cid, int boton, JSONArray antes, double nuevo, long ms) {
+        double ivl = antes == null ? 0 : antes.optDouble(0);
+        int tipo = ivl > 0 ? 1 : 0;
+        long ni = nuevo < 0 ? Math.round(nuevo * 60) : Math.round(nuevo);
+        String l = System.currentTimeMillis() + "|" + cid + "|" + (boton + 1) + "|" + tipo + "|" + Math.round(ivl) + "|" + ni + "|" + Math.max(0, Math.min(ms, 60000)) + "\n";
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "temario_log.txt"), true)) {
+            o.write(l.getBytes("UTF-8"));
+        } catch (Exception e) { /* sin historial, la tarjeta sigue igual */ }
+    }
+
+    /** Mazo de teoría para las estadísticas (did en la base de memoria): Deutsch 1 (A1 2, A2 3), Databricks 11 (Data Engineer 12). */
+    public static long didStats(int pad, int hijo) { return pad * 10 + 1 + (hijo + 1); }
+
+    /** Los dids de un mazo de teoría y sus submazos (pad -1 = toda la gramática). */
+    public static List<Long> didsStats(int pad, int hijo) {
+        List<Long> r = new ArrayList<>();
+        for (int p = 0; p < MAZOS.length; p++) {
+            if (pad >= 0 && p != pad) continue;
+            for (int h = -1; h < HIJOS[p].length; h++) if (hijo < 0 || h == hijo) r.add(didStats(p, h));
+        }
+        return r;
+    }
+
+    /** Las tarjetas de teoría y sus repasos como una colección de Anki en memoria (tablas cards y revlog),
+     *  para que Progreso › Gramática use las mismas gráficas que Progreso › Tarjetas.
+     *  Antes de la 4.24 no se guardaba cada respuesta: de entonces solo se sabe el día en que viste cada tarjeta
+     *  por primera vez, y cuenta como un repaso de aprendizaje con «Bien» ese día, sin tiempo. */
+    public static android.database.sqlite.SQLiteDatabase baseStats(Context c, Ajustes aj, int hoyCol) {
+        android.database.sqlite.SQLiteDatabase db = android.database.sqlite.SQLiteDatabase.create(null);
+        db.execSQL("CREATE TABLE cards (id INTEGER PRIMARY KEY, did INTEGER, queue INTEGER, type INTEGER, ivl INTEGER, due INTEGER, factor INTEGER)");
+        db.execSQL("CREATE TABLE revlog (id INTEGER PRIMARY KEY, cid INTEGER, ease INTEGER, ivl INTEGER, lastIvl INTEGER, factor INTEGER, time INTEGER, type INTEGER)");
+        JSONObject s = srs(aj);
+        java.util.Map<String, Long> ids = new java.util.HashMap<>();
+        long hoy = inicioHoy(), n = 0;
+        db.beginTransaction();
+        try {
+            for (int p = 0; p < MAZOS.length; p++) for (Carta k : cartasMazo(c, p, -1)) {
+                if (ids.containsKey(k.cid)) continue;
+                long id = ++n;
+                ids.put(k.cid, id);
+                int h = p == 0 ? (k.d.g.startsWith("Repaso A1") ? 0 : 1) : 0;
+                JSONArray v = s.optJSONArray(k.cid);
+                int queue = 0, type = 0, ivl = 0, due = 0;
+                if (v != null) {
+                    double d = v.optDouble(0);
+                    if (d > 0) { queue = 2; type = 2; ivl = (int) Math.round(d); due = hoyCol + (int) Math.round((v.optLong(1) - hoy) / 86400000.0); }
+                    else { queue = 1; type = 1; }
+                }
+                db.execSQL("INSERT INTO cards VALUES (" + id + "," + didStats(p, h) + "," + queue + "," + type + "," + ivl + "," + due + ",2500)");
+            }
+            // Repasos anotados desde la 4.24.
+            java.util.Set<String> conLog = new HashSet<>();
+            long primero = Long.MAX_VALUE;
+            java.io.File f = new java.io.File(c.getFilesDir(), "temario_log.txt");
+            if (f.exists()) {
+                java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8"));
+                String l;
+                long ultimo = 0;
+                while ((l = r.readLine()) != null) {
+                    String[] x = l.split("\\|");
+                    if (x.length < 7 || !ids.containsKey(x[1])) continue;
+                    long t = Long.parseLong(x[0]);
+                    if (t <= ultimo) t = ultimo + 1;   // id único, como en Anki
+                    ultimo = t;
+                    primero = Math.min(primero, t);
+                    conLog.add(x[1]);
+                    db.execSQL("INSERT INTO revlog VALUES (" + t + "," + ids.get(x[1]) + "," + x[2] + "," + x[5] + "," + x[4] + ",2500," + x[6] + "," + x[3] + ")");
+                }
+                r.close();
+            }
+            // Antes de la 4.24: el primer día de cada tarjeta (como «Bien», sin tiempo).
+            java.util.Iterator<String> it = s.keys();
+            java.util.Set<Long> usados = new HashSet<>();
+            while (it.hasNext()) {
+                String cid = it.next();
+                JSONArray v = s.optJSONArray(cid);
+                if (v == null || !ids.containsKey(cid) || v.optLong(2) >= primero) continue;
+                long t = v.optLong(2);
+                while (!usados.add(t)) t++;
+                db.execSQL("INSERT OR IGNORE INTO revlog VALUES (" + t + "," + ids.get(cid) + ",3,0,0,2500,0,0)");
+            }
+            db.setTransactionSuccessful();
+        } catch (Exception e) { /* lo que se haya podido leer */ }
+        finally { db.endTransaction(); }
+        return db;
     }
 
     // ---------------- Ejercicios escribiendo (alemán) ----------------

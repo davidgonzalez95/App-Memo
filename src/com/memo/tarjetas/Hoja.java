@@ -53,16 +53,16 @@ public class Hoja {
             @Override public boolean onTouch(View v, android.view.MotionEvent e) {
                 switch (e.getActionMasked()) {
                     case android.view.MotionEvent.ACTION_DOWN:
-                        y0 = e.getRawY(); vt = android.view.VelocityTracker.obtain(); vt.addMovement(e); return true;
+                        y0 = e.getRawY(); vt = android.view.VelocityTracker.obtain(); crudo(vt, e); return true;
                     case android.view.MotionEvent.ACTION_MOVE:
-                        if (vt != null) vt.addMovement(e);
+                        if (vt != null) crudo(vt, e);
                         hoja.setTranslationY(Math.max(0, e.getRawY() - y0)); return true;
                     case android.view.MotionEvent.ACTION_UP:
                     case android.view.MotionEvent.ACTION_CANCEL:
                         float vy = 0;
-                        if (vt != null) { vt.addMovement(e); vt.computeCurrentVelocity(1000); vy = vt.getYVelocity(); vt.recycle(); vt = null; }
+                        if (vt != null) { crudo(vt, e); vt.computeCurrentVelocity(1000); vy = vt.getYVelocity(); vt.recycle(); vt = null; }
                         float dy = hoja.getTranslationY();
-                        if (dy > hoja.getHeight() * 0.25f || vy > UI.dp(Hoja.this.a, 600)) {
+                        if (dy > Math.min(hoja.getHeight() * 0.2f, UI.dp(Hoja.this.a, 140)) || vy > UI.dp(Hoja.this.a, 350)) {
                             hoja.animate().translationY(hoja.getHeight()).setDuration(160).withEndAction(new Runnable() { @Override public void run() { cierra(); } }).start();
                         } else hoja.animate().translationY(0).setDuration(160).start();
                         return true;
@@ -226,10 +226,19 @@ public class Hoja {
         h.d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
     }
 
+    /** La velocidad se mide con la posición en pantalla: la hoja baja con el dedo, y en coordenadas
+     *  de la propia vista el dedo casi no se mueve (por eso antes costaba cerrarla deslizando). */
+    static void crudo(android.view.VelocityTracker vt, android.view.MotionEvent e) {
+        android.view.MotionEvent m = android.view.MotionEvent.obtain(e);
+        m.setLocation(e.getRawX(), e.getRawY());
+        vt.addMovement(m);
+        m.recycle();
+    }
+
     /** Cierra la hoja con animación hacia abajo, o la devuelve a su sitio. */
     void suelta(View hoja, float vy) {
         float dy = hoja.getTranslationY();
-        if (dy > hoja.getHeight() * 0.25f || vy > UI.dp(a, 600)) {
+        if (dy > Math.min(hoja.getHeight() * 0.2f, UI.dp(a, 140)) || vy > UI.dp(a, 350)) {
             hoja.animate().translationY(hoja.getHeight()).setDuration(160).withEndAction(new Runnable() { @Override public void run() { cierra(); } }).start();
         } else hoja.animate().translationY(0).setDuration(160).start();
     }
@@ -307,7 +316,7 @@ public class Hoja {
 
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
             if (bajando) {
-                if (vt != null) vt.addMovement(e);
+                if (vt != null) crudo(vt, e);
                 switch (e.getActionMasked()) {
                     case android.view.MotionEvent.ACTION_MOVE:
                         hoja.setTranslationY(Math.max(0, e.getRawY() - y0));

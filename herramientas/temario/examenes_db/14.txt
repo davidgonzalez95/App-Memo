@@ -8,7 +8,7 @@
 - RESTORE TABLE main.sales.orders TO VERSION AS OF 10
 - VACUUM main.sales.orders RETAIN 0 HOURS
 ! Hay que volver a la versión de justo antes del error: la 11. La 12 es la del DELETE y la 10 perdería el MERGE.
-@ s1
+@ 2026-10-12
 
 ? Every night a team refreshes a test copy with:
 ? CREATE OR REPLACE TABLE dev.sales.orders DEEP CLONE prod.sales.orders
@@ -26,7 +26,7 @@
 - delta.columnMapping.mode = 'name'
 - delta.autoOptimize.optimizeWrite = 'true'
 ! VACUUM borra los ficheros que llevan más del tiempo de retención sin usarse (7 días por defecto). Subirlo a 30 días conserva lo que necesita el time travel.
-@ s1
+@ 2026-10-12
 
 ? steps holds ["picked", "packed", "shipped"] for order 1. What does this return?
 ? SELECT id, posexplode(steps) FROM orders WHERE id = 1
@@ -73,7 +73,7 @@
 - .option("multiLine", "true")
 - .option("cloudFiles.schemaHints", "header")
 ! Las opciones del formato CSV (header, sep…) se pasan igual que en spark.read. Sin header = true la primera línea es un dato más.
-@ s2
+@ 2026-10-24
 
 ? A landing folder receives .json files and also .tmp files written while uploads are in progress. The Auto Loader stream must ignore the .tmp files. Which option should be used?
 = .option("pathGlobFilter", "*.json")
@@ -107,7 +107,7 @@
 - CREATE TABLE main.raw.landing USING BINARYFILE
 - CREATE SCHEMA main.raw.landing MANAGED
 ! Un volumen guarda ficheros (no tablas) con permisos de Unity Catalog. Sin LOCATION es managed: Unity Catalog elige dónde.
-@ s2
+@ 2026-10-14
 
 ? The column amount holds '12.50', 'N/A' and '7'. What does this return?
 ? SELECT try_cast(amount AS DECIMAL(10,2)) FROM bronze.sales

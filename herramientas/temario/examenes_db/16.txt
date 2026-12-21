@@ -4,7 +4,7 @@
 - SELECT * FROM "sales-eu.crm.customers"
 - SELECT * FROM sales_eu.crm.customers
 ! Los nombres con caracteres especiales, como el guion, van entre comillas invertidas. Sin ellas, el guion se lee como una resta.
-@ s1
+@ 2026-10-13
 
 ? An analyst needs main.sales.orders exactly as it was at the start of yesterday, whatever the version number was. Which query works?
 = SELECT * FROM main.sales.orders TIMESTAMP AS OF date_sub(current_date(), 1)
@@ -12,7 +12,7 @@
 - SELECT * FROM main.sales.orders WHERE _commit_date = current_date() - 1
 - RESTORE TABLE main.sales.orders TO TIMESTAMP AS OF yesterday
 ! TIMESTAMP AS OF acepta una fecha u hora (también una expresión) y lee la versión vigente en ese momento. VERSION AS OF necesita un número.
-@ s1
+@ 2026-10-12
 
 ? A data engineer reads the folder of a Delta table with spark.read.parquet(path) and gets duplicated and deleted rows. Why?
 = Reading Parquet directly ignores the transaction log, so old and removed files are read too
@@ -20,7 +20,7 @@
 - spark.read.parquet reads every version of the table and merges them by key
 - The table needs OPTIMIZE before it can be read
 ! Una tabla Delta son ficheros Parquet más el log (_delta_log), que dice cuáles valen. Hay que leerla como Delta (spark.table o format("delta")).
-@ s1
+@ 2026-10-11
 
 ? The column items is ARRAY<STRUCT<sku STRING, qty INT>>. Which columns does this return?
 ? SELECT id, inline(items) FROM orders
@@ -53,7 +53,7 @@
 - .option("overwriteSchema", "false")
 - .option("cloudFiles.inferColumnTypes", "true")
 ! La tabla destino también tiene que aceptar la columna nueva: mergeSchema en la escritura deja que Delta la añada.
-@ s2
+@ 2026-10-25
 
 ? Malformed rows in daily CSV files must be saved somewhere for review, while the valid rows are loaded normally. Which reader option does this on Databricks?
 = .option("badRecordsPath", "/Volumes/main/raw/bad/")
@@ -69,7 +69,7 @@
 - spark.read.format("cloudFiles").table("bronze.events")
 - spark.readStream.format("json").load("bronze.events")
 ! Una tabla Delta se puede leer en streaming: cada ejecución procesa solo las filas añadidas desde el último checkpoint.
-@ s2
+@ 2026-12-01
 
 ? A stream on the Delta table bronze.events must start from table version 25 and ignore older data. Which option does this?
 = .option("startingVersion", 25)
@@ -85,7 +85,7 @@
 - dbutils.widgets.get("/Volumes/main/raw/landing/")
 - spark.table("main.raw.landing").files()
 ! dbutils.fs.ls lista los ficheros de una ruta, también de un volumen de Unity Catalog.
-@ s2
+@ 2026-10-14
 
 ? A column nested holds [[1, 2], [3]]. What does flatten(nested) return?
 = [1, 2, 3]

@@ -4,7 +4,7 @@
 - Copy the tables from one workspace to the other with Delta Sharing every day
 - Use the Hive metastore of the engineering workspace in both
 ! Un metastore de Unity Catalog se comparte entre los workspaces de una región: los dos ven los mismos catálogos y permisos. Delta Sharing es para compartir con otros, no para el mismo dueño en la misma región.
-@ s1
+@ 2026-10-13
 
 ? A company keeps one copy of its data in a cloud data lake for data science and another copy in a data warehouse for BI, and the two copies often disagree. Which design removes the second copy while serving both uses?
 = A lakehouse: open Delta tables in the lake used by both BI and ML, governed by Unity Catalog
@@ -28,7 +28,7 @@
 - cloudFiles.inferColumnTypes set to "true"
 - cloudFiles.schemaEvolutionMode set to "rescue"
 ! Auto Loader necesita saber el formato de los ficheros con cloudFiles.format (json, csv, parquet…). El resto de opciones son opcionales.
-@ s2
+@ 2026-10-24
 
 ? Two Auto Loader streams read two different folders and write two different bronze tables. To save time, an engineer gave both the same checkpointLocation. Strange errors and missed files follow. What is the fix?
 = Give each stream its own checkpoint location
@@ -36,7 +36,7 @@
 - Add cloudFiles.schemaLocation to the shared checkpoint
 - Use trigger(availableNow=True) on both streams
 ! El checkpoint es el marcapáginas de un stream concreto. Si dos streams comparten uno, se pisan el progreso. Cada stream necesita el suyo.
-@ s2
+@ 2026-10-20
 
 ? A stream must run all day on a cluster, but it should start a micro-batch only every 5 minutes, to make fewer, larger writes. Which trigger fits?
 = trigger(processingTime="5 minutes")
@@ -44,7 +44,7 @@
 - trigger(once=True)
 - No trigger, so it runs as fast as possible
 ! processingTime lanza un micro-batch cada cierto tiempo con el stream siempre encendido. availableNow procesa lo pendiente y se para, que encaja con un job programado, pero no con un stream que corre todo el día.
-@ s2
+@ 2026-10-20
 
 ? A daily feed sends new customers and changes to existing customers. silver.customers must be updated where customer_id already exists and receive new rows otherwise, in one atomic operation. Which statement fits?
 = MERGE INTO silver.customers t USING updates s ON t.customer_id = s.customer_id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *
@@ -76,7 +76,7 @@
 - spark.conf.set("start", "2026-01-01") and then input("start")
 - %run ./config start=2026-01-01
 ! Los widgets crean campos en la cabecera del notebook y se leen con dbutils.widgets.get; en un job, los parámetros llegan por esos mismos widgets.
-@ s2
+@ 2026-12-16
 
 ? A main notebook must run a child notebook with a timeout and use a status string that the child returns at the end. Which approach fits?
 = dbutils.notebook.run("child", 600) in the parent, and dbutils.notebook.exit("OK") in the child
@@ -92,7 +92,7 @@
 - FORMAT_OPTIONS ('header' = 'true')
 - COPY_OPTIONS ('force' = 'true')
 ! PATTERN filtra qué ficheros de la carpeta se cargan. FILEFORMAT dice cómo leerlos, no cuáles elegir.
-@ s2
+@ 2026-10-23
 
 ? A silver job converts the column event_date with to_date(event_date, 'dd/mm/yyyy'). Every date ends up in January, although the strings are like 15/08/2026. What is wrong?
 = mm means minutes; the month pattern is MM, so it should be 'dd/MM/yyyy'

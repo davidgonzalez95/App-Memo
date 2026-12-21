@@ -1,0 +1,14 @@
+# Llamar a una API REST desde un notebook
+> 1
++ **requests.get** con el token en la cabecera **Authorization** (Bearer).
+
+# ¿Dónde va el token de la API?
++ En un **secret**: dbutils.secrets.get(scope, clave). Nunca escrito en el código.
+
+# Paginación
+> 3
++ Pedir página tras página hasta una **página vacía**; luego createDataFrame → bronze.
+
+# Código 429 y volumen grande
+> 5
++ Todo corre en el **driver** (una máquina). Para volúmenes enormes: que la API deje ficheros y **Auto Loader**.

@@ -12,7 +12,7 @@
 - Job compute for development, so engineers share one cluster
 - A SQL warehouse for both, since it starts faster
 ! El all-purpose es para trabajo interactivo; para producción se usa job compute (se crea y se borra con el job, más barato) o serverless. Dejar un all-purpose encendido para el job cuesta más.
-@ s1
+@ 2026-10-17
 
 ? A streaming job writes to a Delta table every minute. After a few weeks, the table has hundreds of thousands of small files and queries are slow. Which Delta command compacts them into fewer, larger files?
 = OPTIMIZE
@@ -28,7 +28,7 @@
 - .option("mode", "DROPMALFORMED")
 - .option("multiLine", "true")
 ! FAILFAST para en el primer registro roto. PERMISSIVE (por defecto) lo carga con NULL y lo guarda en la columna de corruptos; DROPMALFORMED lo salta sin avisar.
-@ s2
+@ 2026-11-05
 
 ? orders has four rows with these items arrays: [A, B], [], NULL and [C, D, E]. How many rows does orders.select("id", F.explode("items")) return?
 = 5
@@ -52,7 +52,7 @@
 - FORMAT_OPTIONS ('header' = 'false')
 - PATTERN = '*_new.csv'
 ! mergeSchema en COPY_OPTIONS deja que la tabla gane columnas nuevas. force solo vuelve a cargar ficheros ya cargados.
-@ s2
+@ 2026-10-22
 
 ? A new Auto Loader stream is started on a folder that already holds two years of files that were loaded by another process. Only files arriving from now on must be ingested. Which option fits?
 = cloudFiles.includeExistingFiles set to false
@@ -68,7 +68,7 @@
 - .trigger(processingTime="1 minute")
 - .outputMode("complete")
 ! Un stream que escribe a una tabla necesita checkpointLocation: ahí guarda qué ha procesado para seguir tras un fallo sin repetir ni perder datos.
-@ s2
+@ 2026-10-20
 
 ? A silver job applies a Python UDF that only converts a column to upper case and trims it. On 2 billion rows it is very slow. What is the best change?
 = Replace the UDF with the built-in functions F.upper and F.trim
@@ -84,7 +84,7 @@
 - spark.table("main.raw.landing").collect()
 - dbutils.widgets.get("/Volumes/main/raw/landing/")
 ! Los volúmenes se usan con rutas /Volumes/catálogo/esquema/volumen/. El nombre de tres partes con puntos es para tablas, no para rutas de ficheros.
-@ s2
+@ 2026-10-14
 
 ? An engineer writes spark.read.format("cloudFiles").option("cloudFiles.format", "json").load(path) and gets an error. What is wrong?
 = Auto Loader is a streaming source, so it must be used with spark.readStream
@@ -92,7 +92,7 @@
 - Auto Loader cannot read JSON, only CSV and Parquet
 - The path must point to a single file, not a folder
 ! cloudFiles solo funciona con readStream. Para cargar como un batch se usa readStream con trigger(availableNow=True).
-@ s2
+@ 2026-10-24
 
 ? A data engineer must add a column total = qty * price while keeping all existing columns, writing the formula as a SQL expression. Which call does this?
 = df.selectExpr("*", "qty * price AS total")

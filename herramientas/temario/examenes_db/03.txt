@@ -12,7 +12,7 @@
 - Use the legacy Hive metastore of the first workspace in the other two
 - Share the tables between workspaces with Delta Sharing only
 ! Un metastore de Unity Catalog es por región y se puede asignar a varios workspaces: todos ven los mismos catálogos y permisos.
-@ s1
+@ 2026-10-13
 
 ? A partner company that does not use Databricks must read a few live Delta tables, without copying the data to them by FTP. Which feature is built for this?
 = Delta Sharing, the open protocol for sharing data
@@ -28,7 +28,7 @@
 - Rename the target table and run it again
 - Use INSERT OVERWRITE instead of COPY INTO
 ! COPY INTO recuerda los ficheros ya cargados y los salta. Con force = true los vuelve a cargar todos.
-@ s2
+@ 2026-10-23
 
 ? An Auto Loader stream watches a folder that receives millions of files per day, and listing the directory on each micro-batch has become slow and expensive. Which change is designed for this?
 = Switch to file notification mode
@@ -36,7 +36,7 @@
 - Use spark.read instead of spark.readStream
 - Delete the checkpoint so Auto Loader starts over
 ! En modo directory listing Auto Loader lista la carpeta; con muchos ficheros conviene el modo de notificaciones, que recibe un aviso por cada fichero nuevo. Borrar el checkpoint haría releer todo.
-@ s2
+@ 2026-10-26
 
 ? An analyst wants to query CSV files in a volume directly from SQL, with the header row and schema inferred, without creating a table first. Which statement works?
 = SELECT * FROM read_files('/Volumes/main/raw/files/', format => 'csv', header => true)
@@ -44,7 +44,7 @@
 - SELECT * FROM cloudFiles('/Volumes/main/raw/files/')
 - SELECT * FROM STREAM '/Volumes/main/raw/files/'
 ! read_files es una función de SQL que lee ficheros e infiere el esquema; las opciones se pasan con =>. cloudFiles es el formato de Auto Loader en readStream, no una función de SQL.
-@ s2
+@ 2026-10-21
 
 ? Two streaming queries write to two different Delta tables, but the engineer configured both with the same checkpointLocation. What is the correct practice?
 = Each streaming query must have its own checkpoint location
@@ -52,7 +52,7 @@
 - The checkpoint location is optional for Delta targets
 - Only the first query needs a checkpoint location
 ! El checkpoint guarda por dónde va cada stream. Si dos lo comparten, uno pisa el progreso del otro.
-@ s2
+@ 2026-10-20
 
 ? An Auto Loader stream must ignore new columns that appear in the source files: the stream must not fail and the table schema must not change. Which schema evolution mode fits?
 = none
@@ -60,7 +60,7 @@
 - failOnNewColumns
 - rescue
 ! Con none no evoluciona el esquema ni falla. addNewColumns para el stream y añade la columna; failOnNewColumns falla; rescue guarda lo nuevo en _rescued_data.
-@ s2
+@ 2026-10-25
 
 ? An Auto Loader stream infers the schema of JSON files with default options. In the resulting table, the numeric field price has type STRING. Which option makes Auto Loader infer numbers and other types?
 = cloudFiles.inferColumnTypes set to true
@@ -68,7 +68,7 @@
 - cloudFiles.format set to number
 - cloudFiles.useNotifications set to true
 ! Por defecto, en formatos de texto como JSON y CSV, Auto Loader infiere todas las columnas como texto. inferColumnTypes = true infiere los tipos de verdad.
-@ s2
+@ 2026-10-24
 
 ? A notebook used by a scheduled job must receive a parameter region and read it in Python. Which call reads its value?
 = dbutils.widgets.get("region")
@@ -76,7 +76,7 @@
 - dbutils.notebook.exit("region")
 - os.environ["region"]
 ! Los parámetros de un notebook llegan como widgets y se leen con dbutils.widgets.get.
-@ s2
+@ 2026-12-16
 
 ? An orders table has an array column steps with the stages of each order in order. The report needs each stage together with its position (0, 1, 2…). Which function provides the position?
 = posexplode(steps)

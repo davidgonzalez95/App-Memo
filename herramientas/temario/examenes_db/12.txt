@@ -6,7 +6,7 @@
 - Nothing new, because RESTORE does not create a version
 - A new version 6 that replaces the old versions 6 to 8
 ! RESTORE no borra historia: crea una versión nueva (la 9) con el contenido de la 5. Las versiones 6 a 8 siguen en el historial.
-@ s1
+@ 2026-10-12
 
 ? Before cleaning a large Delta table, a data engineer wants to see which data files VACUUM would remove, without deleting anything. Which command does this?
 = VACUUM main.sales.orders DRY RUN
@@ -14,7 +14,7 @@
 - DESCRIBE DETAIL main.sales.orders
 - OPTIMIZE main.sales.orders DRY RUN
 ! DRY RUN lista los ficheros que se borrarían y no toca nada. RETAIN 0 HOURS borraría de verdad, incluso ficheros que necesita el time travel.
-@ s1
+@ 2026-10-12
 
 ? Several analysts share one classic all-purpose cluster to query Unity Catalog tables, some of them with row filters. Which access mode should the cluster use?
 = Standard access mode (formerly shared)
@@ -22,7 +22,7 @@
 - Dedicated access mode assigned to the team lead's user
 - Any mode, because Unity Catalog ignores the cluster settings
 ! Standard (antes shared) deja que varios usuarios usen el mismo cluster con Unity Catalog, aislados entre sí. No isolation shared no funciona con Unity Catalog, y dedicated es para un solo usuario o grupo.
-@ s1
+@ 2026-10-15
 
 ? The table orders has these rows: (1, ["A","B"]), (2, []), (3, NULL), (4, ["C"]). How many rows does this return?
 ? orders.select("id", explode("items").alias("it")).count()
@@ -58,7 +58,7 @@
 - The stream refuses to start until the old checkpoint is restored
 - Only files that arrive after the restart are processed
 ! El checkpoint es la memoria de qué ficheros ya se leyeron. Sin él, Auto Loader empieza de cero y vuelve a cargarlo todo.
-@ s2
+@ 2026-10-20
 
 ? A scheduled job runs this code every hour, but each run never ends and the next runs are skipped:
 ? (spark.readStream.format("cloudFiles")
@@ -73,7 +73,7 @@
 - .option("cloudFiles.maxFilesPerTrigger", 1)
 - .option("mergeSchema", "true") before toTable
 ! Sin trigger, el stream sigue encendido esperando ficheros. availableNow procesa lo pendiente y se para, como un batch.
-@ s2
+@ 2026-10-20
 
 ? A COPY INTO statement loads CSV files with a header line into a table created without columns. After the load, the columns are named _c0, _c1, _c2 and the header appears as a data row. What is missing?
 = FORMAT_OPTIONS ('header' = 'true')
@@ -81,7 +81,7 @@
 - COPY_OPTIONS ('force' = 'true')
 - FILEFORMAT = TEXT
 ! Sin header = true, la primera línea se lee como datos y las columnas reciben nombres genéricos _c0, _c1…
-@ s2
+@ 2026-10-22
 
 ? A CSV file has 100 data lines, and 3 of them are malformed. It is read with a defined schema and this option:
 ? spark.read.schema(s).option("mode", "DROPMALFORMED").csv(path)
@@ -91,7 +91,7 @@
 - 3
 - 0, because the read fails
 ! DROPMALFORMED descarta las líneas mal formadas y sigue. FAILFAST haría fallar la lectura; PERMISSIVE las dejaría con NULL.
-@ s2
+@ 2026-11-05
 
 ? A stream reads a Kafka topic with spark.readStream.format("kafka"). In the bronze table, the column value shows bytes instead of the JSON text. Which expression fixes it?
 = col("value").cast("string")
@@ -107,7 +107,7 @@
 - .option("cloudFiles.includeFileName", "true")
 - .select("*", "_rescued_data.path")
 ! La columna oculta _metadata da datos de cada fichero, como file_path. input_file_name() es la forma antigua y no se recomienda con Unity Catalog.
-@ s2
+@ 2026-10-23
 
 ? Dates arrive as '03/11/2026', meaning 3 November. The silver table shows 2026-03-11 for them. Which expression was most likely used?
 = to_date(order_date, 'MM/dd/yyyy')

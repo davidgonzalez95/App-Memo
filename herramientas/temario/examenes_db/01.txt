@@ -4,7 +4,7 @@
 - A job cluster created by a scheduled Lakeflow Job
 - A classic SQL warehouse with the maximum cluster size
 ! Serverless arranca en segundos y no hay que gestionar nada; para SQL y BI con picos es la opción recomendada.
-@ s1
+@ 2026-10-17
 
 ? A data engineer wants to reference the table orders in the schema sales of the catalog prod from a notebook attached to Unity Catalog. Which name is fully qualified?
 = prod.sales.orders
@@ -12,7 +12,7 @@
 - prod.orders
 - hive_metastore.sales.orders
 ! Unity Catalog usa tres niveles: catálogo.esquema.tabla.
-@ s1
+@ 2026-10-13
 
 ? An analyst accidentally ran a DELETE without a WHERE clause on a managed Delta table 20 minutes ago. Which command restores the table to its state before the DELETE?
 = RESTORE TABLE sales.orders TO VERSION AS OF <version before the DELETE>
@@ -20,7 +20,7 @@
 - REFRESH TABLE sales.orders
 - ALTER TABLE sales.orders SET TBLPROPERTIES ('delta.rollback' = 'true')
 ! Delta guarda versiones: DESCRIBE HISTORY para ver la versión y RESTORE para volver. VACUUM borraría justo los ficheros antiguos que necesitas.
-@ s1
+@ 2026-10-12
 
 ? New CSV files land every few minutes in a cloud storage folder. The team wants to ingest only new files incrementally, without tracking file names themselves, and the pipeline must keep working when files arrive late. What should they use?
 = Auto Loader (cloudFiles) with a checkpoint location
@@ -28,7 +28,7 @@
 - A CREATE TABLE AS SELECT over the folder each hour
 - dbutils.fs.ls to list files and compare names with a Delta table
 ! Auto Loader recuerda en el checkpoint qué ficheros ya leyó y solo procesa los nuevos.
-@ s2
+@ 2026-10-24
 
 ? An Auto Loader stream reads JSON with schema inference. A new field appears in the source files. With the default schema evolution mode, what happens?
 = The stream fails, the new column is added to the schema, and the stream works again after a restart
@@ -36,7 +36,7 @@
 - The new field is written to _rescued_data and the schema never changes
 - The stream continues and adds the column without stopping
 ! El modo por defecto es addNewColumns: para el stream, actualiza el esquema y al reiniciar sigue con la columna nueva. Por eso se pone en un job con reintentos.
-@ s2
+@ 2026-10-25
 
 ? With Auto Loader in schema evolution mode rescue, a value arrives as text in a column defined as INT. Where does that value go?
 = To the _rescued_data column, as JSON
@@ -84,7 +84,7 @@
 - trigger(continuous='1 second')
 - trigger(once=False)
 ! availableNow procesa todo lo pendiente (en varios lotes) y termina.
-@ s2
+@ 2026-10-20
 
 ? A company wants to ingest data from Salesforce into Delta tables with a managed, low-code connector and incremental loads. Which Databricks feature is designed for this?
 = Lakeflow Connect

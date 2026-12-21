@@ -1,0 +1,20 @@
+# ¿De qué está hecha una tabla Delta?
+> 1
++ Ficheros **Parquet** + la carpeta **_delta_log** (el diario). Cada cambio = una versión.
+
+# ¿Cómo se lee una tabla Delta?
++ Se lee el log y se abren **solo los ficheros vigentes**.
++ Cada **10 versiones**, un **checkpoint** (resumen en Parquet) para no releer cientos de JSON.
+
+# ACID en Delta
+> 3
+
+# ¿Qué hace un UPDATE por dentro?
+> 4 6
+
+# Un job falla a mitad de escribir
+> a8:0
++ Sin entrada en el log, el cambio **no existe**: los lectores ven la última versión confirmada.
+
+# Dos escrituras chocan
+> 7

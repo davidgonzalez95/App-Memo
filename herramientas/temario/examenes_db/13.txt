@@ -8,7 +8,7 @@
 - hive_metastore.sales.orders
 - main.default.orders
 ! USE CATALOG y USE SCHEMA fijan el catálogo y el esquema por defecto; un nombre suelto se completa como catálogo.esquema.tabla.
-@ s1
+@ 2026-10-13
 
 ? DESCRIBE DETAIL main.web.clicks returns numFiles = 48,000 and sizeInBytes of about 12 GB. Queries on the table are slow. What is the most likely problem, and the fix?
 = Too many small files; run OPTIMIZE to compact them
@@ -66,7 +66,7 @@
 - The stream adds coupon as a new column without stopping
 - The new field is dropped without any trace
 ! En modo rescue el esquema no cambia y el stream no se para: lo que no encaja, como una columna nueva, se guarda en _rescued_data.
-@ s2
+@ 2026-10-25
 
 ? This code fails on Databricks with an error that a checkpoint location must be specified:
 ? df.writeStream.toTable("main.bronze.events")
@@ -76,7 +76,7 @@
 - .outputMode("append")
 - .trigger(availableNow=True)
 ! Cada stream que escribe necesita su checkpoint para recordar por dónde va. schemaLocation es solo para el esquema de Auto Loader.
-@ s2
+@ 2026-10-20
 
 ? A folder contains files such as sales_2026-12-01.csv, returns_2026-12-01.csv and readme.txt. COPY INTO must load only the sales files. Which clause should be added?
 = PATTERN = 'sales_*.csv'
@@ -84,7 +84,7 @@
 - FORMAT_OPTIONS ('pathGlobFilter' = 'csv')
 - COPY_OPTIONS ('force' = 'true')
 ! PATTERN filtra los ficheros por nombre con comodines dentro de la carpeta de origen.
-@ s2
+@ 2026-10-23
 
 ? This stream fails with "Schema must be specified when creating a streaming source DataFrame":
 ? spark.readStream.format("json").load("/Volumes/main/raw/logs/")
@@ -94,7 +94,7 @@
 - Replace readStream with read and keep everything else
 - Add .option("mode", "PERMISSIVE") to the reader
 ! El lector de ficheros en streaming normal exige un esquema. Auto Loader sí puede inferirlo y guardarlo en su schemaLocation.
-@ s2
+@ 2026-10-24
 
 ? A team set up Lakehouse Federation to a PostgreSQL database as the foreign catalog pg. An engineer runs INSERT INTO pg.public.customers SELECT … and gets an error. Why?
 = Federated tables are read-only from Databricks

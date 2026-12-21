@@ -1,0 +1,8 @@
+# Un job falla a mitad de escribir en Delta
++ Los lectores ven la **última versión confirmada**: sin entrada en el log, la escritura no existe.
+
+# Deshacer un borrado y conservar el historial
++ **RESTORE TABLE … TO VERSION AS OF n**: crea una versión nueva. VACUUM y OPTIMIZE no deshacen nada.
+
+# VERSION AS OF de hace 20 días tras VACUUM
++ **Falla**: VACUUM borró los ficheros de más de 7 días que la versión actual no usa.

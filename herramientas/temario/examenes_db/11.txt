@@ -4,7 +4,7 @@
 - A cluster pool
 - Photon
 ! Auto-termination apaga el cluster tras X minutos sin uso. Autoscaling cambia el número de workers, pero no lo apaga.
-@ s1
+@ 2026-10-15
 
 ? In PySpark, a data engineer must read version 12 of the Delta table retail.silver.orders into a DataFrame. Which code does this?
 = spark.read.option("versionAsOf", 12).table("retail.silver.orders")
@@ -12,7 +12,7 @@
 - spark.read.option("timestampAsOf", 12).table("retail.silver.orders")
 - spark.table("retail.silver.orders@12").restore()
 ! En PySpark el time travel se pide con la opción versionAsOf (o timestampAsOf con una fecha). No hay columna version en la tabla.
-@ s1
+@ 2026-10-12
 
 ? Store managers want to ask questions about sales in plain English and get answers from governed tables, without writing SQL. Which Databricks feature is designed for this?
 = An AI/BI Genie space on the curated tables
@@ -28,7 +28,7 @@
 - .option("header", "true")
 - .option("cloudFiles.schemaEvolutionMode", "none")
 ! Con Auto Loader el formato va en format("cloudFiles") y el tipo de fichero en la opción cloudFiles.format.
-@ s2
+@ 2026-10-24
 
 ? In a Python notebook, a %sql cell runs SELECT * FROM retail.gold.top_products. The next Python cell must use that result as a DataFrame without running the query again. What can it use?
 = The implicit DataFrame _sqldf
@@ -52,7 +52,7 @@
 - spark.readStream.format("cloudFiles").table("bronze.orders")
 - spark.read.format("delta").option("readChangeFeed", "false")
 ! Una tabla Delta puede ser fuente de streaming: readStream.table procesa las filas nuevas que se añaden. Auto Loader (cloudFiles) es para ficheros, no tablas.
-@ s2
+@ 2026-12-01
 
 ? A notebook runs stream_df.write.saveAsTable("silver.orders") on a DataFrame created with spark.readStream, and it fails. What is the correct way to write it?
 = stream_df.writeStream.option("checkpointLocation", chk).toTable("silver.orders")
@@ -60,7 +60,7 @@
 - stream_df.collect() and then insert the rows
 - stream_df.write.format("delta").start()
 ! Un DataFrame de streaming se escribe con writeStream (con su checkpoint) y toTable; write es solo para lotes.
-@ s2
+@ 2026-10-20
 
 ? Before configuring ingestion, an engineer wants to check which files are in the volume /Volumes/retail/raw/pos/ from a Python notebook. Which command lists them?
 = dbutils.fs.ls("/Volumes/retail/raw/pos/")
@@ -68,7 +68,7 @@
 - SHOW TABLES IN retail.raw.pos
 - dbutils.widgets.get("/Volumes/retail/raw/pos/")
 ! dbutils.fs.ls (o %fs ls) lista los ficheros de una ruta, también de un volumen. SHOW TABLES lista tablas, no ficheros.
-@ s2
+@ 2026-10-14
 
 ? A retailer receives point-of-sale files continuously from 4,000 stores, and the total will grow to hundreds of millions of files. The team wants scalable incremental ingestion in Python. Which option fits best?
 = Auto Loader
@@ -76,7 +76,7 @@
 - spark.read over the whole folder each hour
 - Uploading the files in the UI
 ! Auto Loader está pensado para millones de ficheros y para ir incorporando solo lo nuevo. COPY INTO va bien para miles de ficheros en SQL, no para este volumen.
-@ s2
+@ 2026-10-23
 
 ? An engineer broke a notebook with yesterday's edits and the notebook is not in a Git folder. How can they get the earlier content back?
 = Open the notebook's version history and restore a previous version

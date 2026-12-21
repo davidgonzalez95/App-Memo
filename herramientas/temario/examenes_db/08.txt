@@ -20,7 +20,7 @@
 - SHOW GRANTS ON TABLE loans
 - SHOW TBLPROPERTIES loans
 ! DESCRIBE HISTORY lista las versiones con fecha, usuario y operación (WRITE, MERGE, DELETE…). DESCRIBE DETAIL da tamaño, ubicación y número de ficheros.
-@ s1
+@ 2026-10-12
 
 ? A SQL team loads card-payment CSV files with COPY INTO. A new column merchant_country appears in this week's files and must be added to the target table automatically. Which option should be used?
 = COPY_OPTIONS ('mergeSchema' = 'true')
@@ -28,7 +28,7 @@
 - FORMAT_OPTIONS ('header' = 'false')
 - PATTERN = '*merchant_country*'
 ! mergeSchema en COPY_OPTIONS deja que COPY INTO añada columnas nuevas a la tabla. force vuelve a cargar ficheros ya cargados, que no es lo que se pide.
-@ s2
+@ 2026-10-22
 
 ? A batch read of transfer CSV files must stop immediately at the first malformed record, so that no partial data is loaded. Which reader mode should be set?
 = mode FAILFAST
@@ -36,7 +36,7 @@
 - mode DROPMALFORMED
 - multiLine true
 ! FAILFAST lanza error al primer registro mal formado. PERMISSIVE (el defecto) mete lo malo en una columna de registros corruptos y DROPMALFORMED lo descarta en silencio.
-@ s2
+@ 2026-11-05
 
 ? To "clean up", an engineer deleted the checkpoint folder of an Auto Loader stream that writes to bronze.transfers, then restarted the stream with the same code. What happens?
 = It reads every file again, so bronze gets duplicate rows
@@ -44,7 +44,7 @@
 - The stream fails forever until the original checkpoint is restored
 - Only the files that arrived while the stream was stopped are processed, as usual
 ! El checkpoint es el marcapáginas: guarda qué ficheros ya se leyeron. Si se borra, Auto Loader empieza de cero y vuelve a cargar todo.
-@ s2
+@ 2026-10-20
 
 ? A main notebook must run the notebook monthly_fees with a parameter month=2026-11, wait for it, and receive a status string it returns. Which approach fits?
 = dbutils.notebook.run("monthly_fees", 600, {"month": "2026-11"}) and dbutils.notebook.exit in the child
@@ -92,7 +92,7 @@
 - trigger(once=True)
 - trigger(continuous="10 minutes")
 ! processingTime lanza un micro-lote cada intervalo y sigue en marcha. availableNow procesa lo pendiente y se para.
-@ s2
+@ 2026-10-20
 
 ? This code flags large transfers: df.withColumn("flag", F.when(F.col("amount") > 10000, "HIGH")). What is flag for a transfer of 500?
 = NULL

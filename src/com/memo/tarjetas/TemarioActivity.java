@@ -142,6 +142,8 @@ public class TemarioActivity extends Activity {
     JSONObject srs;
     boolean vuelta;
     String nombreMazo;
+    String cartaVista;      // la tarjeta en pantalla y desde cuándo (para el tiempo de cada repaso)
+    long cartaDesde;
 
     void empiezaTarjetas() {
         int pad = getIntent().getIntExtra("pad", 0), hijo = getIntent().getIntExtra("hijo", -1);
@@ -183,6 +185,7 @@ public class TemarioActivity extends Activity {
         }
         progreso(0, UI.VERDE);
         final Temario.Carta c = q.get(0);
+        if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
         final int color = Temario.color(c.d);
         // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
         LinearLayout cara = UI.columna(this);
@@ -260,7 +263,7 @@ public class TemarioActivity extends Activity {
                 b.setTextSize(14 * UI.ESCALA);
                 b.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
                 b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-                    Temario.responde(col.aj, srs, c, bt);
+                    Temario.responde(TemarioActivity.this, col.aj, srs, c, bt, System.currentTimeMillis() - cartaDesde);
                     vuelta = false;
                     tarjeta();
                     arriba();
@@ -838,6 +841,14 @@ public class TemarioActivity extends Activity {
             String clave = "dbExNota_" + Temario.examenes(this).optJSONObject(examenN).optString("id");
             if (pct > col.aj.entero(clave, -1)) col.aj.pon(clave, pct);
         }
+        // Historial para Progreso › Exámenes › Databricks (desde la 4.24): segundos|id|nota|prueba|bien/total por sección.
+        StringBuilder sec = new StringBuilder();
+        for (int i = 0; i < 7; i++) sec.append(i > 0 ? "," : "").append(porS[i][0]).append('/').append(porS[i][1]);
+        String hid = Temario.examenes(this).optJSONObject(examenN).optString("id");
+        String hh = (System.currentTimeMillis() / 1000) + "|" + hid + "|" + pct + "|" + (practica ? 1 : 0) + "|" + sec + "\n" + col.aj.texto("dbHist", "");
+        String[] hl = hh.split("\n");
+        if (hl.length > 300) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < 300; i++) sb.append(hl[i]).append('\n'); hh = sb.toString(); }
+        col.aj.pon("dbHist", hh);
         titulo.setText(titEx + " · resultado");
         derecha.setText("");
         progreso(1, UI.AZUL);

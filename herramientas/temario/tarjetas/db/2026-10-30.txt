@@ -1,0 +1,16 @@
+# Una task tarda mucho más que las demás
+> 2
++ Bounds mal puestos o columna **desigual** (huecos o datos amontonados). Mejor un id uniforme.
+
+# numPartitions = 500 contra producción
++ Son **500 conexiones a la vez**: puede tumbar la base de datos. El límite lo pone la BD, no el cluster.
++ También limita las conexiones simultáneas **al escribir**.
+
+# ¿Qué columna sirve como partitionColumn?
++ **Numérica, de fecha o timestamp**. Un texto (email) no vale.
++ Los **NULL** van a la primera partición (OR id IS NULL).
++ Si falta una de las 4 opciones: **IllegalArgumentException** (todas o ninguna).
+
+# fetchsize
+> 10
++ Filas que trae cada viaje por la red. Algunos drivers traen muy pocas (Oracle, **10**): subirlo = menos viajes.

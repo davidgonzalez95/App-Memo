@@ -4,7 +4,7 @@
 - Time travel only works on external tables
 - VERSION AS OF needs the table to be cached first
 ! VACUUM borra los ficheros que ya no usa la versión actual y que superan la retención (7 días por defecto). Sin esos ficheros no se puede viajar a versiones antiguas.
-@ s1
+@ 2026-10-12
 
 ? A dispatcher reports that the shipments table looked correct at 08:00 this morning, but a bad update ran at 09:15. An analyst only needs to read the 08:00 data for a report and must not change the table. Which query fits?
 = SELECT * FROM logistics.silver.shipments TIMESTAMP AS OF '2026-12-21T08:00:00'
@@ -12,7 +12,7 @@
 - DESCRIBE HISTORY logistics.silver.shipments AS OF '2026-12-21T08:00:00'
 - SELECT * FROM logistics.silver.shipments WHERE _commit_time <= '2026-12-21T08:00:00'
 ! TIMESTAMP AS OF lee la tabla tal como estaba, sin tocarla. RESTORE sí cambia la tabla (crea una versión nueva). DESCRIBE HISTORY solo enseña la lista de versiones.
-@ s1
+@ 2026-10-12
 
 ? A logistics team uses classic job clusters for many short jobs, and each run waits several minutes for cloud machines to start. They cannot move to serverless yet. Which feature keeps idle, ready-to-use instances so clusters start faster?
 = Cluster pools
@@ -52,7 +52,7 @@
 - rescue
 - none
 ! failOnNewColumns para el stream y no cambia el esquema. addNewColumns (el defecto) también para, pero añade la columna; rescue y none siguen sin parar.
-@ s2
+@ 2026-10-25
 
 ? A SQL query must return one row per stop of each route, from the array column stops, and keep the routes whose array is empty. Which clause does this?
 = LATERAL VIEW OUTER explode(r.stops) t AS stop
@@ -76,7 +76,7 @@
 - Lakehouse Federation with a foreign catalog
 - A COPY INTO statement scheduled hourly
 ! Lakeflow Connect trae conectores gestionados para aplicaciones SaaS como ServiceNow, con cargas incrementales. Auto Loader y COPY INTO leen ficheros, no APIs; Federation consulta bases de datos sin copiar.
-@ s2
+@ 2026-10-27
 
 ? A Python function in a notebook returns wrong delivery times for some rows. The engineer wants to pause inside the function, step line by line and inspect variables, without leaving the notebook. What can they use?
 = The notebook's built-in Python debugger with breakpoints
@@ -92,7 +92,7 @@
 - FORMAT_OPTIONS ('prefix' = 'dhl')
 - COPY_OPTIONS ('mergeSchema' = 'dhl')
 ! PATTERN elige ficheros con un patrón de nombre (glob). FORMAT_OPTIONS describe el formato y COPY_OPTIONS el comportamiento de la carga.
-@ s2
+@ 2026-10-23
 
 ? parcels has 100 rows. Each parcel has a warehouse_id, but the warehouses table lists warehouse W7 twice by mistake, and 10 parcels belong to W7. How many rows does parcels.join(warehouses, "warehouse_id", "left") return?
 = 110

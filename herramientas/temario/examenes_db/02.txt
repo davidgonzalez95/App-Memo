@@ -4,7 +4,7 @@
 - The Spark UI event timeline
 - The checkpoint folder of the last streaming query
 ! Cada escritura de Delta se confirma como una entrada en _delta_log: si no llega a confirmarse, para los lectores no existe. Eso da las transacciones ACID. El checkpoint de streaming es otra cosa (dónde va leyendo un stream).
-@ s1
+@ 2026-10-11
 
 ? An analyst wants to compare today's numbers with the content of the Delta table sales.orders exactly as it was at version 12, without changing the table. Which query does this?
 = SELECT * FROM sales.orders VERSION AS OF 12
@@ -12,7 +12,7 @@
 - SELECT * FROM sales.orders WHERE _version = 12
 - DESCRIBE HISTORY sales.orders VERSION 12
 ! Time travel con VERSION AS OF solo lee la versión antigua. RESTORE sí cambia la tabla (la devuelve a esa versión), y DESCRIBE HISTORY solo lista versiones.
-@ s1
+@ 2026-10-12
 
 ? A team runs heavy SQL aggregations on large Delta tables and wants them to run faster without rewriting any code. Which Databricks feature speeds up these queries automatically when it is enabled on the compute?
 = Photon, the vectorized query engine
@@ -20,7 +20,7 @@
 - Delta Sharing
 - Git folders
 ! Photon es un motor nativo que ejecuta SQL y DataFrames más rápido sin cambiar el código. Auto Loader es para ingerir ficheros, no para acelerar consultas.
-@ s1
+@ 2026-10-15
 
 ? An Auto Loader stream reads CSV files with schema inference. The engineer wants all columns inferred, but amount must always be DECIMAL(10,2) even when the first files look like integers. Which option achieves this?
 = cloudFiles.schemaHints set to "amount DECIMAL(10,2)"
@@ -28,7 +28,7 @@
 - cloudFiles.schemaEvolutionMode set to rescue
 - mergeSchema set to true on the writer
 ! schemaHints fija el tipo de unas columnas y deja inferir el resto. Poner inferColumnTypes a false hace lo contrario: todo queda como texto.
-@ s2
+@ 2026-10-24
 
 ? An Auto Loader stream with schema inference fails to start with an error asking for a location to store the inferred schema. Which option is missing?
 = cloudFiles.schemaLocation
@@ -36,7 +36,7 @@
 - cloudFiles.format
 - cloudFiles.maxFilesPerTrigger
 ! Para inferir y evolucionar el esquema, Auto Loader necesita cloudFiles.schemaLocation, donde guarda el esquema y sus versiones. Muchas veces se usa la misma ruta que el checkpoint, pero la opción que pide es esta.
-@ s2
+@ 2026-10-24
 
 ? A notebook must reuse helper functions defined in another notebook, so that the functions are available in the current notebook's Python session. Which command does this?
 = %run ./helpers
@@ -52,7 +52,7 @@
 - dbfs:/main/ingest/raw/landing
 - /Workspace/main/ingest/raw/landing
 ! Las rutas de volúmenes siguen el orden de Unity Catalog: /Volumes/<catálogo>/<esquema>/<volumen>/<carpeta>.
-@ s2
+@ 2026-10-14
 
 ? An engineer develops PySpark code in a local IDE and wants to run it against a Databricks cluster, with the IDE's debugger and without copying code into notebooks. What should be used?
 = Databricks Connect

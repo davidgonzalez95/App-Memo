@@ -1,0 +1,19 @@
+# ¿Qué es Auto Loader por dentro?
+> 0 1
++ Structured Streaming con **format("cloudFiles")**: siempre con **readStream**, nunca spark.read.
+
+# ¿Para qué sirve schemaLocation?
+> 2
++ Es **obligatorio** para inferir: ahí se guarda y versiona el esquema.
+
+# En JSON todas las columnas salen como string
+> 3
++ Es lo normal: activa **cloudFiles.inferColumnTypes** o usa schema hints.
+
+# Schema hints
+> 5
++ Corrige **una columna** sin escribir el esquema entero; el resto se sigue infiriendo.
+
+# Un dato que no encaja en el esquema
+> 6
++ Va a **_rescued_data** en vez de perderse.

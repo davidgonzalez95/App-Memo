@@ -1,0 +1,388 @@
+? A data engineer saves a notebook in the workspace. A colleague says the notebook is stored in the same cloud bucket as the Delta tables. Where are notebooks and job definitions kept?
+= In the control plane, which Databricks manages in its own cloud account
+- In the customer's S3 bucket, next to the Parquet files of the tables
+- On the local disk of the driver node of the last cluster used
+- In the _delta_log folder of the default schema
+! El control plane (la «oficina») guarda la web, los notebooks, los jobs y el gestor de clusters. Los datos de las tablas sí están en tu nube, pero los notebooks no van con ellos.
+@ 2026-10-10
+
+? Which of these components belongs to the Databricks control plane?
+= The job scheduler
+- The worker VMs of a classic cluster
+- The Parquet files of a Delta table
+- The customer's ADLS storage account
+! El planificador de jobs, la web y el gestor de clusters están en el control plane. Las máquinas son del compute plane y los ficheros están en el almacenamiento de tu nube.
+@ 2026-10-10
+
+? Ana clicks Run in a notebook attached to a classic cluster. The code reads s3://sales/2026/. Which component actually reads the files from S3?
+= The cluster in the compute plane
+- The control plane, which then sends the rows to the cluster
+- Ana's browser, through the workspace URL
+- The job scheduler of the workspace
+! El navegador manda la orden al control plane, este pide el cluster y es el cluster (compute plane) el que lee y escribe en tu S3. El control plane no procesa los datos de negocio.
+@ 2026-10-10
+
+? A company wants separate environments for development and production in Databricks. How is this usually organized?
+= Several workspaces, such as dev and prod, under the same Databricks account
+- One workspace for each user, each with its own Databricks account
+- A single workspace, because an account can hold only one workspace
+- One Databricks account per environment, because workspaces cannot share an account
+! Una cuenta de Databricks puede tener varios workspaces; lo normal es uno para dev y otro para prod, cada uno con su URL, carpetas, jobs y clusters.
+@ 2026-10-10
+
+? Classic clusters take several minutes to start, while serverless compute starts in seconds. Why?
+= Databricks keeps machines ready in its own account for serverless compute
+- Serverless compute runs the code inside the control plane
+- Serverless compute reuses idle VMs from the customer's cloud account
+- Serverless compute does not use Spark, so there is nothing to start
+! En serverless las máquinas están en la cuenta de Databricks, que las tiene ya preparadas. En el clásico se crean VMs nuevas en tu cuenta de nube y eso tarda.
+@ 2026-10-10
+
+? A regulator requires that every virtual machine that processes the company's data runs inside the company's own cloud account. Which compute meets this rule?
+= Classic compute, such as an all-purpose or job cluster
+- Serverless compute for notebooks
+- A serverless SQL warehouse
+- Serverless compute for jobs
+! En el compute clásico las VMs se crean en tu cuenta de AWS, Azure o GCP. Todo lo serverless corre en máquinas de la cuenta de Databricks.
+@ 2026-10-10
+
+? A company is moving to Databricks and asks if its sales data must be copied into Databricks' own storage first. What is correct?
+= No: table data stays in the company's cloud storage, and the compute reads it there
+- Yes: Delta tables can only be stored in the control plane database
+- Yes: data must be uploaded to the workspace folders before it can be queried
+- No: Databricks reads the data directly from the analysts' laptops
+! Los datos viven en el almacenamiento de tu nube (S3, ADLS, GCS). El control plane no guarda los datos de las tablas; el compute los lee y escribe donde están.
+@ 2026-10-10
+
+? Which description of a Databricks workspace is correct?
+= An environment with its own URL that holds folders, notebooks, jobs, clusters and users
+- A single cluster that is shared by all the users of a company
+- The cloud bucket where the Parquet files of the tables are stored
+- The top-level container of Unity Catalog, one per region
+! Un workspace es tu entorno de trabajo: una URL con carpetas, notebooks, jobs, clusters y usuarios. El contenedor de UC de una región es el metastore, no el workspace.
+@ 2026-10-10
+
+? A query runs on a classic cluster and finishes. Ana sees the result table in her notebook. Through which plane is the result shown to her?
+= The control plane, which serves the web and the notebook
+- The customer's S3 bucket, which the browser reads directly
+- Only the compute plane, without passing through the control plane
+- The storage of the Delta transaction log
+! Paso a paso: el navegador manda la orden al control plane, el cluster (compute plane) lee los datos y el resultado se ve en el notebook, que sirve el control plane.
+@ 2026-10-10
+
+? A Delta table has 2,000 versions. How does Delta avoid reading 2,000 JSON log files every time the table is queried?
+= It writes checkpoint files that summarize the log every few commits (every 10 by default)
+- VACUUM merges all JSON log files into one file every night
+- It only reads the last JSON file, which always contains the full table state
+- OPTIMIZE rewrites the transaction log into a single Parquet file
+! Cada 10 versiones Delta escribe un checkpoint en Parquet con el estado de la tabla. Así solo lee el último checkpoint y los JSON que vienen después. Un JSON suelto solo dice qué cambió en esa versión.
+@ 2026-10-11
+
+? Two jobs try to commit conflicting changes to the same Delta table at the same moment. What happens?
+= One commit succeeds; the other detects the conflict and fails, and it can be retried
+- Both commits succeed and their rows are mixed in the same version
+- The table is locked until an administrator releases it
+- The last job silently overwrites the changes of the first one
+! Delta usa concurrencia optimista: si dos escrituras chocan, una se confirma y la otra falla y se reintenta. Nunca se mezclan medios cambios.
+@ 2026-10-11
+
+? The folder of a Delta table contains part-0001, part-0002 and part-0003. The latest log entry removed part-0001. Which files does a query on the table read?
+= Only part-0002 and part-0003, the files the log lists as current
+- All three files, because they are all in the folder
+- Only part-0001, because it is the oldest file
+- Only the JSON files of _delta_log, which contain the rows
+! Leer una tabla Delta es leer el log y abrir solo los ficheros vigentes. part-0001 sigue en la carpeta (sirve para time travel) pero ya no forma parte de la versión actual.
+@ 2026-10-11
+
+? A company has Databricks workspaces in two cloud regions, eu-west and us-east. How many Unity Catalog metastores does it normally use?
+= Two: one metastore per region, shared by the workspaces of that region
+- One for each workspace, whatever the region
+- One for the whole account, covering all regions
+- One for each catalog the company creates
+! Se crea un metastore por región y se asigna a los workspaces de esa región. Con dos regiones, dos metastores.
+@ 2026-10-13
+
+? A team wants to keep development and production data apart inside the same Unity Catalog metastore. Which level is usually used for this?
+= Separate catalogs, such as dev and prod
+- Separate metastores in the same region
+- Separate volumes inside one schema
+- Table name prefixes inside one schema
+! El catálogo es el primer nivel y suele separar entornos o áreas (dev, prod, ventas). Dentro, los esquemas agrupan los objetos (bronze, silver, gold).
+@ 2026-10-13
+
+? Which statement creates the schema bronze inside the catalog marketing only if it does not exist yet?
+= CREATE SCHEMA IF NOT EXISTS marketing.bronze
+- CREATE CATALOG IF NOT EXISTS marketing.bronze
+- CREATE SCHEMA IF NOT EXISTS bronze.marketing
+- CREATE VOLUME IF NOT EXISTS marketing.bronze
+! El nombre va de arriba abajo: catálogo.esquema. CREATE CATALOG crea el primer nivel, no un esquema, y bronze.marketing pondría el esquema marketing dentro de un catálogo bronze.
+@ 2026-10-13
+
+? Before renaming a column of gold.revenue, a data engineer wants to see which upstream tables and columns feed it and which tables read from it. Which Unity Catalog capability shows this?
+= Lineage
+- Audit logs
+- GRANT and REVOKE
+- Time travel
+! El linaje dice de qué tablas y columnas sale cada tabla y quién la usa después. La auditoría registra quién accedió a qué; los permisos dicen quién puede.
+@ 2026-10-13
+
+? Compliance needs a record of which users read the table finance.customers last month. Which Unity Catalog capability provides this?
+= Auditing, the record of who accessed which data
+- Lineage, the graph of upstream and downstream tables
+- DESCRIBE HISTORY on the table
+- Time travel with TIMESTAMP AS OF
+! UC registra quién accedió a qué: eso es la auditoría. DESCRIBE HISTORY solo muestra las versiones que cambiaron la tabla, no quién la leyó.
+@ 2026-10-13
+
+? A CSV file orders.csv was uploaded to the volume raw_files in the schema landing of the catalog ops. Which path reads it?
+= /Volumes/ops/landing/raw_files/orders.csv
+- /Volumes/raw_files/landing/ops/orders.csv
+- /Workspace/ops/landing/raw_files/orders.csv
+- /Volumes/ops.landing.raw_files/orders.csv
+! La ruta de un volumen es /Volumes/<catálogo>/<esquema>/<volumen>/..., con barras y en ese orden.
+@ 2026-10-14
+
+? The view gold.v_orders_eu is defined as SELECT id, total FROM silver.orders WHERE region = 'EU'. The next day, 500 new EU rows are inserted into silver.orders. What does a query on the view return?
+= The new rows too, because the view runs its query on the current data each time
+- Only the rows that existed when the view was created
+- An error until the view is refreshed with REFRESH VIEW
+- No rows, because a view does not store data
+! Una vista guarda la consulta, no el resultado: cada vez que se lee, se ejecuta sobre los datos actuales.
+@ 2026-10-14
+
+? An analyst wants to look at CSV files in a Unity Catalog volume with SQL, without creating a table first. Which query does this?
+= SELECT * FROM read_files('/Volumes/ops/raw/files/', format => 'csv')
+- SELECT * FROM ops.raw.files
+- SELECT * FROM VOLUME '/Volumes/ops/raw/files/'
+- SHOW FILES IN ops.raw.files AS CSV
+! read_files lee ficheros de una ruta (por ejemplo un volumen) directamente en SQL. Un volumen no es una tabla, así que no se consulta con SELECT * FROM cat.esq.vol.
+@ 2026-10-14
+
+? Which statement creates a governed folder for files in the schema raw of the catalog sales?
+= CREATE VOLUME sales.raw.files
+- CREATE TABLE sales.raw.files USING VOLUME
+- CREATE FOLDER sales.raw.files
+- CREATE VIEW sales.raw.files AS '/Volumes/sales/raw/files'
+! Un volumen es una carpeta para ficheros gobernada por UC y se crea con CREATE VOLUME catálogo.esquema.volumen.
+@ 2026-10-14
+
+? A team wants reusable logic, clean_email(email), that analysts can call in SQL queries and that is governed with Unity Catalog permissions. What should they create?
+= A function in a Unity Catalog schema
+- A view that selects the cleaned emails
+- A volume that stores a Python file with the logic
+- A temporary view in each notebook
+! Las funciones (SQL o Python) son objetos de UC dentro de un esquema, como las tablas, y se llaman desde las consultas. Una vista es una consulta guardada, no lógica reutilizable sobre cualquier valor.
+@ 2026-10-14
+
+? In a Python notebook, which call lists the files stored in the volume /Volumes/sales/raw/files/?
+= dbutils.fs.ls("/Volumes/sales/raw/files/")
+- spark.read.table("sales.raw.files")
+- dbutils.fs.ls("sales.raw.files")
+- spark.sql("SHOW TABLES IN sales.raw.files")
+! dbutils.fs.ls recibe una ruta y devuelve los ficheros con su tamaño. Un volumen no es una tabla y su ruta empieza por /Volumes/.
+@ 2026-10-14
+
+? A team must decide what goes into Unity Catalog tables and what goes into volumes. Which data belongs in a table?
+= Daily orders with the same columns in every row
+- Scanned PDF invoices
+- JPEG photos of products
+- Zip archives received from a supplier
+! Una tabla guarda datos en filas y columnas. PDFs, imágenes y otros ficheros que no son tablas van a un volumen, que también protegen los permisos de UC.
+@ 2026-10-14
+
+? A CSV file in a volume has the column names in its first line. Which code reads it into a DataFrame with those column names?
+= spark.read.option("header", True).csv("/Volumes/sales/raw/files/orders.csv")
+- spark.read.csv("/Volumes/sales/raw/files/orders.csv")
+- spark.read.option("inferSchema", True).csv("/Volumes/sales/raw/files/orders.csv")
+- spark.read.option("header", True).table("sales.raw.files")
+! Con header = true la primera línea da los nombres de columna. Sin ella, esa línea se lee como datos y las columnas se llaman _c0, _c1… inferSchema solo adivina los tipos.
+@ 2026-10-14
+
+? Pipelines need raw supplier files, and access to them must be controlled with Unity Catalog permissions. An engineer proposes keeping them in a folder of their workspace user directory. What is the better place?
+= A Unity Catalog volume, read through /Volumes/<catalog>/<schema>/<volume>/
+- The _delta_log folder of a table in the same schema
+- A view that points to the workspace folder
+- A personal folder under /Workspace/Users, shared by link
+! Los ficheros de datos que deben gobernarse con UC van en un volumen. Las carpetas del workspace son para notebooks y código, no para los datos de los pipelines.
+@ 2026-10-14
+
+? The view v_eu is defined over the table orders. Someone drops the table orders. What happens when a user queries v_eu?
+= The query fails, because the view stores only the query, not the data
+- It returns the rows the view held before the table was dropped
+- It returns an empty result without an error
+- The table is recreated automatically from the view
+! Una vista no guarda datos: al leerla ejecuta su consulta sobre la tabla. Si la tabla ya no existe, la consulta falla.
+@ 2026-10-14
+
+? A cluster configuration contains "spark_version": "16.4.x-scala2.12". What does this setting choose?
+= The Databricks Runtime version, with its Spark version and libraries
+- The type of machine used for the driver and workers
+- The maximum number of workers for autoscaling
+- The Python version of the notebooks only
+! spark_version es el Databricks Runtime: Spark y sus librerías en una versión concreta. El tipo de máquina es node_type_id y los workers van en autoscale.
+@ 2026-10-15
+
+? A data scientist needs to run R code on a classic cluster that reads Unity Catalog tables. Which access mode should the cluster use?
+= Dedicated (formerly single user)
+- Standard (formerly shared)
+- No access mode, because R cannot read Unity Catalog tables
+- A serverless SQL warehouse
+! El modo Dedicated está asignado a un usuario o grupo y admite más cosas, como R o ciertas APIs de bajo nivel. Standard comparte el cluster entre usuarios aislados y restringe algunos lenguajes.
+@ 2026-10-15
+
+? Several engineers start a cluster in the morning, attach their notebooks and test code interactively all day. Which type of compute is this?
+= An all-purpose cluster
+- Job compute
+- A SQL warehouse
+- An instance pool
+! El all-purpose es para trabajo interactivo en notebooks y lo pueden usar varios usuarios. El job compute se crea para un run de un job y se borra al acabar.
+@ 2026-10-15
+
+? What is a DBU in Databricks pricing?
+= A unit of consumption per hour whose rate depends on the compute type and size
+- A gigabyte of data stored in Delta tables
+- A virtual machine rented from the cloud provider
+- One SQL query run on a warehouse
+! Databricks cobra en DBU (Databricks Unit): unidades de consumo por hora. Cuántas y a qué precio depende del tipo de compute y del tamaño.
+@ 2026-10-16
+
+? A company runs classic job clusters on AWS. Which bills does it pay for these runs?
+= DBUs to Databricks and the EC2 machines to AWS
+- Only DBUs to Databricks, because the machines are included
+- Only the EC2 machines to AWS, because job compute has no DBU cost
+- Nothing extra, because job clusters are free
+! En el compute clásico hay dos facturas: las DBU a Databricks y las máquinas a tu proveedor de nube. Solo en serverless las máquinas van incluidas en las DBU.
+@ 2026-10-16
+
+? A team moves a workload from classic compute to serverless compute. What changes in how it is billed?
+= It pays only DBUs, at a higher rate per DBU, and there is no separate cloud bill for machines
+- It pays DBUs and machines as before, but at a lower rate
+- It pays only the cloud provider, because serverless has no DBUs
+- It pays a fixed monthly fee, whatever it uses
+! En serverless la DBU es más cara, pero las máquinas están incluidas: no hay factura de nube aparte por ellas.
+@ 2026-10-16
+
+? The same two-hour nightly job is moved from an all-purpose cluster to job compute with the same nodes. Why does it cost less?
+= Job compute has a lower price per DBU than all-purpose compute
+- Job compute removes the cloud provider's bill for the machines
+- Job compute always uses half the nodes automatically
+- Job compute does not count the driver in the cost
+! El all-purpose es el compute clásico más caro por DBU. Con job compute el mismo trabajo cuesta mucho menos; la nube cobra las máquinas en los dos casos.
+@ 2026-10-16
+
+? A batch job on classic compute can survive losing a worker. To cut cost, the team wants workers on spare cloud machines that are cheaper but can be taken back by the provider. What are these?
+= Spot instances
+- Instance pools
+- Serverless workers
+- Dedicated access mode nodes
+! Las spot instances son máquinas sobrantes de la nube, más baratas, que te pueden quitar. Se usan para los workers en trabajos que aguantan perder uno.
+@ 2026-10-16
+
+? A job needs a specific instance type with a lot of memory and a custom init script. Which statement about serverless compute for jobs is correct?
+= It cannot be used, because serverless does not let you choose instance types or run custom init scripts
+- It can be used, if the init script is added to the job's YAML
+- It can be used, because serverless picks the memory automatically and runs any init script
+- It can be used only with Photon turned off
+! Serverless no deja elegir el tipo de máquina ni usar init scripts propios. Para eso hace falta compute clásico.
+@ 2026-10-16
+
+? A cluster needs 8 workers for a 20-minute peak each day; the rest of the time 2 workers are enough. Which setting avoids paying for 8 workers all day?
+= Autoscaling with a minimum of 2 and a maximum of 8 workers
+- A fixed size of 8 workers with Photon enabled
+- A larger driver with 2 fixed workers
+- Auto termination after 20 minutes
+! Con autoscaling Databricks añade workers en el pico y los quita después: solo pagas 8 cuando hacen falta. Autotermination apaga el cluster entero, no ajusta el tamaño.
+@ 2026-10-16
+
+? Code that uses low-level Spark APIs works on a Dedicated cluster but fails on a Standard (formerly shared) cluster with Unity Catalog. Why?
+= Standard access mode restricts some low-level APIs to keep users isolated from each other
+- Standard access mode cannot read Delta tables
+- Standard clusters always run an older Databricks Runtime
+- Low-level APIs need Photon, which Standard clusters cannot use
+! Standard comparte el cluster entre varios usuarios aislados entre sí, y para eso limita algunas APIs de bajo nivel y lenguajes. Dedicated admite más cosas.
+@ 2026-10-16
+
+? An engineer wants to attach a notebook to the job cluster of a nightly job to explore data during the day. What is correct?
+= Job compute is not for interactive work; use an all-purpose cluster or serverless compute for notebooks
+- It works, and it is the cheapest way to explore data
+- It works only if the job is running at that moment
+- It works only after converting the job cluster into a SQL warehouse
+! El job compute se crea para un run y se borra al acabar: no es para trabajo interactivo. Para explorar se usa all-purpose o serverless.
+@ 2026-10-16
+
+? A data scientist must train a deep learning model and needs machines with GPUs. Which compute fits?
+= Classic compute with GPU node types
+- Serverless compute for notebooks
+- A serverless SQL warehouse
+- Any compute, because GPUs are added automatically when needed
+! Con GPU hay que elegir el tipo de máquina, y eso solo se puede en el compute clásico. Un SQL warehouse solo ejecuta SQL.
+@ 2026-10-17
+
+? This afternoon a data engineer wants to explore a new dataset in a Python notebook, trying code cell by cell. Which compute fits?
+= Serverless compute for notebooks or an all-purpose cluster
+- Job compute created for a scheduled run
+- A serverless SQL warehouse
+- A job cluster from the nightly ETL job
+! Explorar es trabajo interactivo: serverless de notebooks o all-purpose. El job compute es para runs programados y el SQL warehouse solo ejecuta SQL.
+@ 2026-10-17
+
+? A daily PySpark job must run on machines of a specific memory-optimized instance type chosen by the team. Which compute fits best?
+= Classic job compute with that node type
+- Serverless compute for jobs
+- A serverless SQL warehouse of size X-Large
+- An all-purpose cluster left running all day
+! Elegir el tipo de máquina solo se puede en el clásico, y para un job programado lo indicado es job compute, más barato que all-purpose.
+@ 2026-10-17
+
+? A job is defined like this:
+? tasks:
+?   - task_key: etl
+?     job_cluster_key: main
+?   - task_key: report
+? The task report has no cluster settings, and serverless is enabled in the workspace. Where does it run?
+= On serverless compute for jobs
+- On the job cluster main, which all tasks share by default
+- On a SQL warehouse chosen at random
+- Nowhere: the job fails validation
+! Una tarea con job_cluster_key usa ese job compute. Una tarea sin cluster corre en serverless de jobs.
+@ 2026-10-17
+
+? Analysts connect Power BI to Databricks to query gold tables during office hours. Which compute should serve these queries?
+= A SQL warehouse
+- An all-purpose cluster for each analyst
+- Job compute
+- A classic cluster with GPU nodes
+! Para consultas SQL y herramientas de BI el compute indicado es un SQL warehouse (mejor serverless: arranca rápido y escala con los usuarios).
+@ 2026-10-17
+
+? A team runs its BI dashboards on an all-purpose cluster that stays on all day. Which statement is correct?
+= It works, but a SQL warehouse is the recommended compute for SQL and BI
+- It does not work, because dashboards cannot use all-purpose clusters
+- It is the recommended setup, because all-purpose is the cheapest compute
+- It works only if the cluster uses Dedicated access mode
+! Los dashboards sobre un all-purpose funcionan, pero lo indicado para SQL y BI es un SQL warehouse; el all-purpose es además el compute más caro por DBU.
+@ 2026-10-17
+
+? A short pipeline of about five minutes runs at irregular times during the day. The team does not want to wait for clusters to start or manage machines. Which compute fits best?
+= Serverless compute for jobs
+- An all-purpose cluster kept running all day
+- Classic job compute with a large fixed size
+- A serverless SQL warehouse running the PySpark code
+! Para cargas cortas o irregulares, serverless de jobs arranca en segundos y no hay máquinas que gestionar. Un SQL warehouse no ejecuta PySpark.
+@ 2026-10-17
+
+? A job has two tasks: an ETL task in PySpark that needs a library installed with an init script, and a report task in Python with no special needs. Which setup fits best?
+= The ETL task on a classic job cluster and the report task on serverless compute for jobs
+- Both tasks on serverless compute for jobs, with the init script in the notebook
+- Both tasks on an all-purpose cluster that stays on all day
+- Both tasks on a SQL warehouse
+! El init script obliga a usar compute clásico en esa tarea; la otra puede ir en serverless. Cada tarea de un job puede tener su propio compute.
+@ 2026-10-17
+
+? An engineer proposes running the nightly PySpark ETL on the team's serverless SQL warehouse, to reuse it. Why is this not possible?
+= A SQL warehouse runs only SQL; the ETL needs job compute or serverless compute for jobs
+- A SQL warehouse cannot read Delta tables
+- A SQL warehouse can run PySpark only at night
+- A SQL warehouse runs PySpark, but only on its driver
+! El SQL warehouse es solo para SQL (consultas, dashboards, BI). Para un ETL en PySpark programado se usa job compute o serverless de jobs.
+@ 2026-10-17

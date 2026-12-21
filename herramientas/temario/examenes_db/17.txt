@@ -12,7 +12,7 @@
 - Attach the job cluster to an instance pool with idle instances
 - Switch the task to a classic SQL warehouse
 ! Serverless arranca en segundos y Databricks gestiona las máquinas. Un pool también acorta el arranque, pero sigues gestionando instancias y pagando las que esperan libres; un all-purpose encendido es más caro.
-@ s1
+@ 2026-10-17
 
 ? A dashboard query reads a Delta table while a job is running an overwrite of that same table. The overwrite has not committed yet. What does the dashboard query return?
 = The data of the last committed version of the table
@@ -20,7 +20,7 @@
 - An error, because the table is locked during the write
 - An empty result until the overwrite finishes
 ! Delta da aislamiento: el lector ve la última versión confirmada en el log de transacciones (_delta_log). Los ficheros nuevos no cuentan hasta el commit.
-@ s1
+@ 2026-10-11
 
 ? An Auto Loader stream reads a landing folder in directory listing mode. The folder now receives hundreds of thousands of files per day, and listing the directory takes longer than processing the data. What is the recommended change?
 = Switch Auto Loader to file notification mode
@@ -28,7 +28,7 @@
 - Increase spark.sql.shuffle.partitions for the stream
 - Run COPY INTO on the folder after each Auto Loader batch
 ! Con muchísimos ficheros, listar la carpeta es lento. En modo file notification la nube avisa de los ficheros nuevos y Auto Loader no tiene que listar nada.
-@ s2
+@ 2026-10-26
 
 ? Auto Loader infers the schema of CSV files with cloudFiles.inferColumnTypes set to true. The column zip_code is inferred as INT, so codes like 01007 lose the leading zero. The other columns must still be inferred. What should the data engineer add?
 = The option cloudFiles.schemaHints set to "zip_code STRING"
@@ -36,7 +36,7 @@
 - The option cloudFiles.schemaEvolutionMode set to "rescue"
 - A cast of zip_code to STRING in the silver layer
 ! schemaHints fija el tipo de una columna y deja inferir el resto. Pasar el esquema entero también funciona, pero pierdes la inferencia; castear en silver llega tarde: el cero ya se perdió.
-@ s2
+@ 2026-10-24
 
 ? The column items is ARRAY<STRUCT<sku STRING, qty INT, price DOUBLE>>. The team wants one row per element with sku, qty and price as separate columns, in a single function call in SQL. Which function does this?
 = inline(items)
@@ -60,7 +60,7 @@
 - A JDBC read in a notebook that overwrites the tables daily
 - Auto Loader pointed at the SQL Server database
 ! Lakeflow Connect trae conectores gestionados que cargan de forma incremental a Delta. Lakehouse Federation consulta la fuente en vivo sin copiar: no sirve si se pide una copia.
-@ s2
+@ 2026-10-27
 
 ? Raw PDF and image files must be stored next to the tables of a project, with access controlled by Unity Catalog grants. Which object should hold them?
 = A Unity Catalog volume, read with paths like /Volumes/catalog/schema/volume/
@@ -68,7 +68,7 @@
 - The DBFS root folder /FileStore shared by everyone
 - A temporary view over the folder that holds the files
 ! Los volúmenes de Unity Catalog guardan ficheros que no son tablas y se gobiernan con GRANT como el resto de objetos. La raíz de DBFS no tiene ese control.
-@ s2
+@ 2026-10-14
 
 ? A COPY INTO job loaded a file with errors. The file was fixed and uploaded again with the same name and path, but COPY INTO now loads nothing. How can the data engineer load it again?
 = Run COPY INTO with COPY_OPTIONS ('force' = 'true')
@@ -76,7 +76,7 @@
 - Run REFRESH TABLE on the target table first
 - Run VACUUM on the target table to clear the load history
 ! COPY INTO recuerda qué ficheros ya cargó y los salta. force = true obliga a cargarlos otra vez (ojo: puede duplicar filas).
-@ s2
+@ 2026-10-23
 
 ? A new Auto Loader stream without a declared schema fails at start with an error about schema inference. The checkpoint location is set. What is missing?
 = The option cloudFiles.schemaLocation
@@ -84,7 +84,7 @@
 - A trigger of availableNow=True
 - The option multiLine set to true
 ! Para inferir y evolucionar el esquema, Auto Loader necesita cloudFiles.schemaLocation, donde guarda el esquema que ha deducido.
-@ s2
+@ 2026-10-24
 
 ? Auditors want each bronze row to record the exact source file it came from. The table is loaded with Auto Loader. What should the engineer add to the select?
 = The column _metadata.file_path
@@ -92,7 +92,7 @@
 - The function input_file_name() on a SQL warehouse only
 - The option cloudFiles.includeExistingFiles
 ! En las fuentes de ficheros, la columna oculta _metadata trae datos del fichero de origen, como file_path. _rescued_data guarda valores que no encajan en el esquema.
-@ s2
+@ 2026-10-23
 
 ? A silver streaming table reads bronze.customers. A GDPR process now deletes rows from bronze, and the pipeline update fails on the silver table. The silver result must reflect the deletions. What should the data engineer do?
 = Define the silver table as a materialized view instead of a streaming table

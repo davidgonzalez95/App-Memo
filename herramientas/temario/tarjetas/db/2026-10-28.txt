@@ -1,0 +1,18 @@
+# Leer una tabla por JDBC
+> 1
++ **format("jdbc")** + **url** + **dbtable** + **user** + **password**.
+
+# La URL de JDBC
+> 3
++ jdbc: + tipo de base de datos + //servidor:puerto/base.
+
+# ¿Dónde va la contraseña?
++ Nunca escrita en el notebook: en un **secret**, con **dbutils.secrets.get**. Al imprimirla sale [REDACTED].
+
+# ¿Cuántas consultas lanza por defecto?
+> 4 5
++ **Una** sola conexión y 1 partición: una task trabaja y el resto del cluster espera.
+
+# dbtable o query
++ dbtable puede ser una tabla o una **subconsulta con alias**; también existe la opción **query**.
++ El driver JDBC de las bases de datos comunes viene en Databricks Runtime.

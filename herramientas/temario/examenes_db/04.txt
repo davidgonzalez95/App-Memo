@@ -4,7 +4,7 @@
 - All data is processed in the Databricks web application
 - Classic compute runs on the user's laptop through the browser
 ! Con cómputo clásico las máquinas están en la cuenta de nube del cliente (compute plane); Databricks gestiona el control plane: la web, los jobs y la configuración. Con serverless el cómputo lo pone Databricks.
-@ s1
+@ 2026-10-10
 
 ? Time travel queries to a version from 30 days ago fail with a file not found error. The table runs VACUUM every day with default settings. Why?
 = VACUUM removed data files older than the default 7-day retention, so older versions cannot be read
@@ -12,7 +12,7 @@
 - DESCRIBE HISTORY must be run before each time travel query
 - The table needs Liquid Clustering for time travel
 ! VACUUM borra los ficheros que ya no usa la versión actual y tienen más de 7 días (por defecto). Sin esos ficheros no se puede volver a versiones antiguas.
-@ s1
+@ 2026-10-12
 
 ? Analysts want to query an operational PostgreSQL database from Databricks SQL, joining it with lakehouse tables, without building an ingestion pipeline first. Which feature fits?
 = Lakehouse Federation with a connection and a foreign catalog
@@ -28,7 +28,7 @@
 - FORMAT_OPTIONS ('header' = 'false')
 - PATTERN = '*.csv'
 ! mergeSchema añade al destino las columnas nuevas. force sirve para recargar ficheros ya cargados, no para cambiar el esquema.
-@ s2
+@ 2026-10-22
 
 ? A notebook orchestrates other notebooks and needs a status string returned by a child notebook that runs in its own context. Which pair of calls is correct?
 = dbutils.notebook.run in the parent and dbutils.notebook.exit("ok") in the child
@@ -44,7 +44,7 @@
 - trigger(once=True)
 - trigger(continuous="10 minutes")
 ! processingTime lanza un micro-lote cada intervalo y sigue en marcha. availableNow procesa lo pendiente y se para.
-@ s2
+@ 2026-10-20
 
 ? In a Python notebook, one cell must run a SQL statement without switching the notebook's default language. What should the cell start with?
 = %sql
@@ -76,7 +76,7 @@
 - CREATE OR REPLACE runs VACUUM on every execution
 - read_files cannot infer the schema of more than 1,000 files
 ! Una CTAS batch relee toda la carpeta en cada ejecución. Para leer solo lo nuevo hay que ingerir de forma incremental: Auto Loader o una streaming table con STREAM read_files.
-@ s2
+@ 2026-10-20
 
 ? A SQL query uses LATERAL VIEW explode(o.items) t AS it to list items per order. Orders with an empty items array disappear, but they must stay with NULL item columns. What is the change?
 = Use LATERAL VIEW OUTER explode(o.items) t AS it

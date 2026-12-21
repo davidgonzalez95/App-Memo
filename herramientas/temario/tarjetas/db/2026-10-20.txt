@@ -1,0 +1,15 @@
+# Batch, streaming e incremental
+> 1
++ **Batch** = todo cada vez · **streaming** = continuo · **incremental** = solo lo nuevo, con checkpoint.
+
+# ¿Qué es el checkpoint?
+> 4
++ Un **marcapáginas**: la carpeta donde Spark apunta qué ficheros ya procesó. La siguiente ejecución sigue desde ahí.
+
+# Sin trigger frente a availableNow=True
+> 5
++ Sin trigger: el stream **no para**. **availableNow=True**: procesa lo pendiente y **se para**.
+
+# Cada noche solo lo nuevo, sin cluster encendido todo el día
++ Stream con **trigger(availableNow=True)** lanzado por un **job**: incremental y barato.
++ Batch completo relee todo: caro cuando los datos crecen.

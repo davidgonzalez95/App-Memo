@@ -36,7 +36,7 @@
 - spark.conf.get("prod.api_password")
 - dbutils.fs.head("/secrets/prod/api_password")
 ! dbutils.secrets.get lee un secreto de un scope; si alguien imprime el valor en el notebook, Databricks lo oculta como [REDACTED].
-@ s1
+@ 2026-10-28
 
 ? In a notebook, display(df) is used instead of df.show(). What does display add?
 = A rendered, sortable table in the notebook with built-in charts
@@ -52,7 +52,7 @@
 - They are created for a single job and deleted at the end
 - They can only read tables in the Hive metastore
 ! Un SQL warehouse es cómputo para SQL: el editor SQL, dashboards, alertas y tareas SQL de un job. Para Python se usa un cluster o serverless.
-@ s1
+@ 2026-10-16
 
 ? Which kind of SQL warehouse starts in seconds and has its compute managed in the Databricks account instead of the customer's cloud account?
 = Serverless SQL warehouse
@@ -60,7 +60,7 @@
 - Pro SQL warehouse
 - All-purpose cluster with Photon
 ! Serverless corre en la cuenta de Databricks y arranca en segundos. Classic y Pro levantan máquinas en la nube del cliente y tardan minutos.
-@ s1
+@ 2026-10-10
 
 ? A SQL warehouse used only in office hours keeps costing money at night with no queries. Which setting addresses this most directly?
 = Auto stop after a few minutes of inactivity
@@ -68,7 +68,7 @@
 - A higher maximum number of clusters
 - Photon turned off
 ! Auto stop apaga el warehouse cuando lleva un rato sin consultas. Cambiar el tamaño o el escalado no evita pagar por un warehouse encendido sin uso.
-@ s1
+@ 2026-10-16
 
 ? An all-purpose cluster used for development is often left running over the weekend. Which setting prevents this cost?
 = Auto termination after a period of inactivity
@@ -76,7 +76,7 @@
 - A larger driver node
 - Photon acceleration
 ! Auto termination apaga el cluster cuando lleva un tiempo sin actividad.
-@ s1
+@ 2026-10-15
 
 ? A cluster is configured with autoscaling between 2 and 10 workers. What does this mean?
 = Databricks adds or removes workers between 2 and 10 according to the workload
@@ -84,7 +84,7 @@
 - The cluster starts 2 workers per job and up to 10 jobs at once
 - The cluster restarts with 10 workers if 2 are not enough
 ! Con autoscaling el número de workers sube y baja entre el mínimo y el máximo según la carga.
-@ s1
+@ 2026-10-15
 
 ? A job runs on a job cluster. What happens to that cluster when the job run ends?
 = It is terminated, and a new one is created for the next run
@@ -92,7 +92,7 @@
 - It becomes an all-purpose cluster until it is restarted
 - It is paused and reused by the next run of any job
 ! El job cluster se crea para esa ejecución y se borra al acabar. Por eso es más barato que un all-purpose para producción.
-@ s1
+@ 2026-10-15
 
 ? Which statement about Photon is correct?
 = It is a native, vectorized query engine that runs existing Spark SQL and DataFrame code faster without code changes
@@ -100,7 +100,7 @@
 - It is a storage format that replaces Delta Lake
 - It only accelerates Python UDFs
 ! Photon es un motor nativo que acelera SQL y DataFrames compatibles con la API de Spark, sin cambiar el código.
-@ s1
+@ 2026-10-15
 
 ? In a Databricks cluster, what does the driver do?
 = It plans the work, splits it into tasks and sends them to executors on the workers
@@ -108,7 +108,7 @@
 - It processes all partitions while the workers store the data
 - It hosts the workspace UI and the notebooks
 ! El driver coordina: crea el plan, lo parte en tasks y se las da a los executors, que procesan las particiones.
-@ s1
+@ 2026-10-15
 
 ? A data scientist needs common ML libraries such as scikit-learn, PyTorch and MLflow already installed on the cluster. Which runtime should be selected?
 = Databricks Runtime for Machine Learning
@@ -124,7 +124,7 @@
 - A classic SQL warehouse
 - A job cluster defined in the notebook
 ! Con serverless no se configura el cluster: Databricks gestiona las máquinas y arranca en segundos.
-@ s1
+@ 2026-10-15
 
 ? Where do serverless compute resources run?
 = In the serverless compute plane inside the Databricks account
@@ -132,7 +132,7 @@
 - On the laptop of the user who starts the notebook
 - In the Unity Catalog metastore storage
 ! El cómputo serverless corre en la cuenta de Databricks; el clásico corre en la cuenta de nube del cliente.
-@ s1
+@ 2026-10-10
 
 ? Which list shows the Unity Catalog object hierarchy from top to bottom?
 = Metastore, catalog, schema, then tables, views, volumes and functions
@@ -140,7 +140,7 @@
 - Catalog, metastore, schema, then tables
 - Schema, catalog, table, then columns and volumes
 ! Unity Catalog organiza todo en metastore → catálogo → esquema → objetos (tablas, vistas, volúmenes, funciones, modelos).
-@ s1
+@ 2026-10-13
 
 ? Which set of capabilities does Unity Catalog provide in one place?
 = Access control, auditing, lineage and data discovery across workspaces
@@ -148,7 +148,7 @@
 - Notebook versioning, Git integration and CI/CD
 - File compaction, VACUUM and Z-order
 ! Unity Catalog es la capa de gobierno: permisos, auditoría, linaje y búsqueda de datos, para todos los workspaces que comparten el metastore.
-@ s1
+@ 2026-10-13
 
 ? An analyst wants to browse catalogs and tables, see their columns, owners and permissions, and open a table's lineage graph from the UI. Which tool should they use?
 = Catalog Explorer
@@ -164,7 +164,7 @@
 - They are moved automatically into the main catalog
 - They are hidden and can be read only with Spark RDDs
 ! Las tablas antiguas siguen en el catálogo hive_metastore; no se migran solas a Unity Catalog.
-@ s1
+@ 2026-10-13
 
 ? A team registers trained ML models so that they are governed with the same permissions as their tables. Where are the models registered?
 = In Unity Catalog, as models inside a schema
@@ -172,7 +172,7 @@
 - In a volume as pickle files, with no registry
 - In the Hive metastore only
 ! Unity Catalog también gobierna modelos de ML, con nombre de tres partes y permisos como el resto de objetos.
-@ s1
+@ 2026-10-14
 
 ? What is a Delta table physically made of?
 = Parquet data files plus a _delta_log folder with the transaction log
@@ -180,7 +180,7 @@
 - A database file stored in the control plane
 - JSON files only, one per row
 ! Delta guarda los datos en ficheros Parquet y en _delta_log apunta cada cambio (commit). Ese log da las transacciones y el historial.
-@ s1
+@ 2026-10-11
 
 ? A job tries to append rows where the column amount is a STRING to a Delta table where amount is DOUBLE. What does Delta do?
 = It rejects the write because of schema enforcement
@@ -188,7 +188,7 @@
 - It adds a second column named amount_1
 - It writes the rows and sets amount to NULL
 ! Delta comprueba el esquema al escribir y rechaza los datos que no encajan. Así no entra basura en la tabla.
-@ s1
+@ 2026-10-11
 
 ? A team stores data as plain Parquet files and needs to UPDATE and DELETE individual rows safely, with concurrent readers. What should they use?
 = Delta Lake tables, which support UPDATE, DELETE and MERGE with ACID transactions
@@ -196,7 +196,7 @@
 - CSV files, which are easier to edit
 - A temporary view over the Parquet files
 ! Parquet solo no tiene transacciones. Delta añade el log y permite UPDATE, DELETE y MERGE con garantías ACID.
-@ s1
+@ 2026-10-11
 
 ? On Databricks, an engineer runs CREATE TABLE sales.silver.orders AS SELECT ... without saying any format. Which format does the table use?
 = Delta Lake
@@ -204,7 +204,7 @@
 - CSV
 - ORC
 ! En Databricks el formato de tabla por defecto es Delta.
-@ s1
+@ 2026-10-11
 
 ? A DELETE removes a few rows from a very large Delta table that has deletion vectors enabled. What does Delta do?
 = It marks the deleted rows in deletion vectors instead of rewriting the whole data files right away
@@ -220,7 +220,7 @@
 - Silver
 - Landing
 ! Gold sirve datos resumidos para negocio. Bronze es lo que llega tal cual y silver lo limpio y con tipos.
-@ s1
+@ 2026-11-10
 
 ? Which description best fits the silver layer?
 = Cleaned, deduplicated and correctly typed data, ready to be joined
@@ -228,7 +228,7 @@
 - Aggregated KPIs designed for one dashboard
 - A backup copy of bronze in another region
 ! Silver es la información de bronze ya limpia, sin duplicados y con tipos correctos.
-@ s1
+@ 2026-11-10
 
 ? Which statement describes the lakehouse architecture?
 = Data lives in open formats in cloud storage, with warehouse features such as transactions, governance and fast SQL
@@ -252,7 +252,7 @@
 - Databricks Marketplace
 - Lakehouse Federation
 ! Lakeflow Connect tiene conectores gestionados para aplicaciones como ServiceNow, Salesforce o Workday, con carga incremental.
-@ s1
+@ 2026-10-27
 
 ? Business users want interactive visual reports with filters on gold tables, built in Databricks SQL and shared with colleagues. What should be created?
 = An AI/BI dashboard

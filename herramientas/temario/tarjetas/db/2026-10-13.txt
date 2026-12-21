@@ -1,0 +1,16 @@
+# Jerarquía de Unity Catalog
+> 1
++ Metastore → **catálogo** → **esquema** → tabla, vista, volumen, función.
+
+# Metastore: ¿cuántos y para quién?
+> 2
++ Los permisos viven en el metastore: **no** se repiten en cada workspace.
+
+# Nombres de tres partes y USE
+> 5
+
+# ¿Qué aporta UC además de ordenar?
+> 7
+
+# ¿Qué es hive_metastore?
+> 8

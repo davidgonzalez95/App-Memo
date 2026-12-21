@@ -4,7 +4,7 @@
 - An error until someone runs REPAIR TABLE
 - The new rows marked with a NULL version
 ! Delta da transacciones ACID: una escritura solo se ve cuando su commit entra en el log. Si falla a medias, no queda nada a medias.
-@ s1
+@ 2026-10-11
 
 ? An energy company wants a quick copy of the large table meter_readings to test a new query, without copying the data files and paying for duplicated storage. Which command fits?
 = CREATE TABLE test.meter_readings SHALLOW CLONE prod.meter_readings
@@ -20,7 +20,7 @@
 - UPDATE only works on managed tables
 - CSV tables must be optimized before an UPDATE
 ! Delta guarda cambios como nuevas versiones en su log; por eso admite UPDATE, DELETE y MERGE. Sobre ficheros CSV sueltos no se pueden modificar filas así.
-@ s1
+@ 2026-10-11
 
 ? After exploding the array readings, an analyst runs count() to know how many devices sent data, and the number is far too high. Which expression gives the number of devices?
 = countDistinct("device_id") on the exploded data, or count() before exploding
@@ -52,7 +52,7 @@
 - The stream fails and never adds the column
 - The field is silently dropped
 ! En modo rescue el esquema no cambia y el stream no se para: lo que no encaja va a _rescued_data. El que para y añade la columna es addNewColumns.
-@ s2
+@ 2026-10-25
 
 ? An Auto Loader stream writes to bronze.readings with .option("checkpointLocation", "/Volumes/iot/chk/readings"). What does Spark keep in that location?
 = The progress of the stream, such as which files have already been processed
@@ -60,7 +60,7 @@
 - The Delta transaction log of bronze.readings
 - The cluster configuration used by the stream
 ! El checkpoint es el marcapáginas del stream: guarda por dónde va, para no repetir ficheros y continuar tras un reinicio.
-@ s2
+@ 2026-10-20
 
 ? A utility ingests changes from an on-premises SQL Server with a Lakeflow Connect database connector. Which component runs close to the database to extract the changes?
 = An ingestion gateway
@@ -68,7 +68,7 @@
 - A Delta Sharing recipient
 - A file arrival trigger
 ! Los conectores de bases de datos de Lakeflow Connect usan un ingestion gateway que lee los cambios de la base de datos y un pipeline de ingesta que los carga en Delta.
-@ s2
+@ 2026-10-27
 
 ? A notebook must accept a parameter site with the default value MAD, both when run by hand and when a job passes a different value. Which code creates and reads it?
 = dbutils.widgets.text("site", "MAD") and then dbutils.widgets.get("site")
@@ -76,7 +76,7 @@
 - %run ./site MAD
 - os.environ["site"] = "MAD"
 ! Los widgets son los parámetros del notebook: se crean con un valor por defecto y el job los rellena con base_parameters o parámetros del job.
-@ s2
+@ 2026-12-16
 
 ? A SQL team wants COPY INTO to create the schema of a new table from the incoming JSON files, without writing the column list by hand. Which approach fits?
 = Create an empty table with CREATE TABLE IF NOT EXISTS and no columns, then COPY INTO with COPY_OPTIONS ('mergeSchema' = 'true')
@@ -84,7 +84,7 @@
 - Use COPY_OPTIONS ('force' = 'true') on a table with one dummy column
 - Create a view over the folder and COPY INTO the view
 ! COPY INTO puede cargar en una tabla vacía sin esquema y, con mergeSchema, toma las columnas de los ficheros.
-@ s2
+@ 2026-10-22
 
 ? Meter files are CSV with a semicolon between values, such as 42;2026-12-01;3.7. Every row ends up in a single column. Which reader option fixes it?
 = sep set to ";"

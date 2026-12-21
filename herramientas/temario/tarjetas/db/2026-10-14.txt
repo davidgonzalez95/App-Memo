@@ -1,0 +1,15 @@
+# Objetos dentro de un esquema
+> 1
+
+# PDFs e imágenes con permisos de UC
+> 2 3
++ Un **volumen**, no una tabla. Ruta: /Volumes/cat/esq/vol/...
+
+# ¿Una vista guarda datos?
+> 5 6
+
+# Leer en SQL los ficheros de un volumen
+> 4
+
+# Storage credential y external location
+> 8 9

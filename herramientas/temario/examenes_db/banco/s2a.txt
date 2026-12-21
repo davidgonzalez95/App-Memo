@@ -1,0 +1,409 @@
+? A finance analyst has a small CSV file with exchange rates on their laptop. They want a Delta table from it once, without writing code, and they want to check the inferred column types before the table is created. What should they use?
+= The Create or modify table page of the UI, uploading the file
+- An Auto Loader stream with a schema location on the laptop folder
+- A Lakeflow Connect managed connector for local files
+- COPY INTO with the path of the file on the laptop
+! Para un fichero puntual y pequeño del ordenador basta con subirlo por la UI: Databricks infiere las columnas, te deja revisarlas y crea la tabla Delta. Auto Loader y COPY INTO leen de la nube o de un volumen, no del portátil.
+@ 2026-10-21
+
+? Every morning, an analyst downloads a new CSV file from a partner portal and uploads it by hand to create or append to a table. The process is error-prone and depends on one person. What is the recommended direction?
+= Have the files land in a volume or cloud storage folder and ingest them with Auto Loader
+- Keep the manual upload, but do it from a SQL warehouse
+- Ask the analyst to merge all files on the laptop and upload one big file each month
+- Load each file with a new CREATE TABLE statement and a UNION ALL view over all of them
+! Subir a mano no escala. Si los ficheros llegan cada día, se dejan en un volumen o bucket y se ingestan de forma incremental con Auto Loader.
+@ 2026-10-21
+
+? Which list contains only standard connectors of Lakeflow Connect, the ones the data engineer configures with code?
+= Auto Loader, COPY INTO, read_files and readStream.format("kafka")
+- Salesforce, Workday and ServiceNow connectors
+- Auto Loader, the Salesforce connector and the SQL Server connector
+- COPY INTO, the Workday connector and the ingestion gateway
+! Los estándar se configuran con código y leen de almacenamiento de nube, Kafka, Kinesis, Pub/Sub o SFTP. Salesforce, Workday, ServiceNow o SQL Server son conectores gestionados, montados con un asistente.
+@ 2026-10-21
+
+? A partner delivers files through an SFTP server, and the team wants to configure the ingestion themselves with code. To which group of Lakeflow Connect does this source belong?
+= Standard connectors, like cloud storage, Kafka, Kinesis and Pub/Sub
+- Managed connectors, like Salesforce and Workday
+- Neither: SFTP can only be read with JDBC
+- Lakehouse Federation, because the files stay on the server
+! SFTP está entre las fuentes de los conectores estándar, que configuras tú con código. Los gestionados son para aplicaciones como Salesforce o Workday y bases de datos como SQL Server.
+@ 2026-10-21
+
+? This code reads a CSV file uploaded to a volume:
+? df = spark.read.option("header", True).option("inferSchema", True).csv("/Volumes/main/raw/uploads/prices.csv")
+? The file has the columns product and price, with values like Tea and 3.5. What does df.printSchema() show?
+= product: string and price: double
+- product: string and price: string
+- _c0: string and _c1: string
+- product: string and price: decimal(10,2) because of the header
+! header toma los nombres de la primera fila e inferSchema adivina los tipos: 3.5 es un double. Sin inferSchema saldría string; sin header, _c0 y _c1.
+@ 2026-10-21
+
+? A team receives a CSV file of store locations. Several notebooks must read the raw file with their own code, and access must be controlled by Unity Catalog. Which way of bringing the file in fits?
+= Upload it to a Unity Catalog volume in Catalog Explorer and read it from the /Volumes/ path
+- Use the Create or modify table page, which keeps the raw file for notebooks
+- Attach the file to each notebook as a cell output
+- Send it to a Lakeflow Connect managed connector
+! Los dos caminos de la UI son crear una tabla subiendo el fichero o subirlo a un volumen. Si los notebooks deben leer el fichero en bruto con código, se sube al volumen, que UC protege con permisos.
+@ 2026-10-21
+
+? A daily Lakeflow Job runs a COPY INTO statement. Yesterday the job failed after the COPY INTO step and was retried automatically, so COPY INTO ran twice on the same folder. What happened to the target table?
+= Nothing was duplicated, because COPY INTO skips files it has already loaded
+- Every row from yesterday's files was inserted twice
+- The second run failed because the files had already been loaded
+- The table was overwritten with the files of the second run
+! COPY INTO es idempotente: recuerda qué ficheros cargó y los salta. Por eso se puede programar en un job sin miedo a reintentos.
+@ 2026-10-22
+
+? A folder held p1.csv and p2.csv, and COPY INTO loaded them. Then p3.csv arrives with 100 rows, and the same COPY INTO runs again. What does it report?
+= num_inserted_rows = 100, because only p3.csv is loaded
+- num_inserted_rows = 0, because the folder was already loaded
+- The rows of p1, p2 and p3, because COPY INTO reloads the whole folder
+- An error, because the folder changed since the last load
+! COPY INTO carga solo los ficheros nuevos de la carpeta: en esta ejecución, solo p3.csv con sus 100 filas.
+@ 2026-10-22
+
+? COPY INTO loads CSV files into a table created with CREATE TABLE IF NOT EXISTS sales.bronze.orders; with no columns. The statement uses FORMAT_OPTIONS ('header' = 'true') and COPY_OPTIONS ('mergeSchema' = 'true'). After the load, every column, including amount, is STRING. What should be added?
+= 'inferSchema' = 'true' inside FORMAT_OPTIONS
+- 'inferSchema' = 'true' inside COPY_OPTIONS
+- 'force' = 'true' inside COPY_OPTIONS
+- FILEFORMAT = PARQUET instead of CSV
+! En CSV, sin inferSchema todo se lee como texto. inferSchema es una opción de lectura, así que va en FORMAT_OPTIONS; COPY_OPTIONS es para cómo cargar (mergeSchema, force).
+@ 2026-10-22
+
+? A data engineer wants to load JSON files from s3://company-raw/orders/ into a Unity Catalog table with COPY INTO. What must be true about this path?
+= It must be covered by an external location registered in Unity Catalog
+- It must be copied first into the DBFS root
+- It must be mounted with dbutils.fs.mount
+- It must contain a _delta_log folder
+! Con Unity Catalog, una ruta de la nube (S3, ADLS o GCS) se lee a través de una external location registrada, que lleva la credencial.
+@ 2026-10-22
+
+? Unlike an Auto Loader stream, a COPY INTO statement has no checkpoint location set by the user. Where does COPY INTO keep track of the files it has already loaded?
+= In the state of the target Delta table itself
+- In a checkpoint folder that must be passed with COPY_OPTIONS
+- In a text file written next to the source files
+- It does not keep track, so the files must be moved after loading
+! COPY INTO es SQL sin streaming ni checkpoint visible: el estado de los ficheros cargados lo guarda la propia tabla.
+@ 2026-10-22
+
+? Which COPY INTO statement is written correctly?
+= COPY INTO sales.bronze.orders FROM '/Volumes/sales/raw/orders/' FILEFORMAT = JSON
+- COPY sales.bronze.orders INTO FROM '/Volumes/sales/raw/orders/' FORMAT JSON
+- COPY INTO '/Volumes/sales/raw/orders/' FROM sales.bronze.orders FILEFORMAT = JSON
+- INSERT INTO sales.bronze.orders COPY FROM '/Volumes/sales/raw/orders/' USING JSON
+! El orden es COPY INTO tabla FROM ruta FILEFORMAT = formato, y después, si hacen falta, FORMAT_OPTIONS y COPY_OPTIONS.
+@ 2026-10-22
+
+? A team runs COPY INTO from a folder of CSV files. They wonder whether they can point the same kind of statement at ADLS Gen2 or Google Cloud Storage instead of S3. Which statement is correct?
+= COPY INTO works the same with S3, ADLS Gen2 and GCS paths
+- COPY INTO only reads from S3; ADLS needs Auto Loader
+- COPY INTO only reads from Unity Catalog volumes
+- COPY INTO needs a different FILEFORMAT value for each cloud
+! COPY INTO lee igual de S3, ADLS Gen2 o GCS (y de volúmenes). Lo que cambia es la ruta, no la orden.
+@ 2026-10-22
+
+? An Auto Loader stream uses the default schema evolution mode. On Tuesday a file brings a new field channel, the stream fails and is restarted, and Tuesday's rows load with channel = 'web'. What is the value of channel in the rows loaded on Monday?
+= NULL
+- 'web', copied from the new rows
+- An empty string
+- The Monday rows are deleted and loaded again
+! Con addNewColumns el esquema gana la columna al reiniciar. Las filas ya cargadas no la tenían, así que quedan con NULL.
+@ 2026-10-25
+
+? A scheduled job runs an Auto Loader stream with addNewColumns. Each time a new column appears, the run fails and someone has to start it again by hand. The team wants the job to recover on its own. What should they configure?
+= Retries on the job task, because the restarted stream continues with the new column
+- schemaEvolutionMode failOnNewColumns, so that the stream never stops
+- A new schemaLocation for every run of the job
+- trigger(processingTime="1 minute") instead of availableNow
+! Con addNewColumns el primer fallo es lo esperado: el esquema ya se ha guardado y el reintento funciona. Por eso, en un job con Auto Loader se configuran reintentos.
+@ 2026-10-25
+
+? Which option chooses how an Auto Loader stream reacts when a new column appears in the source files?
+= cloudFiles.schemaEvolutionMode
+- cloudFiles.schemaHints
+- cloudFiles.inferColumnTypes
+- cloudFiles.useNotifications
+! schemaEvolutionMode elige entre addNewColumns, rescue, failOnNewColumns y none. Los hints solo corrigen tipos y useNotifications es cómo se descubren los ficheros.
+@ 2026-10-25
+
+? With addNewColumns, an Auto Loader stream stops with an error when the field canal appears in a file. Where does Auto Loader save the updated schema that the restarted stream will use?
+= In the location given by cloudFiles.schemaLocation
+- In the _rescued_data column of the target table
+- In the source folder, next to the new file
+- Nowhere: the schema must be updated by hand before the restart
+! Auto Loader guarda y versiona el esquema en schemaLocation. Al fallar por la columna nueva, guarda allí el esquema ampliado y el reinicio lo usa.
+@ 2026-10-25
+
+? A team compares two Auto Loader setups for a source that sometimes adds fields. Setup A must keep the table schema fixed but keep the values of new fields somewhere. Setup B must keep the schema fixed and throw the new fields away. Which modes fit?
+= A: rescue · B: none
+- A: none · B: rescue
+- A: addNewColumns · B: failOnNewColumns
+- A: failOnNewColumns · B: rescue
+! rescue no cambia el esquema y guarda lo nuevo en _rescued_data; none ignora las columnas nuevas sin fallar y sin rescatarlas.
+@ 2026-10-25
+
+? An Auto Loader stream was created with no options about file discovery. How does it find new files?
+= Directory listing: it lists the folder and compares with the files already processed
+- File notification: it reads events from a queue in the cloud account
+- It reads the Delta transaction log of the source folder
+- It waits for a Lakeflow Jobs file arrival trigger to pass the file names
+! El modo por defecto es directory listing: no hay que configurar nada; Auto Loader lista la carpeta en cada ejecución.
+@ 2026-10-26
+
+? Which option switches an Auto Loader stream to file notification mode?
+= .option("cloudFiles.useNotifications", "true")
+- .option("cloudFiles.listingMode", "notify")
+- .option("cloudFiles.schemaEvolutionMode", "notifications")
+- .option("cloudFiles.format", "notifications")
+! El modo de avisos se activa con cloudFiles.useNotifications = true. Las otras opciones no existen o sirven para otra cosa.
+@ 2026-10-26
+
+? On AWS, an Auto Loader stream is switched to file notification mode. Which cloud services does Auto Loader set up in the account to receive file events?
+= SNS and SQS
+- Event Grid and Queue Storage
+- Pub/Sub
+- CloudTrail and Athena
+! En AWS, Auto Loader crea un tema SNS y una cola SQS. Event Grid con Queue Storage es lo de Azure, y Pub/Sub lo de GCP.
+@ 2026-10-26
+
+? On Azure, which services does Auto Loader use in file notification mode?
+= Event Grid and Queue Storage
+- SNS and SQS
+- Pub/Sub
+- Azure Monitor alerts
+! En Azure, los eventos de ficheros nuevos se publican con Event Grid y llegan a una cola de Queue Storage, que Auto Loader lee.
+@ 2026-10-26
+
+? A data engineer turns on cloudFiles.useNotifications for an Auto Loader stream, and it fails at start with a permission error. Nothing else changed. What is the most likely cause?
+= The credentials used by Auto Loader lack permission to create the notification and queue services in the cloud account
+- File notification mode only works with Parquet files
+- The schemaLocation must be deleted when the mode changes
+- File notification mode needs a SQL warehouse instead of a cluster
+! File notification necesita permisos en tu nube para crear el servicio de avisos, las colas y las suscripciones. Directory listing no necesita ninguno.
+@ 2026-10-26
+
+? A folder holds 2,000,000 files and receives 500 new files per day. Which statement about the work done in each run is correct?
+= Directory listing goes through about 2,000,500 names, while file notification reads about 500 events
+- Both modes read about 500 names, because Auto Loader keeps a checkpoint
+- Directory listing reads about 500 names, while file notification reads all 2,000,500
+- Both modes must list all 2,000,500 names, because the checkpoint needs the full list
+! El listado recorre toda la carpeta y su coste crece con ella. Con avisos, el trabajo crece solo con los ficheros nuevos.
+@ 2026-10-26
+
+? An Auto Loader stream in directory listing mode reads a folder that grows every day, and each run takes longer although the number of new files is the same. A teammate proposes adding more workers. What is the better fix?
+= Switch to file notification, or to managed file events
+- Add more workers, because listing runs on the executors in parallel
+- Set cloudFiles.inferColumnTypes to false
+- Replace trigger(availableNow=True) with a continuous stream
+! El cuello de botella es listar una carpeta enorme. Con avisos o file events gestionados, Auto Loader solo ve lo nuevo; más workers no arreglan el listado.
+@ 2026-10-26
+
+? A small team ingests 50 files per day from a folder with a few thousand files, and they have no permissions to create queues in the cloud account. Which file discovery mode fits?
+= Directory listing, the default, which needs no extra setup
+- File notification, because it is always cheaper
+- File notification with a SQL warehouse
+- Neither: Auto Loader needs a queue to work
+! Con pocos ficheros el listado es rápido y no hace falta configurar nada. File notification merece la pena con millones de ficheros y exige permisos en la nube.
+@ 2026-10-26
+
+? A team on Unity Catalog wants the performance of file notifications for Auto Loader, but without creating and managing queues and subscriptions by hand. What should they use?
+= Managed file events on the external location, with cloudFiles.useManagedFileEvents
+- Directory listing with more workers
+- cloudFiles.useNotifications together with a schedule every minute
+- A Lakeflow Connect managed connector for cloud storage
+! Con Unity Catalog, los file events gestionados de la external location dan el rendimiento de las notificaciones sin crear colas a mano. Se activan en Auto Loader con cloudFiles.useManagedFileEvents.
+@ 2026-10-26
+
+? How does an Auto Loader stream in file notification mode learn about a new file?
+= The cloud publishes an event for each new file to a queue, and Auto Loader reads the queue
+- Auto Loader lists the whole folder on each micro-batch
+- The writer of the file calls the Databricks REST API
+- A Lakeflow Job polls the folder every minute and restarts the stream
+! En file notification la nube manda un aviso por cada fichero nuevo a una cola, y Auto Loader lee los avisos en vez de mirar toda la carpeta.
+@ 2026-10-26
+
+? On Google Cloud, which service carries the file events that Auto Loader reads in file notification mode?
+= Pub/Sub
+- SNS and SQS
+- Event Grid
+- Cloud Scheduler
+! En GCP los avisos van por Pub/Sub. SNS y SQS son de AWS, y Event Grid es de Azure.
+@ 2026-10-26
+
+? Which statement compares the two Auto Loader file discovery modes correctly?
+= Directory listing needs no setup but slows down with millions of files; file notification needs cloud permissions and scales with millions
+- Directory listing needs cloud queues; file notification needs no setup
+- Both modes cost the same, because the cost only depends on the new files
+- File notification is the default, and directory listing is only for small folders
+! El listado es el modo por defecto y no pide configuración, pero se vuelve lento y caro con millones de ficheros. Los avisos piden permisos en la nube y son lo ideal a gran escala.
+@ 2026-10-26
+
+? A company wants its Salesforce objects Account and Opportunity in Delta tables every day, with incremental loads and as little maintenance as possible. A teammate offers to write a notebook that calls the Salesforce REST API. What is the better choice?
+= A Lakeflow Connect managed connector for Salesforce
+- The teammate's notebook, scheduled in a Lakeflow Job
+- Auto Loader pointed at the Salesforce API
+- COPY INTO with the Salesforce URL as the source
+! Para Salesforce existe un conector gestionado: eliges objetos y destino, y Databricks lo mantiene. Auto Loader y COPY INTO leen ficheros, no APIs de aplicaciones.
+@ 2026-10-27
+
+? A Lakeflow Connect managed connector for Salesforce runs for the first time and then every day. How does it load the data?
+= A full copy the first time, and after that only the changes
+- A full copy every day, replacing the tables
+- Only the changes, so the first run creates empty tables
+- One file per object, which then needs Auto Loader to be loaded
+! El pipeline de ingesta hace una copia completa la primera vez y luego carga de forma incremental, solo los cambios.
+@ 2026-10-27
+
+? What kind of objects does a Lakeflow Connect managed ingestion pipeline write its data into?
+= Streaming tables in Unity Catalog
+- CSV files in a Unity Catalog volume
+- Temporary views that disappear when the pipeline stops
+- Tables in the legacy Hive metastore only
+! Los conectores gestionados escriben streaming tables en Unity Catalog, por ejemplo ventas.bronze.sf_account.
+@ 2026-10-27
+
+? On what compute does the ingestion pipeline of a Lakeflow Connect managed connector, such as the Salesforce connector, run?
+= Serverless compute managed by Databricks
+- An all-purpose cluster that the engineer must keep running
+- A SQL warehouse chosen by the analyst
+- A virtual machine installed inside Salesforce
+! El pipeline de ingesta de los conectores gestionados corre en serverless: no hay que crear ni mantener un cluster.
+@ 2026-10-27
+
+? A Lakeflow Connect database connector reads changes from SQL Server. Which piece applies those changes to the destination tables in Unity Catalog?
+= The ingestion pipeline
+- The ingestion gateway
+- A COPY INTO statement scheduled by the user
+- The SQL Server Agent
+! El gateway lee los cambios cerca de la base de datos; el pipeline de ingesta los aplica a las tablas destino en UC.
+@ 2026-10-27
+
+? A connector copies the table customers from SQL Server using change data capture. At 10:20, the customer with id 3 is deleted in SQL Server. What happens in the destination table after the next update?
+= The row of customer 3 disappears from the destination table
+- The row of customer 3 stays, because ingestion only adds rows
+- The whole table is reloaded from scratch
+- The row stays with all columns set to NULL
+! CDC registra inserciones, actualizaciones y borrados. El borrado en origen también se aplica en destino.
+@ 2026-10-27
+
+? Which source needs an ingestion gateway when it is ingested with a Lakeflow Connect managed connector?
+= A SQL Server database
+- A Salesforce org
+- A Workday tenant
+- A folder of JSON files in S3
+! El gateway es la pieza de más para las bases de datos: corre cerca de ellas y lee sus cambios. Salesforce o Workday se leen por su API, y los ficheros con Auto Loader.
+@ 2026-10-27
+
+? A team wants to create a Lakeflow Connect managed ingestion pipeline. Which statement about how it can be created is correct?
+= It can be created from the Data ingestion UI, with the API, or with Databricks Asset Bundles
+- It can only be created by writing PySpark code in a notebook
+- It can only be created by Databricks support
+- It can only be created from a SQL warehouse with COPY INTO
+! Los pipelines gestionados se crean desde la UI de Data ingestion, con la API o con bundles; no hace falta escribir código de ingesta.
+@ 2026-10-27
+
+? Which group of sources is served by Lakeflow Connect managed connectors?
+= Enterprise applications and databases such as Salesforce, Workday, ServiceNow and SQL Server
+- Cloud storage folders, Kafka, Kinesis and Pub/Sub
+- Local CSV and Excel files on a laptop
+- Any REST API, without configuration
+! Los gestionados cubren aplicaciones empresariales y bases de datos concretas. Almacenamiento de nube y colas como Kafka son de los conectores estándar.
+@ 2026-10-27
+
+? A Spark notebook must read a table from a PostgreSQL server db.company.com on its default port, database shop. Which JDBC URL is correct?
+= jdbc:postgresql://db.company.com:5432/shop
+- postgresql://db.company.com:5432/shop
+- jdbc:postgresql:db.company.com/3306/shop
+- https://db.company.com:5432/shop
+! La URL es jdbc: + tipo de base de datos + //servidor:puerto/base. El puerto por defecto de PostgreSQL es 5432; 3306 es el de MySQL.
+@ 2026-10-28
+
+? Which JDBC URL points to the database shop on a SQL Server host on its default port?
+= jdbc:sqlserver://host:1433;database=shop
+- jdbc:sqlserver://host:5432/shop
+- jdbc:mssql://host:1433/shop
+- sqlserver://host:1433;database=shop
+! SQL Server usa el puerto 1433 y pone la base de datos con ;database=. La URL siempre empieza por jdbc:.
+@ 2026-10-28
+
+? A code review finds a notebook that reads a MySQL table over JDBC with .option("password", "S3cret!") written in the code. What is the recommended fix?
+= Store the password in a secret scope and read it with dbutils.secrets.get
+- Move the password to a widget so it can be typed at run time
+- Write the password in a Python variable in a separate cell
+- Encode the password in base64 inside the notebook
+! La contraseña nunca va escrita en el notebook: se guarda en un secret y se lee con dbutils.secrets.get. Un widget o base64 la siguen dejando a la vista.
+@ 2026-10-28
+
+? A notebook runs pwd = dbutils.secrets.get(scope="db", key="pg_pwd") and then print(pwd). What is shown in the output?
+= [REDACTED]
+- The password in plain text
+- An error, because secrets cannot be stored in variables
+- The name of the scope and the key
+! Databricks oculta los secrets en la salida del notebook: al imprimirlos aparece [REDACTED].
+@ 2026-10-28
+
+? A table is read with spark.read.format("jdbc") using only url, dbtable, user and password. What does df.rdd.getNumPartitions() return?
+= 1
+- The number of cores in the cluster
+- 200, the default number of shuffle partitions
+- The number of tables in the database
+! Sin opciones de paralelismo, JDBC lee con una sola conexión: una consulta y una partición.
+@ 2026-10-28
+
+? A JDBC read of a table with 500 million rows takes hours. The Spark UI shows a single task running while the other executors are idle. The code sets only url, dbtable, user and password. What explains this?
+= By default, the JDBC read runs one query through one connection, so a single task reads every row
+- The JDBC driver is missing, so Spark falls back to a slower driver
+- The password is read from a secret, which slows down the read
+- Spark reads JDBC tables row by row on the driver
+! Por defecto una sola task lanza SELECT * y trae todas las filas, mientras el resto del cluster espera. Para repartirlo hacen falta opciones de lectura en paralelo.
+@ 2026-10-28
+
+? Only some columns and the rows of 2026 must be read from public.orders over JDBC, using the dbtable option. Which value is valid?
+= "(SELECT id, total FROM public.orders WHERE year = 2026) AS t"
+- "SELECT id, total FROM public.orders WHERE year = 2026"
+- "public.orders WHERE year = 2026"
+- "public.orders[id, total]"
+! dbtable admite una tabla o una subconsulta entre paréntesis con alias. Sin alias, o con un WHERE suelto, la consulta que monta Spark no es válida.
+@ 2026-10-28
+
+? A data engineer wants to send a full SQL statement to the database over JDBC, without wrapping it in parentheses and an alias. Which option is meant for this?
+= query
+- dbtable
+- sql
+- statement
+! Además de dbtable existe la opción query, que recibe una consulta SQL tal cual. No se pueden usar las dos a la vez.
+@ 2026-10-28
+
+? A team must read from a PostgreSQL database in Databricks with spark.read.format("jdbc"). Do they need to install a JDBC driver on the cluster first?
+= No, the JDBC driver of common databases such as PostgreSQL is included in Databricks Runtime
+- Yes, every JDBC driver must be uploaded as a library before any read
+- Yes, but only on the driver node, not on the workers
+- No, because Databricks reads PostgreSQL through ODBC instead of JDBC
+! El driver JDBC de las bases de datos comunes ya viene en Databricks Runtime. Solo hace falta instalar uno si la base de datos es menos común.
+@ 2026-10-28
+
+? Which reader is used in PySpark to read a table from a MySQL database through JDBC?
+= spark.read.format("jdbc") with the url, dbtable, user and password options
+- spark.read.format("mysql").load("shop.orders")
+- spark.readStream.format("cloudFiles") with cloudFiles.format mysql
+- COPY INTO with FILEFORMAT = JDBC
+! JDBC es el enchufe universal para bases de datos: format("jdbc") más la URL, la tabla y las credenciales. Auto Loader y COPY INTO leen ficheros.
+@ 2026-10-28
+
+? A JDBC read must connect to a MySQL server on its default port. Which port appears in the URL?
+= 3306
+- 5432
+- 1433
+- 443
+! MySQL usa el 3306, PostgreSQL el 5432 y SQL Server el 1433. El 443 es el de HTTPS.
+@ 2026-10-28
+
+? Which list contains every piece a basic JDBC read needs?
+= A URL, the table (or a query), a user and a password
+- Only the table name, because Databricks finds the database itself
+- A schemaLocation and a checkpointLocation
+- An external location and a volume path
+! Para leer por JDBC hace falta la dirección (URL), qué leer (dbtable o query) y las credenciales. schemaLocation y checkpoint son de Auto Loader.
+@ 2026-10-28

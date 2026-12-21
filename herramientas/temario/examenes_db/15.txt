@@ -4,7 +4,7 @@
 - A file arrival trigger on the cluster
 - Photon, so that idle time costs less
 ! La auto terminación apaga el cluster interactivo cuando lleva un rato sin uso. Los job clusters ya se apagan solos al acabar el job.
-@ s1
+@ 2026-10-16
 
 ? A daily job writes main.silver.sales with df.write.mode("overwrite").saveAsTable(...). Today's run loaded wrong data. Can the team still read yesterday's content?
 = Yes, overwrite creates a new version, and the previous one can be read with VERSION AS OF
@@ -12,7 +12,7 @@
 - Only if the table was created with CLUSTER BY
 - Only if the job used append instead of overwrite
 ! En Delta, overwrite guarda una versión nueva y el historial sigue: se puede leer o restaurar la anterior mientras VACUUM no borre sus ficheros.
-@ s1
+@ 2026-10-12
 
 ? Team A rebuilds a table each day with DROP TABLE followed by CREATE TABLE … AS SELECT. Team B uses CREATE OR REPLACE TABLE … AS SELECT. Which team can still use DESCRIBE HISTORY and time travel on earlier days?
 = Only team B
@@ -20,7 +20,7 @@
 - Both teams
 - Neither team
 ! CREATE OR REPLACE guarda una versión nueva y conserva el historial. Borrar y crear la tabla empieza una historia nueva.
-@ s1
+@ 2026-10-12
 
 ? items is ['a', 'b', 'c']. Which two expressions return the same element?
 = items[0] and element_at(items, 1)
@@ -55,7 +55,7 @@
 - attrs:color
 - explode(attrs).color
 ! Un mapa se lee por clave con corchetes (o element_at). El operador : es para JSON en texto o VARIANT.
-@ s2
+@ 2026-11-05
 
 ? An Auto Loader stream must upsert each micro-batch into silver.customers with MERGE INTO. How is this usually done?
 = With foreachBatch, running MERGE for each micro-batch
@@ -87,7 +87,7 @@
 - spark.read.option("samplingRatio", "1.0").csv(path)
 - spark.read.format("cloudFiles").csv(path)
 ! Dar el esquema (aquí como texto DDL) evita que Spark lea los datos para adivinar los tipos.
-@ s2
+@ 2026-10-21
 
 ? spark.read.option("header", "true").csv(path) returns the column amount as STRING, although it holds numbers. Why?
 = Without inferSchema or a schema, every CSV column is read as STRING
@@ -95,7 +95,7 @@
 - CSV files cannot hold numbers, only text
 - amount has a NULL value in the first row, so Spark falls back to STRING
 ! El lector de CSV no adivina tipos por defecto: todo es texto. Hace falta inferSchema = true o un esquema.
-@ s2
+@ 2026-10-21
 
 ? A query keeps only rows without a country:
 ? SELECT * FROM customers WHERE country = NULL

@@ -1,0 +1,13 @@
+# Los cuatro modos de schemaEvolutionMode
+> 1
+
+# addNewColumns: el stream falló con una columna nueva
+> 3
++ Es lo **esperado**: guarda el esquema nuevo y al reiniciarse sigue. Por eso el job lleva **reintentos**.
+
+# La tabla destino también tiene que aceptar la columna
++ En el writeStream: .option(**"mergeSchema", "true"**).
+
+# rescue frente a none
++ **rescue**: no cambia el esquema y lo nuevo va a **_rescued_data**.
++ **none**: ignora la columna nueva; ni falla ni la rescata.

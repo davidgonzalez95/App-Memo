@@ -4,7 +4,7 @@
 - Data skipping, which ignores unknown columns
 - Change data feed, which requires matching schemas
 ! Delta comprueba el esquema al escribir y rechaza columnas que la tabla no tiene. Para añadirlas a propósito se usa mergeSchema (evolución del esquema).
-@ s1
+@ 2026-10-11
 
 ? A team must check what the table finance.invoices contained yesterday at 18:00, before a late batch ran. Which query reads that state without modifying the table?
 = SELECT * FROM finance.invoices TIMESTAMP AS OF '2026-12-20 18:00:00'
@@ -12,7 +12,7 @@
 - SELECT * FROM finance.invoices WHERE _commit_time <= '2026-12-20 18:00:00'
 - DESCRIBE HISTORY finance.invoices AS OF '2026-12-20 18:00:00'
 ! TIMESTAMP AS OF lee la tabla como estaba en ese momento, sin cambiarla. RESTORE sí la devolvería a ese estado.
-@ s1
+@ 2026-10-12
 
 ? Before a risky migration, a team wants an independent copy of a Delta table, including its data files, that keeps working even if the source files are later vacuumed. Which command creates it?
 = CREATE TABLE backup.orders DEEP CLONE prod.orders
@@ -28,7 +28,7 @@
 - It skips the files of the failed micro-batch
 - It needs a new checkpoint location to start again
 ! El checkpoint guarda qué ficheros se han procesado: al reiniciar sigue donde lo dejó, sin duplicar ni saltarse ficheros.
-@ s2
+@ 2026-10-24
 
 ? A team asks which tool to use for each source: CSV files landing in cloud storage, and a Workday instance that exposes data through its API. Which pairing fits best?
 = Auto Loader for the files, and a Lakeflow Connect managed connector for Workday
@@ -36,7 +36,7 @@
 - COPY INTO for both sources
 - Delta Sharing for the files, and Auto Loader for Workday
 ! Auto Loader ingiere ficheros de almacenamiento en la nube; los conectores gestionados de Lakeflow Connect traen datos de aplicaciones SaaS y bases de datos.
-@ s2
+@ 2026-10-27
 
 ? A CSV file has a header row, and the engineer reads it with spark.read.csv(path). The first data row contains the column names, and all columns are called _c0, _c1… Which option fixes this?
 = .option("header", "true")
@@ -44,7 +44,7 @@
 - .option("multiLine", "true")
 - .option("mode", "DROPMALFORMED")
 ! Sin header = true, Spark trata la primera línea como datos y pone nombres _c0, _c1… inferSchema solo cambia los tipos.
-@ s2
+@ 2026-10-21
 
 ? A Python notebook must list the files that landed today in the volume /Volumes/main/raw/landing/2026-12-21/. Which call does this?
 = dbutils.fs.ls("/Volumes/main/raw/landing/2026-12-21/")
@@ -52,7 +52,7 @@
 - spark.table("/Volumes/main/raw/landing/2026-12-21/")
 - dbutils.widgets.get("/Volumes/main/raw/landing/2026-12-21/")
 ! dbutils.fs.ls lista ficheros de una ruta, también de un volumen. spark.table lee tablas por nombre, no carpetas.
-@ s2
+@ 2026-10-14
 
 ? A SQL COPY INTO must load only the JSON files whose names start with orders_ from a folder that also contains other files. Which clause selects them?
 = PATTERN = 'orders_*.json'
@@ -60,7 +60,7 @@
 - FORMAT_OPTIONS ('prefix' = 'orders_')
 - COPY_OPTIONS ('force' = 'orders_')
 ! PATTERN filtra los ficheros por nombre con comodines. FILEFORMAT indica el formato (JSON, CSV, PARQUET…), no qué ficheros elegir.
-@ s2
+@ 2026-10-23
 
 ? A folder receives a few thousand files per month, and another source writes millions of files per day. According to Databricks guidance, which statement is correct?
 = COPY INTO is fine for thousands of files, while Auto Loader is recommended for millions of files and continuous ingestion
@@ -68,7 +68,7 @@
 - Auto Loader can only read a few thousand files per stream
 - Both sources must use Lakeflow Connect
 ! COPY INTO sirve bien para volúmenes moderados (miles de ficheros); para millones y carga continua, Auto Loader escala mejor.
-@ s2
+@ 2026-10-23
 
 ? A streaming query reads a Delta table and writes to another Delta table. The query must run as a stream. Which call reads the source as a stream?
 = spark.readStream.table("bronze.events")
@@ -76,7 +76,7 @@
 - spark.table("bronze.events").stream()
 - spark.read.format("cloudFiles").table("bronze.events")
 ! readStream lee en streaming; read lee en batch. cloudFiles es para ficheros, no para una tabla Delta.
-@ s2
+@ 2026-12-01
 
 ? A table has an array column tags. Some rows have tags = NULL. After select("id", explode("tags")), those rows are missing. Which statement explains it?
 = explode returns no rows for a NULL or empty array, so those ids disappear

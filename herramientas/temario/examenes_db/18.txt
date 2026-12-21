@@ -4,7 +4,7 @@
 - Move the dashboards to an all-purpose cluster with autoscaling
 - Lower the auto-stop time so idle clusters stop sooner
 ! El tamaño del warehouse hace más rápida cada consulta; el número de clusters (escalado) atiende a muchos usuarios a la vez. Aquí el problema es la cola, no la velocidad de cada consulta.
-@ s1
+@ 2026-10-17
 
 ? A data scientist wants to retrain a model on the full history of events exactly as they arrived, including malformed records that were removed during cleaning. Which layer of the medallion architecture should they read?
 = Bronze
@@ -20,7 +20,7 @@
 - VERSION AS OF needs DESCRIBE HISTORY to be run first
 - The transaction log is deleted every time VACUUM runs
 ! VACUUM borra los ficheros que ya no usa la versión actual y tienen más de 7 días (retención por defecto). Sin ellos, el viaje en el tiempo a esa versión falla.
-@ s1
+@ 2026-10-12
 
 ? A source writes thousands of small JSON files per hour into cloud storage, and millions of files are already there. The team needs continuous, incremental ingestion that scales. A teammate proposes COPY INTO scheduled every 5 minutes. Which option is recommended instead?
 = Auto Loader, which tracks processed files in its checkpoint and scales to millions of files
@@ -28,7 +28,7 @@
 - CREATE OR REPLACE TABLE over the folder every 5 minutes
 - A notebook that lists the folder and inserts the files not yet seen
 ! COPY INTO va bien con miles de ficheros; con millones y llegada continua, Databricks recomienda Auto Loader, que guarda en el checkpoint qué ha leído y escala mejor.
-@ s2
+@ 2026-10-23
 
 ? An analyst wants to look at a CSV file with a header row stored in a Unity Catalog volume, using only SQL and without creating a table. Which query works?
 = SELECT * FROM read_files('/Volumes/main/raw/files/sales.csv', format => 'csv', header => true)
@@ -36,7 +36,7 @@
 - SELECT * FROM '/Volumes/main/raw/files/sales.csv' AS TABLE
 - COPY INTO main.raw.sales FROM '/Volumes/main/raw/files/sales.csv' PREVIEW
 ! read_files lee ficheros desde SQL con opciones como format y header, sin crear tabla.
-@ s2
+@ 2026-10-21
 
 ? The code orders.select("id", F.explode("items").alias("it")) runs, and items is an array of structs with the fields sku and qty. How does the engineer get sku and qty as their own columns next to id?
 = .select("id", "it.sku", "it.qty")
@@ -68,7 +68,7 @@
 - spark.readStream.format("cloudFiles").option("cloudFiles.format", "kafka")
 - COPY INTO bronze.events FROM 'kafka://events'
 ! Kafka se lee con Structured Streaming y el formato kafka. Auto Loader (cloudFiles) es para ficheros en almacenamiento, no para colas de mensajes.
-@ s2
+@ 2026-10-21
 
 ? A CSV file uses semicolons as separator and has a header row. spark.read.csv(path) returns a single column with the whole line. Which read fixes it?
 = spark.read.option("header", "true").option("sep", ";").csv(path)
@@ -84,7 +84,7 @@
 - Drop the channel column before writing
 - Run OPTIMIZE on the table and retry the append
 ! Delta comprueba el esquema al escribir (schema enforcement). mergeSchema permite que una columna nueva se añada a la tabla. Overwrite a secas también fallaría por el esquema y además borraría los datos.
-@ s2
+@ 2026-10-25
 
 ? A new Auto Loader stream must catch up with a backlog of 2 million files. The first micro-batch is so large that executors run out of memory. Which option limits how much each micro-batch reads?
 = cloudFiles.maxFilesPerTrigger

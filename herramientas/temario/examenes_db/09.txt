@@ -4,7 +4,7 @@
 - The driver's local disk of a shared cluster
 - A temporary view over the storage path
 ! Los volúmenes guardan ficheros que no son tablas (PDF, imágenes, CSV) con los permisos de Unity Catalog. Se leen con rutas /Volumes/...
-@ s1
+@ 2026-10-14
 
 ? A clinical analyst wants to run Python notebooks without choosing instance types, sizes or Spark versions, and without waiting for a cluster to start. Which compute fits?
 = Serverless compute for notebooks
@@ -12,7 +12,7 @@
 - A job cluster defined in a Lakeflow Job
 - A classic SQL warehouse
 ! Con serverless Databricks gestiona las máquinas: no eliges tamaños y arranca en segundos. Un SQL warehouse ejecuta SQL, no notebooks de Python.
-@ s1
+@ 2026-10-15
 
 ? A streaming ingestion has written thousands of tiny files into the Delta table lab_results, and queries have become slow. Which command compacts the small files into larger ones?
 = OPTIMIZE lab_results
@@ -28,7 +28,7 @@
 - Add .option("multiLine", "true")
 - Add .trigger(availableNow=True) to the reader
 ! Auto Loader solo funciona con readStream. Para que se comporte como un lote, se escribe con trigger(availableNow=True) en writeStream.
-@ s2
+@ 2026-10-24
 
 ? A hospital reads HL7-derived JSON files in batch. Malformed records must not stop the load, and must be kept in a separate column so someone can review them. Which reader setting fits?
 = mode PERMISSIVE, with the bad records in the corrupt record column
@@ -36,7 +36,7 @@
 - mode DROPMALFORMED
 - multiLine false
 ! PERMISSIVE (el modo por defecto) no se para: lo que no se puede leer queda en la columna de registros corruptos. DROPMALFORMED lo tiraría sin dejar rastro.
-@ s2
+@ 2026-11-05
 
 ? An admissions table has an array of structs diagnoses with fields code and severity. After diagnoses_df = adm.select("adm_id", explode("diagnoses").alias("d")), how are the two fields selected?
 = diagnoses_df.select("adm_id", "d.code", "d.severity")
@@ -60,7 +60,7 @@
 - CREATE VIEW bronze.visits AS SELECT * FROM '/Volumes/health/raw/visits/'
 - COPY TABLE bronze.visits FROM '/Volumes/health/raw/visits/'
 ! read_files lee ficheros desde SQL e infiere el esquema; con CTAS se crea la tabla de una vez. Para cargas repetidas sin duplicar, COPY INTO o Auto Loader.
-@ s2
+@ 2026-10-21
 
 ? In a Python notebook, one cell must run a SQL query against a Unity Catalog table without wrapping it in spark.sql(). What should the cell start with?
 = %sql
@@ -76,7 +76,7 @@
 - COPY_OPTIONS ('mergeSchema' = 'true')
 - PATTERN = 'header*.csv'
 ! FORMAT_OPTIONS dice cómo leer los ficheros (cabecera, separador…). COPY_OPTIONS controla la carga, como force o mergeSchema.
-@ s2
+@ 2026-10-22
 
 ? An engineer moves an Auto Loader ingestion into a Lakeflow Spark Declarative Pipeline. Which settings no longer need to be managed by hand?
 = The checkpoint and schema locations, which the pipeline manages itself
@@ -84,7 +84,7 @@
 - The file format of the source
 - The name of the target table
 ! En un pipeline declarativo el motor gestiona checkpoints y la ubicación del esquema. La ruta, el formato y la tabla destino los sigues declarando tú.
-@ s2
+@ 2026-12-01
 
 ? Several notebooks in the same Git folder repeat a function that cleans patient names. The team wants one shared copy, versioned in Git. What is the simplest approach?
 = Put the function in a .py file in the Git folder and import it from the notebooks

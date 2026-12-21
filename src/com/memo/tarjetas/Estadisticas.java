@@ -40,14 +40,24 @@ public class Estadisticas {
         this.c = c; this.col = col; this.raiz = raiz; this.mazo = mazo; this.eligeMazo = eligeMazo;
     }
 
+    /** Para Progreso › Gramática: otra base (las tarjetas de teoría, ver Temario.baseStats) y sus mazos. */
+    public android.database.sqlite.SQLiteDatabase otraDb;
+    public List<Long> dids;
+
+    android.database.sqlite.SQLiteDatabase db() { return otraDb != null ? otraDb : col.db; }
+
+    List<Long> idsMazo() { return dids != null ? dids : mazo == null ? null : col.idsSubarbol(mazo); }
+
     String filtroCartas() {
-        return mazo == null ? "" : " AND did IN " + Col.enLista(col.idsSubarbol(mazo));
+        List<Long> l = idsMazo();
+        return l == null ? "" : " AND did IN " + Col.enLista(l);
     }
 
     String filtroLog() {
         // type 4 = cambios manuales (reiniciar, cambiar fecha, importar): no son repasos de verdad.
         String real = " AND type<4 AND ease>0";
-        return mazo == null ? real : real + " AND cid IN (SELECT id FROM cards WHERE did IN " + Col.enLista(col.idsSubarbol(mazo)) + ")";
+        List<Long> l = idsMazo();
+        return l == null ? real : real + " AND cid IN (SELECT id FROM cards WHERE did IN " + Col.enLista(l) + ")";
     }
 
     public void pinta() {
@@ -90,7 +100,7 @@ public class Estadisticas {
 
     /** Primer año con repasos (en el mazo elegido). */
     int anioMin() {
-        try (android.database.Cursor q = col.db.rawQuery("SELECT min(id) FROM revlog WHERE 1=1" + filtroLog(), null)) {
+        try (android.database.Cursor q = db().rawQuery("SELECT min(id) FROM revlog WHERE 1=1" + filtroLog(), null)) {
             if (q.moveToFirst() && !q.isNull(0)) {
                 Calendar k = Calendar.getInstance();
                 k.setTimeInMillis(q.getLong(0));
@@ -267,7 +277,7 @@ public class Estadisticas {
     }
 
     int entero(String sql) {
-        try (Cursor k = col.db.rawQuery(sql, null)) { return k.moveToFirst() ? k.getInt(0) : 0; }
+        try (Cursor k = db().rawQuery(sql, null)) { return k.moveToFirst() ? k.getInt(0) : 0; }
     }
 
     static String pct(double v) { return String.format(Locale.US, "%.1f", v).replace('.', ',') + " %"; }
@@ -277,7 +287,7 @@ public class Estadisticas {
     void hoy() {
         LinearLayout s = seccion("Hoy", null);
         long ini = col.inicioDia();
-        try (Cursor k = col.db.rawQuery("SELECT count(), coalesce(sum(time),0), sum(ease=1), sum(type=0), sum(type=1), sum(type=2) FROM revlog WHERE id>" + ini + filtroLog(), null)) {
+        try (Cursor k = db().rawQuery("SELECT count(), coalesce(sum(time),0), sum(ease=1), sum(type=0), sum(type=1), sum(type=2) FROM revlog WHERE id>" + ini + filtroLog(), null)) {
             k.moveToFirst();
             int n = k.getInt(0);
             if (n == 0) {
@@ -305,7 +315,7 @@ public class Estadisticas {
         int nb = (dias + grupo - 1) / grupo;
         float[][] d = new float[nb][2];
         int total = 0, manana = 0;
-        try (Cursor k = col.db.rawQuery("SELECT due-" + hoy + ", ivl>=21, count() FROM cards WHERE queue IN (2,3) AND due<" + (hoy + dias) + filtroCartas() + " GROUP BY 1,2", null)) {
+        try (Cursor k = db().rawQuery("SELECT due-" + hoy + ", ivl>=21, count() FROM cards WHERE queue IN (2,3) AND due<" + (hoy + dias) + filtroCartas() + " GROUP BY 1,2", null)) {
             while (k.moveToNext()) {
                 int dia = Math.max(0, k.getInt(0));
                 int n = k.getInt(2);
@@ -323,7 +333,7 @@ public class Estadisticas {
         tocable(s, b, new String[]{"Jóvenes", "Maduras"}, futuro(grupo), "repasos");
         leyendaCorta(s, new String[]{"Jóvenes", "Maduras"}, new int[]{UI.G_JOVEN, UI.G_MADURA});
         double carga = 0;
-        try (Cursor k = col.db.rawQuery("SELECT sum(1.0/max(1,ivl)) FROM cards WHERE queue=2" + filtroCartas(), null)) {
+        try (Cursor k = db().rawQuery("SELECT sum(1.0/max(1,ivl)) FROM cards WHERE queue=2" + filtroCartas(), null)) {
             if (k.moveToFirst()) carga = k.getDouble(0);
         }
         dato(s, "Total", total + " repasos");
@@ -395,7 +405,7 @@ public class Estadisticas {
         long corte = col.aj.horaCorte() * 3600000L;
         Map<Integer, Integer> m = new HashMap<>();
         int dias = 0, total = 0;
-        try (Cursor k = col.db.rawQuery("SELECT id FROM revlog WHERE id>=" + (i0.getTimeInMillis() + corte) + " AND id<" + (i1.getTimeInMillis() + corte) + filtroLog(), null)) {
+        try (Cursor k = db().rawQuery("SELECT id FROM revlog WHERE id>=" + (i0.getTimeInMillis() + corte) + " AND id<" + (i1.getTimeInMillis() + corte) + filtroLog(), null)) {
             Calendar d = Calendar.getInstance();
             while (k.moveToNext()) {
                 d.setTimeInMillis(k.getLong(0) - corte);
@@ -431,7 +441,7 @@ public class Estadisticas {
         TextView tit = UI.negrita(c, t.substring(0, 1).toUpperCase() + t.substring(1), 14.5f, UI.TINTA);
         tit.setGravity(Gravity.CENTER);
         pon(det, tit, 0);
-        try (Cursor k = col.db.rawQuery("SELECT count(), coalesce(sum(time),0), sum(ease=1), sum(type=0), sum(type=1 AND lastIvl<21), sum(type=1 AND lastIvl>=21), sum(type=2) FROM revlog WHERE id>=" + a + " AND id<" + b + filtroLog(), null)) {
+        try (Cursor k = db().rawQuery("SELECT count(), coalesce(sum(time),0), sum(ease=1), sum(type=0), sum(type=1 AND lastIvl<21), sum(type=1 AND lastIvl>=21), sum(type=2) FROM revlog WHERE id>=" + a + " AND id<" + b + filtroLog(), null)) {
             k.moveToFirst();
             int n = k.getInt(0);
             if (n == 0) { dato(det, "Repasos", "ese día no estudiaste"); return; }
@@ -456,7 +466,7 @@ public class Estadisticas {
         long desde = ini - (dias - 1) * 86400000L;
         boolean[] estudiado = new boolean[dias];
         float total = 0;
-        try (Cursor k = col.db.rawQuery("SELECT id, type, lastIvl, time FROM revlog WHERE id>=" + desde + filtroLog(), null)) {
+        try (Cursor k = db().rawQuery("SELECT id, type, lastIvl, time FROM revlog WHERE id>=" + desde + filtroLog(), null)) {
             while (k.moveToNext()) {
                 int hace = (int) ((ini - k.getLong(0)) / 86400000L + (k.getLong(0) < ini ? 1 : 0));
                 if (k.getLong(0) >= ini) hace = 0;
@@ -520,7 +530,7 @@ public class Estadisticas {
         int nb = tope / grupo + 1;
         float[][] d = new float[nb][1];
         List<Integer> todos = new ArrayList<>();
-        try (Cursor k = col.db.rawQuery("SELECT ivl FROM cards WHERE queue=2" + filtroCartas() + " ORDER BY ivl", null)) {
+        try (Cursor k = db().rawQuery("SELECT ivl FROM cards WHERE queue=2" + filtroCartas() + " ORDER BY ivl", null)) {
             while (k.moveToNext()) {
                 int iv = k.getInt(0);
                 todos.add(iv);
@@ -543,7 +553,7 @@ public class Estadisticas {
         int nb = 18; // 130% .. 300%+
         float[][] d = new float[nb][1];
         List<Integer> todos = new ArrayList<>();
-        try (Cursor k = col.db.rawQuery("SELECT factor FROM cards WHERE queue=2 AND factor>0" + filtroCartas() + " ORDER BY factor", null)) {
+        try (Cursor k = db().rawQuery("SELECT factor FROM cards WHERE queue=2 AND factor>0" + filtroCartas() + " ORDER BY factor", null)) {
             while (k.moveToNext()) {
                 int f = k.getInt(0);
                 todos.add(f);
@@ -567,7 +577,7 @@ public class Estadisticas {
         LinearLayout cab = filaTabla("", "Jóvenes", "Maduras", "Total", "Recuento", true);
         pon(s, cab, 10);
         for (int i = 0; i < filas.length; i++) {
-            try (Cursor k = col.db.rawQuery("SELECT sum(lastIvl<21), sum(lastIvl<21 AND ease>1), sum(lastIvl>=21), sum(lastIvl>=21 AND ease>1) FROM revlog WHERE type=1 AND lastIvl>=1 AND id>=" + rango[i][0] + " AND id<" + rango[i][1] + filtroLog(), null)) {
+            try (Cursor k = db().rawQuery("SELECT sum(lastIvl<21), sum(lastIvl<21 AND ease>1), sum(lastIvl>=21), sum(lastIvl>=21 AND ease>1) FROM revlog WHERE type=1 AND lastIvl>=1 AND id>=" + rango[i][0] + " AND id<" + rango[i][1] + filtroLog(), null)) {
                 k.moveToFirst();
                 int jy = k.getInt(0), jo = k.getInt(1), my = k.getInt(2), mo = k.getInt(3);
                 pon(s, UI.linea(c), 6);
@@ -596,7 +606,7 @@ public class Estadisticas {
         float[][] d = new float[24][1];
         int[] cols = new int[24];
         int[] bien = new int[24], tot = new int[24];
-        try (Cursor k = col.db.rawQuery("SELECT id, ease FROM revlog WHERE id>=" + desde + filtroLog(), null)) {
+        try (Cursor k = db().rawQuery("SELECT id, ease FROM revlog WHERE id>=" + desde + filtroLog(), null)) {
             Calendar cal = Calendar.getInstance();
             while (k.moveToNext()) {
                 cal.setTimeInMillis(k.getLong(0));
@@ -624,7 +634,7 @@ public class Estadisticas {
         pon(s, segmentos(P3, pBot, new Elige() { public void k(int i) { pBot = i; } }), 12);
         long desde = col.inicioDia() - DIAS[pBot] * 86400000L;
         float[][] d = new float[12][1];
-        try (Cursor k = col.db.rawQuery("SELECT CASE WHEN type IN (0,2,3) THEN 0 WHEN lastIvl<21 THEN 1 ELSE 2 END, ease, count() FROM revlog WHERE id>=" + desde + filtroLog() + " GROUP BY 1,2", null)) {
+        try (Cursor k = db().rawQuery("SELECT CASE WHEN type IN (0,2,3) THEN 0 WHEN lastIvl<21 THEN 1 ELSE 2 END, ease, count() FROM revlog WHERE id>=" + desde + filtroLog() + " GROUP BY 1,2", null)) {
             while (k.moveToNext()) {
                 int g = k.getInt(0), e = Math.max(1, Math.min(4, k.getInt(1)));
                 d[g * 4 + e - 1][0] += k.getInt(2);
@@ -661,7 +671,7 @@ public class Estadisticas {
         float[][] d = new float[nb][1];
         long ini = col.inicioDia();
         int total = 0;
-        try (Cursor k = col.db.rawQuery("SELECT id FROM cards WHERE id>=" + (ini - (dias - 1) * 86400000L) + filtroCartas(), null)) {
+        try (Cursor k = db().rawQuery("SELECT id FROM cards WHERE id>=" + (ini - (dias - 1) * 86400000L) + filtroCartas(), null)) {
             while (k.moveToNext()) {
                 long id = k.getLong(0);
                 int hace = id >= ini ? 0 : (int) ((ini - id) / 86400000L) + 1;
