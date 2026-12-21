@@ -71,7 +71,7 @@ public class Hoja {
             }
         });
         cuerpo = UI.columna(a);
-        ScrollView sv = new ScrollView(a);
+        ScrollView sv = new Cuadrada(a, cuerpo, hoja, this);
         sv.addView(cuerpo);
         raiz.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         d.setContentView(raiz);
@@ -224,5 +224,134 @@ public class Hoja {
         h.muestra();
         e.requestFocus();
         h.d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    }
+
+    /** Cierra la hoja con animación hacia abajo, o la devuelve a su sitio. */
+    void suelta(View hoja, float vy) {
+        float dy = hoja.getTranslationY();
+        if (dy > hoja.getHeight() * 0.25f || vy > UI.dp(a, 600)) {
+            hoja.animate().translationY(hoja.getHeight()).setDuration(160).withEndAction(new Runnable() { @Override public void run() { cierra(); } }).start();
+        } else hoja.animate().translationY(0).setDuration(160).start();
+    }
+
+    /**
+     * El cuerpo de la hoja, como las listas de Foco:
+     *  - su alto acaba siempre en el borde de una fila (nunca una fila cortada abajo al abrir);
+     *  - al soltar, el scroll se para en el borde de una fila: arriba si subías, abajo si bajabas;
+     *  - arriba del todo, arrastrar hacia abajo baja la hoja entera y la cierra, desde cualquier sitio.
+     */
+    static class Cuadrada extends ScrollView {
+        final LinearLayout cuerpo;
+        final View hoja;
+        final Hoja h;
+        final int slop;
+        float y0, x0, yUlt;
+        boolean bajando = false;
+        int ultimoScroll = 0, dir = 0;
+        android.view.VelocityTracker vt;
+        final Runnable ajusta = new Runnable() { @Override public void run() { encaja(); } };
+
+        Cuadrada(Activity a, LinearLayout cuerpo, View hoja, Hoja h) {
+            super(a);
+            this.cuerpo = cuerpo;
+            this.hoja = hoja;
+            this.h = h;
+            slop = android.view.ViewConfiguration.get(a).getScaledTouchSlop();
+            setOverScrollMode(OVER_SCROLL_NEVER);
+            setVerticalScrollBarEnabled(false);
+        }
+
+        /** Bordes de fila: arriba y abajo de cada hijo del cuerpo (las rayas finas no cuentan como fila). */
+        java.util.List<Integer> bordes() {
+            java.util.List<Integer> b = new java.util.ArrayList<>();
+            int y = cuerpo.getPaddingTop();
+            b.add(0);
+            for (int i = 0; i < cuerpo.getChildCount(); i++) {
+                View v = cuerpo.getChildAt(i);
+                if (v.getVisibility() == GONE) continue;
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
+                int arriba = y;
+                y += lp.topMargin + v.getMeasuredHeight() + lp.bottomMargin;
+                if (v.getMeasuredHeight() > UI.dp(getContext(), 3)) { b.add(arriba); b.add(y); }
+            }
+            b.add(y + cuerpo.getPaddingBottom());
+            return b;
+        }
+
+        @Override protected void onMeasure(int wm, int hm) {
+            super.onMeasure(wm, hm);
+            int alto = getMeasuredHeight();
+            if (cuerpo.getMeasuredHeight() <= alto) return;
+            int mejor = 0;
+            for (int b : bordes()) if (b <= alto && b > mejor) mejor = b;
+            if (mejor > alto / 2) setMeasuredDimension(getMeasuredWidth(), mejor);
+        }
+
+        @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    y0 = yUlt = e.getRawY(); x0 = e.getRawX(); bajando = false;
+                    break;
+                case android.view.MotionEvent.ACTION_MOVE:
+                    float dy = e.getRawY() - y0, dx = Math.abs(e.getRawX() - x0);
+                    if (getScrollY() == 0 && dy > slop && dy > dx) {
+                        bajando = true;
+                        y0 = e.getRawY();
+                        vt = android.view.VelocityTracker.obtain();
+                        return true;
+                    }
+                    break;
+            }
+            return super.onInterceptTouchEvent(e);
+        }
+
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (bajando) {
+                if (vt != null) vt.addMovement(e);
+                switch (e.getActionMasked()) {
+                    case android.view.MotionEvent.ACTION_MOVE:
+                        hoja.setTranslationY(Math.max(0, e.getRawY() - y0));
+                        return true;
+                    case android.view.MotionEvent.ACTION_UP:
+                    case android.view.MotionEvent.ACTION_CANCEL:
+                        float vy = 0;
+                        if (vt != null) { vt.computeCurrentVelocity(1000); vy = vt.getYVelocity(); vt.recycle(); vt = null; }
+                        bajando = false;
+                        h.suelta(hoja, vy);
+                        return true;
+                }
+                return true;
+            }
+            boolean r = super.onTouchEvent(e);
+            int ac = e.getActionMasked();
+            if (ac == android.view.MotionEvent.ACTION_UP || ac == android.view.MotionEvent.ACTION_CANCEL) {
+                removeCallbacks(ajusta);
+                postDelayed(ajusta, 60);
+            }
+            return r;
+        }
+
+        @Override protected void onScrollChanged(int l, int t, int ol, int ot) {
+            super.onScrollChanged(l, t, ol, ot);
+            if (t != ot) dir = t > ot ? 1 : -1;
+        }
+
+        /** Cuando el scroll se para: arriba en el borde de una fila si subías; si bajabas, que la de abajo acabe entera. */
+        void encaja() {
+            int y = getScrollY();
+            if (y != ultimoScroll) { ultimoScroll = y; postDelayed(ajusta, 60); return; }
+            int alto = getHeight(), max = Math.max(0, cuerpo.getHeight() - alto);
+            if (max == 0) return;
+            int mejor = y, dist = Integer.MAX_VALUE;
+            for (int b : bordes()) {
+                int s = dir > 0 ? b - alto : b;
+                if (s < 0 || s > max) continue;
+                if (Math.abs(s - y) < dist) { dist = Math.abs(s - y); mejor = s; }
+            }
+            if (dir > 0 && y >= max - 2) mejor = max;
+            // Solo se encaja si hay un borde cerca (una hoja con un bloque largo, como la de un día, se queda donde está).
+            if (mejor != y && Math.abs(mejor - y) < alto * 0.3f) smoothScrollTo(0, mejor); else mejor = y;
+            ultimoScroll = mejor;
+        }
     }
 }
