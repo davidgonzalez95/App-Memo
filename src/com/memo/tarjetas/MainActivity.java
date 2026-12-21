@@ -378,11 +378,11 @@ public class MainActivity extends Activity {
             final int cual = i;
             // Icono de línea y nombre debajo; la pestaña abierta en verde, con una raya fina arriba.
             boolean activa = i == pantalla;
-            int color = activa ? UI.VERDE : UI.GRIS;
+            int color = activa ? UI.ACENTO : UI.GRIS;
             LinearLayout b = UI.columna(this);
             b.setGravity(Gravity.CENTER_HORIZONTAL);
             View raya = new View(this);
-            raya.setBackgroundColor(activa ? UI.VERDE : 0);
+            raya.setBackgroundColor(activa ? UI.ACENTO : 0);
             LinearLayout.LayoutParams lr = new LinearLayout.LayoutParams(UI.dp(this, 28), UI.dp(this, 2));
             b.addView(raya, lr);
             android.widget.ImageView ic = new android.widget.ImageView(this);
@@ -391,7 +391,7 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams li = new LinearLayout.LayoutParams(UI.dp(this, 24), UI.dp(this, 24));
             li.topMargin = UI.dp(this, 7);
             b.addView(ic, li);
-            TextView t = UI.texto(this, PESTANAS[i], 12, activa ? UI.VERDE : UI.GRIS);
+            TextView t = UI.texto(this, PESTANAS[i], 12, activa ? UI.ACENTO : UI.GRIS);
             if (activa) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             t.setGravity(Gravity.CENTER);
             t.setSingleLine(true);
@@ -2665,11 +2665,11 @@ public class MainActivity extends Activity {
         });
         } else if (sec == 4) {
         interruptor(t, "Sonidos", "Al abrir la app y al terminar un mazo", "sonidos", aj.si("sonidos", true));
-        final String[] tm = {"Claro", "Oscuro", "Como el sistema", "Azul"};
-        boton(t, "Tema", tm[Math.min(3, Math.max(0, aj.entero("tema", 2)))], new Runnable() {
+        final String[] tm = {"Claro", "Oscuro", "Como el sistema", "Azul", "Suizo"};
+        boton(t, "Tema", tm[Math.min(tm.length - 1, Math.max(0, aj.entero("tema", 2)))], new Runnable() {
             @Override public void run() {
                 Hoja h = new Hoja(MainActivity.this, "Tema");
-                int[] orden = {0, 1, 3, 2};   // Claro, Oscuro, Azul, Como el sistema
+                int[] orden = {0, 1, 3, 4, 2};   // Claro, Oscuro, Azul, Suizo, Como el sistema
                 for (int o = 0; o < orden.length; o++) {
                     final int i = orden[o], k = i;
                     h.opcion(tm[i], aj.entero("tema", 2) == i ? "✓" : null, new Runnable() { @Override public void run() { aj.pon("tema", k); pantalla = AJUSTES; recreate(); } });
@@ -2733,7 +2733,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.26", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.27", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -31,16 +31,21 @@ public class UI {
     public static boolean oscuro;
     /** Tema azul: azul intenso de la familia del logo con letras blancas (cuenta como oscuro). */
     public static boolean azul;
+    /** Tema suizo (4): blanco y rojo de la bandera, con el gris de la piedra; los botones y la pestaña activa van en rojo. */
+    public static boolean suizo;
+    /** Color de los botones principales y de la pestaña activa: el verde de la app, o el rojo suizo. */
+    public static int ACENTO;
     /** Colores de las graficas: los de Anki (azul nuevas, naranja aprendiendo, rojo reaprendiendo, verdes en repaso), afinados. */
     public static int G_NUEVA, G_APR, G_REAP, G_JOVEN, G_MADURA;
     /** Tamano del texto elegido en Ajustes (0 pequeno, 1 normal, 2 grande). */
     public static float ESCALA = 1f;
 
-    /** Pone la paleta segun el ajuste (0 claro, 1 oscuro, 2 como el sistema, 3 azul). */
+    /** Pone la paleta segun el ajuste (0 claro, 1 oscuro, 2 como el sistema, 3 azul, 4 suizo). */
     public static void aplicaTema(Context c) {
         int t = c.getSharedPreferences("memo", Context.MODE_PRIVATE).getInt("tema", 2);
         boolean sistema = (c.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         azul = t == 3;
+        suizo = t == 4;
         oscuro = t == 1 || azul || (t == 2 && sistema);
         if (oscuro) {
             // Los mismos colores que las estadísticas de AnkiDroid.
@@ -68,15 +73,23 @@ public class UI {
             ROJO_SUAVE = Color.parseColor("#FCEDED");
         }
         if (azul) {
-            // Azul marino apagado: el azul intenso de antes cansaba y el gris casi blanco no se distinguía del texto.
-            BLANCO = Color.parseColor("#14233F"); PAPEL = Color.parseColor("#1B2D4E"); PIEDRA = Color.parseColor("#20355A");
-            LINEA = Color.parseColor("#2B4068"); BORDE = Color.parseColor("#3B5482");
-            TINTA = Color.parseColor("#F2F5FA"); GRIS = Color.parseColor("#A7B4CB"); VERDE = Color.parseColor("#6FD3A0");
-            VERDE_SUAVE = Color.parseColor("#1D4A44"); VERDE_FONDO = Color.parseColor("#183A3E");
-            AZUL = Color.parseColor("#8DB8FF"); AZUL_SUAVE = Color.parseColor("#26406E");
-            ROJO = Color.parseColor("#FF8A8A"); ROJO_SUAVE = Color.parseColor("#4A2536");
+            // El azul del fondo de la animación de entrada (#2F5EA8, como pidió David), con letras blancas.
+            BLANCO = Color.parseColor("#2F5EA8"); PAPEL = Color.parseColor("#3666B0"); PIEDRA = Color.parseColor("#3A6BB6");
+            LINEA = Color.parseColor("#4A78C0"); BORDE = Color.parseColor("#6189CB");
+            TINTA = Color.parseColor("#F2F5FA"); GRIS = Color.parseColor("#C9D6EE"); VERDE = Color.parseColor("#8BE7B8");
+            VERDE_SUAVE = Color.parseColor("#2F7A78"); VERDE_FONDO = Color.parseColor("#2E6C86");
+            AZUL = Color.parseColor("#D2E2FF"); AZUL_SUAVE = Color.parseColor("#4573BC");
+            ROJO = Color.parseColor("#FF8A8A"); ROJO_SUAVE = Color.parseColor("#6A4A86");
             NARANJA = Color.parseColor("#FFC27A"); VERDE_CLARO = Color.parseColor("#9FE3BE");
-            G_NUEVA = Color.parseColor("#8DB8FF");
+            G_NUEVA = Color.parseColor("#D2E2FF");
+        }
+        ACENTO = VERDE;
+        if (suizo) {
+            // Blanco de la bandera, papel cálido y gris piedra de los Alpes; el rojo suizo solo de acento.
+            BLANCO = Color.WHITE; PAPEL = Color.parseColor("#F7F5F2"); PIEDRA = Color.parseColor("#EFECE8");
+            LINEA = Color.parseColor("#E5E1DC"); BORDE = Color.parseColor("#D8D3CC");
+            TINTA = Color.parseColor("#1C1C1E"); GRIS = Color.parseColor("#6E6A66");
+            ACENTO = Color.parseColor("#D52B1E");
         }
     }
 
@@ -139,10 +152,10 @@ public class UI {
     }
 
     public static TextView boton(final Context c, String t, boolean principal) {
-        TextView v = texto(c, t, 15.5f, principal ? (azul ? Color.parseColor("#0B2E1C") : Color.WHITE) : TINTA);
+        TextView v = texto(c, t, 15.5f, principal ? (azul && !suizo ? Color.parseColor("#0B2E1C") : Color.WHITE) : TINTA);
         v.setGravity(Gravity.CENTER);
         v.setTypeface(v.getTypeface(), android.graphics.Typeface.BOLD);
-        v.setBackground(principal ? redondo(VERDE, 13, c) : borde(BLANCO, BORDE, 13, c));
+        v.setBackground(principal ? redondo(ACENTO, 13, c) : borde(BLANCO, BORDE, 13, c));
         v.setPadding(dp(c, 16), dp(c, 15), dp(c, 16), dp(c, 15));
         v.setClickable(true);
         v.setFocusable(true);

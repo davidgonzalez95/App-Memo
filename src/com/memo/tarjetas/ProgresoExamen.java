@@ -176,7 +176,7 @@ public class ProgresoExamen {
         cal.pon(anio, m);
         e.pon(s, cal, 12);
         final LinearLayout det = UI.columna(a);
-        det.setBackground(UI.redondo(UI.azul ? 0xFF20355A : UI.oscuro ? 0xFF232325 : 0xFFF3F3F3, 8, a));
+        det.setBackground(UI.redondo(UI.azul ? 0xFF3A6BB6 : UI.oscuro ? 0xFF232325 : 0xFFF3F3F3, 8, a));
         det.setPadding(UI.dp(a, 12), UI.dp(a, 10), UI.dp(a, 12), UI.dp(a, 12));
         det.setVisibility(View.GONE);
         cal.oyente = new Graficos.Calendario.OyenteDia() {
