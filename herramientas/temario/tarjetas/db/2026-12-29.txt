@@ -1,0 +1,15 @@
+# Job, stage y task
+> 1 2 3
+
+# Ejemplo: groupBy y escribir
+> 4
+
+# Detectar data skew
+> 6
++ **Max ≫ mediana** en Summary Metrics del stage: una clave con muchas más filas.
+
+# ¿Más workers arreglan el skew?
++ **No**: la task gigante la sigue haciendo **un solo núcleo**.
+
+# Arreglos del skew
+> 8 9 10 11

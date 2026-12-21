@@ -131,6 +131,19 @@ def main():
         ex.append({'id': f[:-4], 'q': qs})
     json.dump(ex, open(os.path.join(RAW, 'db_examenes.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('exámenes:', len(ex), [len(e['q']) for e in ex])
+    # Banco de preguntas por tema (examenes_db/banco/*.txt): no son simulacros, solo suman en «Por temas»
+    banco = []
+    cb = os.path.join(carpeta, 'banco')
+    for f in sorted(os.listdir(cb)) if os.path.isdir(cb) else []:
+        if not f.endswith('.txt'): continue
+        es = bloques(open(os.path.join(cb, f), encoding='utf-8').read(), f)
+        for q in [baraja(q) for e in es for q in e['e']]:
+            d = q.get('d', '')
+            if not (d in fechas or re.match(r'^s[1-7]$', d)):
+                raise SystemExit('banco/%s: «@ %s» no es un día del temario ni una sección: %s' % (f, d, q['f'][:60]))
+            banco.append(q)
+    json.dump(banco, open(os.path.join(RAW, 'db_banco.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('banco:', len(banco))
 
 if __name__ == '__main__':
     main()

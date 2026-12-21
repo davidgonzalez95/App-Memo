@@ -1,0 +1,10 @@
+# Auto Loader sin esquema: todo sale STRING
++ Con JSON, Auto Loader infiere todo como texto salvo que pongas **cloudFiles.inferColumnTypes = true**.
+
+# Atributos distintos en cada producto
++ Claves que cambian y aparecen nuevas → **MAP<STRING, STRING>**.
++ STRUCT exige conocer todos los campos de antemano.
+
+# Miles de CSV cada noche, solo SQL, sin duplicar
++ **COPY INTO**: recuerda qué ficheros ya cargó y no los repite al relanzarlo.
++ CREATE OR REPLACE o INSERT INTO desde la carpeta vuelven a leer todo.

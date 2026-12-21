@@ -1,0 +1,13 @@
+# Estados de un run o tarea
+> 1
+
+# Upstream failed
++ **No es un error de esa tarea**: falló otra de la que depende, más arriba en el DAG.
+
+# Repair run
+> 3
++ Repite **las fallidas y sus dependientes**; reutiliza las que acabaron bien. Se pueden cambiar parámetros.
+
+# Avisos de un job
++ Al empezar, acabar bien, fallar, pasar el **umbral de duración** o con retraso en streaming.
++ A **email, Slack, Teams, PagerDuty o webhook** (una URL que recibe el aviso).

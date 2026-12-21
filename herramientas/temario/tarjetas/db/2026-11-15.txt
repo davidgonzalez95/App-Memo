@@ -1,0 +1,8 @@
+# Primer valor que no sea NULL, y si no, un texto
++ F.**coalesce**("email", "phone", **F.lit("none")**): el texto fijo va con lit.
+
+# Contar filas tras un inner join
++ 10 pedidos, 3 sin cliente, claves únicas en clientes → **7**: los sin pareja desaparecen.
+
+# fillna(0) no toca las columnas de texto
++ fillna solo rellena las columnas **del mismo tipo que el valor**. Para texto: fillna("x") o un diccionario.

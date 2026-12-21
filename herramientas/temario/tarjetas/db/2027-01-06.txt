@@ -1,0 +1,15 @@
+# Managed frente a external
+> 1
+
+# DROP TABLE
++ **Managed**: borra metadatos y, en **7 días**, los ficheros (**UNDROP TABLE** la recupera en ese plazo).
++ **External**: borra solo los **metadatos**; los ficheros quedan.
+
+# Tabla managed y external
+> 3
+
+# External location
++ Ruta de la nube registrada en Unity Catalog con una **storage credential**: UC controla quién crea tablas ahí.
+
+# Los ficheros siguen en S3 tras DROP TABLE
+> a4:0

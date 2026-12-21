@@ -1,0 +1,10 @@
+# Un CSV pequeño, una sola vez
++ Lo más simple: **subirlo desde la UI** de Databricks a una tabla de Unity Catalog.
++ Auto Loader, COPY INTO o Lakeflow Connect son para cargas repetidas.
+
+# JSON con un registro en varias líneas
++ Si casi todo acaba en _corrupt_record → falta **multiLine = true**.
+
+# Consultar PostgreSQL sin copiar los datos
++ **Lakehouse Federation**: consulta la base externa desde Databricks sin traer los datos.
++ Lakeflow Connect y JDBC en un job sí copian.

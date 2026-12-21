@@ -1,0 +1,16 @@
+# orderBy y los NULL
++ Ascendente por defecto, y los NULL salen **primero**.
++ Para mandarlos al final: F.col("x").**asc_nulls_last()**.
+
+# limit(n) sin orderBy
++ Devuelve n filas **cualquiera**, no "las primeras".
+
+# Cambiar el esquema de una tabla Delta
+> 6
+
+# RENAME COLUMN falla por column mapping
++ Antes: SET TBLPROPERTIES ('**delta.columnMapping.mode**' = '**name**').
++ Column mapping separa el nombre que ves del nombre físico en los Parquet.
+
+# Cambiar el tipo de una columna
++ Hay que **reescribir** la tabla, p. ej. con CTAS (CREATE OR REPLACE TABLE ... AS SELECT).

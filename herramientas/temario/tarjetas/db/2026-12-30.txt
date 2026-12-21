@@ -1,0 +1,17 @@
+# Shuffle
++ Mover filas **entre executors por la red** para juntar las de la misma clave (groupBy, join, distinct, orderBy).
++ En la Spark UI: **Shuffle Write / Shuffle Read**. En explain(): nodo **Exchange**.
+
+# Spill
+> 1
++ La task **no cabe en memoria** y escribe trozos en el disco local: funciona, pero lento. Spill (Disk) > 0 = particiones demasiado grandes.
+
+# Más particiones de shuffle
+> 3
+
+# Cómo se arregla el spill
+> 5 6 7
+
+# Spill en todas las tasks o en una sola
++ **En casi todas**: particiones grandes → más particiones o más memoria.
++ **En una sola**: es **skew**.

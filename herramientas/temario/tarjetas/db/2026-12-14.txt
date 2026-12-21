@@ -1,0 +1,14 @@
+# Cuatro triggers de un job
+> 4
+
+# Cron de Databricks
++ Formato **Quartz**: 6 campos que empiezan por los **segundos** (0 30 7 ? * MON-FRI = 7:30 de lunes a viernes).
++ Sin **timezone_id**, se usa **UTC**.
+
+# Ajustes de file arrival
++ **wait_after_last_change_seconds**: espera a que dejen de llegar ficheros antes de arrancar.
++ **min_time_between_triggers_seconds**: tiempo mínimo entre dos ejecuciones.
++ Solo vigila rutas de **Unity Catalog** (volúmenes o external locations).
+
+# Continuo no es streaming
++ Lanza **ejecuciones una tras otra**: siempre hay una en marcha.

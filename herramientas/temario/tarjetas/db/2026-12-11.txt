@@ -1,0 +1,16 @@
+# If/else
++ condition_task compara dos valores (==, !=, >, <…), normalmente task values o parámetros.
++ Las siguientes eligen rama con depends_on y **outcome: "true"** o **"false"**.
+
+# La rama no elegida
++ Queda **excluida**, no fallida.
+
+# For each
++ Una ejecución de la misma tarea por cada elemento de **inputs** (lista fija o task value).
++ **{{input}}** = el elemento actual · **concurrency** = cuántas a la vez.
+
+# El mismo notebook para 20 países
++ **For each** con la lista de países, no 20 tareas.
+
+# Falla una iteración de For each
++ La tarea For each acaba en **fallo**. Cada iteración puede tener sus propios reintentos.

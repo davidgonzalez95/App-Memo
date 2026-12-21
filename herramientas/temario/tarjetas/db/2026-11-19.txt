@@ -1,0 +1,14 @@
+# El DataFrame no cambia tras withColumn
++ Es **inmutable**: cada operación devuelve uno nuevo. Hay que asignar: **df = df.withColumn(...)**.
+
+# Métodos de columnas
+> 2
+
+# withColumn con un nombre que ya existe
++ **Reemplaza** la columna; no crea una segunda.
+
+# drop o rename con un nombre mal escrito
++ **No avisan**: no dan error ni hacen nada. Revisa **df.columns**.
+
+# alias
++ Pone nombre a una columna calculada. Sin él, Spark inventa uno como round(total, 1).

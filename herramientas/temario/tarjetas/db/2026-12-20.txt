@@ -1,0 +1,11 @@
+# Ficheros que llegan a un volumen sin hora fija
++ Trigger **File arrival**.
+
+# Correr cada vez que otro equipo actualiza una tabla
++ Trigger **Table update** (no File arrival sobre la ruta de la tabla).
+
+# Siempre un run en marcha
++ Trigger **Continuous**: arranca otro en cuanto acaba el anterior.
+
+# Cada día laborable a las 7:00 hora de Madrid
++ **Scheduled** con cron y **zona horaria**. La fecha de inicio a un parámetro: **{{job.start_time.iso_date}}**.

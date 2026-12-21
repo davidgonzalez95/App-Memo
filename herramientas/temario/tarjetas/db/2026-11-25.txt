@@ -1,0 +1,18 @@
+# Cómo trata cada función los NULL
+> 3
+
+# La media sale más alta de lo esperado
++ **avg ignora los NULL**: 10, NULL, 30 → 20, no 13,33.
++ Si los NULL deben contar como 0, **fillna(0)** antes.
+
+# Usuarios distintos en miles de millones de filas
++ **approx_count_distinct**: aproximado (~5 % de error) y mucho más rápido.
++ countDistinct es exacto pero mueve muchos datos (shuffle grande).
+
+# WHERE frente a HAVING
++ **WHERE** filtra filas antes de agrupar; **HAVING**, grupos después.
++ En PySpark, HAVING = un filter después del agg.
+
+# describe() frente a summary()
++ describe(): count, mean, stddev, min y max.
++ **summary()**: lo mismo más los percentiles **25 %, 50 % y 75 %**.

@@ -1,0 +1,18 @@
+# Las tres llaves para leer una tabla
+> 1
++ **USE CATALOG + USE SCHEMA + SELECT**. Sin las dos primeras el SELECT falla.
+
+# Herencia de privilegios
+> 3
++ Baja a todo lo de dentro, **también a lo que se cree después**.
+
+# GRANT y REVOKE
+> 5
++ GRANT … **TO**, REVOKE … **FROM**.
+
+# REVOKE de un SELECT heredado
++ Revocarlo en la tabla **no lo quita**: solo quita lo dado **en ese nivel**.
+
+# Privilegios frecuentes
+> 7
++ En Unity Catalog todo está **cerrado por defecto**. Mejor dar permisos a **grupos**.

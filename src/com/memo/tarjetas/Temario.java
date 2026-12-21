@@ -945,6 +945,23 @@ public class Temario {
         return examenes;
     }
 
+    static JSONArray banco;
+
+    /** Preguntas sueltas por tema (res/raw/db_banco.json): no forman simulacro, solo cuentan en «Por temas». */
+    public static synchronized JSONArray banco(Context c) {
+        if (banco != null) return banco;
+        try {
+            InputStream in = c.getResources().openRawResource(c.getResources().getIdentifier("db_banco", "raw", c.getPackageName()));
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+            in.close();
+            banco = new JSONArray(new String(bo.toByteArray(), "UTF-8"));
+        } catch (Exception e) { banco = new JSONArray(); }
+        return banco;
+    }
+
     /** Las secciones del examen oficial (guía de agosto de 2026) y su peso. */
     public static final String[] SECCIONES = {"Plataforma", "Ingesta y carga", "Transformación y modelado", "Lakeflow Jobs", "CI/CD", "Problemas y optimización", "Gobierno y seguridad"};
     public static final int[] PESOS = {6, 21, 22, 16, 10, 10, 15};
@@ -989,9 +1006,13 @@ public class Temario {
     /** Las preguntas del simulacro n (0…). */
     public static List<Pregunta> preguntas(Context c, int n) {
         List<Pregunta> l = new ArrayList<>();
-        JSONObject e = examenes(c).optJSONObject(n);
-        if (e == null) return l;
-        JSONArray q = e.optJSONArray("q");
+        JSONArray q;
+        if (n < 0) q = banco(c);
+        else {
+            JSONObject e = examenes(c).optJSONObject(n);
+            if (e == null) return l;
+            q = e.optJSONArray("q");
+        }
         for (int i = 0; q != null && i < q.length(); i++) {
             JSONObject o = q.optJSONObject(i);
             Pregunta p = new Pregunta();
@@ -1011,6 +1032,7 @@ public class Temario {
         List<Pregunta> l = new ArrayList<>();
         for (int n = 0; n < examenes(c).length(); n++)
             for (Pregunta p : preguntas(c, n)) if (sec < 0 || seccion(c, p.d) == sec) l.add(p);
+        for (Pregunta p : preguntas(c, -1)) if (sec < 0 || seccion(c, p.d) == sec) l.add(p);
         return l;
     }
 

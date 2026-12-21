@@ -1,0 +1,16 @@
+# max_retries: 3
++ Hasta **4 intentos** en total: el original + 3 reintentos.
++ min_retry_interval_millis = espera entre intentos.
+
+# Timeout
++ timeout_seconds por **tarea** y por **job**: se corta lo que llegue primero.
++ Sin **retry_on_timeout**, una tarea que se pasa de tiempo no se reintenta.
+
+# Si falla B tras sus reintentos
+> 5
+
+# Error de código: ¿reintentar?
++ No sirve: falla igual todas las veces. Arreglar y **Repair run** (repite solo lo fallido y sus dependientes).
+
+# API que falla de vez en cuando
++ Política de **reintentos** de la tarea con intervalo, no programar el job más a menudo.

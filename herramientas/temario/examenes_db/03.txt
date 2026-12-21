@@ -1,0 +1,359 @@
+? A company keeps raw files in a data lake and copies part of them into a separate data warehouse for BI. They want one platform with open formats that serves both BI and machine learning on the same data, with ACID tables. Which architecture does Databricks call this?
+= A data lakehouse
+- A data mesh
+- A Lambda architecture
+- An operational data store
+! El lakehouse junta lo bueno del lago (ficheros abiertos, barato, cualquier dato) y del almacén (tablas ACID, SQL, gobierno) en una sola plataforma.
+@ s1
+
+? A company has three Databricks workspaces in the same cloud region. They want the same catalogs, tables and permissions to be visible from all three. How is this achieved with Unity Catalog?
+= Attach the three workspaces to the same Unity Catalog metastore of that region
+- Create a separate metastore in each workspace and copy the grants
+- Use the legacy Hive metastore of the first workspace in the other two
+- Share the tables between workspaces with Delta Sharing only
+! Un metastore de Unity Catalog es por región y se puede asignar a varios workspaces: todos ven los mismos catálogos y permisos.
+@ s1
+
+? A partner company that does not use Databricks must read a few live Delta tables, without copying the data to them by FTP. Which feature is built for this?
+= Delta Sharing, the open protocol for sharing data
+- Lakehouse Federation
+- An external location with public access
+- Git folders shared with the partner
+! Delta Sharing comparte tablas con otras organizaciones, usen Databricks o no, sin copiar los datos. Lakehouse Federation es lo contrario: consultar desde Databricks bases de datos externas.
+@ s1
+
+? A COPY INTO statement loaded a folder last week. The target table was then emptied by mistake, and the same files must be loaded again. Running COPY INTO again loads 0 rows. What should be changed?
+= Add COPY_OPTIONS ('force' = 'true')
+- Add FORMAT_OPTIONS ('mergeSchema' = 'true')
+- Rename the target table and run it again
+- Use INSERT OVERWRITE instead of COPY INTO
+! COPY INTO recuerda los ficheros ya cargados y los salta. Con force = true los vuelve a cargar todos.
+@ s2
+
+? An Auto Loader stream watches a folder that receives millions of files per day, and listing the directory on each micro-batch has become slow and expensive. Which change is designed for this?
+= Switch to file notification mode
+- Lower cloudFiles.maxFilesPerTrigger to 1
+- Use spark.read instead of spark.readStream
+- Delete the checkpoint so Auto Loader starts over
+! En modo directory listing Auto Loader lista la carpeta; con muchos ficheros conviene el modo de notificaciones, que recibe un aviso por cada fichero nuevo. Borrar el checkpoint haría releer todo.
+@ s2
+
+? An analyst wants to query CSV files in a volume directly from SQL, with the header row and schema inferred, without creating a table first. Which statement works?
+= SELECT * FROM read_files('/Volumes/main/raw/files/', format => 'csv', header => true)
+- SELECT * FROM csv.'/Volumes/main/raw/files/' WITH HEADER
+- SELECT * FROM cloudFiles('/Volumes/main/raw/files/')
+- SELECT * FROM STREAM '/Volumes/main/raw/files/'
+! read_files es una función de SQL que lee ficheros e infiere el esquema; las opciones se pasan con =>. cloudFiles es el formato de Auto Loader en readStream, no una función de SQL.
+@ s2
+
+? Two streaming queries write to two different Delta tables, but the engineer configured both with the same checkpointLocation. What is the correct practice?
+= Each streaming query must have its own checkpoint location
+- Sharing a checkpoint is fine if the source is the same
+- The checkpoint location is optional for Delta targets
+- Only the first query needs a checkpoint location
+! El checkpoint guarda por dónde va cada stream. Si dos lo comparten, uno pisa el progreso del otro.
+@ s2
+
+? An Auto Loader stream must ignore new columns that appear in the source files: the stream must not fail and the table schema must not change. Which schema evolution mode fits?
+= none
+- addNewColumns
+- failOnNewColumns
+- rescue
+! Con none no evoluciona el esquema ni falla. addNewColumns para el stream y añade la columna; failOnNewColumns falla; rescue guarda lo nuevo en _rescued_data.
+@ s2
+
+? An Auto Loader stream infers the schema of JSON files with default options. In the resulting table, the numeric field price has type STRING. Which option makes Auto Loader infer numbers and other types?
+= cloudFiles.inferColumnTypes set to true
+- cloudFiles.schemaEvolutionMode set to addNewColumns
+- cloudFiles.format set to number
+- cloudFiles.useNotifications set to true
+! Por defecto, en formatos de texto como JSON y CSV, Auto Loader infiere todas las columnas como texto. inferColumnTypes = true infiere los tipos de verdad.
+@ s2
+
+? A notebook used by a scheduled job must receive a parameter region and read it in Python. Which call reads its value?
+= dbutils.widgets.get("region")
+- spark.conf.get("region")
+- dbutils.notebook.exit("region")
+- os.environ["region"]
+! Los parámetros de un notebook llegan como widgets y se leen con dbutils.widgets.get.
+@ s2
+
+? An orders table has an array column steps with the stages of each order in order. The report needs each stage together with its position (0, 1, 2…). Which function provides the position?
+= posexplode(steps)
+- explode_outer(steps)
+- inline(steps)
+- array_position(steps)
+! posexplode devuelve la posición y el elemento. explode_outer no da la posición, solo conserva vacíos y NULL.
+@ 2026-11-06
+
+? In PySpark, a JSON string column raw must become a real struct so that its fields can be selected with dot notation. Which call is correct?
+= from_json(col("raw"), "customer STRUCT<city STRING>, total DOUBLE")
+- from_json(col("raw"))
+- to_json(col("raw"))
+- col("raw").cast("struct")
+! from_json necesita el esquema; sin él no sabe qué estructura crear. to_json hace lo contrario.
+@ 2026-11-07
+
+? A column event_date holds strings like '2026-11-03'. Which expression converts it to DATE?
+= to_date(event_date)
+- to_date(event_date, 'dd/MM/yyyy')
+- to_date(event_date, 'yyyy-mm-dd')
+- try_cast(event_date AS TIMESTAMP)
+! Sin patrón, to_date espera justo yyyy-MM-dd. Con mm minúscula serían minutos, y un patrón que no casa da NULL o error.
+@ 2026-11-10
+
+? A DataFrame has a numeric column discount and a string column channel, both with NULL values. The engineer runs df.fillna(0). What happens to channel?
+= It keeps its NULL values, because 0 only fills numeric columns
+- Its NULL values become the string '0'
+- The call fails because channel is a string
+- channel is dropped from the DataFrame
+! fillna solo rellena columnas cuyo tipo encaja con el valor. Para el texto: fillna({"channel": "desconocido"}).
+@ 2026-11-11
+
+? A job reads the full bronze table every day and writes silver with .mode("append"). After a week, each order appears 7 times. What is the correct fix?
+= Use .mode("overwrite"), because each run rebuilds the whole table
+- Use .mode("ignore")
+- Run OPTIMIZE after each append
+- Use .mode("errorifexists")
+! Si cada ejecución relee todo bronze, append duplica las filas cada día. overwrite sustituye el contenido y conserva el historial Delta.
+@ 2026-11-12
+
+? An engineer wants to confirm that a join used a broadcast of the small table. What should they look for in the output of df.explain()?
+= BroadcastHashJoin
+- SortMergeJoin with Exchange
+- CartesianProduct
+- InMemoryTableScan
+! explain enseña el tipo de join: BroadcastHashJoin si hubo broadcast; SortMergeJoin con Exchange si hubo shuffle.
+@ 2026-11-17
+
+? Two DataFrames of customers share some rows. The engineer runs a.union(b) expecting the result of SQL UNION, without duplicates, but duplicates appear. What is missing?
+= .distinct() after union, because PySpark union keeps duplicates
+- unionByName instead of union
+- A join on the id column
+- union(b, dedupe=True)
+! union de PySpark equivale a UNION ALL: mantiene repetidos. unionByName empareja por nombre, pero tampoco quita duplicados.
+@ 2026-11-18
+
+? A report sorts products by discount ascending with orderBy("discount"), and products with no discount (NULL) appear at the top. How can they be moved to the end?
+= orderBy(F.col("discount").asc_nulls_last())
+- orderBy(F.col("discount").desc())
+- orderBy("discount").limit(1000)
+- filter(F.col("discount") != None)
+! En orden ascendente Spark pone los NULL primero; asc_nulls_last los manda al final. desc cambiaría todo el orden.
+@ 2026-11-20
+
+? A table has a column tags of type ARRAY<STRING>. The analyst needs the rows whose tags include 'promo', keeping one row per original record. Which is the simplest and cheapest option?
+= filter(array_contains("tags", "promo"))
+- explode tags, filter 'promo', then group back by id
+- filter(F.col("tags") == "promo")
+- filter(size("tags") > 0)
+! array_contains busca dentro de la lista sin explotarla, así que no multiplica filas ni hay que volver a agrupar.
+@ 2026-11-23
+
+? In Databricks SQL, the engineer wants the latest row per device_id by event_time without writing a subquery. Which clause filters on the window result directly?
+= QUALIFY ROW_NUMBER() OVER (PARTITION BY device_id ORDER BY event_time DESC) = 1
+- HAVING ROW_NUMBER() OVER (PARTITION BY device_id ORDER BY event_time DESC) = 1
+- WHERE ROW_NUMBER() OVER (PARTITION BY device_id ORDER BY event_time DESC) = 1
+- GROUP BY device_id HAVING MAX(event_time)
+! QUALIFY filtra por el resultado de una ventana, como HAVING filtra por un agregado. Una función de ventana no puede ir en WHERE.
+@ 2026-11-24
+
+? A filtered DataFrame is used in three different aggregations in the same notebook on a classic cluster, and each one reads the source again. What should be done?
+= Call cache() on it, trigger one action, and unpersist() when finished
+- Call cache() after the three aggregations
+- Use coalesce(1) to keep it in one partition
+- Convert it to a temporary view
+! Spark es perezoso: sin caché, cada acción repite la lectura. cache() se marca antes de usarlo; la primera acción lo guarda y las siguientes leen de memoria.
+@ 2026-11-27
+
+? An engineer creates a temporary view tmp_orders in notebook A. A colleague using notebook B on another cluster cannot query it. Why?
+= A temporary view exists only in the session that created it
+- Temporary views require SELECT on the catalog
+- The view must be refreshed with REFRESH VIEW first
+- Temporary views are deleted after each query
+! La vista temporal vive solo en la sesión que la creó y no se guarda en Unity Catalog. Para compartirla hace falta una vista normal.
+@ 2026-11-30
+
+? A Lakeflow Job has a task that runs a .sql file with a query that refreshes a report. Which compute does this SQL task run on?
+= A SQL warehouse
+- A job cluster defined in the job
+- The driver of an all-purpose cluster
+- The pipeline's own compute
+! Una tarea SQL necesita un SQL warehouse, no un cluster.
+@ 2026-12-03
+
+? A job has three load tasks and a final notify task that must send an alert only when at least one load fails. Which Run if condition should notify use?
+= At least one failed
+- All done
+- None failed
+- All succeeded
+! At least one failed corre solo si alguna anterior falló. All done correría siempre, también cuando todo va bien.
+@ 2026-12-09
+
+? A task has timeout_seconds: 1800 and max_retries: 3. Today it hung and was stopped after 30 minutes, but it was not retried. Why?
+= retry_on_timeout is not enabled, so a timed-out task is not retried
+- Retries only apply to job-level timeouts
+- max_retries counts the original attempt, so 3 means no retry
+- A task with a timeout can never have retries
+! Sin retry_on_timeout, una tarea que supera el timeout no se reintenta.
+@ 2026-12-10
+
+? A For each task iterates over ["ES","FR","DE","IT"] with concurrency 2. Inside the nested notebook task, how is the current country passed?
+= With a parameter whose value is {{input}}, read with dbutils.widgets.get
+- With dbutils.jobs.taskValues.get(key="input")
+- Automatically as a global Python variable called input
+- With {{job.parameters.country}}
+! {{input}} es el elemento actual de la lista; se pasa como parámetro y el notebook lo lee con widgets.get. Con concurrency 2 corren dos países a la vez.
+@ 2026-12-11
+
+? A team wants a file arrival trigger on the path s3://acme/landing/, which is not registered anywhere in Unity Catalog. What is needed first?
+= Register the path as an external location (or use a volume) in Unity Catalog
+- Nothing, file arrival triggers work on any cloud path
+- A scheduled trigger that lists the path every minute
+- Mount the bucket with dbutils.fs.mount
+! El trigger por llegada de ficheros solo vigila rutas de Unity Catalog: volúmenes o external locations.
+@ 2026-12-14
+
+? Team A updates main.silver.orders several times a day at irregular hours. Team B's job must run after each update. Which trigger fits best?
+= A table update trigger on main.silver.orders
+- A scheduled trigger every 15 minutes
+- A file arrival trigger on Team A's notebook folder
+- A continuous trigger on Team B's job
+! Para encadenar con la tabla de otro equipo, table update: corre tras cada actualización sin adivinar horarios. Cada 15 min gastaría en vano y llegaría tarde.
+@ 2026-12-15
+
+? A job has a job parameter env and one notebook task with base_parameters table = "main.{{job.parameters.env}}.orders". Which statement is true?
+= env is visible to all tasks of the job; table is set only for that task
+- Both env and table are visible to every task of the job
+- base_parameters override job parameters for the whole job
+- {{job.parameters.env}} is resolved when the job is created, not when it runs
+! Los parámetros de job valen para todas las tareas; base_parameters solo para esa tarea. Las referencias {{…}} se rellenan al arrancar el run.
+@ 2026-12-16
+
+? Two engineers work in the same shared Git folder and keep overwriting each other's uncommitted edits. What is the recommended practice?
+= Each engineer clones the repo in their own Git folder and works on their own branch
+- Both work on main and push more often
+- One engineer edits and the other only pulls
+- Use Reset before every edit
+! Cada usuario debe tener su propia Git folder: la rama activa es de la carpeta, así que compartirla mezcla cambios de los dos.
+@ 2026-12-17
+
+? A bundle defines variables: schema: {default: bronze}. A job task uses base_parameters: {target_schema: ${var.schema}}. Nobody overrides the variable. What value does the notebook receive?
+= bronze
+- ${var.schema}
+- An empty string
+- The name of the target
+! ${var.x} se sustituye al desplegar por el valor de la variable; sin nadie que la cambie, vale su default.
+@ 2026-12-21
+
+? A target sets the variable catalog to staging, the CI runner has BUNDLE_VAR_catalog=ci_test, and the command is databricks bundle deploy -t staging --var="catalog=hotfix". Which value is used?
+= hotfix
+- ci_test
+- staging
+- The default in the variable definition
+! Prioridad: --var en la línea de comandos > variable de entorno BUNDLE_VAR_ > valor del target > default.
+@ 2026-12-22
+
+? A production job deployed by Ana with a bundle keeps working after her user account is removed from the workspace. Which setting in the prod target made this possible?
+= run_as with a service principal
+- mode: development
+- default: true
+- A schedule with pause_status: UNPAUSED
+! En prod el job corre como un service principal (run_as), no como una persona: no falla si borran el usuario de quien lo desplegó.
+@ 2026-12-23
+
+? A bundle defines resources.jobs.nightly_load with name: "Nightly sales load". Which command runs it after deployment to dev?
+= databricks bundle run -t dev nightly_load
+- databricks bundle run -t dev "Nightly sales load"
+- databricks jobs run nightly_load --bundle dev
+- databricks bundle deploy -t dev --run nightly_load
+! bundle run usa la clave del recurso en resources.jobs, no el nombre que sale en la UI.
+@ 2026-12-24
+
+? In a job run, the task aggregate has status Upstream failed. Where is the error that must be fixed?
+= In a task that aggregate depends on, which failed earlier in the DAG
+- In the code of aggregate, which crashed at startup
+- In the cluster, which could not start for aggregate
+- Nowhere: Upstream failed means the task was canceled by a user
+! Upstream failed significa que la tarea no corrió porque falló otra de la que depende; el fallo está más arriba.
+@ 2026-12-28
+
+? In a join stage, 199 tasks finish in seconds and one task takes 25 minutes because one key holds most of the rows. A teammate suggests doubling the number of workers. Why will that not solve it?
+= The slow task is still processed by a single core, so more workers do not split it
+- More workers increase the broadcast threshold
+- Workers cannot be added to a running cluster
+- More workers only help the driver
+! Es data skew: la partición grande la procesa una sola task. Ayudan AQE skew join, broadcast o salting, no más workers.
+@ 2026-12-29
+
+? A table uses Liquid Clustering on customer_id. Queries now filter mostly by region and event_date. How should the clustering keys be changed?
+= ALTER TABLE events CLUSTER BY (region, event_date)
+- OPTIMIZE events ZORDER BY (region, event_date)
+- Recreate the table with PARTITIONED BY (region, event_date)
+- ALTER TABLE events SET TBLPROPERTIES ('cluster.keys' = 'region,event_date')
+! Con Liquid Clustering las claves se cambian con ALTER TABLE … CLUSTER BY sin reescribir lo ya escrito. ZORDER no se puede combinar con Liquid en la misma tabla.
+@ 2026-12-31
+
+? On a shared all-purpose cluster, one notebook needs requests==2.28.0, but other users need the version already installed. What should the engineer do?
+= Run %pip install requests==2.28.0 at the top of that notebook
+- Install requests==2.28.0 in the cluster's Libraries tab
+- Restart the cluster with an init script that installs both versions
+- Ask the other users to change their code
+! %pip instala la librería solo para la sesión de ese notebook. En Libraries del cluster afectaría a todos los usuarios.
+@ 2027-01-04
+
+? An external table events_raw is dropped with DROP TABLE. A week later the files are still in the cloud bucket. Is this expected?
+= Yes: dropping an external table removes only the metadata, the files stay
+- No: Unity Catalog should have deleted the files immediately
+- No: the files are deleted only after UNDROP expires
+- Yes, but only because VACUUM was not run before the DROP
+! En una tabla external los ficheros son tuyos: DROP solo quita los metadatos. En una managed se borrarían.
+@ 2027-01-06
+
+? The group interns has SELECT on the schema main.hr, inherited by all its tables. An admin runs REVOKE SELECT ON TABLE main.hr.salaries FROM interns. Can interns still read salaries?
+= Yes, because the SELECT inherited from the schema is still there
+- No, the table-level REVOKE overrides the schema grant
+- No, REVOKE on a table removes the privilege from the whole schema
+- Only if they are also the owner of the table
+! REVOKE solo quita lo que se dio en ese nivel. Si el SELECT viene heredado del esquema, sigue valiendo.
+@ 2027-01-07
+
+? In Unity Catalog, the group interns inherits SELECT from the schema main.hr and must not read main.hr.salaries. An admin proposes DENY SELECT ON TABLE main.hr.salaries TO interns. What is the correct way to block the table?
+= Revoke the schema-level SELECT and grant it only on the tables interns may read
+- Run the DENY statement, which overrides the inherited grant
+- Set the table owner to interns so they lose access
+- Add a column mask that returns NULL for all columns
+! En Unity Catalog no existe DENY. Se quita el permiso alto y se da más abajo solo donde toca (o se usa una política ABAC).
+@ 2027-01-08
+
+? A data owner wants all users to keep querying the table customers, but the column ssn must show only the last four digits to everyone except the group compliance. What is the simplest secure approach?
+= A column mask on ssn whose function checks is_account_group_member('compliance')
+- A copy of the table without ssn for non-compliance users
+- A view with CASE, leaving the base table readable by everyone
+- A row filter that hides rows with ssn for non-compliance users
+! La máscara se aplica en cada consulta y no deja una tabla base sin proteger. Una vista con CASE obliga a cerrar la tabla original y a mantener otro objeto.
+@ 2027-01-11
+
+? An engineer writes a row filter function that returns the region name for allowed users and NULL otherwise. Attaching it with SET ROW FILTER fails. Why?
+= A row filter function must return BOOLEAN
+- Row filter functions must take no arguments
+- Row filters can only be attached to views
+- The function must be created in the same schema as the table
+! La función de un row filter devuelve BOOLEAN: verdadero = la fila se ve. La que devuelve el tipo de la columna es la de la máscara.
+@ 2027-01-12
+
+? An engineer wants to create an ABAC policy on the schema main.finance. Which privilege must they have on that schema?
+= MANAGE, or ownership of the schema
+- SELECT on all tables in the schema
+- CREATE TABLE
+- USE SCHEMA only
+! Crear una política exige MANAGE o ser owner del catálogo o esquema donde se define.
+@ 2027-01-13
+
+? A group must be able to list and read files in the volume main.raw.landing, but not upload or delete files. Which privilege should be granted on the volume, besides USE CATALOG and USE SCHEMA?
+= READ VOLUME
+- SELECT
+- WRITE VOLUME
+- ALL PRIVILEGES
+! Los volúmenes tienen sus propios privilegios: READ VOLUME para leer ficheros y WRITE VOLUME para escribirlos. SELECT es para tablas y vistas.
+@ s7

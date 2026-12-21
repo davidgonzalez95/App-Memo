@@ -1,0 +1,11 @@
+# Rehacer solo la tarea que falló
++ **Repair run**, no Run now.
+
+# 199 tasks en 3 s y una en 14 min
++ **Data skew** en la clave del groupBy o del join.
+
+# ¿Qué separa dos stages?
++ Un **shuffle** entre executors (no cada acción: cada acción es un job).
+
+# Spill (Disk) en casi todas las tasks
++ Subir **spark.sql.shuffle.partitions**.

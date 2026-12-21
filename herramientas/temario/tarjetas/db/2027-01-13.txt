@@ -1,0 +1,18 @@
+# ¿Por qué ABAC?
++ Máscaras y filtros se ponen **tabla a tabla**; ABAC lo hace **por etiquetas** y cubre también las **tablas futuras**.
+
+# Paso 1: etiquetar
+> 1
++ Con **governed tags**: valores permitidos y quién puede asignarlas.
+
+# Paso 2: política de máscara
+> 3
++ En todo el catálogo, a todos menos rrhh: máscara en las columnas con pii = email.
+
+# Política de filtro de filas
+> 5
++ **WHEN** elige tablas por etiqueta; **MATCH COLUMNS** elige columnas.
+
+# Por tabla frente a ABAC
+> 6
++ Crear una política exige **MANAGE** u **ownership** del catálogo o esquema.

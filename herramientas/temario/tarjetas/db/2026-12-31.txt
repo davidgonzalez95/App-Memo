@@ -1,0 +1,16 @@
+# Data skipping
++ Agrupar filas parecidas en los mismos ficheros para **saltarse ficheros** al filtrar.
+
+# Z-order
+> 1
+
+# Liquid Clustering
+> 3
+
+# Particionado, Z-order y Liquid
+> 4
++ Liquid **no se combina** con particionado ni con ZORDER en la misma tabla.
+
+# Predictive optimization
+> 6
++ Databricks decide solo cuándo hacer **OPTIMIZE, VACUUM y ANALYZE**. Solo en tablas **managed** de Unity Catalog.

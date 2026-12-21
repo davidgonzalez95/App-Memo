@@ -1,0 +1,15 @@
+# inner, left y left_anti
+> 2
+
+# join sin tipo
++ Es **inner**: los pedidos sin cliente desaparecen del resultado.
+
+# Importa el orden en un left join
++ **left** conserva todas las filas de la tabla de la izquierda (la que va antes de .join).
++ Un NULL tras el left = **no encontró pareja**, no un dato vacío en origen.
+
+# ¿Más filas que la izquierda tras un left?
++ La tabla de la derecha tiene la **clave repetida**: cada fila casa con todas sus parejas.
+
+# Encontrar huérfanos
++ **left_anti**: solo las filas de la izquierda sin pareja (pedidos cuyo cliente no existe).
