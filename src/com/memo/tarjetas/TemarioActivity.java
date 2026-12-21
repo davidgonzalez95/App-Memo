@@ -200,7 +200,18 @@ public class TemarioActivity extends Activity {
             View l = UI.linea(this);
             contenido.addView(l);
             UI.margen(l, this, 0, 20, 0, 0);
-            if (c.x.length > 0) {
+            // Las líneas «| a | b | c» del texto extra forman una tabla, que va debajo de la caja de la respuesta.
+            java.util.List<String> textos = new java.util.ArrayList<>();
+            org.json.JSONArray filasX = new org.json.JSONArray();
+            for (String x : c.x) {
+                if (x.startsWith("|")) {
+                    org.json.JSONArray fi = new org.json.JSONArray();
+                    String[] celdas = x.substring(1).split("\\|", -1);
+                    for (int ci = 0; ci < celdas.length; ci++) if (ci < celdas.length - 1 || !celdas[ci].trim().isEmpty()) fi.put(celdas[ci].trim());
+                    filasX.put(fi);
+                } else textos.add(x);
+            }
+            if (!textos.isEmpty()) {
                 // La respuesta corta, con una raya del color del día.
                 LinearLayout r = UI.fila(this);
                 r.setBackground(UI.redondo(Temario.suave(color), 12, this));
@@ -209,15 +220,21 @@ public class TemarioActivity extends Activity {
                 r.addView(raya, new LinearLayout.LayoutParams(UI.dp(this, 3), ViewGroup.LayoutParams.MATCH_PARENT));
                 LinearLayout tx = UI.columna(this);
                 tx.setPadding(UI.dp(this, 14), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 12));
-                for (int i = 0; i < c.x.length; i++) {
+                for (int i = 0; i < textos.size(); i++) {
                     TextView p = UI.texto(this, "", 16.5f, UI.TINTA);
-                    p.setText(Temario.negritas(c.x[i], color));
+                    p.setText(Temario.negritas(textos.get(i), color));
                     tx.addView(p);
                     if (i > 0) UI.margen(p, this, 0, 6, 0, 0);
                 }
                 r.addView(tx, UI.lpPeso(1));
                 contenido.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 UI.margen(r, this, 0, 14, 0, 0);
+            }
+            if (filasX.length() > 0) {
+                Temario.acento = color;
+                View tb = Temario.tabla(this, filasX);
+                contenido.addView(tb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(tb, this, 0, 12, 0, 0);
             }
             Temario.pinta(this, contenido, Temario.reverso(c), color);
             TextView dia = UI.texto(this, "Ver el día entero ›", 14, color);

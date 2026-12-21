@@ -1,5 +1,12 @@
 # Presente: terminaciones regulares
-+ raíz + **-e, -st, -t, -en, -t, -en**: ich wohn**e**, du wohn**st**, er wohn**t**, wir wohn**en**, ihr wohn**t**, sie wohn**en**.
++ Raíz (**wohn-**) + la terminación de cada persona:
++ | Persona | Terminación | wohnen
++ | ich | -e | wohne
++ | du | -st | wohnst
++ | er / sie / es | -t | wohnt
++ | wir | -en | wohnen
++ | ihr | -t | wohnt
++ | sie / Sie | -en | wohnen
 
 # ¿Cuándo cambia la vocal?
 + Solo con **du** y **er/sie/es**: e → i/ie (spricht, sieht), a → ä (fährt, schläft).
@@ -7,7 +14,7 @@
 
 # sein y haben en presente
 > 1
-+ Totalmente irregulares: bin, bist, ist, sind, seid, sind · habe, hast, hat, haben, habt, haben.
++ Totalmente irregulares: se aprenden de memoria (columnas **sein** y **haben**).
 
 # La vocal cambiada en el Hören
 > a9:0

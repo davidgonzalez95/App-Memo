@@ -377,17 +377,11 @@ public class Temario {
         LinearLayout caja = UI.columna(a);
         caja.setBackground(UI.redondo(suave(ac), 14, a));
         caja.setPadding(UI.dp(a, 8), UI.dp(a, 4), UI.dp(a, 8), UI.dp(a, 6));
-        android.widget.TableLayout tl = new android.widget.TableLayout(a);
-        tl.setShrinkAllColumns(true);
-        tl.setStretchAllColumns(true);
+        Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return f == 0 ? 13f : 14.5f; } });
         int raya = mezcla(ac, suave(ac), 0.86f);
         for (int i = 0; i < nf; i++) {
-            if (i > 1) {
-                View l = new View(a);
-                l.setBackgroundColor(raya);
-                tl.addView(l, new android.widget.TableLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, UI.dp(a, 1))));
-            }
-            android.widget.TableRow tr = new android.widget.TableRow(a);
+            if (i > 1) tl.raya(raya, Math.max(1, UI.dp(a, 1)));
+            TextView[] fila = new TextView[nc];
             for (int j = 0; j < nc; j++) {
                 String x = cel[i][j];
                 TextView tv = UI.texto(a, "", i == 0 ? 13 : 14.5f, i == 0 ? ac : UI.TINTA);
@@ -403,18 +397,91 @@ public class Temario {
                     sb.setSpan(new StyleSpan(Typeface.BOLD), fin[i][j], x.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     tv.setText(sb);
                 } else tv.setText(rico(a, x));
-                tv.setPadding(UI.dp(a, 5), UI.dp(a, i == 0 ? 8 : 8), UI.dp(a, 5), UI.dp(a, 8));
-                tr.addView(tv);
+                tv.setPadding(UI.dp(a, 5), UI.dp(a, 8), UI.dp(a, 5), UI.dp(a, 8));
+                fila[j] = tv;
             }
-            tl.addView(tr);
-            if (i == 0) {
-                View l = new View(a);
-                l.setBackgroundColor(ac);
-                tl.addView(l, new android.widget.TableLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(a, 2)));
-            }
+            tl.fila(fila);
+            if (i == 0) tl.raya(ac, UI.dp(a, 2));
         }
         caja.addView(tl, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return caja;
+    }
+
+    interface Tam { float sp(int fila); }
+
+    /**
+     * Tabla que siempre cabe a lo ancho sin partir palabras: cada columna mide al menos su palabra más larga.
+     * Si no caben todas, baja la letra de toda la tabla (hasta 9 sp); el sitio que sobra se reparte según
+     * lo que ocupa cada columna en una sola línea, así las filas no se estiran.
+     */
+    static class Rejilla extends LinearLayout {
+        final int nc;
+        final Tam tam;
+        final List<TextView[]> filas = new ArrayList<>();
+        int anchoHecho = -1;
+
+        Rejilla(Context c, int nc, Tam tam) {
+            super(c);
+            setOrientation(VERTICAL);
+            this.nc = nc;
+            this.tam = tam;
+        }
+
+        void raya(int color, int alto) {
+            View l = new View(getContext());
+            l.setBackgroundColor(color);
+            addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, alto));
+        }
+
+        void fila(TextView[] f) {
+            LinearLayout r = new LinearLayout(getContext());
+            r.setOrientation(HORIZONTAL);
+            for (TextView t : f) r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT));
+            filas.add(f);
+            addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        /** Ancho de la palabra más larga (min) y de todo el texto en una línea (nat) de cada columna, con la letra a escala k. */
+        float[][] mide(float k) {
+            float[] min = new float[nc], nat = new float[nc];
+            android.text.TextPaint p = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            for (int i = 0; i < filas.size(); i++) {
+                p.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, tam.sp(i) * k, getResources().getDisplayMetrics()));
+                TextView[] f = filas.get(i);
+                for (int j = 0; j < nc; j++) {
+                    String x = f[j].getText().toString();
+                    float pad = f[j].getPaddingLeft() + f[j].getPaddingRight() + 1;
+                    for (String w : x.split("\\s+")) min[j] = Math.max(min[j], p.measureText(w) + pad);
+                    nat[j] = Math.max(nat[j], p.measureText(x) + pad);
+                }
+            }
+            return new float[][]{min, nat};
+        }
+
+        @Override protected void onMeasure(int wSpec, int hSpec) {
+            int w = MeasureSpec.getSize(wSpec) - getPaddingLeft() - getPaddingRight();
+            if (w > 0 && w != anchoHecho && nc > 0) {
+                anchoHecho = w;
+                float k = 1f, minK = 9f / 14.5f;
+                float[][] m = mide(k);
+                while (k > minK && suma(m[0]) > w) { k = Math.max(minK, k - 0.04f); m = mide(k); }
+                float[] min = m[0], nat = m[1], an = new float[nc];
+                float sMin = suma(min), sNat = suma(nat);
+                if (sNat <= w) for (int j = 0; j < nc; j++) an[j] = nat[j] + (w - sNat) * nat[j] / sNat;
+                else if (sMin >= w) for (int j = 0; j < nc; j++) an[j] = w * min[j] / sMin;
+                else for (int j = 0; j < nc; j++) an[j] = min[j] + (w - sMin) * (nat[j] - min[j]) / (sNat - sMin);
+                for (int i = 0; i < filas.size(); i++)
+                    for (int j = 0; j < nc; j++) {
+                        TextView t = filas.get(i)[j];
+                        t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, tam.sp(i) * k);
+                        t.getLayoutParams().width = (int) an[j];
+                    }
+            }
+            super.onMeasure(wSpec, hSpec);
+        }
+
+        static float suma(float[] v) { float s = 0; for (float x : v) s += x; return s; }
     }
 
     static boolean palabra(String c) { return c.matches("[A-Za-zÄÖÜäöüß]+"); }
@@ -561,11 +628,11 @@ public class Temario {
         String hex;
         java.util.regex.Matcher m;
         if ((m = java.util.regex.Pattern.compile("Kap\\. (\\d+)").matcher(g)).find()) hex = PALETA[(Integer.parseInt(m.group(1)) - 1) % PALETA.length];
-        else if (g.startsWith("Repaso A1")) hex = "#5F6F86";
+        else if (g.startsWith("Repaso A1")) hex = "#3A72D8";
         else if (g.startsWith("Repaso")) hex = "#C0392B";
-        else if ((m = java.util.regex.Pattern.compile("^(\\d+)\\.").matcher(g)).find()) hex = new String[]{"#5F6F86", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
-        else if ((m = java.util.regex.Pattern.compile("S(\\d+)").matcher(d.t)).find()) hex = new String[]{"#5F6F86", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
-        else hex = "#5F6F86";
+        else if ((m = java.util.regex.Pattern.compile("^(\\d+)\\.").matcher(g)).find()) hex = new String[]{"#B08A10", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
+        else if ((m = java.util.regex.Pattern.compile("S(\\d+)").matcher(d.t)).find()) hex = new String[]{"#B08A10", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
+        else hex = "#3A72D8";
         int c = android.graphics.Color.parseColor(hex);
         return UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
     }
@@ -1060,7 +1127,7 @@ public class Temario {
 
     /** Color de cada sección del examen. */
     public static int colorSeccion(int sec) {
-        int c = android.graphics.Color.parseColor(new String[]{"#5F6F86", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.max(0, Math.min(6, sec))]);
+        int c = android.graphics.Color.parseColor(new String[]{"#B08A10", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.max(0, Math.min(6, sec))]);
         return UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
     }
 

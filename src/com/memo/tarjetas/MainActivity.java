@@ -410,6 +410,12 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         LinearLayout[] pg = paginaFija(sv, "Examen", null);
         LinearLayout fijo = pg[1], c = pg[2];
+        if (col.aj.texto("exExamen", "goethe").equals("databricks") && Temario.examenes(this).length() > 0) {
+            // Databricks se elige en el mismo filtro que Goethe y telc; solo tiene un «nivel»: Data Engineer Associate.
+            fijo.addView(filtrosExamen(null, "Data Engineer Associate"));
+            examenesDb(c);
+            return pg[0];
+        }
         final Examen.Tipo tipo = Examen.tipo(col.aj.texto("exExamen", "goethe"));
         final String nivel = col.aj.texto("exNivel", "A2");
         fijo.addView(filtrosExamen(tipo, nivel));
@@ -419,7 +425,6 @@ public class MainActivity extends Activity {
                     + ". Irán llegando en las próximas versiones.", 14, UI.GRIS);
             c.addView(t);
             UI.margen(t, this, 0, 16, 0, 0);
-            examenesDb(c);
             return pg[0];
         }
         int total = 0;
@@ -480,7 +485,6 @@ public class MainActivity extends Activity {
             } });
             c.addView(sim);
         }
-        examenesDb(c);
         return pg[0];
     }
 
@@ -488,15 +492,10 @@ public class MainActivity extends Activity {
     void examenesDb(LinearLayout c) {
         org.json.JSONArray ex = Temario.examenes(this);
         if (ex.length() == 0) return;
-        TextView h = UI.texto(this, "DATABRICKS · DATA ENGINEER ASSOCIATE", 11.5f, UI.GRIS);
-        h.setLetterSpacing(0.08f);
-        h.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        c.addView(h);
-        UI.margen(h, this, 0, 30, 0, 4);
         TextView ay = UI.texto(this, "Como el examen real: 45 preguntas en inglés de una sola respuesta, 90 minutos y la nota al final. "
                 + "Databricks no publica la nota de corte; aquí se usa 70 % como referencia. Con el modo prueba te dice al momento si aciertas y en qué día se vio.", 13, UI.GRIS);
         c.addView(ay);
-        UI.margen(ay, this, 0, 0, 0, 4);
+        UI.margen(ay, this, 0, 14, 0, 4);
         for (int i = 0; i < ex.length(); i++) {
             final int n = i;
             org.json.JSONObject e = ex.optJSONObject(i);
@@ -650,19 +649,23 @@ public class MainActivity extends Activity {
 
     /** El botón verde con el lápiz a la derecha del título: abre la hoja de ejercicios. */
     View botonEjercicios() {
-        TextView b = UI.texto(this, "Ejercicios", 15, android.graphics.Color.WHITE);
+        // Mismo ancho, alto y esquinas que un desplegable de los filtros (media fila menos el hueco de 10 dp), alineado a la derecha.
+        TextView b = UI.texto(this, "Ejercicios", 14, android.graphics.Color.WHITE);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setGravity(Gravity.CENTER);
+        b.setSingleLine(true);
         android.graphics.drawable.Drawable l = getResources().getDrawable(R.drawable.lapiz, getTheme()).mutate();
         l.setColorFilter(android.graphics.Color.WHITE, android.graphics.PorterDuff.Mode.SRC_IN);
-        int lado = UI.dp(this, 18);
+        int lado = UI.dp(this, 16);
         l.setBounds(0, 0, lado, lado);
         b.setCompoundDrawables(l, null, null, null);
         b.setCompoundDrawablePadding(UI.dp(this, 8));
-        b.setBackground(UI.redondo(UI.VERDE, 12, this));
-        b.setPadding(UI.dp(this, 14), UI.dp(this, 9), UI.dp(this, 16), UI.dp(this, 9));
+        b.setBackground(UI.redondo(UI.VERDE, 10, this));
+        b.setPadding(UI.dp(this, 12), UI.dp(this, 9), UI.dp(this, 12), UI.dp(this, 9));
         UI.pulsable(b);
         b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { hojaEjercicios(); } });
+        int ancho = (getResources().getDisplayMetrics().widthPixels - UI.dp(this, 40) - UI.dp(this, 10)) / 2;
+        b.setLayoutParams(new LinearLayout.LayoutParams(ancho, ViewGroup.LayoutParams.WRAP_CONTENT));
         return b;
     }
 
@@ -1215,17 +1218,26 @@ public class MainActivity extends Activity {
     /** Los dos desplegables de examen y nivel (en Examen y en Progreso › Exámenes). */
     View filtrosExamen(final Examen.Tipo tipo, final String nivel) {
         LinearLayout filtros = UI.fila(this);
-        TextView fe = desplegable(tipo == null ? "Examen" : tipo.nombre, new View.OnClickListener() {
+        final boolean db = tipo == null && col.aj.texto("exExamen", "").equals("databricks");
+        TextView fe = desplegable(db ? "Databricks" : tipo == null ? "Examen" : tipo.nombre, new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Hoja h = new Hoja(MainActivity.this, "Examen");
                 for (final Examen.Tipo t : Examen.tipos)
                     h.opcion(t.nombre, t == tipo ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("exExamen", t.id); pinta(); } });
+                int n = Temario.examenes(MainActivity.this).length();
+                if (n > 0) h.opcion("Databricks", db ? "✓" : n + " simulacros", new Runnable() { @Override public void run() { col.aj.pon("exExamen", "databricks"); pinta(); } });
                 h.muestra();
             }
         });
         filtros.addView(fe, UI.lpPeso(1));
         TextView fn = desplegable(nivel, new View.OnClickListener() {
             @Override public void onClick(View v) {
+                if (db) {
+                    Hoja h = new Hoja(MainActivity.this, "Certificación");
+                    h.opcion("Data Engineer Associate", "✓", new Runnable() { @Override public void run() { } });
+                    h.muestra();
+                    return;
+                }
                 Hoja h = new Hoja(MainActivity.this, "Nivel");
                 for (final String n : Examen.NIVELES) {
                     int hay = tipo == null ? 0 : Examen.de(tipo.id, n, null).size();
@@ -2420,7 +2432,8 @@ public class MainActivity extends Activity {
         }
         if (examenes) {
             Examen.carga(this);
-            final Examen.Tipo tipo = Examen.tipo(col.aj.texto("exExamen", "goethe"));
+            Examen.Tipo t0 = Examen.tipo(col.aj.texto("exExamen", "goethe"));
+            final Examen.Tipo tipo = t0 != null ? t0 : Examen.tipo("goethe");
             final String nivel = col.aj.texto("exNivel", "A2");
             TextView ex = desplegable((tipo == null ? "" : tipo.nombre.startsWith("Goethe") ? "Goethe" : tipo.nombre) + " " + nivel, new View.OnClickListener() { @Override public void onClick(View v) {
                 Hoja h = new Hoja(MainActivity.this, "Examen y nivel");
@@ -2902,7 +2915,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.17", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.18", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
