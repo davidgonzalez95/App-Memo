@@ -7,6 +7,7 @@ Formato de un ejercicio (bloques separados por línea en blanco):
     = respuesta correcta
     - opción incorrecta                   (2 o 3)
     ! explicación corta
+Forma corta en una línea: «* frase con ___ | correcta | incorrecta | incorrecta [| …] | explicación [| @fecha]».
 Exámenes: igual, sin ##, y cada pregunta lleva una línea «@ 2026-11-10» (día en que se vio) o
 «@ s7» (sección del examen que no está en el temario).
 
@@ -39,6 +40,17 @@ def bloques(txt, ruta):
             cierra()
             actual = {'n': l[3:].strip(), 'e': []}
             ejercicios.append(actual)
+        elif l.startswith('* '):
+            cierra()
+            if actual is None:
+                actual = {'n': '', 'e': []}; ejercicios.append(actual)
+            p = [x.strip() for x in l[2:].split(' | ')]
+            d = None
+            if p[-1].startswith('@'): d = p.pop()[1:].strip()
+            if len(p) < 5: raise SystemExit('%s:%d: faltan campos: %s' % (ruta, n, l))
+            q = {'f': p[0].replace('\\n', '\n'), 'o': p[1:-1], 'x': p[-1], 'c': 0}
+            if d: q['d'] = d
+            cierra()
         elif l.startswith('?'):
             if q is not None and ('c' in q):
                 cierra()
