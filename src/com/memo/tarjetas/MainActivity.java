@@ -2636,7 +2636,7 @@ public class MainActivity extends Activity {
                 h.muestra();
             }
         });
-        interruptor(t, "Separar tarjetas hermanas", "ES→DE y DE→ES de una palabra no salen el mismo día, como en Anki", "enterrarHermanas", aj.si("enterrarHermanas", true));
+        interruptor(t, "Separar tarjetas hermanas", "Si está activo, al responder ES→DE se aparta DE→ES hasta mañana (en Anki viene apagado)", "separarHermanas", aj.si("separarHermanas", false));
         } else if (sec == 1) {
         texto(t, "Pasos de aprendizaje", "En minutos: 60 720 = 1 h y 12 h", "pasos", aj.pasosTexto());
         texto(t, "Pasos al fallar", "En minutos", "pasosRe", col.aj.pasosReaprender().length == 0 ? "10" : unir(aj.pasosReaprender()));
@@ -2745,7 +2745,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.32", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.33", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

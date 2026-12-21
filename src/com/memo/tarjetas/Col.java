@@ -760,7 +760,7 @@ public class Col {
             db.insert("revlog", null, r);
             // Como Anki: las hermanas (la otra dirección de la misma nota) que tocaban hoy se entierran hasta mañana,
             // para no preguntar «éxito» y justo después «Erfolg». Se guardan para poder deshacer.
-            if (aj.si("enterrarHermanas", true)) {
+            if (aj.si("separarHermanas", false)) {
                 int hoy = hoyCol();
                 List<long[]> her = new ArrayList<>();
                 Cursor h = db.rawQuery("SELECT id, queue FROM cards WHERE nid=" + k.nid + " AND id<>" + k.id
@@ -815,6 +815,11 @@ public class Col {
     /** Las enterradas vuelven al dia siguiente. */
     public synchronized void desentierra() {
         if (db == null) return;
+        // Desde la 4.33 las hermanas no se apartan (como Anki por defecto): las que se apartaron solas vuelven ya.
+        if (!aj.si("separarHermanas", false)) {
+            db.execSQL("UPDATE cards SET queue=type WHERE queue=-2 AND type IN (0,2)");
+            db.execSQL("UPDATE cards SET queue=1 WHERE queue=-2 AND type IN (1,3)");
+        }
         long dia = inicioDia();
         if (aj.ultimoDesentierro() == dia) return;
         db.execSQL("UPDATE cards SET queue=type WHERE queue IN (-2,-3) AND type IN (0,2)");
