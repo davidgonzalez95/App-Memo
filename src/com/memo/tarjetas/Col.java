@@ -760,7 +760,7 @@ public class Col {
             db.insert("revlog", null, r);
             // Como Anki: las hermanas (la otra dirección de la misma nota) que tocaban hoy se entierran hasta mañana,
             // para no preguntar «éxito» y justo después «Erfolg». Se guardan para poder deshacer.
-            if (aj.si("separarHermanas", false)) {
+            if (aj.si("separarHermanas", true)) {
                 int hoy = hoyCol();
                 List<long[]> her = new ArrayList<>();
                 Cursor h = db.rawQuery("SELECT id, queue FROM cards WHERE nid=" + k.nid + " AND id<>" + k.id
@@ -815,10 +815,14 @@ public class Col {
     /** Las enterradas vuelven al dia siguiente. */
     public synchronized void desentierra() {
         if (db == null) return;
-        // Desde la 4.33 las hermanas no se apartan (como Anki por defecto): las que se apartaron solas vuelven ya.
-        if (!aj.si("separarHermanas", false)) {
-            db.execSQL("UPDATE cards SET queue=type WHERE queue=-2 AND type IN (0,2)");
-            db.execSQL("UPDATE cards SET queue=1 WHERE queue=-2 AND type IN (1,3)");
+        // La 4.33 dejó de apartar las hermanas y devolvió las apartadas el mismo día; David prefiere que esperen
+        // a mañana. Una vez: se vuelven a apartar las hermanas de lo que ya respondió hoy.
+        if (aj.si("separarHermanas", true) && !aj.si("reentierro434", false)) {
+            long ms = inicioDia();
+            db.execSQL("UPDATE cards SET queue=-2, usn=-1 WHERE (queue=0 OR (queue IN (2,3) AND due<=" + hoyCol() + "))"
+                    + " AND nid IN (SELECT c.nid FROM cards c JOIN revlog r ON r.cid=c.id WHERE r.id>=" + ms + ")"
+                    + " AND id NOT IN (SELECT cid FROM revlog WHERE id>=" + ms + ")");
+            aj.pon("reentierro434", true);
         }
         long dia = inicioDia();
         if (aj.ultimoDesentierro() == dia) return;
