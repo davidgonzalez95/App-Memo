@@ -756,43 +756,52 @@ public class TemarioActivity extends Activity {
         return g;
     }
 
-    /** Las casillas 1…45: azul contestada, naranja marcada; con el modo prueba, verde o roja. */
+    /**
+     * Las casillas 1…45 a todo el ancho, 9 por fila y todas del mismo tamaño: gris sin contestar, azul contestada,
+     * naranja marcada; con el modo prueba, verde o roja. La pregunta en la que estás lleva un borde.
+     */
     View rejilla() {
         LinearLayout r = UI.columna(this);
-        UI.margen(r, this, 0, 18, 0, 0);
         LinearLayout f = null;
+        int hueco = UI.dp(this, 6);
         for (int k = 0; k < qs.size(); k++) {
             if (k % 9 == 0) {
                 f = UI.fila(this);
-                r.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                if (k > 0) UI.margen(f, this, 0, 6, 0, 0);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 40));
+                if (k > 0) lp.topMargin = hueco;
+                r.addView(f, lp);
             }
             final int i = k;
             int rr = resp[k];
-            int color = UI.BORDE, texto = UI.TINTA;
-            boolean negrita = false;
-            if (prueba && rr >= 0) { color = rr == qs.get(k).c ? UI.VERDE : UI.ROJO; texto = color; negrita = true; }
-            else if (rr >= 0) { color = UI.AZUL; texto = UI.AZUL; negrita = true; }
-            if (rev[k]) { color = UI.NARANJA; texto = UI.NARANJA; }
-            TextView c = UI.texto(this, String.valueOf(k + 1), 13, texto);
-            if (negrita) c.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            int color = UI.GRIS;
+            boolean hecha = false;
+            if (prueba && rr >= 0) { color = rr == qs.get(k).c ? UI.VERDE : UI.ROJO; hecha = true; }
+            else if (rr >= 0) { color = UI.AZUL; hecha = true; }
+            if (rev[k]) { color = UI.NARANJA; hecha = true; }
+            TextView c = UI.texto(this, String.valueOf(k + 1), 14, hecha ? color : UI.GRIS);
+            c.setTypeface(Typeface.create("sans-serif-medium", hecha || k == pq ? Typeface.BOLD : Typeface.NORMAL));
+            if (k == pq && !hecha) c.setTextColor(UI.TINTA);
             c.setGravity(Gravity.CENTER);
-            c.setPadding(0, UI.dp(this, 7), 0, UI.dp(this, 7));
-            android.graphics.drawable.GradientDrawable g = UI.redondo(k == pq ? UI.PIEDRA : UI.BLANCO, 8, this);
-            g.setStroke(Math.max(1, UI.dp(this, 1)), color);
+            c.setIncludeFontPadding(false);
+            android.graphics.drawable.GradientDrawable g = UI.redondo(hecha ? Temario.mezcla(UI.BLANCO, color, UI.oscuro ? 0.22f : 0.14f) : UI.PIEDRA, 8, this);
+            if (k == pq) g.setStroke(UI.dp(this, 2), hecha ? color : UI.TINTA);
             c.setBackground(g);
             UI.pulsable(c);
             c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { pq = i; pregunta(); } });
-            f.addView(c, UI.lpPeso(1));
-            if (k % 9 > 0) UI.margen(c, this, 6, 0, 0, 0);
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (k % 9 > 0) lc.leftMargin = hueco;
+            f.addView(c, lc);
         }
-        // Que la última fila no estire sus casillas.
+        // La última fila, con huecos vacíos para que sus casillas midan lo mismo que las demás.
         int resto = qs.size() % 9;
         if (resto > 0) for (int k = resto; k < 9; k++) {
-            View v = new View(this);
-            f.addView(v, UI.lpPeso(1));
-            UI.margen(v, this, 6, 0, 0, 0);
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            lc.leftMargin = hueco;
+            f.addView(new View(this), lc);
         }
+        LinearLayout.LayoutParams lr = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lr.topMargin = UI.dp(this, 18);
+        r.setLayoutParams(lr);
         return r;
     }
 
