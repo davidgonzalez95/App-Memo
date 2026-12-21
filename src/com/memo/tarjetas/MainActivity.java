@@ -412,7 +412,7 @@ public class MainActivity extends Activity {
         LinearLayout fijo = pg[1], c = pg[2];
         if (col.aj.texto("exExamen", "goethe").equals("databricks") && Temario.examenes(this).length() > 0) {
             // Databricks se elige en el mismo filtro que Goethe y telc; solo tiene un «nivel»: Data Engineer Associate.
-            fijo.addView(filtrosExamen(null, "Data Engineer Associate"));
+            fijo.addView(filtrosExamen(null, "Data Engineer"));
             examenesDb(c);
             return pg[0];
         }
@@ -492,10 +492,8 @@ public class MainActivity extends Activity {
     void examenesDb(LinearLayout c) {
         org.json.JSONArray ex = Temario.examenes(this);
         if (ex.length() == 0) return;
-        TextView ay = UI.texto(this, "Como el examen real: 45 preguntas en inglés de una sola respuesta, 90 minutos y la nota al final. "
-                + "Databricks no publica la nota de corte; aquí se usa 70 % como referencia. Con el modo prueba te dice al momento si aciertas y en qué día se vio.", 13, UI.GRIS);
-        c.addView(ay);
-        UI.margen(ay, this, 0, 14, 0, 4);
+        View sep = new View(this);
+        c.addView(sep, new LinearLayout.LayoutParams(1, UI.dp(this, 4)));
         for (int i = 0; i < ex.length(); i++) {
             final int n = i;
             org.json.JSONObject e = ex.optJSONObject(i);
@@ -510,7 +508,7 @@ public class MainActivity extends Activity {
             org.json.JSONArray q = e.optJSONArray("q");
             iz.addView(UI.texto(this, (q == null ? 0 : q.length()) + " preguntas · 90 min", 13, UI.GRIS));
             f.addView(iz, UI.lpPeso(1));
-            f.addView(UI.texto(this, nota < 0 ? "Empezar ›" : nota + " %", nota < 0 ? 14 : 15, nota < 0 ? UI.GRIS : nota >= 70 ? UI.VERDE : UI.ROJO));
+            f.addView(UI.texto(this, nota < 0 ? "Empezar ›" : nota + " %", nota < 0 ? 14 : 15, nota < 0 ? UI.GRIS : nota >= Temario.APROBADO_DB ? UI.VERDE : UI.ROJO));
             UI.pulsable(f);
             f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "examen").putExtra("n", n));
@@ -2995,7 +2993,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.20", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.21", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

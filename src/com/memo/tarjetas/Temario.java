@@ -1066,6 +1066,8 @@ public class Temario {
     /** Las secciones del examen oficial (guía de agosto de 2026) y su peso. */
     public static final String[] SECCIONES = {"Plataforma", "Ingesta y carga", "Transformación y modelado", "Lakeflow Jobs", "CI/CD", "Problemas y optimización", "Gobierno y seguridad"};
     public static final int[] PESOS = {6, 21, 22, 16, 10, 10, 15};
+    /** Nota para aprobar el examen de Databricks, en %. */
+    public static final int APROBADO_DB = 80;
 
     /** Sección del examen (0–6) de una pregunta, por el día en que se vio o por su «s<N>». */
     static final java.util.Map<String, Integer> secCache = new java.util.HashMap<>();

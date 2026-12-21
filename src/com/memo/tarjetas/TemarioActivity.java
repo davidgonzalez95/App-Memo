@@ -841,11 +841,11 @@ public class TemarioActivity extends Activity {
         titulo.setText(titEx + " · resultado");
         derecha.setText("");
         progreso(1, UI.AZUL);
-        TextView t = UI.texto(this, bienEx + " de " + tot + " · " + pct + " %", 22, pct >= 70 ? UI.VERDE : UI.ROJO);
+        TextView t = UI.texto(this, bienEx + " de " + tot + " · " + pct + " %", 22, pct >= Temario.APROBADO_DB ? UI.VERDE : UI.ROJO);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         contenido.addView(t);
         UI.margen(t, this, 0, 8, 0, 0);
-        contenido.addView(UI.texto(this, pct >= 70 ? "Aprobado (referencia 70 %)" : "Suspenso (referencia 70 %)", 14, UI.GRIS));
+        contenido.addView(UI.texto(this, pct >= Temario.APROBADO_DB ? "Aprobado (se aprueba con " + Temario.APROBADO_DB + " %)" : "Suspenso (se aprueba con " + Temario.APROBADO_DB + " %)", 14, UI.GRIS));
         contenido.addView(rotulo("Por secciones del examen", UI.AZUL));
         for (int i = 0; i < 7; i++) {
             if (porS[i][1] == 0) continue;
