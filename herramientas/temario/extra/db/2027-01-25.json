@@ -1,0 +1,89 @@
+{
+ "f": "2027-01-25",
+ "g": "7.1",
+ "t": "Volúmenes: managed y external, rutas /Volumes y permisos",
+ "s": "Lunes",
+ "b": [
+  {
+   "t": "p",
+   "x": "Las tablas guardan filas; los \u0001volúmenes\u0001 guardan \u0001ficheros\u0001 que no son tablas: CSV que acaban de llegar, imágenes, PDF, JARs, wheels. En 1.3 los viste por encima; hoy, a fondo. Un volumen es un \u0001cajón con cerradura\u0001 dentro de un esquema: tiene nombre de tres partes (\u0003ventas.raw.ficheros\u0003) y los permisos de Unity Catalog lo protegen. Igual que las tablas (7.1), hay dos tipos: \u0001managed\u0001 y \u0001external\u0001."
+  },
+  {
+   "t": "codigo",
+   "x": "-- Managed: sin LOCATION; UC elige dónde van los ficheros\nCREATE VOLUME ventas.raw.ficheros;\n-- External: apunta a una ruta de una external location\nCREATE EXTERNAL VOLUME ventas.raw.socio\nLOCATION 's3://empresa-datos/socio/';\nDESCRIBE VOLUME ventas.raw.socio;   -- tipo, ruta, owner\nDROP VOLUME ventas.raw.ficheros;\n-- managed: borra también los ficheros\nDROP VOLUME ventas.raw.socio;\n-- external: quita el registro; los ficheros siguen en S3"
+  },
+  {
+   "t": "p",
+   "x": "Un volumen \u0001managed\u0001 guarda sus ficheros en el almacenamiento gestionado del esquema (o, si no tiene, del catálogo o del metastore). Un volumen \u0001external\u0001 gobierna una carpeta que ya existe en tu bucket, por ejemplo donde un socio deja sus ficheros con sus propias herramientas."
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "",
+     "\u0001Volumen managed\u0001",
+     "\u0001Volumen external\u0001"
+    ],
+    [
+     "Sentencia",
+     "\u0003CREATE VOLUME\u0003",
+     "\u0003CREATE EXTERNAL VOLUME … LOCATION\u0003"
+    ],
+    [
+     "Dónde están los ficheros",
+     "Lo elige UC",
+     "En la ruta que das, dentro de una external location"
+    ],
+    [
+     "\u0003DROP VOLUME\u0003",
+     "Borra los ficheros",
+     "Solo quita el registro en UC"
+    ],
+    [
+     "Privilegio para crearlo",
+     "\u0003CREATE VOLUME\u0003 en el esquema",
+     "\u0003CREATE VOLUME\u0003 en el esquema + \u0003CREATE EXTERNAL VOLUME\u0003 en la external location"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "\u0001La ruta.\u0001 Todo fichero de un volumen tiene la misma forma de ruta, la uses donde la uses: \u0003/Volumes/<catálogo>/<esquema>/<volumen>/<carpetas>/<fichero>\u0003. Sirve en Spark, en SQL, en \u0003dbutils.fs\u0003, en Python normal y en \u0003%sh\u0003:"
+  },
+  {
+   "t": "codigo",
+   "x": "# Python\ndf = spark.read.json(\"/Volumes/ventas/raw/ficheros/2027-01-25/\")\ndbutils.fs.cp(\"/Volumes/ventas/raw/ficheros/a.csv\",\n              \"/Volumes/ventas/raw/ficheros/archivo/a.csv\")\nimport os\nos.listdir(\"/Volumes/ventas/raw/ficheros/\")   # Python normal\n\n-- SQL\nLIST '/Volumes/ventas/raw/ficheros/';\nSELECT * FROM read_files('/Volumes/ventas/raw/ficheros/2027-01-25/',\n                         format => 'json');"
+  },
+  {
+   "t": "p",
+   "x": "\u0001Los permisos.\u0001 Para usar un volumen hacen falta las mismas llaves de fuera que con una tabla (\u0003USE CATALOG\u0003 + \u0003USE SCHEMA\u0003) y, en el volumen, una de estas dos:"
+  },
+  {
+   "t": "codigo",
+   "x": "GRANT READ VOLUME  ON VOLUME ventas.raw.ficheros TO `analistas`;\n-- listar y leer ficheros\nGRANT WRITE VOLUME ON VOLUME ventas.raw.ficheros TO `cargas`;\n-- subir, cambiar y borrar ficheros\nGRANT CREATE VOLUME ON SCHEMA ventas.raw TO `ingenieros`;\n-- crear volúmenes nuevos en ese esquema"
+  },
+  {
+   "t": "p",
+   "x": "\u0001Para qué se usan.\u0001 La zona de aterrizaje de ficheros que luego leen \u0001Auto Loader\u0001 o \u0001COPY INTO\u0001 (2.3–2.6), las librerías (JARs, wheels) e \u0001init scripts\u0001 de los clusters, el \u0003checkpointLocation\u0003 de un stream, y ficheros para machine learning (imágenes, audio). Lo que \u0001no\u0001 se puede: usar un volumen como ubicación de una tabla. Si los ficheros deben consultarse como tabla con nombre, se crea una tabla (o se leen con \u0003read_files\u0003)."
+  },
+  {
+   "t": "li",
+   "x": "• READ VOLUME y WRITE VOLUME se dan \u0001en el volumen\u0001, no en las tablas ni en la external location."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"subir ficheros a un volumen con \u0003MODIFY\u0003\" → \u0003MODIFY\u0003 es de tablas; en volúmenes es \u0003WRITE VOLUME\u0003. Y \"\u0003DROP VOLUME\u0003 dejó los ficheros en S3\" → era external."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 ruta \u0003/Volumes/cat/esq/vol/…\u0003 · managed = UC elige y DROP borra · external = LOCATION y DROP solo registro · READ VOLUME leer, WRITE VOLUME escribir · CREATE VOLUME en el esquema · un volumen no es ubicación de tablas."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

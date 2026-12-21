@@ -1,0 +1,1039 @@
+package com.memo.tarjetas;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.text.InputType;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.StrikethroughSpan;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * Los temarios de David fuera de la lista (extra «modo»):
+ *  - tarjetas: tarjetas de teoría de Gramática › Mazos (extras «pad», «hijo», «titulo»). Cara: el título
+ *    corto y la fecha; reverso: la respuesta y la tabla, el código o la caja del día. Repetición espaciada sencilla.
+ *  - escribe: ejercicios de alemán escribiendo en el hueco (extras «dia» o «mezcla», «max»). «Mostrar» dice
+ *    si está bien o mal, la respuesta y por qué; al final, la nota y repetir los fallos.
+ *  - test: preguntas tipo examen de Databricks de una sección (extra «sec», -1 = de todas) con corrección al momento.
+ *  - examen: simulacro n de Databricks (extra «n»): 45 preguntas, 90 min, nota al final; con el modo prueba,
+ *    al marcar dice si está bien y dónde se vio.
+ * La hoja del día (abreDia) también vive aquí para poder abrirla desde la lista y desde los exámenes.
+ */
+public class TemarioActivity extends Activity {
+
+    Col col;
+    LinearLayout contenido, pie;
+    ScrollView scroll;
+    TextView titulo, derecha;
+    View barra;
+    float avance;
+    String modo;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        UI.aplicaTema(this);
+        UI.barras(this);
+        col = Col.get(this);
+        modo = getIntent().getStringExtra("modo");
+        if (modo == null) { finish(); return; }
+
+        LinearLayout raiz = UI.columna(this);
+        raiz.setBackgroundColor(UI.BLANCO);
+        LinearLayout cab = UI.fila(this);
+        cab.setGravity(Gravity.CENTER_VERTICAL);
+        cab.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 16), UI.dp(this, 6));
+        View atras = UI.icono(this, "atras");
+        atras.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { onBackPressed(); } });
+        cab.addView(atras);
+        titulo = UI.texto(this, "", 15, UI.GRIS);
+        titulo.setSingleLine(true);
+        titulo.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        cab.addView(titulo, UI.lpPeso(1));
+        derecha = UI.texto(this, "", 14, UI.GRIS);
+        derecha.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        cab.addView(derecha);
+        UI.margen(derecha, this, 10, 0, 0, 0);
+        raiz.addView(cab);
+        // Raya de progreso fina bajo la cabecera.
+        FrameLayout fb = new FrameLayout(this);
+        fb.setBackgroundColor(UI.LINEA);
+        barra = new View(this) {
+            @Override protected void onMeasure(int w, int h) {
+                int ancho = ((View) getParent()).getWidth();
+                setMeasuredDimension(Math.round(ancho * avance), MeasureSpec.getSize(h));
+            }
+        };
+        fb.addView(barra, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UI.dp(this, 2)));
+        raiz.addView(fb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
+        scroll = new ScrollView(this);
+        contenido = UI.columna(this);
+        contenido.setPadding(UI.dp(this, 20), UI.dp(this, 14), UI.dp(this, 20), UI.dp(this, 28));
+        scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        scroll.setFillViewport(true);
+        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        pie = UI.columna(this);
+        pie.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
+        raiz.addView(UI.linea(this));
+        raiz.addView(pie);
+        setContentView(raiz);
+
+        switch (modo) {
+            case "tarjetas": empiezaTarjetas(); break;
+            case "escribe": empiezaEscribe(); break;
+            case "test": empiezaTest(); break;
+            case "examen": empiezaExamen(); break;
+            default: finish();
+        }
+    }
+
+    void progreso(float f, int color) {
+        avance = Math.max(0, Math.min(1, f));
+        barra.setBackgroundColor(color);
+        barra.requestLayout();
+    }
+
+    TextView boton(String t, boolean principal, int color) {
+        TextView b = UI.boton(this, t, principal);
+        // Los botones principales siempre en el verde de la app (antes iban del color del tema y salían azules o grises).
+        return b;
+    }
+
+    void ponPie(View... vs) {
+        pie.removeAllViews();
+        if (vs.length == 1) {
+            pie.addView(vs[0], new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return;
+        }
+        LinearLayout f = UI.fila(this);
+        for (int i = 0; i < vs.length; i++) {
+            f.addView(vs[i], UI.lpPeso(1));
+            if (i > 0) UI.margen(vs[i], this, 8, 0, 0, 0);
+        }
+        pie.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    void arriba() { scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, 0); } }); }
+
+    // ================================================================== tarjetas de teoría
+
+    List<Temario.Carta> cartas;
+    JSONObject srs;
+    boolean vuelta;
+    String nombreMazo;
+    String cartaVista;      // la tarjeta en pantalla y desde cuándo (para el tiempo de cada repaso)
+    long cartaDesde;
+
+    void empiezaTarjetas() {
+        int pad = getIntent().getIntExtra("pad", 0), hijo = getIntent().getIntExtra("hijo", -1);
+        cartas = Temario.cartasMazo(this, pad, hijo);
+        nombreMazo = getIntent().getStringExtra("titulo");
+        srs = Temario.srs(col.aj);
+        titulo.setText(nombreMazo);
+        tarjeta();
+    }
+
+    void tarjeta() {
+        contenido.removeAllViews();
+        int[] tp = Temario.topes(this, col.aj, srs, getIntent().getIntExtra("pad", 0), getIntent().getIntExtra("hijo", -1));
+        List<Temario.Carta> q = Temario.cola(srs, cartas, tp);
+        int[] k = Temario.cuentas(srs, cartas, tp);
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
+        for (int i = 0; i < 3; i++) {
+            if (i > 0) sb.append("  ");
+            int a = sb.length();
+            sb.append(String.valueOf(k[i]));
+            sb.setSpan(new android.text.style.ForegroundColorSpan(cs[i]), a, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        derecha.setText(sb);
+        if (q.isEmpty()) {
+            progreso(1, UI.VERDE);
+            TextView t = UI.texto(this, "Nada pendiente por hoy", 20, UI.TINTA);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            contenido.addView(t);
+            UI.margen(t, this, 0, 24, 0, 0);
+            TextView e = UI.texto(this, cartas.isEmpty() ? "Este mazo aún no tiene tarjetas de los días que ya han pasado."
+                    : "Has hecho todas las tarjetas de teoría que tocaban. Mañana salen las nuevas y vuelven las que toque repasar.", 15, UI.GRIS);
+            contenido.addView(e);
+            UI.margen(e, this, 0, 8, 0, 0);
+            TextView v = boton("Volver", false, 0);
+            v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { finish(); } });
+            ponPie(v);
+            return;
+        }
+        progreso(0, UI.VERDE);
+        final Temario.Carta c = q.get(0);
+        if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
+        final int color = Temario.color(c.d);
+        // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
+        LinearLayout cara = UI.columna(this);
+        cara.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextView pr = UI.texto(this, c.q, 26, UI.TINTA);
+        pr.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        pr.setGravity(Gravity.CENTER);
+        cara.addView(pr);
+        TextView fd = UI.texto(this, Temario.rango(c.d).toLowerCase(new Locale("es", "ES")), 13, color);
+        fd.setGravity(Gravity.CENTER);
+        cara.addView(fd);
+        UI.margen(fd, this, 0, 8, 0, 0);
+        contenido.addView(cara, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(cara, this, 0, 26, 0, 0);
+        if (vuelta) {
+            View l = UI.linea(this);
+            contenido.addView(l);
+            UI.margen(l, this, 0, 20, 0, 0);
+            // Las líneas «| a | b | c» del texto extra forman una tabla, que va debajo de la caja de la respuesta.
+            java.util.List<String> textos = new java.util.ArrayList<>();
+            org.json.JSONArray filasX = new org.json.JSONArray();
+            for (String x : c.x) {
+                if (x.startsWith("|")) {
+                    org.json.JSONArray fi = new org.json.JSONArray();
+                    String[] celdas = x.substring(1).split("\\|", -1);
+                    for (int ci = 0; ci < celdas.length; ci++) if (ci < celdas.length - 1 || !celdas[ci].trim().isEmpty()) fi.put(celdas[ci].trim());
+                    filasX.put(fi);
+                } else textos.add(x);
+            }
+            if (!textos.isEmpty()) {
+                // La respuesta corta, con una raya del color del día.
+                LinearLayout r = UI.fila(this);
+                r.setBackground(UI.redondo(Temario.suave(color), 12, this));
+                View raya = new View(this);
+                raya.setBackgroundColor(color);
+                r.addView(raya, new LinearLayout.LayoutParams(UI.dp(this, 3), ViewGroup.LayoutParams.MATCH_PARENT));
+                LinearLayout tx = UI.columna(this);
+                tx.setPadding(UI.dp(this, 14), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 12));
+                for (int i = 0; i < textos.size(); i++) {
+                    TextView p = UI.texto(this, "", 16.5f, UI.TINTA);
+                    p.setText(Temario.negritas(textos.get(i), color));
+                    tx.addView(p);
+                    if (i > 0) UI.margen(p, this, 0, 6, 0, 0);
+                }
+                r.addView(tx, UI.lpPeso(1));
+                contenido.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(r, this, 0, 14, 0, 0);
+            }
+            if (filasX.length() > 0) {
+                Temario.acento = color;
+                View tb = Temario.tabla(this, filasX);
+                contenido.addView(tb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(tb, this, 0, 12, 0, 0);
+            }
+            Temario.pinta(this, contenido, Temario.reverso(c), color);
+            TextView dia = UI.texto(this, "Ver el día entero ›", 14, color);
+            dia.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 4));
+            UI.pulsable(dia);
+            dia.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abreDia(TemarioActivity.this, c.d, null); } });
+            contenido.addView(dia);
+            LinearLayout fila = UI.fila(this);
+            String[] nom = {"Otra vez", "Difícil", "Bien", "Fácil"};
+            int[] col4 = {UI.ROJO, UI.NARANJA, UI.VERDE, UI.AZUL};
+            for (int i = 0; i < 4; i++) {
+                final int bt = i;
+                TextView b = UI.boton(this, "", false);
+                SpannableStringBuilder s = new SpannableStringBuilder(nom[i] + "\n");
+                s.setSpan(new android.text.style.ForegroundColorSpan(col4[i]), 0, nom[i].length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                int a = s.length();
+                s.append(Temario.textoIntervalo(Temario.intervalo(srs, c, i)));
+                s.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                s.setSpan(new android.text.style.StyleSpan(Typeface.NORMAL), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                s.setSpan(new android.text.style.RelativeSizeSpan(0.8f), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setText(s);
+                b.setTextSize(14 * UI.ESCALA);
+                b.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
+                b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    Temario.responde(TemarioActivity.this, col.aj, srs, c, bt, System.currentTimeMillis() - cartaDesde);
+                    vuelta = false;
+                    tarjeta();
+                    arriba();
+                } });
+                fila.addView(b, UI.lpPeso(1));
+                if (i > 0) UI.margen(b, this, 6, 0, 0, 0);
+            }
+            pie.removeAllViews();
+            pie.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            contenido.setOnClickListener(null);
+        } else {
+            TextView m = boton("Mostrar respuesta", false, 0);
+            View.OnClickListener ver = new View.OnClickListener() { @Override public void onClick(View v) { vuelta = true; tarjeta(); } };
+            m.setOnClickListener(ver);
+            contenido.setOnClickListener(ver);
+            ponPie(m);
+        }
+    }
+
+    // ================================================================== ejercicios escribiendo
+
+    List<Temario.Frase> frases;
+    int pos, bien;
+    List<Temario.Frase> fallosTanda = new ArrayList<>();
+    String escrito;          // null: aún sin mostrar
+    boolean repite;
+    String claveNota;
+    int colorEj;
+    EditText campo;
+
+    void empiezaEscribe() {
+        int max = getIntent().getIntExtra("max", 100);
+        String dia = getIntent().getStringExtra("dia");
+        List<Temario.Frase> todas = new ArrayList<>();
+        if (dia != null) {
+            Temario.Dia d = null;
+            for (Temario.Dia x : Temario.dias(this, "de")) if (x.id.equals(dia)) d = x;
+            if (d == null) { finish(); return; }
+            todas.addAll(Temario.frases(this, d));
+            Collections.shuffle(todas);
+            claveNota = "gramNota_" + Temario.idEj(d, -1);
+            colorEj = Temario.color(d);
+            titulo.setText(Temario.corta(d) + " · " + d.t);
+        } else {
+            for (Temario.Dia d : Temario.dias(this, "de")) if (!Temario.futuro(d)) todas.addAll(Temario.frases(this, d));
+            Collections.shuffle(todas);
+            // Primero las que fallaste la última vez.
+            final Set<String> f = Temario.fallos(col.aj);
+            Collections.sort(todas, new java.util.Comparator<Temario.Frase>() {
+                @Override public int compare(Temario.Frase a, Temario.Frase b) { return (f.contains(b.clave) ? 1 : 0) - (f.contains(a.clave) ? 1 : 0); }
+            });
+            colorEj = UI.VERDE;
+            titulo.setText("Alemán · al azar");
+        }
+        frases = new ArrayList<>(todas.subList(0, Math.min(max, todas.size())));
+        if (frases.isEmpty()) { finish(); return; }
+        frase();
+    }
+
+    void frase() {
+        contenido.removeAllViews();
+        contenido.setOnClickListener(null);
+        if (pos >= frases.size()) { resultado(); return; }
+        final Temario.Frase q = frases.get(pos);
+        final boolean hecho = escrito != null;
+        final boolean ok = hecho && Temario.norma(escrito).equals(Temario.norma(q.sol));
+        derecha.setText((pos + 1) + " / " + frases.size());
+        progreso((pos + (hecho ? 1 : 0)) / (float) frases.size(), UI.VERDE);
+        TextView n = UI.texto(this, (repite ? "Repaso de fallos · " : "") + (q.d != null && getIntent().getStringExtra("dia") == null ? Temario.corta(q.d) + " · " : "") + q.n, 13, UI.GRIS);
+        n.setGravity(Gravity.CENTER);
+        contenido.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(n, this, 0, 14, 0, 0);
+        int i = q.f.indexOf("___");
+        if (i < 0) { eligeFrase(q, hecho, ok); return; }
+        // La frase con el hueco en su sitio: se escribe dentro de la frase.
+        Flujo fl = new Flujo(this);
+        String antes = i >= 0 ? q.f.substring(0, i) : q.f, despues = i >= 0 ? q.f.substring(i + 3) : "";
+        palabras(fl, antes);
+        View hueco;
+        if (hecho) {
+            LinearLayout h = UI.fila(this);
+            h.setGravity(Gravity.BOTTOM);
+            TextView t = UI.texto(this, "", 22, ok ? UI.VERDE : UI.ROJO);
+            SpannableStringBuilder s = new SpannableStringBuilder(escrito.isEmpty() ? "     " : escrito);
+            if (!ok && !escrito.isEmpty()) s.setSpan(new StrikethroughSpan(), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            t.setText(s);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            t.setBackground(subrayado(ok ? UI.VERDE : UI.ROJO));
+            t.setPadding(UI.dp(this, 4), 0, UI.dp(this, 4), UI.dp(this, 2));
+            h.addView(t);
+            if (!ok) {
+                TextView sol = UI.texto(this, q.sol, 22, UI.VERDE);
+                sol.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                h.addView(sol);
+                UI.margen(sol, this, 8, 0, 0, 0);
+            }
+            hueco = h;
+        } else {
+            campo = new EditText(this);
+            campo.setTextSize(22 * UI.ESCALA);
+            campo.setTextColor(UI.VERDE);
+            campo.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            campo.setGravity(Gravity.CENTER);
+            campo.setSingleLine(true);
+            campo.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+            campo.setImeOptions(EditorInfo.IME_ACTION_DONE);
+            campo.setBackground(subrayado(UI.VERDE));
+            campo.setPadding(UI.dp(this, 4), 0, UI.dp(this, 4), UI.dp(this, 2));
+            campo.setMinWidth(UI.dp(this, 90));
+            campo.setMinimumWidth(UI.dp(this, 90));
+            int ancho = Math.max(5, q.sol.length() + 2);
+            campo.setEms(Math.min(ancho, 16));
+            campo.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override public boolean onEditorAction(TextView v, int act, KeyEvent e) { muestra(); return true; }
+            });
+            hueco = campo;
+        }
+        if (i >= 0) fl.addView(hueco);
+        palabras(fl, despues);
+        contenido.addView(fl, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(fl, this, 0, 22, 0, 0);
+        if (i < 0) {   // frase sin hueco: se escribe debajo
+            contenido.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(hueco, this, 0, 16, 0, 0);
+        }
+        if (hecho) {
+            LinearLayout v = UI.columna(this);
+            v.setBackground(UI.redondo(ok ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 12, this));
+            v.setPadding(UI.dp(this, 16), UI.dp(this, 12), UI.dp(this, 16), UI.dp(this, 14));
+            TextView r = UI.texto(this, ok ? "Bien" : "Mal · era «" + q.sol + "»", 15.5f, ok ? UI.VERDE : UI.ROJO);
+            r.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            v.addView(r);
+            TextView x = UI.texto(this, q.x, 15.5f, UI.TINTA);
+            v.addView(x);
+            UI.margen(x, this, 0, 4, 0, 0);
+            contenido.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(v, this, 0, 22, 0, 0);
+            TextView sig = boton(pos + 1 < frases.size() ? "Siguiente" : "Ver resultado", true, UI.VERDE);
+            sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { pos++; escrito = null; frase(); arriba(); } });
+            ponPie(sig);
+        } else {
+            TextView m = boton("Mostrar", false, 0);
+            m.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { muestra(); } });
+            ponPie(m);
+            campo.requestFocus();
+            campo.postDelayed(new Runnable() { @Override public void run() {
+                InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (im != null && campo != null) im.showSoftInput(campo, InputMethodManager.SHOW_IMPLICIT);
+            } }, 120);
+        }
+    }
+
+    /**
+     * Frases sin hueco («Elige la frase correcta», traducir una frase entera, unir dos frases): escribir la frase
+     * entera tal cual es casi imposible, así que se elige entre sus opciones y se corrige igual.
+     */
+    void eligeFrase(final Temario.Frase q, boolean hecho, boolean ok) {
+        TextView f = UI.texto(this, q.f, 20, UI.TINTA);
+        f.setGravity(Gravity.CENTER);
+        contenido.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(f, this, 0, 18, 0, 10);
+        java.util.List<String> ops = new ArrayList<>(java.util.Arrays.asList(q.o));
+        Collections.shuffle(ops, new java.util.Random(q.clave.hashCode()));
+        int g = UI.dp(this, 2);
+        for (final String o : ops) {
+            TextView t = UI.texto(this, o, 16.5f, UI.TINTA);
+            t.setPadding(UI.dp(this, 16), UI.dp(this, 13), UI.dp(this, 16), UI.dp(this, 13));
+            boolean es = o.equals(q.sol), elegida = hecho && o.equals(escrito);
+            if (hecho && es) { t.setBackground(borde(UI.VERDE_SUAVE, UI.VERDE, g)); t.setTextColor(UI.VERDE); }
+            else if (elegida) { t.setBackground(borde(UI.ROJO_SUAVE, UI.ROJO, g)); t.setTextColor(UI.ROJO); }
+            else { t.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this)); if (hecho) t.setTextColor(UI.GRIS); }
+            if (!hecho) {
+                UI.pulsable(t);
+                t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    escrito = o;
+                    boolean bienF = o.equals(q.sol);
+                    if (bienF) bien++; else fallosTanda.add(q);
+                    Temario.fallo(col.aj, q.clave, !bienF);
+                    frase();
+                } });
+            }
+            contenido.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(t, this, 0, 8, 0, 0);
+        }
+        if (!hecho) {
+            TextView ay = UI.texto(this, "Toca la respuesta", 14, UI.GRIS);
+            ay.setGravity(Gravity.CENTER);
+            pie.removeAllViews();
+            pie.addView(ay, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return;
+        }
+        ok = escrito.equals(q.sol);
+        LinearLayout v = UI.columna(this);
+        v.setBackground(UI.redondo(ok ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 12, this));
+        v.setPadding(UI.dp(this, 16), UI.dp(this, 12), UI.dp(this, 16), UI.dp(this, 14));
+        TextView r = UI.texto(this, ok ? "Bien" : "Mal · era «" + q.sol + "»", 15.5f, ok ? UI.VERDE : UI.ROJO);
+        r.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        v.addView(r);
+        TextView x = UI.texto(this, q.x, 15.5f, UI.TINTA);
+        v.addView(x);
+        UI.margen(x, this, 0, 4, 0, 0);
+        contenido.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(v, this, 0, 18, 0, 0);
+        TextView sig = boton(pos + 1 < frases.size() ? "Siguiente" : "Ver resultado", true, UI.VERDE);
+        sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View w) { pos++; escrito = null; frase(); arriba(); } });
+        ponPie(sig);
+    }
+
+    void muestra() {
+        if (campo == null || escrito != null) return;
+        Temario.Frase q = frases.get(pos);
+        escrito = campo.getText().toString().trim();
+        boolean ok = Temario.norma(escrito).equals(Temario.norma(q.sol));
+        if (ok) bien++; else fallosTanda.add(q);
+        Temario.fallo(col.aj, q.clave, !ok);
+        campo = null;
+        frase();
+    }
+
+    /** Raya debajo del hueco. */
+    android.graphics.drawable.Drawable subrayado(final int color) {
+        final int g = UI.dp(this, 2);
+        return new android.graphics.drawable.Drawable() {
+            final android.graphics.Paint p = new android.graphics.Paint();
+            @Override public void draw(android.graphics.Canvas cv) {
+                p.setColor(color);
+                android.graphics.Rect b = getBounds();
+                cv.drawRect(b.left, b.bottom - g, b.right, b.bottom, p);
+            }
+            @Override public void setAlpha(int a) { }
+            @Override public void setColorFilter(android.graphics.ColorFilter cf) { }
+            @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+        };
+    }
+
+    void palabras(Flujo fl, String x) {
+        for (String w : x.split("(?<=\\s)")) {
+            if (w.isEmpty()) continue;
+            boolean salto = w.endsWith("\n");
+            String p = salto ? w.substring(0, w.length() - 1) : w;
+            if (!p.isEmpty()) fl.addView(UI.texto(this, p, 22, UI.TINTA));
+            if (salto) fl.addView(new Flujo.Salto(this));
+        }
+    }
+
+    void resultado() {
+        int tot = frases.size(), pct = Math.round(100f * bien / tot);
+        String sub = "Repaso de los fallos (no cambia tu nota)";
+        if (!repite && claveNota != null) {
+            int antes = col.aj.entero(claveNota, -1);
+            if (pct > antes) col.aj.pon(claveNota, pct);
+            sub = antes < 0 ? "Primera vez: " + pct + " %" : pct > antes ? pct + " %: mejoras tu nota (antes " + antes + " %)" : pct + " % · tu mejor nota: " + antes + " %";
+        } else if (!repite) sub = pct + " %";
+        titulo.setText("Resultado");
+        derecha.setText("");
+        progreso(1, UI.VERDE);
+        TextView t = UI.texto(this, bien + " de " + tot + " bien", 22, pct >= 60 ? UI.VERDE : UI.ROJO);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        contenido.addView(t);
+        UI.margen(t, this, 0, 12, 0, 0);
+        contenido.addView(UI.texto(this, sub, 14, UI.GRIS));
+        if (!fallosTanda.isEmpty()) {
+            contenido.addView(rotulo("Fallos", UI.ROJO));
+            for (Temario.Frase q : fallosTanda) {
+                LinearLayout f = UI.columna(this);
+                f.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 8));
+                TextView fr = UI.texto(this, "", 15, UI.TINTA);
+                SpannableStringBuilder s = new SpannableStringBuilder();
+                int i = q.f.indexOf("___");
+                if (i >= 0) {
+                    s.append(q.f.substring(0, i));
+                    int a = s.length();
+                    s.append(q.sol);
+                    s.setSpan(new android.text.style.ForegroundColorSpan(UI.VERDE), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    s.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    s.append(q.f.substring(i + 3));
+                } else s.append(q.f).append(" → ").append(q.sol);
+                fr.setText(s);
+                f.addView(fr);
+                f.addView(UI.texto(this, q.x, 12.5f, UI.GRIS));
+                contenido.addView(f);
+                contenido.addView(UI.linea(this));
+            }
+        }
+        TextView vol = boton("Volver", false, 0);
+        vol.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { finish(); } });
+        if (fallosTanda.isEmpty()) { ponPie(vol); return; }
+        TextView rep = boton("Repetir los " + fallosTanda.size() + " fallos", true, UI.VERDE);
+        rep.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            frases = new ArrayList<>(fallosTanda);
+            fallosTanda = new ArrayList<>();
+            pos = 0; bien = 0; escrito = null; repite = true;
+            frase();
+            arriba();
+        } });
+        ponPie(vol, rep);
+    }
+
+    TextView rotulo(String t, int color) {
+        TextView tv = UI.texto(this, t.toUpperCase(new Locale("es", "ES")), 11.5f, color);
+        tv.setLetterSpacing(0.08f);
+        tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        UI.margen(tv, this, 0, 24, 0, 4);
+        return tv;
+    }
+
+    /** Fila que reparte palabras y el hueco como un párrafo: salta de línea cuando no cabe. */
+    static class Flujo extends ViewGroup {
+        static class Salto extends View { Salto(Context c) { super(c); } }
+        Flujo(Context c) { super(c); }
+
+        @Override protected void onMeasure(int wm, int hm) {
+            int ancho = MeasureSpec.getSize(wm), x = 0, y = 0, alto = 0;
+            for (int i = 0; i < getChildCount(); i++) {
+                View v = getChildAt(i);
+                if (v instanceof Salto) { x = 0; y += alto; alto = 0; v.measure(0, 0); continue; }
+                v.measure(MeasureSpec.makeMeasureSpec(ancho, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                if (x > 0 && x + v.getMeasuredWidth() > ancho) { x = 0; y += alto; alto = 0; }
+                x += v.getMeasuredWidth();
+                alto = Math.max(alto, v.getMeasuredHeight());
+            }
+            setMeasuredDimension(ancho, y + alto);
+        }
+
+        @Override protected void onLayout(boolean cambio, int l, int t, int r, int b) {
+            int ancho = r - l, x = 0, y = 0, alto = 0, ini = 0;
+            // Por líneas, alineando todo abajo (que el hueco y las palabras compartan línea base aproximada).
+            List<View> linea = new ArrayList<>();
+            for (int i = 0; i <= getChildCount(); i++) {
+                View v = i < getChildCount() ? getChildAt(i) : null;
+                boolean salto = v == null || v instanceof Salto || (x > 0 && x + v.getMeasuredWidth() > ancho);
+                if (salto && !linea.isEmpty()) {
+                    int xx = 0;
+                    for (View w : linea) {
+                        int top = y + alto - w.getMeasuredHeight();
+                        w.layout(xx, top, xx + w.getMeasuredWidth(), top + w.getMeasuredHeight());
+                        xx += w.getMeasuredWidth();
+                    }
+                    y += alto; alto = 0; x = 0;
+                    linea.clear();
+                }
+                if (v == null || v instanceof Salto) continue;
+                linea.add(v);
+                x += v.getMeasuredWidth();
+                alto = Math.max(alto, v.getMeasuredHeight());
+            }
+        }
+    }
+
+    // ================================================================== preguntas tipo examen
+
+    List<Temario.Pregunta> qs;
+    int[] resp;
+    boolean[] rev;
+    int pq;
+    boolean prueba, practica, entregado;
+    int examenN;
+    long fin;
+    String titEx;
+    final Handler reloj = new Handler();
+    final Runnable tic = new Runnable() { @Override public void run() {
+        if (entregado || practica) return;
+        long r = Math.max(0, fin - System.currentTimeMillis());
+        derecha.setText(r / 60000 + ":" + String.format(Locale.ROOT, "%02d", (r % 60000) / 1000));
+        if (r == 0) { corrige(); return; }
+        reloj.postDelayed(this, 1000);
+    } };
+
+    void empiezaTest() {
+        int sec = getIntent().getIntExtra("sec", -1), max = getIntent().getIntExtra("max", 100);
+        List<Temario.Pregunta> l = Temario.preguntasTema(this, sec);
+        Collections.shuffle(l);
+        qs = new ArrayList<>(l.subList(0, Math.min(max, l.size())));
+        if (qs.isEmpty()) { finish(); return; }
+        practica = true;
+        prueba = true;
+        titEx = sec < 0 ? "Databricks · al azar" : "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec];
+        resp = new int[qs.size()];
+        java.util.Arrays.fill(resp, -1);
+        rev = new boolean[qs.size()];
+        pregunta();
+    }
+
+    void empiezaExamen() {
+        examenN = getIntent().getIntExtra("n", 0);
+        qs = Temario.preguntas(this, examenN);
+        if (qs.isEmpty()) { finish(); return; }
+        prueba = col.aj.si("dbPrueba", false);
+        titEx = "Simulacro " + (examenN + 1);
+        resp = new int[qs.size()];
+        java.util.Arrays.fill(resp, -1);
+        rev = new boolean[qs.size()];
+        fin = System.currentTimeMillis() + 90 * 60000L;
+        reloj.post(tic);
+        pregunta();
+    }
+
+    @Override protected void onDestroy() {
+        reloj.removeCallbacks(tic);
+        super.onDestroy();
+    }
+
+    @Override public void onBackPressed() {
+        if ("examen".equals(modo) && !entregado) {
+            Hoja.confirma(this, "¿Salir del simulacro?", "Se pierde lo que llevas contestado.", "Salir", true, new Runnable() {
+                @Override public void run() { finish(); }
+            });
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    void pregunta() {
+        contenido.removeAllViews();
+        final Temario.Pregunta q = qs.get(pq);
+        final int r = resp[pq];
+        final boolean ver = prueba && r >= 0;
+        titulo.setText(titEx + " · " + (pq + 1) + " de " + qs.size());
+        int contestadas = 0;
+        for (int x : resp) if (x >= 0) contestadas++;
+        progreso(contestadas / (float) qs.size(), UI.AZUL);
+        if (!practica) {
+            // Modo prueba: al marcar dice si está bien y dónde se vio.
+            LinearLayout mp = UI.fila(this);
+            mp.setGravity(Gravity.CENTER_VERTICAL);
+            TextView t = UI.texto(this, "Modo prueba: te dice al momento si has acertado", 13.5f, UI.GRIS);
+            mp.addView(t, UI.lpPeso(1));
+            android.widget.Switch sw = new android.widget.Switch(this);
+            sw.setChecked(prueba);
+            sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+                @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean on) { prueba = on; col.aj.pon("dbPrueba", on); pregunta(); }
+            });
+            mp.addView(sw);
+            contenido.addView(mp, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        TextView f = UI.texto(this, q.f, 17, UI.TINTA);
+        contenido.addView(f);
+        UI.margen(f, this, 0, 14, 0, 10);
+        for (int k = 0; k < q.o.length; k++) {
+            final int op = k;
+            String et = (ver && k == q.c ? "✓ " : ver && k == r ? "✗ " : "") + (char) ('A' + k) + ") " + q.o[k];
+            TextView o = UI.texto(this, et, 16, UI.TINTA);
+            o.setPadding(UI.dp(this, 16), UI.dp(this, 13), UI.dp(this, 16), UI.dp(this, 13));
+            int g = UI.dp(this, 2);
+            if (ver && k == q.c) { o.setBackground(borde(UI.VERDE_SUAVE, UI.VERDE, g)); o.setTextColor(UI.VERDE); }
+            else if (ver && k == r) { o.setBackground(borde(UI.ROJO_SUAVE, UI.ROJO, g)); o.setTextColor(UI.ROJO); }
+            else if (ver) { o.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this)); o.setTextColor(UI.GRIS); }
+            else if (r == k) o.setBackground(borde(UI.AZUL_SUAVE, UI.AZUL, g));
+            else o.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
+            if (!ver) {
+                UI.pulsable(o);
+                o.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { resp[pq] = op; pregunta(); } });
+            }
+            contenido.addView(o, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(o, this, 0, 8, 0, 0);
+        }
+        if (ver) {
+            LinearLayout v = UI.columna(this);
+            boolean ok = r == q.c;
+            v.setBackground(UI.redondo(ok ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 12, this));
+            v.setPadding(UI.dp(this, 16), UI.dp(this, 12), UI.dp(this, 16), UI.dp(this, 14));
+            TextView c = UI.texto(this, ok ? "Correcta" : "Incorrecta · era la " + (char) ('A' + q.c), 15.5f, ok ? UI.VERDE : UI.ROJO);
+            c.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            v.addView(c);
+            TextView x = UI.texto(this, q.x, 15, UI.TINTA);
+            v.addView(x);
+            UI.margen(x, this, 0, 4, 0, 0);
+            View d = seVio(q);
+            v.addView(d);
+            UI.margen(d, this, 0, 8, 0, 0);
+            contenido.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(v, this, 0, 16, 0, 0);
+        }
+        contenido.addView(rejilla());
+        TextView ant = boton("Anterior", false, 0), marca = boton(rev[pq] ? "Desmarcar" : "Marcar", false, 0),
+                sig = boton(pq + 1 < qs.size() ? "Siguiente" : "Entregar", true, UI.AZUL);
+        for (TextView b : new TextView[]{ant, marca, sig}) { b.setTextSize(14.5f * UI.ESCALA); b.setPadding(UI.dp(this, 4), UI.dp(this, 14), UI.dp(this, 4), UI.dp(this, 14)); }
+        ant.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (pq > 0) { pq--; pregunta(); arriba(); } } });
+        marca.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { rev[pq] = !rev[pq]; pregunta(); } });
+        sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            if (pq + 1 < qs.size()) { pq++; pregunta(); arriba(); return; }
+            int sin = 0;
+            for (int x : resp) if (x < 0) sin++;
+            if (sin == 0) { corrige(); return; }
+            Hoja.confirma(TemarioActivity.this, "¿Entregar?", sin + (sin == 1 ? " pregunta sin contestar." : " preguntas sin contestar."), "Entregar", false,
+                    new Runnable() { @Override public void run() { corrige(); } });
+        } });
+        ponPie(ant, marca, sig);
+    }
+
+    android.graphics.drawable.GradientDrawable borde(int fondo, int color, int grosor) {
+        android.graphics.drawable.GradientDrawable g = UI.redondo(fondo, 10, this);
+        g.setStroke(grosor, color);
+        return g;
+    }
+
+    /**
+     * Las casillas 1…45 a todo el ancho, 9 por fila y todas del mismo tamaño: gris sin contestar, azul contestada,
+     * naranja marcada; con el modo prueba, verde o roja. La pregunta en la que estás lleva un borde.
+     */
+    View rejilla() {
+        LinearLayout r = UI.columna(this);
+        LinearLayout f = null;
+        int hueco = UI.dp(this, 6);
+        for (int k = 0; k < qs.size(); k++) {
+            if (k % 9 == 0) {
+                f = UI.fila(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 40));
+                if (k > 0) lp.topMargin = hueco;
+                r.addView(f, lp);
+            }
+            final int i = k;
+            int rr = resp[k];
+            int color = UI.GRIS;
+            boolean hecha = false;
+            if (prueba && rr >= 0) { color = rr == qs.get(k).c ? UI.VERDE : UI.ROJO; hecha = true; }
+            else if (rr >= 0) { color = UI.AZUL; hecha = true; }
+            if (rev[k]) { color = UI.NARANJA; hecha = true; }
+            TextView c = UI.texto(this, String.valueOf(k + 1), 14, hecha ? color : UI.GRIS);
+            c.setTypeface(Typeface.create("sans-serif-medium", hecha || k == pq ? Typeface.BOLD : Typeface.NORMAL));
+            if (k == pq && !hecha) c.setTextColor(UI.TINTA);
+            c.setGravity(Gravity.CENTER);
+            c.setIncludeFontPadding(false);
+            android.graphics.drawable.GradientDrawable g = UI.redondo(hecha ? Temario.mezcla(UI.BLANCO, color, UI.oscuro ? 0.22f : 0.14f) : UI.PIEDRA, 8, this);
+            if (k == pq) g.setStroke(UI.dp(this, 2), hecha ? color : UI.TINTA);
+            c.setBackground(g);
+            UI.pulsable(c);
+            c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { pq = i; pregunta(); } });
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (k % 9 > 0) lc.leftMargin = hueco;
+            f.addView(c, lc);
+        }
+        // La última fila, con huecos vacíos para que sus casillas midan lo mismo que las demás.
+        int resto = qs.size() % 9;
+        if (resto > 0) for (int k = resto; k < 9; k++) {
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            lc.leftMargin = hueco;
+            f.addView(new View(this), lc);
+        }
+        LinearLayout.LayoutParams lr = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lr.topMargin = UI.dp(this, 18);
+        r.setLayoutParams(lr);
+        return r;
+    }
+
+    /** «Se vio el lun 10 nov · Joins ›» (abre el día) o que aún no está en el temario. */
+    View seVio(final Temario.Pregunta q) {
+        final Temario.Dia d = Temario.dondeSeVio(this, q);
+        if (d == null) return UI.texto(this, "Aún no está en tu temario (sección «" + Temario.SECCIONES[Temario.seccion(this, q.d)] + "» del examen).", 14, UI.GRIS);
+        TextView t = UI.texto(this, "", 14, UI.TINTA);
+        SpannableStringBuilder s = new SpannableStringBuilder("Se vio el ");
+        int a = s.length();
+        s.append(Temario.rango(d).toLowerCase(new Locale("es", "ES"))).append(" · ").append(d.t).append(" ›");
+        s.setSpan(new android.text.style.ForegroundColorSpan(Temario.color(d)), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        s.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        t.setText(s);
+        UI.pulsable(t);
+        t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abreDia(TemarioActivity.this, d, null); } });
+        return t;
+    }
+
+    void corrige() {
+        entregado = true;
+        reloj.removeCallbacks(tic);
+        contenido.removeAllViews();
+        int tot = qs.size(), bienEx = 0;
+        int[][] porS = new int[7][2];
+        for (int k = 0; k < tot; k++) {
+            int s = Temario.seccion(this, qs.get(k).d);
+            porS[s][1]++;
+            if (resp[k] == qs.get(k).c) { bienEx++; porS[s][0]++; }
+        }
+        int pct = Math.round(100f * bienEx / tot);
+        if (!practica) {
+            String clave = "dbExNota_" + Temario.examenes(this).optJSONObject(examenN).optString("id");
+            if (pct > col.aj.entero(clave, -1)) col.aj.pon(clave, pct);
+        }
+        // Historial para Progreso › Exámenes › Databricks (desde la 4.24): segundos|id|nota|prueba|bien/total por sección.
+        StringBuilder sec = new StringBuilder();
+        for (int i = 0; i < 7; i++) sec.append(i > 0 ? "," : "").append(porS[i][0]).append('/').append(porS[i][1]);
+        String hid = Temario.examenes(this).optJSONObject(examenN).optString("id");
+        String hh = (System.currentTimeMillis() / 1000) + "|" + hid + "|" + pct + "|" + (practica ? 1 : 0) + "|" + sec + "\n" + col.aj.texto("dbHist", "");
+        String[] hl = hh.split("\n");
+        if (hl.length > 300) { StringBuilder sb = new StringBuilder(); for (int i = 0; i < 300; i++) sb.append(hl[i]).append('\n'); hh = sb.toString(); }
+        col.aj.pon("dbHist", hh);
+        titulo.setText(titEx + " · resultado");
+        derecha.setText("");
+        progreso(1, UI.AZUL);
+        TextView t = UI.texto(this, bienEx + " de " + tot + " · " + pct + " %", 22, pct >= Temario.APROBADO_DB ? UI.VERDE : UI.ROJO);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        contenido.addView(t);
+        UI.margen(t, this, 0, 8, 0, 0);
+        contenido.addView(UI.texto(this, pct >= Temario.APROBADO_DB ? "Aprobado (se aprueba con " + Temario.APROBADO_DB + " %)" : "Suspenso (se aprueba con " + Temario.APROBADO_DB + " %)", 14, UI.GRIS));
+        contenido.addView(rotulo("Por secciones del examen", UI.AZUL));
+        for (int i = 0; i < 7; i++) {
+            if (porS[i][1] == 0) continue;
+            final float fr = porS[i][0] / (float) porS[i][1];
+            LinearLayout f = UI.fila(this);
+            f.setGravity(Gravity.CENTER_VERTICAL);
+            TextView n = UI.texto(this, Temario.SECCIONES[i], 13.5f, UI.TINTA);
+            f.addView(n, new LinearLayout.LayoutParams(UI.dp(this, 150), ViewGroup.LayoutParams.WRAP_CONTENT));
+            final int cb = fr >= 0.7f ? UI.VERDE : UI.ROJO;
+            View b = new View(this) {
+                final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                @Override protected void onDraw(android.graphics.Canvas cv) {
+                    float w = getWidth(), h = getHeight();
+                    p.setColor(UI.LINEA);
+                    cv.drawRoundRect(0, 0, w, h, h / 2, h / 2, p);
+                    p.setColor(cb);
+                    if (fr > 0) cv.drawRoundRect(0, 0, Math.max(h, w * fr), h, h / 2, h / 2, p);
+                }
+            };
+            f.addView(b, new LinearLayout.LayoutParams(0, UI.dp(this, 8), 1));
+            TextView v = UI.texto(this, porS[i][0] + "/" + porS[i][1], 13.5f, UI.TINTA);
+            v.setGravity(Gravity.END);
+            f.addView(v, new LinearLayout.LayoutParams(UI.dp(this, 44), ViewGroup.LayoutParams.WRAP_CONTENT));
+            contenido.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(f, this, 0, 8, 0, 0);
+        }
+        boolean puesto = false;
+        for (int k = 0; k < tot; k++) {
+            Temario.Pregunta q = qs.get(k);
+            if (resp[k] == q.c) continue;
+            if (!puesto) { contenido.addView(rotulo("Fallos · dónde se vio", UI.AZUL)); puesto = true; }
+            LinearLayout f = UI.columna(this);
+            f.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 12));
+            f.addView(UI.texto(this, (k + 1) + ". " + q.f, 15, UI.TINTA));
+            TextView tu = UI.texto(this, "Tu respuesta: " + (resp[k] < 0 ? "sin contestar" : q.o[resp[k]]), 14, UI.ROJO);
+            f.addView(tu);
+            UI.margen(tu, this, 0, 6, 0, 0);
+            f.addView(UI.texto(this, "Correcta: " + q.o[q.c], 14, UI.VERDE));
+            TextView x = UI.texto(this, q.x, 14, UI.TINTA);
+            f.addView(x);
+            UI.margen(x, this, 0, 6, 0, 0);
+            View d = seVio(q);
+            f.addView(d);
+            UI.margen(d, this, 0, 6, 0, 0);
+            contenido.addView(f);
+            contenido.addView(UI.linea(this));
+        }
+        arriba();
+        TextView otra = boton("Hacer otro intento", true, UI.AZUL);
+        otra.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            startActivity(getIntent());
+            finish();
+        } });
+        ponPie(otra);
+    }
+
+    // ================================================================== hoja del día
+
+    /** La hoja del día, como la ficha de un logro de Foco. alCambiar se llama si se marca o desmarca como leído. */
+    public static void abreDia(final Activity a, final Temario.Dia d, final Runnable alCambiar) {
+        final Col col = Col.get(a);
+        final boolean leido = Temario.leidos(col.aj).contains(d.clave);
+        final int color = Temario.color(d);
+        final boolean hecho = Temario.hecho(col.aj, d, leido);
+        final Hoja hoja = new Hoja(a, null);
+        LinearLayout caja = hoja.cuerpo;
+        caja.setPadding(UI.dp(a, 2), 0, UI.dp(a, 2), UI.dp(a, 8));
+        LinearLayout cab = UI.fila(a);
+        cab.setGravity(Gravity.TOP);
+        LinearLayout izq = UI.columna(a);
+        TextView r = UI.texto(a, Temario.rango(d), 11, color);
+        r.setLetterSpacing(0.08f);
+        r.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        izq.addView(r);
+        TextView t = UI.texto(a, d.t, 20, UI.TINTA);
+        t.setTypeface(t.getTypeface(), Typeface.BOLD);
+        izq.addView(t);
+        UI.margen(t, a, 0, 4, 0, 0);
+        int[] pr = Temario.progreso(col.aj, d);
+        String estado = hecho ? "Hecho" : leido ? "Leído" : "Sin leer";
+        if (d.nej > 0) estado += " · " + pr[0] + " de " + d.nej + " ejercicios" + (pr[0] > 0 ? " · media " + pr[1] + " %" : "");
+        TextView es = UI.texto(a, estado, 13, color);
+        izq.addView(es);
+        UI.margen(es, a, 0, 3, 0, 0);
+        cab.addView(izq, UI.lpPeso(1f));
+        Temario.Marca mk = new Temario.Marca(a, color, Temario.avance(col.aj, d, leido), hecho, String.valueOf(d.dia));
+        LinearLayout.LayoutParams lpMk = new LinearLayout.LayoutParams(UI.dp(a, 58), UI.dp(a, 58));
+        lpMk.leftMargin = UI.dp(a, 12);
+        cab.addView(mk, lpMk);
+        caja.addView(cab);
+        mk.crece();
+        Object[] ec = Temario.enCorto(d);
+        if (ec != null) {
+            LinearLayout box = UI.columna(a);
+            box.setBackground(UI.redondo(Temario.suave(color), 14, a));
+            box.setPadding(UI.dp(a, 16), UI.dp(a, 14), UI.dp(a, 16), UI.dp(a, 14));
+            TextView e = UI.texto(a, "EN CORTO", 10.5f, color);
+            e.setLetterSpacing(0.1f);
+            e.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            box.addView(e);
+            TextView tx = UI.texto(a, "", 15.5f, UI.TINTA);
+            tx.setText(Temario.rico(a, (String) ec[0]));
+            tx.setLineSpacing(UI.dp(a, 4), 1.1f);
+            box.addView(tx);
+            UI.margen(tx, a, 0, 6, 0, 0);
+            caja.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(box, a, 0, 16, 0, 0);
+        }
+        Temario.pinta(a, caja, Temario.sinEnCorto(d, ec), color);
+        if (d.sol != null && d.sol.length() > 0) {
+            final LinearLayout sol = UI.columna(a);
+            sol.setVisibility(View.GONE);
+            final TextView ver = UI.boton(a, "Ver soluciones de la hoja", false);
+            caja.addView(ver);
+            UI.margen(ver, a, 0, 18, 0, 0);
+            ver.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            caja.addView(sol, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            Temario.pinta(a, sol, d.sol, color);
+            ver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                boolean abre = sol.getVisibility() != View.VISIBLE;
+                sol.setVisibility(abre ? View.VISIBLE : View.GONE);
+                ver.setText(abre ? "Ocultar soluciones" : "Ver soluciones de la hoja");
+            } });
+        }
+        // Ejercicios: las 100 frases del día (alemán) o las preguntas de examen que remiten a este día (Databricks).
+        if (d.tid.equals("de")) {
+            int n = Temario.frases(a, d).size();
+            if (n > 0) {
+                int mejor = col.aj.entero("gramNota_" + Temario.idEj(d, -1), -1);
+                TextView ej = UI.boton(a, "Ejercicios · " + n + " frases" + (mejor >= 0 ? " · mejor " + mejor + " %" : ""), true);
+
+                ej.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    hoja.cierra();
+                    a.startActivity(new Intent(a, TemarioActivity.class).putExtra("modo", "escribe").putExtra("dia", d.id).putExtra("max", 100));
+                } });
+                caja.addView(ej);
+                UI.margen(ej, a, 0, 22, 0, 0);
+                ej.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            } else {
+                TextView no = UI.texto(a, "Este día aún no tiene sus 100 frases de ejercicios.", 14, UI.GRIS);
+                caja.addView(no);
+                UI.margen(no, a, 0, 22, 0, 0);
+            }
+        }
+        if (d.rel.length > 0) {
+            Lecciones.carga(a);
+            boolean puesto = false;
+            for (final String rid : d.rel) {
+                final Lecciones.Tema lt = Lecciones.tema(rid);
+                if (lt == null) continue;
+                if (!puesto) {
+                    TextView h = UI.texto(a, "MISMO TEMA EN TEMAS", 11.5f, color);
+                    h.setLetterSpacing(0.08f);
+                    h.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                    caja.addView(h);
+                    UI.margen(h, a, 0, 26, 0, 4);
+                    puesto = true;
+                }
+                TextView v = UI.texto(a, lt.titulo + " · " + lt.nivel + "  ›", 15, color);
+                v.setPadding(0, UI.dp(a, 9), 0, UI.dp(a, 9));
+                UI.pulsable(v);
+                v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                    a.startActivity(new Intent(a, GramaticaActivity.class).putExtra("id", lt.id));
+                } });
+                caja.addView(v);
+            }
+        }
+        final TextView marcaL = UI.boton(a, leido ? "Leído ✓ · quitar marca" : "Marcar como leído", !leido);
+
+        caja.addView(marcaL);
+        UI.margen(marcaL, a, 0, 22, 0, 0);
+        marcaL.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        marcaL.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            Temario.marca(col.aj, d.clave, !leido);
+            hoja.cierra();
+            if (alCambiar != null) alCambiar.run();
+        } });
+        hoja.muestra();
+    }
+}

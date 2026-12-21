@@ -11,6 +11,7 @@ public class Ficha {
     public String tipo;       // Sustantivo, Verbo, Adjetivo… o null
     public String grupo;      // Sustantivos, Verbos, Adverbios, Frases… (GRUPOS, para el filtro)
     public String imagen;     // fichero de la carpeta de multimedia, o null
+    public String texto;      // lo que se busca: campos sin HTML, en minúsculas y sin tildes (Texto.buscable)
 
     static final Map<Long, Ficha> CACHE = new ConcurrentHashMap<>();
     static final java.util.regex.Pattern IMG = java.util.regex.Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)");
@@ -44,6 +45,11 @@ public class Ficha {
         }
         if (f.palabra == null || f.palabra.isEmpty()) f.palabra = Texto.plano(fs[0]);
         if (f.imagen == null) for (String x : fs) { java.util.regex.Matcher m = IMG.matcher(x); if (m.find()) { f.imagen = m.group(1); break; } }
+        // Texto de búsqueda: los campos ya sin HTML y, en las de inglés, también cómo se ven en la lista.
+        StringBuilder bs = new StringBuilder();
+        for (String x : fs) bs.append(Texto.plano(x)).append(' ');
+        bs.append(f.palabra).append(' ').append(f.espanol == null ? "" : f.espanol);
+        f.texto = Texto.buscable(bs.toString());
         String t = f.tipo == null ? "" : f.tipo;
         f.grupo = grupo(t);
         CACHE.put(nid, f);

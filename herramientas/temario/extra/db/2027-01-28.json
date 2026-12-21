@@ -1,0 +1,109 @@
+{
+ "f": "2027-01-28",
+ "g": "7.1",
+ "s": "Jueves",
+ "t": "Almacenamiento en UC: credenciales, locations y workspace bindings",
+ "sol": [],
+ "b": [
+  {
+   "t": "p",
+   "x": "El 6 de enero viste que una \u0001external location\u0001 es una ruta de la nube m\u00e1s su \u0001storage credential\u0001. Hoy, c\u00f3mo se montan y qui\u00e9n puede qu\u00e9. Piensa en un edificio: la \u0001storage credential\u0001 es la llave maestra (un rol IAM en AWS, una managed identity de Azure con su access connector, una cuenta de servicio en Google Cloud); la \u0001external location\u0001 es una puerta concreta (una ruta) que se abre con esa llave; y Unity Catalog es el conserje que decide a qui\u00e9n deja pasar. A nadie se le da la llave: se le da permiso sobre la puerta."
+  },
+  {
+   "t": "codigo",
+   "x": "-- La credencial la crea un admin (Catalog Explorer, CLI o API);\n-- hace falta CREATE STORAGE CREDENTIAL en el metastore\nSHOW STORAGE CREDENTIALS;\n\n-- External location = URL + credencial\nCREATE EXTERNAL LOCATION raw_loc\nURL 's3://acme-raw/landing'\nWITH (STORAGE CREDENTIAL cred_raw)\nCOMMENT 'Ficheros que llegan de los socios';\n\n-- Permisos sobre la ruta, a grupos\nGRANT READ FILES ON EXTERNAL LOCATION raw_loc TO `ingenieros`;\nGRANT CREATE EXTERNAL TABLE ON EXTERNAL LOCATION raw_loc TO `ingenieros`;"
+  },
+  {
+   "t": "p",
+   "x": "Los privilegios de una external location dicen qu\u00e9 se puede hacer \u0001en esa ruta y sus subcarpetas\u0001:"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Privilegio\u0001",
+     "\u0001Permite\u0001"
+    ],
+    [
+     "READ FILES",
+     "Leer y listar ficheros por ruta (LIST, read_files, spark.read)"
+    ],
+    [
+     "WRITE FILES",
+     "Escribir ficheros por ruta"
+    ],
+    [
+     "CREATE EXTERNAL TABLE",
+     "Crear tablas external dentro"
+    ],
+    [
+     "CREATE EXTERNAL VOLUME",
+     "Crear vol\u00famenes external dentro"
+    ],
+    [
+     "CREATE MANAGED STORAGE",
+     "Usarla como MANAGED LOCATION de un cat\u00e1logo o esquema"
+    ]
+   ]
+  },
+  {
+   "t": "codigo",
+   "x": "-- Con READ FILES en raw_loc:\nLIST 's3://acme-raw/landing/';\nSELECT * FROM read_files('s3://acme-raw/landing/socio_a/',\n                         format => 'csv');\n\n-- Con CREATE MANAGED STORAGE en la location fin_loc\n-- (y CREATE CATALOG en el metastore):\nCREATE CATALOG finanzas MANAGED LOCATION 's3://acme-fin/';"
+  },
+  {
+   "t": "p",
+   "x": "Al leer por ruta, Unity Catalog busca la external location que contiene esa ruta y mira tus permisos sobre ella. Sin READ FILES, la lectura falla aunque el cluster pudiera llegar al bucket."
+  },
+  {
+   "t": "p",
+   "x": "\u0001Workspace bindings\u0001. Un metastore suele dar servicio a varios workspaces de la misma regi\u00f3n (dev, prod, anal\u00edtica). Por defecto un cat\u00e1logo se ve desde todos ellos. Si se \u0001a\u00edsla\u0001 (modo \u0003ISOLATED\u0003) y se enlaza a workspaces concretos, solo se usa desde esos, y cada enlace puede ser \u0001lectura y escritura\u0001 o \u0001solo lectura\u0001. Se configura en Catalog Explorer, pesta\u00f1a Workspaces del cat\u00e1logo (o con la API o la CLI). Los privilegios dicen \u0002qui\u00e9n\u0002; el binding, \u0002desde d\u00f3nde\u0002. Ana tiene SELECT y MODIFY en \u0003prod.gold.ventas\u0003; el cat\u00e1logo \u0003prod\u0003 est\u00e1 enlazado a ws-prod (lectura y escritura) y a ws-dev (solo lectura):"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Ana trabaja desde\u0001",
+     "\u0001SELECT\u0001",
+     "\u0001INSERT\u0001"
+    ],
+    [
+     "ws-prod",
+     "S\u00ed",
+     "S\u00ed"
+    ],
+    [
+     "ws-dev",
+     "S\u00ed",
+     "No: enlace de solo lectura"
+    ],
+    [
+     "ws-analitica (sin enlace)",
+     "No: el cat\u00e1logo no est\u00e1 disponible",
+     "No"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "\u2022 El binding no da permisos: hacen falta el enlace \u0001y\u0001 el GRANT."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Storage credentials y external locations tambi\u00e9n se pueden limitar a ciertos workspaces. Y los permisos se dan sobre la external location, no sobre la storage credential: as\u00ed cada grupo solo llega a su ruta."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"los mismos usuarios trabajan en dev y en prod, y desde dev no deben poder escribir en el cat\u00e1logo prod\" \u2192 workspace binding (cat\u00e1logo aislado, enlace de solo lectura o ninguno para dev), no quitar y poner GRANT."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 storage credential = identidad de nube (la llave) \u00b7 external location = URL + credencial (la puerta) \u00b7 READ FILES / WRITE FILES / CREATE EXTERNAL TABLE / CREATE MANAGED STORAGE \u00b7 binding = desde qu\u00e9 workspace, lectura y escritura o solo lectura."
+    }
+   ]
+  }
+ ]
+}

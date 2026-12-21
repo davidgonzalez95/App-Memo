@@ -1,0 +1,287 @@
+? A team creates a volume with CREATE VOLUME main.raw.images, without a LOCATION. The schema main.raw has a managed storage location. Where are the files uploaded to the volume stored?
+= In the schema's managed storage location, chosen and managed by Unity Catalog
+- In the workspace's DBFS root, under /FileStore/volumes/
+- In a new bucket that Unity Catalog creates for each volume
+- On the driver's local disk of the cluster that uploaded them
+! Sin LOCATION el volumen es managed: UC guarda sus ficheros en el almacenamiento gestionado del esquema (o del catálogo o del metastore). No va a DBFS ni a un bucket nuevo.
+@ 2027-01-25
+
+? A partner already writes files with its own tools to s3://acme-landing/partner/, a path inside an external location. The team wants to govern that folder in Unity Catalog without moving the files. Which statement fits?
+= CREATE EXTERNAL VOLUME main.raw.partner LOCATION 's3://acme-landing/partner/'
+- CREATE VOLUME main.raw.partner, then copy the files into it
+- CREATE TABLE main.raw.partner LOCATION 's3://acme-landing/partner/'
+- CREATE EXTERNAL LOCATION main.raw.partner FOR VOLUME 's3://acme-landing/partner/'
+! Un volumen external gobierna una carpeta que ya existe sin moverla. Un volumen managed obligaría a copiar los ficheros; una tabla no sirve para ficheros sueltos de cualquier tipo.
+@ 2027-01-25
+
+? An engineer has CREATE VOLUME on the schema main.raw, but CREATE EXTERNAL VOLUME main.raw.feeds LOCATION 's3://corp-data/feeds/' fails with a permission error. The path is inside the external location corp_data. What is missing?
+= The CREATE EXTERNAL VOLUME privilege on the external location corp_data
+- The WRITE VOLUME privilege on the schema main.raw
+- The MODIFY privilege on the catalog main
+- The READ VOLUME privilege on the new volume
+! Para un volumen external hacen falta dos permisos: CREATE VOLUME en el esquema y CREATE EXTERNAL VOLUME en la external location donde cae la ruta. WRITE y READ VOLUME se dan sobre un volumen que ya existe.
+@ 2027-01-25
+
+? A group of engineers must be able to create new volumes in the schema ops.landing. Which statement grants this?
+= GRANT CREATE VOLUME ON SCHEMA ops.landing TO `engineers`
+- GRANT WRITE VOLUME ON SCHEMA ops.landing TO `engineers`
+- GRANT CREATE TABLE ON SCHEMA ops.landing TO `engineers`
+- GRANT MODIFY ON SCHEMA ops.landing TO `engineers`
+! CREATE VOLUME en el esquema deja crear volúmenes dentro. WRITE VOLUME es para escribir ficheros en un volumen, y CREATE TABLE solo sirve para tablas y vistas.
+@ 2027-01-25
+
+? A group can already read files in the volume main.raw.invoices. Now it must also upload new files and delete old ones. An admin proposes GRANT MODIFY ON VOLUME main.raw.invoices. What is the right privilege?
+= WRITE VOLUME, because MODIFY applies to tables, not to volumes
+- MODIFY is correct, because it covers inserts and deletes on any object
+- ALL PRIVILEGES on the schema, because volumes have no write privilege
+- CREATE VOLUME on the schema, because writing creates a new volume version
+! En volúmenes, escribir, cambiar y borrar ficheros es WRITE VOLUME. MODIFY es el privilegio de tablas para cambiar filas.
+@ 2027-01-25
+
+? An engineer wants to create a table whose LOCATION is /Volumes/main/raw/landing/orders_tbl/. What happens?
+= It is not allowed: a volume cannot be used as the location of a table
+- It works and creates an external table inside the volume
+- It works and turns the volume into a managed table
+- It works only if the volume is managed
+! Los volúmenes son para acceder a ficheros por ruta; no pueden ser la ubicación de una tabla. Para consultar esos ficheros se crea una tabla aparte o se leen con read_files.
+@ 2027-01-25
+
+? A team wants to stop storing cluster libraries (wheel and JAR files) and init scripts in workspace files and keep them governed by Unity Catalog permissions. Where should they store them?
+= In a Unity Catalog volume, for example /Volumes/main/tools/libs/
+- In a Unity Catalog managed table, one row per file
+- In the driver's /tmp folder, copied at each cluster start
+- In the Git folder of each user, outside Unity Catalog
+! Los volúmenes sirven para ficheros que no son tablas, como librerías e init scripts, con permisos de UC. Una tabla no guarda ficheros y /tmp se pierde al parar el cluster.
+@ 2027-01-25
+
+? A Python notebook runs os.listdir("/Volumes/sales/raw/drops/") with plain Python, without Spark. What happens?
+= It lists the files in the volume, because volume paths also work with standard Python file APIs
+- It fails, because volumes can only be read through spark.read
+- It fails, because the path must start with dbfs:/Volumes/
+- It lists only files uploaded from the UI, not those written by jobs
+! La ruta /Volumes/… vale en Spark, SQL, dbutils.fs, Python normal y %sh. No hace falta Spark para listar los ficheros de un volumen.
+@ 2027-01-25
+
+? In a SQL editor, an analyst wants to see the files in the folder 2027-01 of the volume finance.raw.statements, without reading their content. Which statement does this?
+= LIST '/Volumes/finance/raw/statements/2027-01/'
+- SHOW TABLES IN finance.raw
+- DESCRIBE VOLUME finance.raw.statements.2027-01
+- SELECT * FROM finance.raw.statements
+! LIST con la ruta /Volumes/… enseña los ficheros de esa carpeta. SHOW TABLES no ve ficheros, DESCRIBE VOLUME enseña datos del volumen (no de una carpeta) y un volumen no se consulta con SELECT como si fuera una tabla.
+@ 2027-01-25
+
+? An engineer is not sure whether the volume main.raw.partner is managed or external, and where its files live. Which command answers this?
+= DESCRIBE VOLUME main.raw.partner
+- SHOW GRANTS ON VOLUME main.raw.partner
+- DESCRIBE HISTORY main.raw.partner
+- LIST '/Volumes/main/raw/'
+! DESCRIBE VOLUME enseña el tipo (managed o external), la ruta y el owner. SHOW GRANTS solo da permisos y DESCRIBE HISTORY es para tablas Delta.
+@ 2027-01-25
+
+? An Auto Loader stream must keep its checkpoint in storage governed by Unity Catalog, separate from the landing files. Which checkpointLocation fits?
+= /Volumes/main/ops/checkpoints/orders_bronze
+- main.ops.checkpoints.orders_bronze, as a three-part table name
+- /tmp/checkpoints/orders_bronze on the driver
+- The same folder as the landing files, /Volumes/main/raw/orders/
+! El checkpoint es una carpeta de ficheros, y una ruta de volumen sirve. No es un nombre de tabla, /tmp del driver se pierde y mezclarlo con los ficheros de entrada es mala idea.
+@ 2027-01-25
+
+? A data science team needs to store 2 million product images and read them from notebooks with Unity Catalog permissions. Images have no tabular structure. Which object fits?
+= A volume in a schema, with READ VOLUME granted to the team
+- A managed Delta table with one BINARY column, as the only governed option
+- An external location granted directly to every scientist with READ FILES
+- A view over the cloud storage path
+! Para ficheros que no son tablas, Unity Catalog ofrece volúmenes con READ VOLUME. Dar READ FILES de la external location a cada persona salta el gobierno por objeto; una vista necesita una tabla debajo.
+@ 2027-01-25
+
+? Before dropping the column phone from main.silver.customers, an engineer wants to know which downstream tables and dashboards use it. What is the best place to check?
+= Column-level lineage for main.silver.customers in Catalog Explorer or system.access.column_lineage
+- SHOW GRANTS ON TABLE main.silver.customers
+- DESCRIBE HISTORY main.silver.customers
+- The Spark UI of the last job that wrote the table
+! El linaje de columnas dice qué tablas y dashboards usan esa columna después. SHOW GRANTS dice quién puede leer y DESCRIBE HISTORY qué escrituras tuvo la tabla, no quién la usa.
+@ 2027-01-26
+
+? A team wants to query, with SQL, which source tables feed the table main.gold.revenue according to Unity Catalog lineage. Which system table should they use?
+= system.access.table_lineage, filtering target_table_full_name = 'main.gold.revenue'
+- system.access.audit, filtering action_name = 'lineage'
+- system.lakeflow.job_run_timeline, filtering by the job that writes the table
+- information_schema.tables, filtering table_name = 'revenue'
+! system.access.table_lineage guarda qué tabla sale de cuál. Se filtra por la tabla de destino para ver sus fuentes. La de auditoría registra acciones, no relaciones entre tablas.
+@ 2027-01-26
+
+? A data engineer must configure lineage tracking for the new tables in the catalog finance. What needs to be done?
+= Nothing per table: Unity Catalog captures lineage automatically for queries run on Unity Catalog compute
+- Run ALTER TABLE … SET TBLPROPERTIES ('lineage' = 'true') on each table
+- Install a lineage library on every cluster that writes to finance
+- Enable Change Data Feed on every table in finance
+! Unity Catalog captura el linaje solo al ejecutar consultas en cómputo con UC. No hay propiedad de tabla ni librería que activar, y Change Data Feed es otra cosa (cambios de filas).
+@ 2027-01-26
+
+? In the lineage graph of main.gold.kpis, an analyst sees that one upstream table appears without its details. The analyst has no privileges on that table. Why?
+= Lineage respects permissions: users only see details of objects they are allowed to see
+- Lineage is only recorded for tables the analyst created
+- The upstream table must be external, because managed tables have no lineage
+- The lineage was older than 7 days and was deleted
+! El linaje respeta los permisos de UC: un objeto sin acceso aparece sin sus detalles. No depende de quién creó la tabla ni de si es managed o external.
+@ 2027-01-26
+
+? A compliance team asks: "Which job or notebook writes the table main.silver.payments?" Which feature answers this directly?
+= Unity Catalog lineage, which records the notebooks, jobs and pipelines that read or write each table
+- SHOW GRANTS ON TABLE main.silver.payments, which lists the writers
+- The table's column masks, which record who changed each value
+- The cluster event log of any cluster in the workspace
+! El linaje de UC no solo une tablas: también enseña qué notebooks, jobs, pipelines y dashboards las leen o escriben. SHOW GRANTS dice quién puede escribir, no quién escribe.
+@ 2027-01-26
+
+? A security team needs a list of every privilege change made in Unity Catalog during January. Which query is the right starting point?
+= SELECT … FROM system.access.audit WHERE service_name = 'unityCatalog' AND action_name = 'updatePermissions'
+- SHOW GRANTS ON METASTORE, run at the end of January
+- DESCRIBE HISTORY system.access.audit
+- SELECT … FROM system.access.table_lineage WHERE entity_type = 'GRANT'
+! Los cambios de permisos quedan como eventos en system.access.audit (servicio unityCatalog, acción updatePermissions). SHOW GRANTS solo da la foto de ahora, no los cambios.
+@ 2027-01-26
+
+? An engineer gets an error when querying system.access.audit for the first time. The audit schema is enabled for the account. What is the most likely cause?
+= The engineer has not been granted access to the system catalog (USE CATALOG, USE SCHEMA and SELECT)
+- Audit system tables can only be read through the REST API
+- system.access.audit can only be queried from all-purpose clusters with ML runtimes
+- Audit data is only stored as JSON files in the workspace's DBFS root
+! Las system tables están en el catálogo system y se protegen como cualquier tabla: alguien con permiso debe dar USE CATALOG, USE SCHEMA y SELECT.
+@ 2027-01-26
+
+? A manager asks for two things about main.gold.prices: who changed its rows last week, and who read it last week. Which pair of tools answers both?
+= DESCRIBE HISTORY for the writes, and system.access.audit for the reads
+- DESCRIBE HISTORY for both, because it records every query on the table
+- SHOW GRANTS for the writes, and table lineage for the reads
+- system.access.table_lineage for both, filtering by the user
+! DESCRIBE HISTORY solo registra escrituras (cada versión, con usuario y operación). Las lecturas no salen ahí: están en la auditoría, system.access.audit.
+@ 2027-01-26
+
+? A new team member wants to explore the catalog sales from the UI: see a table's columns, owner, a sample of rows, its version history and who has access, without writing SQL. Which tool should they use?
+= Catalog Explorer, using the table's tabs (Overview, Sample Data, History, Permissions)
+- The Jobs UI, opening the last run that wrote the table
+- The Spark UI of an all-purpose cluster
+- The SQL editor's query history
+! Catalog Explorer reúne en pestañas columnas, muestra, historial, permisos y linaje de cada objeto de UC. La UI de Jobs y la Spark UI son de ejecuciones, no de objetos.
+@ 2027-01-26
+
+? A personal data column email in a gold table must be traced back to the source table it came from. Lineage data is available. Which approach fits?
+= Follow column-level lineage upstream from the gold column to its source columns
+- Run DESCRIBE TABLE EXTENDED on the gold table and read its Location
+- Check SHOW GRANTS on every bronze table
+- Search system.access.audit for the word email
+! El linaje de columnas se puede seguir hacia atrás para ver de qué columnas sale cada una. La ruta de la tabla o los permisos no dicen de dónde salen los datos.
+@ 2027-01-26
+
+? A provider wants to share the table retail.gold.daily_sales with a partner that also uses Databricks with Unity Catalog, without creating tokens. What does the provider need from the partner?
+= The partner's sharing identifier, used in CREATE RECIPIENT … USING ID
+- The partner's workspace URL and an admin password
+- A personal access token from one of the partner's users
+- The partner's cloud storage credentials
+! En Databricks-to-Databricks el destinatario se identifica con su sharing identifier (el de su metastore) y no hay token. Con tokens se hace el open sharing.
+@ 2027-01-27
+
+? A partner that does not use Databricks wants to read a shared table from pandas. Which Delta Sharing mode fits?
+= Open sharing: the recipient downloads a credential file from an activation link and reads with a Delta Sharing connector
+- Databricks-to-Databricks sharing, using the partner's sharing identifier
+- Lakehouse Federation, creating a foreign catalog in the partner's database
+- A nightly CSV export to the partner's bucket with COPY INTO
+! Para destinatarios sin Databricks está el open sharing: un fichero de credenciales (token) y un conector como el de pandas. Federation sirve para leer bases de datos externas, no para dar datos.
+@ 2027-01-27
+
+? A recipient in another Databricks account sees the share orders_share from provider acme. How does the recipient make the shared tables queryable with three-part names and grant them to its own analysts?
+= CREATE CATALOG acme_orders USING SHARE acme.orders_share, then GRANT on that catalog
+- CREATE TABLE … LOCATION pointing to the provider's bucket
+- CREATE FOREIGN CATALOG acme_orders USING CONNECTION acme
+- COPY INTO a local table each day from the share
+! En Databricks-to-Databricks el destinatario crea un catálogo a partir del share y lo gobierna con sus GRANT. FOREIGN CATALOG es de Lakehouse Federation.
+@ 2027-01-27
+
+? A recipient wants to use time travel and streaming reads on a shared Delta table. What must the provider do when adding the table to the share?
+= Add it WITH HISTORY: ALTER SHARE … ADD TABLE … WITH HISTORY
+- Enable Change Data Feed on the recipient's catalog
+- Grant MODIFY on the share to the recipient
+- Share a deep clone of the table instead of the table
+! WITH HISTORY comparte el historial de la tabla, y así el destinatario puede hacer time travel y leer en streaming. MODIFY no existe para destinatarios: lo compartido es solo lectura.
+@ 2027-01-27
+
+? A provider in AWS us-east-1 shares large tables through Delta Sharing with a recipient in another cloud region. Cloud costs rise. What explains this?
+= Data read across regions or clouds generates egress costs on the provider's cloud account
+- Delta Sharing copies the full table to the recipient every night
+- Recipients are billed for DBUs on the provider's SQL warehouses
+- Shared tables are converted to CSV before each read
+! Delta Sharing no copia los datos: el destinatario lee los ficheros del proveedor. Si está en otra región o nube, esa salida de datos (egress) la cobra la nube al proveedor.
+@ 2027-01-27
+
+? A provider updates rows in retail.gold.daily_sales, which is in an active share. When does a Databricks recipient see the change?
+= On its next query, because the recipient reads the provider's live data without a copy
+- After the provider runs REFRESH SHARE
+- Only after the recipient drops and recreates its catalog
+- The next day, after the nightly sync of the share
+! Con Delta Sharing no hay copia ni sincronización: el destinatario lee los datos vivos del proveedor, así que ve el cambio en su siguiente consulta.
+@ 2027-01-27
+
+? A team wants analysts to query a MySQL database from Databricks SQL, without copying data, with access controlled by Unity Catalog. Which two objects are created, in order?
+= A connection to MySQL, then a foreign catalog that uses that connection
+- An external location, then an external table for each MySQL table
+- A share, then a recipient for the MySQL server
+- A storage credential, then a managed volume with the database files
+! Lakehouse Federation usa una connection (cómo llegar y con qué credenciales) y un foreign catalog que refleja la base de datos. Share y recipient son de Delta Sharing; external locations son para almacenamiento de la nube.
+@ 2027-01-27
+
+? A foreign catalog pg_shop was created with Lakehouse Federation. Analysts in the group bi cannot see it. How is access given?
+= With normal Unity Catalog grants, e.g. GRANT USE CATALOG ON CATALOG pg_shop TO `bi` plus USE SCHEMA and SELECT
+- By creating database users in PostgreSQL for every analyst
+- By sharing pg_shop through Delta Sharing with the group bi
+- It is not possible: foreign catalogs are only visible to their owner
+! Un foreign catalog se gobierna como cualquier catálogo de UC: USE CATALOG, USE SCHEMA y SELECT. Los analistas no necesitan usuarios propios en PostgreSQL; la connection lleva las credenciales.
+@ 2027-01-27
+
+? A pipeline joins a 2 TB table from an external SQL Server database every hour with heavy transformations. It currently uses Lakehouse Federation and is slow and loads the source. What is the better approach?
+= Ingest the data into Delta tables (Lakeflow Connect or JDBC) and run the pipeline on the copy
+- Keep Federation and add more workers to the SQL warehouse
+- Share the SQL Server database through Delta Sharing
+- Create a second foreign catalog on the same connection
+! Federation va bien para consultas de vez en cuando sin copiar. Para uso pesado y repetido conviene copiar los datos a Delta. Delta Sharing es para dar datos de Databricks, no para leer SQL Server.
+@ 2027-01-27
+
+? A connection for Lakehouse Federation must not show the database password in the notebook or in the SQL text. Which option fits in CREATE CONNECTION?
+= password secret('db_scope', 'pg_password'), reading it from a secret scope
+- password '********', masked automatically by the SQL editor
+- The password stored in a column of a managed table
+- The password written in the foreign catalog's comment
+! En CREATE CONNECTION la credencial se puede leer de un secret con secret('scope', 'clave'), sin escribirla en el texto. Los asteriscos no ocultan nada y una tabla o un comentario la dejarían a la vista.
+@ 2027-01-27
+
+? A company must give a supplier read access to two gold tables and keep control in Unity Catalog. A colleague proposes GRANT SELECT ON TABLE to the supplier's email. Why is this wrong for an external organization?
+= External organizations get data through Delta Sharing (share + recipient), not through grants to users of your metastore
+- GRANT SELECT only works on schemas, not on tables
+- The supplier would also get MODIFY by inheritance
+- Emails cannot be used in GRANT statements in Unity Catalog
+! A una organización de fuera no se le dan GRANT en tus tablas: se crea un share con las tablas y un recipient, y GRANT SELECT ON SHARE. Los GRANT a usuarios por email son para gente de tu propia cuenta.
+@ 2027-01-27
+
+? Yesterday someone dropped the managed table main.silver.refunds. The team wants to know who did it and when. Which source answers this?
+= system.access.audit, looking for the drop event of that table
+- DESCRIBE HISTORY main.silver.refunds
+- SHOW GRANTS ON TABLE main.silver.refunds
+- The lineage graph of main.silver.refunds
+! Las acciones sobre objetos de UC, también borrar una tabla, quedan en system.access.audit con quién y cuándo. DESCRIBE HISTORY y SHOW GRANTS necesitan que la tabla exista y no registran el DROP.
+@ 2027-01-26
+
+? A table is written by a job in workspace A and read by a dashboard in workspace B. Both workspaces are attached to the same Unity Catalog metastore. What does the table's lineage show?
+= Both the job and the dashboard, because lineage is gathered across all workspaces attached to the metastore
+- Only the job, because lineage is limited to the workspace that writes the table
+- Only the dashboard, because lineage is kept by the workspace that reads the table
+- Nothing, because lineage only works inside a single notebook
+! El linaje vive en Unity Catalog y junta lo que pasa en todos los workspaces del mismo metastore. Por eso aparecen el job de A y el dashboard de B.
+@ 2027-01-26
+
+? An analyst runs SELECT * FROM pg_shop.public.orders WHERE order_date = '2027-01-27' on a foreign catalog created with Lakehouse Federation. How is the filter handled?
+= Databricks pushes the filter down to the external database when possible, so only matching rows are sent back
+- Databricks first copies the full orders table into a Delta table and then filters it
+- The filter is ignored and every row is returned
+- The query fails, because foreign catalogs do not support WHERE
+! Federation consulta la base externa en el sitio y le manda los filtros que puede, para traer menos filas. No copia la tabla entera a Delta.
+@ 2027-01-27

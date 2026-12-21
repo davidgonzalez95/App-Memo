@@ -1,0 +1,16 @@
+# Cluster que no arranca
+> 1
++ Se mira en la pestaña **Event log** del cluster.
+
+# Dos formas de instalar librerías
+> 3
+
+# %pip install
++ Solo para **ese notebook**; **reinicia Python** (se pierde lo definido): ponlo en la primera celda.
+
+# Conflicto de librerías
++ Dos piezas piden **versiones distintas** del mismo paquete, o la tuya choca con la de Databricks Runtime.
++ **Fija versiones** (paquete==x.y.z).
+
+# Otra versión para un solo notebook en un cluster compartido
+> a8:0

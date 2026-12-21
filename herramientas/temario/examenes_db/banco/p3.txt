@@ -1,0 +1,784 @@
+? After trim(customer) is applied in silver, the names ' Ana ' and 'ANA' still do not match in a join. Why?
+= trim only removes spaces at the start and the end; it does not change upper or lower case
+- trim only works on the left side of the string, so the right space stays
+- trim turns the value into NULL when it contains capital letters
+- trim needs ANSI mode disabled to change the value
+! trim solo quita los espacios de los lados. 'Ana' y 'ANA' siguen siendo textos distintos: si deben casar, hay que pasar también a minúsculas o mayúsculas (lower o upper).
+@ 2026-11-10
+
+? To save a step, a team proposes casting and cleaning the data while loading it into bronze, so bronze already has correct types. What is the main drawback?
+= Values that fail the conversion, such as 'N/A', are lost, so silver can no longer be rebuilt or checked from the original data
+- Bronze tables cannot store columns with types other than STRING
+- Delta tables reject CAST in the statement that creates them
+- The gold layer would then have to read directly from the source files
+! Bronze guarda lo que llegó, tal cual. Si se limpia al cargar, lo que no se pudo convertir queda como NULL y el valor original desaparece: si la limpieza tenía un error, ya no se puede volver a generar silver.
+@ 2026-11-10
+
+? A PySpark notebook runs with ANSI mode enabled. The column amount is STRING and contains '12.50' and 'N/A'. The load must continue and store NULL for invalid values. Which expression fits?
+= F.expr("try_cast(amount AS DECIMAL(10,2))")
+- F.col("amount").cast("decimal(10,2)")
+- F.to_date("amount", "dd/MM/yyyy")
+- F.expr("CAST(amount AS DECIMAL(10,2))")
+! try_cast devuelve NULL cuando el valor no se puede convertir, y la carga sigue. Un CAST normal (en SQL o con .cast) falla con ANSI activado al llegar a 'N/A'.
+@ 2026-11-10
+
+? A report sorts orders by order_date, stored as STRING in the format dd/MM/yyyy. The value '01/12/2026' appears before '02/11/2026'. What is the cause and the fix?
+= The strings are sorted as text, character by character; convert them with to_date(order_date, 'dd/MM/yyyy') first
+- Spark sorts dates in descending order by default; add asc() to the orderBy
+- The column has NULL values; fill them with fillna before sorting
+- The month and day must be swapped with the pattern 'MM/dd/yyyy' in the orderBy
+! Como texto, '01/12/2026' va antes que '02/11/2026' porque compara letra a letra ('0','1' frente a '0','2'). Con el tipo DATE el orden es por fecha real: por eso en silver cada columna lleva su tipo.
+@ 2026-11-10
+
+? The same cleaning query with CAST(quantity AS INT) returns NULL for the value 'ten' on an old cluster, but fails on a Databricks SQL warehouse. Why?
+= The SQL warehouse uses ANSI mode, where CAST of an invalid value raises an error; try_cast would return NULL there
+- SQL warehouses cannot cast STRING columns to INT
+- The old cluster used Unity Catalog and the warehouse does not
+- The warehouse reads bronze tables only as STRING and ignores CAST
+! Con ANSI desactivado, un CAST imposible da NULL; con ANSI activado (lo normal en Databricks SQL) da error y para la consulta. try_cast da NULL en los dos casos.
+@ 2026-11-10
+
+? A silver table stores money amounts. A colleague suggests DOUBLE instead of DECIMAL(10,2) for the column amount. Why is DECIMAL(10,2) the usual choice for money?
+= DECIMAL stores exact values with a fixed number of decimals, while DOUBLE can introduce small rounding errors
+- DOUBLE cannot store negative values such as refunds
+- DECIMAL columns are the only numeric type that try_cast accepts
+- DOUBLE values are always stored as STRING in Delta tables
+! DECIMAL(10,2) guarda el número exacto: 10 cifras en total, 2 de ellas tras la coma. DOUBLE es de coma flotante y puede dejar restos como 0.30000000000000004, que en importes no se quieren.
+@ 2026-11-10
+
+? A SQL query looks for customers without an email with WHERE email = NULL. It returns no rows, although many emails are NULL. What is the fix?
+= WHERE email IS NULL
+- WHERE email == NULL
+- WHERE email = 'NULL'
+- WHERE email IN (NULL)
+! Comparar algo con NULL usando = nunca es verdadero: el resultado es NULL y la fila no pasa. Para buscar huecos se usa IS NULL (isNull() en PySpark).
+@ 2026-11-11
+
+? A silver step builds contact with F.coalesce("email", "phone"). Some rows show an empty contact although they have a phone. In those rows, email is the empty string ''. Why?
+= An empty string is a value, not NULL, so coalesce returns it as the first non-null value
+- coalesce returns the last non-null value, which is the empty email
+- coalesce ignores STRING columns and always returns an empty value
+- coalesce needs F.lit around each column name to work
+! coalesce devuelve el primer valor que no sea NULL. El texto vacío '' no es NULL, así que se queda con él. Si '' debe contar como hueco, hay que pasarlo antes a NULL (por ejemplo con when).
+@ 2026-11-11
+
+? A PySpark filter df.filter(F.col("country") != "ES") must exclude Spain but keep the rows with an unknown country. Rows with country NULL disappear. What is the reason?
+= Comparing NULL with "ES" is not true, so filter discards those rows; they must be kept with an explicit isNull() condition
+- != in PySpark also removes every row with any NULL column
+- filter drops NULL values by default, and where keeps them
+- != only works on numeric columns, so NULL strings fail
+! NULL comparado con cualquier cosa da NULL, no verdadero, y filter solo deja pasar lo verdadero. Para conservarlos hay que añadir una condición "o country es NULL" con isNull().
+@ 2026-11-11
+
+? A DataFrame has country (STRING) and quantity (INT), both with NULL values. The engineer runs df.fillna("unknown"). What happens to quantity?
+= It keeps its NULL values: a text value only fills STRING columns
+- It becomes the string 'unknown', and the column type changes to STRING
+- It becomes 0, because Spark converts the text to a number
+- The call fails because quantity is not a STRING column
+! fillna con un texto solo rellena columnas de texto; con un número, solo las numéricas. Para rellenar las dos a la vez se pasa un diccionario: fillna({"country": "unknown", "quantity": 0}).
+@ 2026-11-11
+
+? Ages below 0 are impossible in patients. The team wants to keep each patient row in silver, but store the age as unknown when it is negative. Which code does this?
+= df.withColumn("age", F.when(F.col("age") < 0, None).otherwise(F.col("age")))
+- df.filter(F.col("age") >= 0)
+- df.dropna(subset=["age"])
+- df.fillna({"age": 0})
+! when/otherwise cambia el valor imposible por NULL y deja la fila. filter y dropna quitarían filas, y fillna solo toca los NULL que ya existen, no los negativos.
+@ 2026-11-11
+
+? An engineer runs df.dropna() to remove the rows without id, and silver loses 60% of the rows. Most rows have a NULL in some optional column, such as phone. What should be used?
+= df.dropna(subset=["id"])
+- df.dropna(how="all")
+- df.fillna("unknown").dropna()
+- df.filter(F.col("id") == None)
+! dropna() sin nada borra la fila si cualquier columna es NULL (how="any"). Con subset solo mira las columnas indicadas, normalmente las claves.
+@ 2026-11-11
+
+? A job wrongly ran df.write.mode("overwrite").saveAsTable("silver.sales") with an empty DataFrame, and the table is now empty. How can the previous data be recovered?
+= Restore the previous version of the Delta table, for example with RESTORE TABLE silver.sales TO VERSION AS OF and the version before the overwrite
+- It cannot be recovered: overwrite deletes the Delta history of the table
+- Run the same write again with mode("append") to bring back the old rows
+- Read the table with spark.read.option("mergeSchema", "true") to see the old rows
+! overwrite guarda una versión nueva de la tabla Delta; las anteriores siguen en el historial. Con time travel o RESTORE se vuelve a la versión de antes del error.
+@ 2026-11-12
+
+? A job reads only the rows that arrived in bronze since its last run, so each row is processed once, and adds them to silver. Which save mode fits?
+= append
+- overwrite
+- ignore
+- errorifexists
+! append añade filas nuevas. Duplica solo si el job relee todo bronze cada vez; si cada ejecución trae solo lo nuevo, es justo lo que se quiere. overwrite dejaría solo las filas de hoy.
+@ 2026-11-12
+
+? silver.orders holds the orders of the whole year. A new job writes only today's orders with df.write.mode("overwrite").saveAsTable("silver.orders"). What is the result?
+= The table now contains only today's orders; the earlier rows remain only in older versions of the history
+- Today's orders replace only the rows with the same order_id
+- The earlier rows stay, because overwrite only replaces matching dates
+- The write fails because the DataFrame has fewer rows than the table
+! overwrite sustituye todo el contenido de la tabla por el del DataFrame. No compara claves ni fechas: para eso se usa otra técnica (por ejemplo MERGE).
+@ 2026-11-12
+
+? A notebook runs df.write.mode("overwrite").saveAsTable("main.silver.sales"). In this three-level name, what is main?
+= The catalog
+- The schema
+- The workspace
+- The storage location
+! En Unity Catalog los nombres tienen tres niveles: catálogo.esquema.tabla. main es el catálogo, silver el esquema y sales la tabla.
+@ 2026-11-12
+
+? A long overwrite of a Delta table runs while a dashboard queries the same table. What does the dashboard see before the write finishes?
+= The previous complete version of the table, because the new version only becomes visible when the write commits
+- A mix of old and new rows, depending on which files are already written
+- An empty table, because overwrite deletes the old files first
+- An error, because Delta tables cannot be read during a write
+! Las escrituras en Delta son transacciones: o se ven enteras o no se ven. Mientras tanto, quien lee sigue viendo la versión anterior completa.
+@ 2026-11-12
+
+? A notebook runs df.write.saveAsTable("silver.sales") with a two-level name, in a workspace with Unity Catalog. Where is the table created?
+= In the schema silver of the current catalog of the session
+- In the hive_metastore, because two-level names never use Unity Catalog
+- In a catalog called silver, with the default schema
+- Nowhere: saveAsTable requires the three-level name and fails
+! Con dos niveles, Unity Catalog completa el nombre con el catálogo actual de la sesión. Escribir el nombre entero (catálogo.esquema.tabla) evita sorpresas.
+@ 2026-11-12
+
+? orders has (101, 'c1'), (102, 'c2') and (103, 'c9'). customers has ('c1', 'Ana'), ('c2', 'Luis') and ('c3', 'Eva'). How many rows does customers.join(orders, "customer_id", "left") return?
+= 3: Ana with 101, Luis with 102 and Eva with NULL order columns
+- 3: orders 101, 102 and 103, with NULL for c9
+- 2: only the customers with orders
+- 4: every customer and every order
+! En un left join manda la tabla de la izquierda, aquí customers. Eva sale con NULL en las columnas del pedido, y el pedido 103 (c9) desaparece. Cambiar el orden cambia el resultado.
+@ 2026-11-13
+
+? The report must keep every order, even orders whose customer does not exist. The engineer wrote customers.join(orders, "customer_id", "left"). What is wrong?
+= customers is on the left, so orders without a matching customer are lost; orders must be on the left
+- A left join never keeps rows without a match; it must be an inner join
+- The join key must be passed as a list for a left join
+- The code is correct; a left join keeps the rows of both tables
+! left conserva todas las filas de la tabla que va antes de .join. Para no perder pedidos, va orders.join(customers, "customer_id", "left").
+@ 2026-11-13
+
+? A SQL-only team must list the orders whose customer_id does not exist in customers. Which query does this?
+= SELECT o.* FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_id IS NULL
+- SELECT o.* FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_id IS NULL
+- SELECT o.* FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_id = NULL
+- SELECT o.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.customer_id IS NULL
+! Tras el left join, los pedidos sin pareja tienen NULL en las columnas del cliente: se buscan con IS NULL. Con inner join esos pedidos ya no están, y = NULL nunca es verdadero. Es lo mismo que left_anti.
+@ 2026-11-13
+
+? A query keeps every order and adds its customer:
+? SELECT o.id, c.name FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id WHERE c.country = 'ES'
+? Orders without a matching customer are missing from the result. Why?
+= For those orders c.country is NULL, and the WHERE condition is not true for NULL, so the filter removes them
+- LEFT JOIN removes rows without a match when there is a WHERE clause
+- The query should use USING instead of ON to keep them
+- The country column is ambiguous, so Spark switches to an inner join
+! El left join sí las deja, con NULL en las columnas de customers. Pero el WHERE compara ese NULL con 'ES', no da verdadero y las quita: al final se comporta como un inner join.
+@ 2026-11-13
+
+? orders.join(customers, "customer_id", "left_anti") is used in a quality check. Which columns does the result have?
+= Only the columns of orders
+- The columns of orders and customers, with NULL for customers
+- Only the column customer_id
+- Only the columns of customers
+! left_anti devuelve las filas de la izquierda que no tienen pareja, y solo sus columnas: de la tabla de la derecha no hay nada que poner.
+@ 2026-11-13
+
+? With an inner join, how do a.join(b, "k") and b.join(a, "k") compare?
+= They return the same rows; only the order of the columns changes
+- The first keeps all rows of a and the second all rows of b
+- The first can return duplicates and the second cannot
+- The second fails because b must be the smaller table
+! En inner solo salen las filas que casan, da igual qué tabla vaya primero. El orden importa en left: ahí sí se conservan todas las de la izquierda.
+@ 2026-11-13
+
+? customers has the columns (cid, country) and orders has (customer_id, country). The result must have only one copy of each key column. Which code does this?
+= orders.join(customers.withColumnRenamed("cid", "customer_id"), ["customer_id", "country"])
+- orders.join(customers, (orders.customer_id == customers.cid) & (orders.country == customers.country))
+- orders.join(customers, ["customer_id", "cid", "country"])
+- orders.join(customers, "country").filter("customer_id = cid")
+! Si las claves se llaman igual, unir con la lista de nombres deja una sola copia de cada una. Renombrar antes cid a customer_id lo permite. Con la expresión salen dos columnas country.
+@ 2026-11-16
+
+? This join fails with an error:
+? p.join(c, p.cid == c.id & p.country == c.country)
+? What is the fix?
+= Put each comparison in parentheses: (p.cid == c.id) & (p.country == c.country)
+- Replace & with the Python keyword and
+- Pass the condition as a list of two strings
+- Replace == with = in both comparisons
+! En PySpark & se evalúa antes que ==, así que sin paréntesis Spark intenta hacer c.id & p.country. Cada condición va entre paréntesis; and de Python tampoco sirve.
+@ 2026-11-16
+
+? sales has 3 stores with 30 days each (90 rows). targets has the same 3 stores with the same 30 days (90 rows). How many rows does sales.join(targets, "store") return?
+= 2,700
+- 90
+- 180
+- 8,100
+! Uniendo solo por tienda, cada venta casa con los 30 objetivos de su tienda: 30 × 30 = 900 por tienda, y 900 × 3 = 2.700. Con ["store", "date"] saldrían 90.
+@ 2026-11-16
+
+? After v.join(o, v.store == o.store), the call select("store") fails with AMBIGUOUS_REFERENCE. Which select works and returns the store of the sales table?
+= select(v.store)
+- select("store", "store")
+- select(F.col("store").alias("v_store"))
+- select("v.store.store")
+! Con una expresión salen dos columnas store. Se elige una indicando de qué DataFrame viene (v.store o v["store"]), o se quita la otra con .drop(o.store).
+@ 2026-11-16
+
+? Every sales row must be kept, with its daily target next to it when there is one. Both tables have the columns store and date. Which code does this?
+= sales.join(targets, ["store", "date"], "left")
+- sales.join(targets, "store", "left")
+- targets.join(sales, ["store", "date"], "left")
+- sales.join(targets, ["store", "date"])
+! Hacen falta las dos claves para casar el objetivo de ese día, y left con sales a la izquierda para no perder ventas. Las ventas sin objetivo salen con NULL en las columnas de targets.
+@ 2026-11-16
+
+? A dimension table of 8 MB is joined with a large fact table. There are no hints, and spark.sql.autoBroadcastJoinThreshold has its default value. Which join does Spark choose?
+= A broadcast hash join, because 8 MB is below the default threshold of 10 MB
+- A sort-merge join, because broadcasting always needs a hint
+- A cross join, because there is no hint
+- A sort-merge join, because the threshold is 1 MB by default
+! Por debajo de 10 MB (el umbral por defecto), Spark copia la tabla pequeña a cada executor él solo. broadcast() o el hint solo hacen falta para forzarlo por encima del umbral.
+@ 2026-11-17
+
+? A SQL query joins sales with the small table stores. Which statement forces a broadcast of stores?
+= SELECT /*+ BROADCAST(s) */ v.*, s.city FROM sales v JOIN stores s USING (store_id)
+- SELECT v.*, s.city FROM sales v BROADCAST JOIN stores s USING (store_id)
+- SELECT v.*, s.city FROM sales v JOIN BROADCAST(stores) s USING (store_id)
+- SET BROADCAST = stores; SELECT v.*, s.city FROM sales v JOIN stores s USING (store_id)
+! En SQL el broadcast se pide con un hint en un comentario especial justo después de SELECT: /*+ BROADCAST(alias) */. En PySpark es broadcast(df).
+@ 2026-11-17
+
+? stores (2 MB) LEFT JOIN sales (1 TB), with stores on the left to keep every store. Which table can Spark broadcast?
+= Only sales, the right side, which is far too big, so a shuffle join is used
+- stores, because the smaller table is always broadcast
+- Both tables, one after the other
+- stores, but only if spark.sql.shuffle.partitions is lowered
+! En un left join solo se puede hacer broadcast de la tabla de la derecha. Aquí la derecha es la grande, así que no cabe: Spark usa un sort-merge join con shuffle.
+@ 2026-11-17
+
+? In a broadcast hash join of a 2 TB table with a 300-row table, what is sent over the network?
+= A full copy of the small table to each executor; the large table stays where it is
+- Both tables, redistributed by the join key
+- Half of each table, so that every executor has the same amount of data
+- Only the join keys of the large table, sent to the driver
+! El broadcast fotocopia la tabla pequeña y da una copia a cada executor. La grande no se mueve: por eso evita el shuffle caro.
+@ 2026-11-17
+
+? A notebook needs two DataFrames of customers stacked: a has (id, name) and b has (name, id). The engineer writes the stack in SQL with SELECT * FROM a UNION ALL SELECT * FROM b. Is this safe?
+= No: SQL UNION ALL also matches columns by position, so ids and names get mixed or the query fails on types
+- Yes: SQL UNION ALL matches columns by name, unlike PySpark union
+- Yes: UNION ALL reorders the columns of the second query automatically
+- No: UNION ALL only works with tables that have a single column
+! UNION y UNION ALL de SQL emparejan por posición, como union() de PySpark. Hay que escribir las columnas en el mismo orden en los dos SELECT, o usar unionByName en PySpark.
+@ 2026-11-18
+
+? a has (id, amount) and b has (id, amount, channel). The engineer runs a.unionByName(b) with no other option. What happens?
+= It fails, because the column sets differ; allowMissingColumns=True would fill channel with NULL
+- It works, and channel is NULL for the rows of a
+- It works, and the column channel is dropped silently
+- It works, and the rows of a get channel from the previous row
+! unionByName exige las mismas columnas. Con allowMissingColumns=True acepta columnas que solo están en una tabla y rellena las que faltan con NULL.
+@ 2026-11-18
+
+? depot_a has 1,000 rows and depot_b has 800 rows, with no duplicates inside each table. 50 rows are identical in both. How many rows does SELECT * FROM depot_a UNION SELECT * FROM depot_b return?
+= 1,750
+- 1,800
+- 1,700
+- 850
+! UNION (sin ALL) quita los repetidos: 1.000 + 800 − 50 = 1.750. UNION ALL daría 1.800.
+@ 2026-11-18
+
+? A PySpark expression a.union(b).distinct() gives the same result as which SQL?
+= SELECT * FROM a UNION SELECT * FROM b
+- SELECT * FROM a UNION ALL SELECT * FROM b
+- SELECT * FROM a CROSS JOIN b
+- SELECT DISTINCT * FROM a JOIN b USING (id)
+! union() de PySpark es UNION ALL (mantiene los repetidos). Con .distinct() detrás quita los repetidos, como el UNION de SQL.
+@ 2026-11-18
+
+? Each order must show the city of its customer, taken from the customers table. Which operation fits?
+= A join on customer_id, which adds the columns of customers next to each order
+- A union of orders and customers, which stacks the rows
+- A crossJoin of orders and customers, then a filter on city
+- A unionByName with allowMissingColumns=True
+! Join pega columnas (una tabla al lado de otra); union pega filas (una debajo de otra). Para añadir datos del cliente a cada pedido, join por la clave.
+@ 2026-11-18
+
+? A data engineer runs df.drop("discont") to remove the column discount, with a typo. What happens?
+= Nothing changes and there is no error; discount is still in the DataFrame
+- The call fails with a column not found error
+- Spark drops the column with the most similar name
+- The DataFrame loses all its columns
+! drop con un nombre que no existe no avisa: devuelve el mismo DataFrame. Por eso conviene revisar df.columns tras quitar o renombrar.
+@ 2026-11-19
+
+? A notebook runs:
+? df2 = df.drop("id")
+? print(df.columns)
+? df had the columns id, qty and price. What is printed?
+= ['id', 'qty', 'price']
+- ['qty', 'price']
+- ['id']
+- An error, because id was dropped
+! Un DataFrame es inmutable: drop no cambia df, devuelve uno nuevo (df2) sin id. df sigue igual.
+@ 2026-11-19
+
+? A notebook runs:
+? df = (df.withColumn("total", F.col("qty") * F.col("price"))
+?         .withColumn("vat", F.col("total") * 0.21))
+? What is the result?
+= It works: the second withColumn uses the column total created in the step before
+- It fails, because total does not exist until df is saved as a table
+- vat is NULL, because total is computed after vat
+- It fails, because two withColumn calls cannot be chained
+! Cada withColumn devuelve un DataFrame nuevo que ya tiene la columna añadida, así que el siguiente paso de la cadena puede usarla.
+@ 2026-11-19
+
+? A notebook must add the column source with the fixed value 'web' to every row. df.withColumn("source", "web") raises an error. What is the fix?
+= df.withColumn("source", F.lit("web"))
+- df.withColumn("source", F.col("web"))
+- df.withColumnRenamed("source", "web")
+- df.withColumn(F.lit("source"), "web")
+! withColumn espera una columna como segundo valor, no un texto suelto. F.lit convierte un valor fijo en columna. F.col("web") buscaría una columna llamada web.
+@ 2026-11-19
+
+? Which PySpark call gives the same result as df.selectExpr("id", "price * 1.21 AS gross")?
+= df.select("id", (F.col("price") * 1.21).alias("gross"))
+- df.withColumn("gross", F.col("price") * 1.21)
+- df.select("id", "price * 1.21 AS gross")
+- df.withColumnRenamed("price", "gross")
+! selectExpr es un select con expresiones SQL: devuelve solo id y gross. withColumn conservaría todas las columnas, y select con un texto así lo trataría como nombre de columna.
+@ 2026-11-19
+
+? total holds 300, NULL and 900. In what order does df.orderBy(F.col("total").desc()) return them?
+= 900, 300, NULL
+- NULL, 900, 300
+- 300, 900, NULL
+- 900, NULL, 300
+! En orden descendente Spark pone los NULL al final por defecto; en ascendente, al principio. Para cambiarlo: desc_nulls_first() o asc_nulls_last().
+@ 2026-11-20
+
+? ALTER TABLE silver.sales RENAME COLUMN channel TO origin fails with an error about column mapping. What must be done first?
+= ALTER TABLE silver.sales SET TBLPROPERTIES ('delta.columnMapping.mode' = 'name')
+- ALTER TABLE silver.sales ADD COLUMNS (origin STRING)
+- Rewrite the table with CREATE OR REPLACE TABLE before any rename
+- DESCRIBE HISTORY silver.sales to unlock the schema
+! Sin column mapping, Delta no puede renombrar ni borrar columnas sin reescribir. Con delta.columnMapping.mode = 'name' el nombre visible se separa del nombre en los ficheros, y el cambio no reescribe datos.
+@ 2026-11-20
+
+? The team wants to add the description 'Amount with VAT' to the column total of silver.sales, without rewriting data. Which statement does this?
+= ALTER TABLE silver.sales ALTER COLUMN total COMMENT 'Amount with VAT'
+- ALTER TABLE silver.sales RENAME COLUMN total TO 'Amount with VAT'
+- CREATE OR REPLACE TABLE silver.sales AS SELECT total AS amount_with_vat FROM silver.sales
+- ALTER TABLE silver.sales ADD COLUMNS (total STRING COMMENT 'Amount with VAT')
+! ALTER COLUMN ... COMMENT solo cambia la descripción de la columna. No toca los datos ni el nombre.
+@ 2026-11-20
+
+? Which call is equivalent to df.filter((F.col("country") == "ES") & (F.col("total") > 100))?
+= df.where("country = 'ES' AND total > 100")
+- df.where("country = 'ES'", "total > 100")
+- df.filter(F.col("country") == "ES" and F.col("total") > 100)
+- df.select("country = 'ES' AND total > 100")
+! filter y where son lo mismo, y aceptan una condición escrita en SQL. and de Python no vale entre columnas, y select no filtra filas.
+@ 2026-11-20
+
+? A report must list sales by country A to Z, and inside each country from the biggest total to the smallest. Which call does this?
+= df.orderBy("country", F.col("total").desc())
+- df.orderBy(F.col("country").desc(), "total")
+- df.orderBy("total").orderBy("country")
+- df.orderBy("country").limit(1).orderBy(F.col("total").desc())
+! orderBy acepta varias columnas: primero ordena por la primera y, dentro de cada valor, por la segunda. Cada una puede ir en ascendente (por defecto) o con .desc().
+@ 2026-11-20
+
+? Only the orders from Spain or France must be kept. Which filter is correct?
+= df.filter(F.col("country").isin("ES", "FR"))
+- df.filter(F.col("country") == "ES" or "FR")
+- df.filter(F.col("country").contains("ES", "FR"))
+- df.filter(F.col("country") == ["ES", "FR"])
+! isin comprueba si el valor está en una lista, como IN de SQL. or de Python no sirve con columnas de Spark.
+@ 2026-11-20
+
+? orders has the rows (1, ["bread", "milk", "bread"]), (2, []) and (3, NULL). How many rows does orders.select("id", F.explode_outer("items")).count() return?
+= 5
+- 3
+- 4
+- 2
+! explode_outer da una fila por elemento (3 para el pedido 1) y conserva los arrays vacíos y NULL con una fila con NULL (1 + 1). Con explode saldrían solo 3: se perderían los pedidos 2 y 3.
+@ 2026-11-23
+
+? orders has the rows (1, ["bread", "milk"]), (2, []) and (3, NULL). Which ids does orders.filter(F.size("items") == 0) return?
+= Only 2
+- 2 and 3
+- Only 3
+- 1, 2 and 3
+! size de un array vacío es 0. size de un array NULL es NULL (o -1 en configuraciones antiguas), así que el pedido 3 no cumple la condición.
+@ 2026-11-23
+
+? A unit test expects collect_set("product") to return ['milk', 'bread'] in that order, and it fails on some runs. What is the reason and the fix?
+= collect_set does not guarantee any order; sort the result, for example with F.array_sort
+- collect_set keeps duplicates; use collect_list instead
+- collect_set returns NULL when there are more than two values
+- collect_set sorts in descending order; add asc() to the groupBy
+! collect_list y collect_set no garantizan el orden de la lista. Si el orden importa, hay que ordenarla después (array_sort) o comparar sin tener en cuenta el orden.
+@ 2026-11-23
+
+? After exploding orders into one row per item (order_id, product), the team must rebuild one row per order with all its products, keeping repeated products. Which code does this?
+= df.groupBy("order_id").agg(F.collect_list("product"))
+- df.groupBy("order_id").agg(F.collect_set("product"))
+- df.groupBy("order_id").agg(F.array_distinct("product"))
+- df.select("order_id", F.size("product"))
+! groupBy junta las filas del mismo pedido y collect_list las mete en una lista con repetidos. collect_set quitaría los repetidos.
+@ 2026-11-23
+
+? What does F.array_distinct("items") return for items = ["bread", "milk", "bread", "milk"]?
+= ["bread", "milk"]
+- 2
+- ["bread", "milk", "bread", "milk"]
+- true
+! array_distinct quita los repetidos de la lista y devuelve otra lista. Para contar cuántos hay, se envuelve en size.
+@ 2026-11-23
+
+? Ordered by updated_at descending, a customer has three rows with updated_at 10:00, 10:00 and 09:00. Which values does rank() give them?
+= 1, 1, 3
+- 1, 2, 3
+- 1, 1, 2
+- 1, 2, 2
+! rank() da el mismo número a los empates y salta el siguiente: 1, 1, 3. row_number() daría 1, 2, 3 y nunca repite, por eso garantiza una sola fila con rn = 1.
+@ 2026-11-24
+
+? This code fails:
+? w = Window.partitionBy("email")
+? df.withColumn("rn", F.row_number().over(w))
+? What is missing?
+= An orderBy in the window, because row_number needs an order to number the rows
+- A groupBy before the window function
+- A filter rn = 1 before withColumn
+- An alias for the window w
+! row_number numera las filas dentro de cada grupo según un orden, así que la ventana tiene que llevar orderBy, por ejemplo por fecha descendente.
+@ 2026-11-24
+
+? clients has the columns email, name and signup_date, with duplicated emails. What is the difference between clients.select("email").distinct() and clients.dropDuplicates(["email"])?
+= The first returns only the column email; the second keeps all columns, with one row per email
+- They return exactly the same DataFrame
+- The first keeps the most recent row per email; the second a random one
+- The first keeps all columns; the second only email
+! select("email").distinct() se queda solo con la columna email. dropDuplicates(["email"]) mira solo email para decidir qué es repetido, pero conserva todas las columnas de la fila que se queda.
+@ 2026-11-24
+
+? A dedup with row_number() over partitionBy("customer_id").orderBy(F.col("updated_at").desc()) keeps a different row between runs when two rows have the same updated_at. How can the choice be made stable?
+= Add a second column to the orderBy that breaks the tie, such as a unique ingestion id
+- Replace row_number() with rank()
+- Replace the window with dropDuplicates(["customer_id"])
+- Add .cache() before the window
+! Con un empate, row_number da el 1 a cualquiera de las dos. Un segundo criterio de orden (un id único, la hora de ingesta) decide siempre igual. rank dejaría las dos filas.
+@ 2026-11-24
+
+? This query numbers the versions of each customer:
+? SELECT * FROM clients QUALIFY ROW_NUMBER() OVER (PARTITION BY email ORDER BY signup_date DESC) = 2
+? What does it return?
+= The second most recent row of each email, for emails with at least two rows
+- The two most recent rows of each email
+- The oldest row of each email
+- Only emails that appear exactly twice
+! Ordenado por fecha descendente, rn = 1 es la más reciente y rn = 2 la anterior. Los emails con una sola fila no tienen rn = 2 y no salen.
+@ 2026-11-24
+
+? A load was run twice, and some rows of sales are identical in every column. Which SQL removes only those exact copies?
+= SELECT DISTINCT * FROM sales
+- SELECT * FROM sales QUALIFY ROW_NUMBER() OVER (ORDER BY id) = 1
+- SELECT * FROM sales GROUP BY id
+- SELECT * FROM sales HAVING count(*) = 1
+! DISTINCT * quita las filas repetidas en todas las columnas, como distinct() en PySpark. La de ROW_NUMBER sin PARTITION BY dejaría una sola fila de toda la tabla.
+@ 2026-11-24
+
+? A report must count, per country, only the orders with amount > 0, and then keep the countries with more than 100 such orders. Which SQL is correct?
+= SELECT country, count(*) FROM orders WHERE amount > 0 GROUP BY country HAVING count(*) > 100
+- SELECT country, count(*) FROM orders GROUP BY country HAVING amount > 0 AND count(*) > 100
+- SELECT country, count(*) FROM orders WHERE count(*) > 100 AND amount > 0 GROUP BY country
+- SELECT country, count(*) FROM orders GROUP BY country WHERE amount > 0 HAVING count(*) > 100
+! WHERE filtra filas antes de agrupar (amount > 0); HAVING filtra grupos después (count(*) > 100). WHERE va antes de GROUP BY y no puede usar agregados.
+@ 2026-11-25
+
+? Which statement about approx_count_distinct is correct?
+= It keeps a small summary of the values (HyperLogLog), so it is much faster than an exact count, with an error of about 5% by default
+- It returns the exact number of distinct values, but only for STRING columns
+- It counts NULL as one more distinct value, unlike countDistinct
+- It samples 5% of the rows and multiplies the result by 20
+! approx_count_distinct usa HyperLogLog: un resumen pequeño en vez de juntar todos los valores distintos. Es rápido con miles de millones de filas a cambio de un error pequeño.
+@ 2026-11-25
+
+? Finance needs the exact number of distinct paying customers per month, because it goes into invoices. The query runs over a few hundred million rows. Which function should be used?
+= countDistinct (COUNT(DISTINCT ...)), which is exact, even if it is slower
+- approx_count_distinct, because it is always faster
+- count("customer_id"), which counts distinct values
+- summary(), which includes the number of distinct values
+! Si hace falta el número exacto, countDistinct. approx_count_distinct solo vale cuando un error pequeño es aceptable, como en un dashboard. count(col) cuenta filas no nulas, no valores distintos.
+@ 2026-11-25
+
+? In a group, every value of amount is NULL. What does sum(amount) return for that group?
+= NULL
+- 0
+- The number of rows of the group
+- An error
+! Las funciones de agregado ignoran los NULL. Si no queda ningún valor, sum y avg devuelven NULL, no 0. Si NULL debe valer 0, se rellena antes con fillna o se envuelve con coalesce.
+@ 2026-11-25
+
+? How many rows does df.agg(F.count("*"), F.avg("amount")) return?
+= One row, with the two results for the whole DataFrame
+- One row per distinct value of amount
+- As many rows as df
+- Two rows, one per aggregation
+! agg sin groupBy resume todo el DataFrame en una sola fila. Con groupBy sale una fila por grupo.
+@ 2026-11-25
+
+? What does df.repartition(64, "country") do?
+= It shuffles the rows into 64 partitions, and all rows of the same country end up in the same partition
+- It creates one partition per country and ignores the number 64
+- It merges neighbouring partitions until there are 64, without a shuffle
+- It sorts the rows by country inside each existing partition
+! repartition con columna reparte de nuevo todas las filas (shuffle) en ese número de particiones, agrupando por la columna: un país nunca queda partido en dos particiones.
+@ 2026-11-26
+
+? On a classic cluster with optimized writes turned off, a DataFrame with 50 non-empty partitions is written with df.write.mode("overwrite").saveAsTable("silver.events"). About how many data files does the write create?
+= About 50, one per partition
+- Exactly 1, because a table is one file
+- 200, the value of spark.sql.shuffle.partitions
+- One per executor of the cluster
+! Cada partición la escribe una tarea en su propio fichero. Por eso el número de particiones decide el número de ficheros, y coalesce antes de escribir reduce ficheros pequeños.
+@ 2026-11-26
+
+? After spark.conf.set("spark.sql.shuffle.partitions", "64"), df = spark.table("bronze.events") still has 16 partitions. Why?
+= That setting only applies after a shuffle; partitions when reading files depend on spark.sql.files.maxPartitionBytes
+- The setting needs a cluster restart to take effect
+- Delta tables ignore every partition setting
+- 16 is the maximum number of partitions for a table read
+! Son dos números distintos: al leer manda maxPartitionBytes (128 MB por defecto); tras un join o groupBy, shuffle.partitions (200 por defecto).
+@ 2026-11-26
+
+? A team moves its notebooks to serverless compute and asks whether they must keep tuning shuffle partitions by hand for every job. What is the right answer?
+= Usually not: on serverless, Databricks tunes this automatically
+- Yes: serverless always uses exactly 200 shuffle partitions
+- Yes: AQE is not available on serverless
+- No: serverless does not use partitions at all
+! En cómputo serverless y en Lakeflow Spark Declarative Pipelines, Databricks ajusta solo las particiones. Afinarlas a mano es sobre todo cosa de clusters clásicos.
+@ 2026-11-26
+
+? A join on customer_id is slow because one customer has 40% of the rows, so one task runs for an hour while the others finish in minutes. AQE is enabled. What can AQE do here?
+= Detect the skewed partition and split it into smaller ones
+- Turn the join into a cross join
+- Lower spark.sql.files.maxPartitionBytes to 1 MB
+- Remove the rows of that customer from the join
+! AQE mira los datos reales tras el shuffle: junta particiones pequeñas, puede pasar a broadcast y parte las particiones gigantes de una clave muy repetida (skew).
+@ 2026-11-26
+
+? A filter removed most rows of a DataFrame, and its 200 partitions now have very different sizes. Before a heavy step, the team wants a few partitions of even size. Which call fits?
+= repartition(16)
+- coalesce(16)
+- cache()
+- spark.conf.set("spark.sql.files.maxPartitionBytes", "16")
+! repartition reparte de nuevo todas las filas y deja particiones parejas, aunque cuesta un shuffle. coalesce solo junta vecinas y puede dejarlas desiguales.
+@ 2026-11-26
+
+? A DataFrame is used only once, in a single write. A colleague added df.cache() before it. What is the effect?
+= No benefit: the data is read once anyway, and the cache only uses memory
+- The write runs twice as fast because the data is in memory
+- The write fails because cached DataFrames cannot be saved
+- The cache makes the next run of the job faster
+! cache() solo compensa si el mismo DataFrame se usa en varias acciones. Usado una vez, gasta memoria para nada.
+@ 2026-11-27
+
+? A cached DataFrame is no longer needed, and the next steps of the notebook need memory. Which call frees it?
+= df.unpersist()
+- df.cache(False)
+- spark.conf.set("spark.cache", "off")
+- del df.cache
+! unpersist() libera la memoria (o el disco) que ocupaba el DataFrame guardado. Conviene llamarlo al terminar de usarlo.
+@ 2026-11-27
+
+? What is the difference between cache() and persist()?
+= persist() lets you choose where to keep the data (memory, disk or both); cache() is persist() with the default level
+- cache() keeps the data on disk and persist() in memory
+- persist() saves the DataFrame as a Delta table and cache() does not
+- cache() runs an action at once, while persist() is lazy
+! Los dos son perezosos y guardan el DataFrame al llegar la primera acción. persist acepta un nivel de almacenamiento; cache usa el de por defecto.
+@ 2026-11-27
+
+? Which of these lines makes Spark actually read and process the data?
+= df.count()
+- df.filter("kwh > 0")
+- df.withColumn("day", F.to_date("ts"))
+- df.cache()
+! filter, withColumn o cache solo apuntan la receta. Las acciones como count, show o write son las que ejecutan.
+@ 2026-11-27
+
+? An engineer changes spark.sql.shuffle.partitions, runs the job once and sees it finish faster than yesterday. What is the right way to tell whether the change helped?
+= Compare with a baseline run on the same data and query, using the Spark UI or the query profile
+- One faster run is enough proof
+- Check that the notebook shows no warnings
+- Compare the number of cells in the notebook
+! Un cambio "a ojo" no cuenta: el tiempo varía por los datos o la carga del cluster. Hay que comparar con una ejecución de referencia, mismos datos y misma consulta, mirando duración, shuffle y spill.
+@ 2026-11-27
+
+? A join of a large table with a 20 MB table is changed from a sort-merge join to a broadcast join. Which Spark UI metric should drop the most for that query?
+= Shuffle read and write, because the large table no longer moves over the network
+- The number of rows in the result
+- The size of the source table on storage
+- The number of columns of the result
+! Con broadcast solo se copia la tabla pequeña y la grande no se baraja. Por eso baja mucho el shuffle read/write; el resultado es el mismo.
+@ 2026-11-27
+
+? A dimension table of 40 MB is joined many times in a session, and the team wants Spark to broadcast it automatically, without writing hints. Which setting does this?
+= spark.conf.set("spark.sql.autoBroadcastJoinThreshold", 50 * 1024 * 1024)
+- spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
+- spark.conf.set("spark.sql.shuffle.partitions", 40)
+- spark.conf.set("spark.sql.files.maxPartitionBytes", 50 * 1024 * 1024)
+! El umbral por defecto es 10 MB. Subirlo a 50 MB (en bytes) permite el broadcast automático de la tabla de 40 MB. Con -1 se desactiva.
+@ 2026-11-27
+
+? A notebook runs df.createOrReplaceGlobalTempView("daily"). How does another notebook on the same cluster query it?
+= SELECT * FROM global_temp.daily
+- SELECT * FROM daily
+- SELECT * FROM main.default.daily
+- SELECT * FROM temp.daily
+! Las vistas temporales globales viven en el esquema especial global_temp y solo se ven desde el mismo cluster. Una vista temporal normal no la ve otro notebook.
+@ 2026-11-30
+
+? A materialized view refreshes every hour and was last refreshed 30 minutes ago. Silver changed 10 minutes ago. What does a query on the view show?
+= The data of the last refresh, without the change of 10 minutes ago
+- The current data, because a materialized view recalculates on each query
+- An error until the next refresh
+- The data of the change, but only for the new rows
+! Una vista materializada guarda el resultado y muestra el dato del último refresco. Se lee rápido, pero no es al segundo: eso es lo que hace una vista normal.
+@ 2026-11-30
+
+? A materialized view gold.daily_sales must show the latest data now, without waiting for its schedule. Which statement does this?
+= REFRESH MATERIALIZED VIEW gold.daily_sales
+- CREATE VIEW gold.daily_sales AS SELECT * FROM gold.daily_sales
+- ALTER TABLE gold.daily_sales SET TBLPROPERTIES ('refresh' = 'now')
+- OPTIMIZE gold.daily_sales
+! Una vista materializada se refresca a mano con REFRESH, con una programación (SCHEDULE) o desde un pipeline.
+@ 2026-11-30
+
+? Among a view, a temporary view and a materialized view, which one stores the result of its query?
+= Only the materialized view
+- Only the view
+- The view and the temporary view
+- All three
+! La vista y la vista temporal guardan la consulta (la receta) y la recalculan cada vez. La vista materializada guarda el resultado ya calculado.
+@ 2026-11-30
+
+? A gold report is opened only once a week, must always show the data of that exact moment, and its query is cheap. Which object fits best?
+= A standard view
+- A materialized view with a weekly SCHEDULE
+- A temporary view
+- A streaming table
+! La vista normal recalcula en cada consulta, así que siempre ve el dato actual; si la consulta es barata y se usa poco, no hace falta guardar el resultado.
+@ 2026-11-30
+
+? A notebook creates a temporary view tmp_es. The notebook is detached and attached again to the cluster, and SELECT * FROM tmp_es fails. Why?
+= A temporary view lives only in the session that created it, and reattaching starts a new session
+- Temporary views expire after one hour
+- Temporary views must be refreshed with REFRESH before each query
+- Temporary views are saved in Unity Catalog and need a GRANT
+! La vista temporal es como una nota adhesiva: desaparece al cerrar la sesión o desconectar el notebook. Si debe durar, se crea una vista normal en Unity Catalog.
+@ 2026-11-30
+
+? Which statement about refreshing a materialized view in Databricks is correct?
+= Databricks tries to refresh it incrementally, processing only what changed, when the query allows it
+- Every refresh always recomputes the result from zero
+- It can only be refreshed by dropping and creating it again
+- It refreshes automatically on every query, like a standard view
+! Al refrescar, Databricks intenta hacerlo de forma incremental; si no puede, recalcula el resultado entero. Entre refrescos muestra el dato del último.
+@ 2026-11-30
+
+? A streaming table is defined as:
+? CREATE OR REFRESH STREAMING TABLE bronze.orders AS SELECT * FROM STREAM read_files('/Volumes/main/raw/orders/', format => 'json')
+? The first update read the 3 files in the folder. Since then, 2 new files have arrived. What does the second update read?
+= Only the 2 new files
+- All 5 files again
+- Only the last file
+- Nothing, because a streaming table only reads files once at creation
+! Una streaming table procesa solo lo nuevo, cada fichero una vez, gracias a su checkpoint: como Auto Loader con su marcapáginas.
+@ 2026-12-01
+
+? In a streaming table definition, what does the keyword STREAM in FROM STREAM read_files(...) do?
+= It reads the source incrementally, so each new file or row is processed once
+- It loads all files into memory before writing
+- It turns the streaming table into a materialized view
+- It makes the pipeline run in continuous mode
+! STREAM pide leer la fuente en streaming: solo lo nuevo en cada actualización. El modo continuo o triggered es un ajuste del pipeline, no de esta palabra.
+@ 2026-12-01
+
+? An older pipeline tutorial uses import dlt and the decorator @dlt.table. What is it?
+= Delta Live Tables, the former name of Lakeflow Spark Declarative Pipelines
+- A library to read Delta tables from outside Databricks
+- The Python API of Lakeflow Jobs
+- A package to create Databricks Asset Bundles
+! Delta Live Tables (DLT) es el nombre antiguo de Lakeflow Spark Declarative Pipelines. Hoy se escribe from pyspark import pipelines as dp y @dp.table.
+@ 2026-12-01
+
+? In a pipeline source file, the gold materialized view is written before the silver streaming table it reads from. What happens when the pipeline runs?
+= It works: the engine finds the dependencies and runs silver before gold
+- It fails, because tables must be defined in the order they run
+- Gold is built from an empty silver table on the first run
+- The pipeline runs both tables at the same time and gold misses rows
+! En un pipeline declarativo declaras qué tablas quieres y el motor decide el orden según quién lee de quién. El orden en el fichero da igual.
+@ 2026-12-01
+
+? Which Python decorator gives the same behavior as CONSTRAINT d_ok EXPECT (ship_date IS NOT NULL) ON VIOLATION FAIL UPDATE?
+= @dp.expect_or_fail("d_ok", "ship_date IS NOT NULL")
+- @dp.expect_or_drop("d_ok", "ship_date IS NOT NULL")
+- @dp.expect("d_ok", "ship_date IS NOT NULL")
+- @dp.expect_all("d_ok", "ship_date IS NOT NULL")
+! En Python: expect = avisa (la fila entra), expect_or_drop = quita la fila (DROP ROW), expect_or_fail = para la actualización (FAIL UPDATE).
+@ 2026-12-02
+
+? silver.sales has ALTER TABLE silver.sales ALTER COLUMN id SET NOT NULL. A job inserts 500 rows, and two of them have id NULL. What is the result?
+= The whole insert fails and none of the 500 rows is written
+- 498 rows are written and the 2 rows are dropped
+- All 500 rows are written, and the 2 failures are counted in metrics
+- The 2 rows are written with id = 0
+! Una constraint NOT NULL o CHECK rechaza toda la escritura si una sola fila incumple: la transacción no se aplica a medias.
+@ 2026-12-02
+
+? A team does not use declarative pipelines. Many jobs write to silver.payments, and no write may ever store a negative amount. What should be used?
+= A Delta CHECK constraint, such as ALTER TABLE silver.payments ADD CONSTRAINT amt_ok CHECK (amount >= 0)
+- An expectation with ON VIOLATION DROP ROW in each job
+- A view that filters amount >= 0
+- A comment on the column that says amounts must be positive
+! Las expectations son de los pipelines. Fuera de ellos, una constraint de Delta protege la tabla frente a cualquier escritura, venga del job que venga.
+@ 2026-12-02
+
+? A pipeline table has CONSTRAINT a EXPECT (amount >= 0) and CONSTRAINT b EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW. A row has amount = -3 and id NULL. What happens to it?
+= It is dropped from the target table, and the pipeline keeps running
+- It is kept, because the first expectation only warns
+- The whole update fails
+- It is kept, and amount is changed to 0
+! Basta con que una expectation con DROP ROW falle para que la fila se quite. La otra, sin ON VIOLATION, no la salva: solo avisa.
+@ 2026-12-02
+
+? An update stops because of an expectation with ON VIOLATION FAIL UPDATE. What must the team do?
+= Fix the bad source data or the rule, then run the update again
+- Nothing: the update continues by itself without the bad rows
+- Delete the target table, because it now contains the bad rows
+- Change the pipeline to continuous mode so it skips the error
+! FAIL UPDATE detiene la actualización para que no lleguen datos parciales a gold. Hay que corregir el dato o la regla y volver a lanzar la actualización.
+@ 2026-12-02
+
+? In a sort-merge join between two large tables, what does the shuffle do?
+= It moves rows over the network so that rows with the same join key from both tables end up in the same executor
+- It copies the smaller table in full to every executor
+- It sorts the final result before it is shown to the user
+- It writes both tables to a new Delta table before joining
+! Para juntar, las filas con la misma clave tienen que estar en el mismo executor. El shuffle intercambia filas de las dos tablas por la red hasta conseguirlo: por eso es caro. Copiar la tabla pequeña entera es el broadcast.
+@ 2026-11-17
+
+? A team designs a medallion pipeline with Lakeflow Spark Declarative Pipelines. Which split between streaming tables and materialized views is typical?
+= Streaming tables for bronze and silver, which take new rows from append-only sources; materialized views for gold aggregates and joins
+- Materialized views for bronze, because files must be re-read in full on every update
+- Streaming tables for gold aggregates, because they reflect deletions in silver
+- Only materialized views, because streaming tables cannot be used in pipelines
+! La streaming table procesa lo nuevo una vez y encaja con fuentes que solo añaden filas (ficheros, bronze). Los agregados de gold, que deben reflejar cambios y borrados, van como vista materializada.
+@ 2026-12-01

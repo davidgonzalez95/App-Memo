@@ -1,0 +1,11 @@
+# JDBC frente a ODBC
+> 1
++ JDBC: **Spark lee** de una base de datos externa. ODBC: una **herramienta externa** (Power BI, Excel) lee de Databricks.
+
+# Datos para conectar Power BI o Excel
++ **Databricks ODBC Driver** instalado en el ordenador.
++ Del **SQL warehouse** (Connection details): **Server hostname**, **Port 443** y **HTTP path**.
+
+# Autenticación por ODBC
++ **OAuth** (inicio de sesión) o **token personal** (personal access token).
++ Con token en pyodbc: UID=token y PWD=el token.

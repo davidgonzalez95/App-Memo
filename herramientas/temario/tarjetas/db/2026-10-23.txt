@@ -1,0 +1,11 @@
+# PATTERN y force
+> 1 2 3
++ Recargar un fichero corregido → COPY_OPTIONS (**'force' = 'true'**); sin él, COPY INTO lo salta.
+
+# Transformar al cargar
+> 4
++ **_metadata.file_name** = fichero de origen de cada fila.
+
+# COPY INTO frente a Auto Loader
+> 6
++ COPY INTO = **miles** de ficheros y SQL · Auto Loader = **millones** y streaming.

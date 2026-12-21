@@ -1,0 +1,95 @@
+{
+ "f": "2027-01-18",
+ "g": "4.1",
+ "t": "Tareas (II): SQL, dbt, wheel, JAR y Python script por dentro",
+ "s": "Lunes",
+ "b": [
+  {
+   "t": "p",
+   "x": "El 3 de diciembre viste el men\u00fa de tipos de tarea. Hoy, la letra peque\u00f1a de cada plato: qu\u00e9 hay que rellenar y \u0001c\u00f3mo le llegan los par\u00e1metros\u0001 al c\u00f3digo, que es lo que el examen pregunta. Es como saber que cada electrodom\u00e9stico va con su enchufe: un notebook lee widgets, un script lee la l\u00ednea de comandos."
+  },
+  {
+   "t": "codigo",
+   "x": "tasks:\n  - task_key: informe                 # SQL: fichero .sql\n    sql_task:\n      file: {path: /Workspace/etl/informe.sql}\n      warehouse_id: abcd1234\n  - task_key: modelos                 # dbt\n    dbt_task:\n      project_directory: /Workspace/dbt/ventas\n      commands: [\"dbt deps\", \"dbt run\"]\n      warehouse_id: abcd1234\n  - task_key: transformar             # Python wheel\n    python_wheel_task:\n      package_name: etl_ventas\n      entry_point: main\n      named_parameters: {fecha: \"2027-01-18\"}\n    libraries:\n      - whl: /Volumes/main/libs/wheels/etl_ventas-1.0-py3-none-any.whl\n  - task_key: exportar                # Python script\n    spark_python_task:\n      python_file: /Workspace/etl/exportar.py\n      parameters: [\"--dia\", \"2027-01-18\"]"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Tarea\u0001",
+     "\u0001Qu\u00e9 indicas\u0001",
+     "\u0001C\u00f3mo llegan los par\u00e1metros\u0001"
+    ],
+    [
+     "Notebook",
+     "Ruta del notebook",
+     "\u0003base_parameters\u0003 \u2192 \u0003dbutils.widgets.get\u0003"
+    ],
+    [
+     "Python script",
+     "Ruta del .py (\u0003python_file\u0003)",
+     "Lista \u2192 \u0003sys.argv\u0003 o argparse"
+    ],
+    [
+     "Python wheel",
+     "\u0003package_name\u0003 + \u0003entry_point\u0003",
+     "\u0003named_parameters\u0003 \u2192 \u0003--fecha=2027-01-18\u0003; o lista \u0003parameters\u0003"
+    ],
+    [
+     "JAR",
+     "\u0003main_class_name\u0003 + el .jar en \u0003libraries\u0003",
+     "Lista \u2192 el \u0003args\u0003 del \u0003main\u0003"
+    ],
+    [
+     "SQL",
+     "Query, fichero .sql, dashboard o alerta + warehouse",
+     "Par\u00e1metros de la consulta"
+    ],
+    [
+     "dbt",
+     "Carpeta del proyecto + lista \u0003commands\u0003",
+     "Dentro de los propios comandos dbt"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "\u0001SQL\u0001 tiene cuatro variantes: una consulta guardada (Query), un fichero \u0003.sql\u0003, refrescar un dashboard o evaluar una alerta de SQL. Las cuatro van en un \u0001SQL warehouse\u0001 (pro o serverless)."
+  },
+  {
+   "t": "p",
+   "x": "\u0001dbt\u0001 ejecuta, en orden, los comandos de la lista (\u0003dbt deps\u0003, \u0003dbt seed\u0003, \u0003dbt run\u0003, \u0003dbt test\u0003\u2026). El SQL que dbt genera lo ejecuta el \u0001SQL warehouse\u0001 que eliges en \u0003warehouse_id\u0003; no hace falta escribir a mano el \u0003profiles.yml\u0003 de conexi\u00f3n."
+  },
+  {
+   "t": "p",
+   "x": "\u0001Wheel\u0001 y \u0001JAR\u0001 son c\u00f3digo ya empaquetado (un .whl de Python, un .jar de Java o Scala): el paquete se adjunta como librer\u00eda de la tarea y se dice qu\u00e9 funci\u00f3n o clase arranca. Un \u0001Python script\u0001 es un .py suelto, del workspace o de Git, sin empaquetar."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Wheel: \u0003package_name\u0003 es el nombre del paquete y \u0003entry_point\u0003, la funci\u00f3n de arranque declarada en el paquete."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 En notebooks, widgets; en scripts, wheels y JAR, argumentos de l\u00ednea de comandos: \u0003dbutils.widgets.get\u0003 no sirve ah\u00ed."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Mismo c\u00f3digo, dos formas: si cambia poco y se reutiliza en varios jobs, wheel (versi\u00f3n fija, se instala igual en todos lados); si es un script sencillo, Python script."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"ejecutar el c\u00f3digo Java ya compilado en un .jar\" \u2192 tarea JAR con \u0003main_class_name\u0003, no un notebook que lo llame; \"los comandos dbt run y dbt test\" \u2192 una sola tarea dbt con los dos en \u0003commands\u0003."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 SQL = query, fichero, dashboard o alerta, en SQL warehouse \u00b7 dbt = \u0003commands\u0003 + warehouse \u00b7 wheel = \u0003package_name\u0003 + \u0003entry_point\u0003 \u00b7 JAR = \u0003main_class_name\u0003 \u00b7 script = \u0003sys.argv\u0003."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

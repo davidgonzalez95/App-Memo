@@ -1,0 +1,20 @@
+# Llega un run y el anterior sigue en marcha
+> 3
++ Sin cola: **Skipped**. Con cola: **Queued** hasta que haya sitio.
+
+# max_concurrent_runs y la cola
+> 4
+
+# UI de runs frente a system tables
++ **Jobs & Pipelines → Runs**: todos los jobs, pero solo **60 días**.
++ **system.lakeflow**: más de un año, con SQL.
+
+# Las system tables de jobs
+> 6
+
+# Nombre actual de un job en system.lakeflow.jobs
+> 8
++ Patrón: **ROW_NUMBER() OVER (PARTITION BY workspace_id, job_id ORDER BY change_time DESC)** y quedarse con rn = 1.
+
+# Runs largos en job_run_timeline
+> 9

@@ -1,0 +1,31 @@
+# Cuatro triggers de un job
+> 4
+
+# Cron de Databricks
++ Formato **Quartz**: 6 campos que empiezan por los **segundos** (0 30 7 ? * MON-FRI = 7:30 de lunes a viernes).
++ Sin **timezone_id**, se usa **UTC**.
+
+# Ajustes de file arrival
++ **wait_after_last_change_seconds**: espera a que dejen de llegar ficheros antes de arrancar.
++ **min_time_between_triggers_seconds**: tiempo mínimo entre dos ejecuciones.
++ Solo vigila rutas de **Unity Catalog** (volúmenes o external locations).
+
+# Continuo no es streaming
++ Lanza **ejecuciones una tras otra**: siempre hay una en marcha.
+
+# Quartz: el ? y el cron de Unix
++ Si se fija el día de la semana, el día del mes va con **?** (y al revés): **0 0 8 ? * MON** = lunes 8:00.
++ "0 8 * * 1" es cron de **Unix** (5 campos): hay que añadir los segundos.
++ Más: **0 */15 * * * ?** = cada 15 min · **0 0 6 1 * ?** = día 1 de cada mes a las 6:00.
+
+# ANY_UPDATED frente a ALL_UPDATED
++ **ANY_UPDATED**: basta con que cambie una tabla de la lista.
++ **ALL_UPDATED**: espera a que cambien **todas**.
++ Solo tablas de **Unity Catalog** (no del Hive metastore).
+
+# El trigger es del job
++ Un trigger arranca el **job entero**, no una tarea. Si dos partes arrancan por cosas distintas, van en jobs distintos.
+
+# Job pausado o sin trigger
++ Programa en **PAUSED**: no corre a su hora, pero **Run now** sigue funcionando.
++ Sin trigger: a mano, con la API o la CLI, o desde otro job con **Run Job**.

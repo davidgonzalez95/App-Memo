@@ -1,0 +1,10 @@
+# Las cinco pistas del enunciado
+> 1
+
+# Del origen sale la familia
+> 3
++ Auto Loader **no lee** Salesforce ni PostgreSQL: mira primero el origen.
+
+# 2 millones de JSON al día, esquema cambiante, cada hora y barato
+> 9
++ Auto Loader + **addNewColumns** + **file notification** + **availableNow**.

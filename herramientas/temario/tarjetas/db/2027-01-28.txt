@@ -1,0 +1,22 @@
+# Storage credential y external location: qué es cada una
++ **Storage credential**: la identidad de nube con la que UC entra al bucket (rol IAM, managed identity, cuenta de servicio). La llave.
++ **External location**: una **URL** + esa credencial, registrada en UC. La puerta: los permisos se dan sobre ella.
+
+# Crear una external location
+> 1
+
+# Privilegios de una external location
+> 3
+
+# Leer ficheros por ruta y MANAGED LOCATION de un catálogo
+> 4 5
+
+# Workspace bindings
++ Catálogo **aislado (ISOLATED)** y enlazado a ciertos workspaces: solo se usa desde ellos. Cada enlace: **lectura y escritura** o **solo lectura**.
++ Privilegios = **quién**; binding = **desde dónde**. Hacen falta los dos.
+
+# Mismo usuario, distinto workspace
+> 7
+
+# Desde dev no se debe escribir en prod
+> a10:0

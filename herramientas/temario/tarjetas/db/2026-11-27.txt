@@ -1,0 +1,15 @@
+# Spark es perezoso
++ filter, join o withColumn solo apuntan la receta; nada corre hasta una **acción** (count, show, write).
++ Cada acción repite la receta entera desde la fuente.
+
+# cache()
+> 2
++ Solo marca: guarda al llegar la **primera acción**. Compensa solo si se **reutiliza**; al acabar, **unpersist()**.
++ persist() deja elegir dónde (memoria, disco o ambos). En serverless no hay caché de DataFrames.
+
+# Cambiar el umbral de broadcast
++ spark.conf.set("**spark.sql.autoBroadcastJoinThreshold**", 50 * 1024 * 1024). **-1** lo desactiva.
+
+# Medir si un ajuste mejoró
++ Misma consulta y mismos datos, antes y después, frente a una **baseline**.
++ En la Spark UI: duración, shuffle read/write, **spill** a disco y tipo de join.

@@ -1,0 +1,359 @@
+? A team wants a third-party weather dataset that is offered free in the Databricks Marketplace. How does the data usually arrive in their workspace?
+= Through Delta Sharing, as a read-only catalog in Unity Catalog, without copying files by hand
+- As a ZIP of CSV files that must be uploaded to a volume
+- Through a Lakeflow Connect connector that copies it every night
+- As a notebook that downloads the data from the provider's API
+! Los datos del Marketplace se entregan con Delta Sharing: aparecen como un catálogo de solo lectura que se consulta como cualquier tabla.
+@ s1
+
+? Engineers explore and debug notebooks interactively during the day. The finished code then runs every night as a scheduled job. Which compute choice is the most cost-effective?
+= All-purpose (or serverless notebook) compute for development, and job compute or serverless jobs for the nightly run
+- One all-purpose cluster for both, kept running day and night
+- Job compute for development, so engineers share one cluster
+- A SQL warehouse for both, since it starts faster
+! El all-purpose es para trabajo interactivo; para producción se usa job compute (se crea y se borra con el job, más barato) o serverless. Dejar un all-purpose encendido para el job cuesta más.
+@ 2026-10-17
+
+? A streaming job writes to a Delta table every minute. After a few weeks, the table has hundreds of thousands of small files and queries are slow. Which Delta command compacts them into fewer, larger files?
+= OPTIMIZE
+- VACUUM
+- REFRESH TABLE
+- DESCRIBE DETAIL
+! OPTIMIZE junta ficheros pequeños en otros más grandes. VACUUM solo borra ficheros que ya no usa ninguna versión reciente; no compacta.
+@ s1
+
+? A JSON batch load must stop with an error as soon as a malformed record appears, instead of loading it as NULL or skipping it. Which read option does this?
+= .option("mode", "FAILFAST")
+- .option("mode", "PERMISSIVE")
+- .option("mode", "DROPMALFORMED")
+- .option("multiLine", "true")
+! FAILFAST para en el primer registro roto. PERMISSIVE (por defecto) lo carga con NULL y lo guarda en la columna de corruptos; DROPMALFORMED lo salta sin avisar.
+@ 2026-11-05
+
+? orders has four rows with these items arrays: [A, B], [], NULL and [C, D, E]. How many rows does orders.select("id", F.explode("items")) return?
+= 5
+- 7
+- 4
+- 6
+! explode da una fila por elemento: 2 + 3 = 5. Los pedidos con array vacío o NULL desaparecen; con explode_outer saldrían 7.
+@ 2026-11-06
+
+? A bronze STRING column raw holds JSON with a field total. The query SELECT sum(raw:total) FROM bronze.sales should return a numeric sum, and the team wants to make the type explicit. Which expression should be summed?
+= raw:total::double
+- raw.total
+- to_json(raw:total)
+- raw:total::string
+! El operador : devuelve texto. Con ::double se convierte en número, y así la suma es clara.
+@ 2026-11-07
+
+? COPY INTO loads CSV files into an existing table. New files now include an extra column, and the column must be added to the table automatically. Which option should be used?
+= COPY_OPTIONS ('mergeSchema' = 'true')
+- COPY_OPTIONS ('force' = 'true')
+- FORMAT_OPTIONS ('header' = 'false')
+- PATTERN = '*_new.csv'
+! mergeSchema en COPY_OPTIONS deja que la tabla gane columnas nuevas. force solo vuelve a cargar ficheros ya cargados.
+@ 2026-10-22
+
+? A new Auto Loader stream is started on a folder that already holds two years of files that were loaded by another process. Only files arriving from now on must be ingested. Which option fits?
+= cloudFiles.includeExistingFiles set to false
+- cloudFiles.maxFilesPerTrigger set to 0
+- cloudFiles.schemaEvolutionMode set to none
+- trigger(availableNow=True)
+! Por defecto Auto Loader también procesa los ficheros que ya estaban. includeExistingFiles = false hace que empiece solo con los nuevos.
+@ s2
+
+? An engineer writes an Auto Loader stream with df.writeStream.toTable("main.bronze.events"). The stream fails at start, asking where to keep its progress. What must be added?
+= .option("checkpointLocation", "/Volumes/main/bronze/chk/events")
+- .option("cloudFiles.schemaHints", "id INT")
+- .trigger(processingTime="1 minute")
+- .outputMode("complete")
+! Un stream que escribe a una tabla necesita checkpointLocation: ahí guarda qué ha procesado para seguir tras un fallo sin repetir ni perder datos.
+@ 2026-10-20
+
+? A silver job applies a Python UDF that only converts a column to upper case and trims it. On 2 billion rows it is very slow. What is the best change?
+= Replace the UDF with the built-in functions F.upper and F.trim
+- Add more shuffle partitions before calling the UDF
+- Cache the DataFrame before calling the UDF
+- Convert the DataFrame to pandas and use pandas string methods
+! Las funciones integradas corren dentro del motor (y con Photon); una UDF de Python obliga a pasar cada fila a Python. toPandas traería todo al driver.
+@ s2
+
+? A Python notebook must list the files in the volume main.raw.landing before processing them. Which call works?
+= dbutils.fs.ls("/Volumes/main/raw/landing/")
+- dbutils.fs.ls("main.raw.landing")
+- spark.table("main.raw.landing").collect()
+- dbutils.widgets.get("/Volumes/main/raw/landing/")
+! Los volúmenes se usan con rutas /Volumes/catálogo/esquema/volumen/. El nombre de tres partes con puntos es para tablas, no para rutas de ficheros.
+@ 2026-10-14
+
+? An engineer writes spark.read.format("cloudFiles").option("cloudFiles.format", "json").load(path) and gets an error. What is wrong?
+= Auto Loader is a streaming source, so it must be used with spark.readStream
+- cloudFiles.format must be "cloudFiles" as well
+- Auto Loader cannot read JSON, only CSV and Parquet
+- The path must point to a single file, not a folder
+! cloudFiles solo funciona con readStream. Para cargar como un batch se usa readStream con trigger(availableNow=True).
+@ 2026-10-24
+
+? A data engineer must add a column total = qty * price while keeping all existing columns, writing the formula as a SQL expression. Which call does this?
+= df.selectExpr("*", "qty * price AS total")
+- df.selectExpr("qty * price AS total")
+- df.select("qty * price AS total")
+- df.withColumnRenamed("qty * price", "total")
+! selectExpr acepta expresiones SQL; con "*" se conservan todas las columnas. Sin el "*" solo quedaría total, y select con texto busca una columna con ese nombre.
+@ 2026-11-19
+
+? A data engineer wants to see the columns and data types of silver.sales, not its versions. Which command fits?
+= DESCRIBE TABLE silver.sales
+- DESCRIBE HISTORY silver.sales
+- SHOW GRANTS ON TABLE silver.sales
+- OPTIMIZE silver.sales
+! DESCRIBE TABLE enseña columnas y tipos; DESCRIBE HISTORY enseña las versiones de la tabla.
+@ 2026-11-20
+
+? A report query is written as SELECT * FROM orders o, customers c WHERE o.amount > 100. It returns billions of rows and runs for hours. orders has 2 million rows and customers 5,000. What happened?
+= It is a cross join, because there is no join condition between the two tables
+- It is a broadcast join that copied orders to every executor
+- The amount filter is applied after an inner join, multiplying rows
+- It is a union of the two tables that keeps duplicates
+! Sin condición que una las tablas, cada fila de orders se combina con todas las de customers (n × m). Falta o.customer_id = c.customer_id.
+@ 2026-11-18
+
+? The team needs only the orders whose items array has more than 3 elements, without changing the number of rows per order. Which filter is correct?
+= df.filter(F.size("items") > 3)
+- df.filter(F.array_contains("items", 3))
+- df.select(F.explode("items")).filter("count > 3")
+- df.groupBy("items").count().filter("count > 3")
+! size cuenta los elementos del array sin abrirlo. Explotar y volver a agrupar sería más caro y cambia las filas.
+@ 2026-11-23
+
+? Which call returns exactly the same result as df.distinct()?
+= df.dropDuplicates()
+- df.dropDuplicates(["id"])
+- df.dropna()
+- df.groupBy("id").count()
+! dropDuplicates sin columnas compara todas, igual que distinct. Con ["id"] deja una fila por id, que no es lo mismo.
+@ 2026-11-24
+
+? A partner requires exactly one CSV file per day. The DataFrame has 200 partitions and is small. Which change produces a single output file, and what is its cost?
+= coalesce(1) before writing; the write runs in a single task, which is fine for small data
+- repartition(200) before writing; it produces one file per executor
+- cache() before writing; cached data is written as one file
+- spark.sql.shuffle.partitions = 1 after the write; it merges the files afterwards
+! Cada partición escribe un fichero, así que una partición da un fichero. coalesce(1) junta sin shuffle completo, pero todo lo escribe una sola task: bien con pocos datos, mal con muchos.
+@ 2026-11-26
+
+? Automatic broadcast joins keep causing driver memory errors on a cluster, and the team wants Spark never to broadcast unless a hint asks for it. Which setting does this?
+= spark.sql.autoBroadcastJoinThreshold set to -1
+- spark.sql.autoBroadcastJoinThreshold set to 0 MB on the driver only
+- spark.sql.shuffle.partitions set to -1
+- spark.sql.adaptive.enabled set to true
+! Con el umbral a -1 Spark no hace broadcast por su cuenta; con broadcast() o el hint todavía se puede forzar.
+@ 2026-11-27
+
+? In a declarative pipeline, an engineer's function decorated with @dp.table ends with df.write.mode("overwrite").saveAsTable("silver_orders"). The pipeline does not behave as expected. What should the function do instead?
+= Return the DataFrame and let the pipeline create and update the table
+- Call df.cache() and return nothing
+- Use df.writeStream.toTable inside the function
+- Call spark.sql("REFRESH TABLE silver_orders") after the write
+! En los pipelines declarativos se declara qué tabla quieres: la función devuelve un DataFrame y el motor decide cómo y cuándo escribirlo. No se escribe saveAsTable.
+@ 2026-12-01
+
+? A small reference table changes several times a minute. Users must always see the current data, to the second, and the query is cheap. Which object fits best in gold?
+= A view
+- A materialized view refreshed every hour
+- A temporary view in the user's session
+- A streaming table over the reference table
+! Una vista siempre muestra el dato actual porque recalcula en cada consulta, y aquí calcular es barato. Una vista materializada muestra el último refresco.
+@ 2026-11-30
+
+? Two weeks after go-live, a bug is found in the silver cleaning logic: some valid rows were dropped. Bronze has been loaded as-is all along. What is the right fix?
+= Fix the logic and rebuild silver from bronze
+- Ask the source system to resend two weeks of data
+- Patch silver with manual INSERT statements for the missing rows
+- Restore bronze to an older version and reload it
+! Bronze guarda lo que llegó, sin tocar, justo para esto: si la limpieza falla, se vuelve a generar silver desde bronze.
+@ 2026-11-10
+
+? A job must process each of the 12 months of last year with the same notebook. An engineer tries to make the task depend on itself so it repeats, and the job cannot be saved. What should be used?
+= A For each task with the 12 months as inputs
+- An If/else task that points back to the notebook task
+- max_retries: 11 on the notebook task
+- A continuous trigger that stops after 12 runs
+! Un DAG no admite ciclos. Para repetir una tarea con distintos valores está For each. Usar reintentos para repetir mezclaría fallos con trabajo normal.
+@ 2026-12-09
+
+? A task calls a service that needs about 10 minutes to recover after an outage. Retries must wait 10 minutes between attempts. Which setting does this?
+= min_retry_interval_millis: 600000
+- timeout_seconds: 600
+- max_retries: 10
+- retry_on_timeout: true
+! min_retry_interval_millis es la espera entre reintentos (600000 ms = 10 min). timeout_seconds es el tiempo máximo de un intento.
+@ 2026-12-10
+
+? Inside one job, task clean writes silver.orders and task report must run after it. An engineer proposes giving report a table update trigger on silver.orders. What is the better design?
+= Make report depend on clean in the job's DAG
+- Keep the table update trigger and remove the dependency
+- Schedule report 30 minutes after the job starts
+- Put clean and report in two jobs with the same schedule
+! Dentro de un mismo job, el orden se resuelve con dependencias del DAG. Los triggers deciden cuándo arranca un job entero, por ejemplo entre equipos.
+@ 2026-12-15
+
+? Task decide reads a value from task count with dbutils.jobs.taskValues.get. Sometimes count skips setting the key, and decide must then use 0 instead of failing. What should decide write?
+= dbutils.jobs.taskValues.get(taskKey="count", key="rows", default=0)
+- dbutils.jobs.taskValues.get(key="rows")
+- dbutils.widgets.get("rows") or 0
+- dbutils.jobs.taskValues.set(key="rows", value=0)
+! taskValues.get recibe la tarea, la clave y un default que se usa si la clave no está.
+@ 2026-12-09
+
+? A production job runs on an all-purpose cluster that stays on all day because analysts also use it. Costs are high, and the job sometimes slows down when analysts run heavy queries. What should change?
+= Run the job on its own job cluster or on serverless jobs compute
+- Increase the all-purpose cluster's auto-termination time
+- Add a retry policy to the job's tasks
+- Move the analysts to the job cluster
+! Para producción se usa job cluster (se crea para el job y se borra al acabar, más barato) o serverless. Así el job no compite con los analistas.
+@ 2026-12-03
+
+? A job has a table update trigger on main.silver.orders and main.silver.returns with the condition ANY_UPDATED. Team A updates only orders at 10:00. What happens?
+= The job starts, because one of the listed tables changed
+- Nothing, until returns is updated as well
+- The job starts twice, once per table in the list
+- The job fails, because returns has no new data
+! Con ANY_UPDATED basta con que cambie una de las tablas de la lista; con ALL_UPDATED esperaría a que cambien todas.
+@ 2026-12-14
+
+? Only the task export of a job needs the parameter file_format = "parquet". The other tasks do not use it. Where should it be defined?
+= As a base_parameter of the export task
+- As a job parameter, so every task receives it
+- As a task value set by the first task
+- As a bundle variable with no default
+! Los parámetros de job llegan a todas las tareas; base_parameters son solo de esa tarea.
+@ 2026-12-16
+
+? An engineer runs databricks bundle deploy -t dev for a bundle that contains one job. Which statement is correct?
+= The job is created or updated in the workspace, but it does not start; databricks bundle run starts it
+- The job is created and its first run starts at once
+- Only the files are uploaded; the job must be created by hand
+- The job runs once and is then deleted
+! deploy sube ficheros y crea o actualiza recursos; para lanzar el job hace falta bundle run (o su trigger).
+@ 2026-12-24
+
+? An engineer wants to start a new feature in a Git folder without changing main until the work is reviewed. What should they do first?
+= Create a new branch from main in the Git folder and commit to it
+- Commit directly to main and revert later if needed
+- Clone the repository a second time into the same folder
+- Export the notebooks, edit them offline, and import them into main
+! Una rama es un borrador que no toca main hasta que se aprueba con una pull request.
+@ 2026-12-17
+
+? Luis's pull request was approved and merged into main in GitHub. Ana's Git folder is on main, but she still sees the old code. What should Ana do?
+= Pull in her Git folder to bring the new commits from the remote
+- Commit and push her Git folder to main
+- Reset her Git folder, which downloads the merge
+- Open a new pull request from main to main
+! Pull trae a tu carpeta los commits que otros han subido. Reset borra tus cambios sin commit, no es la forma de actualizar.
+@ 2026-12-18
+
+? A production job reads its notebooks with git_source from the main branch. The team also wants the job definition, its cluster settings and per-environment values versioned in Git and deployed the same way to test and prod. What should they adopt?
+= A bundle with databricks.yml and targets for test and prod
+- A second job with git_source pointing to a test branch
+- A Git folder in production that someone pulls by hand
+- Exporting the job JSON from the UI after each change
+! git_source solo versiona el código. Un bundle versiona también el job, el cluster y los valores de cada entorno, y lo despliega igual en todos.
+@ 2026-12-18
+
+? A bundle defines a declarative pipeline under resources.pipelines.orders_pipeline. After deploying to dev, how can the engineer start an update from the terminal?
+= databricks bundle run -t dev orders_pipeline
+- databricks bundle deploy -t dev orders_pipeline
+- databricks bundle validate -t dev orders_pipeline
+- databricks pipelines create orders_pipeline
+! bundle run lanza un job o un pipeline ya desplegado, usando la clave del recurso.
+@ 2026-12-24
+
+? A job run shows four tasks: two Succeeded, one Failed and one Upstream failed. Where should the engineer look first to find the error message?
+= In the run of the Failed task, which shows its output and the exception
+- In the run of the Upstream failed task, which holds the real error
+- In the job's schedule settings
+- In the system table of SQL warehouse queries
+! Upstream failed solo dice que falló algo antes. El error está en la tarea Failed: al abrirla se ven la salida y el mensaje de la excepción.
+@ 2026-12-28
+
+? In the Spark UI, which view of a stage best shows that the data is skewed?
+= Summary Metrics of the tasks, where the max duration and shuffle read are far above the median
+- The list of jobs, where one job has more stages than the others
+- The Environment tab, where spark.sql.shuffle.partitions is 200
+- The SQL tab, where the query has an Exchange node
+! El skew se ve comparando máximo y mediana en las métricas de las tasks de un stage. Un Exchange solo dice que hay shuffle.
+@ 2026-12-29
+
+? A table is partitioned by event_date. The team wants to switch to Liquid Clustering with CLUSTER BY (event_date, country) and keep partitioning as well. What is the problem?
+= Liquid Clustering cannot be combined with partitioning on the same table
+- Liquid Clustering supports only one clustering key
+- Liquid Clustering requires ZORDER BY on the same columns
+- Liquid Clustering works only on external tables
+! Liquid Clustering no se combina con particionado ni con ZORDER en la misma tabla: hay que elegir.
+@ 2026-12-31
+
+? After a teammate installed a library in a shared cluster's Libraries tab, other notebooks fail with ImportError on pandas. The library requires pandas<2, while the Databricks Runtime ships pandas 2.x. What is the best fix?
+= Remove it from the cluster and install it with a pinned version via %pip in the notebook that needs it
+- Upgrade every notebook to call pandas 1.x by hand
+- Restart the cluster so the libraries load in another order
+- Add an init script that deletes pandas from all nodes
+! Instalar en el cluster afecta a todos los que lo usan. %pip en el notebook que la necesita no rompe a los demás, y fijar versiones evita sorpresas.
+@ 2027-01-04
+
+? An auditor asks which principals currently hold privileges on the table finance.gold.ledger. Which command shows this?
+= SHOW GRANTS ON TABLE finance.gold.ledger
+- DESCRIBE HISTORY finance.gold.ledger
+- DESCRIBE DETAIL finance.gold.ledger
+- SHOW TABLES IN finance.gold
+! SHOW GRANTS lista quién tiene qué privilegio sobre un objeto. DESCRIBE HISTORY muestra las versiones de la tabla.
+@ 2027-01-07
+
+? A new table will be used only inside Databricks. The team wants its files to be deleted when the table is dropped and wants predictive optimization to maintain it. Which table type fits?
+= A managed table, created without LOCATION
+- An external table with LOCATION in an external location
+- An external table, then converted with predictive optimization
+- A temporary view saved with CREATE TEMP VIEW
+! En una tabla managed, Unity Catalog decide dónde van los ficheros y los borra con DROP; además predictive optimization solo trabaja con tablas managed.
+@ 2027-01-06
+
+? A row filter on sales.orders shows each user only their region. A new analyst in the eu group still gets a permission error when querying the table. What is missing?
+= The SELECT grant (plus USE CATALOG and USE SCHEMA), since a row filter does not give access
+- Membership in the admins group named in the filter function
+- A column mask on region for the eu group
+- MANAGE on the row filter function
+! El filtro no da permisos, solo recorta lo que ya puedes ver. Siguen haciendo falta las tres llaves para leer.
+@ 2027-01-12
+
+? An ABAC policy must mask tagged columns for every user in the account except the group hr. Which clause sets who the policy applies to?
+= TO `account users` EXCEPT `hr`
+- MATCH COLUMNS has_tag('hr') AS c
+- WHEN is_account_group_member('hr')
+- ON CATALOG hr
+! TO dice a quién se aplica y EXCEPT a quién no. MATCH COLUMNS elige las columnas y WHEN las tablas.
+@ 2027-01-13
+
+? In Unity Catalog, what is the difference between a storage credential and an external location?
+= The credential holds the cloud identity used to access storage; the external location pairs a cloud path with that credential
+- The credential is a user's password; the external location is a managed table
+- They are the same object with two names
+- The external location holds the cloud identity; the credential lists allowed paths
+! La storage credential es la identidad con la que Unity Catalog entra al almacenamiento. La external location registra una ruta junto con esa credencial, y sobre ella se dan permisos.
+@ 2027-01-06
+
+? An admin runs REVOKE SELECT ON TABLE sales.gold.summary TO analysts and gets a syntax error. What should be written?
+= REVOKE SELECT ON TABLE sales.gold.summary FROM analysts
+- DENY SELECT ON TABLE sales.gold.summary TO analysts
+- GRANT NO SELECT ON TABLE sales.gold.summary TO analysts
+- DROP GRANT SELECT ON TABLE sales.gold.summary FOR analysts
+! GRANT usa TO y REVOKE usa FROM. DENY no existe en Unity Catalog.
+@ 2027-01-07
+
+? A nightly job must read and write Unity Catalog tables with an identity that is not tied to any employee. Which principal should receive the grants and run the job?
+= A service principal
+- The personal account of the team lead
+- A shared user account whose password the team knows
+- The metastore admin account
+! Un service principal es un «usuario robot» para máquinas y es uno de los principales a los que se dan permisos. No depende de que nadie se vaya de la empresa.
+@ 2027-01-07

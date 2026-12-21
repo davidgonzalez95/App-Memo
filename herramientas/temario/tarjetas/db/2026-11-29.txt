@@ -1,0 +1,9 @@
+# avg de 10, NULL y 30
++ **20.0**: los NULL no cuentan ni en la suma ni en el número de filas.
+
+# 200 particiones casi vacías tras un groupBy
++ Las junta **AQE** (Adaptive Query Execution) en plena ejecución.
+
+# Carga duplicada con filas idénticas
++ **df.distinct()**: quita las filas iguales en todas las columnas.
++ dropDuplicates(["load_date"]) dejaría una fila por fecha.

@@ -1,0 +1,191 @@
+? A data engineer runs LIST 's3://acme-raw/landing/' from a notebook on a Unity Catalog cluster and gets a permission error. The path is covered by the external location raw_loc. What is the most likely missing privilege?
+= READ FILES on the external location raw_loc
+- SELECT on the storage credential behind raw_loc
+- USE SCHEMA on the schema that will hold the tables
+- CREATE EXTERNAL TABLE on the metastore
+! Leer o listar ficheros por ruta pide READ FILES en la external location que contiene esa ruta. SELECT es para tablas, no para credenciales, y CREATE EXTERNAL TABLE sirve para crear tablas, no para listar.
+@ 2027-01-28
+
+? Which SQL statement registers the path s3://acme-raw/landing as an external location that uses the existing storage credential cred_raw?
+= CREATE EXTERNAL LOCATION raw_loc URL 's3://acme-raw/landing' WITH (STORAGE CREDENTIAL cred_raw)
+- CREATE EXTERNAL TABLE raw_loc LOCATION 's3://acme-raw/landing' USING cred_raw
+- CREATE STORAGE LOCATION raw_loc PATH 's3://acme-raw/landing' CREDENTIAL cred_raw
+- ALTER STORAGE CREDENTIAL cred_raw ADD URL 's3://acme-raw/landing'
+! La sintaxis es CREATE EXTERNAL LOCATION nombre URL 'ruta' WITH (STORAGE CREDENTIAL credencial). Las otras mezclan tablas con locations o inventan comandos.
+@ 2027-01-28
+
+? An admin wants the new catalog finance to store its managed tables under s3://acme-fin/, a path covered by the external location fin_loc. Besides CREATE CATALOG on the metastore, which privilege on fin_loc is required?
+= CREATE MANAGED STORAGE
+- CREATE EXTERNAL TABLE
+- WRITE FILES
+- CREATE EXTERNAL VOLUME
+! Usar una external location como MANAGED LOCATION de un catálogo o esquema pide CREATE MANAGED STORAGE. CREATE EXTERNAL TABLE es para tablas external y WRITE FILES para escribir ficheros por ruta.
+@ 2027-01-28
+
+? A company has one Unity Catalog metastore shared by its dev and prod workspaces. The catalog prod must not be usable at all from the dev workspace, even by users who have privileges on it. What should the admin configure?
+= Make the catalog prod isolated and bind it only to the prod workspace
+- Revoke USE CATALOG on prod from every user who works in dev
+- Create a second metastore in the same region for the dev workspace
+- Add a row filter on every table of prod that checks the workspace
+! Un workspace binding dice desde qué workspaces se usa un catálogo, sin tocar los permisos. Revocar quitaría el acceso también desde prod, y un workspace solo puede tener un metastore por región.
+@ 2027-01-28
+
+? The catalog prod is bound to the prod workspace with read-write access and to the dev workspace with read-only access. A user with SELECT and MODIFY on prod.gold.sales runs an INSERT into that table from the dev workspace. What happens?
+= The INSERT fails, because the dev binding is read-only
+- The INSERT succeeds, because the user has MODIFY on the table
+- The INSERT succeeds but is rolled back at the end of the day
+- The INSERT fails, because MODIFY is not inherited from the catalog
+! Un enlace de solo lectura impide escribir desde ese workspace aunque el usuario tenga MODIFY. Desde prod el mismo INSERT funcionaría.
+@ 2027-01-28
+
+? A user can read prod.gold.sales from the prod workspace. The same user opens the analytics workspace, which uses the same metastore, and the catalog prod does not appear. What is the most likely reason?
+= The catalog prod is isolated and not bound to the analytics workspace
+- The user lacks SELECT on the table in the analytics workspace
+- Catalogs are only visible from the workspace where they were created
+- The analytics workspace needs its own copy of the table
+! Los privilegios de Unity Catalog son los mismos en todos los workspaces del metastore. Si el catálogo no aparece en uno, es que está aislado y ese workspace no está enlazado.
+@ 2027-01-28
+
+? A platform team gives each data team access to its own folder in a shared bucket. What does Databricks recommend granting?
+= Privileges on one external location per folder, not on the storage credential
+- READ FILES on the storage credential to every team
+- The cloud IAM role to each team so they can read their folder
+- ALL PRIVILEGES on the metastore to the team leads
+! Se recomienda dar permisos sobre external locations, una por ruta, y no sobre la credencial ni dar a la gente la identidad de nube: así cada grupo solo llega a su carpeta.
+@ 2027-01-28
+
+? Which statement about storage credentials and external locations in Unity Catalog is correct?
+= One storage credential can be used by several external locations, each with its own URL
+- Each external location must have its own storage credential
+- A storage credential contains a URL and replaces the external location
+- External locations store table data inside the metastore
+! Una credencial (la identidad de nube) puede servir a varias external locations; cada location es una ruta concreta con sus propios permisos.
+@ 2027-01-28
+
+? A workspace binding is set so that the catalog hr can be used only from the hr workspace. An analyst in the hr workspace has no privileges on the catalog. Can the analyst query hr.core.employees?
+= No, because a binding does not grant privileges; USE CATALOG, USE SCHEMA and SELECT are still needed
+- Yes, because users of a bound workspace get read access automatically
+- Yes, but only through a SQL warehouse
+- No, because bound catalogs can only be read by the metastore admin
+! El binding solo dice desde dónde; el acceso sigue pidiendo los GRANT de siempre. Hacen falta las dos cosas.
+@ 2027-01-28
+
+? Analysts in the dev workspace need to read production tables to test reports, but must never change them from dev. The same people write to prod from the prod workspace. What is the simplest setup?
+= Bind the prod catalog to dev as read-only and to prod as read-write
+- Give the analysts SELECT only, and grant MODIFY each morning in prod
+- Deep clone every prod table into the dev catalog every hour
+- Create a view per table in dev with a WHERE clause on the workspace
+! Un enlace de solo lectura deja leer desde dev y bloquea las escrituras allí, sin tocar los permisos que usan en prod.
+@ 2027-01-28
+
+? An engineer runs SELECT * FROM read_files('s3://acme-raw/landing/partner_a/', format => 'csv'). The external location raw_loc covers s3://acme-raw/landing. On which object does Unity Catalog check the engineer's privileges?
+= The external location raw_loc, which contains that path
+- A table named partner_a in the current schema
+- The storage credential, because external locations only check writes
+- No object, because read_files bypasses Unity Catalog
+! Al leer por ruta, Unity Catalog busca la external location que contiene la ruta y comprueba READ FILES en ella. read_files no se salta Unity Catalog.
+@ 2027-01-28
+
+? In Unity Catalog, what does a storage credential represent on AWS?
+= An IAM role that Unity Catalog assumes to access cloud storage
+- A personal access token that users paste into notebooks
+- A path in S3 that tables are allowed to use
+- A Databricks secret scope holding the bucket's access keys
+! En AWS la storage credential es un rol IAM (en Azure, una managed identity con access connector; en Google Cloud, una cuenta de servicio). La ruta es la external location, no la credencial.
+@ 2027-01-28
+
+? A data engineer must let the group etl read the secret pg_pwd in the scope db, without letting them change or delete secrets. Which command does this?
+= databricks secrets put-acl db etl READ
+- databricks secrets put-acl db etl WRITE
+- GRANT SELECT ON SECRET db.pg_pwd TO `etl`
+- databricks secrets put-secret db etl READ
+! Los secret scopes se protegen con ACL: READ deja leer y listar, WRITE además escribir y borrar. Los secretos no son objetos de Unity Catalog, así que no se usa GRANT.
+@ 2027-01-29
+
+? A user needs to add and delete secrets in the scope apis, but must not change who has access to the scope. Which permission on the scope is appropriate?
+= WRITE
+- READ
+- MANAGE
+- OWNER
+! WRITE incluye leer, escribir y borrar secretos. MANAGE además cambia la ACL y borra el scope, que aquí no se quiere. OWNER no es un permiso de scope.
+@ 2027-01-29
+
+? A notebook calls dbutils.secrets.list("apis"). What does it return?
+= The keys of the secrets in the scope, without their values
+- The keys and values, redacted only when printed
+- The names of all scopes in the workspace
+- The users and groups that can read the scope
+! list devuelve los metadatos (las claves). Los valores solo se obtienen con get, y los scopes se listan con listScopes.
+@ 2027-01-29
+
+? A security reviewer argues that secrets are safe because printing them in a notebook shows [REDACTED]. What is the correct response?
+= Redaction only hides the exact value in output; anyone with READ on the scope can still obtain it, so the ACL is the real protection
+- Redaction encrypts the value in memory, so it cannot be recovered in any way
+- Redaction prevents the value from being passed to any function
+- Redaction blocks the value from being sent over the network
+! La redacción solo cambia el valor exacto por [REDACTED] en la salida para evitar despistes. Quien puede leer el secreto puede sacarlo transformándolo; lo que protege es quién tiene READ.
+@ 2027-01-29
+
+? A cluster needs a database password as a Spark configuration property, without writing the password in the cluster settings. How should the value be set?
+= {{secrets/db/pg_pwd}}
+- dbutils.secrets.get("db", "pg_pwd")
+- ${secrets.db.pg_pwd}
+- secret://db/pg_pwd
+! En la Spark config o en variables de entorno del cluster, un secreto se referencia con {{secrets/scope/clave}}. dbutils solo funciona en el código del notebook.
+@ 2027-01-29
+
+? A production job currently runs as the engineer who created it. The engineer is leaving the company. What is the recommended change?
+= Set the job to run as a service principal that has only the privileges the job needs
+- Transfer the job to the engineer's manager and run it as that person
+- Give the job ALL PRIVILEGES on the metastore so it never fails
+- Recreate the job with the personal access token of another engineer
+! En producción los jobs corren como un service principal con mínimo privilegio: no dependen de una persona ni de su cuenta. Usar a otra persona o dar todos los privilegios repite el problema o lo agrava.
+@ 2027-01-29
+
+? A data engineer wants to change a job so it runs as the service principal etl-sp. The change is rejected. What is the engineer most likely missing?
+= The Service Principal: User role on etl-sp
+- The CAN VIEW permission on the job
+- MODIFY on every table the job writes
+- MANAGE on the catalog used by the job
+! Para poner un job a correr como un service principal hace falta el rol Service Principal: User sobre él. Los permisos de tablas los necesita el service principal, no quien configura el job.
+@ 2027-01-29
+
+? A CI pipeline deploys jobs to production. Which identity and credentials follow best practices?
+= A service principal using OAuth with a client ID and client secret stored as a secret
+- The personal access token of the team lead, saved in the repository
+- A shared user account whose password is known by the whole team
+- The workspace admin's username and password in environment variables
+! En CI se usa un service principal con OAuth (client ID y secret), y el secret guardado de forma segura. Tokens personales o cuentas compartidas atan la producción a personas.
+@ 2027-01-29
+
+? A team stores AWS access keys directly in a notebook to read s3://acme-raw/. What is the recommended alternative in Unity Catalog?
+= Register the path as an external location and grant READ FILES to the team's group
+- Move the keys to a markdown cell that is hidden from viewers
+- Store the keys in a Delta table with a column mask
+- Give every user their own copy of the keys
+! El acceso a buckets se gobierna con una external location y permisos de Unity Catalog; así nadie maneja claves de la nube. Esconder o enmascarar las claves no quita el riesgo.
+@ 2027-01-29
+
+? On Azure Databricks, a team uses a secret scope backed by Azure Key Vault. A data engineer tries to add a new secret to that scope with the Databricks CLI. What happens?
+= It fails, because Key Vault-backed scopes are read-only from Databricks; the secret must be added in Key Vault
+- It succeeds and the secret is copied to Key Vault automatically
+- It succeeds, but the secret is only visible in the current notebook
+- It fails, because Key Vault-backed scopes cannot be read from notebooks
+! Los scopes respaldados por Azure Key Vault solo se leen desde Databricks; los secretos se crean y cambian en Key Vault. Leerlos desde notebooks sí funciona.
+@ 2027-01-29
+
+? A nightly job reads bronze tables and writes silver tables. Following least privilege, which grants should its service principal receive on the tables, besides USE CATALOG and USE SCHEMA?
+= SELECT on the bronze tables and MODIFY (plus SELECT where it merges) on the silver tables
+- ALL PRIVILEGES on the whole catalog to avoid future failures
+- MODIFY on the bronze tables and SELECT on the silver tables
+- Ownership of every bronze and silver table
+! Mínimo privilegio: lee de bronze (SELECT) y escribe en silver (MODIFY, y SELECT si hace MERGE). ALL PRIVILEGES u ownership dan mucho más de lo que necesita.
+@ 2027-01-29
+
+? Which practice best avoids access problems when people join or leave a data team?
+= Grant privileges and ownership to groups, and add or remove people from the groups
+- Grant privileges to each person and revoke them one by one when they leave
+- Make every team member a metastore admin
+- Share one user account among the team
+! Con permisos y ownership en grupos, solo cambia quién está en el grupo; no quedan objetos huérfanos ni permisos sueltos por persona.
+@ 2027-01-29

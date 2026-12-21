@@ -1,0 +1,11 @@
+# Ficheros que deben sobrevivir al DROP
++ Tabla **external** con **LOCATION**.
+
+# Mínimo para SELECT en una tabla
++ **USE CATALOG, USE SCHEMA y SELECT**. Y los permisos, mejor a **grupos**.
+
+# Creó la tabla y nadie le dio permisos: ¿puede dar SELECT?
++ **Sí**: el **owner** tiene todos los privilegios sobre su objeto.
+
+# Cláusula ABAC que elige las columnas etiquetadas
++ **MATCH COLUMNS has_tag('pii') AS c** (y luego ON COLUMN c).

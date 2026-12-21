@@ -1,0 +1,15 @@
+# Juntar por varias claves
++ Lista de nombres: v.join(o, **["tienda", "fecha"]**).
++ Con menos claves de las necesarias, las filas **se multiplican**.
+
+# Claves con nombres distintos
++ Expresión con **&** y cada condición entre **paréntesis**: (p.id_cli == c.id) & (p.pais == c.pais).
++ and / or de Python dan error.
+
+# AMBIGUOUS_REFERENCE tras un join
+> 4
++ Arreglo: unir por nombre ("id"), elegir v.id o quitar una con **.drop(o.id)**.
+
+# USING en SQL
++ JOIN ... **USING (tienda, fecha)** = pasar el nombre en PySpark: una sola copia de la clave.
++ Con ON ... salen dos copias.

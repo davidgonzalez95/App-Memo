@@ -1,0 +1,16 @@
+# ¿Qué es un target?
++ Un destino de despliegue: **un workspace y unos valores**. Puede sobrescribir (override) variables y recursos.
+> 1
+
+# Común frente a target
++ Se fusionan: **lo que define el target gana**, lo demás se hereda.
+> 3
+
+# Prioridad de una variable
+> 5 6 7 8
+
+# default: true en un target
++ Es el que se usa si no pasas **-t**.
+
+# Prod necesita más workers
+> a10:0

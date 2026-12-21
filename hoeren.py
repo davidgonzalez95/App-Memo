@@ -3,7 +3,7 @@
 Uso: python3 hoeren.py <carpeta_voces> <carpeta_salida> [--nuevos]
 Voces Piper (huggingface rhasspy/piper-voices, de_DE), todas libres para uso comercial: thorsten-high
 (y una variante más grave), kerstin-medium, ramona-low, eva_k-x-low y karlsson-low (desde B1). Todas comprobadas con Whisper.
-Sale un res/raw/hoeren_<id>.ogg por audio (ids con '-' -> '_'), mono, Vorbis.
+Sale un hoeren/hoeren_<id>.ogg (fuera del APK desde la 4.16: van en out/Memo-Hoeren.zip) por audio (ids con '-' -> '_'), mono, Vorbis.
 Cada hablante de un audio tiene su propia voz, elegida al azar con semilla = id del audio.
 """
 import json, os, re, subprocess, sys, unicodedata, wave, hashlib
@@ -14,7 +14,7 @@ from piper import PiperVoice
 from piper.config import SynthesisConfig
 
 VOCES, SALIDA = sys.argv[1], sys.argv[2]
-# --nuevos: solo los audios que aún no están en res/raw, y en Opus (más pequeño; Android 10+ lo reproduce en .ogg).
+# --nuevos: solo los audios que aún no están en hoeren/, y en Opus (más pequeño; Android 10+ lo reproduce en .ogg).
 SOLO_NUEVOS = "--nuevos" in sys.argv
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 # Voz = (modelo, hablante, noise_scale[, tono]). Solo voces libres para uso comercial (comprobado en la 2.6):
@@ -106,7 +106,7 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
     for k, (a, nivel) in enumerate(lista):
         aid = a["id"]
-        if SOLO_NUEVOS and os.path.exists(os.path.join(RAIZ, "res/raw", "hoeren_" + aid.replace("-", "_") + ".ogg")):
+        if SOLO_NUEVOS and os.path.exists(os.path.join(RAIZ, "hoeren", "hoeren_" + aid.replace("-", "_") + ".ogg")):
             continue
         lento = 1.12 if nivel == "A1" else 1.07 if nivel == "A2" else 1.0
         # voces de este audio: cada hablante distinto, rotando entre audios

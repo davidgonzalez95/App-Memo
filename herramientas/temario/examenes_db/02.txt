@@ -1,0 +1,359 @@
+? A data engineer needs to explain to an auditor how Delta Lake guarantees that a failed write never leaves a table half-updated. Which component records every committed change to a Delta table?
+= The transaction log stored in the _delta_log folder
+- The Hive metastore partition list
+- The Spark UI event timeline
+- The checkpoint folder of the last streaming query
+! Cada escritura de Delta se confirma como una entrada en _delta_log: si no llega a confirmarse, para los lectores no existe. Eso da las transacciones ACID. El checkpoint de streaming es otra cosa (dónde va leyendo un stream).
+@ 2026-10-11
+
+? An analyst wants to compare today's numbers with the content of the Delta table sales.orders exactly as it was at version 12, without changing the table. Which query does this?
+= SELECT * FROM sales.orders VERSION AS OF 12
+- RESTORE TABLE sales.orders TO VERSION AS OF 12
+- SELECT * FROM sales.orders WHERE _version = 12
+- DESCRIBE HISTORY sales.orders VERSION 12
+! Time travel con VERSION AS OF solo lee la versión antigua. RESTORE sí cambia la tabla (la devuelve a esa versión), y DESCRIBE HISTORY solo lista versiones.
+@ 2026-10-12
+
+? A team runs heavy SQL aggregations on large Delta tables and wants them to run faster without rewriting any code. Which Databricks feature speeds up these queries automatically when it is enabled on the compute?
+= Photon, the vectorized query engine
+- Auto Loader with file notifications
+- Delta Sharing
+- Git folders
+! Photon es un motor nativo que ejecuta SQL y DataFrames más rápido sin cambiar el código. Auto Loader es para ingerir ficheros, no para acelerar consultas.
+@ 2026-10-15
+
+? An Auto Loader stream reads CSV files with schema inference. The engineer wants all columns inferred, but amount must always be DECIMAL(10,2) even when the first files look like integers. Which option achieves this?
+= cloudFiles.schemaHints set to "amount DECIMAL(10,2)"
+- cloudFiles.inferColumnTypes set to false
+- cloudFiles.schemaEvolutionMode set to rescue
+- mergeSchema set to true on the writer
+! schemaHints fija el tipo de unas columnas y deja inferir el resto. Poner inferColumnTypes a false hace lo contrario: todo queda como texto.
+@ 2026-10-24
+
+? An Auto Loader stream with schema inference fails to start with an error asking for a location to store the inferred schema. Which option is missing?
+= cloudFiles.schemaLocation
+- checkpointLocation on readStream
+- cloudFiles.format
+- cloudFiles.maxFilesPerTrigger
+! Para inferir y evolucionar el esquema, Auto Loader necesita cloudFiles.schemaLocation, donde guarda el esquema y sus versiones. Muchas veces se usa la misma ruta que el checkpoint, pero la opción que pide es esta.
+@ 2026-10-24
+
+? A notebook must reuse helper functions defined in another notebook, so that the functions are available in the current notebook's Python session. Which command does this?
+= %run ./helpers
+- dbutils.notebook.run("./helpers", 60)
+- %pip install ./helpers
+- import helpers.ipynb
+! %run ejecuta el otro notebook dentro de la misma sesión: sus funciones y variables quedan disponibles. dbutils.notebook.run lo lanza aparte y solo devuelve un texto con dbutils.notebook.exit.
+@ s2
+
+? Files must be read in SQL from a Unity Catalog volume. Which path format points to the folder landing in the volume raw of the schema ingest in the catalog main?
+= /Volumes/main/ingest/raw/landing
+- /Volumes/raw/ingest/main/landing
+- dbfs:/main/ingest/raw/landing
+- /Workspace/main/ingest/raw/landing
+! Las rutas de volúmenes siguen el orden de Unity Catalog: /Volumes/<catálogo>/<esquema>/<volumen>/<carpeta>.
+@ 2026-10-14
+
+? An engineer develops PySpark code in a local IDE and wants to run it against a Databricks cluster, with the IDE's debugger and without copying code into notebooks. What should be used?
+= Databricks Connect
+- Lakeflow Connect
+- Delta Sharing
+- A notebook-scoped library installed with %pip
+! Databricks Connect conecta un IDE local (VS Code, PyCharm…) con el cómputo de Databricks. Lakeflow Connect, con nombre parecido, es para ingerir datos de fuentes externas.
+@ s2
+
+? A pipeline table has a column items of type ARRAY<STRUCT<sku STRING, qty INT>>. The engineer wants one row per element with sku and qty already as separate columns, in a single function call. Which SQL function does this?
+= inline(items)
+- explode(items)
+- flatten(items)
+- array_distinct(items)
+! inline explota el array y abre el struct en columnas en un paso. explode deja una sola columna struct que luego hay que abrir con punto.
+@ 2026-11-06
+
+? After exploding the items array of the orders table, an analyst runs count() to report the number of orders and gets 3 times more than expected. Why?
+= After explode each row is one item, so count() counts order lines, not orders
+- explode duplicates every row three times by design
+- count() also counts NULL arrays twice
+- explode removes the order_id column, so count() is wrong
+! Explotar multiplica filas: una por elemento. Para contar pedidos hay que contar antes de explotar o usar count(DISTINCT order_id).
+@ 2026-11-06
+
+? A bronze column payload contains JSON text such as {"device": {"id": 7}, "temp": "21.5"}. The query must return temp as a DOUBLE without defining a schema. Which expression is correct?
+= payload:temp::double
+- payload.temp::double
+- payload:temp
+- from_json(payload, 'temp DOUBLE')::double
+! El operador : devuelve texto; con ::double se convierte a número. payload.temp no funciona porque la columna es texto, no un struct.
+@ 2026-11-07
+
+? A silver job must turn a struct column address back into a JSON string before sending it to an external API. Which function does this?
+= to_json(address)
+- from_json(address)
+- parse_json(address)
+- schema_of_json(address)
+! to_json convierte un struct en texto JSON; from_json hace el camino inverso y necesita un esquema.
+@ 2026-11-07
+
+? A Delta table stores customers as strings like ' Ana ' and 'Ana'. A join with orders on the customer name misses many matches. Which transformation in the bronze-to-silver step fixes this?
+= Apply trim(customer) before writing silver
+- Cast customer to VARCHAR(100)
+- Use try_cast(customer AS STRING)
+- Apply upper(customer) only in the gold layer
+! trim quita los espacios a los lados; sin él, ' Ana ' y 'Ana' son valores distintos y no casan en el join.
+@ 2026-11-10
+
+? A silver table needs a column contact that contains the email when present, otherwise the phone, otherwise the text 'none'. Which expression is correct?
+= coalesce(email, phone, 'none')
+- nvl(email, 'none')
+- when(email.isNull(), phone)
+- concat(email, phone, 'none')
+! coalesce devuelve el primer valor no nulo de izquierda a derecha. when sin otherwise deja NULL en los casos que no cumplen.
+@ 2026-11-11
+
+? A data quality check must list orders whose customer_id does not exist in the customers table. Which PySpark join returns only those orders?
+= orders.join(customers, "customer_id", "left_anti")
+- orders.join(customers, "customer_id", "left")
+- orders.join(customers, "customer_id", "inner")
+- customers.join(orders, "customer_id", "left_anti")
+! left_anti deja solo las filas de la izquierda sin pareja. Con customers a la izquierda daría los clientes sin pedidos, que es otra pregunta.
+@ 2026-11-13
+
+? Two DataFrames have the columns (id, name) and (name, id) respectively. After a.union(b), names appear in the id column. Which call fixes the result?
+= a.unionByName(b)
+- a.union(b).distinct()
+- a.unionAll(b)
+- a.crossJoin(b)
+! union empareja por posición y no avisa; unionByName empareja por nombre de columna. distinct solo quita repetidos.
+@ 2026-11-18
+
+? Daily sales and daily targets both have the columns store and date. The engineer joins them with sales.join(targets, "store") and gets far more rows than days per store. What is the fix?
+= Join on both keys: sales.join(targets, ["store", "date"])
+- Use a left join instead of an inner join
+- Add .distinct() after the join
+- Broadcast the targets table
+! Con menos claves de las necesarias cada venta casa con todos los objetivos de su tienda y las filas se multiplican. distinct no lo arregla, porque las filas combinadas no son iguales.
+@ 2026-11-16
+
+? A notebook runs df.withColumn("total", F.col("qty") * F.col("price")) and in the next cell df.select("total") fails because the column does not exist. What is the cause?
+= The result of withColumn was not assigned back to df
+- withColumn cannot multiply two columns
+- The column must be created with select instead
+- total is a reserved word in Spark
+! Los DataFrames no se modifican: cada operación devuelve uno nuevo. Hay que escribir df = df.withColumn(...).
+@ 2026-11-19
+
+? In the table sales, amount is NULL in some rows. Which pair of results is correct for SELECT count(*), count(amount) FROM sales when there are 10 rows and 3 of them have NULL amount?
+= 10 and 7
+- 10 and 10
+- 7 and 7
+- 7 and 10
+! count(*) cuenta todas las filas; count(columna) no cuenta las que tienen NULL en esa columna.
+@ 2026-11-25
+
+? A job writes its result as 200 small files because of the default shuffle partitions. The engineer wants 8 output files and to avoid a full shuffle. Which call should be added before the write?
+= df.coalesce(8)
+- df.repartition(8)
+- spark.conf.set("spark.sql.files.maxPartitionBytes", "8")
+- df.cache()
+! coalesce solo junta particiones vecinas, sin shuffle completo; repartition(8) también da 8 ficheros pero reparte todas las filas de nuevo.
+@ 2026-11-26
+
+? JSON files land in a volume and must be loaded into bronze so that each file is processed exactly once. The table must also feed a silver step that only appends. Which object fits the bronze table?
+= A streaming table defined with STREAM read_files(...)
+- A materialized view over read_files(...)
+- A temporary view over the volume path
+- A standard view with SELECT * FROM json.`/Volumes/...`
+! La streaming table procesa solo lo nuevo, una vez, con su checkpoint. La vista materializada recalcula el resultado y no está pensada para ingerir ficheros de uno en uno.
+@ 2026-12-01
+
+? A table has a CHECK constraint amount >= 0. An INSERT of 1,000 rows contains one row with amount = -5. What happens?
+= The whole INSERT fails and no rows are written
+- 999 rows are written and the bad row is dropped
+- All rows are written and a warning is logged
+- The bad row is written with amount set to NULL
+! Una constraint de Delta rechaza la escritura entera si una sola fila incumple: la transacción no se aplica a medias. Quitar solo la fila mala es lo que hace una expectation con DROP ROW en un pipeline.
+@ 2026-12-02
+
+? A daily job must run a pipeline from Lakeflow Spark Declarative Pipelines as its first step and then a notebook. How should the pipeline step be added?
+= As a Pipeline task that references the pipeline
+- As a notebook task that contains the pipeline's source code
+- As a SQL task that runs REFRESH on each table
+- As a Run Job task pointing to the pipeline ID
+! Para ejecutar un pipeline como paso de un job se usa la tarea de tipo Pipeline. Run Job sirve para lanzar otro job, no un pipeline.
+@ 2026-12-03
+
+? A job has tasks A, B and C. B and C both depend only on A. A succeeds. How do B and C run?
+= In parallel, because they do not depend on each other
+- One after the other in alphabetical order
+- One after the other in the order they were created
+- Only B runs, because a task can have only one dependent
+! En el DAG, las tareas que no dependen entre sí se ejecutan a la vez.
+@ 2026-12-09
+
+? A task is configured with max_retries: 2. It fails on every attempt. How many times does it run in total before the task is marked Failed?
+= 3
+- 2
+- 1
+- 4
+! max_retries N da N+1 intentos: el original más los reintentos.
+@ 2026-12-10
+
+? A condition task checks whether {{tasks.count_rows.values.n}} is greater than 0. The value is 0, so the false branch runs. What happens to the task on the true branch?
+= It is excluded from the run and this is not a failure
+- It fails with Upstream failed
+- It runs anyway after the false branch
+- The whole job run is marked Failed
+! La rama no elegida de un If/else no se ejecuta y no cuenta como fallo.
+@ 2026-12-11
+
+? A job must start every weekday at 06:00 Madrid time. Which Quartz cron schedule is correct?
+= 0 0 6 ? * MON-FRI with timezone_id Europe/Madrid
+- 0 6 * * MON-FRI with timezone_id Europe/Madrid
+- 0 0 6 ? * MON-FRI without timezone_id
+- 6 0 0 ? * MON-FRI with timezone_id Europe/Madrid
+! El cron de Databricks es Quartz y empieza por los segundos: segundos, minutos, horas… Sin timezone_id se usa UTC, que no es la hora de Madrid. La segunda opción es el formato de cron de Linux, de 5 campos.
+@ 2026-12-14
+
+? A supplier drops one file per day in a Unity Catalog volume at a different time between 01:00 and 05:00. A job scheduled at 03:00 sometimes processes an incomplete day. What is the best change?
+= Replace the schedule with a file arrival trigger on the volume
+- Move the schedule to 05:30 every day
+- Use a continuous trigger so the job is always running
+- Add retries with a one-hour interval
+! Cuando los datos llegan a horas variables, el trigger por llegada de ficheros corre justo cuando están. Retrasar el cron funciona pero espera horas los días que llega pronto.
+@ 2026-12-15
+
+? A notebook task must load data for a specific day. The job should be re-run for 1 December without changing code or copying the job. What is the recommended setup?
+= A job parameter fecha read with dbutils.widgets.get, and Run now with different parameters
+- A hard-coded date in the notebook that is edited before each re-run
+- A second job with the date in its name
+- A task value set by the notebook itself
+! Con un parámetro de job se puede lanzar con otro valor sin tocar el código. Copiar el job o editar el notebook es justo lo que se quiere evitar.
+@ 2026-12-16
+
+? An engineer creates a Git folder and wants to clone a private GitHub repository. Before the first clone, what must the engineer configure?
+= Their Git credential, such as a personal access token, in the user settings (Linked accounts)
+- A cluster policy that allows Git access
+- A Unity Catalog storage credential for GitHub
+- A service principal with workspace admin rights
+! Cada usuario guarda su credencial de Git (normalmente un token personal) en Settings › Linked accounts; Databricks actúa en Git como ese usuario.
+@ 2026-12-17
+
+? Two engineers changed the same line of etl/clean.py on different branches. When merging, Git reports a conflict with <<<<<<< and >>>>>>> markers in the file. How is it resolved?
+= Edit the file to keep or combine the right lines, remove the markers and commit
+- Run Reset in the Git folder, which merges both versions automatically
+- Delete the file and pull it again from main
+- Push with force so the newest change wins
+! Un conflicto se resuelve a mano: elegir o combinar las líneas, quitar las marcas y hacer commit. Reset borra los cambios sin commit y no se puede deshacer.
+@ 2026-12-18
+
+? A bundle defines the variable catalog without a default. A team member runs databricks bundle deploy -t dev, and the dev target does not set the variable either. What happens?
+= The deployment fails because the variable has no value
+- The variable is replaced with an empty string
+- The job is deployed and fails only when it runs
+- Databricks uses the name of the target as the value
+! Una variable sin default es obligatoria: si nadie le da valor, el despliegue falla. Por eso conviene ejecutar validate antes.
+@ 2026-12-21
+
+? Five engineers deploy the same bundle to the same dev workspace. The jobs have a nightly schedule. What does mode: development in the dev target do to avoid problems?
+= It prefixes resource names with [dev <user>] and pauses schedules and triggers
+- It deploys only for the first engineer and rejects the rest
+- It runs each job once after deploying to check it
+- It forces all jobs to run as a service principal
+! En modo development cada uno tiene su copia con prefijo [dev usuario] y los horarios en pausa, así no se pisan ni gastan cómputo solos.
+@ 2026-12-23
+
+? A CI pipeline in GitHub Actions must deploy a bundle to production. How should the Databricks CLI authenticate?
+= With a service principal using OAuth, via DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET stored as secrets
+- With the personal access token of the team lead stored in the repository
+- With databricks auth login, which opens a browser in the CI runner
+- With no credentials, because bundles run as the workspace admin
+! En CI la identidad es un service principal con OAuth, nunca el token personal de alguien. auth login abre el navegador y sirve para el trabajo interactivo.
+@ 2026-12-24
+
+? A job usually takes 13–15 minutes. Yesterday it succeeded but took 39 minutes. In the Jobs UI, where can the engineer see which task caused the extra time?
+= In the matrix view of the job's runs, which shows the duration of each task per run
+- In the cluster's Event log
+- In DESCRIBE HISTORY of the output table
+- In the job's permissions page
+! La vista de matriz pone una columna por run y una fila por tarea: se ve qué tarea se alargó respecto a lo normal.
+@ 2026-12-25
+
+? A job run shows: ingest Succeeded, transform Failed, publish Upstream failed. After fixing the bug, the team wants to rerun without repeating ingest, which takes an hour. What should they do?
+= Use Repair run, which reruns transform and publish
+- Use Run now, which reuses the output of ingest automatically
+- Rerun only publish, because transform already ran once
+- Delete the run and wait for the next schedule
+! Repair run repite las tareas fallidas y las que dependen de ellas; reutiliza las que acabaron bien. Run now lo repetiría todo.
+@ 2026-12-28
+
+? In the Spark UI, a stage that aggregates 2 TB shows Spill (Disk) of several GB in almost every task, with similar durations across tasks. What is the most appropriate fix?
+= Increase spark.sql.shuffle.partitions (or let AQE size them) so each task handles less data
+- Apply salting to the grouping key
+- Use a bigger driver
+- Call cache() on the input DataFrame
+! Si casi todas las tasks derraman a disco y tardan parecido, las particiones son demasiado grandes. No es skew (no hay una sola task lenta), así que el salting no es lo indicado.
+@ 2026-12-30
+
+? A notebook fails at df.toPandas() on a 600-million-row table, and the message says the Spark driver stopped unexpectedly and is restarting. What is the right fix?
+= Aggregate or write the result to a table instead of bringing all rows to the driver
+- Add more worker nodes to the cluster
+- Increase spark.sql.shuffle.partitions
+- Enable Liquid Clustering on the table
+! toPandas trae todo al driver: es un OOM del driver. Más workers no ayudan, porque el problema no está en los executors.
+@ 2027-01-05
+
+? An external table is created with LOCATION 's3://acme-data/bronze/events'. What must exist in Unity Catalog so that the table can be created at that path?
+= An external location covering that path, backed by a storage credential
+- A managed storage location set on the metastore
+- A volume named events in the bronze schema
+- A Delta Sharing recipient for the bucket
+! Las tablas external tienen que estar dentro de una external location: una ruta registrada en Unity Catalog con su storage credential.
+@ 2027-01-06
+
+? A user has SELECT on the table main.sales.orders but gets a permission error when querying it. The user is not the owner of anything. What is the most likely cause?
+= The user is missing USE CATALOG on main or USE SCHEMA on main.sales
+- SELECT must also be granted on the catalog
+- The table needs a row filter before anyone can query it
+- The user needs MODIFY to read Delta tables
+! Para leer hacen falta las tres llaves: USE CATALOG, USE SCHEMA y SELECT. Con solo SELECT sobre la tabla no basta.
+@ 2027-01-07
+
+? The engineer who created several Unity Catalog tables is leaving the company. The team wants to keep full control of those tables without depending on any single person. What should be done?
+= Transfer ownership of the tables to a group with ALTER TABLE ... OWNER TO
+- Grant ALL PRIVILEGES on the tables to the engineer's manager
+- Drop and recreate the tables under a new name
+- Deny the leaving engineer access with DENY ALL
+! El owner tiene todos los privilegios. Pasar la propiedad a un grupo evita objetos huérfanos. DENY no existe en Unity Catalog.
+@ 2027-01-08
+
+? A column mask function is created for the column phone of type STRING. Which statement about the function is correct?
+= It must return a STRING, the same type as the masked column
+- It must return BOOLEAN to decide whether the value is shown
+- It must return NULL for every user except the owner
+- It can return any type, and Spark casts it automatically
+! La función de una máscara devuelve el mismo tipo que la columna. La que devuelve BOOLEAN es la del row filter.
+@ 2027-01-11
+
+? A row filter shows each regional manager only the rows of their region. A manager of region EU runs SELECT count(*) FROM orders. What does the count include?
+= Only the rows that the filter shows to that manager
+- All rows of the table, because count ignores row filters
+- All rows, but with the hidden ones as NULL
+- Nothing: aggregations are blocked on filtered tables
+! Las filas ocultas no existen para ese usuario: tampoco cuentan en count, agregaciones ni joins.
+@ 2027-01-12
+
+? Hundreds of tables in the catalog crm have email columns, and more tables are added each week. Security wants emails masked for everybody except the group privacy, with no per-table work. What is the recommended approach?
+= Tag the email columns with a governed tag and create an ABAC policy on the catalog that applies a mask to columns with that tag
+- Run ALTER TABLE ... ALTER COLUMN email SET MASK on every table every week
+- Create a view per table that hides the email column
+- REVOKE SELECT on all tables from everyone except privacy
+! Una política ABAC en el catálogo actúa sobre las columnas con la etiqueta, también en tablas futuras. Poner la máscara tabla a tabla deja huecos cuando alguien se olvida.
+@ 2027-01-13
+
+? A compliance officer asks where a gold table's data comes from, down to the upstream tables and the notebooks or jobs that wrote it. Which Unity Catalog capability answers this without extra setup?
+= Data lineage, captured automatically and shown in Catalog Explorer
+- DESCRIBE HISTORY on the gold table only
+- The Spark UI of the last run
+- SHOW GRANTS on the gold table
+! Unity Catalog guarda el linaje de forma automática (tablas, columnas, notebooks y jobs) y se ve en Catalog Explorer. DESCRIBE HISTORY solo dice qué operaciones cambiaron esa tabla.
+@ s7

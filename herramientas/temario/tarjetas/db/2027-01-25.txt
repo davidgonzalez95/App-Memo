@@ -1,0 +1,21 @@
+# Volumen managed frente a external
+> 3
++ Igual que las tablas: en el **managed** manda UC y **DROP VOLUME borra los ficheros**; en el **external** solo se quita el registro.
+
+# Ruta de un fichero en un volumen
++ **/Volumes/<catálogo>/<esquema>/<volumen>/<carpetas>/<fichero>**
++ La misma en Spark, SQL (read_files, LIST), dbutils.fs, Python normal y %sh.
+
+# Leer o subir ficheros de un volumen: ¿qué privilegio?
+> 7
++ Además de **USE CATALOG + USE SCHEMA**. MODIFY es de tablas, no de volúmenes.
+
+# Crear un volumen external
++ **CREATE VOLUME** en el esquema y **CREATE EXTERNAL VOLUME** en la external location donde cae la ruta.
+
+# ¿Para qué se usa un volumen?
+> 8
++ Ficheros que no son tablas. **No** puede ser la ubicación de una tabla.
+
+# DROP VOLUME y los ficheros siguen en S3
+> a10:0

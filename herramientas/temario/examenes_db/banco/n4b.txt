@@ -1,0 +1,287 @@
+? A job uses git_source with git_branch: main. A run starts at 02:00. At 02:10 a teammate merges a new commit into main. The last task of the run starts at 02:30. Which code does that task run?
+= The commit of main that was taken when the run started at 02:00
+- The new commit merged at 02:10, because the task starts later
+- The code currently checked out in the teammate's Git folder
+- The code of the latest tag in the repository
+! Al arrancar el run, Databricks toma una foto del repo en un commit y todas las tareas del run usan ese mismo commit. El merge entra en el siguiente run.
+@ 2027-01-22
+
+? The team keeps merging new features into main every day, but the production job must keep running exactly the code of release v3.0 until the team decides to upgrade. Which git_source setting fits?
+= git_tag: v3.0
+- git_branch: main
+- git_branch: release
+- No git_source; point the tasks to a Git folder on main
+! Una etiqueta apunta siempre al mismo commit: el job no cambia hasta que se cambie la etiqueta en el job. Con git_branch: main cada run coge el último commit.
+@ 2027-01-22
+
+? An engineer must reproduce last month's failed run with exactly the same code, and knows the commit hash 3f9a2c1. How can the job be configured to run that code?
+= Set git_commit: 3f9a2c1 in git_source
+- Set git_branch: 3f9a2c1 in git_source
+- Use Repair run on the newest run
+- Set source: WORKSPACE on every task
+! git_commit fija un commit exacto, útil para repetir una ejecución vieja o depurar. Repair run repite tareas, pero no elige la versión del código.
+@ 2027-01-22
+
+? A job's notebook tasks point to /Workspace/Users/ana/etl/clean, a path inside Ana's Git folder. Ana switches that Git folder to the branch feature/x and leaves some uncommitted edits. What does the next job run execute?
+= Whatever is in the folder at that moment: the feature/x code with her uncommitted edits
+- The main branch, because jobs always read from the remote repository
+- The last commit pushed to main, ignoring the local folder
+- Nothing: the job fails because the branch changed
+! Una tarea que apunta a una ruta del workspace ejecuta lo que haya en esa carpeta, incluidos los cambios sin commit. Por eso las Git folders son para desarrollo y git_source para producción.
+@ 2027-01-22
+
+? Which task types can read their source code from a remote Git repository configured with git_source?
+= Notebook, Python script, SQL file and dbt tasks
+- Only notebook tasks
+- Only Pipeline and Run Job tasks
+- Any task, including Pipeline tasks, which read the pipeline code from git_source
+! Las tareas que leen de Git son notebook, Python script, fichero SQL y dbt. Un pipeline tiene su propio código en su definición.
+@ 2027-01-22
+
+? A job has git_source configured. Most tasks read from the repository, but one notebook that sends alerts lives in /Workspace/Shared/alerts. How is that task configured?
+= Set source: WORKSPACE on that task and use its full workspace path
+- Copy the notebook into the repository; a job with git_source cannot read workspace files
+- Create a second git_source block for that task
+- Set source: GIT and write the path as /Workspace/Shared/alerts
+! source va en cada tarea: GIT lee del repo de git_source y WORKSPACE del workspace. Si no se pone y hay git_source, se usa GIT.
+@ 2027-01-22
+
+? A notebook task that reads its code from a remote Git repository tries to save a temporary CSV file next to the notebook in the workspace, and fails. What should it do instead?
+= Write temporary data to the driver's local disk and persistent data to a volume or table
+- Use source: WORKSPACE for the output file only
+- Switch git_branch to a branch that allows writes
+- Give the job owner CAN MANAGE on the repository
+! Las tareas que leen de Git no pueden escribir ficheros en el workspace: lo temporal al disco local del driver y lo que se guarda a un volumen o una tabla.
+@ 2027-01-22
+
+? A new production job with git_source fails at the very start of every run with an error while cloning the private repository. The notebook code is fine. What is the most likely cause?
+= The identity the job runs as has no Git credential configured
+- The notebook_path is written relative to the repository root
+- The job uses git_branch instead of git_tag
+- max_concurrent_runs is set to 1
+! Para clonar un repo privado, la identidad con la que corre el job necesita una credencial Git configurada. Las rutas relativas al repo son lo correcto.
+@ 2027-01-22
+
+? A team deploys its jobs with Automation Bundles, and the bundle already contains the notebooks. An engineer wants to also add git_source to the job so it reads from GitHub. What is the recommended approach?
+= Do not use git_source: the bundle deploys the code to the workspace and the tasks read it from there
+- Add git_source with git_branch: main so the bundle and Git stay in sync
+- Add git_source and set source: GIT only in the prod target
+- Replace the bundle with a Git folder in the production workspace
+! Con bundles no se pone git_source: el bundle sube el código al workspace en cada deploy y las tareas leen de ahí.
+@ 2027-01-22
+
+? A job runs every 15 minutes with max_concurrent_runs: 1 and queueing disabled. One run takes 40 minutes. What happens to the runs scheduled while it is still active?
+= They are skipped and never run
+- They wait in the queue and run one after another
+- They start in parallel on a new job cluster
+- They cancel the active run and start fresh
+! Si el job ya tiene sus runs a la vez en marcha y no hay cola, Databricks se salta los nuevos (Skipped). Con la cola activada esperarían su turno.
+@ 2027-01-23
+
+? A job sometimes runs longer than its schedule interval, and the Runs tab shows several runs with the status Skipped. The team wants every scheduled run to execute, one after another, without overlapping. What should they change?
+= Enable queueing for the job
+- Raise max_concurrent_runs to 10
+- Add max_retries: 3 to every task
+- Change the trigger to continuous
+! Con la cola, un run que no cabe espera (hasta 48 h) en vez de saltarse, y los runs no se solapan. Subir max_concurrent_runs haría que se solapen.
+@ 2027-01-23
+
+? A job processes one region per run, passed as a job parameter. Analysts start runs for 5 regions at the same time, but only the first one starts while the rest wait. The runs are independent. Which setting lets them run at once?
+= Increase the job's maximum concurrent runs to 5
+- Enable queueing for the job
+- Add a For each task with concurrency 5 to every run
+- Use a larger job cluster
+! max_concurrent_runs es 1 por defecto; subirlo deja varios runs del mismo job a la vez, por ejemplo con parámetros distintos. La cola solo los hace esperar.
+@ 2027-01-23
+
+? An auditor asks which jobs failed in the workspace four months ago. The Jobs UI no longer shows those runs. Where can the data engineer find them?
+= In system.lakeflow.job_run_timeline, which keeps run history for more than a year
+- In the driver logs of the job cluster of each run
+- Nowhere: run history is deleted after 60 days
+- In the Runs tab, after enabling the matrix view
+! La UI de Jobs guarda 60 días de runs. Las system tables de system.lakeflow guardan más de un año y se consultan con SQL.
+@ 2027-01-23
+
+? A query on system.lakeflow.jobs returns several rows for the same job_id with different names. Why, and how do you get the current name?
+= Each change to the job adds a new row; keep the most recent row by change_time
+- Each run adds a new row; keep the row with the highest run_id
+- The table is corrupted; run OPTIMIZE on it
+- Each task adds a row; filter on task_key IS NULL
+! system.lakeflow.jobs guarda historia: cada cambio del job añade una fila. El estado actual es la fila más reciente por change_time (ROW_NUMBER … = 1).
+@ 2027-01-23
+
+? A data engineer counts failed runs with WHERE result_state = 'FAILED' on system.lakeflow.job_run_timeline and notices rows with result_state NULL for runs that finished long ago. What explains them?
+= Runs longer than one hour are split into several rows, and only the last one has result_state
+- Those runs are still queued
+- NULL means the run succeeded
+- Those rows belong to tasks, not to runs
+! En job_run_timeline un run largo ocupa varias filas (hasta una hora cada una) con el mismo run_id; result_state solo va en la última.
+@ 2027-01-23
+
+? A manager wants a weekly report of DBUs spent by each job. Which tables should the data engineer combine?
+= system.billing.usage joined with system.lakeflow.jobs on the job ID
+- system.lakeflow.job_tasks joined with system.access.audit
+- system.lakeflow.job_run_timeline alone, using its cost column
+- The Runs tab exported to CSV
+! El coste está en system.billing.usage (usage_metadata.job_id); los nombres de los jobs, en system.lakeflow.jobs.
+@ 2027-01-23
+
+? Which system table should be queried to see how long each individual task took in every run of a job?
+= system.lakeflow.job_task_run_timeline
+- system.lakeflow.job_tasks
+- system.lakeflow.jobs
+- system.billing.usage
+! job_task_run_timeline guarda cada tarea de cada run. job_tasks guarda la definición de las tareas, no sus ejecuciones.
+@ 2027-01-23
+
+? A platform team wants one page in the UI listing the recent runs of all jobs they can access, not one job at a time. Where should they look?
+= The Runs tab of Jobs & Pipelines
+- The matrix view of each job
+- The Spark UI of the job cluster
+- The Event log of each pipeline
+! Jobs & Pipelines → Runs lista los runs de todos los jobs que puedes ver (últimos 60 días). La matriz es de un solo job.
+@ 2027-01-23
+
+? A job has three tasks: a notebook that downloads files, a Pipeline task, and a notebook that publishes the gold tables. When does the publishing notebook start?
+= After the pipeline update triggered by the Pipeline task has finished successfully
+- As soon as the pipeline update has been started
+- At the same time as the Pipeline task, because pipelines run asynchronously
+- Only after the pipeline has processed data continuously for one hour
+! La tarea Pipeline lanza una actualización y espera a que acabe; con el Run if por defecto, la tarea siguiente solo corre si acabó bien.
+@ 2027-01-24
+
+? A job contains a Pipeline task. Which compute runs the pipeline update?
+= The compute defined in the pipeline's own configuration
+- The job cluster defined for the other tasks of the job
+- The SQL warehouse attached to the job
+- The all-purpose cluster of the user who created the job
+! El pipeline gestiona su propio cómputo en su definición; la tarea Pipeline solo lanza la actualización.
+@ 2027-01-24
+
+? The logic of a silver streaming table in a pipeline changed and all historical data must be reprocessed with the new logic. All source files are still in the volume. What should the engineer do?
+= Run a one-time full refresh of the pipeline
+- Run a normal refresh, which reprocesses all records
+- Increase max_retries on the Pipeline task
+- Delete the job and recreate it
+! Un refresh normal procesa solo lo nuevo. El full refresh borra los datos y checkpoints de la streaming table y relee toda la fuente.
+@ 2027-01-24
+
+? A scheduled job runs a pipeline every night with full_refresh: true in its Pipeline task. Each run rereads three years of files and takes hours. What should be changed?
+= Set full_refresh to false so the nightly run processes only new data
+- Enable queueing so the runs do not overlap
+- Raise max_concurrent_runs to run nights in parallel
+- Change the schedule to a file arrival trigger
+! full_refresh: true en la tarea hace full refresh en cada run. Para el día a día basta el refresh normal, que solo procesa lo nuevo.
+@ 2027-01-24
+
+? A bronze streaming table reads from a Kafka topic that keeps only 7 days of data. What happens if someone runs a full refresh on it?
+= The table is cleared and only the last 7 days are loaded again, so older history is lost
+- Only new records are processed, and history is kept
+- The full refresh fails because Kafka is a streaming source
+- Databricks restores the old data from the table history automatically
+! El full refresh vacía la streaming table y relee la fuente; lo que Kafka ya no guarda se pierde de la tabla.
+@ 2027-01-24
+
+? The team wants to make sure nobody can accidentally clear a bronze streaming table with a full refresh. What should they set?
+= The table property pipelines.reset.allowed = false
+- delta.appendOnly = true on the source files
+- full_refresh: false on every Pipeline task
+- REVOKE MODIFY on the table from all users
+! pipelines.reset.allowed = false impide el full refresh de esa tabla. Quitar full_refresh de una tarea no evita que se lance a mano.
+@ 2027-01-24
+
+? A job with a Pipeline task has max_concurrent_runs set to 3. Three runs are triggered at once. What happens?
+= The runs are capped to one at a time, because a pipeline runs only one update at a time
+- The three runs start three parallel updates of the same pipeline
+- The pipeline creates three copies of its tables
+- Two runs fail immediately with a concurrency error
+! Un pipeline solo hace una actualización a la vez: un job con tarea Pipeline queda limitado a un run a la vez aunque max_concurrent_runs sea mayor.
+@ 2027-01-24
+
+? An engineer clicks Schedule on a pipeline's page and creates a daily schedule. What does Databricks create?
+= A job with a single Pipeline task
+- A cron entry stored inside the pipeline's source code
+- A file arrival trigger on the pipeline's source volume
+- A continuous pipeline that never stops
+! Programar un pipeline desde su página crea por debajo un job con una sola tarea Pipeline. Para encadenar otros pasos, se usa un job propio.
+@ 2027-01-24
+
+? One table in a pipeline failed in the last update because of bad data that is now fixed. The other tables are fine and expensive to recompute. What is the most efficient option?
+= Refresh only the failed tables and the tables that depend on them
+- Run a full refresh of the whole pipeline
+- Delete the failed table and run the job again
+- Run a full refresh with pipelines.reset.allowed = false on all tables
+! Desde la página del pipeline se puede refrescar solo lo que falló y sus dependientes, sin rehacer el resto.
+@ 2027-01-24
+
+? A Pipeline task in a job fails because one of the pipeline's tables raises an error. What is the state of the next task, which depends on it with the default Run if?
+= Upstream failed: it does not run
+- Succeeded: it runs on the old data
+- Skipped: it is treated as an excluded branch
+- Queued: it waits until the pipeline is fixed
+! Si la tarea Pipeline falla, la tarea que depende de ella (Run if por defecto All succeeded) no corre y queda en Upstream failed.
+@ 2027-01-24
+
+? A team ran a full refresh of a streaming table reading JSON files from a volume. Old files had been deleted from the volume last month to save storage. What is the result?
+= The table now contains only the rows of the files still in the volume
+- The table keeps all old rows because Delta keeps history
+- The full refresh fails because files are missing
+- The table is rebuilt from the checkpoint, so nothing is lost
+! El full refresh borra datos y checkpoints y solo rehace lo que la fuente todavía guarda: los ficheros borrados ya no vuelven.
+@ 2027-01-24
+
+? An engineer wants a materialized view in a pipeline to be completely recomputed from its query. What does a full refresh do to it, compared with a normal refresh?
+= It recomputes the whole result, while a normal refresh can update it incrementally
+- Nothing different: materialized views always recompute completely
+- It deletes the view without recreating it
+- It processes only new rows, like a streaming table
+! En una vista materializada, el refresh normal la pone al día (incremental si puede) y el full refresh la recalcula entera.
+@ 2027-01-24
+
+? With queueing enabled, how long can a job run wait in the queue before it is removed?
+= Up to 48 hours
+- Up to 60 minutes
+- Up to 7 days
+- Without limit
+! Con la cola activada, un run espera hasta 48 horas a que haya sitio.
+@ 2027-01-23
+
+? Besides the job's own maximum concurrent runs, which other situation makes a run wait in the queue when queueing is enabled?
+= The workspace has reached its limit of concurrent active runs
+- A previous run of the job failed
+- The job cluster takes long to start
+- A task has max_retries set
+! Un run se encola también si se llega al límite de runs activos a la vez del workspace, no solo al máximo del propio job.
+@ 2027-01-23
+
+? A job uses git_source with git_branch: main. In the run details, how can the engineer know exactly which code version a task ran?
+= The task's run details show the commit SHA used
+- The job's name includes the branch and date
+- The notebook shows the version of the last time it was opened
+- It cannot be known; only the branch name is stored
+! Cada run usa un commit y el panel de detalles de la tarea muestra su SHA: así se sabe qué código corrió.
+@ 2027-01-22
+
+? Where should notebook_path point for a task with source: WORKSPACE in a job that also has git_source?
+= To the full workspace path of the notebook
+- To the path inside the Git repository
+- To the GitHub URL of the notebook
+- To a DBFS path
+! Con source: WORKSPACE la tarea lee del workspace y su ruta es la completa del workspace; las rutas relativas al repo son para source: GIT.
+@ 2027-01-22
+
+? A production job uses git_source with git_tag: v3.0. The team has just released v3.1 as a new tag and wants production to use it. What must they do?
+= Change the job's git_tag to v3.1
+- Nothing: the job picks up the newest tag automatically
+- Merge v3.1 into main; the job follows main
+- Click Pull in the production Git folder
+! Una etiqueta fija un commit: el job sigue en v3.0 hasta que se cambie su git_tag. Solo git_branch sigue los commits nuevos.
+@ 2027-01-22
+
+? An engineer creates a new job in the UI and does not change its advanced settings. How many runs of this job can be active at the same time?
+= One
+- Five
+- Unlimited
+- As many as the job cluster has workers
+! max_concurrent_runs es 1 por defecto: si llega otro run, espera en la cola (si está activada) o se salta.
+@ 2027-01-23

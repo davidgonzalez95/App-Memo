@@ -32,7 +32,7 @@ public class Graficos {
             // Ejes como los de Anki: línea con marcas, sin rejilla; el acumulado es un área gris.
             t.setColor(UI.azul ? 0xFFDDE5F2 : UI.oscuro ? 0xFFBDBDBD : 0xFF555555);
             t.setTextSize(UI.dp(c, 10));
-            g.setColor(UI.azul ? 0xFFA7B4CB : UI.oscuro ? 0xFF8A8A8A : 0xFF9E9E9E);
+            g.setColor(UI.azul ? 0xFFC9D6EE : UI.oscuro ? 0xFF8A8A8A : 0xFF9E9E9E);
             g.setStrokeWidth(Math.max(1, UI.dp(c, 0.8f)));
             linea.setColor(UI.azul ? 0x66FFFFFF : UI.oscuro ? 0x66FFFFFF : 0x55000000);
             linea.setStyle(Paint.Style.STROKE);
@@ -282,6 +282,8 @@ public class Graficos {
         public interface OyenteDia { void toca(int clave); }
         public OyenteDia oyente;
         int sel = -1;
+        /** Temario: el valor es lo hecho del día en % (verde según cuánto) y -1 un día del temario sin empezar (gris). */
+        public boolean temario;
 
         float izq() { return UI.dp(getContext(), 12); }
         float paso() { return (getWidth() - izq()) / 53f; }
@@ -330,7 +332,7 @@ public class Graficos {
             java.util.List<Integer> vals = new java.util.ArrayList<>();
             if (porDia != null) vals.addAll(porDia.values());
             java.util.Collections.sort(vals);
-            int vacio = UI.azul ? 0xFF26406E : UI.oscuro ? 0xFF3A3A3D : 0xFFEBEDF0;
+            int vacio = UI.azul ? 0xFF4573BC : UI.oscuro ? 0xFF3A3A3D : 0xFFEBEDF0;
             RectF r = new RectF();
             for (int sem = 0; sem < 53; sem++) {
                 for (int i = 0; i < 7; i++) {
@@ -341,7 +343,9 @@ public class Graficos {
                     Integer v = porDia == null ? null : porDia.get(clave);
                     float x = x0 + sem * paso, y = i * paso;
                     r.set(x, y, x + lado, y + lado);
-                    if (v == null || v == 0) p.setColor(vacio);
+                    if (temario && v != null && v < 0) p.setColor(UI.oscuro ? 0xFF4A4A4E : 0xFFD9DCE0);
+                    else if (temario && v != null && v > 0) p.setColor(verdeCal(v / 100f));
+                    else if (v == null || v == 0) p.setColor(vacio);
                     else {
                         int pos = java.util.Collections.binarySearch(vals, v);
                         while (pos > 0 && vals.get(pos - 1) == (int) v) pos--;

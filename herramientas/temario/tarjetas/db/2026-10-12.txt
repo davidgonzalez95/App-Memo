@@ -1,0 +1,15 @@
+# Leer la tabla como estaba antes
+> 1 5
++ **VERSION AS OF** n o **TIMESTAMP AS OF** 'fecha'; no cambia la tabla.
+
+# Deshacer un borrado por error
+> 3 9
+
+# VACUUM: qué borra y qué cuesta
+> 6 7
+
+# Tras VACUUM, leer la versión de hace 20 días
+> a12:0
+
+# ¿Basta con el log para leer una versión?
+> 11 10

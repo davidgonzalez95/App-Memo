@@ -1,0 +1,15 @@
+# Directory listing frente a file notification
+> 1 2
++ Listing = mirar todo el buzón (**por defecto**) · notification = un aviso por cada carta.
+
+# Cómo se activa file notification
+> 3
++ **cloudFiles.useNotifications = true**. Auto Loader crea el servicio de avisos y la cola en tu nube.
+
+# 2 millones de ficheros y 500 nuevos al día
+> 5 6
++ Listing crece con el tamaño de la carpeta; notification solo con lo nuevo.
+
+# File events gestionados
+> 7
++ Carpeta con millones de ficheros que tarda en listar → **notificaciones**, no más workers.

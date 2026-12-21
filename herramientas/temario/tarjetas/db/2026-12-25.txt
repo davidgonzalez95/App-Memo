@@ -1,0 +1,15 @@
+# ¿Qué es una baseline?
++ **Lo normal**: lo que suele tardar o procesar un job. Compárala con varias ejecuciones, no con una.
+
+# ¿Qué tarea se alargó?
+> 1
++ **Vista de matriz** en la pestaña **Runs**: una columna por run, una fila por tarea.
+
+# Historial en SQL
++ System table **system.lakeflow.job_run_timeline**.
+
+# Aviso si un run tarda más de 25 min
++ **Duration threshold**: avisa sin cancelar. El **timeout** sí lo cancela.
+
+# Job que acaba bien pero tarda el triple
++ También es un problema: se mira en el **historial de runs**, no en los logs de un solo run.

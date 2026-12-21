@@ -1,0 +1,31 @@
+# If/else
++ condition_task compara dos valores (==, !=, >, <…), normalmente task values o parámetros.
++ Las siguientes eligen rama con depends_on y **outcome: "true"** o **"false"**.
+
+# La rama no elegida
++ Queda **excluida**, no fallida.
+
+# For each
++ Una ejecución de la misma tarea por cada elemento de **inputs** (lista fija o task value).
++ **{{input}}** = el elemento actual · **concurrency** = cuántas a la vez.
+
+# El mismo notebook para 20 países
++ **For each** con la lista de países, no 20 tareas.
+
+# Falla una iteración de For each
++ La tarea For each acaba en **fallo**. Cada iteración puede tener sus propios reintentos.
+
+# Operadores de If/else
++ EQUAL_TO, NOT_EQUAL, GREATER_THAN, **GREATER_THAN_OR_EQUAL**, LESS_THAN, LESS_THAN_OR_EQUAL.
++ «Al menos 100» = GREATER_THAN_OR_EQUAL; con GREATER_THAN, 100 va por la rama false.
+
+# For each con objetos en inputs
++ inputs '[{"country":"ES","year":2025}, …]' → cada campo con **{{input.country}}**, **{{input.year}}**.
++ inputs es una **lista JSON** (fija o un task value), no texto con comas ni una tabla.
+
+# Varios pasos por cada elemento de For each
++ Dentro va **una sola tarea**: para varios pasos, que sea una tarea **Run Job** con un job que los tenga.
+
+# Duración y concurrency de For each
++ 7 inputs, concurrency 3, 10 min cada uno → 3 + 3 + 1 = **unos 30 min**.
++ Si una API no aguanta tantas llamadas a la vez, **bajar concurrency**.

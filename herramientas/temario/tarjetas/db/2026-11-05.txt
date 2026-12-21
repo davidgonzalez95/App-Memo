@@ -1,0 +1,11 @@
+# multiLine
+> 1
++ Por defecto Spark espera **un objeto JSON por línea** (JSON Lines).
++ Si el fichero es un array o un objeto en varias líneas sin multiLine → todo en **_corrupt_record**.
+
+# Modos ante una línea rota
+> 3
+
+# STRUCT frente a MAP
+> 5
++ STRUCT: campos fijos, **cliente.nombre** · MAP: claves variables, **atributos['color']**, declarado con MapType.

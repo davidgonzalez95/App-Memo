@@ -124,6 +124,7 @@ public class GramaticaActivity extends Activity {
             else if (bl.tabla != null) tabla(bl.tabla);
             else ejemplo(bl.de, bl.es);
         }
+        enTemario();
         TextView ayuda = UI.texto(this, "Toca cualquier palabra alemana de los ejemplos para ver su traducción.", 13, UI.GRIS);
         contenido.addView(ayuda);
         UI.margen(ayuda, this, 0, 24, 0, 0);
@@ -133,6 +134,44 @@ public class GramaticaActivity extends Activity {
             startActivity(new Intent(GramaticaActivity.this, GramaticaActivity.class).putExtra("id", tema.id).putExtra("practica", true));
         } });
         pie.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    /** Lo que se vio de este tema en el temario de alemán, entero y día por día (fecha, título,
+     *  la hoja completa y un enlace a la hoja del día para sus ejercicios y marcarla leída). */
+    void enTemario() {
+        List<Temario.Dia> us = new ArrayList<>();
+        for (Temario.Dia d : Temario.dias(this, "de"))
+            for (String r : d.rel) if (r.equals(tema.id)) { us.add(d); break; }
+        if (us.isEmpty()) return;
+        TextView h = UI.texto(this, "EN TU TEMARIO · " + us.size() + (us.size() == 1 ? " DÍA" : " DÍAS"), 11.5f, UI.GRIS);
+        h.setTypeface(h.getTypeface(), Typeface.BOLD);
+        h.setLetterSpacing(0.08f);
+        contenido.addView(h);
+        UI.margen(h, this, 0, 30, 0, 0);
+        for (final Temario.Dia d : us) {
+            int color = Temario.color(d);
+            View raya = UI.linea(this);
+            contenido.addView(raya);
+            UI.margen(raya, this, 0, 12, 0, 12);
+            TextView r = UI.texto(this, Temario.rango(d), 11, color);
+            r.setLetterSpacing(0.08f);
+            r.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            contenido.addView(r);
+            TextView t = UI.texto(this, d.t, 18, UI.TINTA);
+            t.setTypeface(t.getTypeface(), Typeface.BOLD);
+            contenido.addView(t);
+            UI.margen(t, this, 0, 3, 0, 6);
+            LinearLayout caja = UI.columna(this);
+            Temario.pinta(this, caja, d.b, color);
+            contenido.addView(caja, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            TextView abre = UI.texto(this, "Soluciones y ejercicios de este día  ›", 15, color);
+            abre.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 6));
+            UI.pulsable(abre);
+            abre.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                TemarioActivity.abreDia(GramaticaActivity.this, d, null);
+            } });
+            contenido.addView(abre);
+        }
     }
 
     /** La idea principal: un poco más grande y con raya verde, para leerla primero. */

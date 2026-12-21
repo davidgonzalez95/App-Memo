@@ -1,0 +1,104 @@
+{
+ "f": "2027-01-23",
+ "g": "4.4",
+ "s": "Sábado",
+ "t": "Monitorizar jobs: runs a la vez, cola y system tables",
+ "b": [
+  {
+   "t": "p",
+   "x": "El 25 de diciembre (6.1) viste la pestaña Runs y la matriz de un job. Hoy, dos cosas más: qué pasa si un run arranca \u0001mientras el anterior sigue en marcha\u0001, y cómo vigilar \u0001todos los jobs a la vez\u0001 con SQL. Un job es como un horno con sitio para una bandeja: si llega otra, o espera en la cola o se queda fuera."
+  },
+  {
+   "t": "codigo",
+   "x": "max_concurrent_runs: 1     # runs a la vez de este job (por defecto 1)\nqueue:\n  enabled: true            # si está lleno, esperar en vez de saltarse\nschedule:\n  quartz_cron_expression: \"0 0/15 * * * ?\"   # cada 15 min\n  timezone_id: Europe/Madrid"
+  },
+  {
+   "t": "p",
+   "x": "Traza: el run de las 10:00 tarda 40 min (acaba a las 10:40). A las 10:15 y a las 10:30 toca arrancar otro:"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Llega\u0001",
+     "\u0001Sin cola\u0001",
+     "\u0001Con cola\u0001"
+    ],
+    [
+     "10:15",
+     "Skipped: no corre nunca",
+     "Queued; arranca a las 10:40"
+    ],
+    [
+     "10:30",
+     "Skipped",
+     "Queued; arranca cuando acabe el de las 10:15"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "• \u0003max_concurrent_runs\u0003 es 1 por defecto; subirlo deja que los runs se solapen (por ejemplo, varios con parámetros distintos). Con la cola, un run espera \u0001hasta 48 h\u0001; viene activada en los jobs creados desde la UI desde abril de 2024, y también encola si se llega al límite de runs a la vez del workspace."
+  },
+  {
+   "t": "p",
+   "x": "Para ver todo: \u0001Jobs & Pipelines → Runs\u0001 lista los runs de todos los jobs que puedes ver, pero la UI guarda solo \u000160 días\u0001. Las system tables del esquema \u0003system.lakeflow\u0003 guardan más de un año y se consultan con SQL:"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Tabla\u0001",
+     "\u0001Qué guarda\u0001"
+    ],
+    [
+     "jobs",
+     "Definición de cada job (nombre, dueño…); una fila nueva por cada cambio"
+    ],
+    [
+     "job_tasks",
+     "Las tareas de cada job, también con historial de cambios"
+    ],
+    [
+     "job_run_timeline",
+     "Cada run: inicio, fin, trigger_type, result_state"
+    ],
+    [
+     "job_task_run_timeline",
+     "Cada tarea de cada run"
+    ],
+    [
+     "system.billing.usage",
+     "El coste en DBUs; se une por usage_metadata.job_id"
+    ]
+   ]
+  },
+  {
+   "t": "codigo",
+   "x": "-- jobs con más fallos en los últimos 7 días\nWITH j AS (\n  SELECT workspace_id, job_id, name,\n    ROW_NUMBER() OVER (PARTITION BY workspace_id, job_id\n                       ORDER BY change_time DESC) AS rn\n  FROM system.lakeflow.jobs)\nSELECT j.name, COUNT(*) AS fallos\nFROM system.lakeflow.job_run_timeline r\nJOIN j ON r.workspace_id = j.workspace_id\n      AND r.job_id = j.job_id AND j.rn = 1\nWHERE r.result_state = 'FAILED'\n  AND r.period_start_time >= current_date() - INTERVAL 7 DAYS\nGROUP BY j.name ORDER BY fallos DESC;\n-- carga_diaria   | 4\n-- export_ventas  | 1"
+  },
+  {
+   "t": "li",
+   "x": "• \u0003jobs\u0003 guarda historia: cada cambio del job añade una fila. Para el nombre actual, la más reciente por \u0003change_time\u0003 (ROW_NUMBER … = 1)."
+  },
+  {
+   "t": "li",
+   "x": "• Un run de más de una hora ocupa \u0001varias filas\u0001 con el mismo \u0003run_id\u0003; \u0003result_state\u0003 solo va en la última (en las demás, NULL). Su duración: del menor \u0003period_start_time\u0003 al mayor \u0003period_end_time\u0003."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"un job cada 15 min a veces tarda 20 y aparecen runs Skipped\" → activar la cola (o subir max_concurrent_runs si pueden solaparse), no espaciar más el cron. Y \"ver los fallos de hace 4 meses\" → system tables: la UI solo guarda 60 días."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 max_concurrent_runs = 1 por defecto · lleno sin cola = Skipped, con cola = Queued (hasta 48 h) · UI 60 días · system.lakeflow: jobs, job_tasks, job_run_timeline, job_task_run_timeline · coste: system.billing.usage."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

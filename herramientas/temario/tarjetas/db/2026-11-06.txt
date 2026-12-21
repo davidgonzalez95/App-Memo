@@ -1,0 +1,11 @@
+# explode y explode_outer
+> 3
++ **explode** pierde arrays vacíos y NULL · **explode_outer** los conserva con NULL.
+
+# Abrir el struct tras explotar
++ PySpark: .select("id", "**it.sku**", "**it.uds**")
++ SQL: **LATERAL VIEW OUTER** explode(p.items) t AS it
++ **inline**(items) = explode + abrir el struct en un paso.
+
+# count() después de explode
++ Ya no cuenta pedidos: cuenta **líneas** (explotar multiplica filas).

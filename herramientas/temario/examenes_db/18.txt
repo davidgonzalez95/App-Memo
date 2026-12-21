@@ -1,0 +1,359 @@
+? At 9:00 every morning, 80 analysts open dashboards on the same SQL warehouse. Each query alone is fast, but many queries wait in a queue for minutes. Which change addresses this best?
+= Raise the maximum number of clusters so the warehouse scales out for concurrency
+- Raise the warehouse size from Medium to 2X-Large and keep one cluster
+- Move the dashboards to an all-purpose cluster with autoscaling
+- Lower the auto-stop time so idle clusters stop sooner
+! El tamaño del warehouse hace más rápida cada consulta; el número de clusters (escalado) atiende a muchos usuarios a la vez. Aquí el problema es la cola, no la velocidad de cada consulta.
+@ 2026-10-17
+
+? A data scientist wants to retrain a model on the full history of events exactly as they arrived, including malformed records that were removed during cleaning. Which layer of the medallion architecture should they read?
+= Bronze
+- Silver
+- Gold
+- A materialized view on gold
+! Bronze guarda lo que vino de la fuente sin tocar; silver ya está limpio (sin los registros malos) y gold son agregados.
+@ s1
+
+? A Delta table is vacuumed every night with the default retention. An analyst now runs SELECT * FROM sales VERSION AS OF 40, a version written 10 days ago, and it fails. Why?
+= VACUUM removed the data files that version 40 needed, because they were older than 7 days
+- Time travel only works for the last 10 versions of a table
+- VERSION AS OF needs DESCRIBE HISTORY to be run first
+- The transaction log is deleted every time VACUUM runs
+! VACUUM borra los ficheros que ya no usa la versión actual y tienen más de 7 días (retención por defecto). Sin ellos, el viaje en el tiempo a esa versión falla.
+@ 2026-10-12
+
+? A source writes thousands of small JSON files per hour into cloud storage, and millions of files are already there. The team needs continuous, incremental ingestion that scales. A teammate proposes COPY INTO scheduled every 5 minutes. Which option is recommended instead?
+= Auto Loader, which tracks processed files in its checkpoint and scales to millions of files
+- COPY INTO every minute, so each run handles fewer files
+- CREATE OR REPLACE TABLE over the folder every 5 minutes
+- A notebook that lists the folder and inserts the files not yet seen
+! COPY INTO va bien con miles de ficheros; con millones y llegada continua, Databricks recomienda Auto Loader, que guarda en el checkpoint qué ha leído y escala mejor.
+@ 2026-10-23
+
+? An analyst wants to look at a CSV file with a header row stored in a Unity Catalog volume, using only SQL and without creating a table. Which query works?
+= SELECT * FROM read_files('/Volumes/main/raw/files/sales.csv', format => 'csv', header => true)
+- SELECT * FROM csv.'/Volumes/main/raw/files/sales.csv' WITH HEADER
+- SELECT * FROM '/Volumes/main/raw/files/sales.csv' AS TABLE
+- COPY INTO main.raw.sales FROM '/Volumes/main/raw/files/sales.csv' PREVIEW
+! read_files lee ficheros desde SQL con opciones como format y header, sin crear tabla.
+@ 2026-10-21
+
+? The code orders.select("id", F.explode("items").alias("it")) runs, and items is an array of structs with the fields sku and qty. How does the engineer get sku and qty as their own columns next to id?
+= .select("id", "it.sku", "it.qty")
+- .select("id", "items.sku", "items.qty")
+- .select("id", F.explode("it.sku"))
+- .select("id", "it[sku]", "it[qty]")
+! Después de explotar, cada fila tiene un struct llamado it, y sus campos se abren con punto: it.sku, it.qty. La columna items ya no está en el resultado.
+@ 2026-11-06
+
+? A silver column v was created with parse_json(raw). The query must return the field price as a number. Which expression is correct?
+= v:price::double
+- v.price
+- get_json_object(v, '$.price')::double
+- from_json(v, 'price DOUBLE')
+! Un VARIANT se lee con : y se convierte con ::tipo. Con punto se lee un struct, no un VARIANT; get_json_object y from_json trabajan con texto.
+@ 2026-11-07
+
+? The bronze STRING column raw always holds a JSON array such as [{"sku": "A1", "qty": 2}, {"sku": "B7", "qty": 1}]. Silver needs a real array column to explode later. Which expression converts it?
+= from_json(raw, 'ARRAY<STRUCT<sku STRING, qty INT>>')
+- from_json(raw, 'STRUCT<sku STRING, qty INT>')
+- to_json(raw)
+- raw:sku
+! from_json necesita el esquema de lo que hay en el texto: aquí un array de structs. Con un solo STRUCT no encajaría, y to_json hace lo contrario.
+@ 2026-11-07
+
+? Events must be read from a Kafka topic as they arrive and written to a bronze Delta table. Which code starts this correctly?
+= spark.readStream.format("kafka").option("subscribe", "events")
+- spark.read.format("cloudFiles").option("subscribe", "events")
+- spark.readStream.format("cloudFiles").option("cloudFiles.format", "kafka")
+- COPY INTO bronze.events FROM 'kafka://events'
+! Kafka se lee con Structured Streaming y el formato kafka. Auto Loader (cloudFiles) es para ficheros en almacenamiento, no para colas de mensajes.
+@ 2026-10-21
+
+? A CSV file uses semicolons as separator and has a header row. spark.read.csv(path) returns a single column with the whole line. Which read fixes it?
+= spark.read.option("header", "true").option("sep", ";").csv(path)
+- spark.read.option("multiLine", "true").csv(path)
+- spark.read.option("header", "true").json(path)
+- spark.read.option("inferSchema", "true").csv(path)
+! El separador por defecto es la coma. sep (o delimiter) le dice a Spark que corte por punto y coma, y header usa la primera fila como nombres.
+@ s2
+
+? A job appends a DataFrame to an existing Delta table. The DataFrame now has one extra column, channel, and the write fails with a schema mismatch. The new column must be added to the table. What should the engineer do?
+= Add .option("mergeSchema", "true") to the append
+- Switch the write to .mode("overwrite") without other options
+- Drop the channel column before writing
+- Run OPTIMIZE on the table and retry the append
+! Delta comprueba el esquema al escribir (schema enforcement). mergeSchema permite que una columna nueva se añada a la tabla. Overwrite a secas también fallaría por el esquema y además borraría los datos.
+@ 2026-10-25
+
+? A new Auto Loader stream must catch up with a backlog of 2 million files. The first micro-batch is so large that executors run out of memory. Which option limits how much each micro-batch reads?
+= cloudFiles.maxFilesPerTrigger
+- cloudFiles.schemaHints
+- cloudFiles.inferColumnTypes
+- spark.sql.autoBroadcastJoinThreshold
+! maxFilesPerTrigger (o maxBytesPerTrigger) pone un tope a cada micro-batch, así el atasco se procesa en tandas que caben en memoria.
+@ s2
+
+? A gold materialized view must refresh every hour, and the team does not want to create a separate job for it. What should they write?
+= CREATE OR REPLACE MATERIALIZED VIEW ... SCHEDULE EVERY 1 HOUR AS SELECT ...
+- CREATE OR REPLACE VIEW ... AS SELECT ... and a dashboard refresh every hour
+- CREATE OR REPLACE TEMP VIEW ... AS SELECT ... in a notebook opened every hour
+- CREATE TABLE ... AS SELECT ... with the property delta.refreshInterval
+! Una vista materializada se refresca a mano, desde un pipeline o con la cláusula SCHEDULE. Una vista normal no guarda datos y una temporal muere con la sesión.
+@ 2026-11-30
+
+? In a declarative pipeline written in Python, the gold table sums sales per day and must reflect corrections and deletions made in silver. Which decorator should define it?
+= @dp.materialized_view, reading silver with spark.read
+- @dp.table, reading silver with spark.readStream
+- @dp.expect_or_drop, reading silver with spark.read
+- @dp.table, reading silver with spark.readStream and a watermark
+! Una vista materializada recalcula el resultado y refleja cambios y borrados de la fuente. Una streaming table (@dp.table con readStream) solo procesa filas nuevas y falla si la fuente cambia.
+@ 2026-12-01
+
+? A declarative pipeline feeds a fraud screen that needs new data within seconds, all day long. The budget allows compute that never stops. Which pipeline mode fits?
+= Continuous
+- Triggered, scheduled every hour
+- Triggered, started by a file arrival trigger
+- Triggered, with a full refresh on each run
+! En modo continuous el pipeline está siempre encendido y la latencia es mínima, a cambio de más coste. Triggered procesa lo pendiente y se para.
+@ 2026-12-01
+
+? customers uses the columns (cid, country) and orders uses (customer_id, country). Both columns are needed to match. Which PySpark join is valid?
+= orders.join(customers, (orders.customer_id == customers.cid) & (orders.country == customers.country))
+- orders.join(customers, orders.customer_id == customers.cid and orders.country == customers.country)
+- orders.join(customers, ["customer_id", "country"])
+- orders.join(customers, "customer_id" == "cid")
+! Con nombres distintos se usa una expresión, cada condición entre paréntesis y unidas con &. and de Python da error, y la lista de nombres exige que se llamen igual en las dos tablas.
+@ 2026-11-16
+
+? January and February sales tables must be stacked to compute the total amount of the quarter. Some rows are identical in both months and are real, separate sales. Which SQL keeps the total correct?
+= SELECT * FROM sales_jan UNION ALL SELECT * FROM sales_feb
+- SELECT * FROM sales_jan UNION SELECT * FROM sales_feb
+- SELECT * FROM sales_jan CROSS JOIN sales_feb
+- SELECT * FROM sales_jan INTERSECT SELECT * FROM sales_feb
+! UNION quita las filas repetidas y la suma saldría baja; UNION ALL las mantiene.
+@ 2026-11-18
+
+? A report sorts customers by last_purchase ascending, and the customers who never bought (NULL) appear at the top. They must appear at the end. Which code does this?
+= df.orderBy(F.col("last_purchase").asc_nulls_last())
+- df.orderBy(F.col("last_purchase").desc())
+- df.orderBy("last_purchase").dropna()
+- df.orderBy(F.col("last_purchase").asc())
+! En orden ascendente Spark pone los NULL primero. asc_nulls_last mantiene el orden ascendente y los manda al final; desc cambiaría todo el orden y dropna los quitaría.
+@ 2026-11-20
+
+? Each session must have the list of pages visited in time order. lines has (session_id, ts, page). The engineer used collect_list("page") and the order is sometimes wrong. Which approach is reliable?
+= Collect structs of (ts, page) with collect_list, then sort the array with array_sort
+- Use collect_set("page"), which keeps the order of arrival
+- Call orderBy("ts") before groupBy and keep collect_list("page")
+- Use collect_list("page") with a larger number of shuffle partitions
+! collect_list no garantiza el orden, aunque ordenes antes (el shuffle lo mezcla). Juntando structs con ts primero y ordenando el array, el orden queda fijo. collect_set además quita repetidos.
+@ 2026-11-23
+
+? customers (1,000 rows) is left joined with orders. 200 customers have no orders. The report then groups by customer_id. Which aggregation gives 0 orders for those 200 customers?
+= count("order_id")
+- count("*")
+- countDistinct("customer_id")
+- size(collect_list("customer_id"))
+! Tras un left join, los clientes sin pedidos tienen una fila con order_id NULL. count("*") cuenta esa fila (1) y count("order_id") ignora los NULL (0).
+@ 2026-11-25
+
+? When Spark reads a large set of Parquet files, which setting decides roughly how big each input partition is (128 MB by default)?
+= spark.sql.files.maxPartitionBytes
+- spark.sql.shuffle.partitions
+- spark.sql.autoBroadcastJoinThreshold
+- spark.sql.adaptive.enabled
+! Al leer ficheros manda maxPartitionBytes (128 MB); shuffle.partitions (200) solo decide cuántas particiones hay después de un shuffle.
+@ 2026-11-26
+
+? On a classic cluster with little memory, a large DataFrame is reused in four steps. The team wants to keep it only on local disk, not in memory. Which call fits?
+= df.persist(StorageLevel.DISK_ONLY)
+- df.cache()
+- df.coalesce(1).cache()
+- df.unpersist()
+! persist deja elegir dónde guardar; DISK_ONLY usa solo el disco. cache usa el nivel por defecto, que intenta memoria primero.
+@ 2026-11-27
+
+? Two regional load tasks, load_eu and load_us, feed a publish task. publish must run if at least one region loaded correctly, and it must not run if both failed. Which Run if should publish use?
+= At least one succeeded
+- All succeeded
+- All done
+- None failed
+! At least one succeeded corre si alguna acabó bien. All done correría también si fallan las dos; All succeeded y None failed no correrían si falla una.
+@ 2026-12-09
+
+? Task prepare builds a 50 GB DataFrame that task score needs. How should prepare hand the data over?
+= Write it to a table and pass the table name with a task value
+- Pass the DataFrame itself with dbutils.jobs.taskValues.set
+- Convert it to JSON and pass it as a job parameter
+- Cache it in prepare, so score finds it in memory
+! Los task values son para datos pequeños, como contadores, fechas o nombres. Las tablas se pasan escribiéndolas y compartiendo su nombre. La caché de una tarea no la ve otra.
+@ 2026-12-09
+
+? Task get_countries finds today's list of countries and stores it with taskValues.set(key="countries", value=[...]). A For each task must run a notebook once per country in that list. How should its inputs be set?
+= inputs: "{{tasks.get_countries.values.countries}}"
+- inputs: "{{job.parameters.countries}}"
+- inputs: "{{input}}"
+- inputs: "dbutils.jobs.taskValues.get('countries')"
+! For each acepta una lista fija o un task value. {{input}} es el elemento actual dentro de cada iteración, no la lista.
+@ 2026-12-11
+
+? Every task of a job has a 1-hour timeout. The job has 5 tasks in a chain, and the whole job must never run longer than 2 hours. What should be configured?
+= A 2-hour timeout on the job itself, besides the task timeouts
+- A duration warning threshold of 2 hours on the job
+- max_retries: 0 on every task
+- A 2-hour interval between retries
+! El timeout se puede poner en cada tarea y en el job entero, y se corta con lo que llegue antes. El umbral de duración solo avisa, no para nada.
+@ 2026-12-10
+
+? A file arrival trigger is configured on s3://acme-landing/orders/, a bucket that is not registered in Unity Catalog. The trigger cannot be saved. What should the data engineer do?
+= Register the path as an external location or a volume in Unity Catalog and point the trigger there
+- Use the path dbfs:/mnt/acme-landing/orders/ with a mount instead
+- Replace the trigger with a continuous trigger on the same path
+- Give the job owner MODIFY on the bucket in the cloud console only
+! File arrival solo vigila rutas de Unity Catalog: volúmenes o external locations.
+@ 2026-12-14
+
+? A notebook task writes an audit column that must contain the identifier of the job run that loaded each row, with no code changes per run. Which value should be passed as a parameter?
+= {{job.run_id}}
+- {{job.start_time.iso_date}}
+- {{tasks.load.values.run_id}}
+- ${bundle.target}
+! Las referencias dinámicas {{...}} se rellenan al arrancar; {{job.run_id}} es el identificador de la ejecución.
+@ 2026-12-16
+
+? A job has four notebook tasks in a chain. Today each task starts its own new job cluster, and each start costs several minutes. How can the tasks reuse one cluster without using an all-purpose cluster?
+= Define one shared job cluster in job_clusters and give every task the same job_cluster_key
+- Give every task max_retries: 0 so clusters start once
+- Run the four tasks with a For each task
+- Replace each notebook task with a Run Job task
+! Un job cluster se puede compartir entre las tareas del mismo job con job_cluster_key: se crea una vez y se borra al acabar el job, y sigue siendo más barato que un all-purpose.
+@ 2026-12-03
+
+? Ana switches the shared Git folder /Workspace/Shared/etl from main to feature/x to test something. Luis, who opens notebooks in that same folder, suddenly sees different code. Why?
+= The active branch belongs to the Git folder, so it changes for everyone who opens it
+- Luis's Git credential was replaced by Ana's when she switched
+- Switching a branch creates a pull request that updates main
+- Git folders sync all branches into every user's folder every minute
+! La rama activa es de la carpeta, no del usuario. Por eso cada persona debe trabajar en su propia Git folder.
+@ 2026-12-17
+
+? Several engineers deploy the same bundle. Each must write files to a personal folder in the workspace, without editing databricks.yml for each person. Which reference should the path use?
+= ${workspace.current_user.userName}
+- ${bundle.target}
+- ${var.catalog}
+- {{job.parameters.user}}
+! ${workspace.current_user.userName} se sustituye al desplegar por el usuario que despliega; ${bundle.target} solo da dev o prod.
+@ 2026-12-21
+
+? Ana commits and pushes from her Git folder in Databricks. In GitHub, the commit appears under Ana's GitHub account. Why?
+= Databricks acts in Git with the personal credential Ana saved in her linked accounts
+- Databricks always commits with a shared service account
+- GitHub assigns the commit to whoever opens the repository next
+- The workspace admin signs every commit
+! Cada usuario guarda su credencial Git (un token personal) en Linked accounts, y Databricks actúa en Git como ese usuario.
+@ 2026-12-17
+
+? A test target was used to try a bundle. Now the team wants to remove every job and file that this bundle created in that target, and nothing else. Which command should they run?
+= databricks bundle destroy -t test
+- databricks bundle deploy -t test --remove
+- databricks bundle validate -t test
+- databricks jobs delete --all
+! bundle destroy borra solo lo que ese bundle desplegó en ese target.
+@ 2026-12-24
+
+? The same bundle must be deployed to two different workspaces, dev and prod. Where is each workspace's address set?
+= In targets.<target>.workspace.host for each target
+- In a separate databricks.yml file for each workspace
+- In a variable with no default called host
+- In the job's git_source block
+! Un target es un destino: un workspace (workspace.host) y unos valores. El mismo fichero sirve para los dos.
+@ 2026-12-22
+
+? A manager wants a chart of a job's daily run duration over the last 90 days, with SQL. Where are the runs stored for this?
+= system.lakeflow.job_run_timeline
+- DESCRIBE HISTORY on the job's output table
+- The driver logs of the last run
+- The Spark UI of the cluster used yesterday
+! Las system tables guardan el historial de ejecuciones; job_run_timeline tiene el inicio y la duración de cada run.
+@ 2026-12-25
+
+? A run of the nightly job shows the status Canceled, although no task reported an error. What does this status mean?
+= Someone or something stopped the run before it finished
+- The run exceeded its timeout
+- A task it depends on failed
+- The run was skipped because of an If/else branch
+! Canceled significa que alguien o algo paró la ejecución. Pasarse del timeout es Timed out y un fallo anterior, Upstream failed.
+@ 2026-12-28
+
+? In a stage of 200 tasks, only one task shows Spill (Disk) of 30 GB, and it is also the slowest by far. The others spill nothing. What is the most likely cause?
+= Data skew: one partition is much larger than the rest
+- The whole cluster lacks memory, so all workers need more RAM
+- Too many shuffle partitions were configured
+- The driver is too small for the stage
+! Si el spill está en una sola task, es skew, no falta de memoria general. Más memoria para todos no arregla el reparto desigual.
+@ 2026-12-30
+
+? A notebook defines several variables in its first cells, and then a later cell runs %pip install a package. The next cells fail with NameError for those variables. Why, and what is the fix?
+= %pip restarts Python, so the %pip cell should be the first cell of the notebook
+- %pip installs only on the driver, so the package must go in Libraries
+- %pip deletes the notebook state only on serverless, so switch to a classic cluster
+- The package overwrote the variables, so pin an older version
+! %pip reinicia Python: todo lo definido antes se pierde. Por eso los %pip van en la primera celda.
+@ 2027-01-04
+
+? A team is migrating from the Hive metastore to Unity Catalog. Their old setup used DENY SELECT ON TABLE salaries TO interns, while interns received SELECT on the whole schema. How should this be done in Unity Catalog?
+= Grant SELECT only on the tables interns may read, or use an ABAC policy, since DENY does not exist
+- Run the same DENY SELECT statement on the Unity Catalog table
+- Grant SELECT on the schema and REVOKE SELECT on the salaries table
+- Make interns the owner of salaries so they can block themselves
+! DENY solo existe en el Hive metastore. En Unity Catalog todo está cerrado por defecto: se da el permiso más abajo, o se usa ABAC. Un REVOKE en la tabla no quita lo heredado del esquema.
+@ 2027-01-08
+
+? Today a dynamic view with CASE hides phone numbers from non-HR users, but analysts can still query the base table directly. What does a column mask on the base table improve?
+= The mask applies to every query on the table itself, so there is no unprotected base table and no second object
+- The mask makes queries faster because it caches the masked values
+- The mask removes the need for SELECT grants on the table
+- The mask creates a copy of the table with the phones removed
+! La máscara se aplica siempre que se lee la tabla, desde cualquier sitio. Con una vista hay dos objetos y la tabla base sigue sin proteger. Los GRANT siguen haciendo falta.
+@ 2027-01-11
+
+? In an ABAC policy, which clause chooses which tables the policy applies to based on a table tag, and which chooses the columns inside them?
+= WHEN chooses the tables and MATCH COLUMNS chooses the columns
+- MATCH COLUMNS chooses the tables and WHEN chooses the columns
+- TO chooses the tables and EXCEPT chooses the columns
+- ON CATALOG chooses the tables and USING chooses the users
+! WHEN filtra las tablas por etiqueta (has_tag_value) y MATCH COLUMNS elige las columnas por su etiqueta. TO y EXCEPT dicen a quién se aplica.
+@ 2027-01-13
+
+? A group must read files from the volume main.raw.landing, but must not write to it. The group already has USE CATALOG and USE SCHEMA. Which privilege should be granted?
+= READ VOLUME on the volume
+- SELECT on the volume
+- WRITE VOLUME on the volume
+- READ FILES on the external location
+! Los volúmenes tienen sus propios privilegios: READ VOLUME para leer y WRITE VOLUME para escribir. SELECT es para tablas y vistas.
+@ s7
+
+? Analysts must read every table in every schema of the catalog sales, including tables and schemas created later. What is the simplest correct grant?
+= GRANT USE CATALOG, USE SCHEMA, SELECT ON CATALOG sales TO analysts
+- GRANT SELECT ON CATALOG sales TO analysts
+- GRANT USE CATALOG ON CATALOG sales TO analysts
+- GRANT ALL PRIVILEGES ON SCHEMA sales.default TO analysts
+! Los privilegios dados en el catálogo bajan a todo lo que contiene, también a lo que se cree después. Hacen falta las tres llaves: solo SELECT no basta sin USE CATALOG y USE SCHEMA.
+@ 2027-01-07
+
+? A team has old CSV files in s3://acme/legacy/ that another tool keeps writing to. They must be queryable as a table in Unity Catalog without moving them. Which table type is possible?
+= An external table with a LOCATION inside a registered external location
+- A managed table, since managed tables support any format
+- A managed table pointing to the same path with LOCATION
+- A materialized view, since it stores its own copy
+! Las tablas managed son Delta (o Iceberg) y Unity Catalog elige dónde van. Ficheros CSV que siguen en su sitio y usa otra herramienta encajan en una tabla external.
+@ 2027-01-06
+
+? In the table deals, each row has owner_email. Every salesperson must see only their own rows, and the sales_admins group must see all rows. Which row filter function body fits?
+= RETURN is_account_group_member('sales_admins') OR owner_email = current_user()
+- RETURN owner_email = current_user() AND is_account_group_member('sales_admins')
+- RETURN CASE WHEN is_account_group_member('sales_admins') THEN owner_email END
+- RETURN is_account_group_member(owner_email)
+! La función del row filter devuelve BOOLEAN: verdadero para las filas que se ven. current_user() es quien consulta; con OR los admins ven todo. Con AND solo verían sus filas los que además son admins.
+@ 2027-01-12

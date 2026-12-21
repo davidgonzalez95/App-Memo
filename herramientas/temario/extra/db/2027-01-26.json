@@ -1,0 +1,84 @@
+{
+ "f": "2027-01-26",
+ "g": "7.2",
+ "t": "Linaje y auditoría: Catalog Explorer y system tables",
+ "s": "Martes",
+ "b": [
+  {
+   "t": "p",
+   "x": "Hasta ahora, en la S7, has visto \u0001quién puede\u0001 usar los datos. Hoy, dos preguntas distintas: \u0001de dónde vienen y adónde van\u0001 (el \u0001linaje\u0001) y \u0001quién hizo qué y cuándo\u0001 (la \u0001auditoría\u0001). Unity Catalog guarda las dos solo, sin configurar nada. Como un paquete con seguimiento: el linaje es la ruta del paquete; la auditoría, el registro de quién lo tocó."
+  },
+  {
+   "t": "p",
+   "x": "\u0001Catalog Explorer\u0001 es la parte de la UI para ver todo lo de Unity Catalog: catálogos, esquemas y tablas, sus columnas, el owner, una muestra de datos, la pestaña \u0001Permissions\u0001, el \u0001History\u0001 de una tabla Delta y la pestaña \u0001Lineage\u0001, con un gráfico de tablas de antes y de después."
+  },
+  {
+   "t": "p",
+   "x": "\u0001El linaje\u0001 lo captura UC al ejecutar consultas en cómputo con Unity Catalog (SQL warehouse, serverless, clusters con UC, pipelines). Llega a nivel de \u0001tabla\u0001 y de \u0001columna\u0001, y también enseña qué \u0001notebooks, jobs, pipelines y dashboards\u0001 leen o escriben cada tabla. Se guarda \u0001un año\u0001. Ejemplo: \u0003ventas.gold.resumen\u0003 sale de \u0003ventas.silver.pedidos\u0003, que sale de \u0003ventas.bronze.pedidos_raw\u0003."
+  },
+  {
+   "t": "codigo",
+   "x": "-- ¿De qué tablas sale gold.resumen?\nSELECT source_table_full_name, entity_type, event_time\nFROM system.access.table_lineage\nWHERE target_table_full_name = 'ventas.gold.resumen';\n\n-- ¿Qué columnas de después usan silver.pedidos.email?\nSELECT target_table_full_name, target_column_name\nFROM system.access.column_lineage\nWHERE source_table_full_name = 'ventas.silver.pedidos'\n  AND source_column_name = 'email';"
+  },
+  {
+   "t": "p",
+   "x": "El linaje respeta los permisos: en el gráfico solo ves los detalles de los objetos que puedes ver. Uso típico de examen: \u0001antes de borrar o renombrar una columna\u0001, mirar el linaje de columnas para saber qué tablas y dashboards se romperían. Y al revés: seguir hacia atrás una columna con datos personales para saber de qué fuente viene."
+  },
+  {
+   "t": "p",
+   "x": "\u0001La auditoría\u0001 queda en la system table \u0003system.access.audit\u0003: cada acción (leer una tabla, crearla, cambiar permisos…) con quién, cuándo, desde qué workspace e IP y si salió bien. Las system tables viven en el catálogo \u0003system\u0003; un admin las activa y da acceso como a cualquier tabla (\u0003USE CATALOG\u0003 en system, \u0003USE SCHEMA\u0003, \u0003SELECT\u0003)."
+  },
+  {
+   "t": "codigo",
+   "x": "-- ¿Quién ha cambiado permisos este mes?\nSELECT event_time, user_identity.email, action_name,\n       request_params\nFROM system.access.audit\nWHERE service_name = 'unityCatalog'\n  AND action_name = 'updatePermissions'\n  AND event_date >= '2027-01-01';"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Pregunta\u0001",
+     "\u0001Dónde se mira\u0001"
+    ],
+    [
+     "¿Quién \u0001puede\u0001 leer la tabla?",
+     "\u0003SHOW GRANTS\u0003 o pestaña Permissions"
+    ],
+    [
+     "¿Quién \u0001leyó\u0001 la tabla o cambió un permiso?",
+     "\u0003system.access.audit\u0003"
+    ],
+    [
+     "¿Qué escrituras tuvo la tabla (versiones)?",
+     "\u0003DESCRIBE HISTORY\u0003 o pestaña History"
+    ],
+    [
+     "¿De dónde sale y qué depende de ella?",
+     "Pestaña Lineage o \u0003system.access.table_lineage\u0003 / \u0003column_lineage\u0003"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "• Linaje y auditoría se guardan \u0001solos\u0001: no hay que activar nada por tabla."
+  },
+  {
+   "t": "li",
+   "x": "• \u0003DESCRIBE HISTORY\u0003 solo ve \u0001escrituras\u0001 de una tabla Delta; las lecturas no salen ahí."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"saber quién consultó una tabla con \u0003DESCRIBE HISTORY\u0003\" → solo enseña escrituras; las lecturas están en \u0003system.access.audit\u0003."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 Catalog Explorer = ver objetos, permisos, history y lineage · linaje de tabla y columna, automático, 1 año · system.access.table_lineage / column_lineage · auditoría en system.access.audit · SHOW GRANTS = quién puede, audit = quién lo hizo."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

@@ -1,0 +1,11 @@
+# Tiene SELECT en la tabla y no puede consultarla
++ Le falta **USE CATALOG** o **USE SCHEMA**.
+
+# Leer todas las tablas de un esquema, también las futuras
++ **GRANT SELECT ON SCHEMA** … TO el grupo.
+
+# Bloquear una tabla a un grupo en Unity Catalog
++ **REVOKE** o no dar el GRANT a ese nivel. DENY no existe en UC.
+
+# Tablas managed
++ Unity Catalog gestiona **sus ficheros y su ciclo de vida**; se crean **sin LOCATION**.

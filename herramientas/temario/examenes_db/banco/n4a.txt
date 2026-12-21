@@ -1,0 +1,383 @@
+? A Lakeflow Job must run the compiled Scala application in etl-core-2.1.jar, starting at the class com.acme.etl.Main. Which task configuration fits?
+= A JAR task with main_class_name com.acme.etl.Main and the .jar attached as a library
+- A notebook task that runs %sh java -jar etl-core-2.1.jar
+- A Python wheel task with entry_point com.acme.etl.Main
+- A SQL task that points to the .jar file in a volume
+! El código Java o Scala ya compilado va en una tarea JAR: se adjunta el .jar como librería y se indica la clase de arranque con main_class_name. Un notebook que lo lance a mano es un apaño, y wheel es solo para paquetes de Python.
+@ 2027-01-18
+
+? A dbt project must run dbt deps, then dbt run, then dbt test every night. What is the simplest way to set this up in a Lakeflow Job?
+= One dbt task with the three commands in its commands list
+- Three dbt tasks, one per command, chained with depends_on
+- A notebook task that installs dbt and calls each command with %sh
+- A SQL task with the three commands in a .sql file
+! La tarea dbt ejecuta en orden la lista commands, así que los tres comandos caben en una sola tarea. Tres tareas también funcionarían, pero no es lo más sencillo; y un fichero .sql no ejecuta comandos de dbt.
+@ 2027-01-18
+
+? A Python wheel task is configured with package_name: etl_sales, entry_point: main and named_parameters: {date: "2027-01-18"}. How does the entry point receive the date?
+= As the command-line argument --date=2027-01-18
+- As a widget read with dbutils.widgets.get("date")
+- As a task value read with dbutils.jobs.taskValues.get
+- As the Spark configuration key spark.date
+! En una tarea wheel, named_parameters llegan como argumentos de línea de comandos con la forma --clave=valor (se leen con argparse o sys.argv). Los widgets son de los notebooks.
+@ 2027-01-18
+
+? Which statement about the SQL task type in Lakeflow Jobs is true?
+= It can run a saved query, a .sql file, refresh a dashboard or evaluate an alert, always on a SQL warehouse
+- It can run only saved queries, on the job cluster of the job
+- It runs .sql files on serverless notebooks, without a warehouse
+- It can refresh dashboards only if the job runs on an all-purpose cluster
+! La tarea SQL tiene cuatro variantes (query, fichero, dashboard y alerta) y todas se ejecutan en un SQL warehouse (pro o serverless), no en un cluster.
+@ 2027-01-18
+
+? In a Python wheel task, what do package_name and entry_point identify?
+= The name of the installed package and the function declared in it that starts the code
+- The path of the .whl file and the notebook that imports it
+- The PyPI mirror and the version of the package
+- The cluster library and the Spark main class
+! package_name es el nombre del paquete y entry_point la función de arranque declarada en el propio paquete. La ruta del .whl va aparte, en las librerías de la tarea.
+@ 2027-01-18
+
+? A team has the same transformation logic used by six jobs. They want a fixed, versioned build that installs the same way on every job. Which packaging fits best?
+= Build a Python wheel and run it with Python wheel tasks
+- Copy the code into a notebook inside each job
+- Keep one Python script and edit it in place when needed
+- Store the code in a task value shared by the jobs
+! Un wheel es código empaquetado con versión fija que se instala igual en todos lados: ideal para lógica reutilizada en varios jobs. Copiar notebooks multiplica el código y un task value solo sirve para datos pequeños dentro de un run.
+@ 2027-01-18
+
+? A dbt task in a job has warehouse_id set to a serverless SQL warehouse. What does the warehouse do?
+= It runs the SQL that dbt generates for the models
+- It stores the dbt project files
+- It replaces the need for a commands list
+- It only refreshes the dbt documentation
+! En una tarea dbt, el SQL que generan los modelos se ejecuta en el SQL warehouse elegido. El proyecto vive en el workspace o en Git, y los comandos siguen haciendo falta.
+@ 2027-01-18
+
+? An engineer reads a parameter in a Python script task with dbutils.widgets.get("region") and the task fails. The task sets parameters: ["--region", "EU"]. What should the script do instead?
+= Read the value from the command-line arguments, for example with argparse
+- Call dbutils.widgets.text("region") before reading it
+- Read it with spark.conf.get("region")
+- Change the task to SQL so the parameter becomes a widget
+! En tareas Python script, wheel y JAR los parámetros llegan como argumentos de línea de comandos; los widgets solo existen en notebooks. Crear el widget no conecta con la lista parameters.
+@ 2027-01-18
+
+? An existing job runs a notebook task that only does %sh java -jar /Volumes/main/libs/app.jar. What is the main benefit of replacing it with a JAR task?
+= The job runs the class directly with main_class_name and the .jar as a task library, without a wrapper notebook
+- The JAR task runs on a SQL warehouse, which is cheaper
+- The JAR task needs no compute at all
+- The JAR task converts Scala code to Python automatically
+! La tarea JAR ejecuta la clase indicada en main_class_name con el .jar adjunto como librería: sin un notebook intermedio que haga de envoltorio. No corre en un warehouse ni convierte código.
+@ 2027-01-18
+
+? A job has three tasks: a notebook, a SQL file and a dbt project. Which compute settings are needed?
+= The notebook on a cluster or serverless, and both the SQL task and the dbt task with a SQL warehouse
+- One SQL warehouse for all three tasks
+- One job cluster for all three tasks, including the SQL file
+- Serverless notebooks for the SQL task and a job cluster for dbt only
+! Cada tarea elige su cómputo: el notebook va en cluster o serverless; la tarea SQL y el SQL de dbt van en un SQL warehouse. Un warehouse no ejecuta notebooks de Python.
+@ 2027-01-18
+
+? A Python script task must run src/load.py from the team's Git repository instead of a copy in the workspace. Which statement is correct?
+= A Python script task can take its file from the workspace or from a Git source
+- Python script tasks can only run files stored in DBFS
+- The file must first be converted to a notebook
+- Only wheel tasks can read code from Git
+! La tarea Python script puede leer el .py del workspace o de un repositorio Git configurado en el job. No hace falta convertirlo en notebook ni empaquetarlo.
+@ 2027-01-18
+
+? A job must run dbt run and, after it, a notebook that only runs if all dbt models built correctly. How is this best modeled?
+= A dbt task followed by a notebook task that depends on it with the default Run if
+- A notebook task that calls dbt and then continues in the same cell
+- A SQL task with the dbt commands, then the notebook with Run if All done
+- Two jobs started at the same time by cron
+! Tarea dbt y detrás el notebook con depends_on: con el Run if por defecto (All succeeded) solo corre si dbt acabó bien. All done lo correría aunque dbt fallase.
+@ 2027-01-18
+
+? A job defines job_clusters with job_cluster_key etl, and tasks clean and join both set job_cluster_key: etl. What happens during a run?
+= Both tasks run on the same new cluster, which is removed when the run ends
+- Each task starts its own copy of the etl cluster
+- The cluster stays on after the run for the next scheduled run
+- The tasks run on the workspace's all-purpose cluster named etl
+! job_clusters define un job cluster una vez y las tareas que lo nombran con job_cluster_key lo comparten dentro del run; al acabar el run se borra. No queda encendido para el siguiente.
+@ 2027-01-19
+
+? A Python script task runs on serverless compute for jobs and needs the requests library. Where is the library declared?
+= In an environment of the job (environments with dependencies), referenced by the task's environment_key
+- In the libraries list of a new_cluster
+- With an init script on the serverless machines
+- Nowhere: serverless has every PyPI library preinstalled
+! En serverless no hay cluster que configurar: las librerías de scripts y wheels se declaran en un entorno del job (environments → spec → dependencies) y la tarea lo usa con environment_key. Los init scripts no existen en serverless.
+@ 2027-01-19
+
+? An engineer wants engineers without unrestricted cluster creation rights to create job clusters only with approved instance types and at most 10 workers. What should an admin set up?
+= A compute (cluster) policy with those limits, and CAN USE on it for the engineers
+- A Unity Catalog GRANT on the instance types
+- A job notification that warns when a cluster is too big
+- A SQL warehouse with a maximum of 10 clusters
+! Una política de cómputo fija reglas para crear clusters (tipos de máquina, número de workers, etiquetas…). Quien no puede crear clusters libres solo puede crearlos con las políticas en las que tiene CAN USE.
+@ 2027-01-19
+
+? A cluster policy contains "custom_tags.team": {"type": "fixed", "value": "data"}. What is the effect on clusters created with it?
+= Every cluster gets the tag team = data, and users cannot change it
+- The tag team is suggested but can be removed
+- Only users of the group data can use the policy
+- The cluster can only read tables tagged team = data
+! fixed fija un valor obligatorio: todos los clusters creados con la política llevan la etiqueta team = data, útil para repartir costes. No limita quién usa la política (eso es CAN USE) ni qué tablas se leen.
+@ 2027-01-19
+
+? A policy has "node_type_id": {"type": "allowlist", "values": ["i3.xlarge", "i3.2xlarge"]} and "autoscale.max_workers": {"type": "range", "maxValue": 10}. An engineer asks for i3.4xlarge with up to 20 workers. What happens?
+= The configuration is rejected: the instance type is not in the allowlist and 20 is above the range
+- It is accepted, because policies only apply to all-purpose clusters
+- It is accepted with a warning sent by email
+- The cluster starts with i3.4xlarge but is capped at 10 workers
+! allowlist solo admite los valores de la lista y range pone el máximo: la configuración no cumple la política y no se puede crear así. Las políticas no son avisos, son reglas.
+@ 2027-01-19
+
+? A nightly job is set to use existing_cluster_id of the team's all-purpose cluster "because it is always on". What is the main drawback?
+= All-purpose compute is billed at a higher rate than job compute and stays on after the job
+- Jobs cannot run on all-purpose clusters at all
+- The job will run as the cluster owner instead of the job owner
+- All-purpose clusters cannot read Unity Catalog tables
+! Un job puede usar un all-purpose, pero cobra a tarifa de all-purpose (más cara que job compute) y el cluster no se apaga al acabar. Para producción: job cluster o serverless.
+@ 2027-01-19
+
+? A task in a job has no job_cluster_key, no existing_cluster_id and no new_cluster, and is a notebook task in a workspace with serverless enabled. What compute does it use?
+= Serverless compute for jobs
+- The first all-purpose cluster in the workspace
+- A default job cluster with one worker
+- The SQL warehouse of the workspace
+! Una tarea de notebook sin cómputo indicado corre en serverless para jobs cuando está disponible. No se coge ningún cluster interactivo ni un warehouse.
+@ 2027-01-19
+
+? A cluster policy contains "cluster_type": {"type": "fixed", "value": "job"}. What does it mean?
+= The policy can only be used to create job clusters, not all-purpose clusters
+- Clusters created with it can run only one job per day
+- The policy turns job clusters into serverless compute
+- Only the job owner can see clusters created with it
+! cluster_type fijado a job restringe la política a clusters de jobs: no sirve para crear clusters interactivos.
+@ 2027-01-19
+
+? A team wants the lowest startup latency for short jobs and does not want to choose instance types or manage policies. Their libraries are plain PyPI packages. Which compute fits?
+= Serverless compute for jobs, with the libraries in a job environment
+- A job cluster with a large fixed number of workers
+- A shared all-purpose cluster kept running all day
+- A classic SQL warehouse
+! Serverless arranca en segundos y Databricks elige las máquinas; las librerías de PyPI se declaran en el entorno del job. Un warehouse no ejecuta Python y un all-purpose encendido todo el día sale caro.
+@ 2027-01-19
+
+? An engineer without unrestricted cluster creation permission tries to define a new job cluster and can only pick "Job Compute" and "Team ETL" in the Policy menu. Why?
+= They can create clusters only with the policies on which they have CAN USE
+- These are the only instance types in the region
+- Job clusters can only use two policies at a time
+- The workspace has no serverless compute
+! Sin permiso para crear clusters libres, solo se crean con políticas a las que se tiene acceso (CAN USE). El menú enseña justo esas.
+@ 2027-01-19
+
+? A job must avoid paying cluster start-up for each of its five tasks, keep classic compute, and not use an all-purpose cluster. A colleague proposes moving three tasks to existing_cluster_id. What is the better choice?
+= Define one job cluster in job_clusters and give the five tasks the same job_cluster_key
+- Use existing_cluster_id for all five tasks
+- Give each task its own new_cluster with fewer workers
+- Run the five tasks as SQL tasks on a warehouse
+! Un job cluster compartido con job_cluster_key arranca una vez por run y lo usan todas sus tareas, a tarifa de job compute. existing_cluster_id apunta a un all-purpose, que es lo que se quiere evitar.
+@ 2027-01-19
+
+? A job should email the team if a run is still running after 45 minutes, but the run must continue. Which configuration fits?
+= A health rule RUN_DURATION_SECONDS GREATER_THAN 2700 with on_duration_warning_threshold_exceeded recipients
+- timeout_seconds: 2700 with on_failure recipients
+- max_retries: 1 with retry_on_timeout: true
+- A cron schedule that starts a second run after 45 minutes
+! La regla de health sobre RUN_DURATION_SECONDS solo avisa (on_duration_warning_threshold_exceeded) y el run sigue. Un timeout de 2700 s lo cancelaría.
+@ 2027-01-20
+
+? A job has a duration warning at 30 minutes and timeout_seconds: 7200. A run takes 50 minutes and finishes without errors. What happens?
+= The duration warning is sent at 30 minutes and the run ends Succeeded
+- The run is canceled at 30 minutes and ends Timed out
+- No notification is sent, because the run succeeded
+- The run is retried because it passed the warning threshold
+! El umbral de duración solo avisa: a los 30 min llega el aviso y el run sigue hasta acabar bien a los 50. El timeout (2 h) no se alcanza.
+@ 2027-01-20
+
+? A run hits timeout_seconds and is stopped. The job has on_failure email recipients. What happens?
+= The run ends Timed out and the on_failure recipients are notified
+- The run ends Canceled and nobody is notified
+- The run ends Succeeded because it was stopped on purpose
+- Only on_duration_warning_threshold_exceeded recipients are notified
+! Al pasar el timeout el run se corta y acaba en Timed out, que cuenta como acabar mal: salta on_failure.
+@ 2027-01-20
+
+? A team wants failed runs to post a message in a Slack channel. An engineer pastes the Slack webhook URL into each job's notebook. What is the recommended approach?
+= A workspace admin creates a Slack notification destination once, and jobs use it in their failure notifications
+- Store the URL in a task value and send it from the last task
+- Use email_notifications with the Slack channel name as the address
+- Add a SQL alert to every table the job writes
+! Los destinos de notificación (Slack, Teams, PagerDuty, webhook) los crea un admin del workspace una vez y los jobs los eligen por su id: nadie copia la URL secreta en cada job.
+@ 2027-01-20
+
+? A streaming job reads with Auto Loader. The team wants to be warned when the stream falls more than 10 minutes behind the data that has arrived. What should they configure?
+= A health rule with STREAMING_BACKLOG_SECONDS and notifications on on_streaming_backlog_exceeded
+- A RUN_DURATION_SECONDS rule of 600 seconds
+- timeout_seconds: 600 on the streaming task
+- An on_start notification
+! Para streams, las reglas de health admiten métricas de backlog (lo que queda por procesar), como STREAMING_BACKLOG_SECONDS, y avisan con on_streaming_backlog_exceeded. La duración del run no sirve: un stream corre sin parar.
+@ 2027-01-20
+
+? A task has max_retries: 3 and on_failure notifications. The team gets an email for each failed attempt, even when a retry later succeeds. Which setting addresses this?
+= alert_on_last_attempt, so failure notifications are sent only after the last attempt
+- no_alert_for_skipped_runs
+- retry_on_timeout: false
+- min_retry_interval_millis: 0
+! alert_on_last_attempt hace que la tarea avise solo cuando falla el último intento: un fallo que el reintento arregla no manda email. no_alert_for_skipped_runs trata los runs saltados, no los reintentos.
+@ 2027-01-20
+
+? Business wants an email when the nightly table silver.orders has more than 100 rows without a customer_id. The job itself succeeds every night. What fits best?
+= A SQL alert on a query that counts those rows, evaluated by a SQL task in the job
+- An on_failure notification on the job
+- A duration warning threshold of 100 seconds
+- on_success notifications sent to the business team
+! Las notificaciones del job hablan del run (empezó, falló, tardó). Para avisar por el valor de los datos se usa una alerta de SQL, que puede evaluarse como tarea SQL dentro del job.
+@ 2027-01-20
+
+? Which job notification event would notify the on-call team that a run has just started?
+= on_start
+- on_success
+- on_duration_warning_threshold_exceeded
+- on_streaming_backlog_exceeded
+! on_start salta al empezar el run; on_success al acabar bien; los otros dos son avisos de duración y de retraso de streaming.
+@ 2027-01-20
+
+? A job's continuous ingestion is often canceled during maintenance, and each cancel sends a failure email. The team does not want those emails. Which setting helps?
+= no_alert_for_canceled_runs in the job's notification settings
+- no_alert_for_skipped_runs
+- alert_on_last_attempt on every task
+- Removing timeout_seconds from the job
+! notification_settings permite no avisar de los runs cancelados (no_alert_for_canceled_runs) ni de los saltados (no_alert_for_skipped_runs). alert_on_last_attempt trata los reintentos.
+@ 2027-01-20
+
+? A team wants both: a warning if a run passes 1 hour and a hard stop at 3 hours. Which pair of settings fits?
+= A RUN_DURATION_SECONDS health rule at 3600 and timeout_seconds: 10800
+- timeout_seconds: 3600 and max_retries: 2
+- A RUN_DURATION_SECONDS health rule at 10800 and timeout_seconds: 3600
+- Two schedules, one at 1 hour and one at 3 hours
+! El aviso de duración va antes (1 h = 3600 s) y el timeout, que corta, después (3 h = 10800 s). Al revés, el corte llegaría antes que el aviso.
+@ 2027-01-20
+
+? Which notification destinations can a workspace admin set up for job notifications, besides email?
+= Slack, Microsoft Teams, PagerDuty and generic webhooks
+- Only Slack, through a notebook cell
+- Only SQL alerts in Databricks SQL
+- Only PagerDuty, for failures
+! Además del email, los jobs avisan a destinos que crea un admin: Slack, Microsoft Teams, PagerDuty y webhooks genéricos (una URL que recibe el aviso).
+@ 2027-01-20
+
+? The on-call support group must be able to start and cancel runs of the job daily_load, including after failures, but must not change its tasks or schedule. Which permission fits?
+= CAN MANAGE RUN
+- CAN VIEW
+- CAN MANAGE
+- IS OWNER
+! CAN MANAGE RUN deja ver, lanzar y cancelar runs, pero no editar el job. CAN VIEW solo ve; CAN MANAGE e IS OWNER también editan.
+@ 2027-01-21
+
+? An analyst with CAN MANAGE RUN on a job clicks Run now. The job's Run as is the service principal etl-sp. Whose Unity Catalog privileges are checked when the job writes to main.gold.kpis?
+= Those of etl-sp, the Run as identity
+- Those of the analyst who clicked Run now
+- Those of the analyst and etl-sp together
+- None, because jobs bypass Unity Catalog
+! El run corre con la identidad de Run as, no con la de quien lo lanza: los privilegios sobre los datos que cuentan son los del service principal.
+@ 2027-01-21
+
+? A team wants to make the group data-eng the owner of a job so that any member can manage it. Why does this not work, and what is the alternative?
+= A job owner must be a single user or service principal; give data-eng CAN MANAGE instead
+- Groups can be owners only in bundles; use a bundle
+- Ownership is always the workspace admin; ask the admin
+- Owners must be service principals; create one per member
+! El owner de un job es uno solo, usuario o service principal, nunca un grupo. Para que todo el grupo lo gestione se le da CAN MANAGE.
+@ 2027-01-21
+
+? An engineer wants to set the Run as of a job to the service principal etl-sp. What do they need on etl-sp?
+= The Service Principal User role on that service principal
+- SELECT on every table the service principal reads
+- CAN MANAGE RUN on the service principal
+- Ownership of the service principal's catalog
+! Para poner un service principal en Run as hace falta el rol Service Principal User sobre él. Los privilegios de datos los necesita el propio service principal, no quien lo elige.
+@ 2027-01-21
+
+? A job runs as the service principal etl-sp and includes a SQL task on the warehouse wh-reports. The task fails because the identity cannot use the warehouse. What is missing?
+= CAN USE on the SQL warehouse for etl-sp
+- SELECT on the warehouse for the job owner
+- CAN MANAGE RUN on the job for etl-sp
+- USE CATALOG on the warehouse
+! La identidad de Run as necesita poder usar el cómputo: en tareas SQL, CAN USE sobre el SQL warehouse. USE CATALOG es un privilegio de datos, no de warehouses.
+@ 2027-01-21
+
+? Business users must be able to see the run history and outputs of a job, but not start runs. Which permission should their group get?
+= CAN VIEW
+- CAN MANAGE RUN
+- CAN MANAGE
+- IS OWNER
+! CAN VIEW deja ver los runs y sus resultados sin lanzarlos ni cambiarlos. CAN MANAGE RUN ya permite lanzar y cancelar.
+@ 2027-01-21
+
+? Which statement best explains the difference between a job's permissions and its Run as setting?
+= Permissions decide who can view, run or edit the job; Run as decides the identity the run uses to access data
+- Permissions decide which tables the job can read; Run as decides who can edit it
+- Both control the same thing; Run as overrides the permissions
+- Run as applies only to SQL tasks; permissions to notebooks
+! Son dos preguntas distintas: los permisos del job dicen quién lo toca (ver, lanzar, editar) y Run as con qué identidad lee y escribe los datos.
+@ 2027-01-21
+
+? A job created by an engineer has always run as that engineer. The engineer leaves and their user is removed, and the job starts failing. What prevents this in the future?
+= Set Run as to a service principal with only the privileges the job needs
+- Give the job CAN MANAGE for the engineer's former group
+- Increase max_retries on every task
+- Schedule the job with a different timezone
+! Por defecto el job corre como su owner. Con Run as un service principal, el job no depende de una persona y se le dan solo los privilegios necesarios (mínimo privilegio).
+@ 2027-01-21
+
+? A job runs as etl-sp. A workspace admin starts it with Run now, and it fails with a permission error reading main.silver.orders. The admin can read that table. Why does it fail?
+= The run uses etl-sp, which lacks SELECT on the table, whatever the admin's own privileges
+- Admins cannot run jobs that belong to service principals
+- Run now always runs without Unity Catalog permissions
+- The table is locked while an admin is logged in
+! Da igual quién pulse Run now: el run lee con la identidad de Run as. Si etl-sp no tiene SELECT (y USE CATALOG/USE SCHEMA), falla aunque el admin sí pueda leer.
+@ 2027-01-21
+
+? In a bundle, the job carga_diaria declares permissions with level CAN_MANAGE_RUN for the group soporte. What can members of soporte do?
+= See runs, start them and cancel them, but not edit the job
+- Edit tasks and schedules, but not start runs
+- Change the job's Run as to themselves
+- Delete the job and its run history
+! CAN_MANAGE_RUN = ver, lanzar y cancelar runs. Editar, borrar o cambiar permisos requiere CAN_MANAGE o ser owner.
+@ 2027-01-21
+
+? Which identity type is designed for automated jobs and CI/CD pipelines rather than people?
+= A service principal
+- A workspace admin user
+- An account group
+- A personal access token of the job creator
+! Un service principal es una identidad para máquinas: no es una persona y se le da solo lo que necesita. Un grupo no es una identidad que ejecute, y un token personal sigue ligado a una persona.
+@ 2027-01-21
+
+? A data engineer has CAN MANAGE on a job but cannot choose the service principal reporting-sp in the job's Run as menu. Other service principals appear. What is the most likely reason?
+= The engineer lacks the Service Principal User role on reporting-sp
+- reporting-sp has no SELECT on the job's tables
+- Run as can only be changed by the group that owns the job
+- reporting-sp already runs another job
+! Para elegir un service principal como Run as hay que tener el rol Service Principal User sobre él. Los privilegios de datos del service principal no deciden si aparece en el menú, y los grupos no son owners de jobs.
+@ 2027-01-21
+
+? A job's first task loads data on a job cluster and the second runs a .sql file. An engineer sets job_cluster_key on the SQL task too. What is the correct setup?
+= The SQL task needs warehouse_id with a SQL warehouse; job_cluster_key is for the other task types
+- It works: SQL tasks can run on any job cluster
+- The SQL task must use existing_cluster_id instead
+- The SQL task must run on serverless notebooks with no settings
+! La tarea SQL se ejecuta siempre en un SQL warehouse (warehouse_id). job_cluster_key es para tareas que corren en clusters, como notebooks, scripts, wheels o JAR.
+@ 2027-01-19
+
+? A job has on_success and on_failure email recipients. A run is skipped and the team gets an email they do not want. Which setting avoids emails for skipped runs?
+= no_alert_for_skipped_runs: true in notification_settings
+- alert_on_last_attempt: true
+- timeout_seconds: 0
+- on_start: [] on the job
+! notification_settings → no_alert_for_skipped_runs evita los avisos de runs saltados. alert_on_last_attempt trata los reintentos y el timeout no tiene que ver.
+@ 2027-01-20

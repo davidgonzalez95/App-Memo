@@ -1,0 +1,17 @@
+# Control plane frente a compute plane
+> 1 2
++ Oficina (control plane, de Databricks) · cocina (compute plane, las máquinas).
+
+# ¿Dónde viven los datos de las tablas?
+> 3
++ Nunca en el control plane: en el almacenamiento de **tu** nube.
+
+# Serverless: ¿en qué cuenta están las máquinas?
++ En la cuenta de **Databricks**; en el clásico, en **tu** cuenta de AWS, Azure o GCP.
+> 8
+
+# ¿Qué es un workspace?
+> 5
+
+# Ana pulsa Run: ¿qué pasa en cada plano?
+> 6

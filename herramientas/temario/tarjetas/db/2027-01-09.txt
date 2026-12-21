@@ -1,0 +1,11 @@
+# toPandas() de 500 millones de filas reinicia el driver
++ **Agregar en Spark y escribir una tabla**. Más workers no sirve: es el driver.
+
+# Event log: «Instances unavailable»
++ Otro **tipo de instancia** u otra **zona**.
+
+# Executors perdidos, «exceeding memory limits», en un join
++ **Más particiones de shuffle y arreglar el skew**, no un driver mayor.
+
+# DROP TABLE de una tabla con LOCATION
++ Es external: los ficheros **siguen en el almacenamiento**.

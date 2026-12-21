@@ -1,0 +1,14 @@
+# ¿Dónde se aprueba el merge a main?
++ En el **proveedor Git** con una **pull request**, no en Databricks.
+> 3
+
+# Conflicto de Git
+> 1
++ Ana y Luis cambian **la misma línea** del mismo fichero en ramas distintas. Se elige o combina, se quitan las marcas y se hace **commit**.
+
+# Job en producción que lee de Git
+> 5
++ No se edita a mano una Git folder: el job usa **git_source** con **main** o una **etiqueta** (git_tag).
+
+# Reset en una Git folder
++ **Descarta los cambios sin commit** y no se puede deshacer.

@@ -1,0 +1,23 @@
+# Por tiempo frente a por datos
+> 1
+
+# Fichero que llega a horas variables
++ **File arrival**: corre al llegar. Un cron temprano procesa incompleto; uno tardío espera horas.
+
+# El job de B debe correr cuando A actualiza su tabla
++ Trigger **table update** sobre esa tabla, sin horarios que adivinar.
+
+# Pistas del enunciado
++ "cada día a las 7", "antes de la reunión", "fin de mes" → **programado**.
++ "en cuanto llegue", "a horas variables", "sin procesar si no hay nada" → **por datos**.
++ Latencia baja siempre, aceptando pagar cómputo → **continuo**.
+
+# Dependencias dentro del mismo job
++ Con el **DAG** (depends_on), no con triggers.
+
+# ¿Programado vale para ficheros?
++ Sí, si llegan en una **ventana conocida** y hay margen (llega 1:00–1:30, cron 3:00, informe a las 7:00).
++ Si el negocio pide una hora fija con lo que haya llegado, o debe correr aunque no haya datos (informe con ceros), también **programado**.
+
+# Notebook que vigila una carpeta en bucle
++ Mal: paga un cluster todo el día. Mejor un job con **file arrival** sobre ese volumen.

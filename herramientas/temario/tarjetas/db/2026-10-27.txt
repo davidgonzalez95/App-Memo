@@ -1,0 +1,13 @@
+# ¿Qué son los conectores gestionados?
++ Traen datos de **Salesforce, Workday, ServiceNow, SQL Server…** a Delta **sin código**: eliges fuente, tablas y destino, y Databricks lo mantiene.
+
+# Qué monta el asistente
+> 1
++ Corre en **serverless** y escribe **streaming tables** en Unity Catalog.
+
+# Gateway de ingesta y CDC
+> 3 5
++ Solo para **bases de datos**: el gateway corre cerca de la BD y lee sus cambios.
+
+# Salesforce a diario con el mínimo mantenimiento
++ Conector gestionado de **Lakeflow Connect**, no un notebook con la API REST.

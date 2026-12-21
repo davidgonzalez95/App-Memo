@@ -1,0 +1,116 @@
+{
+ "f": "2027-01-29",
+ "g": "7.4",
+ "s": "Viernes",
+ "t": "Secretos y service principals: acceso seguro (cierre S7)",
+ "sol": [],
+ "b": [
+  {
+   "t": "p",
+   "x": "En la 2.8 le\u00edste una contrase\u00f1a con \u0003dbutils.secrets.get\u0003 y viste que al imprimirla sale \u0003[REDACTED]\u0003. Hoy, c\u00f3mo se organizan los secretos, qui\u00e9n los puede leer y con qu\u00e9 identidad debe correr lo que va a producci\u00f3n. Un \u0001secret scope\u0001 es una caja fuerte con varias llaves dentro (los secretos, cada uno con su clave); su \u0001ACL\u0001 (lista de permisos) dice qui\u00e9n puede abrir la caja."
+  },
+  {
+   "t": "codigo",
+   "x": "# Desde la terminal, con la Databricks CLI\ndatabricks secrets create-scope bd\ndatabricks secrets put-secret bd pg_pwd   # el valor se escribe en la terminal\ndatabricks secrets put-acl bd ingenieros READ\ndatabricks secrets list-secrets bd        # solo nombres, nunca valores"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Permiso en el scope\u0001",
+     "\u0001Permite\u0001"
+    ],
+    [
+     "READ",
+     "Leer los secretos y listar sus claves"
+    ],
+    [
+     "WRITE",
+     "Lo de READ + escribir y borrar secretos"
+    ],
+    [
+     "MANAGE",
+     "Lo de WRITE + cambiar la ACL y borrar el scope"
+    ]
+   ]
+  },
+  {
+   "t": "codigo",
+   "x": "dbutils.secrets.listScopes()     # scopes a los que tienes acceso\ndbutils.secrets.list(\"bd\")        # [SecretMetadata(key='pg_pwd')]\npwd = dbutils.secrets.get(scope=\"bd\", key=\"pg_pwd\")\nprint(pwd)                        # [REDACTED]"
+  },
+  {
+   "t": "p",
+   "x": "\u0001La redacci\u00f3n no es una barrera\u0001: Databricks cambia por \u0003[REDACTED]\u0003 el valor exacto cuando aparece en la salida, pero quien tiene READ puede sacarlo transform\u00e1ndolo (por ejemplo, letra a letra). Es una red contra despistes. Lo que protege de verdad es \u0001qui\u00e9n tiene READ en el scope\u0001."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 En la configuraci\u00f3n del cluster (Spark config o variables de entorno) se referencia as\u00ed: \u0003{{secrets/bd/pg_pwd}}\u0003; el valor no queda escrito."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Adem\u00e1s de los scopes de Databricks, en Azure existen scopes respaldados por Azure Key Vault: los secretos se cambian en Key Vault, desde Databricks solo se leen."
+  },
+  {
+   "t": "p",
+   "x": "Un \u0001service principal\u0001 (lo viste en la S5) es una identidad para m\u00e1quinas. Buenas pr\u00e1cticas de acceso que el examen da por buenas:"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Situaci\u00f3n\u0001",
+     "\u0001Mal\u0001",
+     "\u0001Bien\u0001"
+    ],
+    [
+     "Job de producci\u00f3n",
+     "run_as de una persona",
+     "run_as de un service principal"
+    ],
+    [
+     "CI/CD",
+     "Token personal de alguien",
+     "Service principal con OAuth (client ID + secret)"
+    ],
+    [
+     "Permisos",
+     "A personas, uno a uno",
+     "A grupos (un service principal tambi\u00e9n puede estar en un grupo)"
+    ],
+    [
+     "Contrase\u00f1as y tokens",
+     "Escritos en el c\u00f3digo",
+     "En un secret scope con ACL"
+    ],
+    [
+     "Acceso a buckets",
+     "Claves de la nube en el notebook",
+     "External location con permisos de UC"
+    ],
+    [
+     "Ownership",
+     "De una persona",
+     "De un grupo"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "\u2022 En un GRANT el service principal se nombra por su \u0001application ID\u0001: \u0003GRANT SELECT ON TABLE \u2026 TO `<application-id>`\u0003. Para poner un job a correr como un service principal hace falta el rol \u0001Service Principal: User\u0001 sobre \u00e9l. M\u00ednimo privilegio: solo lo que el job necesita (p. ej. SELECT en bronze y MODIFY en silver)."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"como al imprimirlo sale [REDACTED], el secreto no se puede filtrar\" \u2192 falso: la redacci\u00f3n solo evita despistes; lo que protege es qui\u00e9n tiene READ en el scope."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 scope + put-acl (READ / WRITE / MANAGE) \u00b7 dbutils.secrets.get, list, listScopes \u00b7 {{secrets/scope/clave}} en la config \u00b7 jobs y CI con service principal \u00b7 permisos a grupos y m\u00ednimo privilegio. Con esto cierras la S7."
+    }
+   ]
+  }
+ ]
+}

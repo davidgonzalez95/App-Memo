@@ -1,0 +1,19 @@
+# Qué hace la tarea Pipeline en un job
+> 2
++ Lanza **una actualización** y **espera a que acabe**; usa el **cómputo del pipeline**, no un cluster del job.
+
+# Refresh frente a full refresh
+> 3
+
+# Peligro del full refresh
+> 4
++ Se blinda con **pipelines.reset.allowed = false**.
+
+# full_refresh: true en la tarea programada
+> 6
+
+# Pipeline y runs a la vez
+> 7
+
+# Schedule desde la página del pipeline
+> 8

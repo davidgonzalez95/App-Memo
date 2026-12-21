@@ -1,0 +1,20 @@
+# Linaje: qué guarda y dónde se ve
+> 2
++ Pestaña **Lineage** de Catalog Explorer o system tables **system.access.table_lineage** y **column_lineage**.
+
+# Antes de borrar o renombrar una columna
++ Mira el **linaje de columnas** hacia delante: qué tablas, notebooks y dashboards la usan.
++ Solo ves los detalles de los objetos sobre los que **tienes permiso**.
+
+# ¿Quién leyó una tabla o cambió un permiso?
+> 6
++ **system.access.audit**: quién, cuándo, workspace, IP, acción (action_name) y resultado.
+
+# Acceso a las system tables
++ Viven en el catálogo **system**. Un admin las activa y da **USE CATALOG, USE SCHEMA y SELECT** como en cualquier tabla.
+
+# SHOW GRANTS, audit, DESCRIBE HISTORY o linaje
+> 7
+
+# DESCRIBE HISTORY para saber quién leyó
+> a10:0

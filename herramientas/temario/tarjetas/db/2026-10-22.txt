@@ -1,0 +1,17 @@
+# ¿Qué hace COPY INTO?
+> 1
++ Carga ficheros de una ruta a una tabla Delta y **recuerda** cuáles ya cargó.
+
+# COPY INTO ejecutado dos veces
+> 3
++ Es **idempotente**: la 2.ª vez carga 0 filas. Un reintento del job **no duplica**.
+
+# Tabla vacía y sin columnas
++ CREATE TABLE IF NOT EXISTS t; + COPY_OPTIONS (**'mergeSchema' = 'true'**): el primer COPY INTO pone el esquema.
+
+# Partes de la orden
++ **FROM** carpeta · **FILEFORMAT** (CSV, JSON, PARQUET, AVRO, ORC, TEXT, BINARYFILE) · **FORMAT_OPTIONS** cómo leer · **COPY_OPTIONS** cómo cargar.
+
+# ¿Dónde guarda COPY INTO su estado?
+> 6
++ Desde S3, ADLS o GCS, la ruta debe estar en una **external location** de UC.

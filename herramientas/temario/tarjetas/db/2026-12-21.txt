@@ -1,0 +1,16 @@
+# ¿Qué es un bundle?
++ Carpeta del repo Git con el **código** y un **databricks.yml** que describe en texto jobs, pipelines y clusters.
++ Antes **Databricks Asset Bundles (DABs)**; ahora Declarative Automation Bundles.
+
+# databricks.yml básico
+> 1
+
+# ${var.x}
++ Referencia a una variable: **al desplegar** se sustituye por su valor.
+> 3
+
+# Variable sin default
++ Es **obligatoria**: si nadie le da valor, el despliegue **falla**.
+
+# Mismo job en dev y prod con otro catálogo
+> a7:0

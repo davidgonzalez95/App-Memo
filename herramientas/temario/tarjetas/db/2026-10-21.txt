@@ -1,0 +1,17 @@
+# Subir un CSV del portátil: dos caminos
+> 1 2
++ Para cargas **puntuales y pequeñas**: un fichero de referencia, una prueba.
+
+# Leer un CSV con cabecera y tipos
+> 3
++ Sin **header** la 1.ª fila es un dato más; sin **inferSchema** todo sale como string.
+
+# read_files en SQL
+> 4
+
+# Conectores estándar frente a gestionados
+> 6
++ Estándar = los configuras tú con código (**Auto Loader, COPY INTO, Kafka, SFTP**). Gestionados = asistente para Salesforce, Workday…
+
+# Un CSV nuevo cada día que se sube a mano
++ No escala: deja los ficheros en un **volumen o bucket** e ingesta con **Auto Loader**.

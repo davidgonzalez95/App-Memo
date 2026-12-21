@@ -1,0 +1,11 @@
+# Dos ingenieros en la misma Git folder
++ Cada uno **clona su propia Git folder** y trabaja en **su rama**.
+
+# Mismo job en varios workspaces con otro catálogo
++ **Bundle** con una variable catalogo **por target**.
+
+# Variable sin default ni valor en el target
++ **deploy falla**: la variable no tiene valor.
+
+# Job de prod que sobreviva a quien lo desplegó
++ **run_as** con un **service principal**. Para que en dev no se pisen: **mode: development**.

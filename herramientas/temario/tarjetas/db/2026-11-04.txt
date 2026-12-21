@@ -1,0 +1,12 @@
+# Tabla de decisión de ingesta
+> 1
+
+# Analista SQL, 30 CSV al día, el job a veces se reintenta
+> 7
++ **COPY INTO**: SQL, pocos ficheros e **idempotente** (no carga dos veces el mismo fichero).
+
+# Traer Salesforce cada día con el mínimo mantenimiento
++ **Conector gestionado** de Lakeflow Connect. JDBC es para bases de datos **sin** conector.
+
+# Kafka en el dashboard en segundos
++ **readStream** de Kafka en streaming continuo, **sin availableNow**.

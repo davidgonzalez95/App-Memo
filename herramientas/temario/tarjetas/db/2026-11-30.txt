@@ -1,0 +1,16 @@
+# Vista, vista temporal y vista materializada
+> 2
+
+# Vista normal
++ Guarda la **consulta**, no los datos: siempre muestra el dato actual, pero cada consulta paga el cálculo entero.
+
+# Vista materializada (MV)
++ Guarda el **resultado**: se lee rápido y muestra los datos del **último refresco**.
++ Se refresca con **REFRESH**, con **SCHEDULE** o desde un pipeline; Databricks intenta hacerlo incremental.
+
+# La vista temporal no se ve desde otro notebook
++ Vive solo en **la sesión que la creó**. En PySpark: df.createOrReplaceTempView("tmp").
++ createOrReplaceGlobalTempView la comparte en el mismo cluster, en el esquema **global_temp**.
+
+# Dashboard lento, valen datos de hace una hora
++ **Vista materializada** refrescada cada hora.

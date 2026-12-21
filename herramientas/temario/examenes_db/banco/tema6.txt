@@ -1,0 +1,199 @@
+? A job finished in 35 minutes today. The engineer wants to know if that is a problem. What should it be compared with?
+= The job's baseline: its usual duration over several recent runs
+- The duration of yesterday's run only
+- The cluster's auto-termination time
+- The timeout configured on the first task
+! Una baseline es lo normal, sacado de varias ejecuciones. Comparar con un solo día puede engañar si ese día fue raro.
+@ 2026-12-25
+
+? A job run succeeded but took three times longer than usual. Which statement is correct?
+= It is still worth investigating, because a slow successful run can hide a problem such as skew or more data
+- There is nothing to check, because the status is Succeeded
+- The run must have retried, because retries are the only cause of delays
+- The job should be deleted and recreated
+! Un run que acaba bien pero tarda mucho más que su baseline también es un problema que hay que mirar.
+@ 2026-12-25
+
+? A team wants a warning when a job run passes 40 minutes, but the run must keep going. Later they also want runs over 2 hours to be stopped. What should they configure?
+= A duration threshold at 40 minutes for the warning and a 2-hour timeout to stop it
+- A 40-minute timeout and a 2-hour retry interval
+- Two duration thresholds, which stop the run at the second one
+- A file arrival trigger with 40 minutes between triggers
+! El umbral de duración solo avisa; el timeout cancela. Se pueden usar los dos a la vez.
+@ 2026-12-25
+
+? A job run is shown as Pending in the Jobs UI for a few minutes before it starts. What does this usually mean?
+= The run is waiting for resources, such as compute starting up
+- The code failed and the run is being retried
+- An upstream task failed
+- The run was cancelled by a user
+! Pending o Queued indican que la ejecución espera recursos o su turno. Todavía no ha fallado nada.
+@ 2026-12-28
+
+? In an If/else job, the task load_full shows the status Skipped. The condition chose the other branch. What should the engineer do?
+= Nothing: the task was not on the chosen branch, which is not a failure
+- Repair the run, because Skipped means it failed
+- Raise its max_retries
+- Check the cluster event log for an error
+! Skipped indica que la tarea se saltó, por ejemplo por ser la rama no elegida de un If/else. No es un error.
+@ 2026-12-28
+
+? A job must notify the team by email when it starts and on Microsoft Teams when it fails. Which statement is correct?
+= Job notifications can be set per event (start, success, failure, duration) and per destination
+- Only failure notifications by email are supported
+- Notifications must be coded inside the last notebook of the job
+- Teams messages require a separate monitoring product
+! Las notificaciones del job se eligen por evento (empezar, acabar bien, fallar, pasar el umbral) y por destino: email, Slack, Teams, PagerDuty o webhook.
+@ 2026-12-28
+
+? A repair run is started on a failed run where task B failed and task C depends on B. Task A had succeeded. Which tasks run in the repair?
+= B and C
+- A, B and C
+- Only B
+- Only C
+! Repair run repite las tareas fallidas y las que dependen de ellas, y reutiliza las que acabaron bien.
+@ 2026-12-28
+
+? The action df.write.saveAsTable("t") runs after a filter and a join. In the Spark UI, how many Spark jobs does this action start, at least?
+= One job, split into stages at each shuffle
+- One job per transformation in the code
+- One job per worker node
+- One job per partition of the table
+! Cada acción lanza un job; los shuffles lo parten en stages, y cada stage tiene una task por partición.
+@ 2026-12-29
+
+? A stage processes a DataFrame with 400 partitions. How many tasks does the stage have?
+= 400, one per partition
+- One per worker node
+- One per column of the DataFrame
+- Always 200, the default of shuffle partitions
+! Una task procesa una partición: 400 particiones dan 400 tasks en ese stage.
+@ 2026-12-29
+
+? What does Adaptive Query Execution do when spark.sql.adaptive.skewJoin.enabled is on (the default) and a join has one huge partition?
+= It splits the huge partition into smaller ones at runtime
+- It removes the rows of the skewed key
+- It adds workers to the cluster automatically
+- It converts the join to a cross join
+! AQE mira los datos reales y parte las particiones enormes de un join en trozos más pequeños.
+@ 2026-12-29
+
+? A skewed join has a small dimension table of 30 MB on one side. Which change avoids shuffling the large skewed table at all?
+= Broadcast the small dimension table
+- Repartition the large table by the skewed key
+- Call coalesce(1) on the large table
+- Disable Adaptive Query Execution
+! Con broadcast la tabla grande no se mueve: no hay shuffle de la grande y desaparece la partición gigante.
+@ 2026-12-29
+
+? In the task metrics of a stage, Spill (Memory) is 12 GB and Spill (Disk) is 5 GB. What do the two numbers mean?
+= The size of the spilled data in memory form, and the space it took on disk
+- Memory used by the driver, and disk used by Delta files
+- Data read from cache, and data written to the table
+- Shuffle read, and shuffle write
+! Spill (Memory) es lo que ocupaba en memoria lo derramado y Spill (Disk) lo que ocupó en disco. Cualquier valor de disco indica particiones demasiado grandes.
+@ 2026-12-30
+
+? A stage spills to disk in all tasks. The cluster uses workers with little memory per core. Besides more shuffle partitions, which hardware change helps?
+= Workers with more memory per core
+- More cores per worker with the same memory
+- A larger driver with the same workers
+- Fewer workers of the same type
+! El spill es falta de memoria por task. Workers con más memoria por núcleo dejan que cada task quepa; el driver no procesa las particiones.
+@ 2026-12-30
+
+? Which operations usually cause a shuffle?
+= groupBy, join, distinct and orderBy
+- filter, select and withColumn
+- limit and display
+- cache and unpersist
+! El shuffle mueve filas entre executors para juntar las de la misma clave: groupBy, join, distinct y orderBy lo necesitan. filter y select trabajan en cada partición sin moverla.
+@ 2026-12-30
+
+? Queries on a large table always filter by store_id, but they read almost every file. What does clustering the data by store_id achieve?
+= Rows of the same store end up in the same files, so queries can skip the other files
+- The table is copied once per store
+- Every query runs on its own cluster
+- Old versions of the table are deleted
+! Al agrupar filas parecidas en los mismos ficheros, Delta puede saltarse los ficheros que no tienen esa tienda (data skipping).
+@ 2026-12-31
+
+? A table uses Liquid Clustering. After a big daily load, the engineer runs OPTIMIZE. What does it do?
+= It clusters only the data that is not clustered yet, incrementally
+- It rewrites the whole table every time
+- It deletes old files older than 7 days
+- It changes the clustering keys automatically
+! Con Liquid Clustering, OPTIMIZE es incremental: agrupa lo que falta. Z-order, en cambio, reescribe mucho más.
+@ 2026-12-31
+
+? A team still uses OPTIMIZE ... ZORDER BY (region) every night. Now queries filter by product instead. What is the downside of changing Z-order columns?
+= The new Z-order must reorganize the whole table again, which is costly
+- Z-order cannot be changed once set
+- Z-order only works with partitioned tables
+- Z-order deletes the time travel history
+! Con Z-order hay que repetir OPTIMIZE y cambiar la columna supone reordenar todo. Liquid Clustering cambia las claves con ALTER TABLE sin reescribir lo ya escrito.
+@ 2026-12-31
+
+? Predictive optimization is turned on. Which maintenance operations can it run by itself on Unity Catalog managed tables?
+= OPTIMIZE, VACUUM and ANALYZE
+- RESTORE, CLONE and UNDROP
+- GRANT, REVOKE and SHOW GRANTS
+- MERGE, UPDATE and DELETE
+! Predictive optimization decide cuándo compactar (OPTIMIZE), borrar ficheros viejos (VACUUM) y recoger estadísticas (ANALYZE).
+@ 2026-12-31
+
+? At which levels can predictive optimization be enabled?
+= Account, catalog or schema
+- Only per notebook
+- Only per cluster
+- Only per job run
+! Se activa para la cuenta, un catálogo o un esquema, y se aplica a sus tablas managed.
+@ 2026-12-31
+
+? A cluster stays in Pending and then terminates. Where should the engineer first look for the reason?
+= The cluster's Event log
+- The notebook's version history
+- The table's DESCRIBE HISTORY
+- The Git folder's commit history
+! El Event log del cluster dice por qué no arrancó: falta de cuota, init script que falla, red o policy.
+@ 2027-01-04
+
+? Notebook A on a shared cluster runs %pip install a package. Notebook B, attached to the same cluster, tries to import it and fails. Why?
+= %pip installs the package only for notebook A's session
+- %pip needs a cluster restart before any notebook sees it
+- Notebook B must also be in a Git folder
+- The package was installed only on the workers
+! %pip instala librerías solo para esa sesión de notebook. Para todos, se instala en Libraries del cluster.
+@ 2027-01-04
+
+? A notebook installs a package with %pip install pandas without a version. Weeks later, the same notebook breaks after a new pandas release. What should be done?
+= Pin the version, for example %pip install pandas==2.2.2
+- Install the package in the cluster's Libraries tab without a version
+- Restart the cluster every day
+- Move the %pip cell to the end of the notebook
+! Fijar la versión (paquete==x.y.z) evita que cambie sola con cada publicación nueva.
+@ 2027-01-04
+
+? A notebook calls df.collect() on a 300-million-row DataFrame only to look at a few rows, and the driver crashes. What is the right approach?
+= Use display(df) or df.limit(20) to bring only a few rows
+- Add more workers so collect is faster
+- Increase spark.sql.shuffle.partitions
+- Cache the DataFrame before collect
+! collect trae todas las filas al driver. display y limit traen solo unas pocas. Los workers no ayudan porque el problema está en el driver.
+@ 2027-01-05
+
+? A Python UDF builds a large in-memory dictionary for each partition, and executors are lost with memory limit errors, while the driver is fine. Where is the problem?
+= In the executors: the UDF uses too much memory per task
+- In the driver: it must be made larger
+- In the transaction log of the table
+- In the job's schedule settings
+! Un OOM de executor viene de lo que hace cada task: una partición enorme, skew o una UDF que guarda mucho. Se arregla en los executors, no en el driver.
+@ 2027-01-05
+
+? A job fails because one executor runs out of memory in a single task, while all the other tasks of the stage finish normally. What should be suspected first?
+= Data skew on the key used in that stage
+- A driver that is too small
+- A wrong timezone in the schedule
+- A missing Unity Catalog grant
+! Si solo falla una task, lo primero es pensar en skew: una partición mucho más grande que el resto.
+@ 2027-01-05

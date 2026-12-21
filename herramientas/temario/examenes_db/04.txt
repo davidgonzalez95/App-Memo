@@ -1,0 +1,359 @@
+? A security architect asks where the customer data is processed when a workspace uses classic compute (not serverless). Which statement is correct?
+= The clusters run in the compute plane inside the customer's cloud account, while the control plane is managed by Databricks
+- The clusters run in the Databricks control plane and data is copied there
+- All data is processed in the Databricks web application
+- Classic compute runs on the user's laptop through the browser
+! Con cómputo clásico las máquinas están en la cuenta de nube del cliente (compute plane); Databricks gestiona el control plane: la web, los jobs y la configuración. Con serverless el cómputo lo pone Databricks.
+@ 2026-10-10
+
+? Time travel queries to a version from 30 days ago fail with a file not found error. The table runs VACUUM every day with default settings. Why?
+= VACUUM removed data files older than the default 7-day retention, so older versions cannot be read
+- Time travel only works for the last 10 versions
+- DESCRIBE HISTORY must be run before each time travel query
+- The table needs Liquid Clustering for time travel
+! VACUUM borra los ficheros que ya no usa la versión actual y tienen más de 7 días (por defecto). Sin esos ficheros no se puede volver a versiones antiguas.
+@ 2026-10-12
+
+? Analysts want to query an operational PostgreSQL database from Databricks SQL, joining it with lakehouse tables, without building an ingestion pipeline first. Which feature fits?
+= Lakehouse Federation with a connection and a foreign catalog
+- Delta Sharing with PostgreSQL as recipient
+- Auto Loader pointed at the database
+- A Git folder that contains the database dump
+! Lakehouse Federation registra la base de datos externa como un catálogo extranjero en Unity Catalog y la consulta sin copiar los datos.
+@ s1
+
+? A COPY INTO job loads CSV files into a Delta table. New files contain an extra column channel, and the load fails with a schema mismatch. The team wants the column added to the table. What should be used?
+= COPY_OPTIONS ('mergeSchema' = 'true')
+- COPY_OPTIONS ('force' = 'true')
+- FORMAT_OPTIONS ('header' = 'false')
+- PATTERN = '*.csv'
+! mergeSchema añade al destino las columnas nuevas. force sirve para recargar ficheros ya cargados, no para cambiar el esquema.
+@ 2026-10-22
+
+? A notebook orchestrates other notebooks and needs a status string returned by a child notebook that runs in its own context. Which pair of calls is correct?
+= dbutils.notebook.run in the parent and dbutils.notebook.exit("ok") in the child
+- %run in the parent and return "ok" at the end of the child
+- dbutils.widgets.get in the parent and dbutils.widgets.text in the child
+- %run in the parent and dbutils.jobs.taskValues.set in the child
+! dbutils.notebook.run lanza el hijo aparte y recibe lo que el hijo devuelve con dbutils.notebook.exit. %run no devuelve valores, comparte la sesión.
+@ s2
+
+? A streaming query from an Auto Loader source should process new files in micro-batches every 10 minutes and keep running. Which trigger is correct?
+= trigger(processingTime="10 minutes")
+- trigger(availableNow=True)
+- trigger(once=True)
+- trigger(continuous="10 minutes")
+! processingTime lanza un micro-lote cada intervalo y sigue en marcha. availableNow procesa lo pendiente y se para.
+@ 2026-10-20
+
+? In a Python notebook, one cell must run a SQL statement without switching the notebook's default language. What should the cell start with?
+= %sql
+- %python
+- %run
+- %fs
+! Los comandos mágicos cambian el lenguaje de una celda: %sql ejecuta SQL en un notebook de Python.
+@ s2
+
+? A team needs to know the schema of a sample JSON string to write the DDL for from_json. Which SQL function returns the schema as text?
+= schema_of_json('{"id": 1, "tags": ["a"]}')
+- to_json('{"id": 1, "tags": ["a"]}')
+- parse_json('{"id": 1, "tags": ["a"]}')
+- typeof('{"id": 1, "tags": ["a"]}')
+! schema_of_json devuelve el esquema deducido de un ejemplo (por ejemplo STRUCT<id: BIGINT, tags: ARRAY<STRING>>), que luego se puede usar en from_json.
+@ s2
+
+? An Auto Loader stream must process at most 500 files in each micro-batch to keep batches small after a big backfill. Which option limits this?
+= cloudFiles.maxFilesPerTrigger
+- cloudFiles.schemaHints
+- spark.sql.shuffle.partitions
+- cloudFiles.partitionColumns
+! maxFilesPerTrigger pone un máximo de ficheros por micro-lote. shuffle.partitions no controla cuántos ficheros se leen.
+@ s2
+
+? Every hour a job runs CREATE OR REPLACE TABLE bronze.events AS SELECT * FROM read_files('/Volumes/main/raw/events/'). The folder keeps growing and every run takes longer. What is the main reason?
+= Each run reads every file in the folder again instead of only the new ones
+- read_files caches old files and the cache grows
+- CREATE OR REPLACE runs VACUUM on every execution
+- read_files cannot infer the schema of more than 1,000 files
+! Una CTAS batch relee toda la carpeta en cada ejecución. Para leer solo lo nuevo hay que ingerir de forma incremental: Auto Loader o una streaming table con STREAM read_files.
+@ 2026-10-20
+
+? A SQL query uses LATERAL VIEW explode(o.items) t AS it to list items per order. Orders with an empty items array disappear, but they must stay with NULL item columns. What is the change?
+= Use LATERAL VIEW OUTER explode(o.items) t AS it
+- Use LATERAL VIEW posexplode(o.items) t AS pos, it
+- Add WHERE size(o.items) >= 0
+- Replace LATERAL VIEW with a LEFT JOIN on items
+! OUTER en LATERAL VIEW equivale a explode_outer: conserva las filas con array vacío o NULL.
+@ 2026-11-06
+
+? A column raw contains '{"items": [{"sku": "A1"}, {"sku": "B7"}], "total": 9.5}'. Which SQL expression returns 'A1'?
+= raw:items[0].sku
+- raw:items[1].sku
+- raw.items[0].sku
+- raw:items.sku[0]
+! El operador : entra en el JSON; los arrays empiezan en 0, así que items[0] es el primer elemento.
+@ 2026-11-07
+
+? A cleaning job on bronze.orders has a bug that wrongly removed some rows in silver. What makes recovering the data straightforward in a medallion architecture?
+= Bronze keeps the raw data untouched, so silver can be regenerated from it
+- Silver keeps a copy of all rows that were removed
+- Gold tables store the raw data of every source
+- Bronze is cleaned in place, so the fix is applied there
+! Bronze guarda lo que llegó tal cual y no se limpia ni se borra: si la limpieza falla, se vuelve a generar silver desde bronze.
+@ 2026-11-10
+
+? A PySpark filter df.filter(F.col("email") == None) returns no rows, although many emails are NULL. Which filter is correct?
+= df.filter(F.col("email").isNull())
+- df.filter(F.col("email") == "NULL")
+- df.filter(F.col("email") != None)
+- df.filter(~F.col("email"))
+! Comparar con None no funciona: NULL comparado con algo nunca es verdadero. Para buscar nulos, isNull() o IS NULL.
+@ 2026-11-11
+
+? A pipeline renames a column with df.withColumnRenamed("cust_name", "customer"), but the source column is actually called cust_nm. What happens?
+= Nothing changes and no error is raised; customer does not exist
+- The job fails with a column not found error
+- A new empty column customer is created
+- Spark renames the closest matching column
+! withColumnRenamed no avisa si la columna vieja no existe: no hace nada. Conviene revisar df.columns.
+@ 2026-11-12
+
+? A report joins orders with customers using orders.join(customers, "customer_id") and loses orders whose customer is missing from customers. Why?
+= A join without a type is an inner join, which keeps only matching rows
+- The join type defaults to left_anti
+- Spark drops rows with duplicate keys in joins
+- The customers table is broadcast and loses rows
+! Sin tipo, el join es inner: solo salen los que casan. Para mantener todos los pedidos: left con pedidos a la izquierda.
+@ 2026-11-13
+
+? An engineer writes p.join(c, (p.cid == c.id) and (p.country == c.country)) and gets an error. What is the correct condition?
+= (p.cid == c.id) & (p.country == c.country)
+- p.cid == c.id & p.country == c.country
+- (p.cid == c.id) && (p.country == c.country)
+- [p.cid == c.id, "and", p.country == c.country]
+! En PySpark las condiciones se unen con & (y), cada una entre paréntesis. and y or de Python dan error.
+@ 2026-11-16
+
+? A DataFrame already has a column price as STRING. The engineer runs df = df.withColumn("price", F.col("price").cast("double")). What is the result?
+= The column price is replaced by its DOUBLE version
+- A second column named price is added
+- The call fails because price already exists
+- A column named price_1 is created
+! withColumn con un nombre que ya existe sustituye la columna; no crea una segunda.
+@ 2026-11-19
+
+? ALTER TABLE silver.sales ADD COLUMNS (channel STRING) runs on a Delta table with 50 million rows. What is the value of channel in the existing rows?
+= NULL, and the data files are not rewritten
+- An empty string, after rewriting all files
+- The command fails until column mapping is enabled
+- The default value of STRING, which is 'unknown'
+! ADD COLUMNS no reescribe datos: las filas viejas tienen NULL. Column mapping hace falta para renombrar o borrar columnas, no para añadir.
+@ 2026-11-20
+
+? A daily dashboard shows the number of distinct users over billions of events. The exact count takes too long, and an error of a few percent is acceptable. Which function should be used?
+= approx_count_distinct(user_id)
+- countDistinct(user_id)
+- count(user_id)
+- collect_set(user_id) and then size()
+! approx_count_distinct usa HyperLogLog: guarda un resumen pequeño y da un resultado con un error pequeño, mucho más rápido. countDistinct exacto obliga a juntar todos los valores.
+@ 2026-11-25
+
+? After a groupBy on a column with 8 distinct values, a stage still shows 200 shuffle partitions, most of them empty, on a cluster without AQE. What does AQE do in this case when enabled?
+= It coalesces the small shuffle partitions into fewer partitions after the shuffle
+- It raises spark.sql.shuffle.partitions to 2000
+- It converts the groupBy into a broadcast join
+- It caches the result in memory
+! AQE mira los datos reales tras el shuffle y junta las particiones pequeñas, por ejemplo en una.
+@ 2026-11-26
+
+? A pipeline table defines CONSTRAINT valid_amount EXPECT (amount >= 0) with no ON VIOLATION clause. A batch contains 12 rows with negative amounts. What happens?
+= The rows are written, and the 12 violations are recorded in the pipeline's data quality metrics
+- The 12 rows are dropped and the rest are written
+- The whole update fails
+- The 12 rows are moved to a quarantine table automatically
+! Sin ON VIOLATION la expectation solo avisa: las filas entran y el fallo queda en las métricas del pipeline.
+@ 2026-12-02
+
+? Job B already contains six tasks that prepare data. Job A must run all of job B as one of its steps, without copying its tasks. Which task type should job A use?
+= Run Job
+- For each
+- Pipeline
+- If/else condition
+! Run Job ejecuta otro job entero como un paso, así no hay que copiar sus tareas.
+@ 2026-12-03
+
+? An engineer wants task C to run again after task D finishes, so that the two keep alternating until the data is complete. Why can this not be built with dependencies?
+= A job's tasks form a DAG, which does not allow cycles
+- Tasks can depend on only one other task
+- Dependencies are only allowed between notebook tasks
+- Task C would need the Run if condition All done
+! El grafo de un job es acíclico: no puede volver atrás. Para repetir algo sobre una lista se usa For each.
+@ 2026-12-09
+
+? A task fails four times in a row with the same NameError because of a typo in the notebook. Retries are set to 3. What is the right response?
+= Fix the code and use Repair run; more retries will not help with a code error
+- Increase retries to 10 so it eventually succeeds
+- Add a timeout so the task stops sooner
+- Change the trigger to continuous
+! Reintentar no arregla un error de código: falla igual todas las veces. Se corrige y se repara el run, que repite solo lo fallido y sus dependientes.
+@ 2026-12-10
+
+? A job must load data only when an upstream task reports more than 1,000 new rows; otherwise it should send a short message. Which task type implements the decision?
+= If/else condition comparing the task value with 1000
+- For each over the number of rows
+- Run Job with a condition parameter
+- A SQL task that returns true or false
+! If/else compara dos valores (normalmente task values o parámetros) y las siguientes tareas eligen rama con outcome true o false.
+@ 2026-12-11
+
+? A job uses a continuous trigger. How does it behave?
+= A new run starts as soon as the previous run finishes, so there is always one run in progress
+- Each task becomes a Structured Streaming query
+- The job runs every minute on a fixed schedule
+- The job runs only when a file arrives
+! Continuo no es streaming: lanza ejecuciones una tras otra para que siempre haya una en marcha.
+@ 2026-12-14
+
+? Management wants a sales report in their mailbox every Monday before the 09:00 meeting, whether or not new data arrived. Which trigger type fits?
+= Scheduled, with a cron expression and time zone
+- File arrival
+- Table update
+- Continuous
+! Si el enunciado pide una hora fija («cada lunes antes de la reunión»), se usa un trigger programado. Los triggers por datos no garantizan la hora.
+@ 2026-12-15
+
+? A notebook task should process the date on which the run started, without anyone typing it. Which value should the job parameter default to?
+= {{job.start_time.iso_date}}
+- {{job.run_id}}
+- {{tasks.load.values.date}}
+- ${var.date}
+! {{job.start_time.iso_date}} se rellena al arrancar con la fecha del run. ${var.x} es sintaxis de bundles, no de parámetros de job.
+@ 2026-12-16
+
+? A reviewer opens a pull request in GitHub for changes made in a Databricks Git folder. How do the notebooks appear in the repository?
+= As source files such as .py or .sql that can be read and diffed
+- As binary .dbc archives that cannot be diffed
+- As HTML exports of the notebook with results
+- As JSON files that include all cell outputs
+! Las Git folders guardan los notebooks como ficheros de código legibles, así que se pueden revisar línea a línea en el proveedor.
+@ 2026-12-17
+
+? A production job must always run the code of release v2.3 from the company repository, not whatever is in someone's Git folder. How can the job be configured?
+= Use git_source with git_tag: v2.3 and notebook tasks with source: GIT
+- Point the notebook tasks to /Workspace/Users/ana/etl
+- Copy the notebooks into a shared folder before each release
+- Use a Git folder and click Pull every morning
+! Con git_source el job lee el código directamente del repositorio en una rama o etiqueta. En producción no se edita una Git folder a mano.
+@ 2026-12-18
+
+? A bundle has the targets dev and prod. dev contains default: true. An engineer runs databricks bundle deploy without -t. Where is it deployed?
+= To the dev target
+- To the prod target
+- To both targets
+- Nowhere, -t is required
+! Sin -t se usa el target marcado con default: true.
+@ 2026-12-22
+
+? The top-level resources of a bundle define a job cluster with num_workers: 2. Only the prod target overrides num_workers: 8. What does a deploy with -t staging use, if staging does not override it?
+= 2 workers, inherited from the top-level definition
+- 8 workers, taken from prod
+- The deployment fails because staging has no value
+- 1 worker, the default for job clusters
+! Al desplegar se fusiona lo común con el target: lo que el target define gana y lo demás se hereda. staging no cambia nada, así que se queda en 2.
+@ 2026-12-22
+
+? A CI step must catch errors such as an undefined ${var.x} before anything changes in the workspace. Which command should run first?
+= databricks bundle validate
+- databricks bundle deploy
+- databricks bundle run
+- databricks bundle destroy
+! validate revisa la configuración sin tocar el workspace. deploy ya crea o cambia recursos.
+@ 2026-12-24
+
+? A team wants to query the duration of every run of job 123 during the last month to compare it with its usual time. Where can they query this with SQL?
+= In the system table system.lakeflow.job_run_timeline
+- In DESCRIBE HISTORY of the job
+- In information_schema.tables
+- In the cluster's Event log
+! Las system tables de Lakeflow guardan el historial de ejecuciones; job_run_timeline tiene inicio y duración de cada run.
+@ 2026-12-25
+
+? The on-call team uses Slack and wants a message whenever a production job fails, without checking the UI. What should be configured?
+= A failure notification on the job with a Slack destination
+- A duration threshold equal to the job's timeout
+- A Run if condition All done on every task
+- Retries with a long interval
+! Las notificaciones del job avisan al fallar (también al empezar, al acabar o al pasar el umbral) por email, Slack, Teams, PagerDuty o webhook.
+@ 2026-12-28
+
+? A Spark job reads a table, runs groupBy("store").count() and writes the result. The Spark UI shows the job split into two stages. What causes the split?
+= The groupBy needs a shuffle, and each shuffle starts a new stage
+- Each action always creates exactly two stages
+- The write is always a separate stage from the read
+- The cluster has two workers
+! Un stage es un tramo sin shuffle; el groupBy obliga a mover filas entre executors y corta el job en dos.
+@ 2026-12-29
+
+? A team enables predictive optimization on a catalog but notices that one external table is never optimized automatically. Why?
+= Predictive optimization only runs on Unity Catalog managed tables
+- External tables need ZORDER first
+- Predictive optimization runs only on tables with Liquid Clustering
+- It must be enabled again on each table manually
+! Predictive optimization (OPTIMIZE, VACUUM y ANALYZE automáticos) solo actúa sobre tablas managed de Unity Catalog.
+@ 2026-12-31
+
+? An engineer creates CREATE TABLE main.sales.orders (id INT, amount DOUBLE) with no LOCATION clause. What kind of table is it?
+= A managed table, whose files are placed and controlled by Unity Catalog
+- An external table stored in the workspace root
+- A temporary table that disappears at the end of the session
+- A view with no data files
+! Sin LOCATION la tabla es managed: Unity Catalog decide dónde van los ficheros. Es la opción por defecto y la recomendada.
+@ 2027-01-06
+
+? A managed table main.sales.orders was dropped by mistake two days ago. How can it be recovered?
+= UNDROP TABLE main.sales.orders
+- RESTORE TABLE main.sales.orders TO VERSION AS OF 0
+- CREATE TABLE main.sales.orders LOCATION of the old files
+- It cannot be recovered: managed tables are deleted immediately
+! Tras DROP, una tabla managed se puede recuperar con UNDROP dentro del plazo (7 días). RESTORE vuelve a versiones de una tabla que existe, no de una borrada.
+@ 2027-01-06
+
+? A loader service principal must insert, update and delete rows in main.silver.orders. It already has USE CATALOG and USE SCHEMA. Which privilege on the table allows these changes?
+= MODIFY
+- SELECT
+- CREATE TABLE
+- USE TABLE
+! MODIFY permite insertar, actualizar y borrar filas. SELECT solo deja leer, y CREATE TABLE es sobre el esquema.
+@ 2027-01-07
+
+? A team lead must be able to grant and revoke permissions on the schema main.marketing, but the schema is owned by the platform team. Which privilege lets the lead manage permissions without ownership?
+= MANAGE
+- ALL PRIVILEGES
+- MODIFY
+- USE SCHEMA
+! MANAGE es el privilegio pensado para dar y quitar permisos de un objeto sin ser su owner. MODIFY y USE SCHEMA sirven para usar los datos, no para gestionar permisos.
+@ 2027-01-08
+
+? A column mask hides card numbers for everyone outside the group payments. An analyst queries the table from a dashboard on a SQL warehouse instead of from a notebook. What does the analyst see?
+= The masked value, because the mask applies to every query on the table
+- The real value, because dashboards bypass masks
+- An error, because masks only work in notebooks
+- The real value, unless a separate masked view is created
+! La máscara se aplica siempre, se consulte desde donde se consulte: notebooks, SQL warehouse o dashboards.
+@ 2027-01-11
+
+? A row filter is attached to main.sales.orders. A new group partners has no grants on the table at all. Can members of partners see the rows that the filter would allow them?
+= No: the row filter does not give permissions, it only restricts rows for users who already have SELECT
+- Yes: the row filter grants SELECT on the allowed rows
+- Yes, but only through count(*) queries
+- Yes, if the filter function returns true for them
+! El filtro no da permisos, los recorta. Siguen haciendo falta USE CATALOG, USE SCHEMA y SELECT.
+@ 2027-01-12
+
+? Tables in main.silver tagged sensitivity = high have a region column. Analysts must see only non-EU rows in those tables, including tables created later. What should be created?
+= A ROW FILTER policy on the schema with WHEN has_tag_value('sensitivity', 'high')
+- A SET ROW FILTER on each current table
+- A view per table with WHERE region != 'EU'
+- A column mask on region for every table
+! Una política ABAC con ROW FILTER en el esquema elige las tablas por etiqueta con WHEN y cubre también las futuras. El filtro tabla a tabla deja fuera las nuevas.
+@ 2027-01-13

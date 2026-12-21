@@ -10,6 +10,14 @@ import java.util.regex.Pattern;
 /** Utilidades de texto: quitar HTML, plurales alemanes y lo que lee la voz. */
 public class Texto {
 
+    /** 4.13: texto para buscar: sin HTML ni [sound:], en minúsculas, sin tildes ni diéresis y ß como ss
+     *  («nino» encuentra «niño», «mude» encuentra «müde»). Se usa igual con lo que se busca y con las notas. */
+    public static String buscable(String s) {
+        if (s == null) return "";
+        String t = java.text.Normalizer.normalize(s.toLowerCase(java.util.Locale.ROOT).replace("ß", "ss"), java.text.Normalizer.Form.NFD);
+        return t.replaceAll("\\p{M}+", "").replaceAll("\\s+", " ").trim();
+    }
+
     public static String plano(String html) {
         if (html == null) return "";
         String s = html.replaceAll("(?is)<style.*?</style>", " ")

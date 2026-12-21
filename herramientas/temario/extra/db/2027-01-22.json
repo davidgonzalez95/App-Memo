@@ -1,0 +1,105 @@
+{
+ "f": "2027-01-22",
+ "g": "4.3",
+ "s": "Viernes",
+ "t": "Jobs con el código en Git: qué versión se ejecuta",
+ "b": [
+  {
+   "t": "p",
+   "x": "El 18 de diciembre viste \u0003git_source\u0003 en tres líneas. Hoy, a fondo: \u0001qué código corre\u0001 cuando el job arranca. Es como imprimir la receta al empezar el turno: si alguien la cambia a mitad del servicio, la cocina sigue con la copia impresa hasta el día siguiente."
+  },
+  {
+   "t": "codigo",
+   "x": "git_source:\n  git_url: https://github.com/empresa/etl\n  git_provider: gitHub\n  git_branch: main         # o git_tag: v1.4 / git_commit: 3f9a2c1\ntasks:\n  - task_key: limpiar\n    notebook_task:\n      notebook_path: etl/limpiar     # ruta dentro del repo\n      source: GIT\n  - task_key: exportar\n    depends_on: [{task_key: limpiar}]\n    spark_python_task:\n      python_file: scripts/exportar.py\n      source: GIT\n  - task_key: aviso\n    depends_on: [{task_key: exportar}]\n    notebook_task:\n      notebook_path: /Workspace/Shared/avisos/enviar\n      source: WORKSPACE        # esta tarea lee del workspace"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Referencia\u0001",
+     "\u0001Qué código corre\u0001",
+     "\u0001Cuándo\u0001"
+    ],
+    [
+     "git_branch: main",
+     "El último commit de main en el momento de arrancar cada run",
+     "Seguir lo que se aprueba sin tocar el job"
+    ],
+    [
+     "git_tag: v1.4",
+     "Siempre el commit de esa etiqueta",
+     "Versión fija; cambiar de versión = cambiar la etiqueta en el job"
+    ],
+    [
+     "git_commit: 3f9a2c1",
+     "Ese commit exacto",
+     "Repetir una ejecución vieja o depurar"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Traza con \u0003git_branch: main\u0003: el run arranca a las 2:00 y Databricks toma una foto del repo en el commit \u0003a1b2\u0003. A las 2:10 Luis hace merge de \u0003c3d4\u0003 en main. La tarea \u0003exportar\u0003, que empieza a las 2:30, \u0001sigue usando a1b2\u0001: todas las tareas de un run usan el mismo commit. El run de la noche siguiente ya coge \u0003c3d4\u0003. El commit usado (SHA) se ve en el panel de detalles de la tarea."
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001\u0001",
+     "\u0001Ruta de una Git folder\u0001",
+     "\u0001git_source\u0001"
+    ],
+    [
+     "Qué código corre",
+     "Lo que haya en esa carpeta en ese momento (rama activa y cambios sin commit)",
+     "Un commit del repositorio remoto"
+    ],
+    [
+     "Si alguien edita la carpeta o cambia de rama",
+     "El job lo nota en el siguiente run",
+     "No le afecta hasta que haya push (y merge, si sigue main)"
+    ],
+    [
+     "Uso recomendado",
+     "Desarrollo",
+     "Staging y producción"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "• Tareas que pueden leer de Git: notebook, Python script, fichero SQL y proyecto dbt. Las rutas son \u0001relativas a la raíz del repo\u0001, sin /Workspace."
+  },
+  {
+   "t": "li",
+   "x": "• \u0003source\u0003 va en cada tarea: \u0003GIT\u0003 lee del repo de \u0003git_source\u0003; \u0003WORKSPACE\u0003 lee del workspace. Si no se pone y el job tiene git_source, se usa GIT."
+  },
+  {
+   "t": "li",
+   "x": "• Hace falta una \u0001credencial Git\u0001 configurada para quien clona el repo (la identidad con la que corre el job); sin ella el run falla al empezar."
+  },
+  {
+   "t": "li",
+   "x": "• Las tareas que leen de Git \u0001no pueden escribir ficheros en el workspace\u0001: lo temporal va al disco local del driver y lo que se guarda, a un volumen o a una tabla."
+  },
+  {
+   "t": "li",
+   "x": "• Con Automation Bundles (5.2) no se pone git_source: el bundle sube el código al workspace en cada deploy y las tareas leen de ahí."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"producción debe correr siempre la versión 1.4 aunque se sigan haciendo merges a main\" → \u0003git_tag: v1.4\u0003, no \u0003git_branch: main\u0003. Y \"un compañero hizo merge a mitad del run\" → el run sigue con el commit con el que arrancó."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 branch = último commit al arrancar · tag/commit = fijo · un run entero, un solo commit · Git folder para desarrollo, git_source para producción · rutas relativas al repo · con bundles, sin git_source."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

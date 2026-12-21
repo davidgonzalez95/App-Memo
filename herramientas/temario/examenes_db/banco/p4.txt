@@ -1,0 +1,645 @@
+? A task runs the plain Python file /Workspace/etl/export.py as a Python script task with parameters: ["--day", "2026-12-03"]. How does the script receive these values?
+= As command-line arguments, readable with sys.argv or argparse
+- As widgets, readable with dbutils.widgets.get
+- As task values, readable with dbutils.jobs.taskValues.get
+- As environment variables named DAY
+! En una tarea Python script, la lista de parameters llega como argumentos de línea de comandos (sys.argv, argparse). dbutils.widgets.get es para notebooks.
+@ 2026-12-03
+
+? A notebook task starts a pipeline update by calling the REST API and finishes at once. The next task reads the pipeline's tables and often sees old data. What is the best fix?
+= Replace the notebook with a Pipeline task, which finishes only when the pipeline update finishes
+- Add a 30-minute sleep at the end of the notebook
+- Give the next task Run if All done
+- Run the next task on a bigger job cluster
+! La tarea Pipeline lanza la actualización y espera a que acabe: lo que va detrás lee datos ya cargados. Un notebook que solo la lanza termina antes de tiempo.
+@ 2026-12-03
+
+? Job A has a Run Job task that runs job B. Today job B fails in one of its tasks. What happens to the Run Job task in job A?
+= It fails, and the tasks that depend on it in job A do not run with the default Run if
+- It succeeds, because job B is a separate job
+- It is retried until job B succeeds, with no limit
+- It is skipped, and the rest of job A runs normally
+! La tarea Run Job refleja cómo acabó el otro job. Si B falla, la tarea falla, y las siguientes (con All succeeded) quedan en Upstream failed.
+@ 2026-12-03
+
+? Job A runs job B as a Run Job task. Job B has the job parameter region. Job A must run B with region = EU. Where is this set?
+= In the Run Job task, with job_parameters: {region: EU}
+- In job B's default value, changed by hand before each run
+- In a task value set by job A's first task
+- In the base_parameters of every task inside job B
+! La tarea Run Job puede pasar valores a los parámetros del otro job (job_parameters). Así B sigue igual y cada job que lo llama decide su valor.
+@ 2026-12-03
+
+? A job has a notebook task that cleans data and a SQL task that refreshes a dashboard. An engineer thinks that all tasks of a job must use the same compute. Which statement is correct?
+= Each task chooses its own compute: the notebook can use a job cluster or serverless, and the SQL task uses a SQL warehouse
+- All tasks must share one job cluster, including the SQL task
+- The job must be split into two jobs, one per compute type
+- The SQL task runs on the notebook's cluster because it comes later
+! Cada tarea tiene su propio cómputo. En un mismo job puede haber un notebook en job cluster o serverless y una tarea SQL en un SQL warehouse.
+@ 2026-12-03
+
+? A small team does not want to choose node types, sizes or Spark versions for its nightly notebook job, and it wants the job to start quickly. Which compute fits?
+= Serverless compute for jobs
+- An all-purpose cluster that stays on all night
+- A SQL warehouse attached to the notebook task
+- A job cluster with the largest node type
+! Con serverless, Databricks pone y escala el cómputo y arranca rápido: no hay que elegir máquinas. Un all-purpose encendido es lo caro.
+@ 2026-12-03
+
+? After a successful run, an engineer sees that the job cluster used by the run is terminated. What does this mean?
+= This is normal: a job cluster is created for the run and removed when the run ends
+- The run failed, because the cluster should stay on
+- Someone deleted the cluster by hand during the run
+- The cluster crashed and the job must be repaired
+! El job cluster nace con la ejecución y se borra al acabar. Por eso sale más barato que un all-purpose. Que aparezca terminado es lo esperado.
+@ 2026-12-03
+
+? Two jobs, sales_daily and stock_daily, both want to use the same job cluster defined in sales_daily. What is true?
+= A job cluster belongs to one job: its tasks can share it, but another job cannot
+- Any job in the workspace can attach to it while it is running
+- stock_daily can use it by adding a Run if condition
+- Job clusters are shared by all jobs of the same owner
+! Un job cluster es de su job: lo comparten sus tareas, no otros jobs. Para compartir lógica entre jobs está la tarea Run Job.
+@ 2026-12-03
+
+? In a job definition, task report has depends_on: [{task_key: clean}]. What does clean refer to?
+= The task_key of another task in the same job, which must be unique in that job
+- The name of the notebook file that clean runs
+- The name of a cluster defined in job_clusters
+- The name of another job in the workspace
+! depends_on apunta al task_key de otra tarea del mismo job. Cada task_key es único dentro del job.
+@ 2026-12-03
+
+? Which of these can a SQL task in a Lakeflow Job NOT run?
+= A Python notebook
+- A saved SQL query
+- A .sql file from the workspace or Git
+- A SQL alert
+! La tarea SQL ejecuta consultas, ficheros .sql, dashboards y alertas en un SQL warehouse. Un notebook de Python va en una tarea Notebook.
+@ 2026-12-03
+
+? Every night a team must update a Lakeflow Spark Declarative Pipeline, then send a summary email from a notebook, then refresh a SQL dashboard. How is this built?
+= One Lakeflow Job with a Pipeline task, a Notebook task and a SQL task linked with depends_on
+- One pipeline that also sends the email and refreshes the dashboard
+- Three separate jobs with schedules ten minutes apart
+- One notebook that calls the three steps in a loop
+! Un job encadena pasos de tipos distintos: Pipeline, Notebook y SQL, unidos con depends_on. Tres jobs con horas separadas pueden solaparse si uno tarda.
+@ 2026-12-03
+
+? A job definition contains:
+? - task_key: ingest
+?   pipeline_task: {pipeline_id: 9f2c-1234}
+? - task_key: clean
+?   depends_on: [{task_key: ingest}]
+?   notebook_task: {notebook_path: /Workspace/etl/clean}
+? Which statement is true?
+= clean starts only after the pipeline update run by ingest has finished
+- clean and ingest start at the same time because they are different task types
+- clean runs the pipeline again before running the notebook
+- ingest must run on the same cluster as clean
+! depends_on hace que clean espere a ingest. La tarea Pipeline termina cuando acaba la actualización del pipeline, así que clean lee datos ya cargados.
+@ 2026-12-03
+
+? A job has tasks A, B, C and D. None of them has depends_on. How do they run when the job starts?
+= All four start at the same time, in parallel
+- They run in the order in which they are listed in the YAML
+- Only A runs, because the others have no trigger
+- The job cannot be saved without dependencies
+! Sin depends_on no hay orden: todas arrancan a la vez. El orden lo dan solo las dependencias, no la posición en el fichero.
+@ 2026-12-09
+
+? A DAG is A → B, A → C, and B and C → D. A takes 10 min, B 20 min, C 30 min and D 5 min. About how long does the run take?
+= About 45 minutes
+- About 65 minutes
+- About 35 minutes
+- About 30 minutes
+! B y C corren en paralelo tras A, y D espera a la más lenta (C). Total: 10 + 30 + 5 = 45 min, no la suma de todas (65).
+@ 2026-12-09
+
+? A job has A → B → C and D → C. Task A fails. B and C use the default Run if, and D succeeds. What happens?
+= B and C do not run (Upstream failed), and the job run fails
+- B is skipped but C runs, because D succeeded
+- B and C run, because D is still running
+- Only A is retried by the job, forever
+! Con All succeeded, B no corre porque falló A, y C tampoco porque B no acabó bien. Que D acabe bien no basta.
+@ 2026-12-09
+
+? Task report has depends_on: [{task_key: sales}, {task_key: stock}] and the default Run if. When does report start?
+= After both sales and stock have finished successfully
+- As soon as either sales or stock finishes
+- At the same time as sales and stock
+- Only after sales, because it is listed first
+! Con varias dependencias y All succeeded, la tarea espera a todas y solo corre si todas salen bien.
+@ 2026-12-09
+
+? An engineer runs the notebook decide by hand to test it. It calls dbutils.jobs.taskValues.get(taskKey="count", key="n", default=0) and fails, because it is not running inside a job. Which argument lets the notebook return a test value in this case?
+= debugValue
+- default
+- taskKey
+- fallback
+! Fuera de un job, taskValues.get devuelve debugValue y, si no lo hay, da error. default es para cuando el job corre y la tarea no dejó la clave.
+@ 2026-12-09
+
+? A job failed because task C had a bug. Tasks A and B took 3 hours and succeeded. D and E depend on C and did not run. After fixing C, what is the fastest correct way to finish?
+= Repair run, which runs C again and then D and E, without repeating A and B
+- Run now, which repeats only the failed task
+- Delete the job and create it again
+- Run D and E by hand in a notebook, without C
+! Repair run repite solo lo fallido y lo que depende de ello. Run now empezaría todo desde cero, A y B incluidos.
+@ 2026-12-09
+
+? Which kind of value is a good fit for dbutils.jobs.taskValues.set?
+= The name of the folder that the next task must read
+- The full contents of a table with millions of rows
+- A Spark DataFrame with the cleaned data
+- A trained model file of 500 MB
+! Los task values son datos pequeños (contadores, fechas, rutas). Una tabla o un DataFrame se escriben en una tabla y se pasa su nombre.
+@ 2026-12-09
+
+? A task archive must run after load only if load succeeded. A task alert must run after load only if load failed. Which Run if values should they use?
+= archive: All succeeded; alert: At least one failed
+- archive: All done; alert: All done
+- archive: None failed; alert: All succeeded
+- archive: At least one failed; alert: All succeeded
+! Lo normal (All succeeded) para seguir si todo va bien, y At least one failed para una tarea que solo debe correr cuando algo falla.
+@ 2026-12-09
+
+? Tasks B and C depend on A, and D depends on B and C with Run if All failed. A succeeds, B fails and C succeeds. Does D run?
+= No, because C succeeded, so not all dependencies failed
+- Yes, because one dependency failed
+- Yes, because All failed ignores successful tasks
+- No, because Run if only looks at task A
+! All failed exige que fallen todas las dependencias. Como C acabó bien, D no corre. Para correr con un solo fallo está At least one failed.
+@ 2026-12-09
+
+? What is the difference between Run if and an If/else task?
+= Run if looks at how the previous tasks finished; If/else compares data values, such as a task value or a parameter
+- Run if compares data values; If/else looks at whether tasks failed
+- They are the same setting with two names
+- Run if is for SQL tasks and If/else is for notebooks
+! Run if mira el estado de las anteriores (bien, mal). If/else compara valores (por ejemplo n_filas > 0) y elige una rama.
+@ 2026-12-09
+
+? Task count runs dbutils.jobs.taskValues.set(key="n", value=0) because no rows arrived. Task decide runs get(taskKey="count", key="n", default=-1). What does decide get?
+= 0, because the key was set; default is used only when the key is missing
+- -1, because 0 counts as empty
+- None, because 0 is not a valid task value
+- An error, because the value must be a string
+! El valor 0 existe y se devuelve tal cual. default solo se usa si la tarea no dejó esa clave.
+@ 2026-12-09
+
+? A data team wants task gold to run after silver_orders and silver_customers, which do not depend on each other. Which definition is correct?
+= gold with depends_on: [{task_key: silver_orders}, {task_key: silver_customers}]
+- silver_customers with depends_on: [{task_key: silver_orders}] and gold with no dependencies
+- gold with no dependencies, listed last in the job
+- Each silver task with depends_on: [{task_key: gold}]
+! gold necesita las dos, así que depende de ambas. Las dos silver no dependen entre sí y corren en paralelo. Encadenarlas haría el job más lento.
+@ 2026-12-09
+
+? A task has no retry policy. It fails because the network drops for a few seconds. What happens?
+= The task fails at once and its dependents with the default Run if do not run
+- It is retried 3 times, which is the default
+- It waits until the network is back and then continues
+- The whole job is restarted from the first task
+! Por defecto una tarea no se reintenta. Si se quiere que lo vuelva a intentar, hay que poner Retries en esa tarea.
+@ 2026-12-10
+
+? An engineer wants 5 minutes between retries and writes min_retry_interval_millis: 300. What happens?
+= The wait is only 0.3 seconds, because the value is in milliseconds; 5 minutes is 300000
+- The wait is 5 minutes, because Databricks reads the value as seconds
+- The task cannot be saved, because the value is too small
+- The wait is 300 minutes
+! El nombre lo dice: millis. 5 min = 300 s = 300000 ms. Con 300 los reintentos llegan casi seguidos y suelen fallar igual.
+@ 2026-12-10
+
+? A task has timeout_seconds: 1800, max_retries: 2, min_retry_interval_millis: 300000 and retry_on_timeout: true. The job has no timeout. Every attempt hangs. About how long until the task is marked as failed?
+= About 100 minutes: three attempts of 30 minutes plus two waits of 5 minutes
+- About 30 minutes, because a timeout is never retried
+- About 60 minutes: two attempts of 30 minutes
+- It keeps retrying forever until someone cancels it
+! max_retries 2 son 3 intentos. Con retry_on_timeout cada intento cuelga 30 min: 30 + 5 + 30 + 5 + 30 = 100 min.
+@ 2026-12-10
+
+? Where are retries configured in a Lakeflow Job?
+= On each task, so each task can have its own policy
+- Once for the whole job, applied to every task the same way
+- Only on the job cluster
+- Only in the schedule of the trigger
+! Los reintentos son de cada tarea. Una tarea que llama a una API puede tener 3 reintentos y otra ninguno.
+@ 2026-12-10
+
+? A job failed because task B had a wrong table name. Task A, which took 2 hours, succeeded. The engineer fixes the name and clicks Repair run. Which tasks run?
+= B and the tasks that depend on it; A is not run again
+- All tasks, starting from A
+- Only B, and its dependents stay as Upstream failed
+- Only A, to make sure the data is fresh
+! Repair run repite lo fallido y sus dependientes, y conserva lo que ya salió bien. Así no se pagan otra vez las 2 horas de A.
+@ 2026-12-10
+
+? A task reads from an external API. Most nights it works, but about once a week the API is down for a few minutes. Which change is best?
+= Add retries with an interval of several minutes to that task
+- Schedule the whole job every 10 minutes
+- Increase the task timeout to 12 hours
+- Change the cluster to a bigger node type
+! Es un fallo pasajero: reintentar esa tarea esperando unos minutos lo arregla. Lanzar el job más a menudo repite todo y no soluciona el fallo.
+@ 2026-12-10
+
+? A task fails every night because its notebook reads a column that was renamed in the source table. It has max_retries: 3. What happens each night?
+= It fails 4 times with the same error, then the task is marked as failed
+- The first retry works because retries refresh the table schema
+- The task is retried until the column comes back
+- The retries rename the column automatically
+! Un error de código o de datos no se arregla reintentando: falla igual las 4 veces. Hay que cambiar el código y usar Repair run.
+@ 2026-12-10
+
+? A job has timeout_seconds: 3600. Its task sync has timeout_seconds: 600, max_retries: 1 and retry_on_timeout: true. The task hangs on both attempts. When does the task stop trying?
+= After about 20 minutes plus the retry wait: two attempts of 10 minutes each
+- After 60 minutes, because the job timeout wins
+- After 10 minutes, because retry_on_timeout is ignored with a job timeout
+- Never, because the retries reset the job timeout
+! Cada intento se corta a los 10 min y, con retry_on_timeout, se repite una vez: unos 20 min más la espera. El límite de 60 min del job no llega a usarse.
+@ 2026-12-10
+
+? A task fails because the cloud provider took back the machines in the middle of the run. The next attempt usually works. What helps here?
+= A retry policy on the task
+- Run if All done on the next task
+- A table update trigger on the output table
+- A shorter timeout on the task
+! Perder las máquinas es un fallo pasajero: un reintento lo suele salvar. Run if no repite nada, solo decide si corre la siguiente.
+@ 2026-12-10
+
+? A job has A → B and A → C. C has max_retries: 2 and fails all its attempts. B succeeds. What is the final result?
+= B succeeds, C fails after 3 attempts, and the job run fails
+- B is cancelled because C failed
+- C succeeds because B succeeded
+- The job run succeeds because at least one task succeeded
+! B no depende de C, así que acaba bien. C hace 3 intentos (1 + 2) y falla, y por eso la ejecución del job acaba en fallo.
+@ 2026-12-10
+
+? A nightly task sometimes hangs for hours and blocks the cluster until morning. Nobody wants to cancel it by hand. What should be set?
+= A timeout on that task, so it is stopped after a maximum time
+- More retries, so it starts again sooner
+- A shorter interval between retries
+- Run if All done on the task itself
+! El timeout corta la tarea al pasar el tiempo máximo y deja de gastar cómputo. Los reintentos no ayudan si la tarea nunca termina.
+@ 2026-12-10
+
+? A task must stop after 45 minutes, and a stuck attempt must be tried once more. Which settings do this?
+= timeout_seconds: 2700, max_retries: 1, retry_on_timeout: true
+- timeout_seconds: 45, max_retries: 1, retry_on_timeout: true
+- timeout_seconds: 2700, max_retries: 1, retry_on_timeout: false
+- timeout_seconds: 2700, max_retries: 2, retry_on_timeout: false
+! 45 min = 2700 s. Para que un intento cortado por tiempo se repita hace falta retry_on_timeout: true. timeout_seconds va en segundos, no en minutos.
+@ 2026-12-10
+
+? An If/else task must take the true branch when the task value n from task count is at least 100. Which configuration is correct?
+= op: GREATER_THAN_OR_EQUAL, left: "{{tasks.count.values.n}}", right: "100"
+- op: GREATER_THAN, left: "{{tasks.count.values.n}}", right: "100"
+- op: GREATER_THAN_OR_EQUAL, left: "n", right: "100"
+- op: EQUAL_TO, left: "{{tasks.count.values.n}}", right: ">=100"
+! «Al menos 100» es mayor o igual: GREATER_THAN_OR_EQUAL. Con GREATER_THAN, 100 justo iría por la rama false. Y el valor se pone con la referencia {{tasks...}}, no con el nombre suelto.
+@ 2026-12-11
+
+? Task send_alert must run only on the false branch of the If/else task has_data. Which depends_on entry is correct?
+= depends_on: [{task_key: has_data, outcome: "false"}]
+- depends_on: [{task_key: has_data}] with Run if All failed
+- depends_on: [{task_key: has_data, run_if: "false"}]
+- depends_on: [{task_key: send_alert, outcome: "false"}]
+! La rama se elige con outcome en depends_on: "true" o "false". Run if mira fallos, no el resultado de la comparación.
+@ 2026-12-11
+
+? A For each task receives inputs '[{"country":"ES","year":2025},{"country":"FR","year":2026}]'. The nested notebook needs both fields. How are they passed?
+= base_parameters: {country: "{{input.country}}", year: "{{input.year}}"}
+- base_parameters: {country: "{{input}}", year: "{{input}}"}
+- base_parameters: {country: "{{tasks.input.country}}", year: "{{tasks.input.year}}"}
+- base_parameters: {input: "{{job.parameters.input}}"}
+! Si cada elemento de inputs es un objeto, se llega a cada campo con {{input.campo}}. {{input}} solo sería el elemento entero.
+@ 2026-12-11
+
+? For each country, a job must run three steps: extract, clean and load. A For each task runs only one nested task. How can the three steps run for every country?
+= Put the three steps in a separate job and make the nested task a Run Job task
+- Create three For each tasks inside each other
+- Use an If/else task inside the For each task
+- Write the three steps as three inputs of the For each task
+! La tarea de dentro del For each es una sola, pero puede ser una tarea Run Job que lance un job con los tres pasos.
+@ 2026-12-11
+
+? A For each task has 7 inputs and concurrency: 3. Each iteration takes about 10 minutes. About how long does the For each task take?
+= About 30 minutes
+- About 10 minutes
+- About 70 minutes
+- About 20 minutes
+! Con concurrency 3 van 3 a la vez: 3 + 3 + 1, o sea tres tandas de 10 min. Unos 30 min.
+@ 2026-12-11
+
+? A For each task over 50 stores calls an API that allows only a few calls at the same time. Iterations fail with "too many requests" when many run at once. What should be changed first?
+= Lower the concurrency of the For each task
+- Raise the concurrency to finish faster
+- Replace For each with 50 independent tasks
+- Remove the retries of the nested task
+! concurrency marca cuántas iteraciones van a la vez. Si la API no aguanta tantas llamadas, se baja. 50 tareas sueltas correrían todas en paralelo y sería peor.
+@ 2026-12-11
+
+? The job parameter full_refresh is "true" or "false". Task rebuild must run only when it is "true". Which If/else configuration does this?
+= op: EQUAL_TO, left: "{{job.parameters.full_refresh}}", right: "true", and rebuild depends on it with outcome "true"
+- op: NOT_EQUAL, left: "{{job.parameters.full_refresh}}", right: "true", and rebuild depends on it with outcome "true"
+- Run if All succeeded on rebuild, with full_refresh as a task value
+- op: EQUAL_TO, left: "full_refresh", right: "true", and rebuild has no dependency
+! Se compara el parámetro del job con "true" usando EQUAL_TO, y rebuild cuelga de la rama true. Sin la referencia {{job.parameters...}} se compararía el texto "full_refresh".
+@ 2026-12-11
+
+? An engineer could write a Python if inside one notebook to decide whether to load or alert. Why might an If/else task be preferred in a job?
+= Each branch becomes its own task, so the DAG shows which branch ran and each branch can have its own compute and retries
+- A Python if cannot read task values
+- Notebooks in jobs cannot contain if statements
+- If/else tasks run faster because they skip Spark entirely in every task
+! Con If/else cada rama es una tarea visible en el DAG: se ve qué rama corrió y cada una tiene su cómputo y reintentos. El if dentro de un notebook también funciona, pero queda escondido.
+@ 2026-12-11
+
+? A For each task iterates over '["ES","FR","DE"]'. The nested task has max_retries: 2. The iteration for FR fails once and then succeeds on the retry. What is the result?
+= The For each task succeeds, because every iteration ended well
+- The For each task fails, because one attempt failed
+- Only ES and DE count; FR is marked as skipped
+- All three iterations are run again
+! Los reintentos son de cada iteración. Si FR acaba bien en un reintento, todas terminan bien y el For each acaba bien.
+@ 2026-12-11
+
+? A For each task gets inputs from a task value. Which form of inputs is valid?
+= A JSON array, such as '["ES","FR","DE"]', or a reference to a task value that holds such a list
+- A comma-separated text, such as ES,FR,DE, with no brackets
+- The name of a Delta table that lists the countries
+- A path to a CSV file in a volume
+! inputs es una lista JSON fija o un task value con una lista. Una tabla o un CSV no se leen solos: una tarea anterior los convierte en lista con taskValues.set.
+@ 2026-12-11
+
+? Task check counts late parcels and sets the task value late. The job must alert only if late is not 0. Which If/else operator fits best?
+= NOT_EQUAL with right: "0"
+- EQUAL_TO with right: "0", using the true branch for the alert
+- LESS_THAN with right: "0"
+- GREATER_THAN with right: "late"
+! «Distinto de 0» es NOT_EQUAL. Con EQUAL_TO "0", la rama true sería justo la de no avisar.
+@ 2026-12-11
+
+? A For each task over 12 months has one iteration failing after its retries. The task publish depends on the For each task with Run if At least one failed. What happens to publish?
+= It runs, because its dependency (the For each task) failed
+- It does not run, because 11 iterations succeeded
+- It runs once per failed iteration
+- It is excluded, because For each tasks cannot be dependencies
+! Si una iteración falla, el For each entero acaba en fallo. Para publish eso es «al menos una falló», así que corre.
+@ 2026-12-11
+
+? Which Quartz cron expression runs a job every Monday at 08:00?
+= 0 0 8 ? * MON
+- 0 8 * * 1
+- 0 0 8 * * MON
+- 8 0 0 ? * MON
+! Quartz tiene 6 campos y empieza por los segundos: 0 s, 0 min, 8 h. Si se fija el día de la semana, el día del mes va con ?. "0 8 * * 1" es cron de Unix (5 campos).
+@ 2026-12-14
+
+? Which Quartz cron expression runs a job every 15 minutes?
+= 0 */15 * * * ?
+- */15 * * * *
+- 15 * * * * ?
+- 0 0 */15 * * ?
+! Segundo 0 y minutos */15: cada 15 min. "0 0 */15 * * ?" sería cada 15 horas, y "15 * * * * ?" el segundo 15 de cada minuto.
+@ 2026-12-14
+
+? An engineer pastes the Unix cron 30 6 * * * from an old server into a Lakeflow Job schedule. Why does it not work as expected?
+= Databricks uses Quartz cron, which has 6 fields starting with seconds, so the expression must be rewritten as 0 30 6 * * ?
+- Databricks cron has no minutes field
+- Lakeflow Jobs do not support schedules, only file arrival
+- It works the same, because both formats are identical
+! El cron de Databricks es Quartz: añade los segundos al principio y usa ? en uno de los días. 6:30 diario = 0 30 6 * * ?.
+@ 2026-12-14
+
+? A scheduled job has its schedule set to pause_status: PAUSED. What happens?
+= It does not run at the scheduled times, but it can still be started by hand with Run now
+- It runs at the scheduled times but skips the tasks
+- It is deleted after the next scheduled time
+- It cannot be run in any way until the schedule is removed
+! Pausar el programa para las ejecuciones automáticas. Run now sigue funcionando.
+@ 2026-12-14
+
+? A job has a table update trigger on main.silver.orders and main.silver.returns with condition ALL_UPDATED. Today only orders has been updated. What happens?
+= Nothing yet; the job starts when returns is also updated
+- The job starts at once, because one table changed
+- The job starts and processes only orders
+- The trigger fails because the tables change at different times
+! ALL_UPDATED espera a que cambien todas las tablas de la lista. Con ANY_UPDATED habría bastado orders.
+@ 2026-12-14
+
+? A team wants a table update trigger on hive_metastore.sales.orders. What is the problem?
+= Table update triggers watch Unity Catalog tables, not tables in the legacy Hive metastore
+- Table update triggers only work on views
+- The table name must have exactly two parts
+- Table update triggers only watch tables in the same schema as the job
+! El trigger table update vigila tablas de Unity Catalog. Una tabla del Hive metastore antiguo no vale: primero habría que pasarla a Unity Catalog.
+@ 2026-12-14
+
+? Task load should start when new files land in a volume, and task report should start every day at 7:00. Both are in the same job. What is wrong with this design?
+= A trigger belongs to the whole job, not to a task; the two need separate jobs
+- Nothing, each task can have its own trigger
+- Only the report task can have a trigger
+- File arrival can only be set on SQL tasks
+! El trigger es del job: arranca el job entero. Si cada parte arranca por algo distinto, van en jobs distintos.
+@ 2026-12-14
+
+? A job has no schedule and no trigger. How can it run?
+= By hand with Run now, through the Jobs API or CLI, or as a Run Job task of another job
+- It cannot run until a schedule is added
+- Only once, at the moment it is created
+- Automatically every day at midnight UTC
+! Un job sin trigger no corre solo, pero se puede lanzar a mano, con la API o la CLI, o desde otro job con una tarea Run Job.
+@ 2026-12-14
+
+? A file arrival trigger has wait_after_last_change_seconds: 60. Files arrive at 9:00:00 and 9:00:30, and then nothing until 9:10. When does the first run start?
+= Around 9:01:30, with both files
+- At 9:00:00, with the first file only
+- At 9:10, when the next file arrives
+- At 9:01:00, one minute after the first file
+! El trigger espera 60 s sin cambios desde el último fichero (9:00:30). Arranca hacia las 9:01:30 y procesa los dos juntos.
+@ 2026-12-14
+
+? Which Quartz cron expression runs a job at 06:00 on the first day of every month?
+= 0 0 6 1 * ?
+- 0 6 1 * *
+- 0 0 6 ? * 1
+- 0 0 1 6 * ?
+! Segundos 0, minutos 0, hora 6, día del mes 1, cualquier mes, y ? en el día de la semana. "? * 1" sería el día 1 de la semana (domingo), no del mes.
+@ 2026-12-14
+
+? A team wants a job to start when files land in /Volumes/main/raw/landing/. Which trigger setting points to that location?
+= trigger.file_arrival.url set to the volume path
+- schedule.quartz_cron_expression set to the volume path
+- trigger.table_update.table_names set to the volume path
+- continuous.pause_status set to the volume path
+! El trigger file arrival lleva la ruta en url: un volumen o una external location de Unity Catalog.
+@ 2026-12-14
+
+? A continuous job finishes each run in about 4 minutes. What happens when a run ends?
+= A new run starts right away, so there is always one run in progress
+- The job waits until the next scheduled time
+- The job waits for new files before starting again
+- The same run keeps going as one streaming query
+! Continuo = al acabar una ejecución empieza otra. No espera horarios ni ficheros, y no es una sola consulta de streaming.
+@ 2026-12-14
+
+? A supplier's file always lands between 01:00 and 01:30, and the report must be ready by 07:00. A job is scheduled at 03:00. Is a change needed?
+= No: with a predictable arrival window and enough margin, a schedule works well
+- Yes: it must become a continuous job
+- Yes: schedules can never be used for files
+- Yes: it must be a table update trigger on the file
+! Por tiempo encaja si se sabe cuándo llegan los datos y hay margen. File arrival es mejor cuando la hora de llegada cambia mucho.
+@ 2026-12-15
+
+? Files arrive at irregular times all day. The business only needs one report at 08:00 with whatever has arrived by then. Which trigger fits?
+= A schedule at 08:00
+- File arrival, so the report runs after every file
+- Continuous, so the report is always running
+- Table update on the report table
+! Lo que pide el negocio es una hora fija: programado. File arrival lanzaría un informe por cada lote, que nadie ha pedido.
+@ 2026-12-15
+
+? Team B's job runs at 06:00 because team A usually finishes loading main.silver.sales by 05:00. When A is late, B reads yesterday's data. What is the best fix?
+= Replace B's schedule with a table update trigger on main.silver.sales
+- Move B's schedule to 09:00 to be safe
+- Add retries to B's first task
+- Make B a continuous job
+! Con table update, B corre justo después de que A actualice la tabla, sin adivinar la hora. Moverlo más tarde solo esconde el problema y retrasa a B.
+@ 2026-12-15
+
+? An engineer wrote a notebook that runs all day on an all-purpose cluster, checking a volume every minute for new files. What is a better design?
+= A job with a file arrival trigger on that volume
+- The same notebook on a bigger all-purpose cluster
+- A schedule that runs the notebook every minute
+- A table update trigger on the volume
+! File arrival vigila la ruta por ti y arranca el job solo cuando hay ficheros nuevos. Un notebook en bucle paga cómputo todo el día.
+@ 2026-12-15
+
+? A finance close job must run on the first day of every month at 06:00 Madrid time, whether or not new data arrived. Which trigger fits?
+= Scheduled: quartz_cron_expression "0 0 6 1 * ?" with timezone_id Europe/Madrid
+- File arrival on the finance volume
+- Table update on the ledger table
+- Continuous with pause_status UNPAUSED
+! «Fin de mes», «el día 1»: una fecha fija, así que programado, con su zona horaria. Por datos no correría si no llega nada.
+@ 2026-12-15
+
+? A regulator requires a report every day at 07:00, even if no new data arrived (it must then show zeros). Which trigger fits?
+= A schedule at 07:00
+- File arrival, because it saves compute
+- Table update, so it only runs with new data
+- Continuous, so the report is always fresh
+! Debe correr aunque no haya datos: eso es por tiempo. Un trigger por datos no correría los días sin datos.
+@ 2026-12-15
+
+? Lab results land in a volume at random times, some days not at all. Each batch must be processed soon after it lands, and no compute should be used on days without data. Which trigger fits?
+= File arrival on the volume
+- A schedule every 10 minutes
+- Continuous
+- A schedule once a day at midnight
+! Llegadas irregulares, rapidez y nada de gasto sin datos: file arrival. Un cron cada 10 min gasta en las vueltas vacías.
+@ 2026-12-15
+
+? Which phrase in an exam question points to a time-based trigger?
+= "The report must be ready before the 9:00 meeting every weekday"
+- "Process each file as soon as it lands"
+- "Files arrive at unpredictable times"
+- "Run after the other team updates its table"
+! «Antes de la reunión», «cada día a las…»: hora fija, programado. Las otras tres frases piden un trigger por datos.
+@ 2026-12-15
+
+? A job runs every 5 minutes on a schedule to keep a dashboard fresh. Most runs find no new data. Data comes as files into a volume. What change reduces cost without adding delay?
+= Use a file arrival trigger, so runs happen only when files arrive
+- Use a continuous trigger
+- Schedule it every minute instead
+- Add retries to every task
+! Con file arrival no hay ejecuciones vacías y se arranca al llegar el fichero. Continuo o cada minuto gastan aún más.
+@ 2026-12-15
+
+? A team chooses a continuous trigger for a job that only needs fresh data once a day. What is the main problem?
+= It pays for compute all day for runs that nobody needs
+- Continuous jobs cannot read Delta tables
+- Continuous jobs run only once a day
+- The data would be older than with a daily schedule
+! Continuo es para latencia baja todo el día, y se paga siempre. Si basta una vez al día, un programado sale mucho más barato.
+@ 2026-12-15
+
+? A job defines the job parameter env with default dev. Its notebook task also has base_parameters: {env: test}. The job runs with defaults. What does dbutils.widgets.get("env") return?
+= dev, because a job parameter overrides a task parameter with the same name
+- test, because task parameters are more specific
+- Both values, joined with a comma
+- An error, because the names clash
+! Si el job y la tarea tienen un parámetro con el mismo nombre, gana el del job. Mejor no repetir nombres.
+@ 2026-12-16
+
+? A job parameter batch_size has the default 500. In the notebook, the code dbutils.widgets.get("batch_size") + 1 raises an error. Why?
+= Widgets return text, so the value is "500" and must be converted with int()
+- Job parameters cannot be numbers
+- The default is ignored when the job runs on a schedule
+- widgets.get only works in SQL notebooks
+! Los parámetros llegan como texto. Hay que convertirlos: int(dbutils.widgets.get("batch_size")).
+@ 2026-12-16
+
+? An audit table must store the name of the job that wrote each row, without editing code when the job is renamed. Which value should be passed as a parameter?
+= {{job.name}}
+- {{job.parameters.name}}
+- {{tasks.name.values.job}}
+- {{input.name}}
+! {{job.name}} se rellena al arrancar con el nombre del job. {{job.parameters.name}} sería un parámetro llamado name que alguien tendría que definir.
+@ 2026-12-16
+
+? What is the difference between a job parameter and a task value?
+= A job parameter is known when the run starts; a task value is produced by a task during the run
+- A job parameter is set by a task; a task value is typed by the operator
+- They are the same thing with two names
+- Task values are visible to all jobs in the workspace
+! El parámetro se fija al arrancar (por defecto o con Run now with different parameters). El task value lo deja una tarea mientras el job corre.
+@ 2026-12-16
+
+? The team must reload the seven days from 1 to 7 December with a notebook that reads the parameter day. They want a single run and at most two days at the same time. What fits best?
+= A For each task with the seven dates as inputs, concurrency: 2 and base_parameters: {day: "{{input}}"}
+- Seven copies of the job, one per date
+- A continuous trigger that changes the date on each run
+- A task value day set to all seven dates at once
+! For each lanza el mismo notebook por cada fecha, en una sola ejecución, y concurrency 2 limita cuántas van a la vez. Copiar el job siete veces es lo que se quiere evitar.
+@ 2026-12-16
+
+? Files with sales from 40 stores land in a volume at random times. When a batch lands, the job must run the same notebook for each store, and the step that calls a flaky API must try again after a few minutes. Which design fits?
+= A file arrival trigger, a For each task over the stores, and retries with an interval on the API task
+- A schedule every minute, 40 tasks, and a longer timeout
+- A continuous trigger, an If/else task, and Run if All done
+- A table update trigger on the volume, Run Job, and no retries
+! Cada pista tiene su pieza: horas variables → file arrival; mismo notebook por tienda → For each; API inestable → reintentos con intervalo.
+@ 2026-12-16
+
+? A weekly report job runs every Monday at 08:00 Madrid time. The team also wants an email task that runs only when one of the load tasks fails. What do they need?
+= A Quartz schedule with timezone_id Europe/Madrid, and an email task with Run if At least one failed
+- A file arrival trigger, and an email task with Run if All succeeded
+- A schedule in UTC, and an If/else task that checks for errors
+- A continuous trigger, and an email task with Run if All done
+! Hora fija → programado con zona horaria. Tarea que solo corre si algo falla → Run if At least one failed.
+@ 2026-12-16
+
+? A notebook task uses base_parameters: {table: "main.{{job.parameters.env}}.orders"}. The operator starts Run now with different parameters and env = prod. Later the schedule starts the next run. Which table does the scheduled run use?
+= main.dev.orders, if the default of env is dev: the override applied only to that one run
+- main.prod.orders, because the last value is saved as the new default
+- main.prod.orders, because Run now changes the job definition
+- An error, because the parameter was changed by hand
+! Run now with different parameters cambia el valor solo para esa ejecución. Las siguientes vuelven al valor por defecto.
+@ 2026-12-16
+
+? A job must process yesterday's data, and the operator must be able to reload any other day without editing code. Which design fits best?
+= A job parameter day read with dbutils.widgets.get, used by the notebook; for reloads, Run now with different parameters
+- A date written inside the notebook code, changed before each reload
+- A new copy of the job for every day that must be reloaded
+- A task value day set by hand in the Jobs UI
+! El día va como parámetro del job: el código lo lee con widgets.get y, para recargar, se lanza con otro valor sin tocar nada.
+@ 2026-12-16
+
+? Which statement about dynamic value references such as {{job.run_id}} is true?
+= They are filled in when the run starts, with the values of that run
+- They are filled in once when the job is created
+- They must be typed by hand before each run
+- They only work in SQL tasks
+! Los {{…}} se rellenan al arrancar cada ejecución: cada run tiene su propio run_id y su fecha.
+@ 2026-12-16

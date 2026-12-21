@@ -1,0 +1,15 @@
+# ¿Qué es una DBU y cuántas facturas hay?
+> 0
+
+# ¿Qué compute cobra más por DBU?
+> 1
++ El mismo job, casi **4 veces más caro** en all-purpose que en job compute.
+
+# Tres formas de ahorrar
+> 5 6 7
+
+# Límites de cada compute
+> 8
+
+# Notebook con Scala e init script
+> a9:0

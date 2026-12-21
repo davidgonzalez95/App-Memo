@@ -1,0 +1,18 @@
+# Tres reacciones de una expectation
++ Sin ON VIOLATION (**warn**): la fila entra y el fallo se cuenta en las métricas.
++ **ON VIOLATION DROP ROW**: quita la fila y sigue.
++ **ON VIOLATION FAIL UPDATE**: para la actualización entera.
+
+# Traza con cuatro filas
+> 3
+
+# Expectations en Python
++ **@dp.expect** (warn) · **@dp.expect_or_drop** · **@dp.expect_or_fail**.
+
+# Constraints de Delta fuera de un pipeline
++ ALTER COLUMN id **SET NOT NULL** · ADD CONSTRAINT imp_ok **CHECK** (importe >= 0).
++ Si una sola fila incumple, **se rechaza toda la escritura**.
++ ADD CONSTRAINT falla si la tabla ya tiene filas que la incumplen.
+
+# Cargar las filas malas pero saber cuántas hay
++ Expectation **sin ON VIOLATION**, no DROP ROW.

@@ -27,6 +27,9 @@ public class Ingles {
     /** null si la nota no es de inglés. */
     /** Traducciones al español que faltaban en el mazo (res/raw/traducciones.txt): nota -> español. */
     static final java.util.Map<Long, String> TRAD = new java.util.HashMap<>();
+    /** Formato único de inglés C1/C2 (res/raw/ingles_c.txt): nota -> {nivel, definición, ejemplo, ejemplo}.
+     *  C1_GRAMMAR solo traía palabra, español y tipo; English Vocab traía los ejemplos pegados en un bloque. */
+    static final java.util.Map<Long, String[]> FORMATO = new java.util.HashMap<>();
     static boolean cargado;
 
     public static synchronized void carga(android.content.Context ctx) {
@@ -41,13 +44,35 @@ public class Ingles {
                 if (i > 0) try { TRAD.put(Long.parseLong(l.substring(0, i)), l.substring(i + 1)); } catch (NumberFormatException e) { /* nada */ }
             }
         } catch (Exception e) { /* sin traducciones */ }
+        int idf = ctx.getResources().getIdentifier("ingles_c", "raw", ctx.getPackageName());
+        if (idf == 0) return;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(ctx.getResources().openRawResource(idf), "UTF-8"))) {
+            String l;
+            while ((l = r.readLine()) != null) {
+                if (l.startsWith("#")) continue;
+                String[] t = l.split("\t", -1);
+                if (t.length >= 5) try { FORMATO.put(Long.parseLong(t[0]), new String[]{t[1], t[2], t[3], t[4]}); } catch (NumberFormatException e) { /* nada */ }
+            }
+        } catch (Exception e) { /* sin formato */ }
     }
 
     public static Ingles de(Col.Model m, String[] c, long nid) {
         Ingles e = de(m, c);
         if (e != null && e.espRaw.isEmpty() && TRAD.containsKey(nid)) { e.espRaw = TRAD.get(nid); e.espanol = e.espRaw; }
+        String[] fo = e == null ? null : FORMATO.get(nid);
+        if (fo != null) {
+            if (!fo[0].isEmpty()) e.nivel = fo[0];
+            if (!fo[1].isEmpty()) e.definicion = mayus1(fo[1]);
+            e.ejemplos.clear();
+            for (int i = 2; i < 4; i++) if (!fo[i].isEmpty()) e.ejemplos.add(fo[i]);
+        }
         return e;
     }
+
+    static final Pattern P_SENTIDO = Pattern.compile("^(.*?)\\s*\\(([^)]*)\\)\\s*$");
+    static final Pattern P_TRAD = Pattern.compile("(?:<br\\s*/?>)?\\s*\\(([^()]*)\\)\\s*$");
+    static final Pattern P_IMG = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)");
+    static final Pattern P_SONIDO = Pattern.compile("\\[sound:([^\\]]+)\\]");
 
     public static Ingles de(Col.Model m, String[] c) {
         if (m == null) return null;
@@ -58,7 +83,7 @@ public class Ingles {
         String w = Texto.plano(f(c, iEn));
         e.enRaw = w;
         e.tipoRaw = Texto.plano(f(c, iTipo));
-        Matcher s = Pattern.compile("^(.*?)\\s*\\(([^)]*)\\)\\s*$").matcher(w);
+        Matcher s = P_SENTIDO.matcher(w);
         if (s.find() && !s.group(1).isEmpty()) { w = s.group(1); e.sentido = minus(s.group(2)); }
         e.palabra = minus(w);
         e.tipo = tipo(Texto.plano(f(c, iTipo)));
@@ -69,7 +94,7 @@ public class Ingles {
         String def = f(c, idx(m, "Definition"));
         String es = Texto.plano(f(c, iEs));
         // 4000 Essential: la traducción va metida en la definición, "(COMPASION / LASTIMA)".
-        Matcher t = Pattern.compile("(?:<br\\s*/?>)?\\s*\\(([^()]*)\\)\\s*$").matcher(def);
+        Matcher t = P_TRAD.matcher(def);
         if (es.isEmpty() && iEs < 0 && t.find() && Texto.todoMayus(t.group(1))) {
             es = t.group(1);
             def = def.substring(0, t.start());
@@ -78,10 +103,10 @@ public class Ingles {
         e.espanol = es.isEmpty() ? null : minus(es);
         String d = Texto.plano(def);
         e.definicion = d.isEmpty() ? null : mayus1(d);
-        Matcher im = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)").matcher(f(c, idx(m, "Image")));
+        Matcher im = P_IMG.matcher(f(c, idx(m, "Image")));
         if (im.find()) e.imagen = im.group(1);
-        else for (String x : c) { Matcher k = Pattern.compile("<img[^>]+src=[\"']?([^\"'>]+)").matcher(x); if (k.find()) { e.imagen = k.group(1); break; } }
-        Matcher au = Pattern.compile("\\[sound:([^\\]]+)\\]").matcher(f(c, idx(m, "Word Audio")));
+        else for (String x : c) { Matcher k = P_IMG.matcher(x); if (k.find()) { e.imagen = k.group(1); break; } }
+        Matcher au = P_SONIDO.matcher(f(c, idx(m, "Word Audio")));
         if (au.find()) e.audio = au.group(1);
         String ej = f(c, idx(m, "EXAMPLE", "Examples", "Example")).replaceAll("(?i)<br\\s*/?>", "\n");
         for (String x : Texto.plano(ej.replace("\n", " \u0002 ")).split("\\s*\u0002\\s*|\\s{2,}")) {

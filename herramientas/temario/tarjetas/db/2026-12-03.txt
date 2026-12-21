@@ -1,0 +1,31 @@
+# Tipos de tarea de un job
+> 2
+
+# Tarea SQL
++ Necesita un **SQL warehouse**, no un cluster.
+
+# Ejecutar un pipeline como paso del job
++ Tarea de tipo **Pipeline**, no un notebook que lo llame.
+
+# Run Job
++ Reutiliza **otro job entero** como un paso: evita copiar sus tareas.
+
+# Job cluster frente a all-purpose
++ **Job cluster**: se crea para el job y se borra al acabar; más barato.
++ All-purpose: el interactivo de los notebooks. En producción, job cluster o **serverless**.
+
+# Parámetros de una tarea Python script
++ La lista **parameters** llega como argumentos de línea de comandos: se leen con **sys.argv** o argparse.
++ dbutils.widgets.get es para notebooks.
+
+# Tarea Pipeline frente a notebook que lanza el pipeline por la API
++ La tarea **Pipeline espera** a que acabe la actualización: lo siguiente lee datos ya cargados.
++ Un notebook que solo la lanza termina antes y lo siguiente puede leer datos viejos.
+
+# Run Job: si el otro job falla
++ La tarea Run Job **falla** también (refleja cómo acabó el otro job).
++ Con **job_parameters** le pasa valores a los parámetros del otro job.
+
+# ¿Un job cluster se comparte entre jobs?
++ No: lo comparten las **tareas de su job**, no otros jobs. Se borra al acabar la ejecución.
++ Cada tarea elige su cómputo: en un mismo job puede haber job cluster, serverless y SQL warehouse.

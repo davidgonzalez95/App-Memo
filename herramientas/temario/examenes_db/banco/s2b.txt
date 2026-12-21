@@ -1,0 +1,717 @@
+? A data engineer reads a PostgreSQL table with ids from 1 to 3,000,000 using this code:
+? spark.read.format("jdbc").option("dbtable", "public.orders").option("partitionColumn", "id").option("lowerBound", "1").option("upperBound", "1000000").option("numPartitions", "4").load()
+? What happens to the rows with id greater than 1,000,000?
+= They are read by the last partition, whose range has no upper limit
+- They are skipped, because upperBound filters the table
+- The read fails, because the ids exceed upperBound
+- Spark adds extra partitions to read them in parallel
+! lowerBound y upperBound no filtran: solo calculan dónde se corta. La última partición no tiene tope y se lleva todo lo que pase de 750.001, así que no se pierde nada (pero esa task trabaja mucho más).
+@ 2026-10-29
+
+? A data engineer wants Spark to read a large table from a relational database in parallel over JDBC. Which set of options must be given together?
+= partitionColumn, lowerBound, upperBound and numPartitions
+- partitionColumn, fetchsize, batchsize and numPartitions
+- dbtable, query, numPartitions and lowerBound
+- partitionColumn and numPartitions only
+! Para leer en paralelo hacen falta las cuatro juntas: la columna para partir, los dos límites para calcular los cortes y el número de trozos. Con solo dos de ellas Spark da error.
+@ 2026-10-29
+
+? A JDBC read sets partitionColumn = "id", lowerBound = "1", upperBound = "1000000" and numPartitions = "4". Which condition does the first task send to the database?
+= WHERE id < 250001 OR id IS NULL
+- WHERE id >= 1 AND id < 250001
+- WHERE id BETWEEN 1 AND 1000000
+- WHERE id < 250001 AND id IS NOT NULL
+! La primera partición no tiene límite por abajo y además recoge las filas con la columna a NULL. Por eso no lleva "id >= 1".
+@ 2026-10-29
+
+? With the options partitionColumn = "id", lowerBound = "1", upperBound = "1000000" and numPartitions = "4", which condition does the third task use?
+= id >= 500001 AND id < 750001
+- id >= 750001
+- id >= 500001 AND id <= 1000000
+- id >= 250001 AND id < 500001
+! El paso es (1.000.000 − 1) / 4 ≈ 250.000. Las tasks 2 y 3 son rangos cerrados: la 2 va de 250.001 a 500.000 y la 3 de 500.001 a 750.000. Solo la última queda abierta por arriba.
+@ 2026-10-29
+
+? A table has ids from 1 to 3,000,000. It is read over JDBC with partitionColumn = "id", lowerBound = "1", upperBound = "1000000" and numPartitions = "4". About how many rows does the fourth task read?
+= 2,250,000
+- 250,000
+- 750,000
+- 0, because those ids are above upperBound
+! La task 4 lee todo desde 750.001 hasta el final: 3.000.000 − 750.000 = 2.250.000 filas. Las otras tres leen unas 250.000 cada una. Es el típico reparto desigual (skew).
+@ 2026-10-29
+
+? Before a parallel JDBC read, how should the data engineer choose lowerBound and upperBound?
+= Use the real minimum and maximum of the partition column, for example with SELECT min(id), max(id)
+- Use 0 and the number of rows in the table
+- Use the smallest and largest ids that the report needs, to filter the rest
+- Leave both at their defaults, because Spark computes them automatically
+! Los bounds solo sirven para cortar en rangos iguales; si no son el mínimo y el máximo reales, unas tasks leen mucho y otras casi nada. Spark no los calcula solo, y no sirven para filtrar.
+@ 2026-10-29
+
+? An analyst only needs orders with id between 1 and 1,000,000, so they set lowerBound = "1" and upperBound = "1000000" on a partitioned JDBC read. The table has 5,000,000 rows. What does the DataFrame contain?
+= All 5,000,000 rows, because the bounds do not filter
+- Only the 1,000,000 rows inside the bounds
+- Only the rows of the first partition
+- No rows, because the read fails with a bounds error
+! Error típico: los bounds no son un WHERE. Para traer solo esas filas hay que filtrar (por ejemplo, con la opción query o un filtro en el DataFrame).
+@ 2026-10-29
+
+? A table has ids from 1 to 1,000,000 with no gaps. It is read with partitionColumn = "id", lowerBound = "1", upperBound = "1000000" and numPartitions = "4". About how many rows does each task read?
+= About 250,000
+- About 1,000,000
+- About 4
+- All rows go to the last task
+! Cuando los bounds son el mínimo y el máximo reales y los ids no tienen huecos, los cuatro rangos quedan iguales: unas 250.000 filas por task.
+@ 2026-10-29
+
+? A partitioned JDBC read uses numPartitions = "4". How many queries does the database receive for this read?
+= Four, one per range, each with its own WHERE condition
+- One, and Spark splits the result into four partitions afterwards
+- Four, each one reading the whole table
+- One per executor core in the cluster
+! Spark genera una consulta por rango y cada una la ejecuta una task con su propia conexión. Por eso numPartitions es también el número de conexiones a la vez.
+@ 2026-10-29
+
+? A JDBC read sets lowerBound = "0", upperBound = "800000" and numPartitions = "8" on the column id. About how wide is each range of ids?
+= About 100,000 ids
+- About 800,000 ids
+- About 10,000 ids
+- It depends on the number of rows, not on the bounds
+! El paso (stride) es (upperBound − lowerBound) / numPartitions = 800.000 / 8 = 100.000. Spark mira los bounds, no cuenta filas.
+@ 2026-10-29
+
+? After this read, what does df.rdd.getNumPartitions() return?
+? df = spark.read.format("jdbc").option("url", url).option("dbtable", "public.orders").option("partitionColumn", "id").option("lowerBound", "1").option("upperBound", "1000000").option("numPartitions", "4").load()
+= 4
+- 1
+- 1000000
+- The number of cores in the cluster
+! Con lectura en paralelo, el DataFrame tiene tantas particiones como numPartitions: una por rango.
+@ 2026-10-29
+
+? Which column types can be used as partitionColumn in a parallel JDBC read?
+= Numeric, date or timestamp columns
+- Any column, including strings
+- Only the primary key of the table
+- Only integer columns with no NULL values
+! Spark parte por rangos, así que la columna debe ser numérica, de fecha o timestamp. Un texto (por ejemplo, un email) no sirve. Puede tener NULL: van a la primera partición.
+@ 2026-10-29
+
+? A table has ids 1–100 and 900,001–1,000,000, with nothing in between. It is read with partitionColumn = "id", lowerBound = "1", upperBound = "1000000" and numPartitions = "4". What does the Spark UI show?
+= Task 4 reads about 100,000 rows, task 1 reads 100, and tasks 2 and 3 read nothing
+- Each task reads about 25,025 rows
+- The read fails because the column has a gap
+- Spark detects the gap and moves the ranges to balance the tasks
+! Los rangos se calculan con los bounds, no con dónde están los datos. Con un hueco tan grande casi todo cae en la última task. Mejor una columna sin huecos grandes, u otra columna.
+@ 2026-10-30
+
+? To read faster, an engineer sets numPartitions = "200" on a JDBC read against the production order database. What is the main risk?
+= 200 simultaneous connections can overload the database or be rejected by it
+- Spark ignores values above 8 and reads with 8 partitions
+- Each of the 200 tasks reads the whole table
+- The bounds stop working when numPartitions is higher than 100
+! Cada partición abre su propia conexión a la vez. El límite lo pone la base de datos, no el tamaño del cluster: un valor razonable (por ejemplo, 8) evita tumbarla.
+@ 2026-10-30
+
+? A parallel JDBC read uses partitionColumn = "email" and fails before reading any data. What is the likely cause?
+= The partition column must be numeric, date or timestamp, and email is a string
+- The email column must be indexed in the database
+- numPartitions must be equal to the number of distinct emails
+- Parallel JDBC reads only work with the query option
+! Spark necesita poder partir la columna en rangos; con un texto no puede. Hay que elegir una columna numérica, de fecha o timestamp.
+@ 2026-10-30
+
+? The column discount_id is used as partitionColumn. Forty million of its 50 million rows are NULL. What happens during the parallel read?
+= The first task reads all the NULL rows and becomes much slower than the others
+- Rows with NULL are skipped
+- The NULL rows are spread evenly across all partitions
+- The read fails because the partition column contains NULL
+! La primera consulta lleva "OR discount_id IS NULL", así que todas las filas a NULL van a la task 1. Con tantos nulos, mejor otra columna.
+@ 2026-10-30
+
+? A JDBC read sets partitionColumn = "id" and numPartitions = "8", but not lowerBound or upperBound. What happens?
+= It fails with an IllegalArgumentException: the four options are all or none
+- Spark uses 0 and the maximum long value as bounds
+- Spark queries min(id) and max(id) by itself
+- Spark ignores partitionColumn and reads in one partition
+! Las cuatro opciones van juntas: o todas o ninguna. Si falta una, Spark da IllegalArgumentException.
+@ 2026-10-30
+
+? A JDBC read from Oracle is slow, and monitoring shows a huge number of small network round trips, about 10 rows each. Which option helps?
+= fetchsize, for example .option("fetchsize", "10000")
+- numPartitions, for example .option("numPartitions", "500")
+- batchsize, for example .option("batchsize", "10000")
+- pushDownPredicate, set to false
+! fetchsize dice cuántas filas trae cada viaje por la red. El driver de Oracle trae solo 10 por defecto; subirlo reduce los viajes. batchsize es para escribir, no para leer.
+@ 2026-10-30
+
+? During a parallel JDBC read, the database team reports errors about too many connections from Databricks. What is the most likely cause?
+= numPartitions is set too high
+- fetchsize is set too low
+- lowerBound and upperBound are not the real minimum and maximum
+- The partition column has NULL values
+! Cada partición es una conexión simultánea. Si la base de datos se queja de conexiones, hay que bajar numPartitions. Bounds mal puestos causan tasks desiguales, no más conexiones.
+@ 2026-10-30
+
+? Which column is the best choice as partitionColumn for a parallel JDBC read of the table customers?
+= customer_id, an auto-increment integer without large gaps
+- status, a string with three values
+- email, a unique string
+- referral_id, an integer that is NULL for most rows
+! Lo ideal es una columna numérica repartida de forma uniforme. status y email son texto, y una columna casi toda NULL mete casi todas las filas en la primera task.
+@ 2026-10-30
+
+? A DataFrame with 64 partitions is written to a database table with write.format("jdbc") and .option("numPartitions", "8"). What does Spark do?
+= It reduces the data to 8 partitions, so at most 8 connections write at the same time
+- It opens 64 connections and ignores numPartitions, which only applies to reads
+- It fails, because numPartitions must match the DataFrame's partitions
+- It writes 8 copies of the data, one per connection
+! Al escribir, numPartitions es también el máximo de conexiones a la vez: si el DataFrame tiene más particiones, Spark las junta hasta ese número antes de escribir.
+@ 2026-10-30
+
+? A teammate says: "The cluster has 500 cores, so we should read the production database with numPartitions = 500." Which answer is correct?
+= The limit is what the database can handle, not the number of cores in the cluster
+- It is correct, because each core can only read one partition
+- It is correct, as long as fetchsize is also set to 500
+- It is wrong, because numPartitions can never be higher than 16
+! Más particiones son más conexiones simultáneas contra la base de datos. Aunque el cluster pueda, la base de datos de producción puede saturarse. No hay un tope fijo de 16.
+@ 2026-10-30
+
+? In a JDBC read, what does the fetchsize option control?
+= How many rows the driver brings in each network round trip
+- How many rows each partition reads in total
+- How many connections Spark opens at the same time
+- How many rows Spark writes in each INSERT batch
+! fetchsize = filas por viaje. El total por partición lo deciden los rangos, las conexiones las decide numPartitions y batchsize es para escribir.
+@ 2026-10-30
+
+? A data engineer must load only October orders from a PostgreSQL table with 200 million rows, and wants the database to do the filtering so only those rows travel over the network. Which read fits?
+= .option("query", "SELECT id, total, updated_at FROM public.orders WHERE updated_at >= '2026-10-01'")
+- .option("dbtable", "public.orders").option("upperBound", "2026-10-31")
+- .option("dbtable", "public.orders").option("fetchsize", "2026-10-01")
+- .option("query", "public.orders").option("lowerBound", "2026-10-01")
+! Con query, el SELECT se ejecuta en la base de datos y solo vuelven sus filas. upperBound no filtra y fetchsize es el número de filas por viaje.
+@ 2026-10-31
+
+? An engineer combines .option("query", "SELECT * FROM public.orders WHERE status = 'PAID'") with partitionColumn, lowerBound, upperBound and numPartitions, and the read fails. How can they keep the filter and read in parallel?
+= Use .option("dbtable", "(SELECT * FROM public.orders WHERE status = 'PAID') AS t") with the partitioning options
+- Remove numPartitions and keep the rest
+- Put the WHERE condition in the partitionColumn option
+- Read with query first, then call repartition(8) to read in parallel
+! La opción query no se puede usar con partitionColumn. La salida es poner la subconsulta en dbtable con un alias. repartition después de leer no hace la lectura en paralelo.
+@ 2026-10-31
+
+? A daily summary DataFrame must be added to the table public.daily_summary of an application's PostgreSQL database, keeping the rows already there. Which code does this?
+= summary.write.format("jdbc").option("url", url).option("dbtable", "public.daily_summary").option("user", "writer").option("password", pwd).mode("append").save()
+- summary.write.format("jdbc").option("url", url).option("query", "INSERT INTO public.daily_summary").mode("append").save()
+- summary.write.mode("append").saveAsTable("public.daily_summary")
+- spark.read.format("jdbc").option("dbtable", "public.daily_summary").mode("append").save()
+! Para escribir en una base de datos: write.format("jdbc") con la tabla en dbtable y mode("append") para añadir. saveAsTable escribe una tabla de Databricks, no en PostgreSQL.
+@ 2026-10-31
+
+? Each night a job must bring only the new and changed rows from a 1-billion-row source table that has a column updated_at, which changes whenever a row changes. What is the recommended approach?
+= Read only the rows with updated_at greater than the maximum already loaded, and append them
+- Read the whole table every night and overwrite the bronze table
+- Read the whole table every night and keep only rows that differ with exceptAll
+- Use numPartitions = 1000 so the full read finishes faster
+! Carga incremental con marca de agua: cada ejecución pide solo WHERE updated_at > máximo ya cargado. Releer mil millones de filas cada noche es lento y caro.
+@ 2026-10-31
+
+? A bronze table is loaded every night from a database with a watermark column updated_at. In the source, cancelled orders are deleted. After a month, bronze still holds those orders. Why?
+= A watermark read only sees rows that exist in the source, so deletes are never detected
+- The watermark query must use >= instead of >
+- The append mode keeps deleted rows only for 30 days
+- The JDBC driver hides deleted rows from Spark
+! La marca de agua trae filas nuevas o cambiadas, pero una fila borrada ya no está para leerla. Para ver los borrados hace falta CDC (captura de cambios).
+@ 2026-10-31
+
+? An incremental JDBC job computes its watermark with this query:
+? SELECT coalesce(max(updated_at), '1900-01-01') FROM bronze.orders
+? On the very first run, bronze.orders is empty. What does the job read from the source?
+= Every row, because the watermark falls back to 1900-01-01
+- No rows, because max() returns NULL and the filter matches nothing
+- Only the rows updated today
+- The job fails because bronze.orders has no rows
+! En una tabla vacía max() da NULL; coalesce lo cambia por 1900-01-01, así que el primer día se carga todo. Los días siguientes solo lo posterior al máximo.
+@ 2026-10-31
+
+? Yesterday's incremental JDBC load ended with max(updated_at) = 2026-10-01 23:59 in bronze. Today's run uses WHERE updated_at > that value. Which rows are read?
+= Only the rows created or changed after 2026-10-01 23:59
+- All rows of the source table, then duplicates are removed
+- Only the rows created on 2026-10-01
+- All rows changed in the last 24 hours, whatever their updated_at
+! El filtro usa el máximo ya cargado: solo trae lo posterior. Así una tabla de 1,2 millones se convierte en unas pocas miles de filas por día.
+@ 2026-10-31
+
+? A source table must be loaded incrementally with a watermark. Which column is the best watermark?
+= updated_at, a timestamp set every time a row is inserted or changed
+- created_at, a timestamp set only when the row is inserted
+- customer_name, because it rarely changes
+- row_uuid, a random identifier for each row
+! La marca de agua debe decir cuándo cambió cada fila. created_at no ve las modificaciones, y un nombre o un UUID aleatorio no tienen orden de tiempo.
+@ 2026-10-31
+
+? A source table has no column that records when a row was inserted or changed. The team wants to load only changes, including deletes. What is needed?
+= Change data capture (CDC) from the source
+- A watermark on the primary key column
+- A parallel JDBC read with more partitions
+- The query option with ORDER BY
+! Sin columna de "cuándo cambió" no hay marca de agua, y los borrados tampoco se verían. Para cambios y borrados hace falta CDC.
+@ 2026-10-31
+
+? A JDBC read uses .option("query", "SELECT id, total FROM public.orders WHERE country = 'ES'"). What does the database send back?
+= Only the id and total of the Spanish orders
+- The whole table, which Spark then filters
+- Only the first 1,000 rows of the result
+- The query plan, which Spark runs on the cluster
+! Con query la consulta la ejecuta la base de datos y solo viajan las filas y columnas del resultado (pushdown).
+@ 2026-10-31
+
+? An analyst wants Power BI on their laptop to read the gold tables of Databricks. A teammate suggests writing a notebook that pushes the data over JDBC. What is the recommended approach?
+= Connect Power BI to a SQL warehouse with ODBC (or its native Databricks connector)
+- Run a notebook every hour that writes the tables to Power BI with write.format("jdbc")
+- Export the tables to CSV and email them to the analyst
+- Connect Power BI directly to the files of the Delta tables in cloud storage
+! Aquí la dirección es la contraria a JDBC desde Spark: una herramienta de fuera lee de Databricks. Se conecta con ODBC (o el conector nativo) a un SQL warehouse.
+@ 2026-11-01
+
+? To connect Excel to Databricks through ODBC, which connection details of the SQL warehouse are needed?
+= Server hostname, port 443 and HTTP path
+- Workspace ID, cluster ID and port 22
+- Metastore ID, catalog name and port 1433
+- Storage account name, container name and access key
+! En la pestaña Connection details del SQL warehouse salen el Server hostname, el puerto (443) y el HTTP path. Con eso y la autenticación se conecta.
+@ 2026-11-01
+
+? Which port is used by ODBC connections from BI tools to a Databricks SQL warehouse?
+= 443
+- 1433
+- 5432
+- 10000
+! Las conexiones ODBC y JDBC a Databricks van por HTTPS, puerto 443. 1433 es SQL Server y 5432 PostgreSQL.
+@ 2026-11-01
+
+? A Tableau user asks where to find the HTTP path for their ODBC connection to Databricks. Where is it?
+= In the Connection details of the SQL warehouse
+- In the Unity Catalog metastore settings
+- In the user's personal access token
+- In the URL of any notebook in the workspace
+! El HTTP path identifica el SQL warehouse que ejecuta las consultas, y está en su pestaña Connection details, junto al hostname y el puerto.
+@ 2026-11-01
+
+? A Python application outside Databricks connects with pyodbc and a personal access token. Which pair of values goes in UID and PWD?
+= UID=token and PWD set to the personal access token
+- UID set to the user's email and PWD set to their password
+- UID set to the warehouse ID and PWD set to the HTTP path
+- UID=admin and PWD set to the workspace ID
+! Con token personal (AuthMech=3), el usuario es literalmente "token" y la contraseña es el propio token (dapi…).
+@ 2026-11-01
+
+? Which two authentication methods can a BI tool use to connect to a Databricks SQL warehouse through ODBC?
+= OAuth sign-in or a personal access token
+- The SQL warehouse ID or the metastore ID
+- An SSH key or the workspace admin password
+- No authentication, because port 443 is already encrypted
+! Se entra con OAuth (inicio de sesión) o con un token personal que genera Databricks. El cifrado de 443 protege el viaje, pero no dice quién eres.
+@ 2026-11-01
+
+? Which scenario is a typical use of ODBC with Databricks?
+= An Excel workbook on a Windows laptop queries a table in Databricks
+- A notebook reads a MySQL table into a DataFrame
+- Auto Loader ingests JSON files from cloud storage
+- A job writes a daily summary to a PostgreSQL table
+! ODBC suele ser para herramientas de fuera (Excel, Power BI, Tableau, una app) que leen datos de Databricks. Leer o escribir una base de datos desde Spark es JDBC.
+@ 2026-11-01
+
+? A team compares JDBC and ODBC for the exam. Which statement is correct?
+= JDBC is typically Spark reading an external database; ODBC is typically an external tool reading Databricks
+- JDBC is only for writing and ODBC is only for reading
+- ODBC is how Spark reads PostgreSQL; JDBC is only for Power BI
+- Both are only used inside notebooks
+! La diferencia clave es la dirección: con JDBC Databricks lee de una base de datos; con ODBC una herramienta de fuera lee de Databricks.
+@ 2026-11-01
+
+? What must be installed on an analyst's computer so that a desktop BI tool can reach Databricks through ODBC?
+= The Databricks ODBC Driver
+- The Databricks CLI
+- A Spark cluster
+- The PostgreSQL JDBC driver
+! ODBC necesita un driver en el ordenador: el Databricks ODBC Driver (de Simba). La CLI sirve para gestionar el workspace, no para conectar herramientas BI.
+@ 2026-11-01
+
+? In an ODBC connection string to Databricks, what does the HTTPPath value point to?
+= The SQL warehouse that runs the queries
+- The folder of the Delta table in cloud storage
+- The notebook that returns the data
+- The Unity Catalog catalog to use
+! El HTTP path (/sql/1.0/warehouses/…) señala el SQL warehouse; es él quien ejecuta las consultas que manda la herramienta.
+@ 2026-11-01
+
+? A BI team will connect Power BI to Databricks through ODBC. Which compute should the connection point to?
+= A SQL warehouse
+- A job cluster created by a Lakeflow Job
+- The driver node of a personal cluster
+- A Lakeflow Declarative Pipeline
+! Las herramientas BI se conectan a un SQL warehouse, que es el cómputo pensado para consultas SQL. Un job cluster solo vive mientras dura el job.
+@ 2026-11-01
+
+? A notebook must call a CRM REST API that requires a bearer token. Which code is the recommended way to send it?
+= token = dbutils.secrets.get("apis", "crm_token"); requests.get(url, headers={"Authorization": f"Bearer {token}"})
+- requests.get(url, headers={"Authorization": "Bearer abc123-real-token"})
+- requests.get(url, params={"token": spark.conf.get("crm_token")}, auth=None)
+- token = input("token: "); requests.get(url, data=token)
+! El token se guarda en un secret y se lee con dbutils.secrets.get; va en la cabecera Authorization como Bearer. Escribirlo en el código lo deja a la vista de cualquiera.
+@ 2026-11-02
+
+? During a code review, a notebook is found with an API token written in plain text in a cell. What should replace it?
+= Reading the token from a secret scope with dbutils.secrets.get
+- Moving the token to a markdown cell
+- Saving the token in a column of a Delta table
+- Encoding the token in base64 inside the cell
+! Las contraseñas y tokens se guardan en secrets y se leen con dbutils.secrets.get. Base64 no protege nada, y una tabla la puede leer quien tenga permiso.
+@ 2026-11-02
+
+? A paginated API returns 100 records per page. A loop requests page 1, 2, 3… and must stop when everything is read. Which stop condition is correct?
+= Stop when a page comes back empty
+- Stop after page 1, because limit = 100 covers all records
+- Stop when the status code is 200
+- Stop when a page has exactly 100 records
+! Se pide página tras página y se para cuando llega una vacía. Un 200 solo dice que la petición fue bien, y 100 registros significa que puede haber más.
+@ 2026-11-02
+
+? A paging loop that stops at the first empty page reads an API with 2,350 records and limit = 100. How many requests does it make?
+= 25
+- 24
+- 23
+- 2,350
+! Páginas 1 a 23 con 100 registros, la 24 con 50 y la 25 vacía, que es la que hace parar: 25 peticiones y 2.350 filas.
+@ 2026-11-02
+
+? A notebook calls an API in a fast loop and starts getting HTTP status 429. What does it mean and what should the code do?
+= Too many requests: wait and retry
+- Not found: change the URL
+- Unauthorized: create a new token
+- Success with no data: stop the loop
+! 429 significa demasiadas peticiones: la API pide que vayas más despacio. Se espera un poco y se reintenta.
+@ 2026-11-02
+
+? A notebook collects API records in a Python list called rows, a list of dictionaries. Which code stores them in the bronze table bronze.crm_customers?
+= spark.createDataFrame(rows).write.mode("append").saveAsTable("bronze.crm_customers")
+- rows.write.mode("append").saveAsTable("bronze.crm_customers")
+- spark.read.json(rows).saveAsTable("bronze.crm_customers")
+- dbutils.fs.put("bronze.crm_customers", str(rows))
+! Una lista de Python no es un DataFrame: primero spark.createDataFrame(rows) y luego se escribe en la tabla bronze.
+@ 2026-11-02
+
+? A team calls a REST API with requests in a notebook. The API will soon return billions of records per day. What is the main limitation, and what is a better design?
+= The requests code runs only on the driver; better to have the API drop files and ingest them with Auto Loader
+- requests cannot read JSON; better to use spark.read.json on the URL
+- The loop runs on every worker at once and duplicates data; better to use one worker
+- REST calls are not allowed from notebooks; better to use ODBC
+! requests corre en el driver, una sola máquina. Para volúmenes enormes conviene que la API deje ficheros en la nube y leerlos con Auto Loader, que reparte el trabajo.
+@ 2026-11-02
+
+? A notebook reads a REST API with one call: requests.get(url, params={"page": 1, "limit": 100}). The API holds 2,350 customers, but the table ends up with 100 rows. What is missing?
+= A loop that asks for the next pages until a page comes back empty
+- A higher fetchsize option
+- A timeout parameter
+- The Authorization header
+! La API devuelve los datos por páginas. Con una sola llamada solo llega la primera; hay que pedir página tras página hasta que no quede nada.
+@ 2026-11-02
+
+? A notebook runs r = requests.get(url, headers=H). The API answers with a JSON body like {"data": [{"id": 7, "name": "Acme"}]}. Which expression gets the list of records?
+= r.json()["data"]
+- r.status_code["data"]
+- spark.read.json(r)["data"]
+- r.headers["data"]
+! r.json() convierte la respuesta JSON en un diccionario de Python; dentro, la clave data tiene la lista. status_code es el número (200, 429…).
+@ 2026-11-02
+
+? A notebook calls requests.get(url, headers=H, params=P, timeout=30). What does timeout=30 do?
+= It stops waiting and raises an error if the server does not answer within 30 seconds
+- It retries the request 30 times
+- It asks the API for 30 records per page
+- It waits 30 seconds before sending the request
+! timeout evita que la celda se quede colgada esperando a un servidor que no responde. El número de registros por página va en params (limit).
+@ 2026-11-02
+
+? An API call in a notebook returns status 200. What does this mean?
+= The request worked and the body can be processed
+- The API is rate-limiting the notebook
+- The token has expired
+- There are 200 records in the response
+! 200 es OK: la petición ha ido bien. El número no dice cuántos registros hay; 429 sería demasiadas peticiones.
+@ 2026-11-02
+
+? A scenario question asks which ingestion method to use. According to a good reading strategy, which clue decides the family of tools first?
+= The origin of the data, such as cloud files, a SaaS app, a database or an API
+- The number of users who will read the table
+- Whether the target is bronze or silver
+- The programming language of the team's notebooks
+! El origen da la familia: ficheros → Auto Loader / COPY INTO; app SaaS → conector gestionado; base de datos → JDBC; API → requests. Volumen, frecuencia, copiar o no y mantenimiento afinan después.
+@ 2026-11-03
+
+? A team wants to use Auto Loader because it is "the most powerful ingestion tool" to load accounts from Salesforce and orders from a PostgreSQL database. What is wrong with this choice?
+= Auto Loader reads files in cloud storage; it cannot read Salesforce or PostgreSQL
+- Auto Loader can read them, but only in batch
+- Auto Loader needs file notification mode to read Salesforce
+- Nothing; Auto Loader is the recommended tool for every source
+! Trampa típica: elegir la herramienta más potente sin mirar el origen. Auto Loader es para ficheros; Salesforce va con conector gestionado y PostgreSQL con JDBC (o federación si no se quiere copiar).
+@ 2026-11-03
+
+? A company receives about 2 million JSON files per day in ADLS. The schema changes often, and the files must be processed every hour at minimum cost. Which design fits best?
+= Auto Loader with file notification, schema evolution addNewColumns and trigger availableNow in an hourly job
+- COPY INTO run every hour with a fixed schema
+- A continuous stream with directory listing and processingTime = "1 second"
+- spark.read.json on the whole folder every hour with mode overwrite
+! Millones de ficheros → Auto Loader; esquema cambiante → addNewColumns; carpeta enorme → file notification; cada hora y barato → availableNow (procesa lo pendiente y para).
+@ 2026-11-03
+
+? An hourly job runs this stream: spark.readStream.format("cloudFiles")…writeStream.option("checkpointLocation", CHK).trigger(availableNow=True).toTable("bronze.events"). What happens each time the job runs?
+= It processes all files that arrived since the last run, then stops
+- It processes one file, then stops
+- It keeps running until someone cancels it
+- It reprocesses every file in the folder from the beginning
+! availableNow procesa todo lo pendiente (según el checkpoint) y se para, así el cómputo solo se paga mientras trabaja. Es lo que pide "cada hora con el mínimo coste".
+@ 2026-11-03
+
+? In a scenario, a landing folder in cloud storage is huge and keeps growing, and listing it on every run takes longer than processing the files. Which Auto Loader option addresses this clue?
+= .option("cloudFiles.useNotifications", "true")
+- .option("cloudFiles.inferColumnTypes", "true")
+- .option("multiLine", "true")
+- .option("numPartitions", "200")
+! Con carpetas enormes, en vez de listar el directorio cada vez, Auto Loader puede recibir avisos de los ficheros nuevos (file notification).
+@ 2026-11-03
+
+? A scenario says: "The data comes from a MySQL database that has no managed connector, and the team needs a daily load." Which family of tools does the origin point to?
+= A JDBC read with spark.read.format("jdbc")
+- Auto Loader with cloudFiles.format = "mysql"
+- COPY INTO from the MySQL server
+- An ODBC connection from Power BI
+! Origen base de datos sin conector gestionado → JDBC desde un notebook o job. Auto Loader y COPY INTO son para ficheros, y ODBC es la dirección contraria.
+@ 2026-11-03
+
+? A scenario says: "A partner exposes its data only through a REST API that returns JSON pages." Which approach does the origin point to?
+= Calling the API with requests in a notebook and writing the result to a bronze table
+- Auto Loader pointed at the API URL
+- COPY INTO with FILEFORMAT = JSON and the API URL
+- A Lakehouse Federation foreign catalog on the API
+! Origen API REST → requests en un notebook (paginando y con el token en un secret). Auto Loader y COPY INTO leen ficheros de almacenamiento, no URLs de una API.
+@ 2026-11-03
+
+? A scenario says: "The files arrive in cloud storage; the team only knows SQL and wants the least maintenance; a few dozen files arrive per day." Which two clues point to COPY INTO rather than Auto Loader in Python?
+= A small volume of files and a team that only knows SQL
+- Files in cloud storage and a daily frequency
+- The need for file notification and schema hints
+- A large backlog and a changing schema
+! Ficheros en la nube da la familia (Auto Loader o COPY INTO); pocos ficheros y "solo saben SQL" inclinan hacia COPY INTO, que es SQL e idempotente.
+@ 2026-11-03
+
+? A scenario says: "Millions of files arrive every day in cloud storage." Which clue is this, and what does it point to?
+= Volume, and it points to Auto Loader rather than COPY INTO
+- Frequency, and it points to a continuous stream
+- Origin, and it points to a managed connector
+- Maintenance, and it points to a REST client
+! "Millones de ficheros" es una pista de volumen: con ficheros en la nube, para miles vale COPY INTO; para millones, Auto Loader.
+@ 2026-11-03
+
+? In the scenario "2 million JSON files per day whose schema changes often", which Auto Loader setting answers the clue "the schema changes often"?
+= cloudFiles.schemaEvolutionMode = "addNewColumns" with a schemaLocation
+- cloudFiles.useNotifications = "true"
+- trigger(availableNow=True)
+- cloudFiles.maxFilesPerTrigger = "1000"
+! Cada pista del enunciado se responde con una pieza: el esquema cambiante con la evolución de esquema (addNewColumns, que guarda el esquema en schemaLocation); las notificaciones responden a la carpeta enorme y availableNow al coste.
+@ 2026-11-03
+
+? Which list of clues should a data engineer look for in a "which ingestion method?" question?
+= Origin, volume, frequency, whether to copy the data, and who maintains it
+- Cluster size, Spark version, number of notebooks, region and cost center
+- Table owner, catalog name, schema name, column names and comments
+- File names, file sizes, compression, encoding and line endings
+! Las cinco pistas: de dónde vienen, cuántos son, cada cuánto, si hay que traerlos o consultarlos donde están, y quién lo mantiene.
+@ 2026-11-03
+
+? In the Spark UI, one task of a parallel JDBC read takes far longer than the other seven, which finish in seconds. What is the most likely cause?
+= The bounds are not the real minimum and maximum, or the partition column is unevenly distributed
+- fetchsize is set too high
+- numPartitions is set too low for the cluster
+- The JDBC password is stored in a secret
+! Si una task lee casi todo y las demás casi nada, los rangos están mal: bounds que no son el mínimo y el máximo reales, o una columna con huecos o datos amontonados.
+@ 2026-10-30
+
+? A JDBC read sets both .option("dbtable", "public.orders") and .option("query", "SELECT * FROM public.orders WHERE total > 100"). What happens?
+= The read fails, because dbtable and query cannot be used together
+- Spark uses dbtable and ignores query
+- Spark runs both and unions the results
+- Spark uses query as a filter on dbtable
+! Se usa una de las dos: dbtable (una tabla o una subconsulta con alias) o query. Ponerlas a la vez da error.
+@ 2026-10-31
+
+? A job runs result.write.format("jdbc").option("dbtable", "public.daily_summary")…mode("append").save() against a table that already has rows. What happens to those rows?
+= They stay, and the new rows are added after them
+- They are deleted, and the table holds only the new rows
+- They are updated where the keys match
+- The write fails because the table is not empty
+! append añade filas sin tocar las que ya hay. No hace upsert: si se carga dos veces lo mismo, se duplica.
+@ 2026-10-31
+
+? A Python application connects to Databricks with pyodbc using AuthMech=3;UID=token;PWD=dapi… What kind of credential is it using?
+= A personal access token generated in Databricks
+- The user's email password
+- An OAuth sign-in through the browser
+- The SQL warehouse ID
+! UID=token con PWD=dapi… es la forma de usar un token personal (personal access token), una contraseña larga que genera Databricks.
+@ 2026-11-01
+
+? A scenario says: "The analysts want to query the PostgreSQL data where it lives, without duplicating it in Databricks." Which clue is this, and what does it point to?
+= Whether to copy the data, and it points to querying in place, for example with Lakehouse Federation
+- Volume, and it points to Auto Loader
+- Frequency, and it points to trigger availableNow
+- Origin, and it points to an ODBC driver
+! "Sin duplicar" es la pista de copiar o no: no se trae el dato, se consulta donde está (en una base de datos, con Lakehouse Federation y un catálogo externo).
+@ 2026-11-03
+
+? An analyst who only knows SQL must load about 30 CSV files that land every day in a Unity Catalog volume. Sometimes the job is retried after a failure, and files must not be loaded twice. Which method fits best?
+= COPY INTO
+- Auto Loader with file notification in Python
+- A JDBC read from the volume
+- A REST client with requests
+! COPY INTO es SQL, va bien con pocos ficheros y es idempotente: recuerda qué ficheros cargó y, si el job se reintenta, no los vuelve a meter.
+@ 2026-11-04
+
+? Opportunity data from Salesforce must arrive every day in Delta tables with the least possible maintenance. Which method fits best?
+= The Lakeflow Connect managed connector for Salesforce
+- A JDBC read of the Salesforce database from a notebook
+- Auto Loader pointed at Salesforce
+- COPY INTO from the Salesforce URL
+! Para Salesforce existe un conector gestionado: Databricks se encarga de la carga incremental. JDBC es para bases de datos sin conector, y Auto Loader y COPY INTO leen ficheros.
+@ 2026-11-04
+
+? An internal MySQL database with 400 million rows has no managed connector. Only the rows that changed during the day are needed, and the table has an updated_at column. Which approach fits best?
+= A JDBC read filtered by the updated_at watermark, read in parallel
+- A full JDBC read every night with mode overwrite
+- Auto Loader with cloudFiles.format = "jdbc"
+- ODBC from the MySQL server into a SQL warehouse
+! Base de datos sin conector → JDBC. Como solo interesan los cambios, se filtra con la marca de agua updated_at y, si es grande, se lee en paralelo.
+@ 2026-11-04
+
+? Click events arrive in a Kafka topic and must appear on a dashboard within seconds. Which approach fits?
+= spark.readStream.format("kafka") running as a continuous stream, without trigger availableNow
+- spark.readStream.format("kafka") with trigger(availableNow=True) in a daily job
+- COPY INTO from the Kafka topic
+- A Lakeflow Connect managed connector for Kafka scheduled once a day
+! Kafka se lee con readStream (conector estándar). Para verse en segundos, el stream debe seguir en marcha; availableNow procesa lo pendiente y se para.
+@ 2026-11-04
+
+? A data engineer must load one CSV file from their laptop once, to check some figures. What is the simplest option?
+= Upload it through the workspace UI, for example to a table or to a volume
+- Build a Lakeflow Connect connector for the laptop
+- Set up Auto Loader with file notification on the laptop's folder
+- Write a JDBC read against the laptop
+! Para un fichero puntual del portátil, lo más simple es subirlo por la interfaz (crear tabla o a un volumen). Montar una ingesta automática no tiene sentido para una sola vez.
+@ 2026-11-04
+
+? The finance team wants Power BI to read gold tables in Databricks. Which method fits?
+= ODBC (or the native connector) against a SQL warehouse
+- A JDBC read from a notebook into Power BI
+- Auto Loader writing files for Power BI
+- COPY INTO from Databricks into Power BI
+! Aquí no se ingiere nada: es la dirección contraria. Una herramienta de fuera lee Databricks con ODBC (o su conector) contra un SQL warehouse.
+@ 2026-11-04
+
+? A teammate proposes a JDBC read from a notebook to bring Workday data every day. What is the best answer?
+= Use the Lakeflow Connect managed connector for Workday; JDBC is for databases without a connector
+- JDBC is correct, because every SaaS application exposes a JDBC endpoint
+- Use Auto Loader on the Workday URL instead
+- Use COPY INTO with FILEFORMAT = WORKDAY
+! Si existe un conector gestionado para la aplicación (Salesforce, Workday, ServiceNow…), es la opción con menos mantenimiento. JDBC queda para bases de datos sin conector.
+@ 2026-11-04
+
+? A COPY INTO job loaded 3,120 rows from new CSV files in a volume. It is run again a minute later, and no new files have arrived. What does the second run load?
+= 0 rows, because those files were already loaded
+- 3,120 rows again, duplicating the data
+- 6,240 rows, because the rows are counted twice
+- It fails because the files are already in the table
+! COPY INTO es idempotente: recuerda los ficheros que ya cargó y solo carga los nuevos. Por eso va bien cuando un job se reintenta.
+@ 2026-11-04
+
+? Events from Amazon Kinesis must be ingested into a bronze Delta table as they arrive. Which approach fits the decision table?
+= A Structured Streaming readStream with the standard Kinesis connector
+- COPY INTO from the Kinesis stream
+- A JDBC read of the Kinesis stream every minute
+- A REST client with requests in a loop
+! Kafka, Kinesis y Pub/Sub son colas de eventos: se leen con readStream y su conector estándar. COPY INTO y JDBC no leen colas de eventos.
+@ 2026-11-04
+
+? A team chose a Kafka stream with trigger(availableNow=True), scheduled once a day, but the dashboard must show events within seconds. What is wrong?
+= availableNow processes what is pending and stops, so data waits until the next run; the stream must keep running
+- availableNow is not supported for Kafka
+- The checkpoint location makes the stream too slow
+- The dashboard must read Kafka directly with ODBC
+! availableNow es para cargas programadas y baratas: procesa lo pendiente y se para. Para ver los datos en segundos hace falta un stream que siga en marcha.
+@ 2026-11-04
+
+? An internal legacy database has no Lakeflow Connect managed connector, but it offers a JDBC driver. The team needs a nightly load. Which method fits?
+= A JDBC read from a notebook or job
+- Auto Loader on the database server
+- The Salesforce managed connector
+- ODBC from Power BI
+! Base de datos sin conector gestionado → JDBC desde un notebook o un job (con marca de agua si solo interesan los cambios).
+@ 2026-11-04
+
+? A company receives millions of files per day in cloud storage, and their schema changes often. Which row of the decision table applies?
+= Auto Loader
+- COPY INTO
+- A managed connector of Lakeflow Connect
+- requests in a notebook
+! Ficheros en la nube a millones y con esquema cambiante → Auto Loader. COPY INTO es para miles de ficheros y cargas sencillas en SQL.
+@ 2026-11-04
+
+? A JSON file is read with spark.read.json(path) and default options. How does Spark expect the records to be laid out?
+= One complete JSON object per line (JSON Lines)
+- One JSON array that spans the whole file
+- One field per line
+- Any layout, because Spark detects it automatically
+! Por defecto Spark espera un objeto JSON por línea. Si el fichero es un array u objeto repartido en varias líneas, hay que añadir multiLine = true.
+@ 2026-11-05
+
+? A JSON file with orders is read, and printSchema() shows customer as a struct with the fields city and name. Which call returns the order id and the customer's city?
+= df.select("id", "customer.city")
+- df.select("id", "customer['city']")
+- df.select("id", explode("customer"))
+- df.select("id", "city.customer")
+! Los objetos anidados de JSON se convierten en STRUCT, y con el punto se entra en la caja: customer.city. Los corchetes con clave son para un MAP.
+@ 2026-11-05
+
+? A JSON field attributes has different keys in each record, such as {"color": "red", "size": "M"} or {"weight": "2kg"}. The team wants it as a MAP column, but schema inference creates a STRUCT. What should they do?
+= Declare the column with MapType in a schema passed to .schema()
+- Add .option("multiLine", True)
+- Set the read mode to DROPMALFORMED
+- Use explode on the struct
+! Al inferir, Spark convierte los objetos JSON en STRUCT. Para tener un MAP de claves variables hay que declararlo en el esquema con MapType.
+@ 2026-11-05
+
+? Which description fits STRUCT and MAP in Spark?
+= STRUCT has fixed, known fields read with a dot; MAP has variable keys read with ['key']
+- STRUCT has variable keys; MAP has fixed fields read with a dot
+- Both are the same, and only the name changes
+- STRUCT can only hold numbers; MAP can only hold strings
+! STRUCT: campos fijos, cliente.nombre. MAP: claves que cambian de fila a fila, atributos['color'].
+@ 2026-11-05
+
+? A daily JSON load reports no errors, but the table has fewer rows than the records in the source files. The read uses .option("mode", "DROPMALFORMED"). What explains it?
+= Malformed records are dropped silently
+- Malformed records are kept in _corrupt_record
+- The read stops at the first malformed record
+- Duplicate records are removed automatically
+! DROPMALFORMED descarta las líneas rotas sin avisar. Si hay que revisarlas, PERMISSIVE las guarda en _corrupt_record; FAILFAST para la lectura.
+@ 2026-11-05
+
+? An array of order objects is written across many lines in one file. It is read with spark.read.option("multiLine", True).json(path). What does the DataFrame contain?
+= One row per order in the array, with nested objects as STRUCT columns
+- One row with a single string column holding the whole file
+- One row per line of the file
+- Only a _corrupt_record column
+! Con multiLine, Spark lee el fichero entero como JSON: cada elemento del array es una fila y los objetos anidados son columnas STRUCT.
+@ 2026-11-05
+

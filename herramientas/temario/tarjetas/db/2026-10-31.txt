@@ -1,0 +1,14 @@
+# Filtrar en la base de datos (pushdown)
+> 1
++ **query** manda el SELECT a la BD y solo vuelven esas filas.
++ query **no va con partitionColumn**: usa dbtable = "(SELECT …) AS t".
+
+# Escribir en una base de datos por JDBC
+> 3
+
+# Carga incremental con marca de agua
+> 5
++ Cada ejecución lee solo **WHERE actualizado > máximo ya cargado** (coalesce para el primer día).
+
+# ¿Ve la marca de agua las filas borradas en origen?
++ **No**. Para detectar borrados hace falta **CDC** (2.7).

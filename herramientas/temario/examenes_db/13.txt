@@ -1,0 +1,402 @@
+? A notebook runs these statements:
+? USE CATALOG main;
+? USE SCHEMA sales;
+? SELECT * FROM orders;
+? Which table does the SELECT read?
+= main.sales.orders
+- sales.main.orders
+- hive_metastore.sales.orders
+- main.default.orders
+! USE CATALOG y USE SCHEMA fijan el catálogo y el esquema por defecto; un nombre suelto se completa como catálogo.esquema.tabla.
+@ 2026-10-13
+
+? DESCRIBE DETAIL main.web.clicks returns numFiles = 48,000 and sizeInBytes of about 12 GB. Queries on the table are slow. What is the most likely problem, and the fix?
+= Too many small files; run OPTIMIZE to compact them
+- Too few files; run VACUUM to split them
+- The transaction log is too large; run RESTORE
+- The table has no history; run DESCRIBE HISTORY
+! 12 GB en 48.000 ficheros son ficheros de unos 250 KB: demasiados y pequeños. OPTIMIZE los junta en ficheros más grandes.
+@ s1
+
+? dev.sales.orders was created with SHALLOW CLONE of prod.sales.orders. A week after VACUUM ran on the production table, queries on the dev table fail with file not found errors. Why?
+= A shallow clone points to the source table's data files, and VACUUM deleted some of them
+- Shallow clones expire after 7 days and must be recreated
+- VACUUM also runs automatically on every clone of a table
+- The dev table lost its transaction log when production was vacuumed
+! Un shallow clone no copia datos: usa los ficheros del original. Si VACUUM los borra allí, el clon se rompe. DEEP CLONE copia los datos y es independiente.
+@ s1
+
+? The column attrs is MAP<STRING, STRING>, for example {"color": "red", "size": "M"}. Which columns does this return?
+? SELECT id, explode(attrs) FROM products
+= id, key and value, with one row per map entry
+- id and col, with one row per map entry
+- id and attrs, with the map converted to an array
+- An error, because explode only accepts arrays
+! explode también funciona con mapas: saca una fila por entrada, con las columnas key y value.
+@ 2026-11-06
+
+? orders has the rows (1, [{sku: 'A', qty: 2}]) and (2, []). The report needs one row per item with sku and qty as columns, and order 2 must still appear with NULLs. Which query does it in one step?
+= SELECT id, inline_outer(items) FROM orders
+- SELECT id, inline(items) FROM orders
+- SELECT id, explode(items) FROM orders
+- SELECT id, flatten(items) FROM orders
+! inline abre el array y el struct a la vez, pero pierde los arrays vacíos; inline_outer los conserva con NULL, como explode_outer.
+@ 2026-11-06
+
+? Some rows of raw are '{"id": 7}' and have no discount field. What does this return for them?
+? SELECT raw:discount FROM bronze.orders
+= NULL
+- An error about a missing field
+- 0
+- The text '{}'
+! Si la ruta no existe en el JSON, el operador : devuelve NULL; no da error.
+@ 2026-11-07
+
+? A silver column v was created with parse_json(raw). Which expression returns the field price as a DOUBLE?
+= variant_get(v, '$.price', 'double')
+- get_json_object(v, 'price')
+- from_json(v, 'price DOUBLE')
+- v.price.cast('double')
+! variant_get lee un campo de un VARIANT con una ruta JSON ($.price) y lo devuelve con el tipo pedido. Es lo mismo que v:price::double.
+@ 2026-11-07
+
+? An Auto Loader stream uses cloudFiles.schemaEvolutionMode = "rescue". A new field coupon appears in the source files. What happens?
+= The stream keeps running, the schema does not change and coupon values go to _rescued_data
+- The stream fails and adds coupon to the schema on restart
+- The stream adds coupon as a new column without stopping
+- The new field is dropped without any trace
+! En modo rescue el esquema no cambia y el stream no se para: lo que no encaja, como una columna nueva, se guarda en _rescued_data.
+@ 2026-10-25
+
+? This code fails on Databricks with an error that a checkpoint location must be specified:
+? df.writeStream.toTable("main.bronze.events")
+? Which change fixes it?
+= .option("checkpointLocation", "/Volumes/main/chk/events")
+- .option("cloudFiles.schemaLocation", "/Volumes/main/chk/events")
+- .outputMode("append")
+- .trigger(availableNow=True)
+! Cada stream que escribe necesita su checkpoint para recordar por dónde va. schemaLocation es solo para el esquema de Auto Loader.
+@ 2026-10-20
+
+? A folder contains files such as sales_2026-12-01.csv, returns_2026-12-01.csv and readme.txt. COPY INTO must load only the sales files. Which clause should be added?
+= PATTERN = 'sales_*.csv'
+- FILEFORMAT = 'sales_*.csv'
+- FORMAT_OPTIONS ('pathGlobFilter' = 'csv')
+- COPY_OPTIONS ('force' = 'true')
+! PATTERN filtra los ficheros por nombre con comodines dentro de la carpeta de origen.
+@ 2026-10-23
+
+? This stream fails with "Schema must be specified when creating a streaming source DataFrame":
+? spark.readStream.format("json").load("/Volumes/main/raw/logs/")
+? What is the simplest fix that keeps schema inference?
+= Use Auto Loader: format("cloudFiles") with cloudFiles.format json and a schemaLocation
+- Add .option("multiLine", "true") to the reader
+- Replace readStream with read and keep everything else
+- Add .option("mode", "PERMISSIVE") to the reader
+! El lector de ficheros en streaming normal exige un esquema. Auto Loader sí puede inferirlo y guardarlo en su schemaLocation.
+@ 2026-10-24
+
+? A team set up Lakehouse Federation to a PostgreSQL database as the foreign catalog pg. An engineer runs INSERT INTO pg.public.customers SELECT … and gets an error. Why?
+= Federated tables are read-only from Databricks
+- Foreign catalogs need MODIFY granted on the connection
+- INSERT INTO must use the three-level name hive_metastore.pg.customers
+- PostgreSQL tables must first be converted to Delta with CONVERT TO DELTA
+! Lakehouse Federation consulta la base de datos externa sin copiarla, y solo para leer. Para escribir hay que hacerlo en la propia base de datos.
+@ 2027-01-27
+
+? What is the value of contact for a row with email = NULL and phone = '555-123'?
+? F.coalesce("email", "phone", F.lit("none"))
+= '555-123'
+- 'none'
+- NULL
+- 'NULL555-123'
+! coalesce devuelve el primer valor no nulo, de izquierda a derecha: email es NULL, así que toma phone.
+@ 2026-11-11
+
+? df has the rows (1, NULL, NULL) and (2, 'FR', NULL) with the columns id, country (STRING) and qty (INT). A data engineer runs:
+? df.fillna({"country": "UNKNOWN"})
+? What is the result?
+= (1, 'UNKNOWN', NULL) and (2, 'FR', NULL)
+- (1, 'UNKNOWN', 0) and (2, 'FR', 0)
+- (1, 'UNKNOWN', 'UNKNOWN') and (2, 'FR', 'UNKNOWN')
+- An error, because qty also has NULL values
+! Con un diccionario, fillna solo rellena las columnas nombradas. qty sigue con NULL.
+@ 2026-11-11
+
+? sales and targets both have the columns store and day. How many store columns does each query return?
+? Q1: SELECT * FROM sales s JOIN targets t USING (store, day)
+? Q2: SELECT * FROM sales s JOIN targets t ON s.store = t.store AND s.day = t.day
+= Q1 returns one store column and Q2 returns two
+- Both return one store column
+- Both return two store columns
+- Q1 returns two store columns and Q2 returns one
+! USING junta las claves en una sola columna (como pasar el nombre en PySpark). Con ON salen las dos copias, y select("store") sería ambiguo.
+@ 2026-11-16
+
+? df has the columns id, qty, price and country. Which columns does this return?
+? df.selectExpr("id", "qty * price AS total")
+= id and total
+- id, qty, price, country and total
+- id, qty, price and total
+- total only
+! selectExpr es un select con expresiones SQL: solo salen las columnas que se nombran.
+@ 2026-11-19
+
+? A notebook runs:
+? df = df.select("id", "name")
+? df = df.filter(F.col("amount") > 0)
+? The second line fails because amount cannot be resolved. Why?
+= The select kept only id and name, so amount no longer exists in df
+- filter needs a SQL string, not a column expression
+- amount must be cast to a number before filtering
+- select and filter cannot be used on the same DataFrame
+! select se queda solo con las columnas que nombras; el resto desaparece del DataFrame. Hay que filtrar antes o incluir amount.
+@ 2026-11-19
+
+? orders has the rows (1, ["pan"]), (2, []) and (3, NULL). Which ids does this return?
+? orders.filter(F.array_contains("items", "pan"))
+= Only 1
+- 1 and 3
+- 1, 2 and 3
+- 2 and 3
+! array_contains da True para 1, False para el array vacío y NULL para el array NULL; filter solo deja pasar True.
+@ 2026-11-23
+
+? lines has the rows (1, 'pan'), (1, 'milk'), (1, 'pan'), (1, NULL). What does this return for order 1?
+? lines.groupBy("id").agg(F.size(F.collect_set("product")))
+= 2
+- 3
+- 4
+- 1
+! collect_set quita repetidos e ignora los NULL: quedan pan y milk.
+@ 2026-11-23
+
+? user_id has the values u1, u2, NULL and u1. What does F.countDistinct("user_id") return?
+= 2
+- 3
+- 4
+- NULL
+! countDistinct cuenta los valores distintos sin contar NULL: u1 y u2.
+@ 2026-11-25
+
+? A data engineer runs df.cache() on a filtered DataFrame and then opens the Storage tab of the Spark UI. It is empty. Why?
+= cache() is lazy; the data is stored only when an action such as count() runs
+- cache() only works on serverless compute
+- The DataFrame is too small to be cached by Spark
+- cache() writes to the Delta log, not to the Storage tab
+! cache() solo marca el DataFrame. Se llena en la primera acción (count, show, write) y desde ahí las siguientes leen de memoria.
+@ 2026-11-27
+
+? silver.sales already has rows with a negative amount. A data engineer runs:
+? ALTER TABLE silver.sales ADD CONSTRAINT amt_ok CHECK (amount >= 0);
+? What happens?
+= The statement fails because existing rows violate the constraint
+- The constraint is added and the negative rows are deleted
+- The constraint is added and only applies to new rows
+- The negative amounts are set to NULL and the constraint is added
+! ADD CONSTRAINT revisa los datos que ya hay: si alguna fila lo incumple, falla. Primero hay que limpiar esas filas.
+@ 2026-12-02
+
+? Tasks B and C depend on A, and D depends on B and C with Run if set to None failed. A succeeds, B fails and C succeeds. What happens to D?
+= D does not run, because one of its dependencies failed
+- D runs, because C succeeded
+- D runs, because None failed ignores failures
+- D waits until B is repaired automatically
+! None failed solo deja correr la tarea si ninguna de las anteriores falló. B falló, así que D no corre.
+@ 2026-12-09
+
+? Task decide depends on task count and runs:
+? n = dbutils.jobs.taskValues.get(taskKey="count", key="rows", default=0)
+? Task count finished without ever setting the key rows. What is n?
+= 0
+- NULL
+- An empty string
+- The task fails with a key error
+! Si la clave no se puso, get devuelve el valor de default. Por eso conviene darlo siempre.
+@ 2026-12-09
+
+? A job has the tasks A → B and C → D, where D depends on B and C. B fails after all its retries. What happens to C, D and the job run?
+= C finishes normally, D is Upstream failed and the run ends as Failed
+- C is canceled, D is skipped and the run ends as Succeeded
+- C and D both run, and the run ends as Succeeded
+- C finishes, D runs anyway and the run ends as Failed
+! C no depende de B y sigue. D necesita a B (Run if por defecto All succeeded), así que no corre. El run acaba en Failed.
+@ 2026-12-10
+
+? A job has these tasks. Task count sets n_rows = 0.
+? - task_key: has_data
+?   condition_task: {op: GREATER_THAN, left: "{{tasks.count.values.n_rows}}", right: "0"}
+? - task_key: load
+?   depends_on: [{task_key: has_data, outcome: "true"}]
+? - task_key: notify
+?   depends_on: [{task_key: has_data, outcome: "false"}]
+? Which task runs after has_data?
+= notify
+- load
+- Both load and notify
+- Neither, because has_data fails
+! 0 > 0 es falso, así que corre la rama con outcome "false": notify. load se excluye, sin contar como fallo.
+@ 2026-12-11
+
+? A job must run a dbt project as one of its tasks. Which compute does the dbt task need to run its SQL?
+= A SQL warehouse
+- An all-purpose cluster with dbt installed by %pip
+- A pipeline from Lakeflow Spark Declarative Pipelines
+- No compute, because dbt runs inside the job scheduler
+! La tarea dbt ejecuta las consultas del proyecto en un SQL warehouse, igual que las tareas SQL.
+@ 2026-12-03
+
+? A file arrival trigger has min_time_between_triggers_seconds: 300. A run started at 10:03. A new file arrives at 10:04. When can the next run start, at the earliest?
+= 10:08
+- 10:04
+- 10:06
+- 10:09
+! Entre dos ejecuciones tienen que pasar al menos 300 s (5 min) desde la anterior: 10:03 más 5 minutos son las 10:08.
+@ 2026-12-14
+
+? A job definition contains:
+? schedule:
+?   quartz_cron_expression: "0 0 6 * * ?"
+?   timezone_id: Europe/Madrid
+?   pause_status: PAUSED
+? What happens at 06:00?
+= Nothing; the schedule is paused, although the job can still be run manually
+- The job runs once and then pauses its schedule
+- The job runs, because pause_status only affects file arrival triggers
+- The job runs in UTC, because the time zone is ignored when paused
+! Con pause_status: PAUSED el horario no lanza nada. El job sigue existiendo y se puede lanzar a mano con Run now.
+@ 2026-12-14
+
+? A team wants to start a new bundle with a standard folder layout and a sample databricks.yml, instead of writing it from scratch. Which command does this?
+= databricks bundle init
+- databricks bundle deploy --new
+- databricks bundle validate --template
+- databricks auth login --bundle
+! bundle init crea un bundle nuevo a partir de una plantilla. Después vienen validate, deploy y run.
+@ 2026-12-24
+
+? An engineer uses the Databricks CLI on their laptop for the first time and wants to sign in to the dev workspace through the browser, saving a profile. Which command should they run?
+= databricks auth login --host https://dev.cloud.databricks.com
+- databricks bundle deploy --host https://dev.cloud.databricks.com
+- export DATABRICKS_CLIENT_SECRET=<their password>
+- databricks bundle run --login
+! auth login abre el navegador y guarda un perfil. Las variables de entorno con client ID y secret son para CI con un service principal.
+@ 2026-12-24
+
+? A bundle has grown to 20 jobs, and the team wants each job in its own YAML file under resources/. How does databricks.yml load them?
+= include: ["resources/*.yml"]
+- resources: {path: resources/}
+- variables: {jobs: resources/*.yml}
+- targets: {all: {files: resources/}}
+! include lista ficheros YAML (con comodines) que se juntan con databricks.yml al validar y desplegar.
+@ 2026-12-21
+
+? A test target was used to try a bundle whose job wrote the table main.test.orders. The team runs databricks bundle destroy -t test. What happens to that table?
+= It stays: destroy removes the job and deployed files, not data written by its runs
+- It is dropped together with the job
+- It is moved to the dev target's catalog
+- It is emptied but its definition is kept
+! destroy borra lo que desplegó el bundle (jobs, pipelines, ficheros). Las tablas que escribió el job al ejecutarse no son recursos del bundle.
+@ 2026-12-24
+
+? A job was deployed with a bundle. An engineer changes its retries by hand in the Jobs UI. The next day, CI runs databricks bundle deploy -t prod. What happens to the manual change?
+= It is overwritten by the definition in databricks.yml
+- It is kept, because UI changes have priority over the bundle
+- The deploy fails until the UI change is undone
+- It is copied back into databricks.yml automatically
+! El bundle es la fuente de verdad: cada deploy deja el job como dice el YAML. Los cambios hay que hacerlos en Git.
+@ 2026-12-24
+
+? A join is slow because one key holds most of the rows. Which setting lets AQE split the oversized partitions of a skewed join at runtime?
+= spark.sql.adaptive.skewJoin.enabled = true
+- spark.sql.autoBroadcastJoinThreshold = -1
+- spark.sql.shuffle.partitions = 1
+- spark.sql.files.maxPartitionBytes = 1g
+! AQE con skewJoin.enabled (activo por defecto) parte las particiones enormes de un join en trozos más pequeños.
+@ 2026-12-29
+
+? In a join on customer_id, one task reads 9 GB while the median task reads 5 MB. The engineer finds that 40% of the rows have customer_id = NULL. What is a simple fix?
+= Filter out or handle the NULL keys separately before the join
+- Add more workers so the NULL partition is split
+- Cache both tables before the join
+- Replace the join with a crossJoin
+! Las claves NULL nunca casan en un join, pero todas van a la misma partición. Filtrarlas antes quita el skew.
+@ 2026-12-29
+
+? A data engineer runs:
+? CREATE TABLE events (id INT, d DATE, user_id INT)
+? PARTITIONED BY (d) CLUSTER BY (user_id);
+? It fails. Why?
+= Liquid Clustering cannot be combined with partitioning on the same table
+- CLUSTER BY needs at least two columns
+- PARTITIONED BY must come after CLUSTER BY
+- Liquid Clustering only works on external tables
+! Liquid Clustering sustituye al particionado y a ZORDER: no se pueden mezclar en la misma tabla.
+@ 2026-12-31
+
+? Several executors are lost with "Container killed … exceeding memory limits" during a large aggregation. The team proposes a driver with twice the memory. Will that fix it?
+= No; this is an executor OOM, fixed with more partitions, less skew or workers with more memory
+- Yes, because the driver allocates memory to every executor
+- Yes, because all aggregations run on the driver
+- No; the only fix is to call collect() before aggregating
+! El error está en los executors, no en el driver. Cada OOM se arregla en su sitio: aquí, particiones más pequeñas o más memoria en los workers.
+@ 2027-01-05
+
+? The user ana@acme.com must read the table main.gold.kpis; she already has USE CATALOG and USE SCHEMA. Which statement is valid?
+= GRANT SELECT ON TABLE main.gold.kpis TO `ana@acme.com`
+- GRANT SELECT ON TABLE main.gold.kpis TO ana@acme.com
+- GRANT SELECT TO `ana@acme.com` ON main.gold.kpis
+- GRANT READ ON TABLE main.gold.kpis TO `ana@acme.com`
+! Un usuario se nombra por su email entre comillas invertidas (por la @). El privilegio para leer es SELECT, no READ.
+@ 2027-01-07
+
+? Analysts have USE CATALOG, USE SCHEMA and SELECT on the view main.gold.v_sales, but no privilege on its source table main.silver.sales. The view's owner can read the source. Can the analysts query the view?
+= Yes; in Unity Catalog, querying a view needs SELECT on the view, not on its source tables
+- No; they also need SELECT on main.silver.sales
+- No; views can only be queried by their owner
+- Yes, but only from a SQL warehouse
+! En Unity Catalog la vista usa los permisos de su owner sobre las tablas de origen. Así se puede compartir una vista sin abrir la tabla base.
+@ s7
+
+? A row filter function main.sec.by_region(region STRING) RETURNS BOOLEAN already exists. Which statement attaches it to main.silver.orders using the column region?
+= ALTER TABLE main.silver.orders SET ROW FILTER main.sec.by_region ON (region)
+- ALTER TABLE main.silver.orders ALTER COLUMN region SET MASK main.sec.by_region
+- CREATE ROW FILTER main.sec.by_region ON main.silver.orders
+- GRANT ROW FILTER main.sec.by_region ON TABLE main.silver.orders
+! El row filter se pone en la tabla con SET ROW FILTER función ON (columnas). SET MASK es para máscaras de columna.
+@ 2027-01-12
+
+? orders has three rows: (1, 'EU'), (2, 'US'), (3, 'EU'). Its row filter function is:
+? RETURN is_account_group_member('admins')
+?   OR (region = 'EU' AND is_account_group_member('eu'))
+? A user in the group us, and in no other group, runs SELECT * FROM orders. Which rows does the user see?
+= No rows
+- Row 2
+- Rows 1, 2 and 3
+- Rows 1 and 3
+! La función no tiene ninguna condición para us: para ese usuario devuelve false en todas las filas, así que no ve ninguna.
+@ 2027-01-12
+
+? Before an ABAC policy can mask the email columns of a table, they must carry the governed tag pii = email. Which statement adds it?
+= ALTER TABLE crm.silver.clients ALTER COLUMN email SET TAGS ('pii' = 'email')
+- ALTER TABLE crm.silver.clients SET TBLPROPERTIES ('pii' = 'email')
+- COMMENT ON COLUMN crm.silver.clients.email IS 'pii = email'
+- GRANT TAG pii = 'email' ON COLUMN crm.silver.clients.email
+! Las etiquetas se ponen con SET TAGS. Las políticas ABAC buscan las columnas por esas etiquetas con has_tag o has_tag_value.
+@ 2027-01-13
+
+? Nine days ago someone dropped the managed table main.sales.orders. An engineer now runs UNDROP TABLE main.sales.orders. What is the most likely result?
+= It fails, because the 7-day recovery period has passed
+- The table comes back with all its data
+- The table comes back empty, with only its schema
+- It works only if predictive optimization is turned off
+! Tras DROP, una tabla managed se puede recuperar con UNDROP durante 7 días. Pasado ese plazo, los ficheros se borran.
+@ 2027-01-06
+
+? A platform team creates a storage credential in Unity Catalog. What does it contain?
+= The cloud identity, such as an IAM role, that Unity Catalog uses to access cloud storage
+- The list of tables that a group may read
+- A personal access token for the Databricks CLI
+- The path of a folder inside a managed volume
+! La storage credential guarda cómo entra Unity Catalog en la nube (por ejemplo, un rol de IAM). La external location une esa credencial con una ruta.
+@ 2027-01-06

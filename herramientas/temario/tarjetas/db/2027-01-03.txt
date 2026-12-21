@@ -1,0 +1,11 @@
+# Cambiar la columna de ordenación sin reescribir 5 TB
++ **Liquid Clustering**, cambiando claves con **ALTER TABLE … CLUSTER BY**.
+
+# OPTIMIZE y VACUUM automáticos
++ **Predictive optimization** (solo tablas managed). No es AQE.
+
+# Liquid Clustering con particiones
++ **No se puede combinar** con particionado ni con ZORDER en la misma tabla.
+
+# Avisar a una herramienta que solo acepta HTTP
++ Notificación por **webhook**. Desplegar a prod: **bundle deploy -t prod**.

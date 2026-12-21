@@ -1,0 +1,13 @@
+# Funciones de arrays y de juntar filas
+> 4
+
+# collect_list frente a collect_set
++ **collect_list**: junta las filas en una lista **con repetidos**.
++ **collect_set**: sin repetidos.
++ Las dos **ignoran los NULL** y no garantizan el orden.
+
+# Filtrar por un elemento sin explotar
++ filter(F.**array_contains**("tags", "urgente")): más barato que explode + filter + volver a agrupar.
+
+# size de un array vacío y de uno NULL
++ Vacío → **0**. NULL → **NULL** (o -1 en configuraciones antiguas).

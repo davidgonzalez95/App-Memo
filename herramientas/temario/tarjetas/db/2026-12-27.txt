@@ -1,0 +1,11 @@
+# Revisar databricks.yml en cada PR sin tocar nada
++ **databricks bundle validate**.
+
+# num_workers 2 arriba y 8 en prod
++ Con -t prod: **8**, el override del target gana.
+
+# GitHub Actions desplegando a prod
++ **OAuth de un service principal** (client ID y secret).
+
+# Job cada día más lento / aviso sin cancelar
++ Tarea más lenta: **vista de matriz** de Runs. Aviso: **duration warning threshold** (no timeout).

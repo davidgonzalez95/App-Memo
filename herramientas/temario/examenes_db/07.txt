@@ -1,0 +1,359 @@
+? A logistics company ran VACUUM with the default retention on its shipments table every day. Today an analyst tries SELECT * FROM shipments VERSION AS OF 3, a version written 20 days ago, and the query fails because data files are missing. Why?
+= VACUUM deleted the old data files that were no longer referenced and older than the 7-day default retention
+- Delta keeps only the last 3 versions of any table
+- Time travel only works on external tables
+- VERSION AS OF needs the table to be cached first
+! VACUUM borra los ficheros que ya no usa la versión actual y que superan la retención (7 días por defecto). Sin esos ficheros no se puede viajar a versiones antiguas.
+@ 2026-10-12
+
+? A dispatcher reports that the shipments table looked correct at 08:00 this morning, but a bad update ran at 09:15. An analyst only needs to read the 08:00 data for a report and must not change the table. Which query fits?
+= SELECT * FROM logistics.silver.shipments TIMESTAMP AS OF '2026-12-21T08:00:00'
+- RESTORE TABLE logistics.silver.shipments TO TIMESTAMP AS OF '2026-12-21T08:00:00'
+- DESCRIBE HISTORY logistics.silver.shipments AS OF '2026-12-21T08:00:00'
+- SELECT * FROM logistics.silver.shipments WHERE _commit_time <= '2026-12-21T08:00:00'
+! TIMESTAMP AS OF lee la tabla tal como estaba, sin tocarla. RESTORE sí cambia la tabla (crea una versión nueva). DESCRIBE HISTORY solo enseña la lista de versiones.
+@ 2026-10-12
+
+? A logistics team uses classic job clusters for many short jobs, and each run waits several minutes for cloud machines to start. They cannot move to serverless yet. Which feature keeps idle, ready-to-use instances so clusters start faster?
+= Cluster pools
+- Photon
+- Cluster policies
+- Auto-termination
+! Un pool guarda máquinas preparadas: los clusters que lo usan las cogen sin esperar a la nube. Una policy solo limita la configuración y Photon acelera las consultas, no el arranque.
+@ s1
+
+? A new Auto Loader stream points at a folder that already holds two years of old scanner files. The team only wants files that arrive from now on. Which option should they set?
+= cloudFiles.includeExistingFiles set to false
+- cloudFiles.useNotifications set to true
+- cloudFiles.schemaEvolutionMode set to none
+- trigger(availableNow=True)
+! Por defecto Auto Loader también procesa los ficheros que ya estaban. Con includeExistingFiles = false solo lee los que lleguen después del primer arranque.
+@ s2
+
+? The first run of an Auto Loader stream must catch up on 500,000 backlog files, and each micro-batch is too large for the cluster. How can the size of each micro-batch be limited?
+= Set cloudFiles.maxFilesPerTrigger to a lower number
+- Set spark.sql.shuffle.partitions to 1
+- Use trigger(availableNow=True) without any other option
+- Set cloudFiles.includeExistingFiles to true
+! maxFilesPerTrigger limita cuántos ficheros entran en cada lote. availableNow procesa todo lo pendiente, pero el tamaño de cada lote lo marcan estas opciones.
+@ s2
+
+? A landing folder receives both .json files and .tmp files that a partner writes while uploading. Auto Loader must ignore the .tmp files. Which option filters them?
+= .option("pathGlobFilter", "*.json")
+- .option("cloudFiles.format", "json") on its own, which skips other extensions
+- .option("cloudFiles.schemaHints", "*.json")
+- .option("badRecordsPath", "*.tmp")
+! pathGlobFilter elige qué nombres de fichero se leen. cloudFiles.format dice cómo leerlos, no cuáles: intentaría leer los .tmp como JSON.
+@ s2
+
+? A warehouse team wants their Auto Loader stream to stop when a new column appears in the source files and NOT add it to the schema until someone reviews the change. Which schema evolution mode should they set?
+= failOnNewColumns
+- addNewColumns
+- rescue
+- none
+! failOnNewColumns para el stream y no cambia el esquema. addNewColumns (el defecto) también para, pero añade la columna; rescue y none siguen sin parar.
+@ 2026-10-25
+
+? A SQL query must return one row per stop of each route, from the array column stops, and keep the routes whose array is empty. Which clause does this?
+= LATERAL VIEW OUTER explode(r.stops) t AS stop
+- LATERAL VIEW explode(r.stops) t AS stop
+- LATERAL VIEW posexplode(r.stops) t AS pos, stop
+- CROSS JOIN explode(r.stops)
+! LATERAL VIEW es la forma SQL de explotar un array; con OUTER conserva las filas con array vacío o NULL, como explode_outer.
+@ 2026-11-06
+
+? A bronze column payload holds text like {"truck": "T-12", "stops": [{"city": "Lyon"}, {"city": "Turin"}]}. Which SQL expression returns the city of the first stop?
+= payload:stops[0].city
+- payload.stops[0].city
+- payload:stops.city[0]
+- get_json_object(payload, 'stops[1].city')
+! Con el operador : se entra en el JSON guardado como texto, y los arrays se indexan desde 0. Con punto solo se entra en un struct de verdad, no en un STRING.
+@ 2026-11-07
+
+? A logistics company wants to load incidents from its ServiceNow instance into Delta tables every hour, with incremental loads and no custom code to maintain. What should the data engineer use?
+= A Lakeflow Connect managed connector
+- Auto Loader pointed at the ServiceNow URL
+- Lakehouse Federation with a foreign catalog
+- A COPY INTO statement scheduled hourly
+! Lakeflow Connect trae conectores gestionados para aplicaciones SaaS como ServiceNow, con cargas incrementales. Auto Loader y COPY INTO leen ficheros, no APIs; Federation consulta bases de datos sin copiar.
+@ 2026-10-27
+
+? A Python function in a notebook returns wrong delivery times for some rows. The engineer wants to pause inside the function, step line by line and inspect variables, without leaving the notebook. What can they use?
+= The notebook's built-in Python debugger with breakpoints
+- The Spark UI of the cluster
+- The job's matrix view
+- DESCRIBE HISTORY on the output table
+! Los notebooks de Databricks tienen un depurador de Python: pones puntos de parada y avanzas línea a línea viendo las variables. La Spark UI muestra el reparto del trabajo, no tu código paso a paso.
+@ s2
+
+? A landing folder holds files of all carriers, named like dhl_2026-12-01.csv or ups_2026-12-01.csv. A COPY INTO statement must load only the DHL files. Which clause should be added?
+= PATTERN = 'dhl_*.csv'
+- FILES = 'dhl'
+- FORMAT_OPTIONS ('prefix' = 'dhl')
+- COPY_OPTIONS ('mergeSchema' = 'dhl')
+! PATTERN elige ficheros con un patrón de nombre (glob). FORMAT_OPTIONS describe el formato y COPY_OPTIONS el comportamiento de la carga.
+@ 2026-10-23
+
+? parcels has 100 rows. Each parcel has a warehouse_id, but the warehouses table lists warehouse W7 twice by mistake, and 10 parcels belong to W7. How many rows does parcels.join(warehouses, "warehouse_id", "left") return?
+= 110
+- 100
+- 90
+- 120
+! Cada paquete de W7 casa con las dos filas de W7 y sale dos veces: 90 + 10 × 2 = 110. Un left join puede devolver más filas que la tabla de la izquierda.
+@ 2026-11-13
+
+? This code fails: trips.join(fuel, (trips.truck_id == fuel.truck_id) and (trips.day == fuel.day)). What is the fix?
+= Use & between the two conditions, each in parentheses
+- Use the Python keyword or instead of and
+- Put the two conditions in a Python list
+- Use a cross join and filter afterwards
+! En PySpark las condiciones de columnas se unen con & (y), cada una entre paréntesis. and y or de Python dan error con columnas.
+@ 2026-11-16
+
+? depot_a has 1,000 rows and depot_b has 800 rows. 50 rows are identical in both tables. How many rows does SELECT * FROM depot_a UNION ALL SELECT * FROM depot_b return?
+= 1,800
+- 1,750
+- 1,700
+- 800
+! UNION ALL pega todas las filas sin quitar repetidos: 1.000 + 800. Con UNION (sin ALL) saldrían 1.750.
+@ 2026-11-18
+
+? A notebook runs df = df.withColumnRenamed("shiped_at", "delivered_at"), but the real column is called shipped_at. What is the result?
+= No error is raised and the DataFrame keeps the column shipped_at unchanged
+- Spark raises an AnalysisException because shiped_at does not exist
+- Spark renames the closest matching column, shipped_at
+- A new empty column delivered_at is added
+! withColumnRenamed no avisa si el nombre viejo no existe: no hace nada. Por eso conviene revisar df.columns después.
+@ 2026-11-19
+
+? A notebook shows "the 5 most delayed trucks" with df.limit(5).select("truck_id", "delay_min"), and the list changes every time it runs. Why?
+= limit without orderBy returns any 5 rows, not the 5 with the biggest delay
+- limit always returns a random sample by design, even after orderBy
+- The column delay_min must be cached first
+- select must be called before limit to keep the order
+! limit(n) sin orderBy devuelve n filas cualquiera. Hay que ordenar antes: orderBy(F.col("delay_min").desc()).limit(5).
+@ 2026-11-20
+
+? A truck visits several warehouses many times per week. The team needs one row per truck with the list of warehouses it visited, each warehouse only once. Which aggregation fits?
+= F.collect_set("warehouse_id")
+- F.collect_list("warehouse_id")
+- F.countDistinct("warehouse_id")
+- F.explode("warehouse_id")
+! collect_set junta las filas en una lista sin repetidos. collect_list mantiene los repetidos y countDistinct da un número, no la lista.
+@ 2026-11-23
+
+? Tracking events have duplicates per parcel_id, sometimes with exactly the same event_time. Silver must keep exactly one row per parcel, the latest one. Which window function guarantees a single row?
+= row_number() ordered by event_time descending, keeping 1
+- rank() ordered by event_time descending, keeping 1
+- dense_rank() ordered by event_time descending, keeping 1
+- max(event_time) over the parcel, keeping rows equal to it
+! rank y dense_rank dan el mismo número a los empates, así que podrían quedar dos filas con 1. row_number nunca repite número.
+@ 2026-11-24
+
+? An analyst wants the count, mean, min, max and also the median and quartiles of delivery_minutes in one call. Which DataFrame method gives all of them?
+= df.summary()
+- df.describe()
+- df.count()
+- df.agg(F.mean("delivery_minutes"))
+! describe() da count, mean, stddev, min y max; summary() añade los percentiles 25 %, 50 % (la mediana) y 75 %.
+@ 2026-11-25
+
+? A gold materialized view of daily deliveries must refresh by itself every hour, with no separate job. What should be added to its definition?
+= A SCHEDULE clause in CREATE MATERIALIZED VIEW
+- A TEMP keyword so it is recalculated in every session
+- A trigger(availableNow=True) on the view
+- A CHECK constraint on the date column
+! Una vista materializada se refresca a mano (REFRESH), con la cláusula SCHEDULE o desde un pipeline. TEMP haría una vista temporal, que no guarda datos.
+@ 2026-11-30
+
+? In a pipeline, the whole update must stop if any shipment arrives without a ship_date, so that no partial data reaches gold. Which expectation should be used?
+= CONSTRAINT has_date EXPECT (ship_date IS NOT NULL) ON VIOLATION FAIL UPDATE
+- CONSTRAINT has_date EXPECT (ship_date IS NOT NULL) ON VIOLATION DROP ROW
+- CONSTRAINT has_date EXPECT (ship_date IS NOT NULL)
+- CONSTRAINT has_date EXPECT (ship_date IS NULL) ON VIOLATION DROP ROW
+! FAIL UPDATE detiene la actualización entera. DROP ROW quitaría la fila y seguiría; sin ON VIOLATION solo se apunta en las métricas.
+@ 2026-12-02
+
+? A routing job already exists and refreshes all dimension tables. A new job must run that whole job as one of its steps without copying its tasks. Which task type should be used?
+= Run Job
+- Pipeline
+- For each
+- If/else condition
+! La tarea Run Job lanza otro job entero como un paso. Pipeline es para pipelines de Lakeflow SDP, no para jobs.
+@ 2026-12-03
+
+? Task count_late stores a value with dbutils.jobs.taskValues.set(key="late", value=n). A later SQL task needs this value as a parameter. Which reference should be used?
+= {{tasks.count_late.values.late}}
+- {{job.parameters.late}}
+- ${var.late}
+- {{tasks.late.values.count_late}}
+! Los task values se usan en parámetros con {{tasks.<tarea>.values.<clave>}}. ${var.x} es de los bundles y job.parameters son los parámetros del job.
+@ 2026-12-09
+
+? A job has a timeout of 60 minutes, and its task load_routes has a timeout of 90 minutes. A run gets stuck in load_routes. When is it stopped?
+= After 60 minutes, because the job timeout is reached first
+- After 90 minutes, because the task timeout overrides the job timeout
+- After 150 minutes, because both timeouts are added
+- Never, because a job timeout disables task timeouts
+! El timeout puede ponerse en la tarea y en el job; se corta lo que llegue antes, aquí el del job.
+@ 2026-12-10
+
+? An If/else task checks whether any parcels are late. The result is false, so the branch load_alerts (outcome "true") does not run. How does Lakeflow Jobs treat load_alerts?
+= It is excluded and skipped, which does not count as a failure
+- It is marked Failed and the job run fails
+- It is marked Upstream failed
+- It runs anyway because If/else only adds a warning
+! La rama no elegida de un If/else no se ejecuta y no es un fallo: aparece saltada.
+@ 2026-12-11
+
+? A file arrival trigger has min_time_between_triggers_seconds: 600. A run starts at 10:00 because files arrived. More files land at 10:03. When can the next run start?
+= Not before 10:10
+- At 10:03, immediately
+- At 10:13, ten minutes after the new files
+- Only the next day, because one run per day is allowed
+! min_time_between_triggers separa el arranque de una ejecución y el de la siguiente: con 600 s, la siguiente no arranca antes de las 10:10.
+@ 2026-12-14
+
+? A depot sends its file at irregular times, and some days it sends nothing at all. The current job runs every hour and most runs process zero rows but still pay for compute. Which change fits best?
+= Replace the hourly schedule with a file arrival trigger
+- Change the schedule to every 5 minutes
+- Use a continuous trigger
+- Add retries so empty runs are repeated
+! Con un trigger por datos el job no corre si no llega nada. Un horario corre igual aunque no haya datos, y el continuo gasta todavía más.
+@ 2026-12-15
+
+? Every row written by a job must store the ID of the run that loaded it, so the team can trace bad loads. Which dynamic value reference should be passed as a parameter?
+= {{job.run_id}}
+- {{job.start_time.iso_date}}
+- {{input}}
+- ${bundle.target}
+! {{job.run_id}} se rellena al arrancar con el identificador de esa ejecución. {{input}} es el elemento actual de un For each.
+@ 2026-12-16
+
+? Two engineers open the same Git folder. One of them switches it to the branch feature/routes. What does the other engineer see?
+= The files of feature/routes, because the active branch belongs to the folder
+- The files of main, because each user keeps their own branch
+- A read-only copy until the first engineer commits
+- An error until both engineers switch to the same branch
+! La rama activa es de la carpeta, no de la persona. Por eso cada ingeniero debe clonar su propia Git folder.
+@ 2026-12-17
+
+? A reviewer opens a pull request in GitHub that changes a Databricks notebook. How does the notebook appear in the repository?
+= As a readable source file such as .py or .sql, so line changes can be reviewed
+- As a binary DBC archive that GitHub cannot show
+- As a JSON export with the cell outputs included
+- As a link to the workspace, because notebooks are not stored in Git
+! Las Git folders guardan los notebooks como ficheros de código (.py, .sql), legibles y comparables línea a línea en el proveedor.
+@ 2026-12-17
+
+? A databricks.yml defines the targets dev, qa and prod, and dev has default: true. An engineer runs databricks bundle deploy without -t. Where is the bundle deployed?
+= To the dev target
+- To the prod target, because production is always the default
+- Nowhere: deploy always requires -t
+- To all three targets, one after another
+! default: true marca el target que se usa cuando no pasas -t. Sin -t no se despliega en todos.
+@ 2026-12-22
+
+? A bundle target prod has mode: production and git.branch: main. An engineer runs databricks bundle deploy -t prod from the branch feature/x. What happens?
+= The deployment is rejected because the current branch is not main
+- The job is deployed with the prefix [dev user]
+- The job is deployed and its schedules are paused
+- The deployment silently switches the local branch to main
+! En modo production el CLI comprueba git.branch y rechaza desplegar desde otra rama (salvo --force).
+@ 2026-12-23
+
+? A temporary test environment was deployed with a bundle to the target sandbox and is no longer needed. Which command removes the jobs and files that the bundle deployed there?
+= databricks bundle destroy -t sandbox
+- databricks bundle validate -t sandbox
+- databricks bundle deploy -t sandbox --empty
+- databricks workspace delete-bundle sandbox
+! destroy elimina lo que ese bundle desplegó en el target. validate no toca nada y deploy crea o actualiza.
+@ 2026-12-24
+
+? A data engineer wants to compare the duration of the last 30 runs of job 812 with a SQL query instead of opening each run in the UI. Which source should be queried?
+= The system table system.lakeflow.job_run_timeline
+- DESCRIBE HISTORY on the job's output table
+- The cluster's Event log
+- The Spark UI of the most recent run
+! Las system tables de Lakeflow guardan el historial de ejecuciones; así se compara con la baseline de muchas ejecuciones.
+@ 2026-12-25
+
+? In the Jobs UI, a task of the nightly routing job shows the status Timed out. What does this mean?
+= The task ran longer than its configured timeout and was cancelled
+- The task waited too long for an upstream task that failed
+- The task was skipped because an If/else chose the other branch
+- The task is still waiting for cluster resources
+! Timed out = superó su tiempo máximo y se canceló. Si falló una anterior sería Upstream failed; si espera recursos, Pending o Queued.
+@ 2026-12-28
+
+? A cluster does not start. Its Event log shows "Init script failure". Where should the engineer look next?
+= At the logs of the init script to see which command failed
+- At the Spark UI of the cluster
+- At the job's matrix view
+- At the Unity Catalog audit log
+! El init script se ejecuta al arrancar cada máquina; si falla, sus logs dicen qué línea dio error. La Spark UI no existe si el cluster no llegó a arrancar.
+@ 2027-01-04
+
+? During a large join, executors are lost with "Container killed ... exceeding memory limits". The engineer proposes a larger driver node and the same workers. Will this fix it?
+= No: the problem is in the executors, so it needs more partitions, a skew fix or workers with more memory
+- Yes: the driver holds the shuffle data of every executor
+- Yes: a larger driver gives each executor more memory
+- No: the fix is to call collect() before the join
+! Es un OOM de executor: una partición no cabe. Un driver más grande no ayuda a los executors; se arregla con más particiones, quitando el skew o con workers con más memoria.
+@ 2027-01-05
+
+? A data engineer runs CREATE TABLE logi.silver.routes (id INT, km DOUBLE) without a LOCATION clause. What kind of table is created and who decides where its files go?
+= A managed table, and Unity Catalog decides the storage location
+- An external table, stored in the cluster's local disk
+- An external table in the first external location of the metastore
+- A temporary table that disappears when the session ends
+! Sin LOCATION la tabla es managed: Unity Catalog elige dónde van los ficheros y los borra al hacer DROP. Es la opción por defecto.
+@ 2027-01-06
+
+? The service principal of a nightly job can SELECT from logi.silver.stock, but its MERGE INTO that table fails with a permission error. Which privilege is missing on the table?
+= MODIFY
+- USE SCHEMA
+- CREATE TABLE
+- MANAGE
+! MODIFY permite insertar, actualizar y borrar filas; MERGE lo necesita. Si pudiera leer, ya tiene USE CATALOG y USE SCHEMA.
+@ 2027-01-07
+
+? The owner of several logistics tables left the company and their user was removed. Who can change the ownership of those tables to the group data_team?
+= A metastore admin
+- Any user with SELECT on the tables
+- Any member of data_team, automatically
+- Nobody; the tables must be dropped and recreated
+! Un metastore admin puede cambiar la ownership de cualquier objeto con ALTER ... OWNER TO. Por eso conviene que los owners sean grupos.
+@ 2027-01-08
+
+? A column mask on drivers.phone shows the full number only to the group dispatch. The same dashboard is opened by a dispatcher and by an analyst. What do they see?
+= The dispatcher sees the full number and the analyst sees the masked value, because the function runs for the querying user
+- Both see the masked value, because dashboards run as the owner
+- Both see the full number, because masks apply only in notebooks
+- The analyst gets a permission error on the whole table
+! La función de la máscara se evalúa en cada consulta con el usuario que la lanza, desde notebooks, SQL warehouse o dashboards.
+@ 2027-01-11
+
+? A row filter is set on logi.silver.shipments so that the group south sees only its rows. A new member of south has no grants on the table and gets a permission error. Why?
+= A row filter does not grant access; the user still needs USE CATALOG, USE SCHEMA and SELECT
+- The row filter blocks new users for 24 hours
+- Row filters only work for users with MODIFY
+- The filter function must be owned by the user
+! El filtro de filas recorta lo que se ve, pero no da permisos. Siguen haciendo falta los GRANT de siempre.
+@ 2027-01-12
+
+? An ABAC policy must mask columns tagged pii in the whole catalog logi for every user except the group privacy. Which part of CREATE POLICY expresses "except privacy"?
+= TO `account users` EXCEPT `privacy`
+- WHEN NOT is_account_group_member('privacy')
+- MATCH COLUMNS has_tag('privacy') AS c
+- FOR TABLES EXCEPT privacy
+! En la política, TO dice a quién se aplica y EXCEPT a quién no. MATCH COLUMNS elige las columnas por etiqueta.
+@ 2027-01-13
+
+? A data steward must list every column named email across all schemas of the catalog logi with a SQL query. What should they query?
+= logi.information_schema.columns
+- DESCRIBE HISTORY logi
+- SHOW GRANTS ON CATALOG logi
+- system.lakeflow.job_run_timeline
+! Cada catálogo tiene un esquema information_schema con vistas de sus tablas y columnas. SHOW GRANTS enseña permisos y DESCRIBE HISTORY versiones de una tabla.
+@ s7

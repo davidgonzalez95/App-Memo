@@ -1,0 +1,19 @@
+# Tipos de compute
+> 1
+
+# Driver frente a workers
++ **Driver**: el jefe; reparte el trabajo y junta resultados.
++ **Workers** (executors): procesan trozos de los datos.
+
+# autoscale y autotermination
+> 2
++ **autoscale**: de 2 a 8 workers según la carga · **autotermination_minutes**: se apaga tras 30 min sin uso.
+
+# Modo de acceso: Standard o Dedicated
+> 4 5
+
+# ¿Qué es Photon?
+> 6
+
+# Job nocturno en un all-purpose encendido
+> a7:0

@@ -1,0 +1,32 @@
+# Las tres llaves para leer una tabla
+> 1
++ **USE CATALOG + USE SCHEMA + SELECT**. Sin las dos primeras el SELECT falla.
+
+# Herencia de privilegios
+> 3
++ Baja a todo lo de dentro, **también a lo que se cree después**.
+
+# GRANT y REVOKE
+> 5
++ GRANT … **TO**, REVOKE … **FROM**.
+
+# REVOKE de un SELECT heredado
++ Revocarlo en la tabla **no lo quita**: solo quita lo dado **en ese nivel**.
+
+# Privilegios frecuentes
+> 7
++ En Unity Catalog todo está **cerrado por defecto**. Mejor dar permisos a **grupos**.
+
+# ¿Puede pasar su SELECT a otro?
++ No: en Unity Catalog **no hay WITH GRANT OPTION**. Dan permisos el **owner**, quien tenga **MANAGE** y un **metastore admin**.
+
+# Leer y crear vistas
++ Leer: **SELECT en la vista** (+ USE CATALOG y USE SCHEMA); no hace falta SELECT en las tablas de debajo.
++ Crear vistas: **CREATE TABLE** en el esquema.
+
+# EXECUTE, READ VOLUME, BROWSE, CREATE CATALOG
++ **EXECUTE**: usar una función. **READ VOLUME / WRITE VOLUME**: ficheros de un volumen. **BROWSE**: ver metadatos sin leer datos. **CREATE CATALOG**: en el metastore.
+
+# A quién se da un GRANT
++ Grupos **de la cuenta** (no los locales del workspace), usuarios por su email y service principals por su **application ID**, entre comillas invertidas.
++ Varios privilegios con comas: GRANT SELECT, MODIFY ON TABLE t TO `g`. Fuera del grupo pierdes lo del grupo; lo dado a ti directamente sigue.

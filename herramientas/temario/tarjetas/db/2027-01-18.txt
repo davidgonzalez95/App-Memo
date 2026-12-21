@@ -1,0 +1,24 @@
+# ¿Cómo llegan los parámetros a cada tipo de tarea?
+> 2
+
+# Las cuatro variantes de la tarea SQL
+> 3
++ Todas necesitan un **SQL warehouse** (pro o serverless), no un cluster.
+
+# Tarea dbt: qué se rellena y dónde corre su SQL
+> 4
++ Varios comandos (dbt run, dbt test) van en **una sola tarea**, en la lista **commands**.
+
+# Tarea Python wheel: package_name y entry_point
+> 6
++ El .whl se adjunta como librería; **named_parameters** llegan como **--clave=valor**.
+
+# Tarea JAR
++ Código Java o Scala compilado: **main_class_name** + el .jar en **libraries**.
++ Los parámetros llegan como los **args** del main.
+
+# ¿Wheel o Python script?
+> 5 8
+
+# ¿dbutils.widgets.get en un script, wheel o JAR?
+> a9:0 7

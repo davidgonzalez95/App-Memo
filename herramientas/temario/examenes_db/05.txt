@@ -1,0 +1,359 @@
+? A job appends a DataFrame to the Delta table silver.payments. The DataFrame has an extra column fee that the table does not have, and the write fails. Which Delta Lake feature caused the failure?
+= Schema enforcement, which rejects writes whose schema does not match the table
+- Time travel, which blocks writes to old versions
+- Data skipping, which ignores unknown columns
+- Change data feed, which requires matching schemas
+! Delta comprueba el esquema al escribir y rechaza columnas que la tabla no tiene. Para añadirlas a propósito se usa mergeSchema (evolución del esquema).
+@ 2026-10-11
+
+? A team must check what the table finance.invoices contained yesterday at 18:00, before a late batch ran. Which query reads that state without modifying the table?
+= SELECT * FROM finance.invoices TIMESTAMP AS OF '2026-12-20 18:00:00'
+- RESTORE TABLE finance.invoices TO TIMESTAMP AS OF '2026-12-20 18:00:00'
+- SELECT * FROM finance.invoices WHERE _commit_time <= '2026-12-20 18:00:00'
+- DESCRIBE HISTORY finance.invoices AS OF '2026-12-20 18:00:00'
+! TIMESTAMP AS OF lee la tabla como estaba en ese momento, sin cambiarla. RESTORE sí la devolvería a ese estado.
+@ 2026-10-12
+
+? Before a risky migration, a team wants an independent copy of a Delta table, including its data files, that keeps working even if the source files are later vacuumed. Which command creates it?
+= CREATE TABLE backup.orders DEEP CLONE prod.orders
+- CREATE TABLE backup.orders SHALLOW CLONE prod.orders
+- CREATE VIEW backup.orders AS SELECT * FROM prod.orders
+- CREATE TABLE backup.orders LIKE prod.orders
+! DEEP CLONE copia también los ficheros de datos. SHALLOW CLONE solo copia los metadatos y sigue apuntando a los ficheros del origen, que VACUUM podría borrar.
+@ s1
+
+? An Auto Loader stream crashed in the middle of a micro-batch. After it is restarted with the same checkpoint location, what happens to the files?
+= It continues from the checkpoint, so each file is processed once and none is skipped
+- It reprocesses every file in the folder from the beginning
+- It skips the files of the failed micro-batch
+- It needs a new checkpoint location to start again
+! El checkpoint guarda qué ficheros se han procesado: al reiniciar sigue donde lo dejó, sin duplicar ni saltarse ficheros.
+@ 2026-10-24
+
+? A team asks which tool to use for each source: CSV files landing in cloud storage, and a Workday instance that exposes data through its API. Which pairing fits best?
+= Auto Loader for the files, and a Lakeflow Connect managed connector for Workday
+- Lakeflow Connect for the files, and Auto Loader for Workday
+- COPY INTO for both sources
+- Delta Sharing for the files, and Auto Loader for Workday
+! Auto Loader ingiere ficheros de almacenamiento en la nube; los conectores gestionados de Lakeflow Connect traen datos de aplicaciones SaaS y bases de datos.
+@ 2026-10-27
+
+? A CSV file has a header row, and the engineer reads it with spark.read.csv(path). The first data row contains the column names, and all columns are called _c0, _c1… Which option fixes this?
+= .option("header", "true")
+- .option("inferSchema", "true")
+- .option("multiLine", "true")
+- .option("mode", "DROPMALFORMED")
+! Sin header = true, Spark trata la primera línea como datos y pone nombres _c0, _c1… inferSchema solo cambia los tipos.
+@ 2026-10-21
+
+? A Python notebook must list the files that landed today in the volume /Volumes/main/raw/landing/2026-12-21/. Which call does this?
+= dbutils.fs.ls("/Volumes/main/raw/landing/2026-12-21/")
+- dbutils.notebook.run("/Volumes/main/raw/landing/2026-12-21/", 60)
+- spark.table("/Volumes/main/raw/landing/2026-12-21/")
+- dbutils.widgets.get("/Volumes/main/raw/landing/2026-12-21/")
+! dbutils.fs.ls lista ficheros de una ruta, también de un volumen. spark.table lee tablas por nombre, no carpetas.
+@ 2026-10-14
+
+? A SQL COPY INTO must load only the JSON files whose names start with orders_ from a folder that also contains other files. Which clause selects them?
+= PATTERN = 'orders_*.json'
+- FILEFORMAT = ORDERS
+- FORMAT_OPTIONS ('prefix' = 'orders_')
+- COPY_OPTIONS ('force' = 'orders_')
+! PATTERN filtra los ficheros por nombre con comodines. FILEFORMAT indica el formato (JSON, CSV, PARQUET…), no qué ficheros elegir.
+@ 2026-10-23
+
+? A folder receives a few thousand files per month, and another source writes millions of files per day. According to Databricks guidance, which statement is correct?
+= COPY INTO is fine for thousands of files, while Auto Loader is recommended for millions of files and continuous ingestion
+- COPY INTO is recommended for millions of files because it lists faster
+- Auto Loader can only read a few thousand files per stream
+- Both sources must use Lakeflow Connect
+! COPY INTO sirve bien para volúmenes moderados (miles de ficheros); para millones y carga continua, Auto Loader escala mejor.
+@ 2026-10-23
+
+? A streaming query reads a Delta table and writes to another Delta table. The query must run as a stream. Which call reads the source as a stream?
+= spark.readStream.table("bronze.events")
+- spark.read.table("bronze.events")
+- spark.table("bronze.events").stream()
+- spark.read.format("cloudFiles").table("bronze.events")
+! readStream lee en streaming; read lee en batch. cloudFiles es para ficheros, no para una tabla Delta.
+@ 2026-12-01
+
+? A table has an array column tags. Some rows have tags = NULL. After select("id", explode("tags")), those rows are missing. Which statement explains it?
+= explode returns no rows for a NULL or empty array, so those ids disappear
+- explode turns NULL into an array with one NULL element
+- explode fails on NULL arrays and skips the batch
+- explode keeps the rows but moves them to the end
+! explode pierde los arrays vacíos y NULL; explode_outer los conserva con NULL.
+@ 2026-11-06
+
+? A bronze column raw holds '{"total": 42.5}'. An analyst writes SELECT raw:total FROM bronze.crm. Which type does the expression return?
+= STRING, so it must be cast, for example with ::double, to use it as a number
+- DOUBLE, inferred from the value
+- DECIMAL(3,1), inferred from the value
+- VARIANT, because the column is JSON
+! El operador : sobre texto devuelve texto. Para tener un número hay que convertirlo con ::double o similar.
+@ 2026-11-07
+
+? In a medallion architecture, which layer should hold the cleaned data with correct types, ready to be joined, but not yet aggregated for business reports?
+= Silver
+- Bronze
+- Gold
+- Landing
+! Bronze = tal como llega; silver = limpio y tipado; gold = agregados para negocio.
+@ 2026-11-10
+
+? A column status_desc is built with F.when(F.col("status") == "A", "active") and no otherwise. What value does a row with status = "B" get?
+= NULL
+- "B"
+- "active"
+- The job fails because otherwise is required
+! when sin otherwise es un CASE WHEN sin ELSE: lo que no cumple queda NULL.
+@ 2026-11-11
+
+? An engineer replaces a silver table every day. They are deciding between DROP TABLE + CREATE TABLE and CREATE OR REPLACE TABLE ... AS SELECT. Which advantage does CREATE OR REPLACE have?
+= It keeps the Delta history, so earlier versions can still be queried with time travel
+- It is the only option that works with Unity Catalog
+- It runs without a SQL warehouse or cluster
+- It appends the new rows to the old ones
+! CREATE OR REPLACE guarda una versión nueva: el historial sigue. Borrar y crear empieza una tabla nueva y pierde el historial.
+@ 2026-11-12
+
+? orders has 1,000 rows. customers has duplicated rows for some customer_id values. orders.join(customers, "customer_id", "left") returns 1,140 rows. Why?
+= Orders whose customer_id appears twice in customers are repeated once per match
+- A left join always adds the unmatched customers
+- Spark adds rows with NULL keys from both sides
+- The left join is converted to a cross join
+! Si la clave está repetida a la derecha, cada pedido sale una vez por cada pareja: un left join puede devolver más filas que la izquierda.
+@ 2026-11-13
+
+? A SQL join must return only one copy of the key columns store and date. Which form does this?
+= SELECT * FROM sales JOIN targets USING (store, date)
+- SELECT * FROM sales s JOIN targets t ON s.store = t.store AND s.date = t.date
+- SELECT * FROM sales s CROSS JOIN targets t
+- SELECT * FROM sales s JOIN targets t ON s.store = t.store
+! USING deja una sola copia de las claves (como pasar el nombre en PySpark). Con ON salen las dos copias.
+@ 2026-11-16
+
+? A query joins a large table with a table that is 2 GB before filtering but only 3 MB after a selective filter. The plan before running shows a sort-merge join, but the final plan shows a broadcast join. Which feature changed it?
+= Adaptive Query Execution, which re-plans using runtime statistics
+- Photon, which always broadcasts tables
+- Liquid Clustering on the small table
+- The broadcast hint written in the query
+! AQE mira los datos reales durante la ejecución y puede pasar a broadcast si una tabla sale pequeña tras filtrar.
+@ 2026-11-17
+
+? An engineer runs sizes.crossJoin(colors) where sizes has 4 rows and colors has 6 rows. How many rows are returned?
+= 24
+- 10
+- 6
+- 4
+! Un cross join combina cada fila con todas las de la otra: n × m = 4 × 6.
+@ 2026-11-18
+
+? Two rows of the same customer have the same updated_at. The engineer uses rank() over a window ordered by updated_at DESC and filters rank = 1, but both rows remain. Which function guarantees exactly one row?
+= row_number()
+- dense_rank()
+- rank() with a second filter rank <= 1
+- percent_rank()
+! rank da el mismo número a los empates (1, 1, 3); row_number nunca repite, así que garantiza una sola fila.
+@ 2026-11-24
+
+? A DataFrame read from a few large files has only 6 partitions, and a heavy transformation uses only 6 of 64 cores. Which call spreads the work over more partitions?
+= df.repartition(64)
+- df.coalesce(64)
+- df.cache()
+- spark.conf.set("spark.sql.shuffle.partitions", "6")
+! repartition puede subir el número de particiones (con shuffle). coalesce solo puede bajarlo.
+@ 2026-11-26
+
+? Two notebooks attached to the same all-purpose cluster must share an intermediate result as a view during the day, without saving it to Unity Catalog. Which option allows this?
+= df.createOrReplaceGlobalTempView("daily") and query global_temp.daily
+- df.createOrReplaceTempView("daily") in both notebooks
+- CREATE VIEW main.tmp.daily in Unity Catalog
+- A Python global variable named daily
+! La vista temporal global se comparte entre notebooks del mismo cluster, en el esquema global_temp. La vista temporal normal solo vale para su sesión.
+@ 2026-11-30
+
+? A team runs its production jobs on an all-purpose cluster that stays on all day. Which change usually reduces cost for scheduled jobs?
+= Run the tasks on a job cluster or serverless compute
+- Increase the auto-termination time of the all-purpose cluster
+- Use a bigger all-purpose cluster to finish sooner
+- Run the jobs from a notebook by hand
+! Un job cluster se crea para el job y se borra al acabar, y es más barato que un all-purpose. Para producción: job cluster o serverless.
+@ 2026-12-03
+
+? A team packaged its transformation code as a Python .whl file with an entry point. Which task type runs it as a step of a Lakeflow Job without a notebook?
+= Python wheel task
+- SQL task
+- Pipeline task
+- dbt task
+! Un job tiene tareas de tipo Python script o Python wheel para ejecutar un .py o un paquete. La tarea SQL va en un SQL warehouse y sirve para consultas.
+@ 2026-12-03
+
+? Task count_new stores dbutils.jobs.taskValues.set(key="rows", value=n). A later SQL task in the same job needs that value as a parameter. How is it referenced?
+= {{tasks.count_new.values.rows}}
+- ${var.rows}
+- {{job.parameters.rows}}
+- dbutils.widgets.get("count_new.rows")
+! En los parámetros de otra tarea, un task value se referencia con {{tasks.<tarea>.values.<clave>}}.
+@ 2026-12-09
+
+? A job has a timeout of 2 hours, and each of its 4 tasks has a timeout of 1 hour. The tasks run one after the other and each takes 45 minutes. What happens?
+= The job is stopped when it reaches 2 hours, during the third task
+- Nothing: each task stays within its own 1-hour timeout
+- Only the fourth task is stopped
+- The job timeout is ignored when task timeouts exist
+! El timeout se puede poner en cada tarea y en el job entero; se corta lo que llegue primero. A los 120 minutos van dos tareas acabadas (90 min) y la tercera a medias.
+@ 2026-12-10
+
+? A For each task runs a notebook for 12 regions. The iteration for region 7 fails after its retries, and the others succeed. What is the status of the For each task?
+= Failed
+- Succeeded, because most iterations succeeded
+- Skipped
+- Upstream failed
+! Si falla una iteración, la tarea For each acaba en fallo. Cada iteración puede tener sus propios reintentos.
+@ 2026-12-11
+
+? A file arrival trigger has wait_after_last_change_seconds: 120 and min_time_between_triggers_seconds: 300. Files arrive at 10:00 and 10:01, and no more until later. When does the job start?
+= Around 10:03, once, processing both files
+- At 10:00 and again at 10:01
+- At 10:05, after the 5-minute minimum
+- At 10:06, after both waits are added
+! Espera 2 minutos sin cambios desde el último fichero (10:01 + 2 = 10:03) y arranca una vez con los dos.
+@ 2026-12-14
+
+? A fraud dashboard needs data refreshed within seconds all day, and the budget allows compute that never stops. Which trigger choice matches this requirement?
+= Continuous
+- Scheduled every hour
+- File arrival with a 10-minute wait
+- Table update on the gold table
+! Continuo solo cuando se pide latencia baja todo el tiempo y se acepta pagar cómputo siempre encendido.
+@ 2026-12-15
+
+? Ana switches the active branch of a Git folder to feature/new-joins. Luis opens the same Git folder later. Which branch does Luis see?
+= feature/new-joins, because the active branch belongs to the folder, not to the user
+- main, because each user has their own active branch in a folder
+- The last branch Luis used in any folder
+- None until Luis runs Pull
+! La rama activa es de la carpeta: cambiarla cambia los ficheros para todo el que abra esa Git folder. Por eso cada uno debe tener la suya.
+@ 2026-12-17
+
+? An engineer clicks Reset in a Git folder to discard local experiments. Which statement is true?
+= Uncommitted changes are discarded and cannot be recovered
+- Reset creates a backup branch with the discarded changes
+- Reset also deletes the remote branch
+- Reset only works after a pull request is approved
+! Reset descarta los cambios sin commit y no se puede deshacer.
+@ 2026-12-18
+
+? Each engineer deploys the same bundle to dev and needs a personal output path in the workspace. Which built-in substitution returns the user's name?
+= ${workspace.current_user.userName}
+- ${bundle.target}
+- ${var.userName}
+- {{job.user_name}}
+! ${workspace.current_user.userName} da el usuario que despliega; ${bundle.target} da el nombre del target (dev, prod…).
+@ 2026-12-21
+
+? The prod target has mode: production and git.branch: main. An engineer on the branch feature/x runs databricks bundle deploy -t prod. What happens?
+= The deployment is rejected because the current branch is not main
+- It deploys and renames the job with a [prod] prefix
+- It deploys with all schedules paused
+- It deploys only the resources that changed on feature/x
+! En modo production se comprueba la rama de git.branch y se rechaza el despliegue desde otra (salvo --force).
+@ 2026-12-23
+
+? A bundle was already deployed to dev. The engineer changes a task's notebook path and runs databricks bundle deploy -t dev again. What happens to the job?
+= The existing job is updated; no second job is created
+- A second job with the same name is created
+- The deploy fails because the job already exists
+- The old job is deleted and its run history is lost
+! deploy es repetible: si el recurso ya existe, lo actualiza.
+@ 2026-12-24
+
+? A job normally takes about 20 minutes. One run took 26 minutes during a cloud provider incident, and every other run in the last month took 19–21 minutes. How should the team treat it?
+= As an isolated outlier compared with the baseline of many runs, not as a new normal
+- As proof that the job must be rewritten
+- As the new baseline, because it is the most recent run
+- As a failure, because it exceeded 20 minutes
+! La baseline se calcula con varias ejecuciones: un día raro no es la norma. Lo que preocupa es una tendencia o una tarea que se alarga una y otra vez.
+@ 2026-12-25
+
+? In the Summary Metrics of a stage, task Duration shows min 3 s, median 4 s and max 18 min, and Shuffle Read Size shows median 6 MB and max 11 GB. What does this indicate?
+= Data skew: one partition holds far more data than the rest
+- Disk spill in all tasks
+- An out-of-memory error on the driver
+- Too many executors for the job
+! Un máximo muy por encima de la mediana en duración y datos leídos es la señal del skew. El spill general se vería en casi todas las tasks.
+@ 2026-12-29
+
+? An engineer sees an Exchange node in df.explain() before a groupBy aggregation. What does it represent?
+= A shuffle: rows are moved between executors so that rows with the same key end up together
+- A broadcast of the small table to all executors
+- A cache read from memory
+- A data skipping step that reads fewer files
+! Exchange es el shuffle en el plan: aparece en groupBy, join, distinct u orderBy.
+@ 2026-12-30
+
+? A cluster fails to start, and the Event log shows "quota exceeded" for the requested instance type. What should the engineer do?
+= Choose another instance type or zone, or request a higher quota from the cloud provider
+- Install the libraries with %pip instead of the Libraries tab
+- Increase spark.sql.shuffle.partitions
+- Remove the init scripts and restart
+! Ese mensaje significa que la nube no tiene ese tipo de máquina o se acabó la cuota: cambiar de tipo o zona, o pedir más cuota.
+@ 2027-01-04
+
+? An engineer needs Unity Catalog to create external tables under abfss://raw@acmelake.dfs.core.windows.net/sales. What do an external location and a storage credential provide?
+= The credential holds the cloud identity to access storage, and the external location registers the path that uses it
+- The credential is a user's password and the external location is a volume
+- Both are needed only for managed tables
+- The external location stores the data and the credential stores the schema
+! La storage credential es con qué accede Unity Catalog al almacenamiento; la external location es la ruta registrada con esa credencial, y así UC controla quién crea tablas ahí.
+@ 2027-01-06
+
+? A data owner wants to check who currently has privileges on the table main.gold.revenue. Which command lists them?
+= SHOW GRANTS ON TABLE main.gold.revenue
+- DESCRIBE HISTORY main.gold.revenue
+- DESCRIBE TABLE main.gold.revenue
+- SHOW TABLES IN main.gold
+! SHOW GRANTS lista principal, privilegio y objeto. DESCRIBE HISTORY enseña versiones de la tabla, no permisos.
+@ 2027-01-07
+
+? Marta created the table main.ops.tickets. Nobody ran any GRANT on it. Which statement about Marta is correct?
+= She has all privileges on the table and can grant them to others, because she is the owner
+- She cannot read it until an admin grants her SELECT
+- She can read it but cannot grant privileges to others
+- She loses access when the schema owner changes
+! Quien crea un objeto es su owner: tiene todos los privilegios y puede darlos, sin necesitar un GRANT.
+@ 2027-01-08
+
+? A column mask on employees.salary is no longer needed. Which statement removes it?
+= ALTER TABLE employees ALTER COLUMN salary DROP MASK
+- DROP FUNCTION mask_salary
+- ALTER TABLE employees DROP ROW FILTER
+- REVOKE MASK ON employees.salary
+! Una máscara se quita de la columna con ALTER COLUMN … DROP MASK. DROP ROW FILTER es para los filtros de filas.
+@ 2027-01-11
+
+? A row filter function main.sec.by_country(country STRING) RETURNS BOOLEAN must be applied to main.sales.orders using its country column. Which statement attaches it?
+= ALTER TABLE main.sales.orders SET ROW FILTER main.sec.by_country ON (country)
+- ALTER TABLE main.sales.orders ALTER COLUMN country SET MASK main.sec.by_country
+- CREATE ROW FILTER main.sec.by_country ON main.sales.orders
+- GRANT FILTER main.sec.by_country ON TABLE main.sales.orders
+! Un filtro de filas se engancha a la tabla con SET ROW FILTER … ON (columna). SET MASK es para máscaras de columna.
+@ 2027-01-12
+
+? Before writing ABAC policies, the governance team wants tags whose allowed values are controlled and that only certain people can assign. What should they use?
+= Governed tags
+- Table comments
+- Delta table properties
+- Notebook tags in the workspace
+! Las governed tags son etiquetas oficiales: tienen valores permitidos y se controla quién puede asignarlas. Las políticas ABAC se basan en ellas.
+@ 2027-01-13
+
+? A company wants to share a set of Unity Catalog tables with an external partner through Delta Sharing, controlling access from Unity Catalog. Which objects are created for this?
+= A share that contains the tables and a recipient that is granted access to the share
+- A volume and a storage credential for the partner
+- A service principal for the partner with SELECT on the catalog
+- A Git folder with exported copies of the tables
+! En Delta Sharing con Unity Catalog se crea un share (lo que se comparte) y un recipient (con quién), y se le da acceso al share.
+@ 2027-01-27

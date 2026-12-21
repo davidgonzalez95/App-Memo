@@ -1,0 +1,12 @@
+# mode() al escribir
+> 4
+
+# append en un job diario
++ Si relee todo bronze cada día → **duplica** filas.
+
+# overwrite y CREATE OR REPLACE
++ Guardan una **nueva versión** Delta: historial y time travel intactos.
++ Borrar y crear la tabla **lo pierde**.
+
+# table already exists el segundo día
++ Falta **.mode("overwrite")** (o append, según pida el enunciado).

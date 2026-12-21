@@ -1,0 +1,434 @@
+? The Delta table main.crm.customers is at version 8. A data engineer runs:
+? RESTORE TABLE main.crm.customers TO VERSION AS OF 5
+? What does DESCRIBE HISTORY show afterwards?
+= A new version 9 with the operation RESTORE; versions 6 to 8 are still listed
+- The table is back at version 5 and versions 6 to 8 are deleted from the history
+- Nothing new, because RESTORE does not create a version
+- A new version 6 that replaces the old versions 6 to 8
+! RESTORE no borra historia: crea una versión nueva (la 9) con el contenido de la 5. Las versiones 6 a 8 siguen en el historial.
+@ 2026-10-12
+
+? Before cleaning a large Delta table, a data engineer wants to see which data files VACUUM would remove, without deleting anything. Which command does this?
+= VACUUM main.sales.orders DRY RUN
+- VACUUM main.sales.orders RETAIN 0 HOURS
+- DESCRIBE DETAIL main.sales.orders
+- OPTIMIZE main.sales.orders DRY RUN
+! DRY RUN lista los ficheros que se borrarían y no toca nada. RETAIN 0 HOURS borraría de verdad, incluso ficheros que necesita el time travel.
+@ 2026-10-12
+
+? Several analysts share one classic all-purpose cluster to query Unity Catalog tables, some of them with row filters. Which access mode should the cluster use?
+= Standard access mode (formerly shared)
+- No isolation shared access mode
+- Dedicated access mode assigned to the team lead's user
+- Any mode, because Unity Catalog ignores the cluster settings
+! Standard (antes shared) deja que varios usuarios usen el mismo cluster con Unity Catalog, aislados entre sí. No isolation shared no funciona con Unity Catalog, y dedicated es para un solo usuario o grupo.
+@ 2026-10-15
+
+? The table orders has these rows: (1, ["A","B"]), (2, []), (3, NULL), (4, ["C"]). How many rows does this return?
+? orders.select("id", explode("items").alias("it")).count()
+= 3
+- 4
+- 5
+- 6
+! explode saca una fila por elemento y pierde los arrays vacíos y NULL: A, B y C. Con explode_outer saldrían 5.
+@ 2026-11-06
+
+? The column raw holds '{"items": [{"sku": "A1"}, {"sku": "B7"}], "total": 9.5}'. What does this query return?
+? SELECT raw:items[1].sku FROM bronze.orders
+= 'B7'
+- 'A1'
+- NULL, because arrays start at 1
+- An error, because raw is not a VARIANT
+! Con el operador : los arrays empiezan en 0: items[1] es el segundo elemento, B7. Funciona sobre texto (STRING) sin esquema.
+@ 2026-11-07
+
+? The column raw contains '{"city": "Lyon"}'. A data engineer runs:
+? df.withColumn("j", from_json("raw", "ciudad STRING")).select("j.ciudad")
+? What is the result?
+= NULL in every row, without an error
+- 'Lyon' in every row, because the schema has one field
+- An AnalysisException about the field ciudad
+- A new column city with the value 'Lyon'
+! from_json busca los campos por nombre: la clave del JSON es city y el esquema pide ciudad, así que sale NULL. No da error.
+@ 2026-11-07
+
+? An Auto Loader stream appends files to bronze.events. Someone deleted its checkpoint folder and restarted the stream with the same code. What happens?
+= Auto Loader processes all files in the folder again, so bronze gets duplicate rows
+- The stream continues from the last file it had processed
+- The stream refuses to start until the old checkpoint is restored
+- Only files that arrive after the restart are processed
+! El checkpoint es la memoria de qué ficheros ya se leyeron. Sin él, Auto Loader empieza de cero y vuelve a cargarlo todo.
+@ 2026-10-20
+
+? A scheduled job runs this code every hour, but each run never ends and the next runs are skipped:
+? (spark.readStream.format("cloudFiles")
+?   .option("cloudFiles.format", "json")
+?   .option("cloudFiles.schemaLocation", ckpt)
+?   .load(src)
+?   .writeStream.option("checkpointLocation", ckpt)
+?   .toTable("main.bronze.events"))
+? What should be added?
+= .trigger(availableNow=True) before toTable
+- .outputMode("complete") before toTable
+- .option("cloudFiles.maxFilesPerTrigger", 1)
+- .option("mergeSchema", "true") before toTable
+! Sin trigger, el stream sigue encendido esperando ficheros. availableNow procesa lo pendiente y se para, como un batch.
+@ 2026-10-20
+
+? A COPY INTO statement loads CSV files with a header line into a table created without columns. After the load, the columns are named _c0, _c1, _c2 and the header appears as a data row. What is missing?
+= FORMAT_OPTIONS ('header' = 'true')
+- COPY_OPTIONS ('mergeSchema' = 'false')
+- COPY_OPTIONS ('force' = 'true')
+- FILEFORMAT = TEXT
+! Sin header = true, la primera línea se lee como datos y las columnas reciben nombres genéricos _c0, _c1…
+@ 2026-10-22
+
+? A CSV file has 100 data lines, and 3 of them are malformed. It is read with a defined schema and this option:
+? spark.read.schema(s).option("mode", "DROPMALFORMED").csv(path)
+? How many rows does the DataFrame have?
+= 97
+- 100
+- 3
+- 0, because the read fails
+! DROPMALFORMED descarta las líneas mal formadas y sigue. FAILFAST haría fallar la lectura; PERMISSIVE las dejaría con NULL.
+@ 2026-11-05
+
+? A stream reads a Kafka topic with spark.readStream.format("kafka"). In the bronze table, the column value shows bytes instead of the JSON text. Which expression fixes it?
+= col("value").cast("string")
+- from_json(col("value"))
+- col("value").alias("json")
+- explode(col("value"))
+! Kafka entrega key y value como binario. Primero se pasa a texto con cast("string") y después se puede leer el JSON.
+@ s2
+
+? The bronze table must store, for each row loaded by Auto Loader, the path of the file it came from. Which code does this on Unity Catalog?
+= .select("*", "_metadata.file_path")
+- .withColumn("file", input_file_name())
+- .option("cloudFiles.includeFileName", "true")
+- .select("*", "_rescued_data.path")
+! La columna oculta _metadata da datos de cada fichero, como file_path. input_file_name() es la forma antigua y no se recomienda con Unity Catalog.
+@ 2026-10-23
+
+? Dates arrive as '03/11/2026', meaning 3 November. The silver table shows 2026-03-11 for them. Which expression was most likely used?
+= to_date(order_date, 'MM/dd/yyyy')
+- to_date(order_date, 'dd/MM/yyyy')
+- try_cast(order_date AS DATE)
+- to_date(trim(order_date), 'dd/MM/yyyy')
+! El patrón tenía el mes y el día cambiados. Para día/mes/año hay que usar 'dd/MM/yyyy'.
+@ 2026-11-10
+
+? df has 5 rows:
+? (1, 12.5, 'ES', 'a@x.com')
+? (2, NULL, NULL, 'b@x.com')
+? (3, -4.0, 'FR', NULL)
+? (NULL, 8.0, 'ES', 'c@x.com')
+? (5, 3.0, NULL, NULL)
+? How many rows does df.dropna().count() return?
+= 1
+- 4
+- 3
+- 5
+! dropna() sin nada quita la fila si cualquier columna es NULL: solo queda la primera. Para mirar solo las claves, dropna(subset=["id"]).
+@ 2026-11-11
+
+? What value does band take for a row with total = 120?
+? F.when(F.col("total") > 50, "mid")
+?  .when(F.col("total") > 100, "high")
+?  .otherwise("low")
+= 'mid'
+- 'high'
+- 'low'
+- NULL
+! when se evalúa en orden y gana la primera condición que se cumple: 120 > 50 ya es verdad. La condición más estricta tiene que ir primero.
+@ 2026-11-11
+
+? A notebook joins a 2 TB table with a 3 MB table, but explain() shows SortMergeJoin instead of BroadcastHashJoin. Earlier in the notebook there is this line:
+? spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
+? What is happening?
+= -1 turns off automatic broadcast joins, so Spark shuffles both tables
+- -1 means no size limit, so Spark broadcasts the 2 TB table
+- The 3 MB table is too large for the default threshold of 1 MB
+- Broadcast joins are not possible when one table is in Delta format
+! Con el umbral a -1 Spark nunca hace broadcast por su cuenta; solo con broadcast() o un hint. Por defecto vale 10 MB.
+@ 2026-11-27
+
+? a has the columns (id INT, age INT) and b has (age INT, id INT). What happens with a.union(b)?
+= It succeeds, and the rows from b have id and age swapped
+- It fails because the column names are in a different order
+- It matches the columns by name, so the result is correct
+- It removes the rows of b that have the same id as a
+! union empareja por posición y, si los tipos encajan, no avisa: mezcla valores en silencio. unionByName empareja por nombre.
+@ 2026-11-18
+
+? df has 8 partitions. What does this return?
+? df.coalesce(64).rdd.getNumPartitions()
+= 8
+- 64
+- 72
+- 200
+! coalesce solo puede bajar el número de particiones. Para subir a 64 hace falta repartition(64), que hace un shuffle completo.
+@ 2026-11-26
+
+? This code should keep the newest row per customer, but it returns a single row for the whole table:
+? w = Window.orderBy(F.col("updated_at").desc())
+? df.withColumn("rn", F.row_number().over(w)).filter("rn = 1")
+? What is wrong?
+= The window has no partitionBy("customer_id"), so it numbers all rows together
+- row_number must be replaced by rank to keep one row per customer
+- The filter must be written as rn == 1 in Python syntax
+- orderBy must be ascending for row_number to work
+! Sin partitionBy, la ventana es toda la tabla: solo una fila recibe el 1. Con partitionBy("customer_id") se numera dentro de cada cliente.
+@ 2026-11-24
+
+? A pipeline table defines:
+? CONSTRAINT id_ok EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW,
+? CONSTRAINT amt_ok EXPECT (amount >= 0)
+? A batch has 1,000 rows: 10 have a NULL id and 5 other rows have a negative amount. What is the result?
+= 990 rows are written, and amt_ok records 5 failed rows in the metrics
+- 985 rows are written, because both expectations drop rows
+- 1,000 rows are written, because expectations only warn
+- No rows are written, because the update fails
+! DROP ROW quita las 10 filas sin id. Sin ON VIOLATION, amt_ok solo avisa: las 5 filas entran y el fallo queda en las métricas.
+@ 2026-12-02
+
+? This streaming table runs every hour:
+? CREATE OR REFRESH STREAMING TABLE bronze.orders AS
+? SELECT * FROM STREAM read_files('/Volumes/main/raw/orders/', format => 'json');
+? The first run found 3 files. Before the second run, 2 more files arrive. What does the second run read?
+= Only the 2 new files
+- All 5 files, replacing the table content
+- All 5 files, appending duplicates of the first 3
+- Nothing, because a streaming table only runs once
+! Una streaming table procesa solo lo nuevo, cada fichero una vez: en la segunda ejecución lee los 2 que llegaron después.
+@ 2026-12-01
+
+? The table main.silver.sales already exists. A notebook runs:
+? df.write.mode("ignore").saveAsTable("main.silver.sales")
+? What happens?
+= Nothing is written and no error is raised
+- The rows are appended to the existing table
+- The table content is replaced with df
+- The write fails because the table already exists
+! ignore no hace nada si la tabla existe, y no avisa. Por defecto (errorifexists) daría error.
+@ 2026-11-12
+
+? A For each task has inputs '["ES","FR","DE","IT"]' and concurrency: 2. Each iteration takes about 10 minutes. About how long does the For each task take?
+= About 20 minutes
+- About 10 minutes
+- About 40 minutes
+- About 80 minutes
+! Con concurrency 2 corren dos a la vez: ES y FR (10 min) y luego DE e IT (10 min). Total, unos 20 minutos.
+@ 2026-12-11
+
+? A job has these tasks:
+? - task_key: ingest
+? - task_key: clean
+?   depends_on: [{task_key: ingest}]
+? - task_key: enrich
+?   depends_on: [{task_key: ingest}]
+? - task_key: report
+?   depends_on: [{task_key: clean}, {task_key: enrich}]
+? How do they run?
+= ingest first, then clean and enrich in parallel, then report
+- ingest, clean, enrich and report one after another in that order
+- All four start together, because there are no cycles
+- clean and enrich first, then ingest, then report
+! Las tareas que no dependen entre sí corren en paralelo: clean y enrich solo esperan a ingest, y report espera a las dos.
+@ 2026-12-09
+
+? A job has the tasks load_sales and build_report. Last night build_report started at the same time as load_sales and used yesterday's data. What is the most likely cause?
+= build_report has no depends_on on load_sales
+- load_sales has max_retries set too high
+- The job uses a job cluster instead of serverless
+- build_report has Run if set to All succeeded
+! Sin depends_on, las tareas arrancan a la vez en paralelo. El DAG se define con las dependencias.
+@ 2026-12-09
+
+? A task has max_retries: 3. Its first three attempts fail because of a network error and the fourth attempt works. What is the final status of the task?
+= Succeeded
+- Failed, because three attempts failed
+- Upstream failed
+- Timed out
+! max_retries: 3 permite hasta 4 intentos (el original y 3 más). Si uno sale bien, la tarea acaba en Succeeded.
+@ 2026-12-10
+
+? A job step must recompute all tables of a Lakeflow Spark Declarative Pipeline from scratch, not only the new data. Which task definition does this?
+= pipeline_task: {pipeline_id: 9f2c-1234, full_refresh: true}
+- notebook_task that runs REFRESH TABLE on each table
+- pipeline_task: {pipeline_id: 9f2c-1234, max_retries: 0}
+- sql_task that runs OPTIMIZE on the pipeline tables
+! La tarea de tipo Pipeline ejecuta el pipeline entero; con full_refresh: true lo recalcula todo desde cero.
+@ 2026-12-03
+
+? A job has this schedule:
+? quartz_cron_expression: "0 30 7 ? * MON-FRI"
+? timezone_id: Europe/Madrid
+? When does it run?
+= At 07:30 Madrid time, Monday to Friday
+- Every 30 minutes from 07:00, Monday to Friday
+- At 00:30 on the 7th day of every month
+- At 07:30 UTC every day of the week
+! Quartz empieza por los segundos: 0 segundos, 30 minutos, 7 horas; MON-FRI son los días laborables, en la zona de Madrid.
+@ 2026-12-14
+
+? A job has timeout_seconds: 3600 and three tasks in a chain, each taking about 25 minutes. The tasks have no timeout of their own. What happens?
+= The run is stopped as Timed out about 10 minutes into the third task
+- All three tasks finish, because only task timeouts are enforced
+- The third task is skipped and the job ends as Succeeded
+- Each task gets its own 60 minutes, so the run takes 75 minutes
+! El timeout del job cuenta toda la ejecución: a los 60 minutos se corta, cuando la tercera tarea lleva unos 10.
+@ 2026-12-10
+
+? databricks.yml contains:
+? resources:
+?   jobs:
+?     load:
+?       tasks:
+?         - task_key: main
+?           notebook_task:
+?             notebook_path: ./src/load.py
+?             base_parameters:
+?               schema: sales_${bundle.target}
+? Which value does schema take with databricks bundle deploy -t prod?
+= sales_prod
+- sales_${bundle.target}
+- sales_dev
+- sales_main
+! ${bundle.target} se sustituye por el nombre del target con el que se despliega: aquí prod.
+@ 2026-12-21
+
+? A data engineer runs databricks bundle deploy -t dev twice in a row without changing anything. What is in the dev workspace?
+= One job, updated by the second deploy
+- Two copies of the job with the same name
+- No job, because the second deploy removes the first one
+- One job, and the second deploy fails with "already exists"
+! deploy es repetible: si el recurso ya existe, lo actualiza en vez de crear otro.
+@ 2026-12-24
+
+? At the top level, the job load has timeout_seconds: 7200 and a job cluster with num_workers: 2. The prod target only overrides num_workers: 8 for that cluster. What does the job look like after deploy -t prod?
+= timeout_seconds 7200 and 8 workers
+- timeout_seconds 0 and 8 workers
+- timeout_seconds 7200 and 2 workers
+- The deploy fails because the target does not repeat the timeout
+! Se fusionan las dos partes: lo que define el target gana (8 workers) y lo demás se hereda de arriba (timeout).
+@ 2026-12-22
+
+? On a new laptop, an engineer clones the repository and runs databricks bundle run -t dev daily_load. It fails because the job does not exist in the workspace. What should they do first?
+= Run databricks bundle deploy -t dev
+- Run databricks bundle init
+- Run databricks bundle validate --force
+- Rename the job in the UI to daily_load
+! run lanza un recurso ya desplegado. Si el bundle nunca se desplegó en ese target, primero hay que hacer deploy.
+@ 2026-12-24
+
+? Ana edited two notebooks in her Git folder on the branch feature/clean. Her teammate opens the repository in GitHub and does not see the changes. What is the most likely reason?
+= Ana has not done Commit & Push, so the changes exist only in her Git folder
+- GitHub hides changes until a pull request is approved
+- Notebooks are stored as binary files that GitHub cannot show
+- The teammate must run Pull in GitHub to see them
+! Los cambios sin commit y push solo están en la Git folder de Ana. Commit & Push los guarda y los sube al repositorio remoto.
+@ 2026-12-17
+
+? In the Spark UI, one stage has 200 tasks. Only task 57 shows Spill (Disk) of 9 GB; the other tasks show none and finish in seconds. What is the most likely cause?
+= Data skew: one key puts far more rows in task 57's partition
+- The whole cluster lacks memory, so more RAM per worker is needed
+- spark.sql.shuffle.partitions is too high for this data
+- The task's code has a bug that only shows in that executor
+! Si el spill está en una sola task, es skew, no falta de memoria general. Se arregla repartiendo esa clave (AQE, salting…).
+@ 2026-12-30
+
+? Which job setting sends a warning when a run takes longer than 25 minutes, without stopping it?
+= health: rules: [{metric: RUN_DURATION_SECONDS, op: GREATER_THAN, value: 1500}]
+- timeout_seconds: 1500 with retry_on_timeout: true
+- max_retries: 1 with min_retry_interval_millis: 1500000
+- schedule with pause_status: PAUSED after 1500 seconds
+! Es el umbral de duración: si el run pasa de 1500 s (25 min) salta el aviso y el run sigue. Un timeout lo cancelaría.
+@ 2026-12-25
+
+? A job run ended like this: A Succeeded, B Succeeded, C Failed, D Upstream failed. B and C depend on A, and D depends on C. After fixing C, the engineer uses Repair run. Which tasks run again?
+= C and D
+- A, B, C and D
+- Only C
+- B, C and D
+! Repair run repite las tareas fallidas y las que dependen de ellas; A y B acabaron bien y se reutilizan.
+@ 2026-12-28
+
+? A cluster does not start, and its Event log shows a policy violation. What should the engineer do?
+= Change the cluster configuration so it fits the assigned cluster policy
+- Choose another cloud region with more quota
+- Install the missing libraries with %pip install
+- Increase the number of retries of the job task
+! La configuración no cumple la cluster policy (por ejemplo, un tipo de máquina o tamaño no permitido): hay que ajustarse a ella.
+@ 2027-01-04
+
+? Engineers in the group etl must create new tables in main.silver. They already have USE CATALOG on main. Which statement gives them what they still need?
+= GRANT USE SCHEMA, CREATE TABLE ON SCHEMA main.silver TO `etl`
+- GRANT MODIFY ON SCHEMA main.silver TO `etl`
+- GRANT SELECT, MODIFY ON SCHEMA main.silver TO `etl`
+- GRANT CREATE TABLE ON CATALOG main TO `etl`
+! Para crear tablas hace falta CREATE TABLE en el esquema y también poder entrar en él (USE SCHEMA). MODIFY es para cambiar filas.
+@ 2027-01-07
+
+? An admin runs this statement and gets a syntax error:
+? REVOKE SELECT ON TABLE main.hr.salaries TO `interns`
+? What is wrong?
+= REVOKE uses FROM, not TO
+- REVOKE needs ON SCHEMA instead of ON TABLE
+- The group name must not use backticks
+- SELECT cannot be revoked once it is granted
+! GRANT … TO y REVOKE … FROM: la preposición cambia. Es una trampa típica.
+@ 2027-01-07
+
+? Two tables are dropped:
+? CREATE TABLE main.s.a (id INT);
+? CREATE TABLE main.s.b (id INT) LOCATION 's3://acme/b';
+? DROP TABLE main.s.a; DROP TABLE main.s.b;
+? What happens to the data files?
+= The files of a are deleted after 7 days; the files of b stay in s3://acme/b
+- The files of both tables stay in cloud storage
+- The files of both tables are deleted after 7 days
+- The files of b are deleted; the files of a stay
+! a es managed (sin LOCATION): DROP borra sus ficheros, con 7 días para UNDROP. b es external: DROP solo borra los metadatos.
+@ 2027-01-06
+
+? A data engineer runs this in Unity Catalog and gets an error:
+? CREATE TABLE main.raw.events (id INT, payload STRING) USING CSV
+? What is the reason?
+= A managed table cannot use CSV; it needs Delta (or Iceberg), or a LOCATION to make it external
+- CSV tables need the column types to be all STRING
+- The schema raw must be renamed to bronze before creating tables
+- USING CSV is only allowed for temporary views
+! Las tablas managed son Delta (o Iceberg). Para una tabla sobre ficheros CSV hace falta una tabla external con LOCATION.
+@ 2027-01-06
+
+? The column email has this mask:
+? RETURN CASE WHEN is_account_group_member('hr') THEN email
+?   ELSE concat('***@', split(email, '@')[1]) END
+? Marcos, who is not in hr, queries a row with lucia.p@gmail.com. What does he see?
+= ***@gmail.com
+- lucia.p@gmail.com
+- NULL
+- ***@***
+! La función se evalúa con el usuario que consulta. Marcos no está en hr, así que ve la parte de después de la @ con asteriscos delante.
+@ 2027-01-11
+
+? This ABAC policy exists:
+? CREATE POLICY hide_pii ON CATALOG crm
+? COLUMN MASK crm.sec.mask_email
+? TO `account users` EXCEPT `hr`
+? FOR TABLES MATCH COLUMNS has_tag_value('pii', 'email') AS c ON COLUMN c;
+? Who sees the real email in a tagged column?
+= Only members of hr
+- Every account user, including hr
+- Nobody, because hr is not listed after TO
+- Only the owner of the catalog crm
+! TO dice a quién se aplica la máscara; EXCEPT saca a hr. Por tanto, solo hr ve el valor real.
+@ 2027-01-13
+
+? A column mask uses is_member('hr'), and some members of the account group hr still see masked values. Which function should the mask use instead?
+= is_account_group_member('hr')
+- current_user() = 'hr'
+- has_tag_value('group', 'hr')
+- is_member('account.hr')
+! is_member mira los grupos locales del workspace. Para los grupos de la cuenta, que son los de Unity Catalog, se usa is_account_group_member.
+@ 2027-01-11

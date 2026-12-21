@@ -708,7 +708,15 @@ public class Imagenes {
                     op = op.trim();
                     if (op.isEmpty()) continue;
                     String url = null;
-                    if (op.startsWith("c:")) {
+                    if (op.startsWith("f:")) {
+                        // Foto revisada a mano: fichero concreto de Commons; se vuelve a comprobar la licencia.
+                        String f = op.substring(2).trim();
+                        if (ficheroSinDerechos(f)) url = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+                                + URLEncoder.encode(f.replace(' ', '_'), "UTF-8").replace("+", "_") + "?width=500";
+                    } else if (op.startsWith("u:")) {
+                        // Foto revisada a mano de Openverse (licencia CC0 o dominio público comprobada al elegirla).
+                        url = op.substring(2).trim();
+                    } else if (op.startsWith("c:")) {
                         String bq = op.substring(2).trim();
                         // «c:Physician», «c:Television set»: es el nombre de un artículo; primero su foto verificada.
                         if (Character.isUpperCase(bq.charAt(0)) && bq.split("\\s+").length <= 3) url = deArticulo(bq);
@@ -863,6 +871,31 @@ public class Imagenes {
         t.setPriority(Thread.MIN_PRIORITY);
         t.setDaemon(true);
         t.start();
+    }
+
+    /** Quita las fotos automáticas (memo_<nid>_w) de estas notas, para que se pongan las revisadas a mano. */
+    public static int quitaAutomaticasDe(android.content.Context a, java.util.Set<Long> nids) {
+        Col col = Col.get(a);
+        int n = 0;
+        for (long nid : nids) {
+            boolean cambio = false;
+            synchronized (col) {
+                String[] f = col.campos(nid);
+                if (f == null) continue;
+                for (int i = 0; i < f.length; i++) {
+                    String x = f[i].replaceAll("<img[^>]*src=[\"']?(?:lumo|memo)_" + nid + "_w\\.(?:jpg|png)[\"']?[^>]*>", "");
+                    if (!x.equals(f[i])) { f[i] = x; cambio = true; }
+                }
+                if (cambio) { col.guardaCampos(nid, f); n++; }
+            }
+            if (cambio) {
+                col.aj.quita("sinImg_" + nid);
+                new File(Col.carpetaMedia(a), "memo_" + nid + "_w.jpg").delete();
+                new File(Col.carpetaMedia(a), "memo_" + nid + "_w.png").delete();
+            }
+            intentadas.remove(nid);
+        }
+        return n;
     }
 
     /** Quita la imagen que puso la app (si el usuario no la quiere). */
