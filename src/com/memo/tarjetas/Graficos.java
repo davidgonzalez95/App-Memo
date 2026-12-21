@@ -282,6 +282,8 @@ public class Graficos {
         public interface OyenteDia { void toca(int clave); }
         public OyenteDia oyente;
         int sel = -1;
+        /** Temario: el valor es lo hecho del día en % (verde según cuánto) y -1 un día del temario sin empezar (gris). */
+        public boolean temario;
 
         float izq() { return UI.dp(getContext(), 12); }
         float paso() { return (getWidth() - izq()) / 53f; }
@@ -341,7 +343,9 @@ public class Graficos {
                     Integer v = porDia == null ? null : porDia.get(clave);
                     float x = x0 + sem * paso, y = i * paso;
                     r.set(x, y, x + lado, y + lado);
-                    if (v == null || v == 0) p.setColor(vacio);
+                    if (temario && v != null && v < 0) p.setColor(UI.oscuro ? 0xFF4A4A4E : 0xFFD9DCE0);
+                    else if (temario && v != null && v > 0) p.setColor(verdeCal(v / 100f));
+                    else if (v == null || v == 0) p.setColor(vacio);
                     else {
                         int pos = java.util.Collections.binarySearch(vals, v);
                         while (pos > 0 && vals.get(pos - 1) == (int) v) pos--;

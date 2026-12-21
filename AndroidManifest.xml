@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.memo.tarjetas" android:versionCode="135" android:versionName="4.14">
+    package="com.memo.tarjetas" android:versionCode="137" android:versionName="4.16">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -42,6 +42,7 @@
         </activity>
         <provider android:name=".Fotos" android:authorities="com.memo.tarjetas.fotos" android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".GramaticaActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".TemarioActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ExamenActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
         <!-- Lector de texto ML Kit: lo que Gradle fusionaría desde los manifiestos de sus .aar (libs/mlkit). -->
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
