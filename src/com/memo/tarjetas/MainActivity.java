@@ -912,10 +912,8 @@ public class MainActivity extends Activity {
             final int k = sec;
             java.util.List<Temario.Dia> ds = Temario.diasTema(this, sec);
             int he = 0;
-            java.util.LinkedHashSet<String> subs = new java.util.LinkedHashSet<>();
             for (Temario.Dia d : ds) {
                 if (Temario.hecho(col.aj, d, leidos.contains(d.clave))) he++;
-                if (d.g.matches("^\\d.*")) subs.add(Temario.apartado(d.g).isEmpty() ? d.g : Temario.apartado(d.g));
             }
             int color = Temario.colorSeccion(sec);
             LinearLayout pieza = UI.columna(this);
@@ -932,12 +930,6 @@ public class MainActivity extends Activity {
             ti.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
             t.addView(ti);
             UI.margen(ti, this, 0, 2, 0, 0);
-            StringBuilder sb = new StringBuilder();
-            for (String x : subs) sb.append(sb.length() > 0 ? " · " : "").append(x);
-            // Todos los apartados por su nombre corto, sin cortar.
-            TextView re = UI.texto(this, sb.length() > 0 ? sb.toString() : "Solo preguntas de examen", 12.5f, UI.GRIS);
-            t.addView(re);
-            UI.margen(re, this, 0, 2, 0, 0);
             f.addView(t, UI.lpPeso(1f));
             boolean todo = !ds.isEmpty() && he == ds.size();
             TextView et = UI.chipColor(this, he + "/" + ds.size(), todo ? android.graphics.Color.WHITE : color, todo ? color : Temario.suave(color));
@@ -1018,7 +1010,17 @@ public class MainActivity extends Activity {
         fe.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
         fe.setSingleLine(true);
         f.addView(fe, new LinearLayout.LayoutParams(UI.dp(this, 50), ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView t = UI.texto(this, d.t, 14.5f, UI.TINTA);
+        // Bajo la cabecera del apartado sobra repetir su nombre: «COPY INTO (I): carga incremental en SQL» → «Carga incremental en SQL».
+        String tt = d.t;
+        int dos = tt.indexOf(": ");
+        if (d.g.matches("^\\d.*") && dos > 0 && dos < tt.length() - 2) {
+            tt = tt.substring(dos + 2);
+            // Mayúscula solo si empieza por una palabra normal, no por código (explode, multiLine, databricks.yml…).
+            String w = tt.split("[ ,]")[0];
+            boolean codigo = w.matches(".*[._(].*|[a-z]+[A-Z].*") || java.util.Arrays.asList("explode", "select", "count", "distinct").contains(w);
+            if (!codigo) tt = tt.substring(0, 1).toUpperCase(new Locale("es", "ES")) + tt.substring(1);
+        }
+        TextView t = UI.texto(this, tt, 14.5f, UI.TINTA);
         f.addView(t, UI.lpPeso(1));
         UI.margen(t, this, 8, 0, 8, 0);
         if (leido) f.addView(UI.texto(this, "✓", 14, UI.VERDE));
@@ -1093,9 +1095,6 @@ public class MainActivity extends Activity {
         if (mez) {
             int fr = 0, nd = 0;
             for (Temario.Dia d : dias) { if (Temario.futuro(d)) continue; int n = Temario.frases(this, d).size(); fr += n; if (n > 0) nd++; }
-            TextView t = UI.texto(this, fr + " frases de " + nd + (nd == 1 ? " día" : " días") + ", mezcladas. Salen primero las que fallaste.", 14, UI.TINTA);
-            c.addView(t);
-            UI.margen(t, this, 0, 12, 0, 0);
             TextView b = UI.boton(this, "Empezar " + Math.min(max, fr) + " frases al azar", true);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 if (h != null) h.cierra();
@@ -2733,7 +2732,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.27", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.28", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
