@@ -1303,7 +1303,7 @@ public class MainActivity extends Activity {
                 for (final Examen.Tipo t : Examen.tipos)
                     h.opcion(t.nombre, t == tipo ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("exExamen", t.id); pinta(); } });
                 int n = Temario.examenes(MainActivity.this).length();
-                if (n > 0) h.opcion("Databricks", db ? "✓" : n + " simulacros", new Runnable() { @Override public void run() { col.aj.pon("exExamen", "databricks"); pinta(); } });
+                if (n > 0) h.opcion("Databricks", db ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("exExamen", "databricks"); pinta(); } });
                 h.muestra();
             }
         });
@@ -2993,7 +2993,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.21", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.22", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
