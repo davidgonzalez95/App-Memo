@@ -1241,7 +1241,10 @@ public class Temario {
 
     /** Nombres cortos de los apartados del temario de Databricks («3.2 Joins»). */
     public static final String[][] APARTADOS = {
-            {"2.10", "Arrays y JSON"}, {"3.1", "Bronze a silver"}, {"3.2", "Joins"}, {"3.3", "Cross join y union"},
+            {"1.1", "Arquitectura"}, {"1.2", "Delta Lake"}, {"1.3", "Unity Catalog"}, {"1.4", "Cómputo"},
+            {"1.5", "Elegir el cómputo"}, {"2.1", "Patrones de ingesta"}, {"2.2", "Ficheros y conectores"}, {"2.3", "COPY INTO"},
+            {"2.4", "Auto Loader y esquema"}, {"2.5", "Schema evolution"}, {"2.6", "Listing o notificaciones"}, {"2.7", "Lakeflow Connect"},
+            {"2.8", "JDBC, ODBC y REST"}, {"2.9", "Elegir la ingesta"}, {"2.10", "Arrays y JSON"}, {"3.1", "Bronze a silver"}, {"3.2", "Joins"}, {"3.3", "Cross join y union"},
             {"3.4", "Columnas y filas"}, {"3.5", "Funciones de arrays y listas"}, {"3.6", "Deduplicar"}, {"3.7", "Agregaciones"},
             {"3.8", "Tuning"}, {"3.9", "Capa gold"}, {"3.10", "Calidad de datos"}, {"4.1", "Lakeflow Jobs y el DAG"},
             {"4.2", "Control de flujo"}, {"4.3", "Triggers"}, {"4.4", "Triggers y parámetros"}, {"5.1", "Git Folders"},

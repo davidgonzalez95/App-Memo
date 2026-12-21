@@ -915,13 +915,13 @@ public class MainActivity extends Activity {
             java.util.LinkedHashSet<String> subs = new java.util.LinkedHashSet<>();
             for (Temario.Dia d : ds) {
                 if (Temario.hecho(col.aj, d, leidos.contains(d.clave))) he++;
-                if (d.g.matches("^\\d.*")) subs.add(d.g + " " + Temario.apartado(d.g));
+                if (d.g.matches("^\\d.*")) subs.add(Temario.apartado(d.g).isEmpty() ? d.g : Temario.apartado(d.g));
             }
             int color = Temario.colorSeccion(sec);
             LinearLayout pieza = UI.columna(this);
             LinearLayout f = UI.fila(this);
             f.setGravity(Gravity.CENTER_VERTICAL);
-            f.setPadding(0, UI.dp(this, 13), 0, UI.dp(this, 13));
+            f.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 10));
             LinearLayout t = UI.columna(this);
             TextView r = UI.texto(this, ("Tema " + (sec + 1) + " · " + (ds.isEmpty() ? "no está en tu temario"
                     : ds.size() + " días · " + Temario.corta(ds.get(0)) + " – " + Temario.corta(ds.get(ds.size() - 1)))).toUpperCase(new Locale("es", "ES")), 11, color);
@@ -934,10 +934,10 @@ public class MainActivity extends Activity {
             UI.margen(ti, this, 0, 2, 0, 0);
             StringBuilder sb = new StringBuilder();
             for (String x : subs) sb.append(sb.length() > 0 ? " · " : "").append(x);
+            // Todos los apartados por su nombre corto, sin cortar.
             TextView re = UI.texto(this, sb.length() > 0 ? sb.toString() : "Solo preguntas de examen", 12.5f, UI.GRIS);
-            re.setMaxLines(2);
-            re.setEllipsize(android.text.TextUtils.TruncateAt.END);
             t.addView(re);
+            UI.margen(re, this, 0, 2, 0, 0);
             f.addView(t, UI.lpPeso(1f));
             boolean todo = !ds.isEmpty() && he == ds.size();
             TextView et = UI.chipColor(this, he + "/" + ds.size(), todo ? android.graphics.Color.WHITE : color, todo ? color : Temario.suave(color));
@@ -972,7 +972,7 @@ public class MainActivity extends Activity {
         java.util.List<Temario.Dia> otros = new java.util.ArrayList<>();
         for (Temario.Dia d : ds) {
             if (!d.g.matches("^\\d.*")) { otros.add(d); continue; }
-            String g = d.g + " " + Temario.apartado(d.g);
+            String g = d.g + (Temario.apartado(d.g).isEmpty() ? "" : " · " + Temario.apartado(d.g));
             if (!grupos.containsKey(g)) grupos.put(g, new java.util.ArrayList<Temario.Dia>());
             grupos.get(g).add(d);
         }
@@ -987,7 +987,7 @@ public class MainActivity extends Activity {
             g.setLetterSpacing(0.08f);
             g.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             h.anade(g);
-            UI.margen(g, this, 0, 20, 0, 2);
+            UI.margen(g, this, 0, 14, 0, 0);
             boolean primero = true;
             for (final Temario.Dia d : e.getValue()) {
                 if (!primero) h.anade(UI.linea(this));
@@ -997,7 +997,6 @@ public class MainActivity extends Activity {
         }
         if (!qs.isEmpty()) {
             TextView b = UI.boton(this, "Preguntas de examen del tema " + (sec + 1) + " (" + qs.size() + ")", true);
-            b.setBackground(UI.redondo(color, 13, this));
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 h.cierra();
                 startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", sec).putExtra("max", col.aj.entero("temarioEjMax", 20)));
@@ -1013,31 +1012,18 @@ public class MainActivity extends Activity {
     View filaDiaTema(final Temario.Dia d, int color, boolean leido, final Hoja h) {
         LinearLayout f = UI.fila(this);
         f.setGravity(Gravity.CENTER_VERTICAL);
-        f.setPadding(0, UI.dp(this, 11), 0, UI.dp(this, 11));
-        String[] p = d.f.split("-");
-        String[] meses = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
-        LinearLayout fe = UI.columna(this);
-        fe.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView dn = UI.texto(this, String.valueOf(Integer.parseInt(p[2])), 17, color);
-        dn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        dn.setIncludeFontPadding(false);
-        fe.addView(dn);
-        TextView mn = UI.texto(this, meses[Integer.parseInt(p[1]) - 1].toUpperCase(new Locale("es", "ES")), 10.5f, UI.GRIS);
-        mn.setLetterSpacing(0.08f);
-        fe.addView(mn);
-        UI.margen(mn, this, 0, 2, 0, 0);
-        f.addView(fe, new LinearLayout.LayoutParams(UI.dp(this, 40), ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout tx = UI.columna(this);
-        TextView t = UI.texto(this, d.t, 15, UI.TINTA);
-        tx.addView(t);
-        if (leido) {
-            TextView l = UI.texto(this, "Leído", 12.5f, UI.VERDE);
-            tx.addView(l);
-            UI.margen(l, this, 0, 2, 0, 0);
-        }
-        f.addView(tx, UI.lpPeso(1));
-        UI.margen(tx, this, 12, 0, 8, 0);
+        f.setPadding(0, UI.dp(this, 7), 0, UI.dp(this, 7));
+        // Fecha en una línea («20 oct») con ancho fijo, así todos los títulos empiezan en la misma columna.
+        TextView fe = UI.texto(this, Temario.corta(d), 13, color);
+        fe.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        fe.setSingleLine(true);
+        f.addView(fe, new LinearLayout.LayoutParams(UI.dp(this, 50), ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView t = UI.texto(this, d.t, 14.5f, UI.TINTA);
+        f.addView(t, UI.lpPeso(1));
+        UI.margen(t, this, 8, 0, 8, 0);
+        if (leido) f.addView(UI.texto(this, "✓", 14, UI.VERDE));
         f.addView(UI.texto(this, "›", 18, UI.GRIS));
+        UI.margen(f.getChildAt(f.getChildCount() - 1), this, 6, 0, 0, 0);
         UI.pulsable(f);
         f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { h.cierra(); abreDia(d); } });
         return f;
@@ -1082,7 +1068,6 @@ public class MainActivity extends Activity {
             if (mez) {
                 int n = Temario.preguntasTema(this, -1).size();
                 TextView b = UI.boton(this, "Empezar " + Math.min(max, n) + " preguntas al azar", true);
-                b.setBackground(UI.redondo(UI.AZUL, 13, this));
                 b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                     if (h != null) h.cierra();
                     startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", -1).putExtra("max", max));
@@ -1235,31 +1220,32 @@ public class MainActivity extends Activity {
                     h.setTypeface(h.getTypeface(), Typeface.BOLD);
                     h.setLetterSpacing(0.08f);
                     c.addView(h);
-                    UI.margen(h, this, 0, 22, 0, 2);
+                    UI.margen(h, this, 0, 16, 0, 0);
                 }
                 cabecera = true;
                 int nota = Lecciones.nota(col.aj, t.id);
                 LinearLayout f = UI.fila(this);
-                f.setPadding(0, UI.dp(this, 13), 0, UI.dp(this, 13));
+                f.setGravity(Gravity.CENTER_VERTICAL);
+                f.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
                 LinearLayout iz = UI.columna(this);
-                TextView n = UI.texto(this, t.titulo, 16, UI.TINTA);
+                TextView n = UI.texto(this, t.titulo, 15.5f, UI.TINTA);
                 n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
                 iz.addView(n);
-                TextView sub = UI.texto(this, t.nivel + " · " + (t.para.isEmpty() ? t.resumen : t.para), 13, UI.GRIS);
-                sub.setMaxLines(1);
-                sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                iz.addView(sub);
-                UI.margen(sub, this, 0, 2, 0, 0);
+                // Segunda línea: nivel · qué es · en qué días del temario (en su color), todo junto.
+                android.text.SpannableStringBuilder sbt = new android.text.SpannableStringBuilder(t.nivel + " · " + (t.para.isEmpty() ? t.resumen : t.para));
                 java.util.List<Temario.Dia> us = usos.get(t.id);
                 if (us != null) {
-                    StringBuilder sb = new StringBuilder("En tu temario: ");
-                    for (int i = 0; i < us.size(); i++) sb.append(i > 0 ? ", " : "").append(Temario.corta(us.get(i)));
-                    TextView en = UI.texto(this, sb.toString(), 13, Temario.color(us.get(0)));
-                    en.setMaxLines(2);
-                    en.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                    iz.addView(en);
-                    UI.margen(en, this, 0, 2, 0, 0);
+                    int a0 = sbt.length();
+                    sbt.append(" · ");
+                    for (int i = 0; i < us.size(); i++) sbt.append(i > 0 ? ", " : "").append(Temario.corta(us.get(i)));
+                    sbt.setSpan(new android.text.style.ForegroundColorSpan(Temario.color(us.get(0))), a0 + 3, sbt.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 }
+                TextView sub = UI.texto(this, "", 13, UI.GRIS);
+                sub.setText(sbt);
+                sub.setMaxLines(2);
+                sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                iz.addView(sub);
+                UI.margen(sub, this, 0, 1, 0, 0);
                 f.addView(iz, UI.lpPeso(1));
                 LinearLayout de = UI.columna(this);
                 de.setGravity(Gravity.END);
@@ -2737,7 +2723,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.24", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.25", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

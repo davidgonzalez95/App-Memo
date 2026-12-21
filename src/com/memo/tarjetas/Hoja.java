@@ -303,7 +303,7 @@ public class Hoja {
                     break;
                 case android.view.MotionEvent.ACTION_MOVE:
                     float dy = e.getRawY() - y0, dx = Math.abs(e.getRawX() - x0);
-                    if (getScrollY() == 0 && dy > slop && dy > dx) {
+                    if (!canScrollVertically(-1) && dy > slop && dy > dx * 0.7f) {
                         bajando = true;
                         y0 = e.getRawY();
                         vt = android.view.VelocityTracker.obtain();
@@ -331,6 +331,18 @@ public class Hoja {
                 }
                 return true;
             }
+            // Si el scroll ya tenía el dedo (o llegó arriba del todo mientras subías), seguir bajando baja la hoja.
+            if (e.getActionMasked() == android.view.MotionEvent.ACTION_MOVE) {
+                if (e.getRawY() > yUlt && !canScrollVertically(-1)) {
+                    bajando = true;
+                    y0 = e.getRawY();
+                    vt = android.view.VelocityTracker.obtain();
+                    crudo(vt, e);
+                    yUlt = e.getRawY();
+                    return true;
+                }
+                yUlt = e.getRawY();
+            } else if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) yUlt = e.getRawY();
             boolean r = super.onTouchEvent(e);
             int ac = e.getActionMasked();
             if (ac == android.view.MotionEvent.ACTION_UP || ac == android.view.MotionEvent.ACTION_CANCEL) {

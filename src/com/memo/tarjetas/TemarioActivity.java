@@ -116,7 +116,7 @@ public class TemarioActivity extends Activity {
 
     TextView boton(String t, boolean principal, int color) {
         TextView b = UI.boton(this, t, principal);
-        if (principal) b.setBackground(UI.redondo(color, 13, this));
+        // Los botones principales siempre en el verde de la app (antes iban del color del tema y salían azules o grises).
         return b;
     }
 
@@ -987,7 +987,7 @@ public class TemarioActivity extends Activity {
             if (n > 0) {
                 int mejor = col.aj.entero("gramNota_" + Temario.idEj(d, -1), -1);
                 TextView ej = UI.boton(a, "Ejercicios · " + n + " frases" + (mejor >= 0 ? " · mejor " + mejor + " %" : ""), true);
-                ej.setBackground(UI.redondo(color, 13, a));
+
                 ej.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                     hoja.cierra();
                     a.startActivity(new Intent(a, TemarioActivity.class).putExtra("modo", "escribe").putExtra("dia", d.id).putExtra("max", 100));
@@ -1025,7 +1025,7 @@ public class TemarioActivity extends Activity {
             }
         }
         final TextView marcaL = UI.boton(a, leido ? "Leído ✓ · quitar marca" : "Marcar como leído", !leido);
-        if (!leido) marcaL.setBackground(UI.redondo(color, 13, a));
+
         caja.addView(marcaL);
         UI.margen(marcaL, a, 0, 22, 0, 0);
         marcaL.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
