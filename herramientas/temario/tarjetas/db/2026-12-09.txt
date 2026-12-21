@@ -13,3 +13,19 @@
 + dbutils.jobs.taskValues.**set**(key=..., value=...) y **get**(taskKey=..., key=..., default=...).
 + En parámetros: **{{tasks.contar.values.n_filas}}**.
 + Solo datos pequeños (contadores, fechas, rutas), no tablas.
+
+# Tiempo de un DAG con ramas en paralelo
++ Cuenta el camino **más lento**, no la suma: A 10 → (B 20 ‖ C 30) → D 5 = **45 min**.
++ Sin depends_on, todas arrancan **a la vez**; el orden en el YAML no cuenta.
+
+# taskValues.get: default frente a debugValue
++ **default**: dentro del job, si la tarea no dejó esa clave.
++ **debugValue**: al ejecutar el notebook a mano, fuera de un job (sin él, da error).
+
+# Repair run frente a Run now
+> 10
++ Run now empieza **todo desde cero**, también lo que ya había salido bien.
+
+# Run if frente a If/else
++ **Run if** mira cómo acabaron las anteriores (bien o mal).
++ **If/else** compara valores (task values, parámetros) y elige rama.

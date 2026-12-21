@@ -13,3 +13,18 @@
 
 # Los ficheros siguen en S3 tras DROP TABLE
 > a4:0
+
+# ¿Managed o external? Cómo saberlo
++ **DESCRIBE TABLE EXTENDED**: la fila **Type** dice MANAGED o EXTERNAL, y **Location**, la ruta.
+
+# Recuperar una tabla managed borrada
++ **SHOW TABLES DROPPED IN esquema** lista las que aún se pueden recuperar (7 días).
++ **UNDROP TABLE nombre** o, si hay varias borradas con ese nombre, **UNDROP TABLE WITH ID '…'**. Si ya existe otra tabla con ese nombre, renómbrala antes.
+
+# Tus datos en tu bucket sin usar external
++ **MANAGED LOCATION** en el catálogo o el esquema: las tablas siguen siendo managed. Gana la más cercana: **esquema > catálogo > metastore**.
++ CSV, JSON o Parquet que ya existen sí piden external: managed es **Delta (o Iceberg)**.
+
+# Privilegios de una external location
++ **CREATE EXTERNAL TABLE**: crear tablas ahí. **READ FILES** / **WRITE FILES**: leer o escribir ficheros por ruta. Una sola location cubre **todas sus subcarpetas**.
++ Quien solo consulta la tabla necesita los permisos **de la tabla**, no los de la location.

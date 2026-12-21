@@ -77,6 +77,8 @@ def main(tipo, ruta, salida, nombre):
         else:
             dias.append({'f': '%04d-%02d-%02d' % (a, mes, d), 'g': g, 't': t, 's': sub, 'b': bl, 'sol': sol})
     fechas_seguidas(dias)
+    import extra
+    dias = extra.junta(tipo, dias)
     json.dump({'id': tipo, 'nombre': nombre, 'dias': dias}, open(salida, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(salida, len(dias))
 

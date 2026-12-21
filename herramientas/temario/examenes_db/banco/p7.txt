@@ -1,0 +1,610 @@
+? A data engineer inherits a table main.sales.returns and is not sure whether dropping it would delete its files. Which command answers this?
+= DESCRIBE TABLE EXTENDED main.sales.returns, looking at the Type and Location rows
+- SHOW GRANTS ON TABLE main.sales.returns
+- DESCRIBE HISTORY main.sales.returns, looking at the first version
+- SHOW TABLES IN main.sales
+! DESCRIBE TABLE EXTENDED enseña si es MANAGED o EXTERNAL y su ruta. SHOW GRANTS solo enseña permisos y DESCRIBE HISTORY los cambios, no el tipo.
+@ 2027-01-06
+
+? A partner sends daily CSV files to s3://acme-partner/feeds/. The team wants to query them as a Unity Catalog table without converting them. Which statement is correct?
+= It must be an external table with a LOCATION, because managed tables are Delta (or Iceberg)
+- It can be a managed table, because managed tables accept CSV, JSON and Parquet
+- It must first be copied to DBFS, because Unity Catalog cannot register CSV files
+- It can be a managed table if the schema has a MANAGED LOCATION in that bucket
+! Las tablas managed son Delta (o Iceberg). Para que una tabla apunte a ficheros CSV que ya existen hace falta una tabla external con LOCATION.
+@ 2027-01-06
+
+? The catalog finance has MANAGED LOCATION 's3://fin-catalog/' and its schema finance.raw has MANAGED LOCATION 's3://fin-raw/'. A managed table is created in finance.raw. Where are its files stored?
+= Under s3://fin-raw/, because the schema's managed location is the closest one
+- Under s3://fin-catalog/, because the catalog location always wins
+- In the metastore's root storage, because tables ignore catalog and schema locations
+- In both buckets, as a copy for safety
+! Unity Catalog usa la managed location más cercana: esquema, si no catálogo, si no metastore. Aquí la del esquema.
+@ 2027-01-06
+
+? Before creating any table, an engineer wants to list and read the JSON files under the external location raw_loc to check their structure. Which privilege on raw_loc is needed?
+= READ FILES
+- CREATE EXTERNAL TABLE
+- SELECT
+- USE SCHEMA
+! READ FILES deja leer y listar los ficheros por ruta dentro de esa external location. CREATE EXTERNAL TABLE sirve para crear tablas allí; SELECT y USE SCHEMA son de tablas y esquemas.
+@ 2027-01-06
+
+? A platform engineer must create an external location that uses the existing storage credential cred_raw. Which privileges does the engineer need?
+= CREATE EXTERNAL LOCATION on both the metastore and the storage credential cred_raw
+- CREATE EXTERNAL TABLE on the metastore only
+- USE CATALOG on every catalog that will use the location
+- READ FILES on the storage credential cred_raw
+! Para crear una external location hace falta CREATE EXTERNAL LOCATION en el metastore y en la storage credential que va a usar.
+@ 2027-01-06
+
+? Several managed tables were dropped in main.sales during the last days. Which command lists the dropped tables that can still be recovered?
+= SHOW TABLES DROPPED IN main.sales
+- DESCRIBE HISTORY main.sales
+- SHOW GRANTS ON SCHEMA main.sales
+- LIST 's3://metastore-root/main/sales'
+! SHOW TABLES DROPPED lista las tablas borradas que aún se pueden recuperar con UNDROP (7 días). DESCRIBE HISTORY es de una tabla, no de un esquema.
+@ 2027-01-06
+
+? The managed table main.ops.tickets was dropped, recreated and dropped again, so two dropped versions share the same name. How can the engineer recover one specific version?
+= Find its table ID with SHOW TABLES DROPPED and run UNDROP TABLE WITH ID '<id>'
+- Run UNDROP TABLE main.ops.tickets VERSION AS OF 1
+- Run RESTORE TABLE main.ops.tickets TO TIMESTAMP AS OF the drop time
+- It is not possible: only the last one can ever be recovered
+! Si hay varias tablas borradas con el mismo nombre, se elige por su ID: SHOW TABLES DROPPED lo enseña y UNDROP TABLE WITH ID la recupera.
+@ 2027-01-06
+
+? A managed table main.crm.leads was dropped yesterday. Since then, someone created a new table with the same name. What must happen before UNDROP TABLE main.crm.leads can work?
+= The new table must be renamed or dropped, because the name is already in use
+- Nothing; UNDROP merges both tables automatically
+- The schema must be converted to external storage
+- The engineer must wait 7 days until the new table expires
+! UNDROP no puede recuperar una tabla si ya hay otra con ese nombre. Hay que renombrar (ALTER TABLE … RENAME TO) o borrar la nueva primero.
+@ 2027-01-06
+
+? An engineer runs DELETE FROM main.bronze.events_ext WHERE year < 2020 on an external Delta table. What happens?
+= The rows are removed from the table, as in any Delta table; only DROP TABLE behaves differently for external tables
+- Nothing changes, because external tables are read-only for Unity Catalog
+- Only the metadata of those rows is removed; the rows still appear in queries
+- The statement fails, because DML is only allowed on managed tables
+! Ser external solo cambia qué hace DROP TABLE con los ficheros. Un DELETE en una tabla external Delta borra esas filas de la tabla igual que en una managed.
+@ 2027-01-06
+
+? Company policy says all finance data must live in the bucket s3://acme-finance, which the finance team controls. Does this force the team to use external tables?
+= No; a MANAGED LOCATION on the catalog or schema keeps the tables managed but stores them in that bucket
+- Yes; any table whose files are in a company bucket is external
+- Yes; managed tables can only live in the Databricks account's own storage
+- No; but every CREATE TABLE must include LOCATION 's3://acme-finance'
+! Con MANAGED LOCATION en el catálogo o el esquema, las tablas siguen siendo managed (sin LOCATION en cada tabla) y sus ficheros van a ese bucket.
+@ 2027-01-06
+
+? Analysts query the external table main.bronze.clicks. They have USE CATALOG, USE SCHEMA and SELECT on the table, but no privilege on the external location where its files are. Can they query it?
+= Yes; querying a table only needs the table privileges, not privileges on the external location
+- No; every reader also needs READ FILES on the external location
+- No; external tables can only be read by the owner of the external location
+- Yes, but only after the storage credential is shared with them
+! Quien consulta la tabla usa los permisos de la tabla. Los de la external location (READ FILES, CREATE EXTERNAL TABLE) son para trabajar con ficheros por ruta o crear tablas allí.
+@ 2027-01-06
+
+? The schema main.tmp contains one managed table and one external table. An engineer runs DROP SCHEMA main.tmp CASCADE. What happens to the data files?
+= The managed table's files are deleted; the external table's files stay in cloud storage
+- Both tables' files stay, because DROP SCHEMA only removes the schema name
+- Both tables' files are deleted, because CASCADE deletes everything
+- The statement fails, because a schema with tables can never be dropped
+! CASCADE borra el esquema con sus tablas, y cada tabla se borra según su tipo: la managed pierde sus ficheros; la external solo los metadatos. Sin CASCADE, un esquema con tablas no se puede borrar.
+@ 2027-01-06
+
+? A team will create 40 external tables in subfolders of s3://acme-raw/ (orders/, clients/, stock/…). What do they need in Unity Catalog?
+= One external location on s3://acme-raw/, which covers every subfolder
+- One external location per table, because each LOCATION needs its own
+- One storage credential per table and no external location
+- Nothing; external tables do not need any registered path
+! Una external location cubre su ruta y todo lo que hay debajo. Con una sola en s3://acme-raw/ se pueden crear todas esas tablas.
+@ 2027-01-06
+
+? An admin runs GRANT SELECT ON TABLE main.gold.kpis TO `bi_team`, where bi_team is a workspace-local group, and it fails. What should be done?
+= Use an account-level group, because Unity Catalog grants only accept account-level groups
+- Add WITH GRANT OPTION at the end of the statement
+- Grant the privilege on the workspace instead of on the table
+- Use DENY instead of GRANT for workspace-local groups
+! Unity Catalog trabaja con grupos de la cuenta. Los grupos locales del workspace no sirven para sus GRANT.
+@ 2027-01-07
+
+? Pedro has SELECT on main.gold.kpis and wants to give the same access to a colleague. He runs GRANT SELECT ON TABLE main.gold.kpis TO `laura@acme.com`. What happens?
+= It fails: having SELECT does not let him grant it; the owner, someone with MANAGE or a metastore admin must do it
+- It works, because any privilege can be passed on to others
+- It works only if he adds WITH GRANT OPTION
+- It works, but Laura gets read access only for 7 days
+! En Unity Catalog no hay WITH GRANT OPTION. Dar permisos lo pueden hacer el owner, quien tenga MANAGE o un metastore admin.
+@ 2027-01-07
+
+? Analysts must query the view main.gold.v_sales, which reads from main.silver.orders. They must not read main.silver.orders directly. Which grants should they get?
+= USE CATALOG on main, USE SCHEMA on main.gold and SELECT on the view
+- SELECT on the view and SELECT on main.silver.orders
+- Only SELECT on main.silver.orders, because views inherit it
+- ALL PRIVILEGES on main.silver
+! Para leer una vista basta SELECT en la vista (más USE CATALOG y USE SCHEMA). No hace falta SELECT en las tablas de debajo, así que no pueden leerlas directamente.
+@ 2027-01-07
+
+? Engineers have USE CATALOG and USE SCHEMA, and must create views in main.reporting. Which privilege on the schema do they need?
+= CREATE TABLE
+- CREATE VIEW ON CATALOG
+- MODIFY
+- EXECUTE
+! En Unity Catalog crear vistas usa el privilegio CREATE TABLE del esquema. MODIFY es para cambiar filas; EXECUTE, para funciones.
+@ 2027-01-07
+
+? A SQL query calls the user-defined function main.utils.clean_phone(phone). The analyst has USE CATALOG and USE SCHEMA. Which privilege on the function is needed?
+= EXECUTE
+- SELECT
+- MODIFY
+- CREATE FUNCTION
+! Para usar una función hace falta EXECUTE sobre ella. CREATE FUNCTION es para crear funciones nuevas en el esquema.
+@ 2027-01-07
+
+? Data stewards must see in Catalog Explorer which tables exist in the catalog main and their columns, but must not read any data. Which privilege fits?
+= BROWSE on the catalog main
+- SELECT on the catalog main
+- USE CATALOG only, which also shows all columns
+- MODIFY on the catalog main
+! BROWSE deja ver los metadatos (nombres, columnas) sin leer datos. SELECT sí leería los datos.
+@ 2027-01-07
+
+? A loader group needs to read and change rows of main.silver.orders. Which single statement gives both table privileges?
+= GRANT SELECT, MODIFY ON TABLE main.silver.orders TO `loaders`
+- GRANT SELECT AND MODIFY ON TABLE main.silver.orders TO `loaders`
+- GRANT SELECT, MODIFY TO `loaders` ON TABLE main.silver.orders
+- GRANT SELECT; MODIFY ON main.silver.orders FOR `loaders`
+! Varios privilegios van separados por comas: GRANT priv1, priv2 ON objeto TO principal.
+@ 2027-01-07
+
+? Ana is removed from the group analysts, whose members have SELECT on main.gold. Ana never received any direct grant. What can she read in main.gold now?
+= Nothing; the privileges came from the group, so she loses them
+- Everything, until the grants are revoked one by one
+- Only the tables she read during the last 7 days
+- Everything, because inherited privileges cannot be lost
+! Los privilegios de un grupo valen mientras eres miembro. Fuera del grupo, sin GRANT directo, no lee nada.
+@ 2027-01-07
+
+? Ana has SELECT on main.gold.kpis twice: directly to her user and through the group analysts. An admin runs REVOKE SELECT ON TABLE main.gold.kpis FROM `analysts`. Can Ana still read the table?
+= Yes, because her direct grant is still there
+- No, because REVOKE on a group removes the privilege from all its members everywhere
+- No, because a group REVOKE always wins over user grants
+- Yes, but only until her session ends
+! REVOKE solo quita el GRANT que se nombra. El que se dio a Ana directamente sigue, así que aún puede leer.
+@ 2027-01-07
+
+? Users must download CSV files from the volume main.landing.files, but must not upload new files. Which privilege on the volume fits?
+= READ VOLUME
+- WRITE VOLUME
+- SELECT
+- READ FILES
+! En un volumen, READ VOLUME deja leer ficheros y WRITE VOLUME subirlos o borrarlos. SELECT es de tablas; READ FILES, de external locations.
+@ 2027-01-07
+
+? A team lead must be able to create new catalogs in the metastore. Which grant is needed?
+= CREATE CATALOG on the metastore
+- CREATE SCHEMA on an existing catalog
+- USE CATALOG on every catalog
+- ALL PRIVILEGES on the schema default
+! Crear catálogos es un privilegio del metastore: CREATE CATALOG. CREATE SCHEMA sirve para crear esquemas dentro de un catálogo.
+@ 2027-01-07
+
+? An auditor only wants to see the privileges that the group analysts holds on the schema main.gold, not those of other principals. Which command does that?
+= SHOW GRANTS `analysts` ON SCHEMA main.gold
+- SHOW GRANTS ON SCHEMA main.gold WHERE principal = 'analysts'
+- DESCRIBE GROUP analysts ON SCHEMA main.gold
+- SHOW PRIVILEGES FOR `analysts`
+! SHOW GRANTS acepta un principal delante: SHOW GRANTS `principal` ON objeto. Así solo salen los permisos de ese principal.
+@ 2027-01-07
+
+? A production job runs as a service principal. How is the service principal named in a GRANT statement?
+= By its application ID, between backticks
+- By the name of the job that uses it
+- By the email of the person who created it
+- By the cluster ID where the job runs
+! A los service principals se les nombra por su application ID entre comillas invertidas, igual que a un usuario por su email.
+@ 2027-01-07
+
+? A loader group must write to every table of main.silver, including tables created next month. Which grant fits best, with USE CATALOG and USE SCHEMA already in place?
+= GRANT MODIFY ON SCHEMA main.silver TO `loaders`
+- GRANT MODIFY ON TABLE main.silver.* TO `loaders`
+- GRANT MODIFY ON each table today, and again for each new table
+- GRANT CREATE TABLE ON SCHEMA main.silver TO `loaders`
+! Un privilegio dado en el esquema baja a todas sus tablas, también a las futuras. No existe main.silver.* en GRANT, y CREATE TABLE no deja escribir en tablas ajenas.
+@ 2027-01-07
+
+? Ana owns the view main.gold.v_kpis, built on main.silver.kpis. Her SELECT on main.silver.kpis is revoked. Analysts with SELECT on the view now get errors. Why?
+= The view reads the base table with its owner's privileges, and the owner lost SELECT on it
+- The analysts lost SELECT on the view automatically
+- Views are deleted when their owner loses a privilege
+- Analysts also needed MODIFY on the base table
+! En Unity Catalog la vista lee las tablas de debajo con los privilegios de su owner. Si el owner pierde SELECT, la vista deja de funcionar para todos.
+@ 2027-01-08
+
+? The catalog dev must be owned by the group platform instead of a single engineer. Which statement does it?
+= ALTER CATALOG dev OWNER TO `platform`
+- GRANT OWNERSHIP ON CATALOG dev TO `platform`
+- ALTER CATALOG dev SET OWNER = 'platform'
+- GRANT ALL PRIVILEGES ON CATALOG dev TO `platform`
+! La ownership se cambia con ALTER … OWNER TO. ALL PRIVILEGES da permisos, pero no convierte a nadie en owner.
+@ 2027-01-08
+
+? The schema main.marketing is owned by the group platform. A lead receives MANAGE on it. What changes?
+= The lead can grant and revoke privileges on the schema, but platform stays the owner
+- The lead becomes the new owner of the schema
+- The lead can read every table in the schema without any other grant
+- Nothing, because MANAGE only works on tables
+! MANAGE deja gestionar los permisos sin ser owner. La ownership sigue siendo de platform.
+@ 2027-01-08
+
+? In the legacy hive_metastore, an admin ran DENY SELECT ON TABLE hive_metastore.hr.payroll TO `interns`. Now interns must be able to read it again. What should be run?
+= REVOKE the DENY: REVOKE SELECT ON TABLE hive_metastore.hr.payroll FROM `interns`
+- A new GRANT SELECT, which overrides the DENY
+- ALTER TABLE hive_metastore.hr.payroll OWNER TO `interns`
+- UNDROP TABLE hive_metastore.hr.payroll
+! En el Hive metastore el DENY gana sobre cualquier GRANT, así que un GRANT nuevo no basta: el DENY se deshace con REVOKE.
+@ 2027-01-08
+
+? Marta owns the schema main.lab. Luis has CREATE TABLE on it and creates main.lab.tests. Who is the owner of main.lab.tests?
+= Luis, because the creator of an object is its owner
+- Marta, because the schema owner owns every table inside it
+- The metastore admin, because tables in shared schemas have no user owner
+- Nobody until someone runs ALTER TABLE … OWNER TO
+! El owner de un objeto es quien lo crea. Ser owner del esquema no te hace owner de las tablas que crean otros.
+@ 2027-01-08
+
+? Which principal can always drop the table main.gold.kpis?
+= Its owner
+- Any user with SELECT on it
+- Any user with USE SCHEMA on main.gold
+- Any user with MODIFY on it
+! El owner tiene todos los privilegios sobre su objeto, también borrarlo. SELECT, MODIFY o USE SCHEMA no dejan borrar la tabla.
+@ 2027-01-08
+
+? Someone gave SELECT on main.hr.payroll to the group temps by mistake. A lead who has MANAGE on the table, but did not give that grant, must remove it. Can the lead do it?
+= Yes; MANAGE lets the lead revoke privileges on the table, including grants made by others
+- No; only the person who made a grant can revoke it
+- No; only the table owner can run REVOKE
+- Yes, but only with DENY in Unity Catalog
+! MANAGE sirve para gestionar los permisos del objeto: darlos y quitarlos, los haya dado quien sea.
+@ 2027-01-08
+
+? Ana owned main.ops.tickets. After ALTER TABLE main.ops.tickets OWNER TO `data_team`, Ana (not a member of data_team, with no direct grants) tries to read it. What happens?
+= She gets a permission error, because the owner privileges moved to data_team
+- She can still read it, because creators keep the owner privileges forever
+- She can read it, but not change it
+- She can read it for 7 more days
+! Al transferir la ownership, los privilegios de owner pasan al nuevo owner. Sin GRANT propio, Ana ya no lee la tabla.
+@ 2027-01-08
+
+? The group analysts has SELECT on main.ops.tickets. Then the table's ownership is transferred to the group data_team. What happens to the analysts' SELECT?
+= It stays, because transferring ownership does not remove existing grants
+- It is removed, because a new owner starts with no grants
+- It is converted into MANAGE
+- It stays only if data_team runs GRANT again
+! Cambiar el owner no toca los GRANT que ya había sobre el objeto: analysts sigue con su SELECT.
+@ 2027-01-08
+
+? Which kinds of principals can be the owner of a Unity Catalog object?
+= A user, a service principal or a group
+- Only a user, never a group
+- Only the metastore admin
+- Only a group, never a service principal
+! El owner puede ser un usuario, un service principal o un grupo. Se recomienda un grupo para no dejar objetos huérfanos.
+@ 2027-01-08
+
+? In the legacy hive_metastore, interns has DENY SELECT on the database hr and a GRANT SELECT on the table hr.handbook. Can interns read hr.handbook?
+= No; a DENY wins over any GRANT, also when the DENY is on the database
+- Yes; the GRANT on the table wins because it is more specific
+- Yes; the newest statement always wins
+- No, but only because tables in hive_metastore cannot be granted
+! En el Hive metastore el DENY gana siempre sobre el GRANT, esté en la base de datos o en la tabla.
+@ 2027-01-08
+
+? A lead has MANAGE on main.hr.payroll and no other privilege on it. Can the lead read its rows right now?
+= No; MANAGE is for managing privileges, and reading still needs SELECT
+- Yes; MANAGE includes SELECT and MODIFY
+- Yes; MANAGE makes the lead the owner
+- No, and the lead can never get SELECT on that table
+! MANAGE no es leer: deja dar y quitar permisos, pero para leer filas hace falta SELECT.
+@ 2027-01-08
+
+? The mask function main.sec.mask_ssn(ssn STRING, country STRING) must hide ssn except for rows where country = 'ES' and the user is in hr. How is it attached to the column ssn?
+= ALTER TABLE t ALTER COLUMN ssn SET MASK main.sec.mask_ssn USING COLUMNS (country)
+- ALTER TABLE t ALTER COLUMN ssn SET MASK main.sec.mask_ssn ON (ssn, country)
+- ALTER TABLE t SET MASK main.sec.mask_ssn ON COLUMNS (ssn, country)
+- It is not possible; a mask function can only receive the masked column
+! USING COLUMNS pasa más columnas a la función de la máscara. La función recibe primero la columna enmascarada y luego esas.
+@ 2027-01-11
+
+? A mask on the STRING column phone must also look at the STRING column country, with USING COLUMNS (country). Which function header fits?
+= CREATE FUNCTION sec.mask_phone(phone STRING, country STRING) RETURNS STRING
+- CREATE FUNCTION sec.mask_phone(country STRING) RETURNS STRING
+- CREATE FUNCTION sec.mask_phone(phone STRING, country STRING) RETURNS BOOLEAN
+- CREATE FUNCTION sec.mask_phone() RETURNS STRING
+! Primer parámetro: la columna enmascarada; después, las de USING COLUMNS. Devuelve el tipo de la columna (STRING), no BOOLEAN, que es para row filters.
+@ 2027-01-11
+
+? A new table must have its ssn column masked from the very first insert. Which statement does that?
+= CREATE TABLE hr.silver.people (id INT, ssn STRING MASK hr.sec.mask_ssn)
+- CREATE TABLE hr.silver.people (id INT, ssn STRING) WITH MASK hr.sec.mask_ssn
+- CREATE MASKED TABLE hr.silver.people (id INT, ssn STRING)
+- CREATE TABLE hr.silver.people (id INT, ssn STRING) USING MASK (ssn)
+! La máscara se puede poner al crear la tabla, en la propia columna: ssn STRING MASK función. Así no hay ni un momento sin proteger.
+@ 2027-01-11
+
+? Security wants two different rules on the column email: one for EU customers and one for US customers. How many masks can the column have?
+= One; both rules go into a single mask function
+- Two; each SET MASK adds one more rule
+- As many as needed, applied in creation order
+- None; masks are set per table, not per column
+! Cada columna tiene una sola máscara. Si hay varias reglas, se juntan en la misma función (por ejemplo con CASE y USING COLUMNS).
+@ 2027-01-11
+
+? The table clients has the columns email and backup_email, and both must be hidden with the same rule. What is needed?
+= A SET MASK on each column; both can use the same function
+- One SET MASK on the table, which covers every STRING column
+- Two different functions, because a function can mask only one column
+- A row filter, because two columns are involved
+! La máscara va columna a columna: dos ALTER COLUMN … SET MASK. La misma función puede servir para las dos.
+@ 2027-01-11
+
+? The column email has a mask that shows the real value only to hr. An analyst outside hr runs CREATE TABLE sandbox.copy AS SELECT * FROM clients. What is in sandbox.copy.email?
+= The masked values the analyst saw; the copy itself has no mask attached
+- The real emails, because CTAS reads the stored data
+- The real emails, protected by a copy of the mask
+- Nothing; CTAS fails on tables with masks
+! CTAS guarda lo que ve quien la lanza. El analista ve valores ocultos y eso copia. La copia no hereda la máscara: si la hiciera alguien de hr, quedarían emails reales sin proteger.
+@ 2027-01-11
+
+? Each employee must see their own email in the table staff, and everybody else's must be hidden. Which mask function body fits?
+= CASE WHEN email = current_user() THEN email ELSE '***' END
+- CASE WHEN is_account_group_member(email) THEN email ELSE '***' END
+- CASE WHEN current_user() = 'staff' THEN email ELSE '***' END
+- email = current_user()
+! current_user() devuelve el email de quien consulta. Se compara con la columna para enseñar solo el suyo. La última opción devuelve BOOLEAN, no STRING.
+@ 2027-01-11
+
+? Analysts must count distinct customers and join tables by email, but must never read the emails. Which mask keeps that possible?
+= A mask that returns sha2(email, 256) to non-privileged users
+- A mask that returns NULL to non-privileged users
+- A mask that returns '***' to non-privileged users
+- A row filter on the email column
+! Con un hash, el mismo email da siempre el mismo valor: se puede contar y unir sin ver el email. Con NULL o '***' todos los valores serían iguales.
+@ 2027-01-11
+
+? A nightly job runs as the service principal etl-sp and reads a table whose column email is masked for everyone outside hr. What does the job read?
+= The real emails only if etl-sp is a member of hr; otherwise the masked values
+- Always the real emails, because jobs bypass masks
+- Always the masked values, because jobs cannot be in groups
+- An error, because masked tables cannot be read by jobs
+! La máscara se evalúa con la identidad que lanza la consulta, también en un job: aquí, el service principal etl-sp y sus grupos.
+@ 2027-01-11
+
+? Lucía leaves the group hr. The mask on clients.email uses is_account_group_member('hr'). What must be done so she no longer sees the real emails?
+= Nothing; from her next query the mask shows her masked values
+- Drop and recreate the mask on the column
+- Restart the SQL warehouse so the mask reloads
+- Run REVOKE SELECT on the table and grant it again
+! La función se evalúa en cada consulta con el usuario que la lanza. Al salir de hr, en su siguiente consulta ya ve el valor oculto.
+@ 2027-01-11
+
+? The mask on email returns '***@' || split(email, '@')[1] for users outside hr. Marcos, an analyst, queries the row with email ana.ruiz@acme.com. What does he see?
+= ***@acme.com
+- ***@ana.ruiz
+- ana.ruiz@***
+- NULL
+! split(email, '@') parte en ['ana.ruiz', 'acme.com'] y [1] es el segundo trozo, el dominio. Marcos ve ***@acme.com.
+@ 2027-01-11
+
+? A column mask is set on salary. A user outside hr and a user in hr run SELECT count(*) FROM employees. How do the results compare?
+= They are the same; a mask changes values in a column, not which rows are visible
+- The user outside hr gets fewer rows
+- The user outside hr gets 0, because masked rows are hidden
+- The query fails for the user outside hr
+! Una máscara cambia el valor que se ve en una columna; no quita filas. Para quitar filas está el row filter.
+@ 2027-01-11
+
+? A new table must apply the existing filter main.sec.by_region on its region column from the moment it is created. Which statement fits?
+= CREATE TABLE main.silver.orders (id INT, region STRING) WITH ROW FILTER main.sec.by_region ON (region)
+- CREATE TABLE main.silver.orders (id INT, region STRING ROW FILTER main.sec.by_region)
+- CREATE TABLE main.silver.orders (id INT, region STRING) FILTER BY main.sec.by_region
+- CREATE FILTERED TABLE main.silver.orders USING main.sec.by_region
+! El row filter se puede poner al crear la tabla: WITH ROW FILTER función ON (columnas), igual que con SET ROW FILTER después.
+@ 2027-01-12
+
+? The table orders must hide rows by region for some users and also hide rows where internal = true for everyone outside audit. How many row filters can the table have?
+= One; both conditions must go into the same filter function
+- Two; each condition gets its own SET ROW FILTER
+- One per column used in the conditions
+- As many as needed, combined with AND
+! Cada tabla tiene un solo row filter. Si hay varias condiciones, se juntan en la misma función (pasándole varias columnas con ON).
+@ 2027-01-12
+
+? The row filter on orders lets through only members of admins, eu and us. The table owner belongs to none of those groups. Which rows does the owner see?
+= None; the filter applies to every user, owner included, unless the function lets them through
+- All rows, because owners are never filtered
+- All rows, but only from notebooks
+- Only the rows they inserted
+! El row filter se aplica a todos los que consultan, también al owner. Si el owner debe verlo todo, la función tiene que dejarle pasar (por ejemplo, con un grupo admins).
+@ 2027-01-12
+
+? There are 80 regions, and the group for each region changes often. The team does not want to edit the filter function every time. What is a good design?
+= The filter function checks a mapping table (region → group) with is_account_group_member, so only the mapping rows change
+- One row filter per region on the same table
+- One copy of the table per region, each with its own grants
+- A column mask on region for each group
+! La función del filtro puede consultar una tabla de correspondencias. Cambiar quién ve qué es cambiar filas de esa tabla, no la función.
+@ 2027-01-12
+
+? orders has rows (1, EU, 120), (2, US, 80), (3, EU, 45). Its row filter shows EU rows only to the group eu and US rows only to us. A user in eu runs SELECT sum(total) FROM orders. What is the result?
+= 165
+- 245
+- 80
+- 120
+! El usuario de eu solo ve las filas 1 y 3: 120 + 45 = 165. Las filas ocultas tampoco cuentan en sum.
+@ 2027-01-12
+
+? The filter function is is_account_group_member('admins') OR (region = 'EU' AND is_account_group_member('eu')) OR (region = 'US' AND is_account_group_member('us')). A user is in both eu and us, but not in admins. Which rows does the user see?
+= The EU rows and the US rows
+- Only the EU rows, because the first matching group wins
+- No rows, because a user can only belong to one region group
+- An error, because the conditions overlap
+! Las condiciones van unidas con OR: basta con que una sea verdadera. Al estar en eu y en us, ve las filas de las dos regiones.
+@ 2027-01-12
+
+? A table can have a row filter and also column masks. A user in eu (not in hr) queries orders, which has a region filter and a mask on email. What does the user get?
+= Only the EU rows, with the email column masked
+- All rows, because a mask disables the row filter
+- Only the EU rows, with real emails, because only one rule applies at a time
+- An error, because a table cannot have both
+! Filtro y máscara funcionan a la vez: el filtro decide qué filas ves y la máscara qué valor ves en la columna.
+@ 2027-01-12
+
+? The filter function main.sec.by_area(area STRING) must be attached to a table whose column is called zona. Which statement works?
+= ALTER TABLE t SET ROW FILTER main.sec.by_area ON (zona)
+- It fails, because the column must be called area like the parameter
+- ALTER TABLE t SET ROW FILTER main.sec.by_area ON (area AS zona)
+- ALTER TABLE t RENAME COLUMN zona TO area, which is required first
+! ON (…) pasa las columnas a la función por orden. El nombre del parámetro no tiene que coincidir con el de la columna.
+@ 2027-01-12
+
+? A user has SELECT on orders but belongs to none of the groups that the row filter lets through. What happens when the user queries the table?
+= The query runs and returns no rows
+- The query fails with a permission error
+- The query returns all rows, because no rule matches
+- The query returns only the column names
+! Tiene SELECT, así que la consulta va. El filtro no deja pasar ninguna fila: resultado vacío, sin error.
+@ 2027-01-12
+
+? After a row filter is added to silver.orders, the nightly job that builds gold.totals starts writing totals of 0. The job runs as the service principal etl-sp. What is the most likely cause?
+= etl-sp is not in any group that the filter lets through, so the job reads no rows
+- Row filters stop working in jobs, so the table looks empty
+- The job lost SELECT on silver.orders when the filter was added
+- gold.totals inherited the row filter from silver.orders
+! El filtro se evalúa con la identidad del job. Si etl-sp no está en los grupos permitidos, lee 0 filas sin error. Hay que meterlo en el grupo adecuado o adaptar la función.
+@ 2027-01-12
+
+? Today, each regional dashboard adds WHERE region = '…' to its queries. Security says this is not enough. Why is a row filter better?
+= A WHERE in a dashboard can be skipped by querying the table directly; a row filter applies to every query
+- A row filter is faster because it copies the table per region
+- WHERE clauses cannot use string columns
+- A row filter also gives SELECT to each region's group
+! Un WHERE en el dashboard es voluntario: quien consulte la tabla por otro lado lo ve todo. El row filter se aplica siempre, desde cualquier sitio.
+@ 2027-01-12
+
+? Two requests arrive: (a) users must not see customers from other countries at all; (b) users must see all customers but not the value of salary. Which tools fit?
+= (a) a row filter, (b) a column mask
+- (a) a column mask, (b) a row filter
+- A row filter for both
+- A column mask for both
+! Esconder filas enteras es row filter; esconder el valor de una columna es column mask.
+@ 2027-01-12
+
+? An ABAC row filter policy must apply only to tables tagged sensitivity = high. Which statement tags the table main.silver.trades?
+= ALTER TABLE main.silver.trades SET TAGS ('sensitivity' = 'high')
+- ALTER TABLE main.silver.trades ALTER COLUMN * SET TAGS ('sensitivity' = 'high')
+- GRANT TAG sensitivity = 'high' ON TABLE main.silver.trades
+- CREATE TAG sensitivity = 'high' FOR main.silver.trades
+! La etiqueta de tabla se pone con ALTER TABLE … SET TAGS. La de columna, con ALTER COLUMN … SET TAGS.
+@ 2027-01-13
+
+? An ABAC policy masks columns tagged pii = email. An engineer runs ALTER TABLE crm.silver.leads ALTER COLUMN email UNSET TAGS ('pii'). What happens to that column?
+= The policy no longer matches it, so it is no longer masked
+- It stays masked, because policies remember every column they matched once
+- The table is dropped, because the tag was required
+- The command fails while a policy uses the tag
+! ABAC elige columnas por su etiqueta en cada momento. Si se quita la etiqueta, la política deja de aplicarse a esa columna. Por eso conviene controlar quién puede etiquetar.
+@ 2027-01-13
+
+? The tag pii has values such as email, phone and address. A policy must mask every pii column, whatever its value. Which condition fits?
+= MATCH COLUMNS has_tag('pii') AS c
+- MATCH COLUMNS has_tag_value('pii', 'email') AS c
+- MATCH COLUMNS has_tag_value('pii', '*') AS c
+- MATCH COLUMNS tag = 'pii' AS c
+! has_tag('pii') casa con cualquier valor de la etiqueta; has_tag_value exige un valor concreto.
+@ 2027-01-13
+
+? In CREATE POLICY, which clause names the matched column that a COLUMN MASK policy masks, and which one passes matched columns to a ROW FILTER function?
+= ON COLUMN c for the mask; USING COLUMNS (r) for the row filter
+- USING COLUMNS (c) for the mask; ON COLUMN r for the row filter
+- WHEN c for the mask; MATCH r for the row filter
+- ON COLUMN for both
+! En la política de máscara, ON COLUMN dice qué columna se enmascara. En la de filtro, USING COLUMNS pasa las columnas a la función.
+@ 2027-01-13
+
+? A mask policy is created ON SCHEMA sales.silver for columns tagged pii = email. The table sales.gold.clients also has an email column tagged pii = email. Is it masked by this policy?
+= No; the policy only covers tables in sales.silver
+- Yes; a policy on a schema covers the whole catalog
+- Yes; tags make the policy apply everywhere in the metastore
+- No; policies only work on tables created after the policy
+! Una política vale dentro de su ámbito: aquí el esquema sales.silver. Para cubrir sales.gold haría falta una en el catálogo o en ese esquema.
+@ 2027-01-13
+
+? A policy ocultar_pii was created ON CATALOG ventas and is no longer needed. Which statement removes it?
+= DROP POLICY ocultar_pii ON CATALOG ventas
+- ALTER CATALOG ventas DROP MASK ocultar_pii
+- REVOKE POLICY ocultar_pii FROM CATALOG ventas
+- DROP FUNCTION ocultar_pii
+! Las políticas se borran con DROP POLICY nombre ON y el objeto donde se crearon. DROP FUNCTION borraría una función, no la política.
+@ 2027-01-13
+
+? An engineer with SELECT and MODIFY on crm.silver.leads tries to tag its column email with pii = email and gets a permission error. Which privilege on the table is missing?
+= APPLY TAG
+- MANAGE TAGS
+- CREATE POLICY
+- EXECUTE
+! Poner etiquetas en un objeto pide el privilegio APPLY TAG. Con governed tags, además hay que tener permiso para asignar esa etiqueta.
+@ 2027-01-13
+
+? A catalog has a policy that masks columns tagged pii = email. A new table arrives with an email column, but nobody tags it. Is that column masked?
+= No; ABAC only protects columns that carry the tag
+- Yes; ABAC detects email columns by their name
+- Yes; every STRING column in the catalog is masked
+- No, and new tables can never be covered by ABAC
+! ABAC trabaja por etiquetas: sin la etiqueta, la política no ve esa columna. Las tablas nuevas sí se cubren solas, pero solo si sus columnas están etiquetadas.
+@ 2027-01-13
+
+? In this policy, what does AS c do?
+? CREATE POLICY p ON CATALOG ventas COLUMN MASK ventas.seg.ocultar_email
+? TO `account users` FOR TABLES
+? MATCH COLUMNS has_tag_value('pii', 'email') AS c ON COLUMN c;
+= It names each matched column so ON COLUMN c can say which one is masked
+- It creates a new column c in each table
+- It renames the email column to c for all users
+- It limits the policy to tables that have a column called c
+! MATCH COLUMNS busca las columnas con esa etiqueta y AS c les da un alias. ON COLUMN c dice que la máscara va en esas columnas.
+@ 2027-01-13
+
+? A team already has the mask function ventas.seg.ocultar_email, used with SET MASK on one table. They now want an ABAC policy for the whole catalog. What about the function?
+= The same function can be used in the policy's COLUMN MASK clause
+- A policy needs a special POLICY FUNCTION type
+- The function must first be dropped from the table, or the policy fails
+- Policies cannot use SQL functions; they use built-in masks only
+! Una política ABAC usa funciones SQL normales, las mismas que sirven para SET MASK o SET ROW FILTER.
+@ 2027-01-13
+
+? A row filter policy on the schema sales.silver has no WHEN clause. Which tables does it consider?
+= All tables in sales.silver, current and future, and then MATCH COLUMNS picks the columns
+- Only tables created after the policy
+- No tables, because WHEN is mandatory
+- Only tables owned by the policy creator
+! WHEN sirve para elegir tablas por etiqueta. Sin WHEN, la política mira todas las tablas de su ámbito.
+@ 2027-01-13
+
+? An ABAC row filter policy applies TO `analysts`. Members of analysts have USE CATALOG and USE SCHEMA, but no SELECT on any table. What can they read?
+= Nothing; a policy only restricts what a grant allows, it does not grant SELECT
+- The rows the filter lets through, because the policy grants access
+- All rows, because analysts are named in the policy
+- Only tables tagged with the policy's tag
+! Las políticas ABAC recortan, no dan permisos. Sin SELECT no se lee nada, haya o no política.
+@ 2027-01-13
+
+? The governed tag sensitivity allows only the values low, medium and high. An engineer runs ALTER TABLE t SET TAGS ('sensitivity' = 'critical'). What happens?
+= It is rejected, because critical is not an allowed value of the governed tag
+- It works and adds critical to the allowed values
+- It works, but policies ignore the tag
+- It changes the tag to high, the closest value
+! Una governed tag tiene una lista de valores permitidos. Un valor fuera de la lista se rechaza; así las políticas no se saltan columnas por erratas.
+@ 2027-01-13

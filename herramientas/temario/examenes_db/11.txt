@@ -356,4 +356,4 @@
 - Both delete their files immediately
 - The external volume's files are deleted; the managed volume's files stay
 ! Con los volúmenes pasa como con las tablas: en el managed manda Unity Catalog y borra los ficheros; en el external solo se borra el registro.
-@ s7
+@ 2027-01-25

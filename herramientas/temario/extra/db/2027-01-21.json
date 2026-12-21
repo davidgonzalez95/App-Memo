@@ -1,0 +1,95 @@
+{
+ "f": "2027-01-21",
+ "g": "4.2",
+ "t": "\u00abRun as\u00bb, permisos del job y service principals",
+ "s": "Jueves",
+ "b": [
+  {
+   "t": "p",
+   "x": "Un job tiene dos preguntas de seguridad distintas: \u0001\u00bfqui\u00e9n puede tocar el job?\u0001 (sus permisos) y \u0001\u00bfcon qu\u00e9 identidad corre?\u0001 (Run as). Es una furgoneta de reparto: unos pueden mirar la ruta, otros arrancarla, otros cambiarla; y la furgoneta entra en los almacenes con la tarjeta de su conductor, no con la de quien gira la llave."
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Permiso\u0001",
+     "\u0001Ver runs\u0001",
+     "\u0001Run now / cancelar\u0001",
+     "\u0001Editar\u0001",
+     "\u0001Permisos / borrar\u0001"
+    ],
+    [
+     "CAN VIEW",
+     "S\u00ed",
+     "No",
+     "No",
+     "No"
+    ],
+    [
+     "CAN MANAGE RUN",
+     "S\u00ed",
+     "S\u00ed",
+     "No",
+     "No"
+    ],
+    [
+     "CAN MANAGE",
+     "S\u00ed",
+     "S\u00ed",
+     "S\u00ed",
+     "S\u00ed"
+    ],
+    [
+     "IS OWNER",
+     "S\u00ed",
+     "S\u00ed",
+     "S\u00ed",
+     "S\u00ed"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "\u2022 El \u0001owner\u0001 es uno solo y es un usuario o un service principal, nunca un grupo. Los dem\u00e1s permisos s\u00ed se dan a grupos."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Por defecto, el job corre como su owner (quien lo cre\u00f3). Con \u0001Run as\u0001 se cambia a un service principal: el que elige necesita el rol \u0001Service Principal User\u0001 sobre ese service principal."
+  },
+  {
+   "t": "codigo",
+   "x": "resources:\n  jobs:\n    carga_diaria:\n      run_as:\n        service_principal_name: 6f1e2d3c-...-9a8b   # su application ID\n      permissions:\n        - group_name: equipo-datos\n          level: CAN_MANAGE\n        - group_name: soporte\n          level: CAN_MANAGE_RUN       # relanza, no edita\n        - group_name: negocio\n          level: CAN_VIEW"
+  },
+  {
+   "t": "p",
+   "x": "Traza: Luis, de soporte, pulsa Run now. El run corre como el \u0001service principal\u0001, no como Luis. Si el job escribe en \u0003main.gold.kpis\u0003, quien necesita \u0003MODIFY\u0003 sobre esa tabla es el service principal; que Luis tenga o no permisos sobre la tabla da igual. Y si el service principal pierde ese permiso, el job falla aunque lo lance un administrador."
+  },
+  {
+   "t": "p",
+   "x": "Un \u0001service principal\u0001 es una identidad para m\u00e1quinas: no es una persona, no se va de la empresa ni cambia de equipo, y se le da justo lo que necesita (m\u00ednimo privilegio). Lo que necesita la identidad de Run as:"
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Privilegios de Unity Catalog sobre los datos que lee y escribe (\u0003USE CATALOG\u0003, \u0003USE SCHEMA\u0003, \u0003SELECT\u0003, \u0003MODIFY\u0003\u2026)."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Poder usar el c\u00f3mputo: por ejemplo CAN USE sobre el SQL warehouse de las tareas SQL o sobre la pol\u00edtica de sus job clusters."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"el soporte de guardia debe poder relanzar runs fallidos, pero no cambiar el job\" \u2192 CAN MANAGE RUN, no CAN MANAGE; \"el job dej\u00f3 de funcionar al borrar el usuario de quien lo cre\u00f3\" \u2192 Run as un service principal."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 permisos del job = qui\u00e9n lo toca \u00b7 Run as = con qu\u00e9 identidad lee y escribe datos \u00b7 CAN VIEW < CAN MANAGE RUN < CAN MANAGE \u00b7 owner \u00fanico, nunca grupo \u00b7 SP = m\u00ednimo privilegio, no depende de personas."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

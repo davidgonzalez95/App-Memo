@@ -11,3 +11,13 @@
 # Row filter y count o joins
 + Las filas ocultas **no existen** para ese usuario: tampoco cuentan en count, agregaciones ni joins.
 + No sustituye a GRANT: **recorta** lo concedido. Se quita con **DROP ROW FILTER**.
+
+# Row filter al crear la tabla
++ CREATE TABLE … **WITH ROW FILTER f ON (region)**. **Uno solo por tabla**: varias condiciones van en la misma función. ON pasa las columnas **por orden**.
+
+# Quien no encaja en ninguna rama
++ Ve **0 filas**, sin error. Ojo con el service principal de un job: si no está en los grupos, lee 0 filas. El filtro se aplica **también al owner**.
+
+# Muchas regiones y grupos que cambian
++ La función consulta una **tabla de correspondencias** (región → grupo): se cambian filas, no la función.
++ Filtro y máscaras pueden ir **a la vez** en la misma tabla.

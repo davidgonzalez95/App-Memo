@@ -12,3 +12,14 @@
 # ¿Dónde se aplica la máscara?
 + **Siempre**: notebooks, SQL warehouse y dashboards. No hace falta una vista aparte.
 + La función devuelve **el mismo tipo** que la columna. La ponen el **owner** o quien tenga **MANAGE**.
+
+# Máscara que mira otra columna
++ **SET MASK f USING COLUMNS (pais)**: la función recibe primero la columna enmascarada y luego las de USING COLUMNS.
+
+# Máscara al crear la tabla
++ CREATE TABLE t (ssn STRING **MASK** f). **Una sola máscara por columna**; varias columnas pueden usar la misma función (un SET MASK en cada una).
++ La máscara cambia valores, **no quita filas**.
+
+# Copiar una tabla con máscara
++ CTAS guarda **lo que ve** quien la lanza, y la copia **no lleva máscara**. Para contar o unir sin ver el email: máscara con **sha2(email, 256)**.
++ En un job, la máscara se evalúa con su **service principal**.

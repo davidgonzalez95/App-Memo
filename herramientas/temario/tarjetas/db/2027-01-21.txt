@@ -1,0 +1,20 @@
+# Permisos de un job: qué puede hacer cada uno
+> 1
+
+# ¿Quién puede ser owner de un job?
+> 2
+
+# ¿Con qué identidad corre un run lanzado por otro?
+> 5
++ Siempre con la de **Run as**, no con la de quien pulsa Run now.
+
+# Poner Run as a un service principal
+> 3
++ En un bundle: **run_as: service_principal_name** con su application ID.
+
+# Qué necesita la identidad de Run as
+> 7 8
+
+# ¿Por qué un service principal en producción?
+> 6
++ El job no se rompe si se borra el usuario de quien lo creó.

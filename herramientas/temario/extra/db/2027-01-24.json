@@ -1,0 +1,84 @@
+{
+ "f": "2027-01-24",
+ "g": "4.4",
+ "s": "Domingo",
+ "t": "Jobs con pipelines: tarea Pipeline, full refresh y encadenar",
+ "b": [
+  {
+   "t": "p",
+   "x": "El 3 de diciembre viste que un pipeline de Lakeflow SDP entra en un job con la \u0001tarea Pipeline\u0001. Hoy, qué hace por dentro. El pipeline es una cocina con su propio jefe: decide el orden de las tablas y su cómputo. El job es el maître: dice cuándo se abre y qué va antes y después."
+  },
+  {
+   "t": "codigo",
+   "x": "tasks:\n  - task_key: bajar_api\n    notebook_task: {notebook_path: /etl/bajar_api}\n  - task_key: actualizar\n    depends_on: [{task_key: bajar_api}]\n    pipeline_task:\n      pipeline_id: 9f2c-1234\n      full_refresh: false      # true = borrar y recalcular todo\n  - task_key: publicar\n    depends_on: [{task_key: actualizar}]\n    notebook_task: {notebook_path: /etl/publicar}"
+  },
+  {
+   "t": "p",
+   "x": "Traza: \u0003bajar_api\u0003 deja ficheros en el volumen; \u0003actualizar\u0003 lanza \u0001una actualización\u0001 del pipeline y \u0001espera a que acabe\u0001; solo entonces corre \u0003publicar\u0003, que ya lee las tablas gold al día. El pipeline usa su propio cómputo (el de su configuración), no un cluster del job. Si el pipeline falla, la tarea falla y \u0003publicar\u0003 queda en Upstream failed."
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001\u0001",
+     "\u0001Refresh (normal)\u0001",
+     "\u0001Full refresh\u0001"
+    ],
+    [
+     "Streaming table",
+     "Procesa solo lo nuevo",
+     "Borra sus datos y checkpoints y relee toda la fuente"
+    ],
+    [
+     "Vista materializada",
+     "Se pone al día (incremental si puede)",
+     "Se recalcula entera"
+    ],
+    [
+     "Cuándo",
+     "Cada run",
+     "Cambió la lógica y hay que rehacer la historia, o hay datos malos"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "\u0001Peligro:\u0001 el full refresh solo rehace lo que la fuente todavía guarda. Si Kafka guarda 7 días, o los ficheros viejos se borraron del volumen, la streaming table se vacía y vuelve solo lo que quede: \u0001se pierde la historia\u0001. Para blindar una tabla:"
+  },
+  {
+   "t": "codigo",
+   "x": "CREATE OR REFRESH STREAMING TABLE bronze_eventos\nTBLPROPERTIES ('pipelines.reset.allowed' = 'false')\nAS SELECT * FROM STREAM read_files(\n  '/Volumes/main/raw/eventos/', format => 'json');\n-- un full refresh ya no borra esta tabla"
+  },
+  {
+   "t": "li",
+   "x": "• \u0003full_refresh: true\u0003 en la tarea hace full refresh \u0001en cada run\u0001. Para un reproceso puntual, lánzalo una vez (Full refresh en la página del pipeline) y deja la tarea programada en refresh normal."
+  },
+  {
+   "t": "li",
+   "x": "• Un pipeline hace \u0001una actualización a la vez\u0001: un job con tarea Pipeline corre de uno en uno aunque max_concurrent_runs sea mayor, y dentro de un For each va una iteración cada vez."
+  },
+  {
+   "t": "li",
+   "x": "• Programar un pipeline desde su página (Schedule) crea por debajo un job con una sola tarea Pipeline. Para encadenarlo con otros pasos, un job propio con depends_on."
+  },
+  {
+   "t": "li",
+   "x": "• En la página del pipeline se pueden refrescar solo algunas tablas, o solo las que fallaron y las que dependen de ellas, sin tocar el resto."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"el job diario lleva full_refresh: true y cada noche relee tres años de ficheros\" → quitarlo: el refresh normal procesa solo lo nuevo. Y \"la fuente solo guarda 7 días y nadie debe poder vaciar bronze\" → \u0003pipelines.reset.allowed = false\u0003."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 tarea Pipeline = una actualización y espera a que acabe · cómputo del pipeline · full refresh = borra y relee (streaming tables) · pipelines.reset.allowed = false lo impide · una actualización a la vez · Schedule del pipeline = job con una tarea."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

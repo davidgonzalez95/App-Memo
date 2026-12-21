@@ -1,0 +1,84 @@
+{
+ "f": "2027-01-20",
+ "g": "4.2",
+ "t": "Notificaciones, avisos de duraci\u00f3n y backlog de streaming",
+ "s": "Mi\u00e9rcoles",
+ "b": [
+  {
+   "t": "p",
+   "x": "Un job de producci\u00f3n no se mira a mano: te avisa. Como el detector de humo: no apaga el fuego, pero suena a tiempo. Se configuran a nivel de job (o de cada tarea) seg\u00fan el \u0001evento\u0001:"
+  },
+  {
+   "t": "codigo",
+   "x": "health:\n  rules:\n    - metric: RUN_DURATION_SECONDS\n      op: GREATER_THAN\n      value: 1800                     # aviso a los 30 min\ntimeout_seconds: 7200                 # corte a las 2 h\nemail_notifications:\n  on_failure: [datos@empresa.com]\n  on_duration_warning_threshold_exceeded: [datos@empresa.com]\nwebhook_notifications:\n  on_failure:\n    - id: 7c1e-slack-guardia          # destino creado por un admin\nnotification_settings:\n  no_alert_for_skipped_runs: true\n  no_alert_for_canceled_runs: true"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Evento\u0001",
+     "\u0001Salta cuando\u2026\u0001"
+    ],
+    [
+     "\u0003on_start\u0003",
+     "Empieza el run"
+    ],
+    [
+     "\u0003on_success\u0003",
+     "Acaba bien"
+    ],
+    [
+     "\u0003on_failure\u0003",
+     "Acaba mal (Failed, Timed out\u2026)"
+    ],
+    [
+     "\u0003on_duration_warning_threshold_exceeded\u0003",
+     "Pasa del umbral de duraci\u00f3n de \u0003health\u0003; el run \u0001sigue\u0001"
+    ],
+    [
+     "\u0003on_streaming_backlog_exceeded\u0003",
+     "El retraso de un stream pasa su umbral"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Traza con el YAML: un run tarda 45 min. A los 30 llega el email de duraci\u00f3n y el run sigue; a los 45 acaba \u0001Succeeded\u0001: no hay \u0003on_failure\u0003. Si se colgara, a las 2 h el timeout lo corta, acaba \u0001Timed out\u0001 y entonces s\u00ed salta \u0003on_failure\u0003: email y mensaje al Slack de guardia."
+  },
+  {
+   "t": "p",
+   "x": "Los \u0001destinos\u0001 (Slack, Microsoft Teams, PagerDuty, webhook) los crea un administrador del workspace una vez, en la configuraci\u00f3n, y los jobs los usan por su id: as\u00ed nadie pega la URL secreta de Slack en cada job. El email se puede poner directo."
+  },
+  {
+   "t": "p",
+   "x": "Para streams (Auto Loader, Kafka\u2026) las reglas de \u0003health\u0003 admiten m\u00e9tricas de \u0001backlog\u0001, lo que queda por procesar: \u0003STREAMING_BACKLOG_SECONDS\u0003, \u0003STREAMING_BACKLOG_BYTES\u0003, \u0003STREAMING_BACKLOG_RECORDS\u0003 y \u0003STREAMING_BACKLOG_FILES\u0003."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Umbral de duraci\u00f3n = solo aviso; timeout = cancela. Se suelen poner los dos, el aviso antes."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Con reintentos, la tarea puede avisar solo en el \u00faltimo intento (\u0003alert_on_last_attempt\u0003), para no recibir tres emails por un fallo que el reintento arregla."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Una notificaci\u00f3n del job habla del \u0001run\u0001 (empez\u00f3, fall\u00f3, tard\u00f3). Para avisar por el \u0001valor de los datos\u0001 (\"m\u00e1s de 100 pedidos sin cliente\") se usa una alerta de SQL, que puede ir como tarea SQL del job."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"avisar si el job tarda m\u00e1s de 1 h, pero sin pararlo\" \u2192 regla de \u0003health\u0003 RUN_DURATION_SECONDS + \u0003on_duration_warning_threshold_exceeded\u0003, no \u0003timeout_seconds\u0003, que lo cancelar\u00eda."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 \u0003on_start\u0003 / \u0003on_success\u0003 / \u0003on_failure\u0003 \u00b7 duraci\u00f3n = aviso, timeout = corte \u00b7 backlog = m\u00e9tricas STREAMING_BACKLOG_* \u00b7 destinos (Slack, Teams, PagerDuty, webhook) los crea un admin \u00b7 \u0003no_alert_for_skipped_runs\u0003."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

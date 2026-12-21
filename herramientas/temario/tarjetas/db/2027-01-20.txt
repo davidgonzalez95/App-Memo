@@ -1,0 +1,19 @@
+# Eventos de notificación de un job
+> 2
+
+# Umbral de duración frente a timeout
+> 3
++ Duración (**health**, RUN_DURATION_SECONDS) = **solo aviso**; timeout = **cancela** y el run acaba Timed out.
+
+# ¿Quién crea los destinos de Slack, Teams o PagerDuty?
+> 4
+
+# Avisar del retraso de un stream
+> 5
++ Evento **on_streaming_backlog_exceeded**.
+
+# No recibir un aviso por cada reintento
+> 7
+
+# Notificación del job frente a alerta de SQL
+> 8

@@ -1,0 +1,23 @@
+# Las cuatro opciones de cómputo de una tarea
+> 2
+
+# Compartir un job cluster entre tareas
+> 3
++ Se define una vez en **job_clusters** y cada tarea lo nombra con **job_cluster_key**.
+
+# Librerías en serverless para jobs
++ Scripts y wheels en serverless llevan sus librerías en un **entorno** (**environments** + **environment_key**), no en las libraries de un cluster.
+
+# ¿Qué es una política de cómputo?
+> 4
++ Sin permiso para crear clusters libres, solo se pueden crear con políticas en las que tienes **CAN USE**.
+
+# Leer una política: fixed, allowlist, range
+> 5 6
+
+# ¿Un job cluster lo usan otros jobs o un notebook?
+> 7
+
+# All-purpose para un job de producción
+> 8
++ Mejor job cluster o serverless.

@@ -16,3 +16,15 @@
 # Por tabla frente a ABAC
 > 6
 + Crear una política exige **MANAGE** u **ownership** del catálogo o esquema.
+
+# has_tag frente a has_tag_value
++ **has_tag('pii')**: cualquier valor. **has_tag_value('pii', 'email')**: solo ese valor.
++ Máscara: **ON COLUMN c**. Filtro: **USING COLUMNS (r)**. Sin WHEN, mira **todas** las tablas de su ámbito.
+
+# Qué protege una política ABAC
++ Solo columnas **con la etiqueta** y dentro de su **ámbito** (catálogo o esquema). Sin etiqueta, sin protección; UNSET TAGS la saca.
++ **No da permisos**: siguen haciendo falta los GRANT. Usa funciones SQL normales, las mismas de SET MASK.
+
+# Etiquetar y borrar políticas
++ Etiquetar pide **APPLY TAG**. Tabla: ALTER TABLE t **SET TAGS** ('sensibilidad' = 'alta'). Una governed tag rechaza valores no permitidos.
++ Borrar: **DROP POLICY** nombre **ON CATALOG** x.

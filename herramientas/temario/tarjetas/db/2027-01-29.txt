@@ -1,0 +1,21 @@
+# Secret scope desde la CLI
+> 1
+
+# Permisos de un secret scope
+> 2
+
+# Leer secretos en un notebook
+> 3
++ **list** enseña solo las claves, nunca los valores.
+
+# ¿La redacción [REDACTED] protege el secreto?
+> 4
+
+# Secreto en la configuración del cluster
++ **{{secrets/scope/clave}}** en la Spark config o en una variable de entorno: el valor no queda escrito.
+
+# Buenas prácticas de acceso
+> 8
+
+# Service principal en GRANT y en run_as
+> 9

@@ -102,7 +102,7 @@
 - INSERT INTO must use the three-level name hive_metastore.pg.customers
 - PostgreSQL tables must first be converted to Delta with CONVERT TO DELTA
 ! Lakehouse Federation consulta la base de datos externa sin copiarla, y solo para leer. Para escribir hay que hacerlo en la propia base de datos.
-@ s2
+@ 2027-01-27
 
 ? What is the value of contact for a row with email = NULL and phone = '555-123'?
 ? F.coalesce("email", "phone", F.lit("none"))

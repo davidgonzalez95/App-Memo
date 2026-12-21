@@ -1,0 +1,19 @@
+# git_branch, git_tag o git_commit
+> 2
+
+# Merge a main a mitad de un run: ¿qué código usa?
++ Al arrancar, el run toma una foto del repo en **un commit**: **todas las tareas** de ese run usan ese mismo commit.
++ El merge entra en el **siguiente** run. El SHA usado se ve en los detalles de la tarea.
+
+# Ruta de una Git folder frente a git_source
+> 4
+
+# source: GIT frente a WORKSPACE
+> 6
++ Las rutas con GIT son **relativas a la raíz del repo**, sin /Workspace.
+
+# Qué necesita y qué no puede una tarea que lee de Git
+> 7 8
+
+# Bundles y git_source
+> 9

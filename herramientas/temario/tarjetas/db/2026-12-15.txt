@@ -14,3 +14,10 @@
 
 # Dependencias dentro del mismo job
 + Con el **DAG** (depends_on), no con triggers.
+
+# ¿Programado vale para ficheros?
++ Sí, si llegan en una **ventana conocida** y hay margen (llega 1:00–1:30, cron 3:00, informe a las 7:00).
++ Si el negocio pide una hora fija con lo que haya llegado, o debe correr aunque no haya datos (informe con ceros), también **programado**.
+
+# Notebook que vigila una carpeta en bucle
++ Mal: paga un cluster todo el día. Mejor un job con **file arrival** sobre ese volumen.

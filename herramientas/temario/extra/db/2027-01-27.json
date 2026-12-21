@@ -1,0 +1,97 @@
+{
+ "f": "2027-01-27",
+ "g": "7.2",
+ "t": "Compartir y federar con gobierno: Delta Sharing y Lakehouse Federation",
+ "s": "Miércoles",
+ "b": [
+  {
+   "t": "p",
+   "x": "Dos herramientas para cruzar la frontera de tu metastore sin perder el gobierno de Unity Catalog, y en sentidos contrarios: con \u0001Delta Sharing\u0001 \u0001das\u0001 tus datos a otros sin copiarlos; con \u0001Lakehouse Federation\u0001 \u0001consultas\u0001 desde Databricks una base de datos de fuera sin copiarla. Como una biblioteca: Delta Sharing es prestar libros a otra biblioteca; Federation es consultar el catálogo de otra sin traerte sus libros."
+  },
+  {
+   "t": "p",
+   "x": "\u0001Delta Sharing\u0001 es un protocolo abierto. Dos objetos de UC: el \u0001share\u0001 (qué se comparte: tablas, vistas, volúmenes…) y el \u0001recipient\u0001 (con quién). Los datos no se copian: el destinatario lee los datos vivos del proveedor, y \u0001solo para leer\u0001. Hay dos formas:"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "",
+     "\u0001Databricks-to-Databricks\u0001",
+     "\u0001Open sharing\u0001"
+    ],
+    [
+     "Quién recibe",
+     "Otro Databricks con Unity Catalog",
+     "Cualquier cliente: pandas, Spark, Power BI…"
+    ],
+    [
+     "Cómo se identifica",
+     "Con su \u0001sharing identifier\u0001 (el de su metastore)",
+     "Con un fichero de credenciales (token) que descarga de un enlace de activación"
+    ],
+    [
+     "Cómo lo usa",
+     "Crea un \u0001catálogo\u0001 a partir del share y lo gobierna con GRANT",
+     "Lee con el conector de Delta Sharing"
+    ]
+   ]
+  },
+  {
+   "t": "codigo",
+   "x": "-- Proveedor\nCREATE SHARE ventas_socios;\nALTER SHARE ventas_socios\n  ADD TABLE ventas.gold.diario WITH HISTORY;\nCREATE RECIPIENT acme\n  USING ID 'aws:eu-west-1:<id-del-metastore-de-acme>';\nGRANT SELECT ON SHARE ventas_socios TO RECIPIENT acme;\n\n-- Destinatario (Databricks de acme)\nCREATE CATALOG de_ventas USING SHARE proveedor_x.ventas_socios;\nSELECT * FROM de_ventas.gold.diario;   -- solo lectura"
+  },
+  {
+   "t": "p",
+   "x": "\u0003WITH HISTORY\u0003 comparte también el historial de la tabla: así el destinatario puede usar \u0001time travel\u0001 y leerla \u0001en streaming\u0001. Ojo con el coste: si el destinatario está en otra región u otra nube, cada lectura saca datos de tu nube y genera \u0001costes de salida de datos\u0001 (egress) en la cuenta del proveedor."
+  },
+  {
+   "t": "p",
+   "x": "\u0001Lakehouse Federation\u0001 consulta bases de datos externas (PostgreSQL, MySQL, SQL Server, Snowflake, BigQuery, Redshift…) desde Databricks. Dos objetos: una \u0001connection\u0001 (cómo llegar y con qué credenciales) y un \u0001foreign catalog\u0001 (la base de datos vista como un catálogo de UC). Después se gobierna como cualquier catálogo: GRANT, linaje y auditoría."
+  },
+  {
+   "t": "codigo",
+   "x": "CREATE CONNECTION pg_tienda TYPE postgresql\nOPTIONS (host 'pg.empresa.com', port '5432',\n         user secret('bd', 'usuario'),\n         password secret('bd', 'clave'));\nCREATE FOREIGN CATALOG tienda_pg USING CONNECTION pg_tienda\nOPTIONS (database 'tienda');\nGRANT USE CATALOG ON CATALOG tienda_pg TO `analistas`;\nSELECT * FROM tienda_pg.public.clientes WHERE pais = 'ES';\n-- el filtro se manda a PostgreSQL; solo lectura"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Necesidad\u0001",
+     "\u0001Herramienta\u0001"
+    ],
+    [
+     "Dar datos a un socio, sin copiarlos",
+     "Delta Sharing"
+    ],
+    [
+     "Consultar una base de datos externa de vez en cuando, sin copiarla",
+     "Lakehouse Federation"
+    ],
+    [
+     "Usar esos datos a diario en pipelines pesados",
+     "Copiarlos: Lakeflow Connect o JDBC (2.7–2.8)"
+    ]
+   ]
+  },
+  {
+   "t": "li",
+   "x": "• En los dos casos lo recibido es \u0001de solo lectura\u0001: ni el destinatario cambia los datos del proveedor ni Databricks escribe en la base federada."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"compartir una tabla con un socio dándole \u0003SELECT\u0003 en la tabla\" → a alguien de fuera no se le hace GRANT en la tabla: se crea un share y un recipient y se hace \u0003GRANT SELECT ON SHARE\u0003. Y \"Federation copia los datos\" → no: consulta en el sitio."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 Delta Sharing = share + recipient, sin copiar, solo lectura · D2D con sharing identifier y catálogo USING SHARE · open sharing con token · WITH HISTORY = time travel y streaming · egress entre regiones · Federation = connection + foreign catalog, solo lectura, gobernado por UC."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

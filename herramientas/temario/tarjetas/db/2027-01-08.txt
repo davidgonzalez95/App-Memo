@@ -14,3 +14,14 @@
 # Bloquear una tabla en Unity Catalog
 > a9:0
 + O dar el permiso **más abajo** (solo a los esquemas que sí deben ver), o una **política ABAC**.
+
+# Al transferir la ownership
++ ALTER TABLE/SCHEMA/CATALOG … **OWNER TO**. Los GRANT que había **siguen igual**; el antiguo owner **pierde** sus privilegios de owner.
++ Owner puede ser un usuario, un service principal o un grupo.
+
+# Tabla nueva en un esquema ajeno: ¿quién es owner?
++ **Quien la crea**, no el owner del esquema. Y el owner de una **vista** lee las tablas de debajo con sus privilegios: si pierde SELECT, la vista falla para todos.
+
+# MANAGE no es leer
++ MANAGE da y quita permisos (también los que dieron otros), pero **no da SELECT** ni convierte en owner.
++ En Hive metastore, el DENY gana aunque esté en la base de datos y haya GRANT en la tabla.

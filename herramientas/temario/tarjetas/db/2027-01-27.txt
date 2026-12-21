@@ -1,0 +1,24 @@
+# Delta Sharing frente a Lakehouse Federation
+> 0
++ Sharing = **das** tus datos · Federation = **lees** una base de datos externa. Ninguno copia los datos.
+
+# Delta Sharing: Databricks-to-Databricks u open sharing
+> 2
+
+# Pasos de Delta Sharing (proveedor y destinatario)
+> 3
++ El destinatario Databricks crea un **catálogo USING SHARE** y es **solo lectura**.
+
+# ALTER SHARE … WITH HISTORY
++ Comparte el historial: el destinatario puede hacer **time travel** y leer **en streaming**.
++ Destinatario en otra región o nube → **costes de egress** para el proveedor.
+
+# Lakehouse Federation: qué se crea
+> 6
++ **Connection** (cómo llegar y credenciales) + **foreign catalog**. Se gobierna con GRANT, linaje y auditoría; **solo lectura**.
+
+# Sharing, Federation o copiar
+> 7
+
+# Compartir con un socio dando SELECT en la tabla
+> a9:0

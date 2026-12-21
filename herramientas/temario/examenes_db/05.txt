@@ -356,4 +356,4 @@
 - A service principal for the partner with SELECT on the catalog
 - A Git folder with exported copies of the tables
 ! En Delta Sharing con Unity Catalog se crea un share (lo que se comparte) y un recipient (con quién), y se le da acceso al share.
-@ s7
+@ 2027-01-27

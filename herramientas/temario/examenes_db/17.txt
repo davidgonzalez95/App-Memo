@@ -356,4 +356,4 @@
 - SHOW GRANTS ON TABLE finance.gold.payroll
 - The table's lineage graph in Catalog Explorer
 ! system.access.audit guarda los eventos de auditoría (quién hizo qué y desde dónde). DESCRIBE HISTORY solo muestra escrituras de la tabla y SHOW GRANTS solo dice quién puede leer, no quién leyó.
-@ s7
+@ 2027-01-26

@@ -1,0 +1,85 @@
+{
+ "f": "2027-01-19",
+ "g": "4.1",
+ "t": "El c\u00f3mputo de un job: job clusters, serverless, all-purpose y pol\u00edticas",
+ "s": "Martes",
+ "b": [
+  {
+   "t": "p",
+   "x": "Cada tarea dice \u0001d\u00f3nde corre\u0001. Hay cuatro opciones y el examen pregunta cu\u00e1l conviene: alquilar una furgoneta solo para la mudanza (job cluster), pedir un taxi que llega en segundos (serverless), usar el coche de la oficina que siempre est\u00e1 encendido (all-purpose) o el warehouse para lo que es solo SQL."
+  },
+  {
+   "t": "codigo",
+   "x": "job_clusters:\n  - job_cluster_key: etl              # definido una vez\n    new_cluster:\n      spark_version: 16.4.x-scala2.12\n      node_type_id: i3.xlarge\n      num_workers: 4\n      policy_id: 0004A1B2C3D4E5F6     # pol\u00edtica del equipo\ntasks:\n  - task_key: limpiar\n    job_cluster_key: etl              # las dos tareas\n  - task_key: unir                    # comparten el mismo\n    job_cluster_key: etl              # job cluster\n  - task_key: exportar                # sin cluster: serverless\n    environment_key: por_defecto\nenvironments:\n  - environment_key: por_defecto\n    spec:\n      dependencies: [\"requests==2.32.3\"]"
+  },
+  {
+   "t": "tabla",
+   "filas": [
+    [
+     "\u0001Opci\u00f3n\u0001",
+     "\u0001C\u00f3mo se pide\u0001",
+     "\u0001Cu\u00e1ndo\u0001"
+    ],
+    [
+     "Job cluster",
+     "\u0003job_clusters\u0003 + \u0003job_cluster_key\u0003 en cada tarea",
+     "Producci\u00f3n en cl\u00e1sico: se crea con el run y se borra al acabar"
+    ],
+    [
+     "Serverless para jobs",
+     "No poner cluster (la tarea sin c\u00f3mputo)",
+     "Arranque en segundos, sin elegir m\u00e1quinas"
+    ],
+    [
+     "All-purpose",
+     "\u0003existing_cluster_id\u0003",
+     "Pruebas y desarrollo; en producci\u00f3n, m\u00e1s caro"
+    ],
+    [
+     "SQL warehouse",
+     "\u0003warehouse_id\u0003",
+     "Tareas SQL y dbt"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Traza del YAML: arranca el run \u2192 se crea el cluster \u0003etl\u0003 \u2192 corren \u0003limpiar\u0003 y despu\u00e9s \u0003unir\u0003 en \u00e9l, sin esperar otro arranque \u2192 \u0003exportar\u0003 va en serverless con la librer\u00eda \u0003requests\u0003 \u2192 al acabar el run, \u0003etl\u0003 se borra. En serverless, las librer\u00edas de scripts y wheels se ponen en un \u0001entorno\u0001 (\u0003environments\u0003), no en \u0003libraries\u0003 del cluster."
+  },
+  {
+   "t": "p",
+   "x": "Una \u0001pol\u00edtica de c\u00f3mputo\u0001 (cluster policy) es el reglamento que el administrador pone a los clusters: qu\u00e9 m\u00e1quinas, cu\u00e1ntos workers, qu\u00e9 etiquetas. Quien no tiene permiso para crear clusters libres solo puede crearlos con las pol\u00edticas en las que tiene \u0001CAN USE\u0001."
+  },
+  {
+   "t": "codigo",
+   "x": "{\n  \"cluster_type\":     {\"type\": \"fixed\", \"value\": \"job\"},\n  \"node_type_id\":     {\"type\": \"allowlist\",\n                       \"values\": [\"i3.xlarge\", \"i3.2xlarge\"]},\n  \"autoscale.max_workers\": {\"type\": \"range\", \"maxValue\": 10},\n  \"custom_tags.equipo\":    {\"type\": \"fixed\", \"value\": \"datos\"}\n}"
+  },
+  {
+   "t": "li",
+   "x": "\u2022 L\u00ednea a l\u00ednea: solo para job clusters (\u0003fixed\u0003 = valor obligatorio), dos tipos de m\u00e1quina permitidos (\u0003allowlist\u0003), como mucho 10 workers (\u0003range\u0003) y la etiqueta \u0003equipo\u0003 puesta siempre, para repartir el coste."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Un job cluster es de \u0001su\u0001 job: lo comparten sus tareas, no otros jobs, y no se le puede conectar un notebook para trabajar."
+  },
+  {
+   "t": "li",
+   "x": "\u2022 Un all-purpose cobra a tarifa de all-purpose (m\u00e1s alta que job compute) y no se apaga al acabar el job."
+  },
+  {
+   "t": "aviso",
+   "et": null,
+   "b": [
+    {
+     "t": "p",
+     "x": "\u0001Trampa:\u0001 \"el job nocturno usa el cluster interactivo del equipo porque ya est\u00e1 encendido\" \u2192 job cluster o serverless, no all-purpose; \"limitar tama\u00f1o y tipo de m\u00e1quina de los clusters que crean los ingenieros\" \u2192 pol\u00edtica de c\u00f3mputo, no un aviso por email."
+    },
+    {
+     "t": "p",
+     "x": "\u0001Apunta:\u0001 \u0003job_clusters\u0003 + \u0003job_cluster_key\u0003 = compartido por las tareas del run \u00b7 sin cluster = serverless (+ \u0003environments\u0003) \u00b7 \u0003existing_cluster_id\u0003 = all-purpose \u00b7 pol\u00edtica = reglas + CAN USE."
+    }
+   ]
+  }
+ ],
+ "sol": []
+}

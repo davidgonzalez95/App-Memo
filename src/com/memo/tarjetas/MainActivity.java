@@ -500,14 +500,11 @@ public class MainActivity extends Activity {
             int nota = col.aj.entero("dbExNota_" + e.optString("id"), -1);
             LinearLayout f = UI.fila(this);
             f.setGravity(Gravity.CENTER_VERTICAL);
-            f.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 14));
-            LinearLayout iz = UI.columna(this);
+            // Una línea por simulacro: todos son de 45 preguntas y 90 min, no hace falta repetirlo.
+            f.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 12));
             TextView t = UI.texto(this, "Simulacro " + (i + 1), 16, UI.TINTA);
             t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            iz.addView(t);
-            org.json.JSONArray q = e.optJSONArray("q");
-            iz.addView(UI.texto(this, (q == null ? 0 : q.length()) + " preguntas · 90 min", 13, UI.GRIS));
-            f.addView(iz, UI.lpPeso(1));
+            f.addView(t, UI.lpPeso(1));
             f.addView(UI.texto(this, nota < 0 ? "Empezar ›" : nota + " %", nota < 0 ? 14 : 15, nota < 0 ? UI.GRIS : nota >= Temario.APROBADO_DB ? UI.VERDE : UI.ROJO));
             UI.pulsable(f);
             f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
@@ -2732,7 +2729,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.29", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.30", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

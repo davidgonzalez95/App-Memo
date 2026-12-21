@@ -14,3 +14,18 @@
 
 # API que falla de vez en cuando
 + Política de **reintentos** de la tarea con intervalo, no programar el job más a menudo.
+
+# Tarea sin política de reintentos
++ Por defecto **no se reintenta**: falla a la primera y sus dependientes quedan en Upstream failed.
++ Los reintentos se ponen **en cada tarea**, no en el job.
+
+# min_retry_interval_millis
++ Va en **milisegundos**: 5 min = **300000**. Con 300 serían 0,3 s.
++ timeout_seconds va en **segundos**: 45 min = 2700.
+
+# Tiempo máximo con timeout y reintentos
++ timeout 30 min, max_retries 2, retry_on_timeout, 5 min entre intentos: 30 + 5 + 30 + 5 + 30 = **100 min**.
+
+# Fallos pasajeros frente a fallos de código
++ **Reintentar sirve**: API caída unos minutos, red que se corta, máquinas que el proveedor recupera.
++ **No sirve**: errata, columna renombrada, tabla mal escrita. Arreglar y Repair run.
