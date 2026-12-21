@@ -1,0 +1,9 @@
+# Join por tienda y día
++ Lista de claves: sales.join(targets, **["store_id", "date"]**). Con una sola, filas multiplicadas.
+
+# Shuffle de un sort-merge join
++ Las filas **se mueven entre executors** para que las de la misma clave se encuentren.
++ Copiar la tabla pequeña a cada executor es el broadcast.
+
+# SQL UNION en PySpark
++ df1.union(df2)**.distinct()**. unionAll y union mantienen los repetidos.

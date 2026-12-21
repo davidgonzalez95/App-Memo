@@ -1,0 +1,15 @@
+# Qué es el DAG de un job
++ Tareas unidas por **depends_on** (flechas), **sin ciclos**.
++ Las que no dependen entre sí corren **en paralelo**. Para repetir, la tarea For each.
+
+# Run if
+> 3
++ Por defecto **All succeeded**: si falla una anterior, la tarea se salta (upstream failed).
+
+# Tarea de aviso solo si algo falla
++ Run if **At least one failed**.
+
+# Task values
++ dbutils.jobs.taskValues.**set**(key=..., value=...) y **get**(taskKey=..., key=..., default=...).
++ En parámetros: **{{tasks.contar.values.n_filas}}**.
++ Solo datos pequeños (contadores, fechas, rutas), no tablas.

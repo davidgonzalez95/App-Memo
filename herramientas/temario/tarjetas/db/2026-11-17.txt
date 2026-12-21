@@ -1,0 +1,14 @@
+# Sort-merge join frente a broadcast join
+> 4
+
+# Forzar el broadcast
++ PySpark: ventas.join(**broadcast(tiendas)**, "id_tienda").
++ SQL: /*+ **BROADCAST(t)** */.
+
+# ¿Cuándo hace broadcast Spark solo?
++ Si la tabla pesa menos de **spark.sql.autoBroadcastJoinThreshold** (**10 MB** por defecto).
++ **AQE** puede pasar a broadcast en plena ejecución si una tabla quedó pequeña tras filtrar.
+
+# Límites del broadcast
++ La copia tiene que **caber en la memoria** de cada executor.
++ En un left join, solo se puede hacer broadcast de la tabla de la **derecha**.

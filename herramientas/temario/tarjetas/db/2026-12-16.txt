@@ -1,0 +1,16 @@
+# Parámetros de job
+> 1 2
++ Se leen en el notebook con **dbutils.widgets.get("nombre")**.
+
+# Parámetros de job frente a base_parameters
++ **Parámetros de job**: los ven todas las tareas · **base_parameters**: solo esa tarea.
+
+# {{…}} dynamic value references
++ Se rellenan **al arrancar** el run: {{job.run_id}}, **{{job.start_time.iso_date}}**, {{job.parameters.x}}, {{tasks.contar.values.n}}.
+
+# Recargar un día sin tocar el código
+> a7:0
++ **Run now with different parameters** con otra fecha.
+
+# Enunciado → trigger o ajuste
+> 5

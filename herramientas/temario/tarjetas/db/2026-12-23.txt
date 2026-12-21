@@ -1,0 +1,14 @@
+# mode: development frente a production
+> 3
+
+# ¿Por qué cinco ingenieros no se pisan en dev?
++ El prefijo **[dev usuario]** separa sus jobs, y los **triggers pausados** evitan que se lancen solos.
+
+# run_as en prod
++ El job corre como un **service principal** («usuario robot»): no falla si quien lo desplegó se va.
+
+# git.branch en production
++ Rechaza el despliegue si no estás en esa rama (salvo **--force**).
+
+# Flujo típico de CI/CD
+> 5 6 7

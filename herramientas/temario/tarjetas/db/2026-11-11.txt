@@ -1,0 +1,11 @@
+# dropna y fillna
++ **dropna(subset=["id"])**: quita solo si falta la clave. dropna() a secas borra si falta cualquiera.
++ **fillna**: rellena según el tipo (fillna(0) solo toca numéricas).
+
+# coalesce y when/otherwise
++ **coalesce(a, b, c)** = primer valor no nulo.
++ **when(...).otherwise(...)** = CASE WHEN. Sin otherwise → NULL.
+
+# NULL en un filtro
++ WHERE pais **!=** 'ES' también pierde los NULL.
++ Para conservarlos: OR pais **IS NULL**. Nunca == None.

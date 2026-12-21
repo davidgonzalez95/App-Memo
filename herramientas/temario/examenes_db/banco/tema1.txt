@@ -1,0 +1,359 @@
+? A data engineer creates a notebook in their own workspace folder. Under which path does it live by default?
+= /Workspace/Users/<their email>/
+- /Workspace/Shared/
+- /Volumes/main/default/notebooks/
+- dbfs:/FileStore/notebooks/
+! Cada usuario tiene su carpeta en /Workspace/Users/<email>. Shared es para lo compartido y /Volumes es para ficheros de datos gobernados por Unity Catalog.
+@ s1
+
+? In a notebook whose default language is Python, an engineer wants one cell to run a SQL query. What should the cell start with?
+= %sql
+- %python sql
+- spark.sql without quotes
+- %md
+! Los comandos mágicos cambian el lenguaje de una celda: %sql, %python, %scala, %r. %md es para texto con formato.
+@ s1
+
+? A notebook must explain each step with headings and bullet lists that are not code. Which cell type is used?
+= A cell starting with %md
+- A cell starting with %sh
+- A Python cell with comments only
+- A cell starting with %run
+! %md escribe texto en Markdown dentro del notebook: títulos, listas, enlaces.
+@ s1
+
+? An engineer runs a cell that starts with %sh ls /tmp. Where does the command run?
+= On the driver node of the attached compute
+- On every worker node at the same time
+- In the Databricks control plane
+- On the engineer's laptop
+! %sh ejecuta órdenes de shell en el driver. No se reparte entre los workers.
+@ s1
+
+? A notebook must use an API password without writing it in the code. The password is stored in a secret scope named prod. Which call reads it?
+= dbutils.secrets.get(scope="prod", key="api_password")
+- dbutils.widgets.get("prod.api_password")
+- spark.conf.get("prod.api_password")
+- dbutils.fs.head("/secrets/prod/api_password")
+! dbutils.secrets.get lee un secreto de un scope; si alguien imprime el valor en el notebook, Databricks lo oculta como [REDACTED].
+@ s1
+
+? In a notebook, display(df) is used instead of df.show(). What does display add?
+= A rendered, sortable table in the notebook with built-in charts
+- It writes the DataFrame to a Delta table
+- It collects every row to the driver, unlike show
+- It runs the query on a SQL warehouse instead of the cluster
+! display enseña el resultado como tabla interactiva y deja crear gráficas en el notebook; show imprime texto plano.
+@ s1
+
+? Which statement about SQL warehouses is correct?
+= They run SQL queries for Databricks SQL, dashboards and SQL tasks, not general Python code
+- They run Python, Scala and R notebooks like any cluster
+- They are created for a single job and deleted at the end
+- They can only read tables in the Hive metastore
+! Un SQL warehouse es cómputo para SQL: el editor SQL, dashboards, alertas y tareas SQL de un job. Para Python se usa un cluster o serverless.
+@ s1
+
+? Which kind of SQL warehouse starts in seconds and has its compute managed in the Databricks account instead of the customer's cloud account?
+= Serverless SQL warehouse
+- Classic SQL warehouse
+- Pro SQL warehouse
+- All-purpose cluster with Photon
+! Serverless corre en la cuenta de Databricks y arranca en segundos. Classic y Pro levantan máquinas en la nube del cliente y tardan minutos.
+@ s1
+
+? A SQL warehouse used only in office hours keeps costing money at night with no queries. Which setting addresses this most directly?
+= Auto stop after a few minutes of inactivity
+- A larger cluster size
+- A higher maximum number of clusters
+- Photon turned off
+! Auto stop apaga el warehouse cuando lleva un rato sin consultas. Cambiar el tamaño o el escalado no evita pagar por un warehouse encendido sin uso.
+@ s1
+
+? An all-purpose cluster used for development is often left running over the weekend. Which setting prevents this cost?
+= Auto termination after a period of inactivity
+- Autoscaling with a minimum of 0 workers
+- A larger driver node
+- Photon acceleration
+! Auto termination apaga el cluster cuando lleva un tiempo sin actividad.
+@ s1
+
+? A cluster is configured with autoscaling between 2 and 10 workers. What does this mean?
+= Databricks adds or removes workers between 2 and 10 according to the workload
+- The cluster always runs 10 workers and reserves 2 for the driver
+- The cluster starts 2 workers per job and up to 10 jobs at once
+- The cluster restarts with 10 workers if 2 are not enough
+! Con autoscaling el número de workers sube y baja entre el mínimo y el máximo según la carga.
+@ s1
+
+? A job runs on a job cluster. What happens to that cluster when the job run ends?
+= It is terminated, and a new one is created for the next run
+- It keeps running for other users to attach notebooks
+- It becomes an all-purpose cluster until it is restarted
+- It is paused and reused by the next run of any job
+! El job cluster se crea para esa ejecución y se borra al acabar. Por eso es más barato que un all-purpose para producción.
+@ s1
+
+? Which statement about Photon is correct?
+= It is a native, vectorized query engine that runs existing Spark SQL and DataFrame code faster without code changes
+- It is a separate API that requires rewriting queries in a new language
+- It is a storage format that replaces Delta Lake
+- It only accelerates Python UDFs
+! Photon es un motor nativo que acelera SQL y DataFrames compatibles con la API de Spark, sin cambiar el código.
+@ s1
+
+? In a Databricks cluster, what does the driver do?
+= It plans the work, splits it into tasks and sends them to executors on the workers
+- It stores the Delta transaction log of every table
+- It processes all partitions while the workers store the data
+- It hosts the workspace UI and the notebooks
+! El driver coordina: crea el plan, lo parte en tasks y se las da a los executors, que procesan las particiones.
+@ s1
+
+? A data scientist needs common ML libraries such as scikit-learn, PyTorch and MLflow already installed on the cluster. Which runtime should be selected?
+= Databricks Runtime for Machine Learning
+- The standard Databricks Runtime with Photon
+- A SQL warehouse runtime
+- A Light runtime without libraries
+! Databricks Runtime ML trae ya instaladas las librerías habituales de aprendizaje automático.
+@ s1
+
+? A data engineer wants to run a notebook without choosing instance types, workers or runtime versions. Which compute should they attach?
+= Serverless compute for notebooks
+- A classic all-purpose cluster with autoscaling
+- A classic SQL warehouse
+- A job cluster defined in the notebook
+! Con serverless no se configura el cluster: Databricks gestiona las máquinas y arranca en segundos.
+@ s1
+
+? Where do serverless compute resources run?
+= In the serverless compute plane inside the Databricks account
+- In the customer's own cloud account, like classic compute
+- On the laptop of the user who starts the notebook
+- In the Unity Catalog metastore storage
+! El cómputo serverless corre en la cuenta de Databricks; el clásico corre en la cuenta de nube del cliente.
+@ s1
+
+? Which list shows the Unity Catalog object hierarchy from top to bottom?
+= Metastore, catalog, schema, then tables, views, volumes and functions
+- Workspace, cluster, database, then tables
+- Catalog, metastore, schema, then tables
+- Schema, catalog, table, then columns and volumes
+! Unity Catalog organiza todo en metastore → catálogo → esquema → objetos (tablas, vistas, volúmenes, funciones, modelos).
+@ s1
+
+? Which set of capabilities does Unity Catalog provide in one place?
+= Access control, auditing, lineage and data discovery across workspaces
+- Cluster autoscaling, Photon and job scheduling
+- Notebook versioning, Git integration and CI/CD
+- File compaction, VACUUM and Z-order
+! Unity Catalog es la capa de gobierno: permisos, auditoría, linaje y búsqueda de datos, para todos los workspaces que comparten el metastore.
+@ s1
+
+? An analyst wants to browse catalogs and tables, see their columns, owners and permissions, and open a table's lineage graph from the UI. Which tool should they use?
+= Catalog Explorer
+- The Spark UI
+- The Jobs UI
+- The cluster event log
+! Catalog Explorer es la parte de la UI para ver y gestionar los objetos de Unity Catalog, sus permisos y su linaje.
+@ s1
+
+? After enabling Unity Catalog, a workspace still has old tables from its built-in Hive metastore. How do they appear?
+= Under a catalog named hive_metastore, next to the Unity Catalog catalogs
+- They are deleted when Unity Catalog is enabled
+- They are moved automatically into the main catalog
+- They are hidden and can be read only with Spark RDDs
+! Las tablas antiguas siguen en el catálogo hive_metastore; no se migran solas a Unity Catalog.
+@ s1
+
+? A team registers trained ML models so that they are governed with the same permissions as their tables. Where are the models registered?
+= In Unity Catalog, as models inside a schema
+- In a Delta table with one row per model
+- In a volume as pickle files, with no registry
+- In the Hive metastore only
+! Unity Catalog también gobierna modelos de ML, con nombre de tres partes y permisos como el resto de objetos.
+@ s1
+
+? What is a Delta table physically made of?
+= Parquet data files plus a _delta_log folder with the transaction log
+- A single CSV file per partition with a header row
+- A database file stored in the control plane
+- JSON files only, one per row
+! Delta guarda los datos en ficheros Parquet y en _delta_log apunta cada cambio (commit). Ese log da las transacciones y el historial.
+@ s1
+
+? A job tries to append rows where the column amount is a STRING to a Delta table where amount is DOUBLE. What does Delta do?
+= It rejects the write because of schema enforcement
+- It casts the strings to DOUBLE silently
+- It adds a second column named amount_1
+- It writes the rows and sets amount to NULL
+! Delta comprueba el esquema al escribir y rechaza los datos que no encajan. Así no entra basura en la tabla.
+@ s1
+
+? A team stores data as plain Parquet files and needs to UPDATE and DELETE individual rows safely, with concurrent readers. What should they use?
+= Delta Lake tables, which support UPDATE, DELETE and MERGE with ACID transactions
+- More Parquet files, one per update
+- CSV files, which are easier to edit
+- A temporary view over the Parquet files
+! Parquet solo no tiene transacciones. Delta añade el log y permite UPDATE, DELETE y MERGE con garantías ACID.
+@ s1
+
+? On Databricks, an engineer runs CREATE TABLE sales.silver.orders AS SELECT ... without saying any format. Which format does the table use?
+= Delta Lake
+- Parquet without a transaction log
+- CSV
+- ORC
+! En Databricks el formato de tabla por defecto es Delta.
+@ s1
+
+? A DELETE removes a few rows from a very large Delta table that has deletion vectors enabled. What does Delta do?
+= It marks the deleted rows in deletion vectors instead of rewriting the whole data files right away
+- It rewrites every file of the table immediately
+- It moves the rows to a hidden recycle table
+- It deletes the transaction log entries of those rows
+! Con deletion vectors Delta apunta qué filas se borraron sin reescribir enseguida los ficheros enteros; la reescritura llega después, por ejemplo con OPTIMIZE.
+@ s1
+
+? In a medallion architecture, which layer typically holds business-level aggregates, such as daily revenue per store, used by dashboards?
+= Gold
+- Bronze
+- Silver
+- Landing
+! Gold sirve datos resumidos para negocio. Bronze es lo que llega tal cual y silver lo limpio y con tipos.
+@ s1
+
+? Which description best fits the silver layer?
+= Cleaned, deduplicated and correctly typed data, ready to be joined
+- Raw data exactly as received, including bad records
+- Aggregated KPIs designed for one dashboard
+- A backup copy of bronze in another region
+! Silver es la información de bronze ya limpia, sin duplicados y con tipos correctos.
+@ s1
+
+? Which statement describes the lakehouse architecture?
+= Data lives in open formats in cloud storage, with warehouse features such as transactions, governance and fast SQL
+- Data is stored only in a proprietary warehouse format
+- BI and data science use separate copies of every table
+- Only unstructured files are supported
+! El lakehouse une el lago (almacenamiento barato y abierto) con lo bueno del almacén de datos: transacciones, gobierno y SQL rápido.
+@ s1
+
+? Which list correctly matches the parts of Lakeflow with what they do?
+= Lakeflow Connect ingests, Lakeflow Spark Declarative Pipelines transform, Lakeflow Jobs orchestrate
+- Lakeflow Connect orchestrates, Lakeflow Jobs ingest, pipelines govern access
+- Lakeflow Connect shares data, Lakeflow Jobs store files, pipelines run SQL warehouses
+- All three are names for the same job scheduler
+! Lakeflow tiene tres piezas: Connect (traer datos), Spark Declarative Pipelines (transformarlos) y Jobs (ordenarlo y programarlo).
+@ s1
+
+? A company wants to ingest tickets from ServiceNow into Delta tables incrementally, with a managed connector and no custom API code. Which feature fits?
+= Lakeflow Connect
+- Delta Sharing
+- Databricks Marketplace
+- Lakehouse Federation
+! Lakeflow Connect tiene conectores gestionados para aplicaciones como ServiceNow, Salesforce o Workday, con carga incremental.
+@ s1
+
+? Business users want interactive visual reports with filters on gold tables, built in Databricks SQL and shared with colleagues. What should be created?
+= An AI/BI dashboard
+- A notebook with display() calls
+- A Lakeflow Job with a SQL task
+- A materialized view
+! Los dashboards de Databricks SQL (AI/BI) muestran gráficas con filtros sobre consultas y se comparten con otros usuarios.
+@ s1
+
+? Sales managers want to ask questions in plain language, such as "top 10 products last month", and get answers from curated tables. Which Databricks feature is designed for this?
+= An AI/BI Genie space on those tables
+- A Databricks SQL alert
+- A notebook widget
+- A row filter
+! Genie responde preguntas en lenguaje natural sobre las tablas que se le configuran.
+@ s1
+
+? An analyst wants to see how long their SQL queries took last week and inspect the plan of the slowest one. Where should they look?
+= Query history and the query profile in Databricks SQL
+- The cluster event log
+- DESCRIBE HISTORY on the queried tables
+- The Git folder of the analyst
+! El historial de consultas de Databricks SQL guarda cada consulta con su duración, y el perfil enseña su plan paso a paso.
+@ s1
+
+? A data provider wants to publish datasets so that other companies can discover them and request or get access. Which Databricks feature is built for this?
+= Databricks Marketplace
+- Catalog Explorer
+- Lakehouse Federation
+- Git folders
+! En el Marketplace los proveedores publican productos de datos; los consumidores los reciben por Delta Sharing.
+@ s1
+
+? A provider shares the table sales.gold.daily with a recipient using Delta Sharing in SQL. Which sequence is correct?
+= CREATE SHARE, ALTER SHARE ... ADD TABLE, CREATE RECIPIENT, then GRANT SELECT ON SHARE ... TO RECIPIENT
+- CREATE RECIPIENT, then GRANT SELECT ON TABLE sales.gold.daily TO the recipient
+- CREATE EXTERNAL LOCATION, then COPY INTO the recipient's bucket
+- CREATE SHARE, then ALTER TABLE ... SET TBLPROPERTIES ('shared' = 'true')
+! En Delta Sharing se crea un share, se le añaden tablas, se crea el destinatario (recipient) y se le da acceso al share.
+@ s1
+
+? A recipient receives a table through Delta Sharing. What can the recipient do with it?
+= Read it; they cannot modify the provider's data
+- Read and update it, and the changes return to the provider
+- Only download a CSV snapshot once
+- Change its permissions for the provider's users
+! Lo compartido es de solo lectura para quien lo recibe. Los datos siguen en casa del proveedor y no se copian.
+@ s1
+
+? A data engineer is stuck on a PySpark error in a notebook and wants AI help that knows the notebook's code and the tables in Unity Catalog. Which built-in feature fits?
+= Databricks Assistant
+- Databricks Marketplace
+- The Spark UI
+- A Databricks SQL alert
+! Databricks Assistant ayuda dentro de notebooks y del editor SQL a escribir, explicar y corregir código, con contexto de tus datos.
+@ s1
+
+? A team keeps reusable Python functions in a file utils.py next to its notebooks in the workspace. How can a notebook use them?
+= Import them as a normal Python module, since workspace files can be imported
+- Copy the functions into every notebook by hand
+- Store the file in a volume and read it with spark.read.text
+- Register the file as a Delta table
+! Los workspace files (.py) se pueden importar como módulos de Python desde notebooks de la misma carpeta o con la ruta añadida.
+@ s1
+
+? A notebook was overwritten by mistake an hour ago. The notebook is not in a Git folder. How can the engineer recover the previous content?
+= Restore an earlier version from the notebook's version history
+- Run RESTORE TABLE on the notebook's path
+- Use DESCRIBE HISTORY on the notebook
+- Recover it from the cluster event log
+! Los notebooks guardan su historial de versiones y se puede volver a una anterior. RESTORE y DESCRIBE HISTORY son para tablas Delta.
+@ s1
+
+? An engineer wants to run a finished notebook every morning at 6:00 without leaving the notebook UI. What does the Schedule option of the notebook create?
+= A Lakeflow Job with a notebook task and a time-based trigger
+- A materialized view with a SCHEDULE clause
+- A Delta Sharing share that refreshes daily
+- A SQL warehouse alert
+! Programar un notebook crea un job con una tarea de ese notebook y un horario.
+@ s1
+
+? A team wants to reduce cluster start time on classic compute by keeping some idle cloud instances ready to use. What is this feature called?
+= Instance pools
+- Cluster policies
+- Auto termination
+- Unity Catalog volumes
+! Un pool mantiene máquinas libres preparadas; los clusters que lo usan arrancan más rápido, aunque las máquinas en espera se pagan a la nube.
+@ s1
+
+? An admin wants to limit which instance types and maximum sizes users can choose when they create clusters, to control cost. What should be used?
+= Cluster policies
+- Instance pools
+- Unity Catalog grants on tables
+- SQL warehouse auto stop
+! Las cluster policies fijan qué configuraciones se pueden elegir al crear un cluster.
+@ s1
+
+? A FinOps analyst needs a SQL query of the DBUs used per workspace and per day. Which system table holds this?
+= system.billing.usage
+- system.access.audit
+- system.lakeflow.job_run_timeline
+- information_schema.tables
+! system.billing.usage guarda el consumo facturable. La de auditoría guarda accesos y la de Lakeflow, las ejecuciones de jobs.
+@ s1

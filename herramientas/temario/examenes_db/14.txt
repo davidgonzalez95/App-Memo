@@ -1,0 +1,402 @@
+? DESCRIBE HISTORY main.sales.orders shows:
+? version 10 WRITE (append)
+? version 11 MERGE
+? version 12 DELETE  (run by mistake, it is the latest)
+? Which statement undoes the DELETE?
+= RESTORE TABLE main.sales.orders TO VERSION AS OF 11
+- RESTORE TABLE main.sales.orders TO VERSION AS OF 12
+- RESTORE TABLE main.sales.orders TO VERSION AS OF 10
+- VACUUM main.sales.orders RETAIN 0 HOURS
+! Hay que volver a la versión de justo antes del error: la 11. La 12 es la del DELETE y la 10 perdería el MERGE.
+@ s1
+
+? Every night a team refreshes a test copy with:
+? CREATE OR REPLACE TABLE dev.sales.orders DEEP CLONE prod.sales.orders
+? What does the second night's run copy?
+= Only the data files that are new or changed since the previous clone
+- All data files again, from scratch
+- Nothing, because a deep clone cannot be replaced
+- Only the transaction log, without data files
+! DEEP CLONE copia datos y metadatos, y al repetirlo es incremental: solo copia lo que cambió.
+@ s1
+
+? Analysts must be able to time travel on main.sales.orders up to 30 days back, but VACUUM runs every night with the default settings. Which table property should be changed?
+= delta.deletedFileRetentionDuration = 'interval 30 days'
+- delta.logRetentionDuration = 'interval 7 days'
+- delta.columnMapping.mode = 'name'
+- delta.autoOptimize.optimizeWrite = 'true'
+! VACUUM borra los ficheros que llevan más del tiempo de retención sin usarse (7 días por defecto). Subirlo a 30 días conserva lo que necesita el time travel.
+@ s1
+
+? steps holds ["picked", "packed", "shipped"] for order 1. What does this return?
+? SELECT id, posexplode(steps) FROM orders WHERE id = 1
+= (1, 0, 'picked'), (1, 1, 'packed'), (1, 2, 'shipped')
+- (1, 1, 'picked'), (1, 2, 'packed'), (1, 3, 'shipped')
+- (1, 3, ['picked', 'packed', 'shipped'])
+- (1, 'picked'), (1, 'packed'), (1, 'shipped')
+! posexplode añade la posición de cada elemento (pos), empezando en 0, y el elemento (col).
+@ 2026-11-06
+
+? A row has id = 1 and city = 'Lyon'. What does this return?
+? SELECT to_json(struct(id, city)) FROM t
+= '{"id":1,"city":"Lyon"}'
+- A struct with the fields id and city
+- '[1, "Lyon"]'
+- NULL, because to_json needs a schema
+! to_json convierte un struct en texto JSON, con los nombres de los campos como claves. Es lo contrario de from_json.
+@ 2026-11-07
+
+? A query sorts orders by ORDER BY raw:total DESC, where raw is a JSON STRING column. An order with total 9 appears above an order with total 100. What is the fix?
+= ORDER BY raw:total::double DESC
+- ORDER BY raw.total DESC
+- ORDER BY to_json(raw:total) DESC
+- ORDER BY raw:total DESC NULLS LAST
+! El operador : devuelve texto, y como texto '9' va después de '100'. Hay que convertirlo a número con ::double.
+@ 2026-11-07
+
+? A new Auto Loader stream points at a folder that already contains three years of files. Only files that arrive from now on must be loaded. Which option does this?
+= cloudFiles.includeExistingFiles = "false"
+- cloudFiles.maxFilesPerTrigger = "0"
+- cloudFiles.schemaEvolutionMode = "none"
+- cloudFiles.useNotifications = "false"
+! includeExistingFiles = false hace que el primer arranque ignore los ficheros que ya están y solo procese los nuevos.
+@ s2
+
+? An Auto Loader stream reads CSV files that have a header line:
+? spark.readStream.format("cloudFiles")
+?   .option("cloudFiles.format", "csv")
+?   .option("cloudFiles.schemaLocation", ckpt)
+?   .load(src)
+? The header text appears as a data row in every file. What should be added?
+= .option("header", "true")
+- .option("cloudFiles.inferColumnTypes", "true")
+- .option("multiLine", "true")
+- .option("cloudFiles.schemaHints", "header")
+! Las opciones del formato CSV (header, sep…) se pasan igual que en spark.read. Sin header = true la primera línea es un dato más.
+@ s2
+
+? A landing folder receives .json files and also .tmp files written while uploads are in progress. The Auto Loader stream must ignore the .tmp files. Which option should be used?
+= .option("pathGlobFilter", "*.json")
+- .option("cloudFiles.format", "*.json")
+- .option("cloudFiles.schemaHints", "json")
+- .option("ignoreCorruptFiles", "tmp")
+! pathGlobFilter filtra por nombre de fichero: solo entran los que casan con *.json.
+@ s2
+
+? Before loading a new partner's CSV files, a data engineer wants COPY INTO to check that the data can be parsed and matches the table, without writing any rows. Which clause does this?
+= VALIDATE ALL
+- COPY_OPTIONS ('force' = 'false')
+- FORMAT_OPTIONS ('mode' = 'FAILFAST')
+- PATTERN = '*.csv'
+! Con VALIDATE, COPY INTO revisa los ficheros (o las primeras N filas) y devuelve el resultado sin cargar nada en la tabla.
+@ s2
+
+? On Databricks, this line fails with an error saying the path is not a Delta table:
+? df = spark.read.load("/Volumes/main/raw/files/sales.csv")
+? What is wrong?
+= The default format is Delta, so the CSV format must be given, for example spark.read.format("csv")
+- Volumes cannot be read with spark.read
+- load() only works with folders, not with single files
+- The file needs a schemaLocation before it can be read
+! En Databricks, load() sin formato asume Delta. Para un CSV hay que decirlo: format("csv") o spark.read.csv(...).
+@ s2
+
+? A team needs a place governed by Unity Catalog to store raw files for the schema main.raw, with storage chosen by Unity Catalog. Which statement creates it?
+= CREATE VOLUME main.raw.landing
+- CREATE EXTERNAL LOCATION main.raw.landing
+- CREATE TABLE main.raw.landing USING BINARYFILE
+- CREATE SCHEMA main.raw.landing MANAGED
+! Un volumen guarda ficheros (no tablas) con permisos de Unity Catalog. Sin LOCATION es managed: Unity Catalog elige dónde.
+@ s2
+
+? The column amount holds '12.50', 'N/A' and '7'. What does this return?
+? SELECT try_cast(amount AS DECIMAL(10,2)) FROM bronze.sales
+= 12.50, NULL and 7.00
+- 12.50, 0.00 and 7.00
+- An error, because 'N/A' is not a number
+- 12.50, 'N/A' and 7.00
+! try_cast devuelve NULL cuando no puede convertir y la carga sigue. CAST con ANSI activado fallaría.
+@ 2026-11-10
+
+? df has 5 rows (id, amount, country, email):
+? (1, 12.5, 'ES', 'a@x.com')
+? (2, NULL, NULL, 'b@x.com')
+? (3, -4.0, 'FR', NULL)
+? (NULL, 8.0, 'ES', 'c@x.com')
+? (5, 3.0, NULL, NULL)
+? How many rows does df.dropna(subset=["id", "amount"]).count() return?
+= 3
+- 1
+- 4
+- 2
+! Con subset solo mira id y amount: caen la fila 2 (amount NULL) y la de id NULL. Quedan la 1, la 3 y la 5.
+@ 2026-11-11
+
+? orders has (101, 'c1'), (102, 'c2') and (103, 'c9'). customers has ('c1', 'Ana'), ('c1', 'Ana B.') and ('c2', 'Luis'). How many rows does this return?
+? orders.join(customers, "customer_id", "left").count()
+= 4
+- 3
+- 2
+- 5
+! c1 está dos veces a la derecha, así que el pedido 101 sale dos veces; 102 una vez; 103 sale con NULL. Total, 4.
+@ 2026-11-13
+
+? A SQL query returns far more rows than expected and runs for hours:
+? SELECT o.id, s.city FROM orders o, stores s
+? What is the problem?
+= There is no join condition, so every order is paired with every store
+- The comma join removes duplicates and needs DISTINCT
+- Comma joins are always broadcast joins
+- The query needs LIMIT to return the first match only
+! Sin ON ni WHERE que una las tablas, sale un cross join: filas de orders por filas de stores. Falta la condición de la clave.
+@ 2026-11-18
+
+? a has 3 columns and b has 4 columns. What happens with a.union(b)?
+= It fails, because both sides need the same number of columns
+- It adds the missing column to a and fills it with NULL
+- It keeps only the first 3 columns of b
+- It matches the columns by name and drops the extra one
+! union exige el mismo número de columnas. Para rellenar las que faltan con NULL: unionByName(b, allowMissingColumns=True).
+@ 2026-11-18
+
+? A data engineer runs this without alias:
+? df.select("country", F.round("total", 1)).columns
+? What does it return?
+= ['country', 'round(total, 1)']
+- ['country', 'total']
+- ['country', 'col1']
+- ['country', 'round']
+! Sin alias, Spark pone de nombre la propia expresión. Con .alias("t") se le da un nombre claro.
+@ 2026-11-19
+
+? total holds 300, NULL and 900. In what order does this return them?
+? df.orderBy(F.col("total").desc())
+= 900, 300, NULL
+- NULL, 900, 300
+- 300, 900, NULL
+- 900, NULL, 300
+! En orden descendente los NULL van al final por defecto; en ascendente, al principio.
+@ 2026-11-20
+
+? silver.sales has delta.columnMapping.mode = 'name'. A data engineer runs ALTER TABLE silver.sales DROP COLUMN legacy_code on a 3 TB table. What happens?
+= The column disappears at once, without rewriting the data files
+- All 3 TB are rewritten without the column
+- It fails because DROP COLUMN needs CTAS
+- The column is kept but filled with NULL values
+! Con column mapping, borrar o renombrar una columna solo cambia los metadatos; los ficheros no se reescriben.
+@ 2026-11-20
+
+? This code must keep the most recent row per customer, but silver ends up with the oldest one:
+? w = Window.partitionBy("customer_id").orderBy("updated_at")
+? df.withColumn("rn", F.row_number().over(w)).filter("rn = 1")
+? What should change?
+= Order the window by F.col("updated_at").desc()
+- Use partitionBy("updated_at") instead of customer_id
+- Replace row_number with dropDuplicates(["customer_id"])
+- Filter rn = 2 instead of rn = 1
+! row_number da el 1 a la primera fila según el orden. En ascendente, la primera es la más antigua; hay que ordenar descendente.
+@ 2026-11-24
+
+? Adaptive Query Execution is turned off. A data engineer runs df.groupBy("country").count() on a table with 8 countries, with the default settings. How many tasks does the stage after the shuffle have?
+= 200, most of them empty
+- 8, one per country
+- 1, because the result is small
+- As many as input files
+! spark.sql.shuffle.partitions vale 200 por defecto. Sin AQE, salen 200 particiones aunque casi todas estén vacías.
+@ 2026-11-26
+
+? A fallback task must run only when both load_primary and load_backup have failed. Which Run if condition should it use?
+= All failed
+- At least one failed
+- None failed
+- All done
+! All failed corre solo si fallan todas las anteriores. At least one failed correría con un solo fallo.
+@ 2026-12-09
+
+? The team packages its ETL code as a Python wheel with an entry point, and a job must run that entry point. Which task type should be used?
+= Python wheel task
+- Notebook task that runs %pip install on the wheel
+- SQL task pointing to the wheel file
+- Run Job task with the wheel path
+! La tarea Python wheel ejecuta el entry point de un paquete. Las tareas SQL son para consultas en un SQL warehouse.
+@ 2026-12-03
+
+? A job parameter env has default: dev. An operator clicks Run now with different parameters and sets env = prod. Which value do the tasks receive in that run?
+= prod, only for that run
+- dev, because the default always wins
+- prod, and the default is changed to prod for future runs
+- Both values, as a list
+! Run now with different parameters cambia el valor solo para esa ejecución; el default sigue siendo dev.
+@ 2026-12-16
+
+? A job has this trigger:
+? table_update:
+?   table_names: [main.silver.orders, main.silver.customers]
+?   condition: ANY_UPDATED
+? Only main.silver.orders receives new data. What happens?
+= The job is triggered, because one updated table is enough
+- Nothing, because both tables must be updated
+- The job runs twice, once per table in the list
+- The trigger fails because the tables are in the same schema
+! ANY_UPDATED arranca el job cuando cambia cualquiera de las tablas de la lista. Para esperar a todas, ALL_UPDATED.
+@ 2026-12-14
+
+? A file arrival trigger has wait_after_last_change_seconds: 120. Files arrive at 10:00 and 10:01 and then nothing more. When does the job start?
+= About 10:03, once, with both files
+- At 10:00 and again at 10:01
+- At 10:02, with only the first file
+- At 10:05, after five minutes without changes
+! El trigger espera 2 minutos sin ficheros nuevos antes de arrancar: el último llegó a las 10:01, así que arranca hacia las 10:03 con los dos.
+@ 2026-12-14
+
+? A job has quartz_cron_expression: "0 0 */2 * * ?". When does it run?
+= Every two hours, on the hour
+- Every two minutes
+- At 02:00 every day
+- Every second day at midnight
+! Quartz: segundos, minutos, horas… */2 en el campo de las horas significa cada dos horas, en el minuto 0.
+@ 2026-12-14
+
+? A task calls an unstable API. It must be tried up to 2 more times, waiting 5 minutes between attempts. Which task settings do this?
+= max_retries: 2 and min_retry_interval_millis: 300000
+- max_retries: 3 and timeout_seconds: 300
+- max_concurrent_runs: 2 and retry_on_timeout: true
+- min_retry_interval_millis: 2 and max_retries: 300000
+! max_retries son los reintentos y min_retry_interval_millis el tiempo entre ellos en milisegundos (300000 = 5 min).
+@ 2026-12-10
+
+? Which of these actions must happen in the Git provider (for example GitHub) rather than in a Databricks Git folder?
+= Approving a pull request
+- Merging one branch into another
+- Creating a new branch from main
+- Committing and pushing changes
+! Clonar, crear ramas, commit, push, pull e incluso merge se pueden hacer en la Git folder; revisar y aprobar una PR, solo en el proveedor.
+@ 2026-12-18
+
+? Each engineer should clone the team repository into their own Git folder. Where is it normally created?
+= Under their user folder, such as /Workspace/Users/ana@acme.com/etl
+- Under /Workspace/Shared/etl, shared by the whole team
+- Under /Volumes/main/git/etl
+- Under dbfs:/repos/etl
+! Cada usuario trabaja en su propia Git folder dentro de su carpeta de usuario; compartir una hace que se pisen los cambios.
+@ 2026-12-17
+
+? An engineer runs databricks bundle deploy -t dev from their home folder and gets an error that no databricks.yml can be found. What is the cause?
+= The command must run inside the bundle folder, where databricks.yml is
+- The dev target is missing default: true
+- The CLI must be logged in with a service principal
+- databricks.yml must be uploaded to the workspace first
+! Los comandos de bundle buscan databricks.yml en la carpeta donde se lanzan (o encima). Hay que ejecutarlos desde la raíz del bundle.
+@ 2026-12-24
+
+? A team uses bundles with the targets dev, test and prod. In the usual CI/CD flow, when is the prod target deployed?
+= After the pull request is merged into main, by CI using a service principal
+- When each engineer runs deploy from their own branch
+- Before the pull request is opened, to test the code in production
+- Never by CI, only by hand from the Jobs UI
+! Cada uno despliega en dev desde su rama; al aprobar la PR, CI despliega en test; tras el merge a main, CI despliega en prod con el service principal.
+@ 2026-12-23
+
+? databricks.yml is in the root of the repository and the notebook is at src/clean.py. A task uses notebook_path: ./src/clean.py. What does the path refer to?
+= The file src/clean.py of the bundle, relative to databricks.yml
+- A file in the current user's home folder in the workspace
+- A notebook in the folder /Workspace/src on any workspace
+- A path inside the default Unity Catalog volume
+! Las rutas relativas del bundle parten del fichero YAML que las define. Al desplegar, el bundle sube el fichero y ajusta la ruta.
+@ 2026-12-21
+
+? Queries now filter a 5 TB table by a new column. Table A uses ZORDER BY and table B uses Liquid Clustering. What does changing the column cost on each?
+= A needs OPTIMIZE ZORDER BY to rewrite everything; B needs ALTER TABLE CLUSTER BY and an incremental OPTIMIZE
+- Both need the whole table rewritten
+- A needs only ALTER TABLE; B needs the whole table rewritten
+- Neither needs anything, because data skipping adapts by itself
+! Cambiar las columnas de Z-order obliga a reordenar toda la tabla. Liquid cambia las claves con ALTER y OPTIMIZE agrupa solo lo que falta.
+@ 2026-12-31
+
+? The platform team wants Databricks to run OPTIMIZE, VACUUM and ANALYZE automatically on the managed tables of one schema only. Which statement does this?
+= ALTER SCHEMA main.gold ENABLE PREDICTIVE OPTIMIZATION
+- ALTER TABLE main.gold.* SET TBLPROPERTIES ('optimize' = 'auto')
+- OPTIMIZE main.gold AUTO
+- ALTER SCHEMA main.gold CLUSTER BY AUTO
+! Predictive optimization se activa por cuenta, catálogo o esquema, y solo actúa en tablas managed de Unity Catalog.
+@ 2026-12-31
+
+? After someone installs a library on a shared cluster's Libraries tab, other notebooks fail with:
+? ImportError: cannot import name '...' from 'pandas'
+? What is the most likely cause?
+= The new library required an older pandas version that conflicts with the one in Databricks Runtime
+- pandas was removed from Databricks Runtime by the cluster restart
+- The notebooks need USE SCHEMA on the library's catalog
+- The cluster ran out of disk space while installing
+! Es un conflicto de librerías: la nueva pidió otra versión de pandas y rompió a los demás. Mejor %pip en el notebook que la necesita y fijar versiones.
+@ 2027-01-04
+
+? A notebook cell runs:
+? n = df.count()
+? df.write.saveAsTable("main.silver.events")
+? Why does the Spark UI show (at least) two jobs for this cell?
+= Each action, count() and the write, launches its own Spark job
+- Each job corresponds to one worker of the cluster
+- Spark always splits a cell into one job per line
+- The second job is a retry of the first one
+! Las transformaciones no ejecutan nada; cada acción (count, write, show…) lanza un job. Dentro de cada job, los shuffles separan stages.
+@ 2026-12-29
+
+? SHOW GRANTS ON SCHEMA main.gold returns:
+? analysts  SELECT     main.gold
+? analysts  USE SCHEMA main.gold
+? The group also has USE CATALOG on main. Tomorrow a new table main.gold.margins is created. Can analysts read it?
+= Yes, SELECT on the schema is inherited by tables created later
+- No, they need a new GRANT on each new table
+- Only after the table owner runs SHOW GRANTS on it
+- Only if the table is a view
+! Un privilegio dado en el esquema baja a todo lo que hay dentro, también a lo que se cree después.
+@ 2027-01-07
+
+? The group data_team must create new schemas in the catalog dev. Which statement gives them that?
+= GRANT USE CATALOG, CREATE SCHEMA ON CATALOG dev TO `data_team`
+- GRANT CREATE TABLE ON CATALOG dev TO `data_team`
+- GRANT MODIFY ON CATALOG dev TO `data_team`
+- GRANT CREATE SCHEMA ON SCHEMA dev.default TO `data_team`
+! Los esquemas se crean dentro de un catálogo: hace falta CREATE SCHEMA en el catálogo y USE CATALOG para entrar en él.
+@ 2027-01-07
+
+? The schema main.gold is owned by an engineer who is leaving. Which statement makes the group data_team its owner?
+= ALTER SCHEMA main.gold OWNER TO `data_team`
+- GRANT OWNERSHIP ON SCHEMA main.gold TO `data_team`
+- GRANT ALL PRIVILEGES ON SCHEMA main.gold TO `data_team`
+- ALTER SCHEMA main.gold SET OWNER `data_team`
+! La propiedad se cambia con ALTER … OWNER TO. Dar ALL PRIVILEGES no cambia quién es el owner.
+@ 2027-01-08
+
+? The owner of main.hr.payroll left the company, and nobody else has MANAGE on the table. Which principal can always transfer its ownership?
+= A metastore admin
+- Any user with SELECT on the table
+- Any workspace user with Commit & Push rights
+- Nobody; the table must be recreated
+! Un metastore admin puede cambiar el owner de cualquier objeto. Por eso conviene que los owners sean grupos, no personas.
+@ 2027-01-08
+
+? The column email of main.crm.clients has a mask that is no longer needed. Which statement removes it?
+= ALTER TABLE main.crm.clients ALTER COLUMN email DROP MASK
+- DROP FUNCTION main.crm.clients.email
+- ALTER TABLE main.crm.clients DROP ROW FILTER
+- REVOKE MASK ON COLUMN email FROM `account users`
+! La máscara se quita en la columna con DROP MASK. DROP ROW FILTER es para los filtros de filas.
+@ 2027-01-11
+
+? A partner group must upload files into the volume main.raw.incoming, and also list and read them. They already have USE CATALOG and USE SCHEMA. Which privileges do they need on the volume?
+= READ VOLUME and WRITE VOLUME
+- SELECT and MODIFY
+- READ FILES and WRITE FILES
+- CREATE TABLE and MODIFY
+! En los volúmenes, leer ficheros es READ VOLUME y subirlos o borrarlos es WRITE VOLUME. SELECT y MODIFY son para tablas.
+@ s7
+
+? The external Delta table main.bronze.raw_events with LOCATION 's3://acme/raw_events' was dropped by mistake. What is the quickest way to get it back with its data?
+= Run CREATE TABLE main.bronze.raw_events LOCATION 's3://acme/raw_events' again
+- Run UNDROP TABLE, which only works for external tables
+- Restore the files from the cloud provider's backup
+- Run RESTORE TABLE main.bronze.raw_events TO VERSION AS OF 0
+! DROP de una tabla external solo borra los metadatos; los ficheros (y el log de Delta) siguen ahí. Volver a crearla en la misma ruta la recupera.
+@ 2027-01-06

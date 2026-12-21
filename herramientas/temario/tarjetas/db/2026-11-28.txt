@@ -1,0 +1,8 @@
+# Una fila por pedido con su lista de productos
++ groupBy("order_id").agg(F.**collect_list**("product")): con repetidos. collect_set los quitaría.
+
+# count de una columna con NULL
++ 1.000 filas, 120 email NULL → count("email") = **880**. count("*") daría 1.000.
+
+# De 200 ficheros pequeños a 8
++ **.coalesce(8)** antes del write: sin shuffle completo.

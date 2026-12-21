@@ -1,0 +1,14 @@
+# Comandos del bundle
+> 4
+
+# Comprobar el yml en CI sin cambiar nada
++ **databricks bundle validate**: detecta un ${var.x} sin valor antes de desplegar.
+
+# Autenticarse en CI
++ **Service principal con OAuth** (DATABRICKS_CLIENT_ID y DATABRICKS_CLIENT_SECRET), nunca el token personal de alguien. En local: **databricks auth login**.
+
+# ¿Qué nombre usa bundle run?
++ La **clave del recurso** en resources.jobs (carga_diaria), no el nombre de la UI.
+
+# deploy dos veces
++ Es repetible: si el job ya existe, **lo actualiza**, no crea otro.

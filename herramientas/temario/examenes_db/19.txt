@@ -1,0 +1,359 @@
+? A company has two Databricks workspaces in the same cloud region, one for engineering and one for analytics. Both must see the same Unity Catalog catalogs and the same grants, without copying data. How is this achieved?
+= Attach both workspaces to the same Unity Catalog metastore for that region
+- Create a separate metastore in each workspace and sync them nightly
+- Copy the tables from one workspace to the other with Delta Sharing every day
+- Use the Hive metastore of the engineering workspace in both
+! Un metastore de Unity Catalog se comparte entre los workspaces de una región: los dos ven los mismos catálogos y permisos. Delta Sharing es para compartir con otros, no para el mismo dueño en la misma región.
+@ s1
+
+? A company keeps one copy of its data in a cloud data lake for data science and another copy in a data warehouse for BI, and the two copies often disagree. Which design removes the second copy while serving both uses?
+= A lakehouse: open Delta tables in the lake used by both BI and ML, governed by Unity Catalog
+- A bigger data warehouse that also stores the raw files for data science
+- A second data lake for BI, synced from the first every hour
+- A data warehouse for everything, with ML models trained on CSV exports
+! El lakehouse junta las dos cosas: datos en formato abierto (Delta) en el lago, con transacciones y gobierno, que sirven tanto para BI como para ciencia de datos.
+@ s1
+
+? An operations team wants an email every hour if the number of failed orders in the last hour is above 100. The check is a single SQL query on a Delta table. Which Databricks SQL feature fits best?
+= A Databricks SQL alert on the query, with a schedule and a threshold
+- A dashboard that the team refreshes by hand every hour
+- A materialized view with SCHEDULE EVERY 1 HOUR
+- A row filter that hides orders that did not fail
+! Una alerta de Databricks SQL ejecuta la consulta con una programación y avisa cuando el resultado cruza un umbral. Una vista materializada se refresca, pero no avisa a nadie.
+@ s1
+
+? spark.readStream.format("cloudFiles").load("/Volumes/main/raw/landing/") fails at start. The files are Parquet. Which option is missing?
+= cloudFiles.format set to "parquet"
+- cloudFiles.useNotifications set to "true"
+- cloudFiles.inferColumnTypes set to "true"
+- cloudFiles.schemaEvolutionMode set to "rescue"
+! Auto Loader necesita saber el formato de los ficheros con cloudFiles.format (json, csv, parquet…). El resto de opciones son opcionales.
+@ s2
+
+? Two Auto Loader streams read two different folders and write two different bronze tables. To save time, an engineer gave both the same checkpointLocation. Strange errors and missed files follow. What is the fix?
+= Give each stream its own checkpoint location
+- Run the two streams on two different clusters with the same checkpoint
+- Add cloudFiles.schemaLocation to the shared checkpoint
+- Use trigger(availableNow=True) on both streams
+! El checkpoint es el marcapáginas de un stream concreto. Si dos streams comparten uno, se pisan el progreso. Cada stream necesita el suyo.
+@ s2
+
+? A stream must run all day on a cluster, but it should start a micro-batch only every 5 minutes, to make fewer, larger writes. Which trigger fits?
+= trigger(processingTime="5 minutes")
+- trigger(availableNow=True) in a job scheduled every 5 minutes
+- trigger(once=True)
+- No trigger, so it runs as fast as possible
+! processingTime lanza un micro-batch cada cierto tiempo con el stream siempre encendido. availableNow procesa lo pendiente y se para, que encaja con un job programado, pero no con un stream que corre todo el día.
+@ s2
+
+? A daily feed sends new customers and changes to existing customers. silver.customers must be updated where customer_id already exists and receive new rows otherwise, in one atomic operation. Which statement fits?
+= MERGE INTO silver.customers t USING updates s ON t.customer_id = s.customer_id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *
+- INSERT INTO silver.customers SELECT * FROM updates
+- INSERT OVERWRITE silver.customers SELECT * FROM updates
+- COPY INTO silver.customers FROM updates
+! MERGE hace upsert: actualiza las filas que casan y añade las nuevas, todo en una transacción. INSERT duplicaría clientes y INSERT OVERWRITE borraría los que no vienen en el fichero.
+@ s2
+
+? The column attrs has type MAP<STRING, STRING>, for example {"color": "red", "size": "M"}. The team needs one row per entry with two columns, the key and the value. Which call does this?
+= df.select("product_id", F.explode("attrs"))
+- df.select("product_id", F.explode_outer(F.array("attrs")))
+- df.select("product_id", F.inline("attrs"))
+- df.select("product_id", F.flatten("attrs"))
+! explode sobre un MAP da una fila por entrada con dos columnas, key y value. inline es para arrays de structs.
+@ s2
+
+? An engineer wants to parse a JSON text column with from_json but does not want to write the schema by hand. They have one representative JSON sample. Which function returns a schema that from_json can use?
+= schema_of_json with the sample string
+- to_json with the sample string
+- parse_json with the sample string
+- get_json_object with the path '$'
+! schema_of_json deduce el esquema a partir de un ejemplo, y ese esquema se pasa a from_json. parse_json convierte a VARIANT, no da un esquema.
+@ 2026-11-07
+
+? A notebook must be run by hand with a different start date each time, from a text box at the top of the notebook. Which code creates and reads that value?
+= dbutils.widgets.text("start", "2026-01-01") and then dbutils.widgets.get("start")
+- dbutils.jobs.taskValues.set("start") and then taskValues.get("start")
+- spark.conf.set("start", "2026-01-01") and then input("start")
+- %run ./config start=2026-01-01
+! Los widgets crean campos en la cabecera del notebook y se leen con dbutils.widgets.get; en un job, los parámetros llegan por esos mismos widgets.
+@ s2
+
+? A main notebook must run a child notebook with a timeout and use a status string that the child returns at the end. Which approach fits?
+= dbutils.notebook.run("child", 600) in the parent, and dbutils.notebook.exit("OK") in the child
+- %run ./child in the parent, and return "OK" at the end of the child
+- %run ./child in the parent, and dbutils.widgets.get("result") afterwards
+- dbutils.notebook.run("child") in the parent, and print("OK") in the child
+! dbutils.notebook.run lanza el hijo como ejecución aparte, con timeout, y recibe lo que pase dbutils.notebook.exit. %run mete el código del hijo en la misma sesión, sin timeout ni valor de vuelta.
+@ s2
+
+? A landing folder contains CSV files and also .log files written by the same tool. COPY INTO must load only the CSV files. Which clause does this?
+= PATTERN = '*.csv'
+- FILEFORMAT = CSV alone, which skips other extensions
+- FORMAT_OPTIONS ('header' = 'true')
+- COPY_OPTIONS ('force' = 'true')
+! PATTERN filtra qué ficheros de la carpeta se cargan. FILEFORMAT dice cómo leerlos, no cuáles elegir.
+@ s2
+
+? A silver job converts the column event_date with to_date(event_date, 'dd/mm/yyyy'). Every date ends up in January, although the strings are like 15/08/2026. What is wrong?
+= mm means minutes; the month pattern is MM, so it should be 'dd/MM/yyyy'
+- to_date needs the pattern 'yyyy-MM-dd' for every input
+- The column must be cast to DATE before calling to_date
+- The strings must be trimmed before using any pattern
+! En los patrones de fecha MM (mayúscula) es el mes y mm son los minutos. Con mm el mes no se lee y la fecha sale mal.
+@ 2026-11-10
+
+? In silver, NULL countries must become 'UNKNOWN' and NULL discounts must become 0, while other NULLs stay as they are. Which single call does this?
+= df.fillna({"country": "UNKNOWN", "discount": 0})
+- df.fillna("UNKNOWN").fillna(0)
+- df.dropna(subset=["country", "discount"])
+- df.fillna(0, subset=["country", "discount"])
+! fillna con un diccionario da un valor a cada columna. fillna("UNKNOWN") rellenaría todas las columnas de texto, no solo country, y 0 no encaja en una columna de texto.
+@ 2026-11-11
+
+? A silver job adds the column tier with F.when(F.col("amount") > 100, "high"). Orders of 100 or less show NULL in tier, but they should show "standard". What is missing?
+= .otherwise("standard") after the when
+- A second when for amount < 100
+- F.coalesce("amount", F.lit(0)) before the when
+- A cast of amount to DECIMAL before the when
+! Sin otherwise, lo que no cumple la condición queda NULL, como un CASE WHEN sin ELSE. Una segunda condición < 100 dejaría fuera justo el 100.
+@ 2026-11-11
+
+? df.explain() shows a SortMergeJoin, but the Spark UI of the finished query shows a BroadcastHashJoin for the same join. A filter left the dimension table very small. What explains the difference?
+= Adaptive Query Execution changed the join to broadcast at runtime, after seeing the real size
+- explain() always shows the wrong plan for joins on Databricks
+- The broadcast threshold was set to -1 in the session
+- The dimension table was cached, which forces a broadcast
+! AQE mira los datos reales tras cada shuffle y puede pasar un join a broadcast si una tabla salió pequeña después de filtrar. explain() enseña el plan de antes de ejecutar.
+@ 2026-11-17
+
+? A SQL-only team must keep the latest row per device_id, ordered by reading_ts. Which query does this in one statement?
+= SELECT * FROM readings QUALIFY ROW_NUMBER() OVER (PARTITION BY device_id ORDER BY reading_ts DESC) = 1
+- SELECT DISTINCT device_id, reading_ts FROM readings ORDER BY reading_ts DESC
+- SELECT * FROM readings GROUP BY device_id HAVING max(reading_ts)
+- SELECT * FROM readings WHERE ROW_NUMBER() OVER (PARTITION BY device_id) = 1
+! QUALIFY filtra por el resultado de una ventana, como HAVING filtra por un agregado. Una función de ventana no puede ir en WHERE.
+@ 2026-11-24
+
+? The column user_id has 5 distinct non-NULL values, and 40 rows have user_id NULL. What does countDistinct("user_id") return?
+= 5
+- 6
+- 45
+- NULL
+! countDistinct ignora los NULL: solo cuenta los valores distintos que existen.
+@ 2026-11-25
+
+? Business says that a NULL discount means no discount, so it is 0. The average discount computed with avg("discount") is higher than expected. What should be done?
+= Fill NULL with 0 before the average, for example fillna({"discount": 0})
+- Use count("discount") instead of avg
+- Use approx_count_distinct on the discount column
+- Use avg with a HAVING clause that removes NULLs
+! avg ignora los NULL: divide solo entre las filas con valor. Si NULL significa 0, hay que rellenarlo antes para que esas filas cuenten.
+@ 2026-11-25
+
+? A pipeline table has an expectation without ON VIOLATION. The data owner asks how many rows failed it in yesterday's update. Where can the engineer find the number?
+= In the pipeline's data quality metrics, shown in the UI and stored in the event log
+- In the table's DESCRIBE HISTORY, under rows removed
+- In the Spark UI of the cluster, under Spill (Disk)
+- Nowhere: warnings are not counted unless the rows are dropped
+! Una expectation sin ON VIOLATION deja pasar la fila y apunta el fallo en las métricas de calidad del pipeline, que se ven en la UI y en el event log.
+@ 2026-12-02
+
+? A data engineer runs ALTER TABLE silver.orders ADD CONSTRAINT qty_ok CHECK (qty > 0). It fails, although the syntax is correct. What is the most likely reason?
+= The table already contains rows with qty <= 0
+- CHECK constraints can only be added when the table is created
+- CHECK constraints work only in declarative pipelines
+- The table needs column mapping before any constraint is added
+! ADD CONSTRAINT revisa las filas que ya hay y falla si alguna la incumple. Primero hay que limpiar esas filas.
+@ 2026-12-02
+
+? Analysts in another team must query a filtered version of silver.orders from their own SQL warehouse, with access controlled by grants. A teammate created it with CREATE TEMP VIEW. Why is this a poor choice, and what should be used?
+= A temp view lives only in the creator's session; create a view in Unity Catalog and grant SELECT on it
+- A temp view is read-only; create a materialized view so analysts can write
+- A temp view cannot be filtered; create a streaming table instead
+- A temp view needs a cluster restart to be visible; restart and keep it
+! La vista temporal solo existe en la sesión que la creó y no está en Unity Catalog. Una vista normal en Unity Catalog se guarda, la ve quien tenga permiso y se controla con GRANT.
+@ 2026-11-30
+
+? A job has A → B → C → D in a chain. B (customers) and C (sales) both only need the output of A, and D needs both. The job takes too long. What should be changed?
+= Make B and C depend only on A, and D depend on both, so B and C run in parallel
+- Add retries to B and C so they finish faster
+- Move B and C into a For each task with concurrency 1
+- Set Run if of D to All done
+! Las tareas sin dependencia entre sí corren en paralelo. La cadena obliga a C a esperar a B sin necesidad.
+@ 2026-12-09
+
+? A task fails with a KeyError caused by a typo in the code. It has max_retries: 3 with a 5-minute interval. What will happen, and what is the right fix?
+= It fails four times; fix the code and use repair run
+- It succeeds on a retry, since retries clear the error
+- It fails once, since retries do not apply to Python errors
+- It fails four times; raise max_retries to 10
+! Reintentar no arregla un error de código: falla igual en los cuatro intentos (el original y tres reintentos). Hay que corregirlo y lanzar repair run.
+@ 2026-12-10
+
+? The job parameter env is "dev" or "prod". The task publish must run only when env is "prod", and skipping it must not count as a failure. How should this be built?
+= An If/else task comparing {{job.parameters.env}} with "prod", and publish on the true branch
+- Run if At least one failed on publish, with env as its input
+- A For each task with the input ["prod"] around publish
+- A notebook that raises an error when env is "dev"
+! If/else compara dos valores y las tareas eligen rama con outcome. La rama no elegida se excluye, no cuenta como fallo; lanzar un error sí haría fallar el job.
+@ 2026-12-11
+
+? A For each task passes each country to a notebook with base_parameters: {country: "{{input}}"}. How does the notebook read the current country?
+= dbutils.widgets.get("country")
+- dbutils.jobs.taskValues.get("input")
+- spark.conf.get("input")
+- dbutils.widgets.get("{{input}}")
+! {{input}} es el elemento actual; llega al notebook como parámetro y se lee con dbutils.widgets.get con el nombre del parámetro.
+@ 2026-12-11
+
+? Files arrive in a volume at random moments, sometimes every few seconds. The job should start when new files arrive, but never more often than once every 30 minutes. How should the trigger be set?
+= File arrival with min_time_between_triggers_seconds set to 1800
+- File arrival with wait_after_last_change_seconds set to 1800
+- A schedule every 30 minutes with a Quartz cron
+- A continuous trigger with a 30-minute timeout
+! min_time_between_triggers marca el tiempo mínimo entre ejecuciones. wait_after_last_change espera a que paren los cambios: si llegan ficheros cada pocos segundos, podría no arrancar nunca. Un cron correría aunque no haya nada.
+@ 2026-12-14
+
+? After the gold tables are loaded, a job must refresh a Databricks SQL dashboard as its last step. Which task type and compute should be used?
+= A SQL task for the dashboard, running on a SQL warehouse
+- A notebook task on a job cluster that opens the dashboard URL
+- A Pipeline task pointing to the dashboard
+- A Run Job task on an all-purpose cluster
+! La tarea SQL puede ejecutar una consulta, un fichero .sql, un dashboard o una alerta, y siempre usa un SQL warehouse.
+@ 2026-12-03
+
+? Sensor files arrive non-stop every few seconds, and a dashboard must show results with only a few minutes of delay all day. The team accepts paying for compute that is always on. Which job trigger fits best?
+= Continuous, so a new run starts as soon as the previous one ends
+- File arrival, so each new file starts its own run
+- A schedule every hour with a Quartz cron
+- Table update on the bronze table
+! Con datos llegando sin parar y latencia baja todo el día, el continuo encaja si se acepta el coste. File arrival funcionaría a medias: con ficheros cada pocos segundos, arrancaría sin descanso con mucha sobrecarga.
+@ 2026-12-15
+
+? In databricks.yml, a job task uses notebook_path: ./src/clean.py, a file inside the bundle folder. What happens on databricks bundle deploy -t dev?
+= The bundle files are uploaded to the workspace and the job points to the uploaded copy
+- The job points to the engineer's local laptop path
+- The deploy fails because notebook paths must start with /Workspace
+- Only the job is created; the notebook must be uploaded by hand
+! deploy sube los ficheros del bundle y crea o actualiza los recursos apuntando a esa copia. Las rutas relativas son relativas al fichero yml.
+@ 2026-12-24
+
+? An engineer will use the Databricks CLI on their own laptop for the dev workspace. How should they authenticate the first time?
+= databricks auth login --host <dev workspace URL>, which opens the browser and saves a profile
+- export DATABRICKS_CLIENT_SECRET with their personal password
+- databricks bundle validate, which asks for a username
+- Copy a teammate's token into databricks.yml
+! auth login abre el navegador y guarda un perfil para usos siguientes. Las variables de entorno con client ID y secret son para CI con un service principal.
+@ 2026-12-24
+
+? A team follows the usual CI/CD flow for bundles. At which moment should the CI pipeline deploy to the prod target?
+= After the pull request is merged into main, using a service principal
+- As soon as an engineer pushes to a feature branch
+- When the pull request is opened, before review
+- Never from CI: prod is deployed from an engineer's laptop
+! Flujo típico: dev desde tu rama, test al aprobar la PR, y prod tras el merge a main con un service principal.
+@ 2026-12-23
+
+? At the top level of databricks.yml, a job sets timeout_seconds: 3600 and num_workers: 2. The prod target overrides only num_workers: 8. Which values does the job have when deployed with -t prod?
+= num_workers 8 and timeout_seconds 3600
+- num_workers 8 and no timeout, because the target replaces the whole job
+- num_workers 2 and timeout_seconds 3600, because top-level wins
+- The deploy fails because the target does not repeat timeout_seconds
+! Al desplegar se fusionan la parte común y la del target: lo que el target define gana y lo demás se hereda.
+@ 2026-12-22
+
+? In databricks.yml, the variable catalog is declared under variables. How must a task parameter refer to it so that the value is filled in at deploy time?
+= ${var.catalog}
+- {{var.catalog}}
+- ${catalog}
+- {{job.parameters.catalog}}
+! En los bundles las variables se usan con ${var.nombre} y se sustituyen al desplegar. {{...}} son referencias de los jobs que se rellenan al ejecutar.
+@ 2026-12-21
+
+? A large Delta table is queried with filters on different columns, and the team does not know which clustering keys to choose. Predictive optimization is enabled. What can they do?
+= ALTER TABLE ... CLUSTER BY AUTO, so Databricks picks the keys from the queries
+- OPTIMIZE ... ZORDER BY every column used in filters
+- Partition the table by every column used in filters
+- ALTER TABLE ... CLUSTER BY on all columns of the table
+! Con CLUSTER BY AUTO, Databricks elige las claves de Liquid Clustering según las consultas reales. Particionar o hacer Z-order por muchas columnas sale caro y rinde mal.
+@ 2026-12-31
+
+? A stage that joins two large tables spills to disk in almost every task. The query reads 60 columns, but only 5 are used, and most rows are later dropped by a filter applied after the join. Which change reduces the spill without bigger machines?
+= Select the 5 columns and apply the filter before the join
+- Add cache() on both tables before the join
+- Reduce spark.sql.shuffle.partitions to 50
+- Move the filter to a separate job that runs later
+! Cuantos menos datos entren al shuffle, menos memoria hace falta por task. Filtrar y elegir columnas antes del join reduce lo que se mueve. Menos particiones haría cada trozo más grande y empeoraría el spill.
+@ 2026-12-30
+
+? A notebook aggregates 2 billion rows by day and then calls toPandas() on the result, which has 365 rows. Is this a driver memory risk?
+= No: only the small aggregated result reaches the driver
+- Yes: toPandas always loads the 2 billion source rows into the driver
+- Yes: toPandas runs on executors and needs more workers
+- No: toPandas never uses the driver
+! toPandas trae al driver solo lo que tiene el DataFrame en ese momento. Tras agregar en Spark quedan 365 filas: cabe sin problema. El peligro es hacerlo sobre la tabla entera.
+@ 2027-01-05
+
+? A library must be available to every notebook and job task that uses a given shared cluster. Where should it be installed?
+= In the cluster's Libraries tab
+- With %pip in one of the notebooks
+- In the notebook's widgets
+- In a Delta table in the default schema
+! Lo instalado en Libraries vale para todos los que usan el cluster. %pip solo vale para la sesión de ese notebook.
+@ 2027-01-04
+
+? The catalog sales has a managed storage location in bucket A. Its schema sales.eu has its own managed location in bucket B. Where are the files of a new managed table in sales.eu stored?
+= In bucket B, because the most specific managed location wins
+- In bucket A, because the catalog location always wins
+- In the metastore root storage, because tables ignore schema locations
+- In whichever bucket has more free space
+! La ubicación de las tablas managed puede fijarse en el metastore, el catálogo o el esquema, y se usa la más cercana a la tabla.
+@ s7
+
+? An engineer has CREATE TABLE on the schema main.staging but CREATE TABLE main.staging.tmp fails with a permission error. What is the most likely cause?
+= The engineer lacks USE CATALOG on main or USE SCHEMA on main.staging
+- CREATE TABLE also requires ALL PRIVILEGES on the catalog
+- Only metastore admins can create tables in Unity Catalog
+- The schema needs predictive optimization to accept new tables
+! Para hacer cualquier cosa dentro de un esquema hace falta poder entrar: USE CATALOG en el catálogo y USE SCHEMA en el esquema.
+@ 2027-01-07
+
+? A job's service principal runs MERGE INTO silver.orders USING bronze.orders_updates. It has USE CATALOG and USE SCHEMA where needed. Which table privileges does it need?
+= SELECT on bronze.orders_updates, and SELECT and MODIFY on silver.orders
+- MODIFY on both tables
+- SELECT on both tables
+- ALL PRIVILEGES on the catalog
+! MERGE lee la fuente (SELECT) y lee y cambia el destino (SELECT y MODIFY). Dar todos los privilegios del catálogo es mucho más de lo necesario.
+@ 2027-01-07
+
+? A job running as the service principal sp-etl creates the table sales.silver.orders. Nobody changes its ownership. Who is the owner?
+= The service principal sp-etl, because it created the table
+- The workspace admin, because service principals cannot own objects
+- The metastore admin, by default for every table
+- The user who last edited the job
+! El owner de un objeto es quien lo creó, salvo que se cambie. Un service principal también puede ser owner.
+@ 2027-01-08
+
+? An analyst wrote a masking function and wants to attach it to the column ssn of hr.silver.people with ALTER COLUMN ... SET MASK. The statement fails. The analyst has SELECT on the table. What is required?
+= Being the owner of the table or having MANAGE on it
+- MODIFY on the table, since a mask changes the stored data
+- Membership in the group named inside the function
+- A SQL warehouse instead of a cluster
+! Solo el owner de la tabla o quien tiene MANAGE puede poner y quitar máscaras. La máscara no cambia los datos guardados: se aplica al leer.
+@ 2027-01-11
+
+? A row filter must decide using two columns, region and country. The function region_country_filter(region STRING, country STRING) returns BOOLEAN. How is it attached?
+= ALTER TABLE sales.orders SET ROW FILTER region_country_filter ON (region, country)
+- ALTER TABLE sales.orders ALTER COLUMN region SET MASK region_country_filter
+- ALTER TABLE sales.orders SET ROW FILTER region_country_filter
+- CREATE POLICY region_country_filter ON TABLE sales.orders USING (region)
+! SET ROW FILTER … ON (columnas) dice qué columnas recibe la función, en el orden de sus parámetros. SET MASK es para máscaras de columna.
+@ 2027-01-12
+
+? A company plans ABAC policies based on the tag pii. Teams have been tagging columns with PII, pii and personal, so many columns are missed. What should be used so tags are consistent?
+= Governed tags, which fix the allowed keys and values and who can assign them
+- One policy per spelling of the tag
+- Comments on each column describing the data
+- Row filters on each table with personal data
+! Las governed tags son etiquetas oficiales: valores permitidos y control de quién las pone. Así las políticas ABAC no dependen de cómo escriba cada uno.
+@ 2027-01-13

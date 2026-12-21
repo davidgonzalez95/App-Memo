@@ -1,0 +1,359 @@
+? A Delta table receives thousands of tiny files from frequent small writes, and queries have become slow. Which command compacts the small files into larger ones?
+= OPTIMIZE sales.events
+- VACUUM sales.events
+- ANALYZE TABLE sales.events COMPUTE STATISTICS
+- REFRESH TABLE sales.events
+! OPTIMIZE junta ficheros pequeños en otros más grandes. VACUUM borra ficheros que ya no se usan, pero no compacta.
+@ s1
+
+? A downstream team needs the rows that were inserted, updated or deleted in a Delta table since version 40, instead of re-reading the whole table. Which Delta feature provides this once it is enabled on the table?
+= Change data feed, read with table_changes('silver.customers', 40)
+- Time travel with VERSION AS OF 40
+- DESCRIBE HISTORY silver.customers
+- Schema evolution with mergeSchema
+! El change data feed guarda los cambios fila a fila (insert, update, delete) y se leen con table_changes. Time travel da la tabla entera en una versión, no los cambios.
+@ s1
+
+? An engineer needs the storage location, the number of files and the size in bytes of a Delta table. Which command shows this?
+= DESCRIBE DETAIL main.sales.orders
+- DESCRIBE HISTORY main.sales.orders
+- SHOW GRANTS ON TABLE main.sales.orders
+- SHOW COLUMNS IN main.sales.orders
+! DESCRIBE DETAIL enseña ubicación, formato, número de ficheros y tamaño. DESCRIBE HISTORY enseña las versiones y operaciones.
+@ s1
+
+? A stream fails immediately: spark.readStream.format("cloudFiles").option("cloudFiles.schemaLocation", chk).load("/Volumes/main/raw/in/"). The files are Parquet. What is missing?
+= .option("cloudFiles.format", "parquet")
+- .option("header", "true")
+- .format("parquet") instead of cloudFiles
+- .option("cloudFiles.inferColumnTypes", "true")
+! Auto Loader necesita saber el formato de los ficheros con cloudFiles.format. Cambiar a format("parquet") dejaría de ser Auto Loader y perdería la carga incremental de ficheros nuevos.
+@ s2
+
+? A regulated pipeline must stop when a new column appears in the source files, and the schema must not be changed automatically, so that a person reviews it. Which Auto Loader schema evolution mode fits?
+= failOnNewColumns
+- addNewColumns
+- rescue
+- none
+! failOnNewColumns falla y no toca el esquema hasta que alguien lo cambie. addNewColumns también para, pero añade la columna solo.
+@ s2
+
+? A bronze table loaded with Auto Loader on Unity Catalog must record the source file path of every row. Which approach is recommended?
+= Select the _metadata.file_path column
+- Use input_file_name() in every query on the table
+- Parse the path from the checkpoint files
+- Add the path manually as a widget in the notebook
+! La columna oculta _metadata trae datos del fichero de origen, como file_path. input_file_name es la forma antigua y no está disponible en todos los modos de Unity Catalog.
+@ s2
+
+? A streaming DataFrame must be written to the Unity Catalog table main.bronze.clicks. Which code is correct?
+= df.writeStream.option("checkpointLocation", chk).toTable("main.bronze.clicks")
+- df.write.option("checkpointLocation", chk).saveAsTable("main.bronze.clicks")
+- df.writeStream.saveAsTable("main.bronze.clicks")
+- df.writeStream.format("cloudFiles").toTable("main.bronze.clicks")
+! Un stream se escribe con writeStream y un checkpoint propio; toTable lo guarda en la tabla. write es para batch y cloudFiles es para leer, no para escribir.
+@ s2
+
+? An analyst uses read_files on CSV files in SQL and wants every column inferred, except order_id, which must be BIGINT. Which option is used?
+= schemaHints => 'order_id BIGINT'
+- schema => 'order_id BIGINT'
+- inferSchema => false
+- mergeSchema => 'order_id BIGINT'
+! schemaHints fija el tipo de algunas columnas y deja inferir el resto. schema obligaría a dar el esquema entero.
+@ s2
+
+? A JSON file contains one large object that spans many lines. spark.read.json(path) returns only a _corrupt_record column. Which option fixes it?
+= .option("multiLine", "true")
+- .option("header", "true")
+- .option("inferSchema", "false")
+- .option("mode", "FAILFAST")
+! Por defecto Spark espera un objeto JSON por línea. Si un objeto ocupa varias líneas, hay que poner multiLine = true.
+@ s2
+
+? A team needs to ingest data from a SaaS application that has a Lakeflow Connect managed connector, and from another API that has no connector. For the second source, what is a reasonable approach?
+= Write custom code in a notebook or job that calls the API and lands the data in Delta tables
+- Use the same managed connector, which works with any API
+- Use Delta Sharing to pull the API data
+- Use COPY INTO directly against the API URL
+! Los conectores gestionados cubren fuentes concretas. Si no hay conector, se escribe código propio (por ejemplo, un notebook en un job) que llama a la API y guarda en Delta.
+@ s2
+
+? After explode_outer("lines").alias("l"), each row has a struct column l with fields sku and qty. Which call returns sku and qty as separate columns?
+= select("order_id", "l.sku", "l.qty")
+- select("order_id", "l[sku]", "l[qty]")
+- select("order_id", explode("l"))
+- select("order_id", "l:sku", "l:qty")
+! Después de explotar, el struct se abre con punto: l.sku. El : es para leer JSON guardado como texto.
+@ 2026-11-06
+
+? from_json(raw, 'id INT, city STRING') is applied to a row whose JSON has no city field. What does the resulting struct contain for city?
+= NULL
+- An empty string
+- The text 'city'
+- The query fails for that row
+! from_json usa el esquema que le das; si un campo no está en el JSON, queda NULL.
+@ 2026-11-07
+
+? With ANSI mode enabled, a query runs CAST(quantity AS INT) and one row contains 'ten'. What happens?
+= The query fails with a cast error
+- The value becomes NULL and the query continues
+- The value becomes 0 and the query continues
+- The row is skipped
+! Con ANSI, que es lo normal en Databricks SQL, un CAST imposible falla. Para seguir con NULL, try_cast.
+@ 2026-11-10
+
+? A DataFrame has NULLs in country (STRING) and quantity (INT). The engineer wants 'unknown' for country and 0 for quantity in one call. Which call works?
+= df.fillna({"country": "unknown", "quantity": 0})
+- df.fillna("unknown", 0)
+- df.fillna(["unknown", 0])
+- df.dropna(subset=["country", "quantity"])
+! fillna con un diccionario da un valor a cada columna. dropna borraría las filas en vez de rellenarlas.
+@ 2026-11-11
+
+? A job writes with df.write.mode("ignore").saveAsTable("silver.daily"). The table already exists from yesterday. What happens today?
+= Nothing is written and no error is raised
+- Today's rows are appended
+- The table is overwritten
+- The job fails because the table exists
+! ignore no hace nada si la tabla existe y no da error. El modo por defecto, errorifexists, sí fallaría.
+@ 2026-11-12
+
+? An engineer needs every customer, including customers without orders, with their orders next to them. Which call is correct?
+= customers.join(orders, "customer_id", "left")
+- orders.join(customers, "customer_id", "left")
+- customers.join(orders, "customer_id", "inner")
+- orders.join(customers, "customer_id", "left_anti")
+! left conserva todas las filas de la tabla de la izquierda: si quieres todos los clientes, clientes va primero. Con pedidos a la izquierda se conservan los pedidos, no los clientes.
+@ 2026-11-13
+
+? orders (large) is left-joined with stores (small): orders.join(broadcast(stores), "store_id", "left"). Which side can be broadcast in this left join?
+= Only stores, the right side
+- Only orders, the left side
+- Both sides at the same time
+- Neither: left joins never use broadcast
+! En un left join solo se puede hacer broadcast de la tabla de la derecha; aquí es justo la pequeña, así que encaja.
+@ 2026-11-17
+
+? A file for January has the columns (id, amount) and the one for February has (id, amount, channel). The engineer wants to stack them by column name and fill the missing channel with NULL. Which call does this?
+= jan.unionByName(feb, allowMissingColumns=True)
+- jan.union(feb)
+- jan.unionByName(feb)
+- jan.crossJoin(feb)
+! unionByName con allowMissingColumns=True acepta columnas que solo están en una de las dos y rellena con NULL. Sin esa opción falla.
+@ 2026-11-18
+
+? A notebook shows "the top 3 sales" with df.limit(3), but the 3 rows change between runs. Why?
+= limit without orderBy returns any 3 rows, not the largest ones
+- limit always returns random rows even after orderBy
+- The table is being vacuumed between runs
+- limit only works with collect()
+! limit sin orden devuelve n filas cualquiera. Para las tres mayores: orderBy(col.desc()) y después limit(3).
+@ 2026-11-20
+
+? A data engineer needs count, mean, stddev, min, max and the 25%, 50% and 75% percentiles of all numeric columns in one call. Which method gives all of them?
+= df.summary()
+- df.describe()
+- df.agg(F.mean("*"))
+- df.count()
+! summary añade los percentiles 25%, 50% y 75% a lo que da describe (count, mean, stddev, min y max).
+@ 2026-11-25
+
+? A job keeps choosing a broadcast join that causes memory errors, and the engineer wants to stop Spark from broadcasting automatically. Which setting does this?
+= spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
+- spark.conf.set("spark.sql.autoBroadcastJoinThreshold", 0.5)
+- spark.conf.set("spark.sql.shuffle.partitions", -1)
+- spark.conf.set("spark.sql.adaptive.enabled", "true")
+! Con el umbral a -1 Spark deja de hacer broadcast automático. Las particiones de shuffle no deciden si hay broadcast.
+@ 2026-11-27
+
+? An engineer runs ALTER TABLE silver.orders ADD CONSTRAINT qty_ok CHECK (qty > 0) on a table that already has rows with qty = 0. What happens?
+= The command fails because existing rows violate the constraint
+- The constraint is added and the bad rows are deleted
+- The constraint is added and only applies to new rows
+- The bad rows are set to NULL
+! ADD CONSTRAINT comprueba los datos que ya hay: si alguna fila lo incumple, falla. Hay que limpiar antes.
+@ 2026-12-02
+
+? A Lakeflow Job must run a dbt project that transforms tables in Unity Catalog. Which compute does the dbt task use for the SQL it generates?
+= A SQL warehouse
+- The driver of the job cluster only
+- The compute of a Lakeflow pipeline
+- The local laptop of the engineer
+! La tarea dbt ejecuta su SQL en un SQL warehouse.
+@ 2026-12-03
+
+? Tasks B and C depend on A, and D depends on B and C. A succeeds, B fails and C succeeds. D has Run if set to At least one succeeded. Does D run?
+= Yes, because C succeeded
+- No, because B failed
+- No, because the default All succeeded always applies
+- Only if B is retried successfully
+! At least one succeeded corre si alguna de las anteriores terminó bien: C basta. Con el valor por defecto (All succeeded) no correría.
+@ 2026-12-09
+
+? In a DAG A → B, A → C, B → D, C → D (D with the default Run if), task B fails after all its retries. What happens to C, D and the job run?
+= C runs normally, D is Upstream failed, and the job run ends as Failed
+- C and D are both Upstream failed, and the job is Succeeded
+- C is canceled, D runs, and the job is Failed
+- C and D run normally, and the job is Succeeded
+! C no depende de B y sigue. D necesita que todo vaya bien (All succeeded) y queda Upstream failed. El run acaba en Failed.
+@ 2026-12-10
+
+? A For each task must loop over the list of countries that the task get_countries computed today. How are the inputs set?
+= inputs set to {{tasks.get_countries.values.countries}}
+- inputs set to {{input.countries}}
+- inputs set to ${var.countries}
+- inputs read with dbutils.widgets.get inside the For each task
+! Las entradas del For each pueden ser una lista fija o un task value. {{input}} es el elemento actual dentro de cada iteración, no la lista.
+@ 2026-12-11
+
+? A file arrival trigger has min_time_between_triggers_seconds: 300. A run started at 10:03. Another file arrives at 10:04. When can the next run start, at the earliest?
+= 10:08
+- 10:04
+- 10:06
+- 11:03
+! Entre dos ejecuciones tienen que pasar al menos 5 minutos: 10:03 + 5 = 10:08.
+@ 2026-12-14
+
+? Inside one job, the task publish must run only after the task load has finished. An engineer proposes a table update trigger on the table that load writes. What is the better solution?
+= Make publish depend on load in the job's DAG
+- Create a separate job for publish with a table update trigger
+- Schedule publish 30 minutes after load
+- Use a continuous trigger on the job
+! Dentro de un mismo job las dependencias se resuelven con el DAG, no con triggers.
+@ 2026-12-15
+
+? A job has the parameter env with default dev. The operator needs a single run against prod today, without changing the job definition. What should they do?
+= Use Run now with different parameters and set env to prod
+- Edit the default to prod, run, and change it back
+- Duplicate the job and set env to prod in the copy
+- Change the notebook code to read prod
+! Run now with different parameters lanza el job con otros valores sin tocar la definición ni el código.
+@ 2026-12-16
+
+? An engineer has edited two notebooks in their Git folder on the branch feature/cleanup. How are the changes saved in the remote repository from Databricks?
+= In the Git dialog, select the files, write a message and use Commit & Push
+- Save the notebooks; Git folders push automatically on save
+- Use Pull, which uploads local changes
+- Open a pull request first, then commit
+! En el diálogo Git se marcan los ficheros, se escribe el mensaje y Commit & Push hace el commit y lo sube al remoto. Pull hace lo contrario: trae cambios.
+@ 2026-12-17
+
+? A teammate asks where each Git step can be done when working with Databricks Git folders. Which statement is correct?
+= Approving the pull request happens in the Git provider, while merges and conflict resolution can be done in the Git folder or in the provider
+- Pull requests are approved inside the Git folder dialog
+- Conflicts can only be resolved on the command line outside Databricks
+- Commits can only be made in the Git provider
+! La PR se abre, revisa y aprueba en el proveedor. Merge, rebase y conflictos se pueden hacer en la Git folder o en el proveedor.
+@ 2026-12-18
+
+? What does a Databricks bundle contain?
+= Source files, such as notebooks and .py files, plus a databricks.yml that declares resources like jobs and pipelines
+- Only a ZIP of exported notebooks with their results
+- The data files of the tables used by the jobs
+- A copy of the workspace settings and users
+! Un bundle es una carpeta del repositorio con el código y un databricks.yml que describe los recursos. No lleva datos.
+@ 2026-12-21
+
+? The prod job needs 8 workers and the dev job 2. The rest of the job is the same. How should this be expressed in the bundle?
+= Define the job once and override num_workers under targets.prod.resources
+- Create two bundles, one per environment
+- Use two different job names in the same resources section
+- Set num_workers with a widget in the notebook
+! Un target puede sobrescribir partes de los recursos; lo demás se hereda. Dos bundles duplicarían todo.
+@ 2026-12-22
+
+? A test target is no longer needed, and the team wants to remove all jobs and files that the bundle deployed there. Which command does this?
+= databricks bundle destroy -t test
+- databricks bundle validate -t test
+- databricks bundle deploy -t test --delete
+- databricks workspace delete /Workspace/test
+! destroy elimina lo que ese bundle desplegó en el target. validate no cambia nada.
+@ 2026-12-24
+
+? A task with a 30-minute timeout shows the status Timed out. What does that mean?
+= It ran longer than its timeout and was canceled
+- It waited for a free cluster for 30 minutes
+- Its upstream task failed
+- It was skipped by an If/else condition
+! Timed out = superó el timeout y se canceló. La rama no elegida de un If/else sale como Skipped, y la que no corre porque falló otra, Upstream failed.
+@ 2026-12-28
+
+? A wide aggregation shuffles a 3 TB table with 120 columns, but the result only uses 4 columns and the rows of the last 7 days. Which change reduces the shuffle the most?
+= Filter to the last 7 days and select only the needed columns before the aggregation
+- Increase the number of workers
+- Cache the full table before the aggregation
+- Run OPTIMIZE after the aggregation
+! Menos filas y menos columnas antes del shuffle = menos datos moviéndose por la red y menos spill.
+@ 2026-12-30
+
+? A table is created with PARTITIONED BY (country). The team now wants to add Liquid Clustering on customer_id to the same table, keeping the partitioning. Which statement is correct?
+= Liquid Clustering cannot be combined with partitioning in the same table
+- It works, and the partitioning is used as the first clustering key
+- It works only if ZORDER is also added
+- It works only on external tables
+! Liquid Clustering no se combina con particionado ni con ZORDER en la misma tabla: sustituye a los dos.
+@ 2026-12-31
+
+? A job fails with ExecutorLostFailure ... Container killed ... exceeding memory limits, in a stage where one partition is far bigger than the rest. Which fix fits best?
+= Fix the skew or use more partitions, so no task has to hold such a large partition
+- Use a larger driver node
+- Replace collect() with toPandas()
+- Disable AQE
+! Es un OOM en un executor: una task con una partición enorme. Se arregla repartiendo mejor (skew, más particiones) o con workers con más memoria; un driver mayor no ayuda.
+@ 2027-01-05
+
+? Another analytics tool outside Databricks must keep reading the Parquet files of a dataset directly from the bucket, while Databricks users query it through Unity Catalog. Which table type fits?
+= An external table with LOCATION on that path
+- A managed table, so Unity Catalog controls the files
+- A temporary view over the files
+- A materialized view
+! Las external convienen si otros sistemas leen esos ficheros o ya existen. Una managed guarda los ficheros donde decide Unity Catalog, solo en Delta (o Iceberg).
+@ 2027-01-06
+
+? Group analysts already has USE CATALOG on main. Which additional grants let them read only the table main.gold.kpis?
+= GRANT USE SCHEMA ON SCHEMA main.gold and GRANT SELECT ON TABLE main.gold.kpis
+- GRANT SELECT ON TABLE main.gold.kpis only
+- GRANT SELECT ON SCHEMA main.gold only
+- GRANT USE SCHEMA ON SCHEMA main.gold only
+! Faltan dos llaves: USE SCHEMA para entrar en el esquema y SELECT sobre esa tabla. SELECT en el esquema daría todas sus tablas.
+@ 2027-01-07
+
+? The owner of several tables left the company and the account is disabled. Nobody else has MANAGE on those tables. Who can transfer their ownership to a group?
+= A metastore admin
+- Any user with SELECT on the tables
+- Only the original owner, so the tables must be recreated
+- Any member of the workspace
+! Un metastore admin puede cambiar el owner de cualquier objeto. Por eso conviene que los objetos sean de un grupo desde el principio.
+@ 2027-01-08
+
+? A mask function on the column email uses is_account_group_member('support'). When is the condition evaluated?
+= On every query, for the user who runs the query
+- Once, when the mask is attached, for the table owner
+- Once a day, when the table is optimized
+- Only when the table is written
+! La función de la máscara se evalúa en cada consulta con el usuario que la lanza: el mismo SELECT da resultados distintos según quién lo haga.
+@ 2027-01-11
+
+? A row filter function returns is_account_group_member('admins') OR (region = 'EU' AND is_account_group_member('eu')). A user in the group admins queries the table. Which rows does the user see?
+= All rows, because the first condition is true for admins
+- Only EU rows
+- No rows, because admins are not in the eu group
+- Only rows where region is NULL
+! La función devuelve true para todas las filas si el usuario está en admins, así que las ve todas. Los del grupo eu solo ven las de EU.
+@ 2027-01-12
+
+? An ABAC policy is written as COLUMN MASK main.sec.hide_email TO `account users` EXCEPT `privacy` ... MATCH COLUMNS has_tag_value('pii', 'email'). Who sees the real emails?
+= Only members of the group privacy
+- Everyone in account users
+- Only the owner of each table
+- Nobody: the mask applies to everyone
+! TO dice a quién se aplica la máscara y EXCEPT a quién no: todos menos privacy ven el email enmascarado.
+@ 2027-01-13
+
+? A security team must find out who granted SELECT on main.hr.salaries to a group last month. Where should they look?
+= In the audit logs, queried from the system table system.access.audit
+- In DESCRIBE HISTORY main.hr.salaries
+- In SHOW GRANTS ON TABLE main.hr.salaries
+- In the Spark UI of the cluster that ran the GRANT
+! SHOW GRANTS dice quién tiene permiso ahora, no quién lo dio ni cuándo. Los cambios de permisos quedan en los registros de auditoría (system.access.audit).
+@ s7

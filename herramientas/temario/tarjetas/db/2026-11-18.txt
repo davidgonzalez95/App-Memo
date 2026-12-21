@@ -1,0 +1,13 @@
+# Cross join
++ Cada fila con todas las de la otra: filas = **n × m** (2 tallas × 3 colores = 6).
+
+# union de PySpark frente a UNION de SQL
+> 5
++ PySpark union() = **UNION ALL**: para quitar repetidos, añade **.distinct()**.
+
+# Mismas columnas en distinto orden
++ union empareja por **posición** y mezcla valores sin avisar.
++ **unionByName** empareja por nombre.
+
+# Una tabla tiene una columna que la otra no
++ unionByName(otro, **allowMissingColumns=True**): rellena con NULL.

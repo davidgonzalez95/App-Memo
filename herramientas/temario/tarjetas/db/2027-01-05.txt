@@ -1,0 +1,16 @@
+# OOM en el driver
+> 1
++ Por **traer demasiados datos** al driver: **collect()**, **toPandas()**, broadcast enorme.
+
+# OOM en un executor
+> 3
++ Una task con una **partición que no cabe** en memoria (ni con spill).
+
+# Driver frente a executor
+> 4
+
+# ¿Driver más grande para un OOM de executor?
++ **No**: cada OOM se arregla en su sitio. Y si solo falla una task, sospecha de **skew**.
+
+# toPandas() reinicia el driver: ¿más workers?
+> a9:0

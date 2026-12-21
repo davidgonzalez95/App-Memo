@@ -534,6 +534,19 @@ public class Col {
         finally { db.endTransaction(); }
     }
 
+    /** Muchas notas al mismo mazo en una sola transacción (tarjetas del temario). */
+    public synchronized void anadeVarias(long did, Model m, List<String[]> notas) {
+        db.beginTransaction();
+        try { for (String[] c : notas) anadeNotaSinTx(did, m, c.length >= m.campos.size() ? c : completa(c, m.campos.size())); db.setTransactionSuccessful(); }
+        finally { db.endTransaction(); }
+    }
+
+    static String[] completa(String[] c, int n) {
+        String[] r = new String[n];
+        for (int i = 0; i < n; i++) r[i] = i < c.length ? c[i] : "";
+        return r;
+    }
+
     /** Igual que anadeNota, pero devuelve el id de la nota nueva (0 si falla). */
     public synchronized long anadeNotaId(long did, Model m, String[] campos) {
         db.beginTransaction();

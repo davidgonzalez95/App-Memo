@@ -1,0 +1,10 @@
+# JSON guardado como texto
++ **raw:campo** (SQL) → lee sin esquema, devuelve **string** (::double para número).
++ **from_json**(col, esquema) → struct de verdad.
++ **VARIANT** con parse_json → se parsea una vez, consultas más rápidas.
+
+# _rescued_data
++ Con Auto Loader, lo que **no encaja en el esquema** no se pierde: va a esta columna en JSON.
+
+# to_json
++ Al revés que from_json: **struct → texto JSON**.

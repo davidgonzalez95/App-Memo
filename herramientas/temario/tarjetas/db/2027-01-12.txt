@@ -1,0 +1,13 @@
+# Row filter
+> 1
++ Función que devuelve **BOOLEAN** (true = la fila se ve) + **SET ROW FILTER … ON (col)**.
+
+# Quién ve qué filas
+> 3 4
+
+# Column mask frente a row filter
+> 6
+
+# Row filter y count o joins
++ Las filas ocultas **no existen** para ese usuario: tampoco cuentan en count, agregaciones ni joins.
++ No sustituye a GRANT: **recorta** lo concedido. Se quita con **DROP ROW FILTER**.

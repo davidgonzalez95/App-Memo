@@ -1,0 +1,8 @@
+# Valores inválidos a NULL sin que falle la carga
++ **try_cast**(amount AS DECIMAL(10,2)). CAST falla con ANSI.
+
+# dropna() borra casi todo
++ Quita la fila si falta **cualquier** columna. Para la clave: **dropna(subset=["order_id"])**.
+
+# != 'ES' pierde filas
++ Los NULL nunca cumplen la condición: añade **OR country IS NULL**.

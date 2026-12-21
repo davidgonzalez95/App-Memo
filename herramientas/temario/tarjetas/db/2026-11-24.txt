@@ -1,0 +1,13 @@
+# distinct, dropDuplicates y row_number
+> 6
+
+# Quedarse con la versión más reciente de cada cliente
++ Ventana por clave ordenada por fecha **descendente**, **row_number()** y filtrar **rn = 1**.
++ dropDuplicates(["email"]) se queda con una cualquiera.
+
+# QUALIFY
++ Filtra por el resultado de una ventana, como HAVING por un agregado.
++ QUALIFY ROW_NUMBER() OVER (PARTITION BY email ORDER BY fecha_alta DESC) = 1
+
+# rank frente a row_number
++ **rank()** repite en empates (1, 1, 3). **row_number()** nunca repite: garantiza una fila.

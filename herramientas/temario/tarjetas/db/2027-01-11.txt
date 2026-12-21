@@ -1,0 +1,14 @@
+# Column mask
++ Todos ven la tabla, pero **el valor de una columna** solo algunos. Dos pasos: **función SQL** + **ALTER COLUMN … SET MASK**.
+> 1
+
+# is_account_group_member('rrhh')
++ **true** si quien consulta está en el grupo. La máscara se evalúa **en cada consulta**, con el usuario que la lanza.
+> 3
+
+# Quitar una máscara
+> 5
+
+# ¿Dónde se aplica la máscara?
++ **Siempre**: notebooks, SQL warehouse y dashboards. No hace falta una vista aparte.
++ La función devuelve **el mismo tipo** que la columna. La ponen el **owner** o quien tenga **MANAGE**.

@@ -1,0 +1,17 @@
+# Streaming table frente a vista materializada
+> 4
+
+# Streaming table (ST)
++ Tabla Delta que procesa **solo lo nuevo, una vez**, con checkpoint.
++ CREATE OR REFRESH STREAMING TABLE ... AS SELECT * FROM **STREAM** read_files(...)
+
+# Se modifican o borran filas en la fuente de una ST
++ La lectura en streaming **falla**: la fuente debe ser solo añadir filas. Para eso, **MV**.
+
+# Lakeflow Spark Declarative Pipelines
++ Antes **Delta Live Tables (DLT)**. Declaras qué tablas quieres; el motor decide el orden, checkpoints y cómputo.
++ Python: from pyspark import pipelines as dp · **@dp.table** (ST) · **@dp.materialized_view** (MV).
+
+# Triggered frente a continuous
++ **Triggered**: procesa lo pendiente y se para.
++ **Continuous**: siempre encendido, menos latencia, más coste.

@@ -1,0 +1,60 @@
+# Día del temario de alemán → temas de la pestaña Gramática › Temas (ids de gramatica.json)
+2026-10-19 a2_dativo a1_posesivos
+2026-10-20 a1_negacion
+2026-10-21 a2_reflexivos
+2026-10-22 a2_subordinadas
+2026-10-23 a2_subordinadas b1_conectores
+2026-10-24 a2_dativo a2_reflexivos a2_subordinadas
+2026-10-25_1 a2_dativo a2_reflexivos a2_subordinadas
+2026-10-25_2 a1_presente a1_irregulares
+2026-10-26 a1_orden
+2026-10-27 a1_articulos
+2026-10-28 a1_acusativo
+2026-10-29 a1_posesivos
+2026-10-30 a1_negacion
+2026-10-31 a1_modales
+2026-11-01 a1_presente a1_orden a1_acusativo a1_posesivos a1_negacion a1_modales
+2026-11-02 a1_separables
+2026-11-03 a2_imperativo
+2026-11-04 a2_perfekt
+2026-11-05 a2_dativo
+2026-11-06 a2_preposiciones
+2026-11-07 a2_preposiciones
+2026-11-08 a1_separables a2_imperativo a2_perfekt a2_dativo a2_preposiciones
+2026-11-11 a2_praeteritum_basico
+2026-11-12 a1_modales
+2026-11-13 a2_wechsel
+2026-11-14 a2_wechsel
+2026-11-15 a2_praeteritum_basico a2_wechsel
+2026-11-16 a2_comparacion
+2026-11-17 a2_comparacion
+2026-11-18 a2_comparacion
+2026-11-19 a2_subordinadas
+2026-11-20 a2_subordinadas
+2026-11-21 b1_adjetivos
+2026-11-22 a2_comparacion a2_subordinadas b1_adjetivos
+2026-11-23 b1_adjetivos
+2026-11-24 a2_preposiciones
+2026-11-26 a2_subordinadas
+2026-11-27 a2_wechsel
+2026-11-28 a2_preposiciones a2_wechsel
+2026-11-29 b1_adjetivos a2_subordinadas a2_wechsel
+2026-11-30 b1_conectores a2_subordinadas
+2026-12-01 b1_konjunktiv2
+2026-12-02 b2_genitivo
+2026-12-03 b1_conectores
+2026-12-04 a2_dativo
+2026-12-05 a2_dativo
+2026-12-06 b1_conectores b2_genitivo a2_dativo
+2026-12-07 b1_konjunktiv2
+2026-12-08 a2_subordinadas b1_praeteritum
+2026-12-11 b1_relativas
+2026-12-12 b1_konjunktiv2
+2026-12-13 b1_relativas b1_konjunktiv2
+2026-12-14 b1_verbos_prep
+2026-12-15 b1_verbos_prep
+2026-12-16 b1_zu
+2026-12-17 b1_relativas
+2026-12-18 a2_subordinadas
+2026-12-19 b1_adjetivos
+2026-12-20 a2_subordinadas b1_adjetivos b1_konjunktiv2 b1_relativas

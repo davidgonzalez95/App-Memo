@@ -1,0 +1,13 @@
+# Dos números de particiones
+> 3
+
+# AQE
++ Adaptive Query Execution, **activo por defecto**: mira los datos reales tras cada shuffle.
++ Junta particiones pequeñas, pasa un join a broadcast y parte las de una clave muy repetida (skew).
+
+# repartition frente a coalesce
++ **repartition(n)**: shuffle completo, sube o baja, particiones parejas.
++ **coalesce(n)**: solo **baja**, junta vecinas, sin shuffle completo.
+
+# Menos ficheros de salida
++ Ficheros que escribe un write = número de particiones. De 200 a 8 sin shuffle: **coalesce(8)**.

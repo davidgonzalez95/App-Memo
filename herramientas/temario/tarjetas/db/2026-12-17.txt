@@ -1,0 +1,15 @@
+# ¿Qué es una Git folder?
++ Carpeta del workspace **enlazada a un repo remoto** (GitHub, GitLab, Azure DevOps, Bitbucket). Antes se llamaba **Databricks Repos**.
+
+# Flujo en una Git folder
+> 1
+
+# Credencial Git
++ Cada usuario guarda un **token personal** de su proveedor en **Settings → Linked accounts**: Databricks actúa en Git como él.
+
+# Dos ingenieros se pisan los cambios
+> a7:0
++ La rama activa es **de la carpeta**: cambiarla cambia lo que ve todo el que la abra.
+
+# ¿Cómo guarda Git los notebooks?
++ Como ficheros de código (**.py, .sql**), legibles en el proveedor, no como binarios.

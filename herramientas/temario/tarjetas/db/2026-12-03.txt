@@ -1,0 +1,15 @@
+# Tipos de tarea de un job
+> 2
+
+# Tarea SQL
++ Necesita un **SQL warehouse**, no un cluster.
+
+# Ejecutar un pipeline como paso del job
++ Tarea de tipo **Pipeline**, no un notebook que lo llame.
+
+# Run Job
++ Reutiliza **otro job entero** como un paso: evita copiar sus tareas.
+
+# Job cluster frente a all-purpose
++ **Job cluster**: se crea para el job y se borra al acabar; más barato.
++ All-purpose: el interactivo de los notebooks. En producción, job cluster o **serverless**.

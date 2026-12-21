@@ -1,0 +1,16 @@
+# Owner
++ Quien crea el objeto: tiene **todos los privilegios** y puede darlos sin ningún GRANT.
+
+# Alguien se va y es owner de tablas
+> 1
++ **ALTER … OWNER TO** un grupo. Un **metastore admin** puede cambiar el owner de cualquier objeto.
+
+# MANAGE
++ Gestionar los permisos de un objeto (dar y quitar) **sin ser su owner**.
+
+# DENY en Hive metastore y en Unity Catalog
+> 3
+
+# Bloquear una tabla en Unity Catalog
+> a9:0
++ O dar el permiso **más abajo** (solo a los esquemas que sí deben ver), o una **política ABAC**.

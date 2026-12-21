@@ -1,0 +1,11 @@
+# Bronze y silver
++ **Bronze**: tal cual llega, casi todo texto, no se toca ni se borra.
++ **Silver**: lo mismo limpio y con tipos. Si hay un error, se regenera desde bronze.
+
+# CAST y try_cast
++ **CAST**("N/A" AS INT) falla con ANSI (lo normal en Databricks SQL).
++ **try_cast** devuelve **NULL** y la carga sigue.
+
+# to_date con patrón
++ Sin patrón espera **yyyy-MM-dd**.
++ 03/11/2026 → to_date(fecha, '**dd/MM/yyyy**') · MM = mes, mm = minutos.

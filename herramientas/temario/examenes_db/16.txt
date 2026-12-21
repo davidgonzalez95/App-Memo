@@ -1,0 +1,364 @@
+? The catalog of the European team is called sales-eu, with a hyphen. Which query reads its table crm.customers without a syntax error?
+= SELECT * FROM `sales-eu`.crm.customers
+- SELECT * FROM sales-eu.crm.customers
+- SELECT * FROM "sales-eu.crm.customers"
+- SELECT * FROM sales_eu.crm.customers
+! Los nombres con caracteres especiales, como el guion, van entre comillas invertidas. Sin ellas, el guion se lee como una resta.
+@ s1
+
+? An analyst needs main.sales.orders exactly as it was at the start of yesterday, whatever the version number was. Which query works?
+= SELECT * FROM main.sales.orders TIMESTAMP AS OF date_sub(current_date(), 1)
+- SELECT * FROM main.sales.orders VERSION AS OF date_sub(current_date(), 1)
+- SELECT * FROM main.sales.orders WHERE _commit_date = current_date() - 1
+- RESTORE TABLE main.sales.orders TO TIMESTAMP AS OF yesterday
+! TIMESTAMP AS OF acepta una fecha u hora (también una expresión) y lee la versión vigente en ese momento. VERSION AS OF necesita un número.
+@ s1
+
+? A data engineer reads the folder of a Delta table with spark.read.parquet(path) and gets duplicated and deleted rows. Why?
+= Reading Parquet directly ignores the transaction log, so old and removed files are read too
+- Delta tables store their data as JSON, not Parquet
+- spark.read.parquet reads every version of the table and merges them by key
+- The table needs OPTIMIZE before it can be read
+! Una tabla Delta son ficheros Parquet más el log (_delta_log), que dice cuáles valen. Hay que leerla como Delta (spark.table o format("delta")).
+@ s1
+
+? The column items is ARRAY<STRUCT<sku STRING, qty INT>>. Which columns does this return?
+? SELECT id, inline(items) FROM orders
+= id, sku and qty
+- id and col
+- id, pos and col
+- id and items
+! inline explota el array y abre el struct: cada campo del struct sale como columna propia.
+@ 2026-11-06
+
+? A notebook runs from_json(col("raw")) without a second argument and gets an error. Why?
+= from_json always needs a schema to know which struct to build
+- from_json only works in SQL, not in PySpark
+- raw must be a VARIANT column for from_json
+- from_json needs the multiLine option to be set
+! from_json necesita un esquema. Sin esquema se puede leer con el operador : (devuelve texto) o guardar como VARIANT.
+@ 2026-11-07
+
+? The column raw holds JSON objects whose keys change from row to row, such as {"color": "red"} or {"voltage": "220"}. Which expression turns it into a column that can be read by key?
+= from_json(raw, 'MAP<STRING, STRING>')
+- from_json(raw, 'STRUCT<color STRING>')
+- to_json(raw)
+- explode(raw)
+! Con claves que cambian, un MAP de texto a texto sirve para todas: luego se lee con attrs['color']. Un STRUCT fijo perdería las claves que no nombra.
+@ 2026-11-07
+
+? Auto Loader detected a new column and added it to the stream's schema, but the write to the Delta table bronze.events now fails with a schema mismatch. Which option should be added to the writeStream?
+= .option("mergeSchema", "true")
+- .option("cloudFiles.schemaEvolutionMode", "none")
+- .option("overwriteSchema", "false")
+- .option("cloudFiles.inferColumnTypes", "true")
+! La tabla destino también tiene que aceptar la columna nueva: mergeSchema en la escritura deja que Delta la añada.
+@ s2
+
+? Malformed rows in daily CSV files must be saved somewhere for review, while the valid rows are loaded normally. Which reader option does this on Databricks?
+= .option("badRecordsPath", "/Volumes/main/raw/bad/")
+- .option("mode", "FAILFAST")
+- .option("mode", "DROPMALFORMED")
+- .option("cloudFiles.schemaLocation", "/Volumes/main/raw/bad/")
+! badRecordsPath guarda las filas que no se pueden leer en otra ruta y sigue con las buenas. DROPMALFORMED las tiraría sin dejar rastro.
+@ s2
+
+? silver must be built incrementally from new rows appended to the Delta table bronze.events, without re-reading the whole table each run. Which read fits?
+= spark.readStream.table("bronze.events")
+- spark.read.table("bronze.events")
+- spark.read.format("cloudFiles").table("bronze.events")
+- spark.readStream.format("json").load("bronze.events")
+! Una tabla Delta se puede leer en streaming: cada ejecución procesa solo las filas añadidas desde el último checkpoint.
+@ s2
+
+? A stream on the Delta table bronze.events must start from table version 25 and ignore older data. Which option does this?
+= .option("startingVersion", 25)
+- .option("versionAsOf", 25)
+- .option("cloudFiles.includeExistingFiles", "25")
+- .option("maxFilesPerTrigger", 25)
+! startingVersion dice desde qué versión de la tabla Delta empieza a leer el stream. versionAsOf es para lecturas batch (time travel).
+@ s2
+
+? A data engineer wants to check, from Python, which files have landed in the volume main.raw.landing. Which call does it?
+= dbutils.fs.ls("/Volumes/main/raw/landing/")
+- spark.read.ls("/Volumes/main/raw/landing/")
+- dbutils.widgets.get("/Volumes/main/raw/landing/")
+- spark.table("main.raw.landing").files()
+! dbutils.fs.ls lista los ficheros de una ruta, también de un volumen de Unity Catalog.
+@ s2
+
+? A column nested holds [[1, 2], [3]]. What does flatten(nested) return?
+= [1, 2, 3]
+- Three rows: 1, 2 and 3
+- [[1, 2, 3]]
+- 2
+! flatten junta una lista de listas en una sola lista, en la misma fila. explode, en cambio, crearía filas.
+@ s2
+
+? In a medallion architecture, which layer typically holds a table of revenue per country and month for the sales dashboard?
+= Gold
+- Bronze
+- Silver
+- Landing
+! Bronze guarda lo que llega tal cual, silver lo limpia y tipa, y gold son los agregados listos para negocio.
+@ 2026-11-10
+
+? explain() of a join shows SortMergeJoin with an Exchange node under each side. What does that mean?
+= Both tables are shuffled by the join key before joining
+- The small table is copied to every executor
+- The join runs on the driver only
+- The data is read from the cache instead of storage
+! Exchange es el shuffle: las dos tablas se mueven por la red para que la misma clave acabe junta. Con broadcast se vería BroadcastHashJoin.
+@ 2026-11-17
+
+? customers and products each have 1 million rows. A data engineer runs customers.crossJoin(products).count(). About how many rows are produced?
+= One trillion (10^12)
+- Two million
+- One million
+- It depends on the matching keys
+! Un cross join combina cada fila con todas las de la otra: un millón por un millón. Casi siempre es un error salvo con tablas pequeñas.
+@ 2026-11-18
+
+? amount holds 10, NULL and 20, and the business rule says a missing amount counts as 0. Which code returns 10.0 as the average?
+= df.fillna({"amount": 0}).agg(F.avg("amount"))
+- df.agg(F.avg("amount"))
+- df.dropna().agg(F.avg("amount"))
+- df.agg(F.avg(F.count("amount")))
+! avg ignora los NULL (daría 15.0). Si deben contar como 0, se rellenan antes: (10 + 0 + 20) / 3 = 10.0.
+@ 2026-11-25
+
+? Which PySpark code returns only the countries with more than 1,000 orders?
+= df.groupBy("country").agg(F.count("*").alias("n")).filter("n > 1000")
+- df.filter("count(*) > 1000").groupBy("country").count()
+- df.groupBy("country").filter("n > 1000").count()
+- df.where("n > 1000").groupBy("country").agg(F.count("*").alias("n"))
+! En PySpark, el HAVING de SQL es un filter después del agg: primero se calcula n y luego se filtran los grupos.
+@ 2026-11-25
+
+? clients has four rows: ('a@x', 'Ana', '01/11'), ('a@x', 'Ana G.', '05/11'), ('b@x', 'Luis', '02/11'), ('b@x', 'Luis', '02/11'). What does clients.distinct().count() return?
+= 3
+- 2
+- 4
+- 1
+! distinct quita solo las filas idénticas en todas las columnas: las dos de Luis. Las dos de Ana se diferencian en nombre y fecha.
+@ 2026-11-24
+
+? A notebook runs:
+? spark.conf.set("spark.sql.autoBroadcastJoinThreshold", 50 * 1024 * 1024)
+? What changes?
+= Spark broadcasts automatically any join side smaller than about 50 MB
+- Every table is split into 50 MB partitions
+- Broadcast joins are turned off for tables over 50 KB
+- The shuffle writes at most 50 MB per task
+! El umbral de broadcast pasa de 10 MB (por defecto) a 50 MB. Con -1 se desactiva.
+@ 2026-11-27
+
+? An analyst created a temporary view tmp_es and wants to grant SELECT on it to the group sales. The GRANT fails. Why?
+= Temporary views are not Unity Catalog objects
+- Temporary views need MODIFY instead of SELECT
+- Only metastore admins can grant on views
+- The view must be refreshed before it can be granted
+! Una vista temporal no está en Unity Catalog ni se puede compartir. Para darla a otros, hay que crear una vista normal en un esquema.
+@ 2026-11-30
+
+? In a Lakeflow Spark Declarative Pipeline, which definition creates a streaming table that processes each new row of bronze_orders once?
+= @dp.table returning spark.readStream.table("bronze_orders")
+- @dp.materialized_view returning spark.read.table("bronze_orders")
+- @dp.table returning spark.read.table("bronze_orders").cache()
+- @dp.expect returning spark.readStream.table("bronze_orders")
+! @dp.table con una lectura en streaming define una streaming table: solo lo nuevo, una vez. La vista materializada recalcula el resultado.
+@ 2026-12-01
+
+? silver.sales has some rows with a NULL id. A data engineer runs:
+? ALTER TABLE silver.sales ALTER COLUMN id SET NOT NULL;
+? What happens?
+= It fails, because existing rows already have NULL in id
+- It succeeds and deletes the rows with a NULL id
+- It succeeds and only checks rows written from now on
+- It succeeds and replaces NULL ids with 0
+! Una constraint NOT NULL revisa los datos que ya hay: si alguno la incumple, no se puede añadir. Primero hay que limpiar esas filas.
+@ 2026-12-02
+
+? A fraud screen needs a job that runs again and again all day, starting a new run as soon as the previous one finishes. The team accepts paying for compute all the time. Which trigger fits?
+= Continuous
+- Scheduled every hour
+- File arrival
+- Table update
+! El trigger continuo deja siempre una ejecución en marcha: latencia baja todo el día, a cambio de pagar cómputo siempre.
+@ 2026-12-15
+
+? A job defines parameters: [{name: env, default: dev}] and a task with base_parameters: {table: "main.{{job.parameters.env}}.orders"}. The job runs with its defaults. What does dbutils.widgets.get("table") return in the notebook?
+= 'main.dev.orders'
+- 'main.{{job.parameters.env}}.orders'
+- 'main.env.orders'
+- An error, because env is not a task parameter
+! {{job.parameters.env}} se rellena al arrancar con el valor del parámetro (dev por defecto), y el notebook lo lee con widgets.get.
+@ 2026-12-16
+
+? A task has timeout_seconds: 600, max_retries: 1 and retry_on_timeout: true. Both attempts hang and never finish. What is the outcome?
+= Two attempts of about 10 minutes each, and the task ends as Timed out
+- One attempt of 10 minutes, because timeouts are never retried
+- The task keeps running until someone cancels it
+- Two attempts, and the task ends as Upstream failed
+! Con retry_on_timeout, el timeout sí se reintenta: dos intentos cortados a los 10 minutos y la tarea acaba en Timed out.
+@ 2026-12-10
+
+? A job must run a plain Python file, src/export.py, from the repository. It is not a notebook or a wheel. Which task type should be used?
+= Python script task
+- SQL task
+- Pipeline task
+- dbt task
+! La tarea Python script ejecuta un fichero .py. Las tareas SQL y dbt necesitan un SQL warehouse y no ejecutan Python.
+@ 2026-12-03
+
+? A condition task compares {{tasks.count.values.n}} GREATER_THAN 1000. Task count set n = 1200. Which tasks run next?
+= The tasks that depend on the condition with outcome "true"
+- The tasks that depend on the condition with outcome "false"
+- Both branches, one after the other
+- No task, because 1200 is not a job parameter
+! 1200 > 1000 es verdadero, así que corren las tareas de la rama true; la rama false queda excluida.
+@ 2026-12-11
+
+? A job has quartz_cron_expression: "0 0 8 1 * ?" and timezone_id: Europe/Madrid. When does it run?
+= At 08:00 Madrid time on the 1st day of every month
+- At 08:00 Madrid time every Monday
+- At 01:08 Madrid time every day
+- Every 8 hours starting on the 1st of January
+! Quartz: segundos 0, minutos 0, hora 8, día del mes 1, cualquier mes. Sirve para informes de principio de mes.
+@ 2026-12-14
+
+? A task has timeout_seconds: 1200 and the job has timeout_seconds: 7200. Today the task needs 30 minutes. What happens?
+= The task is stopped after 20 minutes as Timed out
+- The task finishes, because the job timeout is two hours
+- The task runs for 2 hours and then the job is canceled
+- The task timeout is ignored when a job timeout exists
+! Se corta lo que llegue antes: el timeout de la tarea (20 min) llega antes que el del job (2 h).
+@ 2026-12-10
+
+? Ana and Luis changed the same line of etl/clean.py on two branches. Ana merges main into her branch from her Git folder and gets a conflict. Where can she resolve it?
+= In the Git folder UI, by editing the file, or in the Git provider
+- Only by deleting the Git folder and cloning again
+- Only in the Jobs UI, with Repair run
+- Nowhere; she must ask Luis to undo his change
+! Los conflictos se resuelven eligiendo o combinando las líneas y haciendo commit; la UI de Git folders lo permite, igual que el proveedor.
+@ 2026-12-18
+
+? A production job runs notebooks from a Git folder that engineers sometimes edit by hand, and last week an unfinished change broke it. What is the recommended setup?
+= Make the job read its code from main or a tag with git_source, or use a bundle
+- Lock the Git folder with workspace permissions and keep editing it
+- Copy the notebooks to /Workspace/Shared every Friday
+- Ask engineers to commit only on Mondays
+! En producción no se edita a mano una Git folder: el job lee de Git (rama main o una etiqueta) o se despliega con un bundle.
+@ 2026-12-18
+
+? The prod target has mode: production. The job carga_diaria has a nightly schedule. After databricks bundle deploy -t prod, what does the job look like?
+= Its name is carga_diaria and its schedule is active as defined
+- Its name is [prod] carga_diaria and its schedule is paused
+- Its name is [dev] carga_diaria and its schedule is active
+- Its name is carga_diaria and its schedule is paused until the first run
+! production no pone prefijo ni pausa nada: el job queda como está definido. Es development quien añade [dev usuario] y pausa los triggers.
+@ 2026-12-23
+
+? An engineer edits src/clean.py on their laptop and runs databricks bundle run -t dev daily_load, but the job still behaves as before. What did they forget?
+= To run databricks bundle deploy -t dev, which uploads the changed file
+- To run databricks bundle validate, which uploads files
+- To restart the dev workspace
+- To set default: true on the dev target
+! run lanza lo que ya está desplegado. Los ficheros cambiados solo llegan al workspace con deploy.
+@ 2026-12-24
+
+? A bundle is deployed to the dev and prod targets. An engineer runs databricks bundle destroy -t dev. What happens to the prod deployment?
+= Nothing; destroy only removes what the bundle deployed to the dev target
+- It is removed too, because both targets share the bundle name
+- It is paused until dev is deployed again
+- It is renamed with the [dev] prefix
+! destroy actúa solo sobre el target indicado. Lo desplegado en prod sigue igual.
+@ 2026-12-24
+
+? A 20 TB table is queried by changing filters, and the team does not know which columns to cluster by. Which statement lets Databricks choose the clustering keys from the query history?
+= ALTER TABLE events CLUSTER BY AUTO
+- OPTIMIZE events ZORDER BY (AUTO)
+- ALTER TABLE events PARTITIONED BY AUTO
+- ALTER TABLE events SET TBLPROPERTIES ('zorder' = 'auto')
+! Con CLUSTER BY AUTO, Liquid Clustering elige y cambia las claves según cómo se consulta la tabla.
+@ 2026-12-31
+
+? A data engineer wants to look at a few rows of a 900-million-row DataFrame in a notebook without risking an out-of-memory error on the driver. Which call is safe?
+= display(df), which brings only a limited number of rows
+- df.collect()
+- df.toPandas()
+- print(df.collect()[:20]), which keeps only 20 rows
+! display y limit traen solo unas filas al driver; collect y toPandas lo traen todo y pueden tumbarlo.
+@ 2027-01-05
+
+? A stage shows Spill (Memory) of 14 GB and Spill (Disk) of 6 GB in its tasks. What do the two numbers mean?
+= The spilled data measured in memory, and the same data measured on disk
+- Memory used by the cache, and disk used by Delta files
+- Data read from memory, and data read from cloud storage
+- Driver memory, and executor disk
+! Son la misma cosa medida de dos formas: lo que se derramó, en memoria y ya escrito en disco. Cualquier spill a disco indica particiones demasiado grandes.
+@ 2026-12-30
+
+? A job succeeded today, but its task join_orders took 31 minutes instead of its usual 6. The other tasks took their normal time. What is the best next step?
+= Open that task's run and check its Spark UI for skew or a larger join
+- Add more workers to every task of the job
+- Raise the job's retries so it runs faster next time
+- Ignore it, because the job ended as Succeeded
+! Un run correcto que tarda mucho más que su baseline también es un problema. Se mira la tarea que se alargó (por ejemplo, skew en el join).
+@ 2026-12-25
+
+? An engineer must create the mask function main.sec.hide_ssn. They have USE CATALOG on main and USE SCHEMA on main.sec. Which other privilege do they need?
+= CREATE FUNCTION on the schema main.sec
+- CREATE TABLE on the schema main.sec
+- MODIFY on the schema main.sec
+- EXECUTE on the catalog main
+! Las máscaras y los filtros son funciones SQL: para crearlas en un esquema hace falta CREATE FUNCTION en él.
+@ 2027-01-11
+
+? An engineer with SELECT and MODIFY on main.crm.clients tries ALTER TABLE … ALTER COLUMN email SET MASK … and gets a permission error. What do they need?
+= Ownership of the table or MANAGE on it
+- SELECT on the mask function's schema
+- USE CATALOG on the system catalog
+- WRITE VOLUME on the table's storage
+! Poner o quitar máscaras y filtros cambia quién ve qué: lo puede hacer el owner de la tabla o quien tenga MANAGE.
+@ 2027-01-11
+
+? A security team prefers governed tags to free-form tags for its ABAC policies. What do governed tags add?
+= A fixed list of allowed values and control over who can assign them
+- Automatic encryption of the tagged columns
+- A copy of the tagged columns in a separate table
+- Access for everyone to the columns that carry them
+! Una governed tag es una etiqueta oficial: valores permitidos y quién puede ponerla. Así nadie se salta una política con una etiqueta mal escrita.
+@ 2027-01-13
+
+? A team creates a new silver table that only Databricks will read and write. Which table type is recommended?
+= A managed table, without a LOCATION clause
+- An external table, with a LOCATION clause
+- A temporary view over the files
+- A volume with Parquet files
+! Por defecto se recomienda managed: Unity Catalog guarda los ficheros y los optimiza. External es para ficheros que ya existen o que leen otros sistemas.
+@ 2027-01-06
+
+? In the legacy hive_metastore, the group interns has SELECT on the database rrhh, and an admin ran DENY SELECT ON TABLE hive_metastore.rrhh.nominas TO `interns`. Can interns read nominas?
+= No, DENY wins over any GRANT in the Hive metastore
+- Yes, because the database-level SELECT wins
+- Yes, because DENY is ignored for groups
+- Only through a SQL warehouse
+! En el Hive metastore DENY gana a cualquier GRANT. En Unity Catalog no existe DENY: se revoca o se da el permiso más abajo.
+@ 2027-01-08
+
+? The owner of main.gold.kpis is the group data_team. Luis is a member of data_team and has no other grants on the table. What can he do with it?
+= Everything the owner can, including granting SELECT to others
+- Nothing, because ownership only applies to users
+- Only read it, because groups get SELECT only
+- Only drop it, but not grant on it
+! Si el owner es un grupo, sus miembros tienen todos los privilegios del owner. Por eso se recomienda que los owners sean grupos.
+@ 2027-01-08
+
+? A data engineer must create external tables under the external location raw_loc (s3://acme-raw/). Which privilege on raw_loc lets them do it?
+= CREATE EXTERNAL TABLE
+- READ FILES only
+- CREATE MANAGED STORAGE
+- MODIFY
+! Sobre una external location, CREATE EXTERNAL TABLE permite crear tablas en esa ruta. Así Unity Catalog controla quién crea tablas ahí.
+@ 2027-01-06

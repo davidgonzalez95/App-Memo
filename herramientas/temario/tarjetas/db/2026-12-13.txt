@@ -1,0 +1,11 @@
+# Hint para copiar la tabla pequeña a cada executor
++ /*+ **BROADCAST(d)** */.
+
+# Unir filas cuando una tabla tiene una columna de más
++ df1.unionByName(df2, **allowMissingColumns=True**): email NULL en las filas de df1.
+
+# df.drop("emial") con errata
++ **No borra nada y no da error**.
+
+# La MV enseña datos de ayer
++ Muestra los datos de su **último refresco**; si se refresca de noche, a mediodía no tiene lo de hoy.
