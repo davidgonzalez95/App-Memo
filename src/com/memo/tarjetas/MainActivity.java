@@ -2468,10 +2468,10 @@ public class MainActivity extends Activity {
             int gp = -1, gh = -1;
             try { gp = Integer.parseInt(pg0[0]); gh = Integer.parseInt(pg0[1]); } catch (Exception x) { /* toda */ }
             if (gp >= Temario.MAZOS.length || (gp >= 0 && gh >= Temario.HIJOS[gp].length)) { gp = -1; gh = -1; }
-            String nom = gp < 0 ? "Toda la gramática" : gh < 0 ? Temario.MAZOS[gp] : Temario.HIJOS[gp][gh];
+            String nom = gp < 0 ? "Todos los mazos" : gh < 0 ? Temario.MAZOS[gp] : Temario.HIJOS[gp][gh];
             TextView fg = desplegable(nom, new View.OnClickListener() { @Override public void onClick(View v) {
                 Hoja h = new Hoja(MainActivity.this, "Estadísticas de");
-                h.opcion("Toda la gramática", null, new Runnable() { @Override public void run() { col.aj.pon("progGram", "-1_-1"); pinta(); } });
+                h.opcion("Todos los mazos", null, new Runnable() { @Override public void run() { col.aj.pon("progGram", "-1_-1"); pinta(); } });
                 for (int p = 0; p < Temario.MAZOS.length; p++) for (int hi = -1; hi < Temario.HIJOS[p].length; hi++) {
                     final String k = p + "_" + hi;
                     TextView t = h.opcion(hi < 0 ? Temario.MAZOS[p] : "      " + Temario.HIJOS[p][hi], null, new Runnable() { @Override public void run() { col.aj.pon("progGram", k); pinta(); } });
