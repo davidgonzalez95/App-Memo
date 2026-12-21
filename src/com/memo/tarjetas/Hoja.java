@@ -96,7 +96,15 @@ public class Hoja {
         f.setPadding(0, UI.dp(a, 14), 0, UI.dp(a, 14));
         TextView t = UI.texto(a, texto, 15.5f, UI.TINTA);
         if (detalle == null) f.addView(t, UI.lpPeso(1));
-        else {
+        else if (texto.length() + detalle.length() > 30 && !detalle.equals("✓") && !detalle.equals("›")) {
+            // Detalle largo: debajo del título y entero, en vez de cortarlo con «…».
+            LinearLayout col = UI.columna(a);
+            col.addView(t);
+            TextView d = UI.texto(a, detalle, 13.5f, UI.GRIS);
+            col.addView(d);
+            UI.margen(d, a, 0, 3, 0, 0);
+            f.addView(col, UI.lpPeso(1));
+        } else {
             // El título nunca se parte; el detalle ocupa lo que quede y se corta con "…".
             t.setSingleLine(true);
             f.addView(t);

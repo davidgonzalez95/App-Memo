@@ -866,7 +866,40 @@ public class Temario {
         return n;
     }
 
+    /** Nuevas y repasos al día de un mazo de teoría (hijo -1 = el mazo padre), como «Nuevas al día» de Mazos. */
+    public static int limite(Ajustes aj, int pad, int hijo, boolean nuevas) {
+        return aj.entero((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, nuevas ? NUEVAS_DIA : 200);
+    }
+
+    public static void ponLimite(Ajustes aj, int pad, int hijo, boolean nuevas, int v) {
+        aj.pon((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, Math.max(0, v));
+    }
+
+    /** Nuevas vistas hoy entre estas tarjetas. */
+    public static int nuevasHoy(JSONObject s, List<Carta> l) {
+        long h = inicioHoy();
+        int n = 0;
+        for (Carta k : l) { JSONArray v = s.optJSONArray(k.cid); if (v != null && v.optLong(2) >= h) n++; }
+        return n;
+    }
+
+    /** {nuevas que aún caben hoy, repasos como máximo} del mazo: su propio tope y, si es submazo, también el del padre. */
+    public static int[] topes(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
+        List<Carta> padre = cartasMazo(c, pad, -1);
+        int n = limite(aj, pad, -1, true) - nuevasHoy(s, padre), r = limite(aj, pad, -1, false);
+        if (hijo >= 0) {
+            n = Math.min(n, limite(aj, pad, hijo, true) - nuevasHoy(s, cartasMazo(c, pad, hijo)));
+            r = Math.min(r, limite(aj, pad, hijo, false));
+        }
+        return new int[]{Math.max(0, n), Math.max(0, r)};
+    }
+
     /** {nuevas que tocan hoy, aprendiendo, para repasar}, como las columnas de Mazos. */
+    public static int[] cuentas(JSONObject s, List<Carta> l, int[] tope) {
+        int[] k = cuentas(s, l);
+        return new int[]{Math.min(k[0], tope[0]), k[1], Math.min(k[2], tope[1])};
+    }
+
     public static int[] cuentas(JSONObject s, List<Carta> l) {
         long ahora = System.currentTimeMillis();
         int n = 0, ap = 0, re = 0;
@@ -876,7 +909,7 @@ public class Temario {
             else if (v.optDouble(0) == 0 && v.optLong(1) <= ahora + 20 * 60000L) ap++;
             else if (v.optDouble(0) > 0 && v.optLong(1) <= ahora) re++;
         }
-        return new int[]{Math.min(n, Math.max(0, NUEVAS_DIA - nuevasHoy(s))), ap, re};
+        return new int[]{n, ap, re};
     }
 
     /** {maduras, jóvenes, aprendiendo, total} para la barra fina bajo el submazo. */
@@ -892,16 +925,17 @@ public class Temario {
     }
 
     /** Lo que toca ahora: primero los repasos, luego las que se están aprendiendo y al final las nuevas. */
-    public static List<Carta> cola(JSONObject s, List<Carta> l) {
+    public static List<Carta> cola(JSONObject s, List<Carta> l, int[] topes) {
         long ahora = System.currentTimeMillis();
         List<Carta> re = new ArrayList<>(), ap = new ArrayList<>(), nu = new ArrayList<>();
-        int tope = cuentas(s, l)[0];
+        int tope = topes[0];
         for (Carta k : l) {
             JSONArray v = s.optJSONArray(k.cid);
             if (v == null) { if (nu.size() < tope) nu.add(k); }
             else if (v.optDouble(0) == 0 && v.optLong(1) <= ahora + 20 * 60000L) ap.add(k);
             else if (v.optDouble(0) > 0 && v.optLong(1) <= ahora) re.add(k);
         }
+        while (re.size() > topes[1]) re.remove(re.size() - 1);
         re.addAll(ap);
         re.addAll(nu);
         return re;

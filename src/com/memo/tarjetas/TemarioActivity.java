@@ -154,8 +154,9 @@ public class TemarioActivity extends Activity {
 
     void tarjeta() {
         contenido.removeAllViews();
-        List<Temario.Carta> q = Temario.cola(srs, cartas);
-        int[] k = Temario.cuentas(srs, cartas);
+        int[] tp = Temario.topes(this, col.aj, srs, getIntent().getIntExtra("pad", 0), getIntent().getIntExtra("hijo", -1));
+        List<Temario.Carta> q = Temario.cola(srs, cartas, tp);
+        int[] k = Temario.cuentas(srs, cartas, tp);
         SpannableStringBuilder sb = new SpannableStringBuilder();
         int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
         for (int i = 0; i < 3; i++) {

@@ -749,14 +749,14 @@ public class MainActivity extends Activity {
             txt.addView(v, lp);
         }
         f.addView(txt, UI.lpPeso(1));
-        int[] k = Temario.cuentas(s, cs);
+        int[] k = Temario.cuentas(s, cs, Temario.topes(this, col.aj, s, pad, hijo));
         f.addView(cuenta(k[0], UI.AZUL));
         f.addView(cuenta(k[1], UI.ROJO));
         f.addView(cuenta(k[2], UI.VERDE));
         TextView mas = UI.texto(this, "⋮", 20, UI.GRIS);
         mas.setGravity(Gravity.CENTER);
         UI.pulsable(mas);
-        mas.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { opcionesTeoria(nombre, cs); } });
+        mas.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { opcionesTeoria(pad, hijo, nombre, cs); } });
         f.addView(mas, new LinearLayout.LayoutParams(UI.dp(this, 36), UI.dp(this, 48)));
         UI.pulsable(f);
         f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
@@ -765,7 +765,58 @@ public class MainActivity extends Activity {
         return f;
     }
 
-    void opcionesTeoria(final String nombre, final java.util.List<Temario.Carta> cs) {
+    /** ⋮ de un mazo de teoría: lo mismo que en Mazos (estudiar, nuevas y repasos al día, ver sus tarjetas, estadísticas, más opciones). */
+    void opcionesTeoria(final int pad, final int hijo, final String nombre, final java.util.List<Temario.Carta> cs) {
+        org.json.JSONObject s = Temario.srs(col.aj);
+        int[] k = Temario.cuentas(s, cs, Temario.topes(this, col.aj, s, pad, hijo));
+        final String largo = hijo < 0 ? nombre : Temario.MAZOS[pad] + " › " + nombre;
+        Hoja h = new Hoja(this, largo);
+        h.opcion("Estudiar", (k[0] + k[1] + k[2]) + " para hoy", new Runnable() { @Override public void run() {
+            startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "tarjetas").putExtra("pad", pad).putExtra("hijo", hijo).putExtra("titulo", nombre));
+        } });
+        h.opcion("Nuevas al día", Temario.limite(col.aj, pad, hijo, true) + " tarjetas", new Runnable() { @Override public void run() { limiteTeoria(pad, hijo, nombre, true); } });
+        h.opcion("Repasos al día", Temario.limite(col.aj, pad, hijo, false) + " tarjetas", new Runnable() { @Override public void run() { limiteTeoria(pad, hijo, nombre, false); } });
+        h.opcion("Ver sus tarjetas", cs.size() + "", new Runnable() { @Override public void run() { verTeoria(largo, cs); } });
+        h.opcion("Estadísticas", null, new Runnable() { @Override public void run() {
+            col.aj.pon("progresoQue", "gramatica");
+            col.aj.pon("progTemario", pad == 0 ? "de" : "db");
+            vaA(3);
+        } });
+        h.opcion("Más opciones", "›", new Runnable() { @Override public void run() { masTeoria(largo, cs); } });
+        h.muestra();
+    }
+
+    void limiteTeoria(final int pad, final int hijo, String nombre, final boolean nuevas) {
+        Hoja.pide(this, (nuevas ? "Nuevas al día" : "Repasos al día") + " · " + nombre,
+                hijo < 0 ? "Para este mazo; también limita a sus submazos." : "Solo para este submazo; el mazo padre también pone su tope.",
+                String.valueOf(Temario.limite(col.aj, pad, hijo, nuevas)), true, new Hoja.Valor() {
+                    @Override public void listo(String v) {
+                        try { Temario.ponLimite(col.aj, pad, hijo, nuevas, Integer.parseInt(v.trim())); pinta(); }
+                        catch (Exception e) { Toast.makeText(MainActivity.this, "Escribe un número", Toast.LENGTH_SHORT).show(); }
+                    }
+                });
+    }
+
+    /** Las tarjetas del mazo con su estado (nueva, aprendiendo, o cuándo vuelve); tocar una abre su día. */
+    void verTeoria(String titulo, java.util.List<Temario.Carta> cs) {
+        org.json.JSONObject s = Temario.srs(col.aj);
+        Hoja h = new Hoja(this, titulo);
+        long hoy = Temario.inicioHoy();
+        for (final Temario.Carta k : cs) {
+            org.json.JSONArray v = s.optJSONArray(k.cid);
+            String est;
+            if (v == null) est = "nueva";
+            else if (v.optDouble(0) == 0) est = "aprendiendo";
+            else {
+                long dias = Math.round((v.optLong(1) - hoy) / 86400000.0);
+                est = dias <= 0 ? "hoy" : "en " + Temario.textoIntervalo(dias);
+            }
+            h.opcion(k.q, est, new Runnable() { @Override public void run() { TemarioActivity.abreDia(MainActivity.this, k.d, null); } });
+        }
+        h.muestra();
+    }
+
+    void masTeoria(final String nombre, final java.util.List<Temario.Carta> cs) {
         org.json.JSONObject s = Temario.srs(col.aj);
         int vistas = 0;
         for (Temario.Carta k : cs) if (s.has(k.cid)) vistas++;
@@ -773,8 +824,8 @@ public class MainActivity extends Activity {
         TextView t = UI.texto(this, cs.size() + " tarjetas de teoría de los días que ya han pasado · " + vistas + " vistas. Las de los días que faltan entran solas cuando llega su fecha.", 14, UI.GRIS);
         h.anade(t);
         UI.margen(t, this, 0, 0, 0, 8);
-        h.opcion("Empezar de cero", "olvida lo repasado", new Runnable() { @Override public void run() {
-            Hoja.confirma(MainActivity.this, "Empezar de cero", "Las " + cs.size() + " tarjetas de «" + nombre + "» volverán a ser nuevas.", "Empezar de cero", true, new Runnable() {
+        h.opcion("Reiniciar progreso", "todas sus tarjetas vuelven a ser nuevas", new Runnable() { @Override public void run() {
+            Hoja.confirma(MainActivity.this, "¿Reiniciar " + nombre + "?", "Sus " + cs.size() + " tarjetas vuelven a empezar como nuevas.", "Reiniciar", true, new Runnable() {
                 @Override public void run() {
                     org.json.JSONObject s2 = Temario.srs(col.aj);
                     for (Temario.Carta k : cs) s2.remove(k.cid);
@@ -918,6 +969,7 @@ public class MainActivity extends Activity {
         final java.util.List<Temario.Pregunta> qs = Temario.preguntasTema(this, sec);
         final int color = Temario.colorSeccion(sec);
         final Hoja h = new Hoja(this, null);
+        final java.util.Set<String> leidos = Temario.leidos(col.aj);
         TextView r = UI.texto(this, ("Tema " + (sec + 1) + " · " + ds.size() + " días").toUpperCase(new Locale("es", "ES")), 11, color);
         r.setLetterSpacing(0.08f);
         r.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -946,17 +998,11 @@ public class MainActivity extends Activity {
             g.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             h.anade(g);
             UI.margen(g, this, 0, 20, 0, 2);
+            boolean primero = true;
             for (final Temario.Dia d : e.getValue()) {
-                TextView v = UI.texto(this, "", 15, UI.TINTA);
-                android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(Temario.corta(d));
-                sb.setSpan(new android.text.style.ForegroundColorSpan(color), 0, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                sb.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), 0, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                sb.append("  ").append(d.t).append(" ›");
-                v.setText(sb);
-                v.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 8));
-                UI.pulsable(v);
-                v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { h.cierra(); abreDia(d); } });
-                h.anade(v);
+                if (!primero) h.anade(UI.linea(this));
+                primero = false;
+                h.anade(filaDiaTema(d, color, leidos.contains(d.clave), h));
             }
         }
         if (!qs.isEmpty()) {
@@ -971,6 +1017,40 @@ public class MainActivity extends Activity {
             b.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         }
         h.muestra();
+    }
+
+    /** Un día en la hoja de un tema de Databricks: fecha en columna (día y mes), título entero y, si ya lo leíste, «Leído». */
+    View filaDiaTema(final Temario.Dia d, int color, boolean leido, final Hoja h) {
+        LinearLayout f = UI.fila(this);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setPadding(0, UI.dp(this, 11), 0, UI.dp(this, 11));
+        String[] p = d.f.split("-");
+        String[] meses = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
+        LinearLayout fe = UI.columna(this);
+        fe.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextView dn = UI.texto(this, String.valueOf(Integer.parseInt(p[2])), 17, color);
+        dn.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        dn.setIncludeFontPadding(false);
+        fe.addView(dn);
+        TextView mn = UI.texto(this, meses[Integer.parseInt(p[1]) - 1].toUpperCase(new Locale("es", "ES")), 10.5f, UI.GRIS);
+        mn.setLetterSpacing(0.08f);
+        fe.addView(mn);
+        UI.margen(mn, this, 0, 2, 0, 0);
+        f.addView(fe, new LinearLayout.LayoutParams(UI.dp(this, 40), ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout tx = UI.columna(this);
+        TextView t = UI.texto(this, d.t, 15, UI.TINTA);
+        tx.addView(t);
+        if (leido) {
+            TextView l = UI.texto(this, "Leído", 12.5f, UI.VERDE);
+            tx.addView(l);
+            UI.margen(l, this, 0, 2, 0, 0);
+        }
+        f.addView(tx, UI.lpPeso(1));
+        UI.margen(tx, this, 12, 0, 8, 0);
+        f.addView(UI.texto(this, "›", 18, UI.GRIS));
+        UI.pulsable(f);
+        f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { h.cierra(); abreDia(d); } });
+        return f;
     }
 
     // ---------------- Botón Ejercicios ----------------
@@ -2915,7 +2995,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.19", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.20", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
