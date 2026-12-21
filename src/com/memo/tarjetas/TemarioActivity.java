@@ -978,19 +978,22 @@ public class TemarioActivity extends Activity {
             java.util.List<String> fr = Temario.frasesCortas((String) ec[0]);
             if (fr.size() < 2) {
                 TextView tx = UI.texto(a, "", 15.5f, UI.TINTA);
-                tx.setText(Temario.rico(a, (String) ec[0]));
+                tx.setText(Temario.claro(a, (String) ec[0], color));
                 tx.setLineSpacing(UI.dp(a, 4), 1.1f);
                 box.addView(tx);
                 UI.margen(tx, a, 0, 6, 0, 0);
             } else {
-                Temario.acento = color;
-                try {
-                    for (int i = 0; i < fr.size(); i++) {
-                        View p = Temario.punto(a, "• " + fr.get(i));
-                        box.addView(p, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                        UI.margen(p, a, 0, i == 0 ? 8 : 10, 0, 0);
-                    }
-                } finally { Temario.acento = 0; }
+                for (int i = 0; i < fr.size(); i++) {
+                    LinearLayout p = UI.fila(a);
+                    p.setGravity(Gravity.TOP);
+                    p.addView(UI.texto(a, "\u2022", 15.5f, color), new LinearLayout.LayoutParams(UI.dp(a, 20), ViewGroup.LayoutParams.WRAP_CONTENT));
+                    TextView tv = UI.texto(a, "", 15.5f, UI.TINTA);
+                    tv.setText(Temario.claro(a, fr.get(i), color));
+                    tv.setLineSpacing(UI.dp(a, 5), 1.1f);
+                    p.addView(tv, UI.lpPeso(1f));
+                    box.addView(p, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    UI.margen(p, a, 0, i == 0 ? 8 : 12, 0, 0);
+                }
             }
             caja.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(box, a, 0, 16, 0, 0);

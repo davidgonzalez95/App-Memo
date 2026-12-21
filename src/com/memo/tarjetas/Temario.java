@@ -725,6 +725,23 @@ public class Temario {
         return null;
     }
 
+    /** Una frase de «En corto» con más contraste: lo que va en negrita (las formas que hay que saber) en el color
+     *  del día, las flechas también, y lo que va entre paréntesis (ejemplos y traducciones) en gris, para que la
+     *  regla se lea primero. El texto es el mismo, solo cambia cómo se ve. */
+    public static CharSequence claro(Context c, String x, int color) {
+        SpannableStringBuilder sb = (SpannableStringBuilder) rico(c, x);
+        for (StyleSpan st : sb.getSpans(0, sb.length(), StyleSpan.class))
+            if (st.getStyle() == Typeface.BOLD) sb.setSpan(new ForegroundColorSpan(color), sb.getSpanStart(st), sb.getSpanEnd(st), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int par = 0, ini = -1;
+        for (int k = 0; k < sb.length(); k++) {
+            char ch = sb.charAt(k);
+            if (ch == '(') { if (par++ == 0) ini = k; }
+            else if (ch == ')' && par > 0 && --par == 0) sb.setSpan(new ForegroundColorSpan(UI.GRIS), ini, k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            else if (ch == '\u2192' && par == 0) sb.setSpan(new ForegroundColorSpan(color), k, k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return sb;
+    }
+
     /** «En corto» partido en frases, para leerlo como una lista y no como un bloque: corta tras «. » fuera de
      *  paréntesis y con la negrita y la cursiva cerradas, y no antes de un número («Kap. 1»). */
     public static List<String> frasesCortas(String x) {
