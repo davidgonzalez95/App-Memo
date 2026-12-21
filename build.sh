@@ -30,3 +30,6 @@ fi
 export KS_PASS
 apksigner sign --ks memo.keystore --ks-pass env:KS_PASS --out out/Memo.apk out/memo.aligned.apk
 apksigner verify -v out/Memo.apk | head -5
+# Los audios de los Hören van aparte (desde la 4.16): se importan una vez en Ajustes › Datos › Audios de los Hören.
+rm -f out/Memo-Hoeren.zip
+(cd hoeren && zip -q -0 ../out/Memo-Hoeren.zip hoeren_*.ogg)

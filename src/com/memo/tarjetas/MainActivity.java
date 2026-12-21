@@ -24,7 +24,7 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
 
-    static final int IMPORTAR = 1, EXPORTAR = 2, EXPORTAR_MAZO = 3, EXPORTAR_SIN_MEDIA = 4;
+    static final int IMPORTAR = 1, EXPORTAR = 2, EXPORTAR_MAZO = 3, EXPORTAR_SIN_MEDIA = 4, IMPORTAR_HOEREN = 5;
     Col.Deck mazoExport;
     static final String[] PESTANAS = {"Mazos", "Gramática", "Examen", "Progreso"};
     static final String[] ICONOS = {"nav_mazos", "nav_gramatica", "nav_examen", "nav_progreso"};
@@ -424,6 +424,11 @@ public class MainActivity extends Activity {
         }
         int total = 0;
         for (Examen.Modulo mo : nv.modulos) total += mo.minutos;
+        if (Hoeren.cuantos(this) == 0) {
+            TextView av = UI.texto(this, "Los Hören suenan con la voz del móvil. Para las voces grabadas, importa Memo-Hoeren.zip en Ajustes › Datos y copias.", 13, UI.NARANJA);
+            c.addView(av);
+            UI.margen(av, this, 0, 14, 0, 0);
+        }
         TextView info = UI.texto(this, "Se aprueba con un " + tipo.aprobado + " % en cada módulo", 13, UI.GRIS);
         c.addView(info);
         UI.margen(info, this, 0, 14, 0, 4);
@@ -2855,6 +2860,13 @@ public class MainActivity extends Activity {
         interruptor(t, "Estadísticas avanzadas", "Hoy, retención, facilidad, horas, botones y añadidas", "statsAvanzadas", aj.si("statsAvanzadas", false));
         } else if (sec == 5) {
         boton(t, "Importar", ".apkg o .colpkg de AnkiDroid", new Runnable() { @Override public void run() { eligeArchivo(); } });
+        int nh = Hoeren.cuantos(this);
+        boton(t, "Audios de los Hören", nh > 0 ? nh + " audios grabados importados" : "Importa Memo-Hoeren.zip; sin él suenan con la voz del móvil", new Runnable() { @Override public void run() {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(i, IMPORTAR_HOEREN);
+        } });
         if (!col.vacia() && !col.inglesSinOrdenar().isEmpty())
             boton(t, "Ordenar el inglés por nivel", "Un mazo English con B2, C1 y C2 dentro", new Runnable() { @Override public void run() { ofreceOrdenarIngles(); } });
         boton(t, "Exportar copia de todo", ".colpkg con todos los mazos; se abre en AnkiDroid", new Runnable() {
@@ -3006,10 +3018,46 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (res != RESULT_OK || data == null || data.getData() == null) return;
-        if (req == IMPORTAR) preguntaImportar(data.getData());
+        if (req == IMPORTAR_HOEREN || (req == IMPORTAR && Hoeren.esPaquete(nombreDe(data.getData())))) importaHoeren(data.getData());
+        else if (req == IMPORTAR) preguntaImportar(data.getData());
         else if (req == EXPORTAR) exporta(data.getData(), true);
         else if (req == EXPORTAR_SIN_MEDIA) exporta(data.getData(), false);
         else if (req == EXPORTAR_MAZO && mazoExport != null) exportaMazo(mazoExport, data.getData());
+    }
+
+    String nombreDe(Uri u) {
+        try (Cursor k = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (k != null && k.moveToFirst()) return k.getString(0);
+        } catch (Exception e) { /* sin nombre */ }
+        return u.getLastPathSegment();
+    }
+
+    /** Importa el paquete de audios de los Hören (Memo-Hoeren.zip). */
+    void importaHoeren(final Uri uri) {
+        final Hoja h = new Hoja(this, "Importando los audios");
+        final TextView estado = UI.texto(this, "Empezando…", 14.5f, UI.GRIS);
+        h.anade(estado);
+        h.d.setCancelable(false);
+        h.muestra();
+        new Thread(new Runnable() { @Override public void run() {
+            int n = 0;
+            String err = null;
+            try {
+                n = Hoeren.importa(MainActivity.this, uri, new Hoeren.Avance() {
+                    @Override public void va(final int k) { runOnUiThread(new Runnable() { @Override public void run() { estado.setText(k + " audios…"); } }); }
+                });
+            } catch (Throwable e) { err = e.getMessage() == null ? e.toString() : e.getMessage(); }
+            final int fn = n;
+            final String er = err;
+            runOnUiThread(new Runnable() { @Override public void run() {
+                h.cierra();
+                if (!UI.viva(MainActivity.this)) return;
+                pinta();
+                Hoja r = new Hoja(MainActivity.this, er == null && fn > 0 ? "Audios importados" : "No se han podido importar");
+                r.anade(UI.texto(MainActivity.this, er != null ? er : fn > 0 ? fn + " audios de los Hören. Ya suenan con las voces grabadas." : "Ese archivo no tiene audios de los Hören.", 14.5f, er == null && fn > 0 ? UI.TINTA : UI.ROJO));
+                r.muestra();
+            } });
+        } }).start();
     }
 
     void preguntaImportar(final Uri uri) {

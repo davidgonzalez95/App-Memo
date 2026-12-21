@@ -44,7 +44,7 @@ public class ExamenActivity extends Activity {
     long fin;
     final Map<String, Integer> oidas = new HashMap<>();
     String sonando;             // id del audio que suena ahora
-    android.media.MediaPlayer reproductor; // audio grabado (res/raw/hoeren_<id>.ogg)
+    android.media.MediaPlayer reproductor; // audio grabado (files/hoeren/hoeren_<id>.ogg, ver Hoeren)
 
     LinearLayout contenido, abajo, pestanas;
     ScrollView scroll;
@@ -789,19 +789,17 @@ public class ExamenActivity extends Activity {
         tts.setSpeechRate(quien.startsWith("N") ? 0.95f : 0.92f + 0.04f * (n % 3));
     }
 
-    /** Audio grabado con voces reales para este Hören (0 si no hay). */
-    int grabado(Examen.Audio a) {
-        return getResources().getIdentifier("hoeren_" + a.id.replace('-', '_'), "raw", getPackageName());
-    }
+    /** Audio grabado con voces reales para este Hören (null si no se han importado los audios). */
+    java.io.File grabado(Examen.Audio a) { return Hoeren.de(this, a.id); }
 
     void escucha(Examen.Audio a) {
-        int res = grabado(a);
-        if (res != 0) {
+        java.io.File res = grabado(a);
+        if (res != null) {
             int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0;
             if (!entregado && usadas >= a.veces) return;
             calla();
             final String id = a.id;
-            reproductor = android.media.MediaPlayer.create(this, res);
+            reproductor = android.media.MediaPlayer.create(this, android.net.Uri.fromFile(res));
             if (reproductor != null) {
                 if (!entregado) oidas.put(a.id, usadas + 1);
                 sonando = id;
