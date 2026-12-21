@@ -1,8 +1,8 @@
-# Compila el APK en cada push a main y lo deja para descargar en la pestaña Actions (artefacto "Memo-<versión>").
+# Compila el APK en cada push a apk-4.16 (rama temporal) y lo deja para descargar en la pestaña Actions (artefacto "Memo-<versión>").
 name: APK
 on:
   push:
-    branches: [main]
+    branches: [apk-4.16]
   workflow_dispatch:
 jobs:
   apk:
