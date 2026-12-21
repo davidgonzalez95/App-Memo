@@ -408,7 +408,7 @@ public class MainActivity extends Activity {
     View examen() {
         Examen.carga(this);
         ScrollView sv = new ScrollView(this);
-        LinearLayout[] pg = paginaFija(sv, "Examen", null);
+        LinearLayout[] pg = paginaFija(sv, "Examen", engranaje());
         LinearLayout fijo = pg[1], c = pg[2];
         if (col.aj.texto("exExamen", "goethe").equals("databricks") && Temario.examenes(this).length() > 0) {
             // Databricks se elige en el mismo filtro que Goethe y telc; solo tiene un «nivel»: Data Engineer Associate.
@@ -534,7 +534,7 @@ public class MainActivity extends Activity {
     View gramatica() {
         Lecciones.carga(this);
         ScrollView sv = new ScrollView(this);
-        LinearLayout[] pg = paginaFija(sv, "Gramática", null);
+        LinearLayout[] pg = paginaFija(sv, "Gramática", engranaje());
         LinearLayout fijo = pg[1];
         final LinearLayout c = pg[2];
         String vista = col.aj.texto("gramVista", "mazos");
@@ -1535,7 +1535,26 @@ public class MainActivity extends Activity {
 
     // ---------------- Mazos ----------------
 
-    /** Fecha y engranaje de Ajustes, arriba a la derecha del inicio. */
+    /** El engranaje de Ajustes, arriba a la derecha de cada pestaña (Mazos, Gramática, Examen y Progreso). */
+    View engranaje() {
+        android.widget.ImageView g = new android.widget.ImageView(this);
+        g.setImageResource(getResources().getIdentifier("engranaje", "drawable", getPackageName()));
+        g.setColorFilter(UI.TINTA);
+        g.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        g.setPadding(UI.dp(this, 10), UI.dp(this, 10), UI.dp(this, 10), UI.dp(this, 10));
+        g.setContentDescription("Ajustes");
+        UI.pulsable(g);
+        g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { ajSec = -1; vaA(AJUSTES); } });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44));
+        lp.leftMargin = UI.dp(this, 4);
+        lp.rightMargin = UI.dp(this, -10);
+        lp.topMargin = UI.dp(this, -6);
+        lp.bottomMargin = UI.dp(this, -6);
+        g.setLayoutParams(lp);
+        return g;
+    }
+
+    /** Tarjetas, + y engranaje de Ajustes, arriba a la derecha del inicio. */
     View.OnClickListener anadir;
     View cabeceraInicio() {
         LinearLayout f = UI.fila(this);
@@ -1551,16 +1570,7 @@ public class MainActivity extends Activity {
         f.addView(tj, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
         UI.margen(tj, this, 0, 0, 2, 0);
         f.addView(botonMas(new View.OnClickListener() { @Override public void onClick(View v) { if (anadir != null) anadir.onClick(v); } }));
-        android.widget.ImageView g = new android.widget.ImageView(this);
-        g.setImageResource(getResources().getIdentifier("engranaje", "drawable", getPackageName()));
-        g.setColorFilter(UI.TINTA);
-        g.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
-        g.setPadding(UI.dp(this, 10), UI.dp(this, 10), UI.dp(this, 10), UI.dp(this, 10));
-        g.setContentDescription("Ajustes");
-        UI.pulsable(g);
-        g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { ajSec = -1; vaA(AJUSTES); } });
-        f.addView(g, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
-        UI.margen(g, this, 4, 0, -10, 0);
+        f.addView(engranaje());
         return f;
     }
 
@@ -2428,7 +2438,7 @@ public class MainActivity extends Activity {
 
     View progreso() {
         ScrollView sv = new ScrollView(this);
-        final LinearLayout[] pg = paginaFija(sv, "Progreso", null);
+        final LinearLayout[] pg = paginaFija(sv, "Progreso", engranaje());
         LinearLayout c = pg[2];
         LinearLayout cuerpo = UI.columna(this);
         c.addView(cuerpo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -2723,7 +2733,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.25", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.26", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
