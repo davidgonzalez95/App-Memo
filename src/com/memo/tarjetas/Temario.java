@@ -634,7 +634,12 @@ public class Temario {
         else if ((m = java.util.regex.Pattern.compile("S(\\d+)").matcher(d.t)).find()) hex = new String[]{"#B08A10", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.min(6, Integer.parseInt(m.group(1)) - 1)];
         else hex = "#3A72D8";
         int c = android.graphics.Color.parseColor(hex);
-        return UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
+        return claro(c);
+    }
+
+    /** En oscuro, el color algo más claro; en azul, mucho más (sobre el fondo azul los tonos medios no se leen). */
+    public static int claro(int c) {
+        return UI.azul ? mezcla(c, android.graphics.Color.WHITE, 0.6f) : UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
     }
 
     public static int mezcla(int a, int b, float t) {
@@ -1260,7 +1265,7 @@ public class Temario {
     /** Color de cada sección del examen. */
     public static int colorSeccion(int sec) {
         int c = android.graphics.Color.parseColor(new String[]{"#B08A10", "#2F6FA8", "#2E7D5B", "#8A4FA8", "#C2680F", "#23898A", "#B23A60"}[Math.max(0, Math.min(6, sec))]);
-        return UI.oscuro ? mezcla(c, android.graphics.Color.WHITE, 0.3f) : c;
+        return claro(c);
     }
 
     /** «Se vio el lun 10 nov · Joins» o null si aún no está en el temario. */
