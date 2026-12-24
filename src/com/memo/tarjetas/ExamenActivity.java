@@ -40,6 +40,10 @@ public class ExamenActivity extends Activity {
     String[][] respTxt;         // respuestas escritas (formularios)
     String[] escrito;           // Schreiben: texto de cada Teil
     boolean[][] revisado;       // Schreiben: lista de revisión marcada
+    org.json.JSONObject[] corregido;   // Schreiben: corrección de Gemini de cada Teil (Corrector)
+    boolean corrigiendo;
+    String falloCorr;           // por qué no se ha podido corregir
+    int turno;                  // cambia al abrir un módulo: una corrección que llegue tarde no toca el siguiente
     boolean entregado, guardado;
     long fin;
     final Map<String, Integer> oidas = new HashMap<>();
@@ -170,6 +174,11 @@ public class ExamenActivity extends Activity {
             escrito[i] = aj.texto("exTexto_" + m.id + "_" + i, "");
             if (t.escribir != null) revisado[i] = new boolean[t.escribir.revision == null ? 0 : t.escribir.revision.length];
         }
+        corregido = new org.json.JSONObject[m.teile.size()];
+        corrigiendo = false;
+        falloCorr = null;
+        falloClave = false;
+        turno++;
         entregado = false;
         guardado = false;
         tPrueba.setVisibility(View.VISIBLE);
@@ -548,12 +557,27 @@ public class ExamenActivity extends Activity {
                 cuenta2.run();
             }
         });
-        if (!entregado) return;
+        if (!entregado) {
+            final org.json.JSONObject antes = Corrector.guardada(this, m.id, ti);
+            if (antes != null) {
+                TextView v = UI.negrita(this, "Ver tu última corrección", 14, UI.VERDE);
+                v.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 8));
+                UI.pulsable(v);
+                v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                    Hoja h = new Hoja(ExamenActivity.this, null);
+                    Corrector.pinta(ExamenActivity.this, h.cuerpo, antes);
+                    h.muestra();
+                } });
+                sec.addView(v);
+            }
+            return;
+        }
+        if (corregido[ti] != null) Corrector.pinta(this, sec, corregido[ti]);
         TextView tm = UI.titulo(this, "Respuesta modelo");
         sec.addView(tm);
         UI.margen(tm, this, 0, 20, 0, 8);
         sec.addView(caja(w.modelo + "\n\n(" + Examen.palabras(w.modelo) + " palabras)"));
-        if (w.revision == null) return;
+        if (w.revision == null || corregido[ti] != null || corrigiendo) return;   // la lista es para corregirse uno mismo
         TextView tr = UI.titulo(this, "Revisa tu texto");
         sec.addView(tr);
         UI.margen(tr, this, 0, 20, 0, 4);
@@ -592,8 +616,31 @@ public class ExamenActivity extends Activity {
             ancho(b);
             return;
         }
+        if (corrigiendo) {
+            TextView p = UI.texto(this, "Gemini está corrigiendo tu texto. Suele tardar menos de un minuto.", 14, UI.GRIS);
+            p.setGravity(Gravity.CENTER);
+            p.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 12));
+            ancho(p);
+            return;
+        }
         if (m.escribir() && !guardado) {
-            TextView b = UI.boton(this, "Guardar autoevaluación", true);
+            boolean hayTexto = hayTexto();
+            if (falloCorr != null) {
+                TextView p = UI.texto(this, falloCorr, 14, UI.ROJO);
+                p.setGravity(Gravity.CENTER);
+                ancho(p);
+                UI.margen(p, this, 0, 0, 0, 10);
+            }
+            if (hayTexto) {
+                TextView g = UI.boton(this, falloCorr != null ? "Volver a intentarlo" : "Corregir con Gemini", true);
+                g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    if (falloClave || Corrector.clave(ExamenActivity.this).isEmpty())
+                        Corrector.pideClave(ExamenActivity.this, new Runnable() { @Override public void run() { if (!Corrector.clave(ExamenActivity.this).isEmpty()) corrige(); } });
+                    else corrige();
+                } });
+                ancho(g);
+            }
+            TextView b = UI.boton(this, "Guardar autoevaluación", !hayTexto);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 // Autoevaluación de los textos y, si hay formulario, sus respuestas corregidas.
                 int si = correctas(), n = m.numItems();
@@ -602,11 +649,12 @@ public class ExamenActivity extends Activity {
                 pintaSinSaltar();
             } });
             ancho(b);
+            if (hayTexto) UI.margen(b, this, 0, 8, 0, 0);
             return;
         }
         int pct = resultados.isEmpty() ? 0 : resultados.get(resultados.size() - 1)[0];
         boolean ok = tipo == null || pct >= tipo.aprobado;
-        String detalle = m.escribir() ? "Autoevaluación: " + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
+        String detalle = m.escribir() ? (todoCorregido() ? "Nota orientativa: " : "Autoevaluación: ") + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
         TextView r = UI.negrita(this, detalle + (ok ? " · aprobado" : " · no aprobado"), 15, ok ? UI.VERDE : UI.ROJO);
         r.setGravity(Gravity.CENTER);
         abajo.addView(r);
@@ -661,8 +709,91 @@ public class ExamenActivity extends Activity {
         tReloj.setText(usado / 60 + " min");
         tReloj.setTextColor(UI.GRIS);
         if (!m.escribir()) apunta(Math.round(100f * correctas() / Math.max(1, m.numItems())));
-        pinta();
+        if (hayTexto() && !Corrector.clave(this).isEmpty()) corrige(); else pinta();
         scroll.post(new Runnable() { @Override public void run() { scroll.smoothScrollTo(0, 0); } });
+    }
+
+    // ------------------------------------------------------------------ corrección con Gemini
+
+    boolean falloClave;
+
+    boolean hayTexto() {
+        for (int ti = 0; ti < escrito.length; ti++) if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty()) return true;
+        return false;
+    }
+
+    /** Todos los textos escritos tienen corrección (los Teile en blanco no se mandan: cuentan 0). */
+    boolean todoCorregido() {
+        if (!hayTexto()) return false;
+        for (int ti = 0; ti < escrito.length; ti++)
+            if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty() && corregido[ti] == null) return false;
+        return true;
+    }
+
+    /** Corrige los Teile que falten, uno detrás de otro, y al acabar apunta la nota. */
+    void corrige() {
+        if (corrigiendo || guardado) return;
+        corrigiendo = true;
+        falloCorr = null;
+        falloClave = false;
+        final Examen.Modelo mo = m;
+        final int tu = turno;
+        final String[] textos = escrito.clone();
+        final boolean[] hecho = new boolean[textos.length];
+        for (int ti = 0; ti < textos.length; ti++) {
+            hecho[ti] = corregido[ti] != null || mo.teile.get(ti).escribir == null || textos[ti].trim().isEmpty();
+            if (hecho[ti]) continue;
+            // Mismo texto que la última vez: vale la corrección guardada, sin gastar otra petición.
+            org.json.JSONObject g = Corrector.guardada(this, mo.id, ti);
+            if (g != null && textos[ti].equals(g.optString("texto"))) { corregido[ti] = g; hecho[ti] = true; }
+        }
+        pintaSinSaltar();
+        final android.content.Context app = getApplicationContext();
+        new Thread(new Runnable() { @Override public void run() {
+            Corrector.Fallo mal = null;
+            for (int ti = 0; ti < textos.length && mal == null; ti++) {
+                if (hecho[ti]) continue;
+                try {
+                    final org.json.JSONObject c = Corrector.corrige(app, mo, ti, textos[ti]);
+                    final int k = ti;
+                    runOnUiThread(new Runnable() { @Override public void run() {
+                        if (tu != turno || !UI.viva(ExamenActivity.this)) return;
+                        corregido[k] = c;
+                        pintaSinSaltar();
+                    } });
+                } catch (Corrector.Fallo e) {
+                    mal = e;
+                } catch (RuntimeException e) {
+                    android.util.Log.e("Memo", "corregir", e);
+                    mal = new Corrector.Fallo("No se ha podido corregir el texto. Prueba otra vez.", false, false);
+                }
+            }
+            final Corrector.Fallo f = mal;
+            runOnUiThread(new Runnable() { @Override public void run() {
+                if (tu != turno || !UI.viva(ExamenActivity.this)) return;
+                corrigiendo = false;
+                if (f != null) { falloCorr = f.getMessage(); falloClave = f.clave; }
+                else apunta(notaCorregida());
+                pintaSinSaltar();
+            } });
+        } }, "memo-corrector").start();
+    }
+
+    /** Media de los Teile: los escritos con la nota de Gemini y los formularios con sus aciertos. */
+    int notaCorregida() {
+        float suma = 0;
+        int n = 0;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            Examen.Teil t = m.teile.get(ti);
+            if (t.escribir != null) { n++; if (corregido[ti] != null) suma += Corrector.nota(corregido[ti]); }
+            if (!t.items.isEmpty()) {
+                int a = 0;
+                for (int k = 0; k < t.items.size(); k++) if (bien(ti, k)) a++;
+                n++;
+                suma += 100f * a / t.items.size();
+            }
+        }
+        return Math.round(suma / Math.max(1, n));
     }
 
     void apunta(int pct) {
