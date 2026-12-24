@@ -6,7 +6,7 @@ name: Grabar Hören (voces Azure)
 on:
   push:
     branches: [hoeren-azure]
-    paths: ['.github/azure_modo.txt', '.github/workflows/hoeren-azure.yml', 'hoeren_azure.py', 'res/raw/examenes.json']
+    paths: ['.github/azure_modo.txt', '.github/workflows/hoeren-azure.yml', 'hoeren_azure.py', 'res/raw/examenes.json', '.github/azure_prueba.txt']
   workflow_dispatch:
 
 permissions:
@@ -29,9 +29,9 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy piper-tts
       - name: Grabar
         run: |
-          if [ -z "$AZURE_SPEECH_KEY" ]; then echo "::warning::Falta el secreto AZURE_SPEECH_KEY: no se graba nada"; exit 0; fi
-          modo=$(tr -d ' \n' < .github/azure_modo.txt)
           mkdir -p salida .github/logs
+          if [ -z "$AZURE_SPEECH_KEY" ]; then echo "Falta el secreto AZURE_SPEECH_KEY: no se graba nada ($(date -u))" | tee .github/logs/azure-log.txt; exit 0; fi
+          modo=$(tr -d ' \n' < .github/azure_modo.txt)
           if [ "$modo" = muestras ]; then
             python3 hoeren_azure.py salida --muestras 2>&1 | tee .github/logs/azure-log.txt
           else
@@ -42,10 +42,10 @@ jobs:
         run: |
           mkdir -p .github/muestras
           mv salida/muestra_*.ogg .github/muestras/ 2>/dev/null || true
-          cp salida/*.ogg res/raw/ 2>/dev/null || true
+          cp salida/*.ogg hoeren/ 2>/dev/null || true
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A res/raw .github/muestras .github/logs .github/azure_hechos.txt 2>/dev/null || true
+          for f in hoeren .github/muestras .github/logs .github/azure_hechos.txt; do [ -e "$f" ] && git add -A "$f"; done; true
           git commit -m "Hören: audios grabados con Azure" || exit 0
           git pull --rebase origin hoeren-azure
           git push origin HEAD:hoeren-azure
