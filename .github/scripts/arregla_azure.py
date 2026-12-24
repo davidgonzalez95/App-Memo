@@ -20,7 +20,7 @@ def main():
         d = [e for e in x.get("difs", []) if not trivial(*e)]
         if d: dud[x["id"]] = d
     # «Gate» se grabó como «Gäit»: hay que repetirlos en todo caso
-    forzar = {i for i, ls in lineas.items() if any("Gate" in h.limpia(t) for _, t in ls)}
+    forzar = set() if "p4" in DUD else {i for i, ls in lineas.items() if any("Gate" in h.limpia(t) for _, t in ls)}
     todos = [t for t in h.reparto(datos) if t[0] in dud or t[0] in forzar][PARTE::PARTES]
     os.makedirs(SAL, exist_ok=True)
     v3 = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
