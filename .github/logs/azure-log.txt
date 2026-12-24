@@ -1,4 +1,30 @@
-[0;93m2026-12-24 09:52:40.131478559 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-voces F: ['de-AT-Ingrid:DragonLatestNeural', 'de-AT-IngridNeural', 'de-CH-Leni:DragonLatestNeural', 'de-CH-LeniNeural', 'de-DE-AmalaNeural', 'de-DE-ElkeNeural', 'de-DE-GiselaNeural', 'de-DE-Harper:MAI-Voice-2.1-Flash', 'de-DE-KatjaNeural', 'de-DE-KlarissaNeural', 'de-DE-LouisaNeural', 'de-DE-MajaNeural', 'de-DE-Mia:MAI-Voice-2-Flash', 'de-DE-Mia:MAI-Voice-2.1-Flash', 'de-DE-Seraphina:DragonLatestNeural', 'de-DE-TanjaNeural'] 
-voces M: ['de-AT-JonasNeural', 'de-CH-JanNeural', 'de-DE-BerndNeural', 'de-DE-ChristophNeural', 'de-DE-ConradNeural', 'de-DE-Grant:MAI-Voice-2.1-Flash', 'de-DE-KasperNeural', 'de-DE-KillianNeural', 'de-DE-Klaus:MAI-Voice-2-Flash', 'de-DE-Klaus:MAI-Voice-2.1-Flash', 'de-DE-KlausNeural', 'de-DE-RalfNeural']
-muestras: 28 voces, caracteres 7144
+[0;93m2026-12-24 10:07:48.838902685 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+faltan 27 se graban 27 caracteres 21595
+hoeren_a1h1_1 A1 {"F1": "de-DE-MajaNeural", "M1": "de-DE-BerndNeural"} 217
+hoeren_a1h1_2 A1 {"M2": "de-DE-ChristophNeural", "F2": "de-DE-AmalaNeural"} 212
+hoeren_a2h1_2 A2 {"F1": "de-DE-TanjaNeural"} 233
+hoeren_a1h1_3 A1 {"F3": "de-DE-ElkeNeural", "M3": "de-DE-KillianNeural"} 258
+hoeren_a1h1_4 A1 {"M1": "de-DE-KasperNeural", "F1": "de-DE-LouisaNeural"} 225
+hoeren_a2h1_1 A2 {"N1": "de-DE-ElkeNeural"} 182
+hoeren_a2h1_3 A2 {"M2": "de-DE-ConradNeural"} 169
+hoeren_a2h1_4 A2 {"F2": "de-DE-MajaNeural"} 179
+hoeren_b1h1_1 B1 {"M1": "de-AT-JonasNeural"} 273
+hoeren_b1h1_3 B1 {"F2": "de-DE-Seraphina:DragonLatestNeural"} 304
+hoeren_b1h1_2 B1 {"N1": "de-DE-MajaNeural"} 324
+hoeren_b1h1_4 B1 {"M2": "de-DE-KasperNeural"} 382
+hoeren_b2h1_2 B2 {"M2": "de-DE-ConradNeural"} 533
+hoeren_b2h1_3 B2 {"F2": "de-DE-Mia:MAI-Voice-2.1-Flash"} 385
+hoeren_b2h1_4 B2 {"M3": "de-DE-KillianNeural"} 468
+hoeren_b2h1_1 B2 {"F1": "de-DE-LouisaNeural"} 518
+hoeren_b2h2 B2 {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F1": "de-DE-Harper:MAI-Voice-2.1-Flash"} 2255
+hoeren_c1h3_1 C1 {"F1": "de-DE-Mia:MAI-Voice-2.1-Flash", "M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F2": "de-DE-ElkeNeural"} 1321
+hoeren_tb1_3 B1 {"F2": "de-DE-Harper:MAI-Voice-2.1-Flash"} 276
+hoeren_tb2h3_1 B2 {"F2": "de-DE-Mia:MAI-Voice-2.1-Flash"} 200
+hoeren_tc1h1_5 C1 {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash"} 199
+hoeren_c1h3_2 C1 {"F1": "de-AT-IngridNeural", "F2": "de-DE-LouisaNeural"} 1207
+hoeren_tc1h1_7 C1 {"F2": "de-DE-Seraphina:DragonLatestNeural"} 169
+hoeren_tc1h1_8 C1 {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash"} 192
+hoeren_c1h2 C1 {"M1": "de-DE-ChristophNeural", "F1": "de-DE-AmalaNeural"} 3644
+hoeren_b2h4 B2 {"F1": "de-DE-Seraphina:DragonLatestNeural"} 3757
+hoeren_c1h1 C1 {"F1": "de-DE-MajaNeural"} 3513
+grabados 27 fallos 0 []
