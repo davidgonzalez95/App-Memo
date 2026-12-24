@@ -133249,19 +133249,27 @@
        ],
        [
         "M2",
-        "Leider nein. Bürogebäude sind oft sehr tief gebaut. In der Mitte gibt es kein Tageslicht, und das ist für Wohnungen nicht erlaubt. Außerdem fehlen Bäder und Küchen, und die Leitungen müssten komplett neu gelegt werden. Ein Umbau ist manchmal teurer als ein Neubau."
+        "Leider nein. Bürogebäude sind oft sehr tief gebaut. In der Mitte gibt es kein Tageslicht, und das ist für Wohnungen nicht erlaubt. Außerdem fehlen Bäder und Küchen, und die Leitungen müssten komplett neu gelegt werden. Ein Umbau ist manchmal teurer als ein Neubau. Ich habe vor kurzem ein Hochhaus geprüft, das auf den ersten Blick ideal aussah. Dann haben wir festgestellt, dass sich die Fenster aus Sicherheitsgründen gar nicht öffnen lassen. Man hätte die ganze Fassade austauschen müssen."
        ],
        [
         "F1",
-        "Das mag technisch stimmen. Aber ich finde, man macht es sich zu leicht. In anderen Ländern, etwa in den Niederlanden, gibt es viele gelungene Beispiele. Man kann in der Mitte zum Beispiel Abstellräume oder Gemeinschaftsräume einrichten."
+        "Das mag technisch stimmen. Aber ich finde, man macht es sich zu leicht. In anderen Ländern, etwa in den Niederlanden, gibt es viele gelungene Beispiele. Man kann in der Mitte zum Beispiel Abstellräume oder Gemeinschaftsräume einrichten. In Rotterdam habe ich mir selbst so ein Haus angesehen. Im ersten Stock gibt es dort eine Werkstatt und eine große Küche für alle Bewohner. Man muss eben etwas Fantasie haben und darf nicht nur an die klassische Wohnung mit drei Zimmern denken."
        ],
        [
         "M2",
-        "Das ist richtig, und in einzelnen Fällen funktioniert das auch bei uns. Das größere Problem sind aber die Bauvorschriften. Für Büros gelten andere Regeln beim Lärmschutz oder bei Parkplätzen. Die Genehmigung dauert oft Jahre."
+        "Das ist richtig, und in einzelnen Fällen funktioniert das auch bei uns. Das größere Problem sind aber die Bauvorschriften. Für Büros gelten andere Regeln beim Lärmschutz oder bei Parkplätzen. Die Genehmigung dauert oft Jahre. Ich habe ein Projekt auf dem Tisch, das seit vier Jahren zwischen drei Ämtern hin und her geschickt wird. In dieser Zeit hätte man fast ein neues Stadtviertel bauen können."
+       ],
+       [
+        "M1",
+        "Und wer verliert dabei als Erster die Geduld?"
+       ],
+       [
+        "M2",
+        "Meistens die Bank. Und dann bleibt das Gebäude eben leer, obwohl alle Beteiligten eigentlich dasselbe wollen."
        ],
        [
         "F1",
-        "Da muss die Politik ansetzen. Wenn ein Investor Wohnungen statt Büros anbieten will, sollte das schneller gehen."
+        "Da muss die Politik ansetzen. Wenn ein Investor Wohnungen statt Büros anbieten will, sollte das schneller gehen. Man könnte zum Beispiel festlegen, dass ein Antrag als genehmigt gilt, wenn die Behörde sich nach sechs Monaten nicht gemeldet hat. Dann würde sich in den Ämtern sicher schnell etwas bewegen."
        ],
        [
         "M1",
@@ -133269,19 +133277,23 @@
        ],
        [
         "F1",
-        "Dass dabei bezahlbare Wohnungen entstehen. Momentan werden umgebaute Büros meist als Luxuswohnungen verkauft. Davon haben normale Familien nichts."
+        "Dass dabei bezahlbare Wohnungen entstehen. Momentan werden umgebaute Büros meist als Luxuswohnungen verkauft. Davon haben normale Familien nichts. Am alten Hafen ist gerade so ein Haus fertig geworden. Dort gibt es im Erdgeschoss ein Fitnessstudio und auf dem Dach einen Pool. Die Hälfte der Wohnungen steht leer, weil die Besitzer nur ihr Geld anlegen wollten."
        ],
        [
         "M2",
-        "Das sehe ich anders. Jede neue Wohnung entlastet den Markt, auch eine teure. Wer in eine neue Wohnung zieht, macht eine andere frei."
+        "Das sehe ich anders. Jede neue Wohnung entlastet den Markt, auch eine teure. Wer in eine neue Wohnung zieht, macht eine andere frei. Und deren alte Wohnung nimmt dann vielleicht eine Familie, die bisher zu wenig Platz hatte. So entsteht eine Kette, an deren Ende viele Menschen besser wohnen als vorher."
        ],
        [
         "F1",
-        "Das dauert aber sehr lange, bis das bei Geringverdienern ankommt. Ich wünsche mir eine feste Quote für Sozialwohnungen."
+        "Das dauert aber sehr lange, bis das bei Geringverdienern ankommt. Ich wünsche mir eine feste Quote für Sozialwohnungen. Sonst reden wir in zehn Jahren wieder über dasselbe Thema. Eine Krankenschwester oder ein Busfahrer kann nicht warten, bis irgendwann irgendwo irgendetwas frei wird. Diese Leute brauchen jetzt etwas, und zwar in der Nähe ihrer Arbeit."
        ],
        [
         "M2",
-        "Gegen eine Quote habe ich nichts, solange sie nicht so hoch ist, dass sich niemand mehr traut zu investieren."
+        "Gegen eine Quote habe ich nichts, solange sie nicht so hoch ist, dass sich niemand mehr traut zu investieren. Wir haben das in einer Nachbarstadt erlebt. Dort wollte man die Hälfte aller neuen Wohnungen günstig vermieten, und danach hat zwei Jahre lang überhaupt niemand mehr gebaut. Über einen Wert von zwanzig oder dreißig Prozent könnte man dagegen vernünftig reden."
+       ],
+       [
+        "F1",
+        "Wenn Sie mir das heute versprechen, dann nehme ich Sie beim Wort."
        ],
        [
         "M1",
@@ -133788,27 +133800,31 @@
        ],
        [
         "M1",
-        "Die Menschen bekommen ein besseres Gefühl für ihren Körper. Wer sieht, dass er nur 3000 Schritte am Tag geht, ändert eher etwas. Wir sehen in unseren Daten, dass Nutzer sich nach einigen Monaten deutlich mehr bewegen."
+        "Die Menschen bekommen ein besseres Gefühl für ihren Körper. Wer sieht, dass er nur 3000 Schritte am Tag geht, ändert eher etwas. Wir sehen in unseren Daten, dass Nutzer sich nach einigen Monaten deutlich mehr bewegen. Und das ganz ohne Druck, einfach weil sie neugierig sind, ob sie heute mehr schaffen als gestern. Mein eigener Vater ist über siebzig und geht seitdem jeden Abend noch eine Runde um den See."
        ],
        [
         "F2",
-        "Am Anfang ja. Aber Studien zeigen auch, dass viele die Uhr nach einem halben Jahr in die Schublade legen. Die Motivation lässt nach."
+        "Am Anfang ja. Aber Studien zeigen auch, dass viele die Uhr nach einem halben Jahr in die Schublade legen. Die Motivation lässt nach. Bei einer Untersuchung mit über tausend Teilnehmern haben am Ende nur vier von zehn das Gerät noch täglich benutzt. Die anderen haben gesagt, sie hätten einfach vergessen, es aufzuladen."
+       ],
+       [
+        "F1",
+        "Ich muss gestehen, meine Uhr liegt auch irgendwo im Schlafzimmer."
        ],
        [
         "M1",
-        "Das stimmt teilweise. Deshalb arbeiten wir mit kleinen Belohnungen und Zielen, die man gemeinsam mit Freunden erreicht."
+        "Das stimmt teilweise. Deshalb arbeiten wir mit kleinen Belohnungen und Zielen, die man gemeinsam mit Freunden erreicht. Drei Kolleginnen, die sich vornehmen, in einer Woche zusammen eine bestimmte Strecke zu gehen, halten viel länger durch als jemand, der es allein versucht. Man möchte die anderen ja nicht enttäuschen."
        ],
        [
         "F2",
-        "Was mir mehr Sorgen macht, sind Patienten, die wegen ihrer Daten Angst bekommen. Ich habe jede Woche Menschen in der Praxis, deren Uhr einen unregelmäßigen Herzschlag gemeldet hat. Meistens ist alles in Ordnung."
+        "Was mir mehr Sorgen macht, sind Patienten, die wegen ihrer Daten Angst bekommen. Ich habe jede Woche Menschen in der Praxis, deren Uhr einen unregelmäßigen Herzschlag gemeldet hat. Meistens ist alles in Ordnung. Aber bis das geklärt ist, haben sie zwei Nächte lang nicht geschlafen, und das ist nun wirklich nicht gesund. Neulich war ein junger Mann da, der jede halbe Stunde seinen Puls kontrolliert hat. Dem habe ich geraten, das Ding für einen Monat wegzulegen."
        ],
        [
         "M1",
-        "Aber manchmal eben nicht. Wir kennen Fälle, in denen eine Herzerkrankung so früh erkannt wurde."
+        "Aber manchmal eben nicht. Wir kennen Fälle, in denen eine Herzerkrankung so früh erkannt wurde. Eine Kundin aus Kassel hat uns geschrieben, dass sie nur durch den Hinweis auf ihrem Handy überhaupt ins Krankenhaus gegangen ist. Dort hat man sie noch am selben Tag operiert. Das war für unser ganzes Team ein sehr bewegender Moment."
        ],
        [
         "F2",
-        "Das bestreite ich nicht. Aber die Geräte sind keine medizinischen Instrumente. Man sollte ihre Werte nicht überbewerten."
+        "Das bestreite ich nicht. Aber die Geräte sind keine medizinischen Instrumente. Man sollte ihre Werte nicht überbewerten. Beim Schlaf zum Beispiel wird aus der Bewegung nur geschätzt, wie tief jemand schläft. Im Schlaflabor misst man dagegen die Ströme im Gehirn. Wenn die Uhr also sagt, Sie hätten schlecht geschlafen, Sie sich aber gut fühlen, dann vertrauen Sie bitte Ihrem Gefühl."
        ],
        [
         "F1",
@@ -133816,11 +133832,11 @@
        ],
        [
         "F2",
-        "Das ist für mich ein großes Problem. Gesundheitsdaten sind sehr persönlich. Ich möchte nicht, dass eine Versicherung sie eines Tages nutzt."
+        "Das ist für mich ein großes Problem. Gesundheitsdaten sind sehr persönlich. Ich möchte nicht, dass eine Versicherung sie eines Tages nutzt. Stellen Sie sich vor, Ihr Beitrag steigt, weil Sie im letzten Winter zu wenig gelaufen sind. Noch klingt das übertrieben. Aber wenn die Zahlen erst einmal irgendwo gespeichert sind, findet sich früher oder später auch jemand, der sie haben will."
        ],
        [
         "M1",
-        "Bei uns bleiben die Daten auf dem Handy des Nutzers. Aber ich gebe zu, dass nicht alle Anbieter so arbeiten. Hier brauchen wir klarere Gesetze."
+        "Bei uns bleiben die Daten auf dem Handy des Nutzers. Aber ich gebe zu, dass nicht alle Anbieter so arbeiten. Hier brauchen wir klarere Gesetze. Es gibt Firmen, deren Programm nichts kostet, und da sollte man sich immer fragen, womit sie eigentlich ihr Geld verdienen. Ich würde ein einfaches Zeichen auf der Verpackung begrüßen, an dem jeder sofort erkennt, wohin seine Werte geschickt werden."
        ],
        [
         "F2",
@@ -134335,23 +134351,27 @@
        ],
        [
         "F1",
-        "Schwierig. Wir suchen jedes Jahr sechs Auszubildende und finden höchstens drei. Viele Bewerbungen kommen gar nicht mehr. Die jungen Leute wollen studieren, weil sie glauben, dass man nur mit einem Studium gut verdient."
+        "Schwierig. Wir suchen jedes Jahr sechs Auszubildende und finden höchstens drei. Viele Bewerbungen kommen gar nicht mehr. Die jungen Leute wollen studieren, weil sie glauben, dass man nur mit einem Studium gut verdient. Dabei hatten wir vor fünfzehn Jahren noch vierzig Briefe auf dem Tisch und konnten uns die Besten aussuchen. Heute freue ich mich schon, wenn jemand zum Gespräch überhaupt erscheint. Einen Platz haben wir im letzten Herbst sogar ganz gestrichen."
        ],
        [
         "M2",
-        "Das ist ein wichtiger Punkt. Viele Eltern sehen die Ausbildung als zweite Wahl. In meinen Klassen höre ich oft: Meine Eltern wollten, dass ich Abitur mache. Dabei verdient ein guter Handwerksmeister oft mehr als ein Akademiker."
+        "Das ist ein wichtiger Punkt. Viele Eltern sehen die Ausbildung als zweite Wahl. In meinen Klassen höre ich oft: Meine Eltern wollten, dass ich Abitur mache. Dabei verdient ein guter Handwerksmeister oft mehr als ein Akademiker. Ein Schüler hat mir einmal erzählt, dass bei Familienfesten nur über seinen Bruder gesprochen wird, der Jura studiert. Er selbst baut wunderschöne Treppen, aber danach fragt keiner. So etwas prägt junge Menschen sehr."
        ],
        [
         "F1",
-        "Genau. Das müsste man viel bekannter machen."
+        "Genau. Das müsste man viel bekannter machen. Wir hatten einen Gesellen, der sich mit neunundzwanzig selbstständig gemacht hat und heute acht Leute beschäftigt. Solche Geschichten müssten in den Schulen erzählt werden und nicht nur auf unserer Weihnachtsfeier."
        ],
        [
         "M2",
-        "Aber die Betriebe müssen auch etwas tun. Ich höre von Schülern, dass sie im Betrieb vor allem putzen und Kaffee holen müssen. So jemand empfiehlt die Ausbildung natürlich nicht weiter."
+        "Aber die Betriebe müssen auch etwas tun. Ich höre von Schülern, dass sie im Betrieb vor allem putzen und Kaffee holen müssen. So jemand empfiehlt die Ausbildung natürlich nicht weiter. Ein Mädchen wollte unbedingt Malerin werden und hat in den ersten drei Monaten fast nur Pinsel gewaschen. Danach hat sie aufgehört. Rechtlich ist das übrigens gar nicht erlaubt, denn in der Ausbildung soll man schließlich etwas lernen."
+       ],
+       [
+        "M1",
+        "Frau Seifert, Sie nicken."
        ],
        [
         "F1",
-        "Solche Betriebe gibt es, das gebe ich zu. Wir versuchen es anders: Unsere Azubis bekommen von Anfang an eigene Projekte und einen festen Ansprechpartner."
+        "Solche Betriebe gibt es, das gebe ich zu. Wir versuchen es anders: Unsere Azubis bekommen von Anfang an eigene Projekte und einen festen Ansprechpartner. Eine junge Frau hat im letzten Jahr zusammen mit einem Kollegen ein komplettes Bad geplant und eingebaut. Als die Kunden sich bei ihr persönlich bedankt haben, ist sie mindestens zwei Zentimeter gewachsen. Und wenn es einmal Ärger gibt, wissen alle, an wen sie sich wenden können."
        ],
        [
         "M1",
@@ -134359,15 +134379,19 @@
        ],
        [
         "F1",
-        "Wir zahlen inzwischen deutlich über Tarif und bezahlen den Führerschein. Das hat geholfen, aber nicht so sehr, wie wir gehofft hatten."
+        "Wir zahlen inzwischen deutlich über Tarif und bezahlen den Führerschein. Das hat geholfen, aber nicht so sehr, wie wir gehofft hatten. Wir hatten mit doppelt so vielen Anfragen gerechnet, und es kamen genau zwei mehr als im Jahr davor. Offenbar entscheiden die jungen Leute eben nicht nur nach dem Konto."
        ],
        [
         "M2",
-        "Ich glaube, wichtiger als Geld sind Praktika. Wer einmal zwei Wochen in einer Werkstatt war, sieht den Beruf ganz anders. Leider gibt es an vielen Gymnasien kaum Berufsorientierung für das Handwerk."
+        "Ich glaube, wichtiger als Geld sind Praktika. Wer einmal zwei Wochen in einer Werkstatt war, sieht den Beruf ganz anders. Leider gibt es an vielen Gymnasien kaum Berufsorientierung für das Handwerk. Da wird über jede Universität in Europa informiert, aber wenn jemand Dachdeckerin werden möchte, bekommt er ein Faltblatt in die Hand gedrückt. Dabei wäre schon ein einziger Projekttag im Jahr ein großer Fortschritt."
        ],
        [
         "F1",
-        "Da stimme ich zu. Wir laden jetzt regelmäßig Schulklassen in unseren Betrieb ein."
+        "Da stimme ich zu. Wir laden jetzt regelmäßig Schulklassen in unseren Betrieb ein. Beim letzten Mal durften die Schüler einen kleinen Tisch bauen und mit nach Hause nehmen. Zwei von ihnen haben sich danach tatsächlich für ein Praktikum angemeldet, und einer davon fängt im September bei uns an."
+       ],
+       [
+        "M2",
+        "Sehen Sie, das ist mehr wert als jede teure Anzeige im Internet."
        ],
        [
         "M1",
@@ -134874,19 +134898,27 @@
        ],
        [
         "M1",
-        "Grundsätzlich nichts. Ich bin für erneuerbare Energien. Aber die geplanten Anlagen stehen nur 800 Meter vom nächsten Wohnhaus entfernt. Viele Anwohner fürchten den Lärm und den Schatten der Rotoren."
+        "Grundsätzlich nichts. Ich bin für erneuerbare Energien. Aber die geplanten Anlagen stehen nur 800 Meter vom nächsten Wohnhaus entfernt. Viele Anwohner fürchten den Lärm und den Schatten der Rotoren. Auf meinem eigenen Dach habe ich seit zwölf Jahren eine Solaranlage. Man kann aber für ein Ziel sein und trotzdem finden, dass ein bestimmter Ort nicht passt. Genau das wollen viele Leute im Rathaus nicht verstehen."
        ],
        [
         "F2",
-        "Die Abstände entsprechen genau den gesetzlichen Vorgaben. Wir haben Gutachten erstellen lassen, die zeigen, dass die Grenzwerte für Lärm eingehalten werden."
+        "Die Abstände entsprechen genau den gesetzlichen Vorgaben. Wir haben Gutachten erstellen lassen, die zeigen, dass die Grenzwerte für Lärm eingehalten werden. An der nächsten Wohnstraße ist es dann leiser als ein normales Gespräch. Und wenn der Schatten länger als dreißig Minuten am Tag auf ein Fenster fällt, schalten sich die Räder automatisch ab. Auch das steht im Vertrag."
        ],
        [
         "M1",
-        "Gutachten sind das eine, die Wirklichkeit das andere. Wir haben mit Menschen in anderen Gemeinden gesprochen, die schlecht schlafen, seit Windräder in der Nähe stehen."
+        "Gutachten sind das eine, die Wirklichkeit das andere. Wir haben mit Menschen in anderen Gemeinden gesprochen, die schlecht schlafen, seit Windräder in der Nähe stehen. Ein Ehepaar hat uns erzählt, dass es im Sommer das Schlafzimmer in den Keller verlegt hat. Das sind keine Leute, die sich gern beschweren. Es ist dieses gleichmäßige Geräusch, das man irgendwann nicht mehr aus dem Kopf bekommt."
        ],
        [
         "F2",
-        "Ich nehme diese Sorgen ernst. Deshalb haben wir vereinbart, dass die Anlagen nachts langsamer laufen, wenn es Beschwerden gibt."
+        "Ich nehme diese Sorgen ernst. Deshalb haben wir vereinbart, dass die Anlagen nachts langsamer laufen, wenn es Beschwerden gibt. Außerdem lade ich alle ein, am nächsten Samstag mit uns nach Neudorf zu fahren. Dort stehen seit drei Jahren vier Anlagen, und man kann sich selbst ein Bild machen, statt sich auf Videos im Internet zu verlassen."
+       ],
+       [
+        "M1",
+        "Da komme ich gern mit, aber dann bitte auch noch einmal nachts, wenn es wirklich still ist."
+       ],
+       [
+        "F2",
+        "Einverstanden. Ich bringe den Kaffee mit."
        ],
        [
         "F1",
@@ -134894,19 +134926,19 @@
        ],
        [
         "F2",
-        "Sehr viel. Die Betreiber zahlen der Gemeinde jedes Jahr einen festen Betrag. Damit können wir den Kindergarten sanieren. Außerdem bekommen die Bürger günstigeren Strom."
+        "Sehr viel. Die Betreiber zahlen der Gemeinde jedes Jahr einen festen Betrag. Damit können wir den Kindergarten sanieren. Außerdem bekommen die Bürger günstigeren Strom. Das Dach dort ist seit Jahren undicht, und bei starkem Regen stehen Eimer im Flur. Aus unserem normalen Haushalt könnten wir das niemals bezahlen. Auch für die freiwillige Feuerwehr bliebe noch etwas übrig."
        ],
        [
         "M1",
-        "Das ist ein Argument, das ich anerkenne. Aber die Bürger wurden viel zu spät informiert. Die Pläne waren schon fertig, als wir davon erfahren haben."
+        "Das ist ein Argument, das ich anerkenne. Aber die Bürger wurden viel zu spät informiert. Die Pläne waren schon fertig, als wir davon erfahren haben. Ich habe es aus der Zeitung erfahren, beim Frühstück, und da stand sogar schon das Datum für den Baubeginn. Dass man sich da übergangen fühlt, müssen Sie verstehen. Mit einem einzigen Abend im Gemeindesaal vor zwei Jahren wäre die Stimmung heute eine ganz andere."
        ],
        [
         "F2",
-        "Das stimmt leider. Da hätten wir früher kommunizieren müssen, das war ein Fehler."
+        "Das stimmt leider. Da hätten wir früher kommunizieren müssen, das war ein Fehler. Wir wollten erst alle Fragen beantworten können, bevor wir an die Öffentlichkeit gehen. Das war gut gemeint, aber beim nächsten Projekt machen wir es anders."
        ],
        [
         "M1",
-        "Ich schlage vor, dass die Bürger sich finanziell an den Windrädern beteiligen können. Dann profitieren alle direkt."
+        "Ich schlage vor, dass die Bürger sich finanziell an den Windrädern beteiligen können. Dann profitieren alle direkt. In Dänemark ist so etwas ganz normal. Wer dort fünfhundert Euro investiert hat, der hört das Geräusch übrigens auch, aber er denkt dabei an sein Sparbuch. Im Moment gehen die Gewinne an eine Firma, die dreihundert Kilometer entfernt sitzt."
        ],
        [
         "F2",
@@ -135413,31 +135445,39 @@
        ],
        [
         "F1",
-        "Vor allem drei Dinge: weniger schwere Unfälle, weniger CO₂ und einen ruhigeren Verkehr. Bei hohen Geschwindigkeiten sind Unfälle deutlich häufiger tödlich. Und wer langsamer fährt, verbraucht weniger Benzin."
+        "Vor allem drei Dinge: weniger schwere Unfälle, weniger CO₂ und einen ruhigeren Verkehr. Bei hohen Geschwindigkeiten sind Unfälle deutlich häufiger tödlich. Und wer langsamer fährt, verbraucht weniger Benzin. Der dritte Punkt wird oft unterschätzt. Wenn alle ungefähr gleich schnell fahren, muss niemand plötzlich bremsen, und es entstehen weniger Staus. Man kommt also entspannter an und meistens kaum später."
        ],
        [
         "M2",
-        "Die Einsparung beim CO₂ ist aber sehr gering, im Vergleich zum gesamten Verkehr nur ein paar Prozent. Und auf etwa einem Drittel der Autobahnen gibt es schon jetzt Begrenzungen."
+        "Die Einsparung beim CO₂ ist aber sehr gering, im Vergleich zum gesamten Verkehr nur ein paar Prozent. Und auf etwa einem Drittel der Autobahnen gibt es schon jetzt Begrenzungen. Dazu kommen noch die vielen Baustellen. Wirklich schnell fahren kann man also ohnehin nur nachts oder am Sonntagmorgen. Ich frage mich deshalb, ob wir hier nicht vor allem über ein Symbol streiten."
        ],
        [
         "F1",
-        "Ein paar Prozent sind kurzfristig und ohne Kosten zu haben. Es gibt kaum eine Klimamaßnahme, die so billig ist."
+        "Ein paar Prozent sind kurzfristig und ohne Kosten zu haben. Es gibt kaum eine Klimamaßnahme, die so billig ist. Man braucht keine neue Technik und keine Förderprogramme, sondern nur ein paar Schilder. Und selbst die könnte man sich sparen, wenn die Regel überall gilt. Alles andere, worüber wir diskutieren, dauert Jahre und verschlingt Milliarden."
        ],
        [
         "M2",
-        "Für viele Menschen geht es auch um Freiheit. Die Autofahrer sollen selbst entscheiden, wie schnell sie fahren, wenn die Straße frei ist."
+        "Für viele Menschen geht es auch um Freiheit. Die Autofahrer sollen selbst entscheiden, wie schnell sie fahren, wenn die Straße frei ist. Es gibt Menschen, die beruflich fünfzigtausend Kilometer im Jahr unterwegs sind. Für die bedeutet jede halbe Stunde weniger auf der Straße eine halbe Stunde mehr mit der Familie."
        ],
        [
-        "F1",
-        "Freiheit hört da auf, wo andere gefährdet werden. Außerdem zeigen Umfragen, dass inzwischen eine Mehrheit der Deutschen für ein Tempolimit ist."
+        "M1",
+        "Fahren Sie selbst gern schnell, Herr Engel?"
        ],
        [
         "M2",
-        "Das mag sein. Aber ich halte mehr von intelligenten Lösungen, also Anzeigen, die die Geschwindigkeit je nach Verkehr und Wetter anpassen."
+        "Früher ja, das gebe ich zu. Heute fahre ich meistens um die 140, weil es mir sonst zu anstrengend wird. Aber das ist meine eigene Entscheidung, und genau darum geht es mir."
        ],
        [
         "F1",
-        "Das ist gut, aber teuer und nicht überall möglich."
+        "Freiheit hört da auf, wo andere gefährdet werden. Außerdem zeigen Umfragen, dass inzwischen eine Mehrheit der Deutschen für ein Tempolimit ist. Vor zwanzig Jahren wäre das noch undenkbar gewesen. Damals galt das Thema als politischer Selbstmord. Inzwischen sagen das sogar viele Mitglieder von Automobilclubs, wenn man sie anonym befragt."
+       ],
+       [
+        "M2",
+        "Das mag sein. Aber ich halte mehr von intelligenten Lösungen, also Anzeigen, die die Geschwindigkeit je nach Verkehr und Wetter anpassen. Bei Regen steht dann dort 100, bei dichtem Verkehr 120, und wenn nachts um drei niemand unterwegs ist, gibt es eben keine Grenze. Das versteht jeder, und deshalb halten sich die Leute auch daran. Starre Verbote werden dagegen oft ignoriert."
+       ],
+       [
+        "F1",
+        "Das ist gut, aber teuer und nicht überall möglich. Für jeden Kilometer braucht man Sensoren, Stromleitungen und regelmäßige Wartung. Bis das ganze Netz damit ausgestattet wäre, würden mindestens zwanzig Jahre vergehen. So lange möchte ich nicht warten, denn jedes Jahr sterben Menschen, die noch leben könnten."
        ],
        [
         "M1",
@@ -135445,7 +135485,11 @@
        ],
        [
         "M2",
-        "Vielleicht ein Tempolimit auf Strecken mit vielen Unfällen. Da bin ich offen."
+        "Vielleicht ein Tempolimit auf Strecken mit vielen Unfällen. Da bin ich offen. Es gibt zum Beispiel ein Stück bei uns in der Nähe, da passiert fast jeden Monat etwas, weil die Straße nach einer Kurve plötzlich enger wird. Dort hätte niemand in unserem Verband etwas gegen ein Schild mit 120."
+       ],
+       [
+        "M1",
+        "Das klingt nach einer vorsichtigen Annäherung."
        ],
        [
         "F1",
@@ -135956,23 +136000,31 @@
        ],
        [
         "F2",
-        "Ein Verbot halte ich für sinnlos. Die Schüler benutzen die Programme sowieso, zu Hause und auf dem Handy. Wir müssen ihnen beibringen, kritisch damit umzugehen. Zum Beispiel zu prüfen, ob die Antworten stimmen."
+        "Ein Verbot halte ich für sinnlos. Die Schüler benutzen die Programme sowieso, zu Hause und auf dem Handy. Wir müssen ihnen beibringen, kritisch damit umzugehen. Zum Beispiel zu prüfen, ob die Antworten stimmen. In einer zehnten Klasse haben wir das ausprobiert. Die Schüler sollten in einem Text der KI über das Mittelalter fünf Fehler suchen. Am Ende hatten sie neun gefunden und waren sehr stolz. Dabei haben sie mehr über das Mittelalter gelernt als in drei normalen Stunden."
        ],
        [
         "M1",
-        "Das klingt gut in der Theorie. Aber mein Sohn lässt sich die Hausaufgaben inzwischen komplett von der KI schreiben. Er lernt dabei gar nichts mehr."
+        "Das klingt gut in der Theorie. Aber mein Sohn lässt sich die Hausaufgaben inzwischen komplett von der KI schreiben. Er lernt dabei gar nichts mehr. Neulich hat er für einen Aufsatz über Goethe eine Zwei bekommen, und als ich ihn beim Abendessen gefragt habe, worum es in dem Buch geht, konnte er mir nicht einmal den Namen der Hauptfigur sagen. Die Lehrerin hatte offenbar nichts bemerkt."
        ],
        [
         "F2",
-        "Genau deshalb verändern wir die Hausaufgaben. Bei uns werden Aufsätze zunehmend in der Schule geschrieben, mit der Hand. Und zu Hause sollen die Schüler eher recherchieren und vorbereiten."
+        "Genau deshalb verändern wir die Hausaufgaben. Bei uns werden Aufsätze zunehmend in der Schule geschrieben, mit der Hand. Und zu Hause sollen die Schüler eher recherchieren und vorbereiten. Sie erklären dann am nächsten Tag vor der Klasse, was sie herausgefunden haben und wie sie dabei vorgegangen sind. Da merkt man nach zwei Sätzen, ob jemand sich wirklich mit dem Thema beschäftigt hat."
        ],
        [
         "M1",
-        "Das finde ich richtig. Aber die Lehrer müssten dafür auch geschult werden. Viele kennen die Programme selbst kaum."
+        "Das finde ich richtig. Aber die Lehrer müssten dafür auch geschult werden. Viele kennen die Programme selbst kaum. Beim letzten Elternabend hat ein Lehrer mich gefragt, ob ich ihm zeigen kann, wie man sich dort überhaupt anmeldet. Das ist kein Vorwurf, er war immerhin ehrlich. Aber die Kinder sind ihren Lehrern in diesem Punkt meilenweit voraus."
        ],
        [
         "F2",
-        "Das stimmt leider. Wir haben im letzten Jahr Fortbildungen angeboten, aber nur ein Teil des Kollegiums hat teilgenommen."
+        "Das stimmt leider. Wir haben im letzten Jahr Fortbildungen angeboten, aber nur ein Teil des Kollegiums hat teilgenommen. Ich kann auch niemanden dazu zwingen. Viele haben volle Stundenpläne und korrigieren abends noch Klausuren. Wenn wir das ernst meinen, dann müssten sie dafür an anderer Stelle Zeit bekommen."
+       ],
+       [
+        "F1",
+        "Das heißt weniger Unterricht?"
+       ],
+       [
+        "F2",
+        "Oder weniger Verwaltung. Ich fülle jede Woche Formulare aus, die wahrscheinlich niemand liest. Vielleicht könnte ja das die Maschine übernehmen, dann hätten wir alle etwas davon."
        ],
        [
         "F1",
@@ -135980,15 +136032,15 @@
        ],
        [
         "F2",
-        "Durchaus. Schüler mit Schwierigkeiten können sich Dinge von der KI noch einmal anders erklären lassen, so oft sie wollen. Das kann kein Lehrer leisten."
+        "Durchaus. Schüler mit Schwierigkeiten können sich Dinge von der KI noch einmal anders erklären lassen, so oft sie wollen. Das kann kein Lehrer leisten. Und niemand verdreht die Augen, wenn man zum sechsten Mal fragt, was ein Nebensatz ist. Gerade stille Schüler, die sich im Unterricht nicht melden, trauen sich dort plötzlich, Fragen zu stellen. Eine Lehrkraft mit dreißig Jugendlichen im Raum stößt da einfach an ihre Grenzen."
        ],
        [
         "M1",
-        "Da gebe ich Ihnen recht. Meine Tochter hat damit Englisch geübt und ist viel besser geworden. Mich stört eher, dass wir nicht wissen, was mit den Daten der Kinder passiert."
+        "Da gebe ich Ihnen recht. Meine Tochter hat damit Englisch geübt und ist viel besser geworden. Mich stört eher, dass wir nicht wissen, was mit den Daten der Kinder passiert. Sie erzählen den Programmen ja alles, von der schlechten Note bis zum ersten Liebeskummer. Und das liegt dann auf irgendeinem Computer am anderen Ende der Welt. Als Vater habe ich keine Möglichkeit, das jemals wieder zu löschen."
        ],
        [
         "F2",
-        "Deshalb nutzen wir in der Schule nur Programme, die vom Land geprüft wurden."
+        "Deshalb nutzen wir in der Schule nur Programme, die vom Land geprüft wurden. Namen und persönliche Angaben dürfen dort nicht eingegeben werden. Aber ich gebe zu, dass wir keinen Einfluss darauf haben, was am Nachmittag auf den privaten Geräten passiert. Da sind wir auf die Mithilfe der Familien angewiesen."
        ],
        [
         "F1",
@@ -136503,35 +136555,47 @@
        ],
        [
         "F1",
-        "Weil es wirkt. Studien aus vielen Ländern zeigen: Wenn Alkohol teurer wird, trinken die Menschen weniger, vor allem Jugendliche, die wenig Geld haben. In Deutschland ist Alkohol im europäischen Vergleich sehr billig. Eine Flasche Wein bekommt man im Supermarkt für zwei Euro."
+        "Weil es wirkt. Studien aus vielen Ländern zeigen: Wenn Alkohol teurer wird, trinken die Menschen weniger, vor allem Jugendliche, die wenig Geld haben. In Deutschland ist Alkohol im europäischen Vergleich sehr billig. Eine Flasche Wein bekommt man im Supermarkt für zwei Euro. In Schottland hat man vor einigen Jahren einen Mindestpreis eingeführt. Danach ist die Zahl der Todesfälle durch Alkohol messbar gesunken. Natürlich spielen dabei immer mehrere Dinge eine Rolle, aber die Richtung ist eindeutig."
        ],
        [
         "M2",
-        "Ich verstehe das Ziel. Aber höhere Preise treffen vor allem die, die maßvoll trinken. Meine Gäste trinken ein, zwei Gläser zum Essen. Wer ein echtes Alkoholproblem hat, trinkt auch, wenn es teurer ist."
+        "Ich verstehe das Ziel. Aber höhere Preise treffen vor allem die, die maßvoll trinken. Meine Gäste trinken ein, zwei Gläser zum Essen. Wer ein echtes Alkoholproblem hat, trinkt auch, wenn es teurer ist. Gestern Abend saß ein Ehepaar bei mir, das seinen dreißigsten Hochzeitstag gefeiert hat, mit einer halben Flasche Rotwein. Warum sollen solche Menschen mehr bezahlen? Dem Mann, der sich morgens am Kiosk seinen Schnaps holt, ist damit nicht geholfen."
        ],
        [
         "F1",
-        "Bei schwer Abhängigen mag das stimmen. Aber die meisten Probleme entstehen nicht bei Abhängigen, sondern bei Menschen, die regelmäßig etwas zu viel trinken. Die reagieren durchaus auf Preise."
+        "Bei schwer Abhängigen mag das stimmen. Aber die meisten Probleme entstehen nicht bei Abhängigen, sondern bei Menschen, die regelmäßig etwas zu viel trinken. Die reagieren durchaus auf Preise. Die Flasche Wein vor dem Fernseher, jeden Abend, weil der Tag so anstrengend war. Diese Menschen halten sich selbst gar nicht für gefährdet. Aber genau bei ihnen sehen wir später Krankheiten, die man hätte vermeiden können."
        ],
        [
-        "M2",
-        "Für die Gastronomie wäre das trotzdem schwierig. Viele Wirtshäuser auf dem Land kämpfen ohnehin ums Überleben."
-       ],
-       [
-        "F1",
-        "Man könnte die Steuer so gestalten, dass vor allem billige Produkte im Supermarkt teurer werden. In der Kneipe ist das Bier ja ohnehin nicht billig."
-       ],
-       [
-        "M2",
-        "Das wäre zumindest fairer. Ich glaube aber, dass Aufklärung wichtiger ist. Junge Leute müssen lernen, verantwortungsvoll zu trinken."
+        "M1",
+        "Wo liegt denn die Grenze?"
        ],
        [
         "F1",
-        "Aufklärung ist wichtig, aber allein reicht sie nicht. Das zeigen alle Erfahrungen. Wir brauchen beides."
+        "Früher hat man von einem Glas am Tag gesprochen, das angeblich sogar gesund ist. Heute sagt die Forschung ganz klar: Am besten ist gar nichts. Das hört natürlich niemand gern."
        ],
        [
         "M2",
-        "Und Werbung für Alkohol sollte man stärker einschränken, da bin ich ganz bei Ihnen."
+        "Für die Gastronomie wäre das trotzdem schwierig. Viele Wirtshäuser auf dem Land kämpfen ohnehin ums Überleben. In meinem Nachbardorf hat im Frühling das letzte Gasthaus geschlossen. Jetzt gibt es dort keinen Ort mehr, an dem sich der Chor nach der Probe treffen kann. An den Getränken verdienen wir nun einmal mehr als am Schnitzel, das weiß jeder in der Branche."
+       ],
+       [
+        "F1",
+        "Man könnte die Steuer so gestalten, dass vor allem billige Produkte im Supermarkt teurer werden. In der Kneipe ist das Bier ja ohnehin nicht billig. Wenn der Liter im Laden so wenig kostet wie Mineralwasser, dann stimmt doch etwas nicht. Mit dem zusätzlichen Geld könnte der Staat außerdem Beratungsstellen bezahlen, die im Moment ständig von der Schließung bedroht sind."
+       ],
+       [
+        "M2",
+        "Das wäre zumindest fairer. Ich glaube aber, dass Aufklärung wichtiger ist. Junge Leute müssen lernen, verantwortungsvoll zu trinken. Meine eigenen Kinder durften mit sechzehn beim Essen ein kleines Glas probieren, und wir haben offen darüber gesprochen. Keiner von beiden hat später Probleme bekommen. Was verboten ist, wird dagegen doch erst richtig interessant."
+       ],
+       [
+        "F1",
+        "Aufklärung ist wichtig, aber allein reicht sie nicht. Das zeigen alle Erfahrungen. Wir brauchen beides. An vielen Schulen gibt es seit Jahrzehnten gute Programme. Die Jugendlichen können danach alle Risiken perfekt aufzählen, und am Samstag stehen sie trotzdem mit einem Kasten Bier im Park."
+       ],
+       [
+        "M2",
+        "Und Werbung für Alkohol sollte man stärker einschränken, da bin ich ganz bei Ihnen. Wenn mein Sohn ein Fußballspiel anschaut, sieht er in der Pause dreimal hintereinander fröhliche junge Leute mit einer Flasche in der Hand. Bei Zigaretten haben wir das doch auch geschafft, und niemand vermisst diese Bilder."
+       ],
+       [
+        "F1",
+        "Dass ich das einmal von einem Gastwirt höre, freut mich wirklich."
        ],
        [
         "M1",
@@ -137042,23 +137106,27 @@
        ],
        [
         "M1",
-        "Weil unsere Gesellschaft auseinanderdriftet. Junge Menschen aus verschiedenen Schichten begegnen sich kaum noch. In einem Pflichtjahr würden sie zusammenarbeiten und lernen, Verantwortung zu übernehmen. Früher gab es den Zivildienst, und viele sagen heute, das war die wichtigste Zeit ihres Lebens."
+        "Weil unsere Gesellschaft auseinanderdriftet. Junge Menschen aus verschiedenen Schichten begegnen sich kaum noch. In einem Pflichtjahr würden sie zusammenarbeiten und lernen, Verantwortung zu übernehmen. Früher gab es den Zivildienst, und viele sagen heute, das war die wichtigste Zeit ihres Lebens. Ich selbst habe damals achtzehn Monate in einem Krankenhaus gearbeitet, zusammen mit dem Sohn eines Arztes und einem Jungen vom Bauernhof. Wir hätten uns sonst nie kennengelernt, und wir treffen uns heute noch jedes Jahr."
        ],
        [
         "F2",
-        "Ich verstehe den Gedanken. Aber warum soll das nur für junge Menschen gelten? Gerade wir haben in den letzten Jahren auf viel verzichtet. Ich finde, man kann nicht einfach über unsere Zeit bestimmen."
+        "Ich verstehe den Gedanken. Aber warum soll das nur für junge Menschen gelten? Gerade wir haben in den letzten Jahren auf viel verzichtet. Ich finde, man kann nicht einfach über unsere Zeit bestimmen. Während der Pandemie saßen wir monatelang allein in unseren Zimmern, um andere zu schützen. Das war richtig, und wir haben es auch gemacht. Aber bedankt hat sich dafür kaum jemand, und jetzt kommt schon die nächste Forderung."
        ],
        [
         "M1",
-        "Ein Jahr ist nicht viel, wenn man es mit einem ganzen Leben vergleicht."
+        "Ein Jahr ist nicht viel, wenn man es mit einem ganzen Leben vergleicht. Und man bekommt ja auch etwas zurück. Viele wissen nach der Schule überhaupt nicht, was sie wollen. So ein Jahr kann eine Pause zum Nachdenken sein, bevor man vielleicht das falsche Studium beginnt."
        ],
        [
         "F2",
-        "Für jemanden, der schnell studieren und arbeiten will, schon. Außerdem gibt es ja schon das Freiwillige Soziale Jahr. Das Problem ist, dass es zu schlecht bezahlt wird. Viele können es sich einfach nicht leisten."
+        "Für jemanden, der schnell studieren und arbeiten will, schon. Außerdem gibt es ja schon das Freiwillige Soziale Jahr. Das Problem ist, dass es zu schlecht bezahlt wird. Viele können es sich einfach nicht leisten. Eine Freundin von mir hat in einem Kindergarten geholfen, den ganzen Tag, und am Monatsende blieben ihr nach der Fahrkarte noch vierzig Euro pro Woche. Ohne das Geld ihrer Eltern hätte sie nach acht Wochen aufhören müssen. So wird das ein Jahr für Kinder aus wohlhabenden Familien."
+       ],
+       [
+        "F1",
+        "Das wäre dann ja das Gegenteil von dem, was Herr Pohl möchte."
        ],
        [
         "M1",
-        "Da haben Sie recht. Die Bezahlung müsste deutlich besser sein, egal ob freiwillig oder Pflicht."
+        "Da haben Sie recht. Die Bezahlung müsste deutlich besser sein, egal ob freiwillig oder Pflicht. Wer eine volle Woche arbeitet, der muss davon auch wohnen und essen können. Darüber brauchen wir gar nicht zu streiten. Der Staat müsste dafür einige Milliarden ausgeben, und das sollte es uns wert sein."
        ],
        [
         "F1",
@@ -137066,11 +137134,11 @@
        ],
        [
         "M1",
-        "Dringend. In den Pflegeheimen fehlt überall Personal."
+        "Dringend. In den Pflegeheimen fehlt überall Personal. In dem Haus, in dem meine Schwester lebt, ist eine Pflegerin nachts für fünfunddreißig Bewohner zuständig. Da bleibt keine Minute, um sich einmal ans Bett zu setzen. Schon jemand, der vorliest oder beim Spazierengehen begleitet, wäre ein Geschenk."
        ],
        [
         "F2",
-        "Aber junge Leute ohne Ausbildung können keine Fachkräfte ersetzen. Das ist eine gefährliche Illusion. Man sollte lieber die Pflegeberufe attraktiver machen."
+        "Aber junge Leute ohne Ausbildung können keine Fachkräfte ersetzen. Das ist eine gefährliche Illusion. Man sollte lieber die Pflegeberufe attraktiver machen. Wenn jemand nach zwei Wochen Einführung plötzlich allein einen kranken Menschen aus dem Bett heben soll, dann ist das für beide Seiten riskant. Und kaum hat man alles gelernt, ist das Jahr vorbei, und der Nächste fängt von vorne an."
        ],
        [
         "M1",
@@ -137078,7 +137146,11 @@
        ],
        [
         "F2",
-        "Ich wäre eher für ein Modell, bei dem jeder ein soziales Jahr machen kann, in jedem Alter, auch Rentner."
+        "Ich wäre eher für ein Modell, bei dem jeder ein soziales Jahr machen kann, in jedem Alter, auch Rentner. Meine Tante ist mit dreiundsechzig in den Ruhestand gegangen und langweilt sich zu Hause schrecklich. Sie hat viel mehr Erfahrung als ich und würde sofort mitmachen, wenn man sie nur fragen würde."
+       ],
+       [
+        "F1",
+        "Herr Pohl, wäre das auch etwas für Ihren Verband?"
        ],
        [
         "M1",
@@ -137597,27 +137669,35 @@
        ],
        [
         "M2",
-        "Sehr groß. Bei Kleidung wird manchmal jedes zweite Paket zurückgeschickt. Viele Kunden bestellen ein Kleid in drei Größen und behalten nur eins. Das kostet die Händler viel Geld, und es schadet der Umwelt durch die vielen Transporte."
+        "Sehr groß. Bei Kleidung wird manchmal jedes zweite Paket zurückgeschickt. Viele Kunden bestellen ein Kleid in drei Größen und behalten nur eins. Das kostet die Händler viel Geld, und es schadet der Umwelt durch die vielen Transporte. Ein Händler aus unserem Verband hat ausgerechnet, dass ihn jedes Paket, das zurückkommt, im Durchschnitt fast sieben Euro kostet. Jemand muss es öffnen, den Inhalt kontrollieren, vielleicht bügeln und wieder ordentlich verpacken."
        ],
        [
-        "F1",
-        "Das Verhalten der Kunden ist aber eine Folge davon, wie Händler arbeiten. Die Größenangaben sind bei jeder Marke anders. Wie soll man da wissen, was passt?"
-       ],
-       [
-        "M2",
-        "Daran arbeiten wir. Es gibt inzwischen Programme, die anhand früherer Bestellungen die richtige Größe empfehlen."
-       ],
-       [
-        "F1",
-        "Das ist ein guter Anfang. Trotzdem: Wenn Rücksendungen kosten, trifft das vor allem Menschen auf dem Land, die keine Geschäfte in der Nähe haben."
+        "M1",
+        "Und das bezahlen am Ende alle Kunden mit."
        ],
        [
         "M2",
-        "Ein kleiner Betrag, vielleicht zwei oder drei Euro, würde schon helfen. Viele große Händler machen das inzwischen."
+        "Genau. Auch diejenigen, die nie etwas zurückgeben, zahlen dafür einen höheren Preis."
        ],
        [
         "F1",
-        "Ich habe nichts gegen eine Gebühr, wenn sie fair ist. Aber wenn die Ware beschädigt ist oder falsch geliefert wurde, darf der Kunde natürlich nichts bezahlen."
+        "Das Verhalten der Kunden ist aber eine Folge davon, wie Händler arbeiten. Die Größenangaben sind bei jeder Marke anders. Wie soll man da wissen, was passt? Ich habe drei Hosen im Schrank, auf denen dreimal etwas anderes steht, und alle passen mir gleich gut. Dazu kommen Fotos, auf denen die Farbe überhaupt nicht stimmt. Da bestellt man eben zur Sicherheit gleich zwei Stück."
+       ],
+       [
+        "M2",
+        "Daran arbeiten wir. Es gibt inzwischen Programme, die anhand früherer Bestellungen die richtige Größe empfehlen. Bei einem unserer Mitglieder ist die Zahl der Rücksendungen dadurch um ein Zehntel gesunken. Das klingt nach wenig, bedeutet aber Tausende Pakete weniger im Monat. Man muss nur am Anfang ein paar Fragen zu seinem Körper beantworten."
+       ],
+       [
+        "F1",
+        "Das ist ein guter Anfang. Trotzdem: Wenn Rücksendungen kosten, trifft das vor allem Menschen auf dem Land, die keine Geschäfte in der Nähe haben. In der Großstadt gehe ich einfach in den nächsten Laden und probiere etwas an. Wer aber vierzig Kilometer bis zum nächsten Schuhgeschäft hat, für den ist der Versand keine Bequemlichkeit, sondern die einzige Möglichkeit. Diese Leute sollten wir nicht bestrafen."
+       ],
+       [
+        "M2",
+        "Ein kleiner Betrag, vielleicht zwei oder drei Euro, würde schon helfen. Viele große Händler machen das inzwischen. Es geht uns gar nicht darum, damit Geld zu verdienen. Man soll nur kurz überlegen, bevor man auf den Knopf drückt. Im Supermarkt hat die Gebühr für Plastiktüten ja auch sehr schnell funktioniert, obwohl es nur um ein paar Cent ging."
+       ],
+       [
+        "F1",
+        "Ich habe nichts gegen eine Gebühr, wenn sie fair ist. Aber wenn die Ware beschädigt ist oder falsch geliefert wurde, darf der Kunde natürlich nichts bezahlen. Bei uns melden sich immer wieder Leute, die eine kaputte Lampe bekommen haben und dann wochenlang hinter ihrem Geld herlaufen. Einer Frau wurde sogar gesagt, sie solle das Porto selbst übernehmen. So etwas geht überhaupt nicht."
        ],
        [
         "M2",
@@ -137629,11 +137709,15 @@
        ],
        [
         "M2",
-        "Der größte Teil wird wieder verkauft. Ein kleiner Teil wird leider vernichtet, weil die Prüfung teurer wäre als der Wert der Ware."
+        "Der größte Teil wird wieder verkauft. Ein kleiner Teil wird leider vernichtet, weil die Prüfung teurer wäre als der Wert der Ware. Bei einem T-Shirt für fünf Euro lohnt es sich einfach nicht, dass jemand zehn Minuten lang jede Naht anschaut. Das ist traurig, aber so rechnen manche Unternehmen eben. Spenden ist leider auch nicht immer einfach, weil dafür Steuern anfallen können."
        ],
        [
         "F1",
-        "Und das ist ein Skandal. Neue Ware darf nicht im Müll landen. Da brauchen wir strengere Gesetze."
+        "Und das ist ein Skandal. Neue Ware darf nicht im Müll landen. Da brauchen wir strengere Gesetze. In Frankreich ist das schon seit Jahren verboten, und dort ist der Handel auch nicht zusammengebrochen. Es gibt genug soziale Kaufhäuser, die sich über diese Kleidung freuen würden."
+       ],
+       [
+        "M2",
+        "Wenn die steuerlichen Fragen geklärt sind, machen wir da gern mit."
        ],
        [
         "M1",
@@ -138132,27 +138216,35 @@
        ],
        [
         "M1",
-        "Die Arbeit als Landarzt ist sehr anstrengend. Man ist oft der einzige Arzt im Umkreis, hat lange Arbeitszeiten und Notdienste am Wochenende. Viele junge Kollegen wollen das nicht mehr, und ich verstehe sie. Außerdem arbeiten viele lieber angestellt als mit eigener Praxis."
+        "Die Arbeit als Landarzt ist sehr anstrengend. Man ist oft der einzige Arzt im Umkreis, hat lange Arbeitszeiten und Notdienste am Wochenende. Viele junge Kollegen wollen das nicht mehr, und ich verstehe sie. Außerdem arbeiten viele lieber angestellt als mit eigener Praxis. Ich bin jetzt vierundsechzig und suche seit fünf Jahren jemanden, der meine Praxis übernimmt. Zwei haben sich das Haus angesehen. Der eine wollte in der Großstadt bleiben, die andere hatte Angst vor den Schulden, die man am Anfang machen muss."
        ],
        [
         "F2",
-        "Für die Patienten ist das eine Katastrophe. Gerade ältere Menschen ohne Auto kommen kaum noch zum Arzt. Wir hören von Menschen, die eine Stunde mit dem Bus fahren müssen."
+        "Für die Patienten ist das eine Katastrophe. Gerade ältere Menschen ohne Auto kommen kaum noch zum Arzt. Wir hören von Menschen, die eine Stunde mit dem Bus fahren müssen. Eine Dame aus unserer Organisation ist achtzig und muss alle zwei Wochen zur Kontrolle. Sie ist dann einen halben Tag unterwegs, für fünf Minuten Blutdruckmessen. Im Winter lässt sie den Termin manchmal einfach ausfallen, und das kann gefährlich werden."
        ],
        [
         "M1",
-        "Eine Lösung wären Gemeinschaftspraxen, in denen mehrere Ärzte zusammenarbeiten und sich die Dienste teilen. Dann ist die Belastung für jeden kleiner."
+        "Eine Lösung wären Gemeinschaftspraxen, in denen mehrere Ärzte zusammenarbeiten und sich die Dienste teilen. Dann ist die Belastung für jeden kleiner. Zwei Orte weiter haben sich drei Kolleginnen zusammengetan. Jede arbeitet vier Tage, und eine Woche im Monat ist jede am Wochenende dran. Die hatten sofort Bewerbungen, während ich hier allein sitze."
        ],
        [
-        "F2",
-        "Das ist gut, löst aber nicht das Problem der Entfernung. Wir setzen große Hoffnungen auf die Telemedizin, also Sprechstunden per Video."
+        "F1",
+        "Und warum machen Sie da nicht mit?"
        ],
        [
         "M1",
-        "Da bin ich skeptisch. Viele Krankheiten kann man nicht über einen Bildschirm erkennen. Man muss den Patienten untersuchen."
+        "Weil es dann in meinem Dorf gar nichts mehr gäbe. Meine Patienten fragen mich jeden Tag, wie lange ich noch weitermache. Darauf habe ich im Moment keine gute Antwort."
        ],
        [
         "F2",
-        "Für Kontrolltermine oder Rezepte reicht ein Video aber oft. Dann hätte der Arzt mehr Zeit für die, die wirklich kommen müssen."
+        "Das ist gut, löst aber nicht das Problem der Entfernung. Wir setzen große Hoffnungen auf die Telemedizin, also Sprechstunden per Video. In Schweden und Norwegen ist das längst selbstverständlich, weil die Entfernungen dort noch viel größer sind. Man könnte in jedem Rathaus ein kleines Zimmer mit einem Bildschirm einrichten, und jemand hilft den älteren Leuten bei der Bedienung."
+       ],
+       [
+        "M1",
+        "Da bin ich skeptisch. Viele Krankheiten kann man nicht über einen Bildschirm erkennen. Man muss den Patienten untersuchen. Ich rieche, ob jemand zu viel raucht, ich sehe, wie er durch die Tür kommt, und manchmal fühle ich am Händedruck, dass etwas nicht in Ordnung ist. Einen Knoten kann ich nur finden, wenn ich ihn tasten kann. Das wird keine Kamera ersetzen."
+       ],
+       [
+        "F2",
+        "Für Kontrolltermine oder Rezepte reicht ein Video aber oft. Dann hätte der Arzt mehr Zeit für die, die wirklich kommen müssen. Wenn jemand seit zehn Jahren dieselben Tabletten nimmt, muss er dafür nicht jedes Mal im Wartezimmer neben Leuten mit Grippe sitzen. Umfragen zeigen übrigens, dass auch viele über Siebzigjährige dazu bereit wären."
        ],
        [
         "M1",
@@ -138164,11 +138256,11 @@
        ],
        [
         "M1",
-        "Mehr Studienplätze für Medizin schaffen. Das dauert aber Jahre, bis es wirkt."
+        "Mehr Studienplätze für Medizin schaffen. Das dauert aber Jahre, bis es wirkt. Bis aus einem Erstsemester ein fertiger Hausarzt geworden ist, vergehen mindestens elf Jahre. Ich fände es außerdem gut, wenn jeder Student einmal vier Wochen auf dem Land arbeiten müsste. Bei mir waren bisher alle überrascht, wie vielseitig die Arbeit ist."
        ],
        [
         "F2",
-        "Und die Gemeinden sollten mehr tun, zum Beispiel Praxisräume günstig zur Verfügung stellen."
+        "Und die Gemeinden sollten mehr tun, zum Beispiel Praxisräume günstig zur Verfügung stellen. Bei uns im Kreis hat ein Bürgermeister sogar bei der Suche nach einer Wohnung und einem Kindergartenplatz geholfen. Drei Monate später war die neue Ärztin da. So etwas spricht sich herum."
        ],
        [
         "F1",
@@ -138675,35 +138767,43 @@
        ],
        [
         "F1",
-        "Schwierig. In unserer Hauptstraße steht inzwischen jedes vierte Geschäft leer. Viele Kunden kaufen online, und wer in die Stadt kommt, findet kaum noch Gründe, länger zu bleiben."
+        "Schwierig. In unserer Hauptstraße steht inzwischen jedes vierte Geschäft leer. Viele Kunden kaufen online, und wer in die Stadt kommt, findet kaum noch Gründe, länger zu bleiben. Ich beobachte das von meinem Schaufenster aus. Die Leute holen etwas aus der Apotheke, schauen kurz auf die Uhr und gehen zurück zum Auto. Früher hat man sich auf dem Markt getroffen und ist den halben Vormittag dort gewesen."
        ],
        [
         "M2",
-        "Das ist leider so. Aber wir haben reagiert. Wir vermieten leerstehende Läden jetzt für ein Jahr zu einer sehr niedrigen Miete an junge Gründer. Wer Erfolg hat, kann bleiben."
+        "Das ist leider so. Aber wir haben reagiert. Wir vermieten leerstehende Läden jetzt für ein Jahr zu einer sehr niedrigen Miete an junge Gründer. Wer Erfolg hat, kann bleiben. Die Besitzer der Häuser waren zuerst skeptisch. Aber ein Laden, in dem Licht brennt, ist für sie immer noch besser als ein dunkles Schaufenster mit alten Plakaten. Inzwischen haben wir für fünf Räume schon elf Bewerbungen."
        ],
        [
         "F1",
-        "Das finde ich eine gute Idee. Seitdem gibt es ein kleines Café und einen Laden für Second-Hand-Mode. Die bringen tatsächlich neue Leute in die Straße."
+        "Das finde ich eine gute Idee. Seitdem gibt es ein kleines Café und einen Laden für Second-Hand-Mode. Die bringen tatsächlich neue Leute in die Straße. Die junge Frau vom Café stellt morgens ihre Stühle vor die Tür, und schon sieht die ganze Straße anders aus. Am Samstag kamen Leute zu mir, die ich noch nie gesehen hatte. Einer hat gesagt, er sei seit drei Jahren nicht mehr hier gewesen."
        ],
        [
-        "M2",
-        "Außerdem wollen wir die Innenstadt schöner machen: mehr Bäume, mehr Bänke, Spielplätze. Die Menschen sollen nicht nur zum Einkaufen kommen, sondern weil sie sich dort gern aufhalten."
-       ],
-       [
-        "F1",
-        "Das ist alles richtig. Aber für uns Händler sind die Parkplätze ein großes Thema. Seit die Parkgebühren erhöht wurden, kommen weniger Kunden aus den Dörfern."
-       ],
-       [
-        "M2",
-        "Das sehe ich anders. Die meisten Kunden kommen zu Fuß oder mit dem Fahrrad. Und Studien zeigen, dass Händler die Bedeutung des Autos oft überschätzen."
+        "M1",
+        "Hat er auch ein Buch gekauft?"
        ],
        [
         "F1",
-        "In meiner Buchhandlung höre ich aber jeden Tag Beschwerden."
+        "Sogar zwei. Und er wollte wissen, wann wir die nächste Lesung haben."
        ],
        [
         "M2",
-        "Wir werden das prüfen. Vielleicht wäre die erste halbe Stunde kostenlos ein Kompromiss."
+        "Außerdem wollen wir die Innenstadt schöner machen: mehr Bäume, mehr Bänke, Spielplätze. Die Menschen sollen nicht nur zum Einkaufen kommen, sondern weil sie sich dort gern aufhalten. Wir planen auch einen Brunnen, in dem Kinder im Sommer spielen dürfen, und einmal im Monat ein Konzert am Abend. Eine Stadt ist ja kein Kaufhaus mit Dach. Wer sich wohlfühlt, der trinkt auch einen Kaffee oder nimmt etwas mit."
+       ],
+       [
+        "F1",
+        "Das ist alles richtig. Aber für uns Händler sind die Parkplätze ein großes Thema. Seit die Parkgebühren erhöht wurden, kommen weniger Kunden aus den Dörfern. Eine Stammkundin aus Oberdorf hat mir erklärt, sie bezahle inzwischen mehr fürs Parken als für ihre Zeitschrift. Jetzt fährt sie lieber ins Einkaufszentrum an der Autobahn, dort steht sie den ganzen Tag umsonst. Das macht mich wirklich traurig."
+       ],
+       [
+        "M2",
+        "Das sehe ich anders. Die meisten Kunden kommen zu Fuß oder mit dem Fahrrad. Und Studien zeigen, dass Händler die Bedeutung des Autos oft überschätzen. Wir haben im letzten Jahr selbst eine Zählung gemacht. In den Geschäften wurde vorher geschätzt, dass über die Hälfte der Leute mit dem Wagen kommt. Tatsächlich war es ungefähr jeder Fünfte. Das hat uns alle überrascht."
+       ],
+       [
+        "F1",
+        "In meiner Buchhandlung höre ich aber jeden Tag Beschwerden. Vielleicht sind die Autofahrer ja nur lauter als die anderen, das will ich gar nicht ausschließen. Aber für mich zählt am Ende des Monats, was in der Kasse liegt, und da fehlt mir jeder Fünfte ganz deutlich."
+       ],
+       [
+        "M2",
+        "Wir werden das prüfen. Vielleicht wäre die erste halbe Stunde kostenlos ein Kompromiss. Das müsste natürlich noch vom Stadtrat beschlossen werden, und ich kann nichts versprechen. In einer Nachbarstadt hat man damit gute Erfahrungen gemacht. Wer nur schnell etwas abholen will, der muss dann nicht erst nach Kleingeld suchen."
        ],
        [
         "F1",
