@@ -23,9 +23,9 @@ HECHOS = opt("--hechos", os.path.join(RAIZ, ".github", "azure_hechos.txt"))
 KEY, REG = os.environ["AZURE_SPEECH_KEY"], os.environ.get("AZURE_SPEECH_REGION", "westeurope")
 TTS = "https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % REG
 
-# Voces elegidas por David (24-dic-2026). ALTA: otra gama (Dragon HD y MAI); solo desde B1, porque ahí no se
+# Voces elegidas por David (24-dic-2026), menos Leni (Suiza), quitada en la regrabación larga porque se equivocaba mucho. ALTA: otra gama (Dragon HD y MAI); solo desde B1, porque ahí no se
 # cambia la velocidad. Lista fija: si Azure añade voces, los audios ya grabados no cambian.
-F = ["de-AT-IngridNeural", "de-CH-LeniNeural"] + ["de-DE-%sNeural" % v for v in "Amala Elke Katja Klarissa Louisa Maja Tanja".split()]
+F = ["de-AT-IngridNeural"] + ["de-DE-%sNeural" % v for v in "Amala Elke Katja Klarissa Louisa Maja Tanja".split()]
 M = ["de-AT-JonasNeural", "de-CH-JanNeural"] + ["de-DE-%sNeural" % v for v in "Bernd Christoph Conrad Kasper Killian Klaus Ralf".split()]
 ALTA_F = ["de-DE-Harper:MAI-Voice-2.1-Flash", "de-DE-Mia:MAI-Voice-2.1-Flash", "de-DE-Seraphina:DragonLatestNeural"]
 ALTA_M = ["de-DE-Grant:MAI-Voice-2.1-Flash"]
