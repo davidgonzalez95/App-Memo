@@ -71,12 +71,17 @@ def a_ogg(wav, ogg):
                     "-ac", "1", "-ar", "16000", "-c:a", "libopus", "-b:a", "12k", "-application", "voip", ogg], check=True)
     os.remove(wav)
 
+def dialogo(aid):
+    """Goethe C1 Teil 3 es una sola conversación partida en cuatro audios: devuelve su nombre común (None en el resto)."""
+    m = re.fullmatch(r"(c1h3|gc1m\d+-3|gc1t3p\d+)-\d", aid)
+    return m and m[1]
+
 def velocidad(nivel): return {"A1": "-12%", "A2": "-6%"}.get(nivel, "0%")
 
 def reparto(d):
     """[(id, nivel, asignación, ssml)] de todos los audios. Siempre sale igual: no depende de lo ya grabado."""
     usos = {g: collections.Counter() for g in ("A", "B")}  # A1/A2 y B1+ aparte: en cada grupo todas salen lo mismo
-    lista = []
+    lista = []; dialogos = {}
     for a, nivel in audios(d):
         rnd = random.Random(a["id"]); bajo = nivel in ("A1", "A2"); uso = usos["A" if bajo else "B"]
         # en A1/A2 solo voces de Alemania, que se entienden mejor
@@ -88,7 +93,15 @@ def reparto(d):
             pool = fs if s.startswith("F") else ms if s.startswith("M") else [v for v in fs + ms if v.startswith("de-DE") and ":" not in v]
             pool = [v for v in pool if v not in asig.values()]
             asig[s] = min(pool, key=lambda v: uso[v]); uso[asig[s]] += 1
-        asig = {**asig, **CAMBIOS_VOZ.get(a["id"], {})}
+        dia = dialogo(a["id"])
+        if dia:  # cada invitado conserva su voz en los cuatro trozos; los cambios van por conversación entera
+            fijas = dialogos.setdefault(dia, dict(CAMBIOS_VOZ.get(dia, {})))
+            for s in quien:
+                if s not in fijas:
+                    pool = [v for v in [asig[s]] + (fs if s.startswith("F") else ms) if v not in fijas.values()]
+                    fijas[s] = pool[0]
+            asig = {s: fijas[s] for s in quien}
+        else: asig = {**asig, **CAMBIOS_VOZ.get(a["id"], {})}
         rate = velocidad(nivel)
         lista.append((a["id"], nivel, asig, ssml(a["lineas"], asig, rate, 900 if len(quien) > 1 else 600)))
     return lista

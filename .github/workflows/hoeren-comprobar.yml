@@ -1,5 +1,5 @@
 name: Comprobar Hören (Whisper)
-# Al subir .github/azure_comprueba.txt a hoeren-azure: revisa todos los audios y deja los dudosos en .github/logs/dudosos.jsonl
+# Al subir .github/azure_comprueba.txt a hoeren-azure: revisa los audios que casan con la expresión de ese fichero (.* = todos) y deja los dudosos en .github/logs/dudosos.jsonl
 on:
   push:
     branches: [hoeren-azure]
