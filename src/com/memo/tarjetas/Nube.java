@@ -473,10 +473,11 @@ class Nube {
             if (!col.vacia()) col.desentierra();
             yo = foto(c, "nube_aqui.anki2");
             boolean igual = !base.isEmpty() && yo.sello.equals(cu.optString("sello"));
+            boolean falta = es.isEmpty() && !nube.containsKey("e-" + base);   // alguien ha vaciado la nube
             File nueva = yo.col;
             JSONObject pro = yo.pro;
             String uid = base, sello = yo.sello;
-            boolean sube = !igual;
+            boolean sube = !igual || falta;
 
             if (!es.isEmpty()) {
                 av.paso("Juntando el progreso…");
