@@ -4177,20 +4177,20 @@
         "Dort bräuchte man also mehr Personal."
        ],
        [
-        "M1",
-        "Wie sieht so ein Test in der Praxis eigentlich aus,Frau Sommer?"
-       ],
-       [
-        "F1",
-        "Meistens läuft er über sechs Monate. Vorher schauen wir gemeinsam mit den Teams,welche Aufgaben wirklich nötig sind und wo Zeit verloren geht. Oft sind das lange Abstimmungsrunden oder E-Mails,die man sich sparen könnte. Wichtig ist,dass die Kunden nichts davon merken: Irgendjemand muss am Freitag erreichbar sein,also wechseln sich die Kolleginnen und Kollegen ab."
-       ],
-       [
         "F1",
         "Genau, und das gibt es in vielen Bereichen schlicht nicht."
        ],
        [
         "F2",
         "Das ist richtig, aber gerade deshalb müssen diese Berufe attraktiver werden. Junge Leute wählen heute ihren Arbeitgeber auch danach aus, wie viel Freizeit sie haben."
+       ],
+       [
+        "M1",
+        "Wie sieht so ein Test in der Praxis eigentlich aus, Frau Sommer?"
+       ],
+       [
+        "F1",
+        "Meistens läuft er über sechs Monate. Vorher schauen wir gemeinsam mit den Teams, welche Aufgaben wirklich nötig sind und wo Zeit verloren geht. Oft sind das lange Abstimmungsrunden oder E-Mails, die man sich sparen könnte. Wichtig ist, dass die Kunden nichts davon merken: Irgendjemand muss am Freitag erreichbar sein, also wechseln sich die Kolleginnen und Kollegen ab."
        ],
        [
         "M1",
@@ -4202,11 +4202,11 @@
        ],
        [
         "M1",
-        "Frau Yilmaz,was sagen denn die Beschäftigten selbst,mit denen Sie sprechen?"
+        "Frau Yilmaz, was sagen denn die Beschäftigten selbst, mit denen Sie sprechen?"
        ],
        [
         "F2",
-        "Die Rückmeldungen sind sehr positiv. Viele erzählen,dass sie Arzttermine oder Behördengänge jetzt am freien Tag erledigen und das Wochenende wirklich für sich haben. Eine Kollegin aus einer Druckerei hat mir gesagt,sie habe zum ersten Mal seit Jahren das Gefühl,nicht ständig hinterherzulaufen. Natürlich gibt es auch Kritik,etwa wenn an vier Tagen so viel Arbeit wartet,dass die Tage sehr lang werden."
+        "Die Rückmeldungen sind sehr positiv. Viele erzählen, dass sie Arzttermine oder Behördengänge jetzt am freien Tag erledigen und das Wochenende wirklich für sich haben. Eine Kollegin aus einer Druckerei hat mir gesagt, sie habe zum ersten Mal seit Jahren das Gefühl, nicht ständig hinterherzulaufen. Natürlich gibt es auch Kritik, etwa wenn an vier Tagen so viel Arbeit wartet, dass die Tage sehr lang werden."
        ],
        [
         "F2",
@@ -133776,8 +133776,8 @@
       "p": "Viele Menschen messen ihre Körperdaten mit Geräten.",
       "o": [
        "Moderatorin",
-       "Petra Wendt",
-       "Lukas Behr"
+       "Lukas Behr",
+       "Petra Wendt"
       ],
       "c": 0,
       "exp": ""
@@ -133842,8 +133842,8 @@
        "p": "Die Nutzer bewegen sich nach einiger Zeit mehr.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 1,
        "exp": "Behr, según sus datos."
@@ -133852,8 +133852,8 @@
        "p": "Viele hören nach einigen Monaten wieder auf.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 2,
        "exp": "Wendt: medio año."
@@ -133862,8 +133862,8 @@
        "p": "Gemeinsame Ziele mit Freunden helfen bei der Motivation.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 1,
        "exp": "Behr."
@@ -133872,8 +133872,8 @@
        "p": "Manche Patienten machen sich unnötig Sorgen.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 2,
        "exp": "Wendt: casi siempre todo está bien."
@@ -133882,8 +133882,8 @@
        "p": "Die Werte der Geräte sind nicht so genau wie beim Arzt.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 2,
        "exp": "«keine medizinischen Instrumente»."
@@ -133892,8 +133892,8 @@
        "p": "Nicht jeder Hersteller schützt die Daten gut.",
        "o": [
         "Moderatorin",
-        "Petra Wendt",
-        "Lukas Behr"
+        "Lukas Behr",
+        "Petra Wendt"
        ],
        "c": 1,
        "exp": "Behr lo reconoce."
@@ -134323,8 +134323,8 @@
       "p": "Viele Ausbildungsplätze im Handwerk bleiben frei.",
       "o": [
        "Moderator",
-       "Martin Rössler",
-       "Anja Seifert"
+       "Anja Seifert",
+       "Martin Rössler"
       ],
       "c": 0,
       "exp": ""
@@ -134385,8 +134385,8 @@
        "p": "Viele Jugendliche glauben, nur mit Studium gut zu verdienen.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 1,
        "exp": "Seifert."
@@ -134395,8 +134395,8 @@
        "p": "Viele Eltern halten eine Ausbildung für weniger wert.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 2,
        "exp": "Rössler: «zweite Wahl»."
@@ -134405,8 +134405,8 @@
        "p": "In manchen Betrieben müssen Azubis vor allem Hilfsarbeiten machen.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 2,
        "exp": "Rössler: limpiar, traer café."
@@ -134415,8 +134415,8 @@
        "p": "Unsere Azubis haben eine feste Bezugsperson.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 1,
        "exp": "Seifert."
@@ -134425,8 +134425,8 @@
        "p": "Höhere Löhne haben weniger gebracht als erwartet.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 1,
        "exp": "Seifert."
@@ -134435,8 +134435,8 @@
        "p": "An Gymnasien fehlt Orientierung über das Handwerk.",
        "o": [
         "Moderator",
-        "Martin Rössler",
-        "Anja Seifert"
+        "Anja Seifert",
+        "Martin Rössler"
        ],
        "c": 2,
        "exp": "Rössler."
@@ -134862,8 +134862,8 @@
       "p": "In Waldhausen wird über Windräder gestritten.",
       "o": [
        "Moderatorin",
-       "Karin Ostermann",
-       "Felix Stadler"
+       "Felix Stadler",
+       "Karin Ostermann"
       ],
       "c": 0,
       "exp": ""
@@ -134928,8 +134928,8 @@
        "p": "Ich bin eigentlich für erneuerbare Energien.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 1,
        "exp": "Stadler."
@@ -134938,8 +134938,8 @@
        "p": "Die Abstände sind gesetzlich in Ordnung.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 2,
        "exp": "Ostermann."
@@ -134948,8 +134948,8 @@
        "p": "In anderen Orten schlafen Anwohner schlecht.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 1,
        "exp": "Stadler."
@@ -134958,8 +134958,8 @@
        "p": "Die Gemeinde kann mit dem Geld eine Einrichtung renovieren.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 2,
        "exp": "La guardería."
@@ -134968,8 +134968,8 @@
        "p": "Die Gemeinde hat zu spät informiert.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 1,
        "exp": "Stadler; Ostermann lo admite después."
@@ -134978,8 +134978,8 @@
        "p": "Die Bürger sollten sich finanziell beteiligen können.",
        "o": [
         "Moderatorin",
-        "Karin Ostermann",
-        "Felix Stadler"
+        "Felix Stadler",
+        "Karin Ostermann"
        ],
        "c": 1,
        "exp": "Propuesta de Stadler."
@@ -140839,8 +140839,8 @@
       "p": "In Großbritannien kosten viele Museen nichts.",
       "o": [
        "Moderator",
-       "Ingrid Hahn",
-       "Tim Wagner"
+       "Tim Wagner",
+       "Ingrid Hahn"
       ],
       "c": 0,
       "exp": ""
@@ -140897,8 +140897,8 @@
        "p": "Für Familien ist der Eintritt oft zu teuer.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 1,
        "exp": "Wagner."
@@ -140907,8 +140907,8 @@
        "p": "Ohne Eintritt kommen vor allem diejenigen öfter, die sowieso gehen.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 2,
        "exp": "Hahn."
@@ -140917,8 +140917,8 @@
        "p": "Ohne Eintrittsgeld müsste das Museum sparen.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 2,
        "exp": "Hahn: una quinta parte."
@@ -140927,8 +140927,8 @@
        "p": "Die Politik müsste die Kosten übernehmen.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 1,
        "exp": "Wagner."
@@ -140937,8 +140937,8 @@
        "p": "Der kostenlose Tag zeigt, dass viele Menschen interessiert sind.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 1,
        "exp": "Wagner."
@@ -140947,8 +140947,8 @@
        "p": "Es gibt noch andere Gründe, warum Menschen nicht ins Museum gehen.",
        "o": [
         "Moderator",
-        "Ingrid Hahn",
-        "Tim Wagner"
+        "Tim Wagner",
+        "Ingrid Hahn"
        ],
        "c": 2,
        "exp": "Hahn."
@@ -141949,7 +141949,7 @@
        ],
        [
         "M2",
-        "Radfahrer verhalten sich leider oft nicht an die Regeln. Sie fahren bei Rot oder auf dem Gehweg. Das ärgert viele Autofahrer."
+        "Radfahrer halten sich leider oft nicht an die Regeln. Sie fahren bei Rot oder auf dem Gehweg. Das ärgert viele Autofahrer."
        ],
        [
         "F1",
@@ -266596,13 +266596,13 @@
    "teile": [
     {
      "titulo": "Teil 3",
-     "consigna": "Sie hören eine Diskussion im Radio. Sie hören den Text einmal. Wer sagt was? Die Gäste sind Bettina Lorenz, Innenarchitektin, und Dirk Hansen, Programmierer.",
+     "consigna": "Sie hören eine Diskussion im Radio. Sie hören den Text einmal. Wer sagt was? Die Gäste sind Dirk Hansen, Programmierer, und Bettina Lorenz, Innenarchitektin.",
      "beispiel": {
       "p": "In vielen Firmen gibt es keine einzelnen Büros mehr.",
       "o": [
        "Moderatorin",
-       "Bettina Lorenz",
-       "Dirk Hansen"
+       "Dirk Hansen",
+       "Bettina Lorenz"
       ],
       "c": 0,
       "exp": ""
@@ -266667,8 +266667,8 @@
        "p": "Die Mitarbeiter schützen sich mit Musik vor dem Lärm.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 1,
        "exp": "Auriculares."
@@ -266677,8 +266677,8 @@
        "p": "Manche Firmen verschweigen den wahren Grund für offene Büros.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 2,
        "exp": "Dicen comunicación, quieren alquiler barato."
@@ -266687,8 +266687,8 @@
        "p": "Allein in einem Zimmer zu arbeiten, war nicht immer angenehm.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 0,
        "exp": "Se sentía sola."
@@ -266697,8 +266697,8 @@
        "p": "Von den Gesprächen der Kollegen konnte ich profitieren.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 1,
        "exp": "Aprendió escuchando."
@@ -266707,8 +266707,8 @@
        "p": "Zu wenig Tageslicht macht müde.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 2,
        "exp": "A más de seis metros de la ventana."
@@ -266717,8 +266717,8 @@
        "p": "Ins Büro geht man in Zukunft vor allem, um andere zu treffen.",
        "o": [
         "Moderatorin",
-        "Bettina Lorenz",
-        "Dirk Hansen"
+        "Dirk Hansen",
+        "Bettina Lorenz"
        ],
        "c": 2,
        "exp": "«Dann wird das Büro zu einem Treffpunkt»."
