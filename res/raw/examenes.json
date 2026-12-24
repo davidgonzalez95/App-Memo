@@ -5055,7 +5055,7 @@
        ],
        [
         "F1",
-        "Wir untersuchen vor allem,womit man die Tiere füttern kann. Ideal wären Reststoffe aus der Lebensmittelindustrie,also zum Beispiel Treber aus Brauereien oder Gemüsereste. Dann würden die Insekten etwas verwerten,das sonst im Müll landet,und die Ökobilanz verbessert sich deutlich. Rechtlich ist das allerdings noch kompliziert,weil für Insekten dieselben strengen Futtermittelregeln gelten wie für Schweine oder Hühner. Küchenabfälle aus Restaurants etwa dürfen wir nicht verwenden,obwohl das ökologisch sinnvoll wäre."
+        "Wir untersuchen vor allem, womit man die Tiere füttern kann. Ideal wären Reststoffe aus der Lebensmittelindustrie, also zum Beispiel Treber aus Brauereien oder Gemüsereste. Dann würden die Insekten etwas verwerten, das sonst im Müll landet, und die Ökobilanz verbessert sich deutlich. Rechtlich ist das allerdings noch kompliziert, weil für Insekten dieselben strengen Futtermittelregeln gelten wie für Schweine oder Hühner. Küchenabfälle aus Restaurants etwa dürfen wir nicht verwenden, obwohl das ökologisch sinnvoll wäre."
        ],
        [
         "M1",
@@ -5075,11 +5075,11 @@
        ],
        [
         "M1",
-        "Wer entscheidet denn,welche Insekten bei uns gegessen werden dürfen?"
+        "Wer entscheidet denn, welche Insekten bei uns gegessen werden dürfen?"
        ],
        [
         "F1",
-        "In der EU gelten Insekten als sogenanntes neuartiges Lebensmittel. Jede Art muss einzeln zugelassen werden,und vorher prüft die Europäische Behörde für Lebensmittelsicherheit sehr genau,ob es Risiken gibt. Bisher sind nur wenige Arten zugelassen,darunter der Mehlwurm,die Wanderheuschrecke und die Hausgrille. Das Verfahren dauert oft mehrere Jahre."
+        "In der EU gelten Insekten als sogenanntes neuartiges Lebensmittel. Jede Art muss einzeln zugelassen werden, und vorher prüft die Europäische Behörde für Lebensmittelsicherheit sehr genau, ob es Risiken gibt. Bisher sind nur wenige Arten zugelassen, darunter der Mehlwurm, die Wanderheuschrecke und die Hausgrille. Das Verfahren dauert oft mehrere Jahre."
        ],
        [
         "M1",
@@ -148857,7 +148857,7 @@
        "exp": "No se dice."
       },
       {
-       "p": "Die Forscher mussten vor dem Eisbären flüchten.",
+       "p": "Der Eisbär hat die Forscher angegriffen.",
        "o": [
         "Stimmt",
         "Stimmt nicht",
