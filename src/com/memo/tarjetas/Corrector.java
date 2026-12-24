@@ -42,6 +42,9 @@ final class Corrector {
     /** Correcciones de la 4.36, sin baremo oficial: 25 puntos por criterio. Solo para volver a enseñarlas. */
     static final String[][] CRITERIOS_436 = {{"tarea", "Cumple la tarea"}, {"coherencia", "Orden y conectores"}, {"vocabulario", "Vocabulario"}, {"gramatica", "Gramática y ortografía"}};
 
+    /** Súbela al cambiar las instrucciones o el baremo: un texto ya corregido se vuelve a corregir al entregarlo. */
+    static final int VERSION = 2;
+
     private Corrector() { }
 
     /** Fallo que se enseña tal cual. */
@@ -84,7 +87,7 @@ final class Corrector {
     }
 
     /** Sirve para no repetir la petición: mismo texto y ya puntuado con el baremo del examen. */
-    static boolean vale(JSONObject c, String texto) { return c != null && c.has("baremo") && texto.equals(c.optString("texto")); }
+    static boolean vale(JSONObject c, String texto) { return c != null && c.optInt("v") == VERSION && texto.equals(c.optString("texto")); }
 
     // ------------------------------------------------------------------ petición
 
@@ -111,8 +114,8 @@ final class Corrector {
             + "REGLAS\n"
             + "- criterios: en cada uno, escalon y motivo (una frase en español que lo justifique con algo concreto del texto).\n"
             + "- temaFallado: true solo si el texto no trata del tema de la tarea o no está en alemán.\n"
-            + "- errores: todos los errores reales, en el orden en que aparecen, también los pequeños (mayúsculas, puntuación, fórmulas de saludo y despedida). original es el trozo más corto que baste, copiado letra por letra del texto del alumno; correccion es lo que debe ir en su lugar, sin explicaciones; motivo, una frase en español.\n"
-            + "- Si el alumno da un dato que contradice la tarea (otro día, otra persona, otro lugar), márcalo también como error y di en el motivo qué pedía la tarea.\n"
+            + "- errores: todos los errores reales, en el orden en que aparecen, también los pequeños (mayúsculas, puntuación, fórmulas de saludo y despedida). original es el trozo más corto que baste, copiado letra por letra del texto del alumno; correccion es lo que debe ir en su lugar, sin explicaciones; motivo, una o dos frases en español. Si un mismo trozo tiene varios fallos, explícalos todos.\n"
+            + "- Si el alumno da un dato que contradice la tarea (otro día, otra persona, otro lugar), márcalo también como error y di en el motivo qué pedía la tarea. Si ese mismo trozo tiene además fallos de lengua, el motivo explica las dos cosas: primero el dato y después cómo se escribiría bien lo que quiso decir y por qué (por ejemplo: «La fiesta es hoy, no el viernes. Además, sería diesen Freitag: con una sola t y en acusativo»).\n"
             + "- Después de la despedida (Viele Grüße, Liebe Grüße, Mit freundlichen Grüßen…) no va coma en alemán: si el alumno la pone, márcalo. Para quitar solo la coma, original es la despedida con la coma y correccion la despedida sin ella.\n"
             + "- No marques como error lo que es correcto pero mejorable: eso va en consejos. ae, oe, ue y ss en lugar de ä, ö, ü y ß se aceptan. No inventes errores: si no hay, deja la lista vacía.\n"
             + "- puntos: uno por cada punto que pide la tarea, diciendo si está cumplido y un comentario breve en español. Si un punto pide varias cosas (por ejemplo, cuándo y dónde) y falta una, no está cumplido.\n"
@@ -178,7 +181,7 @@ final class Corrector {
             try {
                 String r = http(BASE + mo[0] + ":generateContent", clave, peticion(sistema, usuario, b));
                 JSONObject res = resultado(r);
-                return new JSONObject().put("modelo", mo[1]).put("baremo", b.nombre).put("criterios", puntua(b, res, palabras)).put("r", res);
+                return new JSONObject().put("v", VERSION).put("modelo", mo[1]).put("baremo", b.nombre).put("criterios", puntua(b, res, palabras)).put("r", res);
             } catch (Fallo e) {
                 // Si se acaba el límite, ese aviso es más útil que el del último modelo.
                 if (ultimo == null) ultimo = e;

@@ -43,6 +43,8 @@ public class ExamenActivity extends Activity {
     org.json.JSONObject[] corregido;   // Schreiben: corrección de Gemini de cada Teil (Corrector)
     boolean corrigiendo;
     String falloCorr;           // por qué no se ha podido corregir
+    long corrDesde;             // cuándo empezó la corrección, para contar los segundos
+    TextView tCorr;             // texto de carga de la barra de abajo
     int turno;                  // cambia al abrir un módulo: una corrección que llegue tarde no toca el siguiente
     boolean entregado, guardado;
     long fin;
@@ -573,6 +575,7 @@ public class ExamenActivity extends Activity {
             return;
         }
         if (corregido[ti] != null) Corrector.pinta(this, sec, corregido[ti]);
+        else if (corrigiendo && !escrito[ti].trim().isEmpty()) sec.addView(cargando());
         TextView tm = UI.titulo(this, "Respuesta modelo");
         sec.addView(tm);
         UI.margen(tm, this, 0, 20, 0, 8);
@@ -617,10 +620,18 @@ public class ExamenActivity extends Activity {
             return;
         }
         if (corrigiendo) {
-            TextView p = UI.texto(this, "Gemini está corrigiendo tu texto. Suele tardar menos de un minuto.", 14, UI.GRIS);
-            p.setGravity(Gravity.CENTER);
-            p.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 12));
-            ancho(p);
+            LinearLayout f = UI.fila(this);
+            f.setGravity(Gravity.CENTER);
+            f.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 12));
+            android.widget.ProgressBar pb = new android.widget.ProgressBar(this);
+            pb.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(UI.VERDE));
+            f.addView(pb, new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22)));
+            tCorr = UI.texto(this, "", 15, UI.TINTA);
+            f.addView(tCorr);
+            UI.margen(tCorr, this, 12, 0, 0, 0);
+            abajo.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            abajo.removeCallbacks(segundos);
+            segundos.run();
             return;
         }
         if (m.escribir() && !guardado) {
@@ -709,13 +720,63 @@ public class ExamenActivity extends Activity {
         tReloj.setText(usado / 60 + " min");
         tReloj.setTextColor(UI.GRIS);
         if (!m.escribir()) apunta(Math.round(100f * correctas() / Math.max(1, m.numItems())));
-        if (hayTexto() && !Corrector.clave(this).isEmpty()) corrige(); else pinta();
+        if (hayTexto() && !Corrector.clave(this).isEmpty()) { corrige(); return; }
+        pinta();
         scroll.post(new Runnable() { @Override public void run() { scroll.smoothScrollTo(0, 0); } });
     }
 
     // ------------------------------------------------------------------ corrección con Gemini
 
     boolean falloClave;
+
+    /** Cuenta los segundos mientras Gemini corrige. */
+    final Runnable segundos = new Runnable() { @Override public void run() {
+        if (!corrigiendo || !UI.viva(ExamenActivity.this)) return;
+        long s = (android.os.SystemClock.elapsedRealtime() - corrDesde) / 1000;
+        int van = 0, total = 0;
+        for (int ti = 0; ti < escrito.length; ti++)
+            if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty()) { total++; if (corregido[ti] != null) van++; }
+        tCorr.setText((s >= 45 ? "Está tardando más de lo normal…" : total > 1 ? "Corrigiendo texto " + Math.min(total, van + 1) + " de " + total + "…" : "Corrigiendo tu texto…") + "  " + s + " s");
+        abajo.postDelayed(this, 1000);
+    } };
+
+    /** Hueco de la corrección mientras llega: renglones grises que laten. */
+    View cargando() {
+        LinearLayout c = UI.columna(this);
+        TextView t = UI.titulo(this, "Corrección");
+        c.addView(t);
+        UI.margen(t, this, 0, 22, 0, 12);
+        float[] largo = {0.4f, 1f, 0.92f, 0.65f};
+        for (int i = 0; i < largo.length; i++) {
+            LinearLayout f = UI.fila(this);
+            View v = new View(this);
+            v.setBackground(UI.redondo(UI.LINEA, 4, this));
+            f.addView(v, new LinearLayout.LayoutParams(0, UI.dp(this, i == 0 ? 18 : 12), largo[i]));
+            if (largo[i] < 1) f.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1 - largo[i]));
+            c.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(f, this, 0, i == 0 ? 0 : 12, 0, 0);
+            android.view.animation.AlphaAnimation an = new android.view.animation.AlphaAnimation(1f, 0.35f);
+            an.setDuration(800);
+            an.setStartOffset(i * 120);
+            an.setRepeatMode(android.view.animation.Animation.REVERSE);
+            an.setRepeatCount(android.view.animation.Animation.INFINITE);
+            v.startAnimation(an);
+        }
+        c.setTag("cargando");
+        return c;
+    }
+
+    /** Baja hasta donde va a salir la corrección. */
+    void bajaACorreccion() {
+        scroll.post(new Runnable() { @Override public void run() {
+            View c = contenido.findViewWithTag("cargando");
+            if (c == null) { scroll.smoothScrollTo(0, 0); return; }   // ya estaba corregido
+            android.graphics.Rect q = new android.graphics.Rect(0, 0, c.getWidth(), c.getHeight());
+            contenido.offsetDescendantRectToMyCoords(c, q);
+            // Un tercio de pantalla por encima, para seguir viendo el final del texto propio.
+            scroll.smoothScrollTo(0, Math.max(0, q.top - scroll.getHeight() / 3));
+        } });
+    }
 
     boolean hayTexto() {
         for (int ti = 0; ti < escrito.length; ti++) if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty()) return true;
@@ -734,6 +795,7 @@ public class ExamenActivity extends Activity {
     void corrige() {
         if (corrigiendo || guardado) return;
         corrigiendo = true;
+        corrDesde = android.os.SystemClock.elapsedRealtime();
         falloCorr = null;
         falloClave = false;
         final Examen.Modelo mo = m;
@@ -748,6 +810,7 @@ public class ExamenActivity extends Activity {
             if (Corrector.vale(g, textos[ti])) { corregido[ti] = g; hecho[ti] = true; }
         }
         pintaSinSaltar();
+        bajaACorreccion();
         final android.content.Context app = getApplicationContext();
         new Thread(new Runnable() { @Override public void run() {
             Corrector.Fallo mal = null;
