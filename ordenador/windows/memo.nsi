@@ -1,4 +1,5 @@
 ; Instalador de Memo para Windows: solo para el usuario actual, sin pedir permisos de administrador.
+Target amd64-unicode
 Unicode true
 !include MUI2.nsh
 !include FileFunc.nsh
