@@ -1,0 +1,7 @@
+Memo para Windows v0.11
+
+1. Descomprime el .zip: clic derecho, Extraer todo.
+2. En la carpeta que se crea, abre MEMO_InstalarMemo.
+3. Si Windows avisa, Más información y Ejecutar de todas formas.
+
+La carpeta "voces" tiene que estar junto al instalador.
