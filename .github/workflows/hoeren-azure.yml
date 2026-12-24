@@ -6,7 +6,7 @@ name: Grabar Hören (voces Azure)
 on:
   push:
     branches: [hoeren-azure]
-    paths: ['.github/azure_modo.txt', '.github/workflows/hoeren-azure.yml', 'hoeren_azure.py', 'res/raw/examenes.json', '.github/azure_prueba.txt']
+    paths: ['.github/azure_modo.txt', '.github/workflows/hoeren-azure.yml', 'hoeren_azure.py', 'res/raw/examenes.json', '.github/azure_lanza.txt']
   workflow_dispatch:
 
 permissions:
