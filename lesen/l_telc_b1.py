@@ -492,7 +492,7 @@ Sein Abitur hat Jonas mit einem Schnitt von 1,7 bestanden – besser, als er sel
    "Malerarbeiten vom Fachmann, kurzfristig, Festpreis.",
    "Babysitterkurs für Jugendliche ab 14, mit Zertifikat.",
    "Rentnerin bietet Englisch-Nachhilfe, 12 € pro Stunde.",
-   "Hundefriseur: Waschen, Schneiden, Krallen kürzen.",
+   "Hundefriseur: Waschen, Schneiden, Krallen kürzen. Auch für ängstliche Tiere. Ein Termin dauert etwa eine Stunde.",
    "Konzert im Dom: Bachs Weihnachtsoratorium, Karten ab 15 €.",
    "Mietwagen ab 29 € pro Tag, auch Transporter.",
    "Saunalandschaft mit Damensauna dienstags.",
