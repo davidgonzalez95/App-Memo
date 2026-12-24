@@ -33,12 +33,30 @@ VIAddVersionKey LegalCopyright "Memo"
 !macroend
 Section
   !insertmacro CERRADO
+!ifdef VOCES_APARTE
+  ; Instalador para GitHub (máximo 100 MB por archivo): las voces van en la carpeta «voces», a su lado.
+  IfFileExists "$EXEDIR\voces\de_DE-thorsten-medium.onnx" 0 faltan
+  IfFileExists "$EXEDIR\voces\en_GB-cori-medium.onnx" estan
+  faltan:
+  MessageBox MB_OK|MB_ICONEXCLAMATION "Primero hay que descomprimir la descarga: clic derecho en el .zip, «Extraer todo», y abre el instalador desde la carpeta que se crea." /SD IDOK
+  Abort
+  estan:
+!endif
   ; Se quita la versión anterior entera (los mazos y el progreso están en otra carpeta, %APPDATA%\Memo).
   RMDir /r "$INSTDIR\jre"
   RMDir /r "$INSTDIR\app"
   RMDir /r "$INSTDIR\voces"
   SetOutPath "$INSTDIR"
+!ifdef VOCES_APARTE
+  File /r /x *.onnx "${ORIGEN}/*.*"
+  ClearErrors
+  CopyFiles /SILENT "$EXEDIR\voces\*.onnx" "$INSTDIR\voces"
+  IfErrors 0 +3
+  MessageBox MB_OK|MB_ICONEXCLAMATION "No se han podido copiar las voces. Comprueba que hay sitio en el disco y vuelve a instalar." /SD IDOK
+  Abort
+!else
   File /r "${ORIGEN}/*.*"
+!endif
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   CreateShortcut "$SMPROGRAMS\Memo.lnk" "$INSTDIR\Memo.exe"
   CreateShortcut "$DESKTOP\Memo.lnk" "$INSTDIR\Memo.exe"
