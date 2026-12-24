@@ -36,6 +36,14 @@ public final class Teclado {
             if (k == KeyEvent.VK_E && s.vistaNid == 0) { s.editaNota(); return true; }
             return false;
         }
+        Lector le = Lector.abierto(a);
+        if (le != null && !ctrl) {   // la teoría en hojas: se pasan con las flechas, AvPág y RePág
+            if (k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_PAGE_DOWN) { le.hojas.pasa(1); return true; }
+            if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_PAGE_UP) { le.hojas.pasa(-1); return true; }
+            if (k == KeyEvent.VK_DOWN || k == KeyEvent.VK_UP) { le.hojas.rueda(UI.dp(a, k == KeyEvent.VK_DOWN ? 80 : -80), 0); return true; }
+            if (k == KeyEvent.VK_HOME) { le.sv.ve(0); return true; }
+            if (k == KeyEvent.VK_END) { le.sv.ve(9999999); return true; }
+        }
         if (a instanceof MainActivity) {
             MainActivity m = (MainActivity) a;
             if (m.enEntrada || m.col.vacia()) return false;
@@ -53,6 +61,11 @@ public final class Teclado {
         }
         if (a instanceof TemarioActivity || a instanceof GramaticaActivity) {
             boolean tem = a instanceof TemarioActivity;
+            if (ctrl && k == KeyEvent.VK_Z || k == KeyEvent.VK_BACK_SPACE) {   // volver a la tarjeta anterior
+                if (tem && "tarjetas".equals(((TemarioActivity) a).modo)) { ((TemarioActivity) a).deshacer(); return true; }
+                if (!tem && ((GramaticaActivity) a).repaso) { ((GramaticaActivity) a).deshacer(); return true; }
+                return false;
+            }
             List<View> pie = botones(tem ? ((TemarioActivity) a).pie : ((GramaticaActivity) a).pie);
             int n = k >= KeyEvent.VK_1 && k <= KeyEvent.VK_9 ? k - KeyEvent.VK_0 : k >= KeyEvent.VK_NUMPAD1 && k <= KeyEvent.VK_NUMPAD9 ? k - KeyEvent.VK_NUMPAD0 : 0;
             if (tem && "examen".equals(((TemarioActivity) a).modo) && !((TemarioActivity) a).entregado) {   // simulacro: 1-4 marca la opción, flechas o Intro pasan de pregunta

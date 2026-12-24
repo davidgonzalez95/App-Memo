@@ -78,6 +78,14 @@ public class TemarioActivity extends Activity {
         derecha.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         cab.addView(derecha);
         UI.margen(derecha, this, 10, 0, 0, 0);
+        if (modo.equals("tarjetas")) {   // volver a la tarjeta anterior, como en el vocabulario
+            tDeshacer = UI.icono(this, "deshacer");
+            tDeshacer.setContentDescription("Deshacer");
+            tDeshacer.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { deshacer(); } });
+            cab.addView(tDeshacer);
+            UI.margen(tDeshacer, this, 6, 0, 0, 0);
+            cab.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6));
+        }
         raiz.addView(cab);
         // Raya de progreso fina bajo la cabecera.
         FrameLayout fb = new FrameLayout(this);
@@ -148,6 +156,8 @@ public class TemarioActivity extends Activity {
     JSONObject srs;
     boolean vuelta;
     String nombreMazo;
+    View tDeshacer;
+    String cartaVuelve;     // la que se acaba de deshacer: sale ella, no la primera de la cola
     String cartaVista;      // la tarjeta en pantalla y desde cuándo (para el tiempo de cada repaso)
     long cartaDesde;
 
@@ -160,7 +170,23 @@ public class TemarioActivity extends Activity {
         tarjeta();
     }
 
+    /** Con la respuesta a la vista, vuelve a la pregunta; si no, quita la última respuesta y saca otra vez esa tarjeta. */
+    void deshacer() {
+        if (vuelta) vuelta = false;
+        else {
+            String cid = Temario.deshace(this, col, srs, cartas);
+            if (cid == null) { android.widget.Toast.makeText(this, "No hay nada que deshacer", android.widget.Toast.LENGTH_SHORT).show(); return; }
+            cartaVuelve = cid;
+            cartaVista = null;
+        }
+        tarjeta();
+        arriba();
+    }
+
     void tarjeta() {
+        boolean hay = vuelta || Temario.ultima(col, cartas) >= 0;
+        tDeshacer.setEnabled(hay);
+        tDeshacer.setAlpha(hay ? 1f : 0.25f);
         contenido.removeAllViews();
         int[] tp = Temario.topes(this, col.aj, srs, getIntent().getIntExtra("pad", 0), getIntent().getIntExtra("hijo", -1));
         List<Temario.Carta> q = Temario.cola(srs, cartas, tp, col.aj.entero("ordenCola", 1));
@@ -174,7 +200,9 @@ public class TemarioActivity extends Activity {
             sb.setSpan(new android.text.style.ForegroundColorSpan(cs[i]), a, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         derecha.setText(sb);
-        if (q.isEmpty()) {
+        Temario.Carta vuelve = null;
+        for (Temario.Carta x : cartas) if (x.cid.equals(cartaVuelve)) vuelve = x;
+        if (q.isEmpty() && vuelve == null) {
             progreso(1, UI.VERDE);
             TextView t = UI.texto(this, "Nada pendiente por hoy", 20, UI.TINTA);
             t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -202,7 +230,7 @@ public class TemarioActivity extends Activity {
             return;
         }
         progreso(0, UI.VERDE);
-        final Temario.Carta c = q.get(0);
+        final Temario.Carta c = vuelve != null ? vuelve : q.get(0);
         if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
         final int color = Temario.color(c.d);
         // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
@@ -290,6 +318,7 @@ public class TemarioActivity extends Activity {
                 b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                     Temario.responde(TemarioActivity.this, col, srs, c, bt, System.currentTimeMillis() - cartaDesde);
                     vuelta = false;
+                    cartaVuelve = null;
                     tarjeta();
                     arriba();
                 } });

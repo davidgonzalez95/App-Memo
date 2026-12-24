@@ -11,14 +11,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Un documento que se lee como un PDF: hojas blancas numeradas sobre fondo gris, de dos en dos si la ventana es ancha,
- * y todo seguido hacia abajo. Las piezas que se le añaden van llenando las hojas (proporción A4) una detrás de otra.
+ * Un documento que se lee como un PDF: hojas blancas numeradas sobre fondo gris. Cada hoja mide lo que el lector (`Lector`),
+ * así que se ve entera, y se pasan de una en una o de dos en dos. Con una sola, la letra es mayor.
+ * Las piezas que se le añaden van llenando las hojas una detrás de otra; la que no cabe en una alarga la suya.
  */
 final class Hojas extends LinearLayout {
-    /** Marca sin tamaño: lo que sigue empieza hoja, y a la izquierda si no le basta con una. */
+    /** Marca sin tamaño: lo que sigue empieza hoja. */
     static final class Salto extends View { Salto(Context c) { super(c); } }
 
     int[] px, py;
+    Lector lector;
+    int quiere = 2, cols = 1, ventana, fila;   // hojas a la vez que se piden y que caben; alto del lector; por dónde se va
+    final List<Integer> filas = new ArrayList<>();   // dónde empieza cada vista (una o dos hojas)
+    private View sitio;                        // lo que se estaba leyendo antes de repartir otra vez las hojas
+    private final java.util.Map<android.widget.TextView, Float> letra = new java.util.WeakHashMap<>();
+    private long pasada;
     final List<int[]> hojas = new ArrayList<>();   // x, y, ancho, alto de cada hoja; {0} si se queda el hueco vacío
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), t = new Paint(Paint.ANTI_ALIAS_FLAG);
 
@@ -38,10 +45,12 @@ final class Hojas extends LinearLayout {
 
     @Override protected void onMeasure(int we, int he) {
         Context c = getContext();
-        int W = MeasureSpec.getSize(we), n = getChildCount(), aire = UI.dp(c, 24), sep = UI.dp(c, 16);
-        int cols = W >= UI.dp(c, 1060) ? 2 : 1;
-        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : 900), (W - 2 * aire - sep * (cols - 1)) / cols);
-        int borde = Math.min(UI.dp(c, 56), hw / 13), cw = hw - 2 * borde, limite = Math.round(hw * 1.414f) - 2 * borde;
+        int W = MeasureSpec.getSize(we), n = getChildCount(), aire = UI.dp(c, 14), sep = UI.dp(c, 16);
+        cols = quiere == 2 && caben(W) ? 2 : 1;
+        agranda(this, cols == 1 && W >= UI.dp(c, 900) ? 1.25f : 1f);
+        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : 1200), (W - 2 * aire - sep * (cols - 1)) / cols);
+        int borde = Math.min(UI.dp(c, cols == 2 ? 48 : 72), hw / 13), alto = UI.dp(c, 34), cw = hw - 2 * borde;
+        int hoja = Math.max(UI.dp(c, 420), (ventana > 0 ? ventana : MeasureSpec.getSize(he)) - 2 * aire), limite = hoja - 2 * alto;
         px = new int[n];
         py = new int[n];
         for (int i = 0; i < n; i++) {
@@ -62,10 +71,7 @@ final class Hojas extends LinearLayout {
             if (v.getVisibility() == GONE) continue;
             int h = lleno.size() - 1, y = lleno.get(h);
             if (v instanceof Salto) {
-                int todo = 0;
-                for (int k = i + 1; k < n && !(getChildAt(k) instanceof Salto); k++) if (getChildAt(k).getVisibility() != GONE) todo += alto(getChildAt(k));
-                if (y > 0) { lleno.add(0); h++; }
-                if (todo > limite && cols == 2 && h % 2 == 1) { lleno.set(h, -1); lleno.add(0); }
+                if (y > 0) lleno.add(0);
                 continue;
             }
             int junto = alto(v);
@@ -79,14 +85,16 @@ final class Hojas extends LinearLayout {
             lleno.set(h, y + arriba + v.getMeasuredHeight() + lp(v).bottomMargin);
         }
         if (lleno.size() > 1 && lleno.get(lleno.size() - 1) == 0) lleno.remove(lleno.size() - 1);
-        // Colocación: cada fila de hojas, tan alta como la que más lleva y nunca más baja que media A4.
+        // Colocación: cada vista (una o dos hojas) ocupa justo el lector; si algo no cabe en una hoja, esa vista es más alta.
         hojas.clear();
-        int y = aire, x0 = (W - hw * (lleno.size() == 1 ? 1 : cols) - (lleno.size() == 1 ? 0 : sep * (cols - 1))) / 2;
+        filas.clear();
+        int y = 0, x0 = (W - hw * cols - sep * (cols - 1)) / 2;
         for (int h = 0; h < lleno.size(); h += cols) {
-            int a = Math.round(hw * .75f);
-            for (int k = h; k < Math.min(lleno.size(), h + cols); k++) a = Math.max(a, lleno.get(k) + 2 * borde);
-            for (int k = h; k < Math.min(lleno.size(), h + cols); k++) hojas.add(lleno.get(k) < 0 ? new int[]{0} : new int[]{x0 + (k - h) * (hw + sep), y, hw, a});
-            y += a + sep;
+            int a = hoja;
+            for (int k = h; k < Math.min(lleno.size(), h + cols); k++) a = Math.max(a, lleno.get(k) + 2 * alto);
+            for (int k = h; k < Math.min(lleno.size(), h + cols); k++) hojas.add(lleno.get(k) < 0 ? new int[]{0} : new int[]{x0 + (k - h) * (hw + sep), y + aire, hw, a});
+            filas.add(y);
+            y += a + 2 * aire;
         }
         for (int i = 0; i < n; i++) {
             View v = getChildAt(i);
@@ -94,10 +102,9 @@ final class Hojas extends LinearLayout {
             if (en[i] < 0) { px[i] = -99999; continue; }
             int[] q = hojas.get(en[i]);
             px[i] = q[0] + borde + lp(v).leftMargin;
-            py[i] += q[1] + borde;
+            py[i] += q[1] + alto;
         }
-        int alto = y - sep + aire;
-        setMeasuredDimension(W, MeasureSpec.getMode(he) == MeasureSpec.EXACTLY ? Math.max(alto, MeasureSpec.getSize(he)) : alto);
+        setMeasuredDimension(W, MeasureSpec.getMode(he) == MeasureSpec.EXACTLY ? Math.max(y, MeasureSpec.getSize(he)) : y);
     }
 
     @Override protected void onLayout(boolean ch, int a, int b, int c, int d) {
@@ -105,9 +112,101 @@ final class Hojas extends LinearLayout {
             View v = getChildAt(i);
             if (v.getVisibility() != GONE) v.layout(px[i], py[i], px[i] + v.getMeasuredWidth(), py[i] + v.getMeasuredHeight());
         }
+        if (sitio != null) {
+            final View s = sitio;
+            sitio = null;
+            post(() -> ((View) getParent()).scrollTo(0, inicio(s)));
+        }
+        if (lector != null) post(this::cuenta);
+    }
+
+    /** ¿Hay ancho para dos hojas? */
+    boolean caben(int W) { return W >= UI.dp(getContext(), 800); }
+
+    /** Letra mayor con una sola hoja, para que las líneas no salgan largas y pequeñas. */
+    private void agranda(ViewGroup g, float f) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View v = g.getChildAt(i);
+            if (v instanceof Temario.Rejilla) {   // las tablas ajustan ellas mismas su letra
+                Temario.Rejilla r = (Temario.Rejilla) v;
+                if (r.escala != f) { r.escala = f; r.anchoHecho = -1; r.requestLayout(); }
+            } else if (v instanceof ViewGroup) agranda((ViewGroup) v, f);
+            else if (v instanceof android.widget.TextView) {
+                android.widget.TextView t = (android.widget.TextView) v;
+                Float de = letra.get(t);
+                if (de == null) letra.put(t, de = t.getTextSize());
+                if (Math.abs(t.getTextSize() - de * f) > .1f) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, de * f);
+            }
+        }
+    }
+
+    /** Pasa a 1 o 2 hojas sin perder el sitio. */
+    void cambia(int n) {
+        guardaSitio();
+        quiere = n;
+        requestLayout();
+    }
+
+    /** Recuerda la primera pieza que se está viendo. */
+    void guardaSitio() {
+        if (px == null || filas.isEmpty() || sitio != null) return;
+        int y = ((View) getParent()).getScrollY();
+        for (int i = 0; i < getChildCount(); i++) {
+            View v = getChildAt(i);
+            if (v.getVisibility() != GONE && !(v instanceof Salto) && v.getLeft() >= 0 && v.getTop() >= y) { sitio = v; return; }
+        }
+    }
+
+    /** Dónde empieza la vista en la que está esa pieza. */
+    int inicio(View v) {
+        int r = 0;
+        for (int f : filas) if (f <= v.getTop()) r = f;
+        return r;
+    }
+
+    int alto(int f) { return (f + 1 < filas.size() ? filas.get(f + 1) : getHeight()) - filas.get(f); }
+
+    /** Por qué vista se va. */
+    void cuenta() {
+        int y = ((View) getParent()).getScrollY(), h = ((View) getParent()).getHeight();
+        fila = 0;
+        for (int i = 0; i < filas.size(); i++) if (filas.get(i) <= y + h / 2) fila = i;
+        if (lector != null) lector.actualiza();
+    }
+
+    void pasa(int d) {
+        cuenta();
+        int f = Math.max(0, Math.min(filas.size() - 1, fila + d));
+        ((android.widget.ScrollView) getParent()).ve(filas.get(f));
+    }
+
+    String rotulo() {
+        int num = 0, a = 0, b = 0;
+        for (int i = 0; i < hojas.size(); i++) {
+            if (hojas.get(i).length < 4) continue;
+            num++;
+            if (i / cols == fila) { if (a == 0) a = num; b = num; }
+        }
+        return a == b ? a + " de " + num : a + "-" + b + " de " + num;
+    }
+
+    /** Con la rueda se pasa de hoja; si la hoja es más alta que la ventana, antes se recorre. */
+    @Override public boolean rueda(float dy, float dx) {
+        if (dy == 0 || filas.isEmpty()) return false;
+        cuenta();
+        View p = (View) getParent();
+        int y = p.getScrollY(), ini = filas.get(fila), fin = ini + alto(fila) - p.getHeight();
+        if (fin > ini + 2 && (dy > 0 ? y < fin : y > ini)) { p.scrollTo(0, Math.max(ini, Math.min(fin, Math.round(y + dy)))); return true; }
+        long t = System.currentTimeMillis();
+        if (t - pasada < 220) return true;   // un gesto, una hoja (también con panel táctil)
+        pasada = t;
+        pasa(dy > 0 ? 1 : -1);
+        return true;
     }
 
     @Override protected void onDraw(Canvas cv) {
+        final int antes = fila;
+        post(() -> { if (!filas.isEmpty() && getParent() != null) { int y = ((View) getParent()).getScrollY(), h = ((View) getParent()).getHeight(), f = 0; for (int i = 0; i < filas.size(); i++) if (filas.get(i) <= y + h / 2) f = i; if (f != antes) cuenta(); } });
         t.setColor(UI.GRIS);
         t.setTextSize(UI.dp(getContext(), 11));
         t.setTextAlign(Paint.Align.CENTER);
@@ -118,7 +217,7 @@ final class Hojas extends LinearLayout {
             cv.drawRect(h[0] - raya, h[1] - raya, h[0] + h[2] + raya, h[1] + h[3] + raya, p);
             p.setColor(UI.BLANCO);
             cv.drawRect(h[0], h[1], h[0] + h[2], h[1] + h[3], p);
-            cv.drawText(String.valueOf(++num), h[0] + h[2] / 2f, h[1] + h[3] - UI.dp(getContext(), 16), t);
+            cv.drawText(String.valueOf(++num), h[0] + h[2] / 2f, h[1] + h[3] - UI.dp(getContext(), 13), t);
         }
     }
 }

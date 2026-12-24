@@ -419,6 +419,7 @@ public class Temario {
         final Tam tam;
         final List<TextView[]> filas = new ArrayList<>();
         int anchoHecho = -1;
+        float escala = 1f;   // letra mayor con una sola hoja (ordenador)
 
         Rejilla(Context c, int nc, Tam tam) {
             super(c);
@@ -463,7 +464,7 @@ public class Temario {
             int w = MeasureSpec.getSize(wSpec) - getPaddingLeft() - getPaddingRight();
             if (w > 0 && w != anchoHecho && nc > 0) {
                 anchoHecho = w;
-                float k = 1f, minK = 9f / 14.5f;
+                float k = escala, minK = 9f / 14.5f;
                 float[][] m = mide(k);
                 while (k > minK && suma(m[0]) > w) { k = Math.max(minK, k - 0.04f); m = mide(k); }
                 float[] min = m[0], nat = m[1], an = new float[nc];
@@ -1049,7 +1050,8 @@ public class Temario {
         try {
             JSONArray v = s.optJSONArray(k.cid);
             Col.Paso p = paso(col, s, k, boton);
-            anota(c, k.cid, boton, v, p, ms);
+            limpiaPila(col);
+            PILA.add(new String[]{k.cid, v == null ? null : v.toString(), anota(c, k.cid, boton, v, p, ms)});
             long ini = v == null ? System.currentTimeMillis() : v.optLong(2);
             long vence = p.queue == 1 ? p.due * 1000L : col.inicioDia() + (p.due - col.hoyCol()) * 86400000L;
             JSONArray n = new JSONArray();
@@ -1064,12 +1066,53 @@ public class Temario {
         } catch (Exception e) { /* nada */ }
     }
 
+    /** Respuestas de hoy que se pueden deshacer, como en el vocabulario: {cid, cómo estaba la tarjeta (null = nueva), línea del historial}. */
+    static final List<String[]> PILA = new ArrayList<>();
+    static long diaPila;
+
+    static void limpiaPila(Col col) { if (diaPila != col.inicioDia()) { PILA.clear(); diaPila = col.inicioDia(); } }
+
+    /** Dónde está en la pila la última respuesta a una tarjeta de este mazo; -1 si no hay. */
+    static int ultima(Col col, List<Carta> l) {
+        limpiaPila(col);
+        java.util.Set<String> ids = new HashSet<>();
+        for (Carta k : l) ids.add(k.cid);
+        for (int i = PILA.size() - 1; i >= 0; i--) if (ids.contains(PILA.get(i)[0])) return i;
+        return -1;
+    }
+
+    /** Quita la última respuesta: la tarjeta vuelve a estar como antes y el repaso deja de contar. Devuelve su cid. */
+    static String deshace(Context c, Col col, JSONObject s, List<Carta> l) {
+        int i = ultima(col, l);
+        if (i < 0) return null;
+        String[] x = PILA.remove(i);
+        try {
+            if (x[1] == null) s.remove(x[0]); else s.put(x[0], new JSONArray(x[1]));
+            col.aj.pon("temarioSRS", s.toString());
+            if (x[2] != null) {
+                java.io.File f = new java.io.File(c.getFilesDir(), "temario_log.txt");
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                    byte[] b = new byte[16384];
+                    for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+                }
+                String t = o.toString("UTF-8");
+                int p = t.lastIndexOf(x[2]);
+                if (p >= 0) try (java.io.FileOutputStream w = new java.io.FileOutputStream(f)) {
+                    w.write((t.substring(0, p) + t.substring(p + x[2].length())).getBytes("UTF-8"));
+                }
+            }
+        } catch (Exception e) { /* la tarjeta ya ha vuelto; como mucho queda el repaso en las gráficas */ }
+        return x[0];
+    }
+
 
     // ---------------- Historial de repasos de las tarjetas de teoría (desde la 4.24) ----------------
     // files/temario_log.txt, una línea por respuesta: ms|cid|botón 1-4|tipo (0 aprendiendo, 1 repaso, 2 reaprendiendo)|intervalo antes|intervalo nuevo|ms pensando.
     // Los intervalos van como en el revlog de Anki: días si es positivo, segundos en negativo.
 
-    static void anota(Context c, String cid, int boton, JSONArray antes, Col.Paso p, long ms) {
+    /** Devuelve la línea escrita (para poder deshacerla) o null. */
+    static String anota(Context c, String cid, int boton, JSONArray antes, Col.Paso p, long ms) {
         int t = tipo(antes);
         double ivl = t == 2 ? antes.optDouble(0) : 0;
         int tipo = t == 2 ? 1 : t == 3 ? 2 : 0;
@@ -1077,7 +1120,8 @@ public class Temario {
         String l = System.currentTimeMillis() + "|" + cid + "|" + (boton + 1) + "|" + tipo + "|" + Math.round(ivl) + "|" + ni + "|" + Math.max(0, Math.min(ms, 60000)) + "\n";
         try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "temario_log.txt"), true)) {
             o.write(l.getBytes("UTF-8"));
-        } catch (Exception e) { /* sin historial, la tarjeta sigue igual */ }
+            return l;
+        } catch (Exception e) { return null; /* sin historial, la tarjeta sigue igual */ }
     }
 
     /** Mazo de teoría para las estadísticas (did en la base de memoria): Deutsch 1 (A1 2, A2 3), Databricks 11 (Data Engineer 12). */

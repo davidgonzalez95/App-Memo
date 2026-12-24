@@ -32,6 +32,8 @@ final class Plataforma {
     static LinearLayout hojas(Context c) { return UI.columna(c); }
     static LinearLayout partes(Context c) { return UI.fila(c); }
     static void salto(LinearLayout l) { }
+    static View lector(Context c, LinearLayout hojas) { return null; }
+    static int hojaDe(LinearLayout hojas, View v) { return v.getTop(); }
 
     private static int abiertas = -1;
     /** Pantallas de estudio o de examen que siguen vivas aunque Memo no esté delante: no se les cambia la colección por debajo. */

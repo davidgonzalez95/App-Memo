@@ -392,13 +392,13 @@ public class MainActivity extends Activity {
     /** Pestañas arriba (ordenador): icono y nombre en la misma línea, con una raya debajo de la abierta. */
     void pintaArriba() {
         navegacion.setPadding(UI.dp(this, 20), 0, UI.dp(this, 20), 0);
+        // Las cuatro se reparten todo el ancho de la ventana.
         for (int i = 0; i < PESTANAS.length; i++) {
             final int cual = i;
             navegacion.addView(pestanaArriba(ICONOS[i], PESTANAS[i], i == pantalla, new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } }),
-                    new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
         if (!Nube.disponible() || !Nube.conectada(this)) return;
-        navegacion.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         navegacion.addView(pestanaArriba("sincroniza", nube.ocupada() ? "Sincronizando…" : "Sincronizar", false, new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } }),
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
@@ -416,7 +416,9 @@ public class MainActivity extends Activity {
         t.setSingleLine(true);
         f.addView(t);
         UI.margen(t, this, 9, 0, 0, 0);
-        b.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 0, 1f));
+        LinearLayout.LayoutParams lpF = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 0, 1f);
+        lpF.gravity = Gravity.CENTER_HORIZONTAL;
+        b.addView(f, lpF);
         View raya = new View(this);
         raya.setBackgroundColor(activa ? UI.ACENTO : 0);
         b.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
@@ -635,7 +637,7 @@ public class MainActivity extends Activity {
         pieSeg.setPadding(UI.dp(this, 20), UI.dp(this, 10), UI.dp(this, 20), UI.dp(this, 10));
         pieSeg.addView(seg, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         abajo.addView(pieSeg);
-        if (sel == 0 && ancha) { mazosTeoria(c); return pg[0]; }
+        if (sel == 0 && ancha) { int m = UI.dp(this, margenTabla()); c.setPadding(m, UI.dp(this, 10), m, UI.dp(this, 28)); mazosTeoria(c); return pg[0]; }
         if (sel == 0) {
             // Mazos: la misma página que la pestaña Mazos (cabecera de 44 dp que se desliza con la lista, sin raya
             // debajo, y el mismo hueco antes de la primera fila), así los mazos de las dos pestañas empiezan a la misma altura.
@@ -1711,6 +1713,7 @@ public class MainActivity extends Activity {
         LinearLayout[] pg = ancha ? paginaFija(sv, UI.APP, cabeceraInicio()) : null;
         LinearLayout c = ancha ? pg[2] : pagina(sv, UI.APP, cabeceraInicio());
         final Col.Deck principal = principal();
+        if (ancha) { int m = UI.dp(this, margenTabla()); c.setPadding(m, UI.dp(this, 10), m, UI.dp(this, 28)); pg[1].setPadding(m, UI.dp(this, 14), m, UI.dp(this, 12)); }
         composicion = null;
         // Cabecera de columnas (también sirve para soltar un mazo y sacarlo arriba).
         LinearLayout cabM = UI.fila(this);
@@ -2016,11 +2019,14 @@ public class MainActivity extends Activity {
     // ---------------- Pantallas anchas (ordenador) ----------------
 
     int anchoDp() { android.util.DisplayMetrics dm = getResources().getDisplayMetrics(); return (int) (dm.widthPixels / dm.density); }
-    int anchoCuenta() { return !Plataforma.ancho(this) ? COLW : anchoDp() < 1080 ? 100 : 130; }
+    int anchoCuenta() { return !Plataforma.ancho(this) ? COLW : 96; }
+
+    /** La tabla de mazos no se estira con la ventana: mide lo que necesita y va centrada. Devuelve el margen de cada lado (dp). */
+    int margenTabla() { return Math.max(32, (anchoDp() - 880) / 2); }
 
     /** La barra de avance de un mazo, en su propia columna. */
     LinearLayout.LayoutParams lpBarraAncha() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, Math.max(180, Math.min(420, anchoDp() * 3 / 10))), UI.dp(this, 5));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, Math.max(160, Math.min(230, anchoDp() / 4))), UI.dp(this, 5));
         lp.leftMargin = UI.dp(this, 16);
         return lp;
     }
@@ -2051,18 +2057,21 @@ public class MainActivity extends Activity {
         c.setPadding(UI.dp(this, 24), 0, UI.dp(this, 14), UI.dp(this, 28));
         temarioPorDias(sv, c, id);
         pg[0].removeView(sv);
-        final ScrollView sd = new ScrollView(this);
-        sd.setFillViewport(true);
         panelDia = Plataforma.hojas(this);
-        sd.addView(panelDia, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        View lector = Plataforma.lector(this, panelDia);
+        final ScrollView sd = (ScrollView) panelDia.getParent();
         // Al pasar hojas, el índice marca el día que se está leyendo.
         sd.setOnScrollChangeListener(new View.OnScrollChangeListener() { @Override public void onScrollChange(View v, int x, int y, int ox, int oy) {
             String k = null;
-            for (java.util.Map.Entry<String, View> e : inicios.entrySet()) if (k == null || e.getValue().getTop() < y + sd.getHeight() / 3) k = e.getKey();
+            for (java.util.Map.Entry<String, View> e : inicios.entrySet()) {   // el primer día que empieza en las hojas a la vista; si no, el que sigue de antes
+                int t = e.getValue().getTop();
+                if (k == null || t < y + sd.getHeight() / 2) k = e.getKey();
+                if (t >= y) break;
+            }
             if (k != null) marcaDia(k);
         } });
         float indice = UI.dp(this, 290), total = getResources().getDisplayMetrics().widthPixels;
-        pg[0].addView(Plataforma.paneles(this, sv, sd, indice, total - indice), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        pg[0].addView(Plataforma.paneles(this, sv, lector, indice, total - indice), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         java.util.Set<String> leidos = Temario.leidos(col.aj);
         Temario.Dia ver = null, hoy = null, ultimo = null;
         for (Temario.Dia d : Temario.dias(this, id)) {
@@ -2109,7 +2118,7 @@ public class MainActivity extends Activity {
         }
         marcaDia(d.clave);
         final View ini = inicios.get(d.clave);
-        sd.post(new Runnable() { @Override public void run() { sd.scrollTo(0, Math.max(0, ini.getTop() - UI.dp(MainActivity.this, 72))); marcaDia(d.clave); } });
+        sd.post(new Runnable() { @Override public void run() { sd.scrollTo(0, Plataforma.hojaDe(panelDia, ini)); marcaDia(d.clave); } });
     }
 
     /** Examen: cada módulo en su columna, con sus modelos y los ejercicios de cada Teil a un clic. */

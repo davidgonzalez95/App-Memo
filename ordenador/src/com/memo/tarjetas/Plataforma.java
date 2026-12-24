@@ -111,6 +111,10 @@ final class Plataforma {
 
     /** Un documento en hojas, como un PDF (la teoría de Gramática y el Temario). */
     static LinearLayout hojas(Context c) { return ancho(c) ? new Hojas(c) : UI.columna(c); }
+    /** El documento en su lector: hojas enteras, de una en una o de dos en dos. */
+    static View lector(Context c, LinearLayout hojas) { return hojas instanceof Hojas ? new Lector(c, (Hojas) hojas) : null; }
+    /** Hasta dónde hay que desplazarse para ver la hoja donde está esa pieza. */
+    static int hojaDe(LinearLayout hojas, View v) { return hojas instanceof Hojas ? ((Hojas) hojas).inicio(v) : v.getTop(); }
     /** En un documento: aquí empieza otra parte, en hoja nueva. */
     static void salto(LinearLayout l) { if (l instanceof Hojas) l.addView(new Hojas.Salto(l.getContext()), new LinearLayout.LayoutParams(0, 0)); }
 

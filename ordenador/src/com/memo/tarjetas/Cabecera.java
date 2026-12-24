@@ -36,14 +36,27 @@ final class Cabecera extends LinearLayout {
             f.measure(MeasureSpec.makeMeasureSpec(dentro, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(linea, MeasureSpec.EXACTLY));
         }
         int x0 = titulo == 0 ? 0 : titulo + UI.dp(c, 32), x = x0, y = 0, tope = dentro - iconos - UI.dp(c, 16);
+        int[] ws = new int[n], fs = new int[n];
+        int f = 0;
         for (int i = 1; i < n; i++) {
             View v = getChildAt(i);
             int quiere = UI.dp(c, v instanceof EditText ? 260 : v instanceof LinearLayout && ((LinearLayout) v).getChildCount() == 3 ? 330 : n <= 3 ? 400 : 320);
-            if (x > x0 && x + quiere > tope && x + UI.dp(c, 230) > tope) { x = x0; y += linea + sep; }
-            int w = Math.max(UI.dp(c, 160), Math.min(quiere, tope - x));
+            if (x > x0 && x + quiere > tope && x + UI.dp(c, 230) > tope) { x = x0; y += linea + sep; f++; }
+            ws[i] = Math.max(UI.dp(c, 160), Math.min(quiere, tope - x));
+            fs[i] = f;
+            x += ws[i] + sep;
+        }
+        // Cada línea de filtros se estira hasta ocupar todo el ancho, en proporción.
+        for (int i = 1, de = 1; i < n; i++) {
+            if (fs[i] != fs[de]) de = i;
+            int suma = 0, k = de;
+            for (; k < n && fs[k] == fs[de]; k++) suma += ws[k];
+            if (i == de) x = x0;
+            View v = getChildAt(i);
+            int w = Math.round(ws[i] * Math.max(1f, (tope - x0 - sep * (k - de - 1)) / (float) suma));
             v.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
             px[i] = x;
-            py[i] = y + (linea - v.getMeasuredHeight()) / 2;
+            py[i] = fs[i] * (linea + sep) + (linea - v.getMeasuredHeight()) / 2;
             x += w + sep;
         }
         setMeasuredDimension(W, y + linea + getPaddingTop() + getPaddingBottom());

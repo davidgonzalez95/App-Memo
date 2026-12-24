@@ -64,7 +64,7 @@ public final class Ventana extends JComponent {
     // --- ratón
     static View agarrada, encima, sombraDe; static float mx = -1, my = -1; static Object arrastrado; static View sobre;
     static float[] en(View r, float x, float y) { return new float[]{x - r.getLeft() - r.getTranslationX(), y - r.getTop() - r.getTranslationY()}; }
-    static View raizActiva() { Capa c = capa(); return c != null ? c.v : arriba() == null ? null : arriba().getWindow().decor; }
+    public static View raizActiva() { Capa c = capa(); return c != null ? c.v : arriba() == null ? null : arriba().getWindow().decor; }
     static View vista(float x, float y, java.util.function.Predicate<View> f) { View r = raizActiva(); if (r == null) return null; float[] p = en(r, x, y); if (p[0] < 0 || p[1] < 0 || p[0] >= r.getWidth() || p[1] >= r.getHeight()) return null; View v = r instanceof ViewGroup ? ((ViewGroup) r).busca(p[0], p[1], f) : null; return v != null ? v : f.test(r) ? r : null; }
     static void toque(int a, float x, float y) { if (agarrada == null) return; MotionEvent e = new MotionEvent(a, x, y); float[] p = en(agarrada, x, y); agarrada.dispatchTouchEvent(e.en(x - p[0], y - p[1])); if (a == 1 || a == 3) agarrada = null; repinta(); }
     public static void baja(float x, float y) { mx = x; my = y; Capa c = capa(); View r = raizActiva(); if (r == null) return; float[] p = en(r, x, y); if (c != null && (p[0] < 0 || p[1] < 0 || p[0] >= r.getWidth() || p[1] >= r.getHeight())) { if (c.alCerrar != null) c.alCerrar.run(); return; } View f = foco(); if (f != null && vista(x, y, v -> v == f) == null) quitaFoco(); agarrada = r; toque(0, x, y); }
