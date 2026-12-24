@@ -463,6 +463,22 @@
          [
           "F1",
           "Oh, schon so spät! Danke."
+         ],
+         [
+          "M1",
+          "Müssen Sie zum Zug?"
+         ],
+         [
+          "F1",
+          "Nein, zum Arzt. Mein Termin ist um halb vier. Wie komme ich zur Gartenstraße?"
+         ],
+         [
+          "M1",
+          "Das ist nicht weit. Gehen Sie hier geradeaus und dann links."
+         ],
+         [
+          "F1",
+          "Vielen Dank! Auf Wiedersehen."
          ]
         ],
         "titulo": "Text 1"
@@ -483,6 +499,10 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Guten Tag! Was möchten Sie, bitte?"
+         ],
+         [
           "M2",
           "Ich möchte bitte ein Kilo Äpfel."
          ],
@@ -493,6 +513,18 @@
          [
           "M2",
           "Ja, und zwei Bananen, bitte."
+         ],
+         [
+          "F2",
+          "Das macht zusammen vier Euro zwanzig. Brauchen Sie eine Tasche?"
+         ],
+         [
+          "M2",
+          "Nein danke, ich habe eine Tasche dabei. Hier sind fünf Euro."
+         ],
+         [
+          "F2",
+          "Und achtzig Cent zurück. Schönen Tag noch!"
          ]
         ],
         "titulo": "Text 2"
@@ -512,8 +544,12 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Guten Morgen. Bitte schön?"
+         ],
+         [
           "F3",
-          "Eine Fahrkarte nach Nürnberg, bitte … nein, Entschuldigung, nach München."
+          "Guten Morgen. Eine Fahrkarte nach Nürnberg, bitte … nein, Entschuldigung, nach München."
          ],
          [
           "M3",
@@ -522,6 +558,26 @@
          [
           "F3",
           "Hin und zurück, bitte."
+         ],
+         [
+          "M3",
+          "Fahren Sie heute?"
+         ],
+         [
+          "F3",
+          "Ja, jetzt gleich. Wann fährt der nächste Zug?"
+         ],
+         [
+          "M3",
+          "In zwanzig Minuten, von Gleis acht. Das macht neunundachtzig Euro."
+         ],
+         [
+          "F3",
+          "Kann ich mit Karte bezahlen?"
+         ],
+         [
+          "M3",
+          "Ja, natürlich."
          ]
         ],
         "titulo": "Text 3"
@@ -547,6 +603,22 @@
          [
           "F1",
           "Ja, Herr Klein. Sie haben Zimmer 214, im zweiten Stock. Hier ist Ihr Schlüssel."
+         ],
+         [
+          "M1",
+          "Danke. Gibt es im Zimmer Internet?"
+         ],
+         [
+          "F1",
+          "Ja, das Internet ist kostenlos. Frühstück gibt es von sieben bis zehn Uhr hier unten im Restaurant."
+         ],
+         [
+          "M1",
+          "Sehr gut. Und wo ist der Aufzug?"
+         ],
+         [
+          "F1",
+          "Gleich hier rechts."
          ]
         ],
         "titulo": "Text 4"
@@ -568,7 +640,7 @@
         "lineas": [
          [
           "F2",
-          "Fahren wir morgen an den See?"
+          "Fahren wir morgen an den See? Dort können wir schwimmen und ein Picknick machen."
          ],
          [
           "M2",
@@ -576,7 +648,15 @@
          ],
          [
           "F2",
-          "Schade! Dann gehen wir ins Kino."
+          "Schade! Dann gehen wir ins Kino. Kennst du einen guten Film?"
+         ],
+         [
+          "M2",
+          "Ja, im Kino am Markt läuft ein lustiger Film aus Frankreich. Er beginnt um fünf."
+         ],
+         [
+          "F2",
+          "Super. Dann treffen wir uns um halb fünf vor dem Kino."
          ]
         ],
         "titulo": "Text 5"
@@ -598,6 +678,14 @@
         "lineas": [
          [
           "M3",
+          "Hallo Eva, komm rein! Schön, dass du da bist."
+         ],
+         [
+          "F1",
+          "Hallo Jan! Oh, deine Wohnung ist wirklich schön."
+         ],
+         [
+          "M3",
           "Möchtest du einen Kaffee?"
          ],
          [
@@ -610,7 +698,15 @@
          ],
          [
           "F1",
-          "Nein, ohne Milch."
+          "Nein, ohne Milch. Aber mit Zucker, bitte."
+         ],
+         [
+          "M3",
+          "Gern. Ich habe auch Kuchen. Möchtest du ein Stück?"
+         ],
+         [
+          "F1",
+          "Ja, sehr gern! Ich habe heute noch nichts gegessen."
          ]
         ],
         "titulo": "Text 6"
@@ -100082,16 +100178,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Guten Morgen, Frau Schulz! Wie geht es Ihnen?"
+         ],
+         [
           "F1",
-          "Ich hätte gern ein Brot, bitte."
+          "Danke, gut. Ich hätte gern ein Brot, bitte."
          ],
          [
           "M1",
-          "Gern. Das macht zwei Euro vierzig."
+          "Gern. Möchten Sie noch etwas?"
          ],
          [
           "F1",
-          "Hier, bitte."
+          "Nein danke, das ist alles."
+         ],
+         [
+          "M1",
+          "Dann macht das zwei Euro vierzig."
+         ],
+         [
+          "F1",
+          "Hier, bitte. Fünf Euro. Haben Sie morgen auch geöffnet?"
+         ],
+         [
+          "M1",
+          "Ja, am Sonntag sind wir von acht bis elf Uhr da."
          ]
         ],
         "titulo": "Text 1"
@@ -100112,15 +100224,23 @@
         "lineas": [
          [
           "M2",
-          "Entschuldigung, wo ist hier die Post?"
+          "Entschuldigung, wo ist hier die Post? Ich möchte ein Paket nach Polen schicken."
          ],
          [
           "F2",
-          "Gehen Sie geradeaus. Die Post ist direkt neben der Bank."
+          "Die Post? Das ist ganz einfach. Gehen Sie geradeaus. Dort sehen Sie eine große Bank. Die Post ist direkt neben der Bank."
          ],
          [
           "M2",
-          "Vielen Dank!"
+          "Ist das weit?"
+         ],
+         [
+          "F2",
+          "Nein, nur fünf Minuten zu Fuß. Aber gehen Sie schnell, die Post schließt um sechs."
+         ],
+         [
+          "M2",
+          "Oh, vielen Dank!"
          ]
         ],
         "titulo": "Text 2"
@@ -100142,6 +100262,14 @@
         "lineas": [
          [
           "F3",
+          "Guten Abend. Hier ist die Karte."
+         ],
+         [
+          "M3",
+          "Vielen Dank."
+         ],
+         [
+          "F3",
           "Was möchten Sie essen?"
          ],
          [
@@ -100155,6 +100283,22 @@
          [
           "M3",
           "Dann nehme ich die Spaghetti."
+         ],
+         [
+          "F3",
+          "Gern. Und möchten Sie einen Salat dazu?"
+         ],
+         [
+          "M3",
+          "Nein danke, keinen Salat. Aber ich möchte ein großes Wasser."
+         ],
+         [
+          "F3",
+          "Mit Gas oder ohne?"
+         ],
+         [
+          "M3",
+          "Ohne Gas, bitte."
          ]
         ],
         "titulo": "Text 3"
@@ -100174,8 +100318,12 @@
         "veces": 2,
         "lineas": [
          [
+          "F1",
+          "Sprachschule Müller, guten Tag!"
+         ],
+         [
           "M1",
-          "Beginnt der Deutschkurs am Montag?"
+          "Guten Tag, hier ist Marek Nowak. Ich habe eine Frage. Beginnt der Deutschkurs am Montag?"
          ],
          [
           "F1",
@@ -100183,7 +100331,23 @@
          ],
          [
           "M1",
-          "Ah, gut. Danke."
+          "Ah, gut. Und um wie viel Uhr?"
+         ],
+         [
+          "F1",
+          "Um neun Uhr, in Raum fünf. Bitte bringen Sie einen Stift und ein Heft mit."
+         ],
+         [
+          "M1",
+          "Und das Buch?"
+         ],
+         [
+          "F1",
+          "Das bekommen Sie hier in der Schule."
+         ],
+         [
+          "M1",
+          "Sehr gut. Danke und bis dann!"
          ]
         ],
         "titulo": "Text 4"
@@ -100204,7 +100368,15 @@
         "lineas": [
          [
           "M2",
-          "Wie ist Ihr Name, bitte?"
+          "Guten Tag, kann ich Ihnen helfen?"
+         ],
+         [
+          "F2",
+          "Ja, ich möchte einen Kochkurs machen."
+         ],
+         [
+          "M2",
+          "Sehr gern. Dann brauche ich ein paar Informationen. Wie ist Ihr Name, bitte?"
          ],
          [
           "F2",
@@ -100217,6 +100389,18 @@
          [
           "F2",
           "Mit a-y. M, A, Y, E, R."
+         ],
+         [
+          "M2",
+          "Vielen Dank. Und wie ist Ihr Vorname?"
+         ],
+         [
+          "F2",
+          "Susanne."
+         ],
+         [
+          "M2",
+          "Gut, Frau Mayer. Der Kurs ist immer am Dienstagabend."
          ]
         ],
         "titulo": "Text 5"
@@ -100238,7 +100422,7 @@
         "lineas": [
          [
           "M3",
-          "Fährst du heute mit dem Auto?"
+          "Guten Morgen, Petra! Du musst schon los? Fährst du heute mit dem Auto?"
          ],
          [
           "F1",
@@ -100247,6 +100431,18 @@
          [
           "M3",
           "Bei dem Wetter? Es regnet!"
+         ],
+         [
+          "F1",
+          "Das ist kein Problem, ich habe eine gute Jacke. Und es sind nur zwei Kilometer."
+         ],
+         [
+          "M3",
+          "Nimm doch den Bus!"
+         ],
+         [
+          "F1",
+          "Nein, der Bus ist morgens immer so voll. Bis heute Abend!"
          ]
         ],
         "titulo": "Text 6"
@@ -100481,7 +100677,15 @@
         "lineas": [
          [
           "M1",
-          "Wie spät ist es?"
+          "Beeil dich, Anna! Wir kommen zu spät zum Konzert!"
+         ],
+         [
+          "F1",
+          "Ganz ruhig."
+         ],
+         [
+          "M1",
+          "Wie spät ist es denn?"
          ],
          [
           "F1",
@@ -100489,7 +100693,19 @@
          ],
          [
           "M1",
-          "Gut, dann haben wir noch Zeit."
+          "Gut, dann haben wir noch Zeit. Das Konzert beginnt erst um acht."
+         ],
+         [
+          "F1",
+          "Genau. Ich ziehe mich noch um, und dann nehmen wir die U-Bahn."
+         ],
+         [
+          "M1",
+          "Und essen wir vorher noch etwas?"
+         ],
+         [
+          "F1",
+          "Ja, ein Brot. Der Käse ist im Kühlschrank."
          ]
         ],
         "titulo": "Text 1"
@@ -100510,16 +100726,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Guten Tag, passt alles?"
+         ],
+         [
           "F2",
           "Die Hose ist zu klein."
          ],
          [
           "M2",
-          "Möchten Sie eine andere Größe?"
+          "Das tut mir leid. Möchten Sie eine andere Größe?"
          ],
          [
           "F2",
           "Nein danke. Ich nehme nur das T-Shirt."
+         ],
+         [
+          "M2",
+          "Gern. Die Farbe ist sehr schön."
+         ],
+         [
+          "F2",
+          "Ja, Blau ist meine Lieblingsfarbe. Wo kann ich bezahlen?"
+         ],
+         [
+          "M2",
+          "Die Kasse ist dort vorn, neben den Kleidern."
+         ],
+         [
+          "F2",
+          "Danke!"
          ]
         ],
         "titulo": "Text 2"
@@ -100540,7 +100776,7 @@
         "lineas": [
          [
           "F3",
-          "Gehst du heute in den Park?"
+          "Gehst du heute in den Park? Ich möchte dort ein bisschen laufen."
          ],
          [
           "M3",
@@ -100548,7 +100784,19 @@
          ],
          [
           "F3",
-          "Gute Idee!"
+          "Gute Idee! Ist es teuer?"
+         ],
+         [
+          "M3",
+          "Nein, heute ist Sonntag, da ist der Eintritt frei. Möchtest du mitkommen?"
+         ],
+         [
+          "F3",
+          "Nein, ich laufe lieber. Aber wir können danach zusammen einen Tee trinken."
+         ],
+         [
+          "M3",
+          "Ja, gern! Um vier bei mir?"
          ]
         ],
         "titulo": "Text 3"
@@ -100568,12 +100816,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Guten Tag, ich möchte Fußballschuhe für meinen Sohn kaufen."
+         ],
+         [
           "F1",
           "Wie alt ist Ihr Sohn?"
          ],
          [
           "M1",
           "Er ist sechs. Er geht schon in die Schule."
+         ],
+         [
+          "F1",
+          "Und welche Schuhgröße hat er?"
+         ],
+         [
+          "M1",
+          "Größe dreißig. Er spielt jeden Mittwoch Fußball, und seine alten Schuhe sind kaputt."
+         ],
+         [
+          "F1",
+          "Dann habe ich hier etwas. Diese kosten fünfunddreißig Euro."
+         ],
+         [
+          "M1",
+          "Die sind gut. Die nehme ich."
          ]
         ],
         "titulo": "Text 4"
@@ -100593,8 +100861,12 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Entschuldigung, ich habe gestern hier im Café meine Tasche vergessen."
+         ],
+         [
           "M2",
-          "Ist das Ihre Tasche? Die schwarze hier?"
+          "Einen Moment, bitte. Wir haben ein paar Taschen gefunden. Ist das Ihre Tasche? Die schwarze hier?"
          ],
          [
           "F2",
@@ -100602,7 +100874,19 @@
          ],
          [
           "M2",
-          "Ah, hier ist sie."
+          "Rot … Ah, hier ist sie. Was ist denn in der Tasche?"
+         ],
+         [
+          "F2",
+          "Mein Buch, meine Brille und ein Schlüssel."
+         ],
+         [
+          "M2",
+          "Ja, das stimmt. Bitte schön!"
+         ],
+         [
+          "F2",
+          "Vielen, vielen Dank! Ich bin so froh."
          ]
         ],
         "titulo": "Text 5"
@@ -100624,11 +100908,35 @@
         "lineas": [
          [
           "M3",
+          "Endlich Freitag! Die Woche war lang."
+         ],
+         [
+          "F1",
+          "Ja, ich bin auch müde."
+         ],
+         [
+          "M3",
           "Gehst du am Samstag schwimmen?"
          ],
          [
           "F1",
           "Nein, am Wochenende wandere ich mit meiner Familie in den Bergen."
+         ],
+         [
+          "M3",
+          "Schön! Wo schlaft ihr?"
+         ],
+         [
+          "F1",
+          "In einem kleinen Hotel. Meine Kinder freuen sich schon sehr."
+         ],
+         [
+          "M3",
+          "Dann nehmt warme Kleidung mit. In den Bergen ist es kalt."
+         ],
+         [
+          "F1",
+          "Ja, das machen wir. Schönes Wochenende!"
          ]
         ],
         "titulo": "Text 6"
@@ -100863,11 +101171,31 @@
         "lineas": [
          [
           "M1",
+          "Guten Tag, ich bin Paul Winter. Wir sind jetzt Kollegen."
+         ],
+         [
+          "F1",
+          "Ah, hallo! Ich heiße Maria Lopez."
+         ],
+         [
+          "M1",
           "Wohnen Sie in Köln?"
          ],
          [
           "F1",
           "Nein, ich arbeite in Köln, aber ich wohne in Bonn."
+         ],
+         [
+          "M1",
+          "Oh, fahren Sie jeden Tag mit dem Auto?"
+         ],
+         [
+          "F1",
+          "Nein, mit dem Zug. Das dauert nur dreißig Minuten. Und Sie?"
+         ],
+         [
+          "M1",
+          "Ich wohne hier um die Ecke. Ich komme zu Fuß."
          ]
         ],
         "titulo": "Text 1"
@@ -100889,11 +101217,27 @@
         "lineas": [
          [
           "F2",
-          "Möchten Sie ein Bier?"
+          "Hallo Peter! Schön, dass du zu meiner Party kommst."
+         ],
+         [
+          "M2",
+          "Danke für die Einladung! Hier, die Blumen sind für dich."
+         ],
+         [
+          "F2",
+          "Oh, danke! Möchtest du ein Bier?"
          ],
          [
           "M2",
           "Nein danke, ich fahre noch Auto. Nur ein Wasser, bitte."
+         ],
+         [
+          "F2",
+          "Gern. Und hast du Hunger? In der Küche gibt es Pizza und Salat."
+         ],
+         [
+          "M2",
+          "Super, ich habe großen Hunger!"
          ]
         ],
         "titulo": "Text 2"
@@ -100914,7 +101258,7 @@
         "lineas": [
          [
           "M3",
-          "Lisa, wann hast du Geburtstag?"
+          "Lisa, ich schreibe gerade alle Geburtstage in meinen Kalender. Wann hast du Geburtstag?"
          ],
          [
           "F3",
@@ -100922,7 +101266,19 @@
          ],
          [
           "M3",
-          "Oh, das ist ja bald!"
+          "Oh, das ist ja bald! Machst du eine Party?"
+         ],
+         [
+          "F3",
+          "Ja, am Samstag, bei mir im Garten. Kommst du auch?"
+         ],
+         [
+          "M3",
+          "Sehr gern! Was soll ich mitbringen?"
+         ],
+         [
+          "F3",
+          "Vielleicht einen Salat. Und gute Musik!"
          ]
         ],
         "titulo": "Text 3"
@@ -100947,11 +101303,27 @@
          ],
          [
           "F1",
-          "Im ersten Stock, rechts."
+          "Zimmer 21? Das ist im ersten Stock, rechts."
          ],
          [
           "M1",
-          "Danke schön."
+          "Danke schön. Ist Frau Doktor Lang heute da?"
+         ],
+         [
+          "F1",
+          "Ja, aber sie hat gerade eine Patientin. Bitte warten Sie zehn Minuten."
+         ],
+         [
+          "M1",
+          "Kein Problem. Gibt es hier Kaffee?"
+         ],
+         [
+          "F1",
+          "Ja, der Automat ist dort neben der Treppe."
+         ],
+         [
+          "M1",
+          "Vielen Dank."
          ]
         ],
         "titulo": "Text 4"
@@ -100971,16 +101343,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Guten Morgen, was möchten Sie?"
+         ],
+         [
           "F2",
-          "Ein Kaffee, bitte. Was kostet der?"
+          "Guten Morgen. Ein Kaffee, bitte. Was kostet der?"
          ],
          [
           "M2",
-          "Zwei Euro achtzig."
+          "Zwei Euro achtzig. Möchten Sie ihn hier trinken oder mitnehmen?"
          ],
          [
           "F2",
-          "Hier, bitte."
+          "Mitnehmen, bitte. Ich muss zur Arbeit."
+         ],
+         [
+          "M2",
+          "Milch und Zucker stehen dort auf dem Tisch."
+         ],
+         [
+          "F2",
+          "Danke. Hier sind drei Euro. Das ist gut so."
+         ],
+         [
+          "M2",
+          "Oh, danke schön! Einen schönen Tag!"
          ]
         ],
         "titulo": "Text 5"
@@ -101002,11 +101390,27 @@
         "lineas": [
          [
           "F3",
-          "Kommst du heute Abend mit ins Kino?"
+          "Hallo Max! Kommst du heute Abend mit ins Kino? Meine Schwester kommt auch."
          ],
          [
           "M3",
           "Heute nicht. Heute spiele ich Fußball mit meinen Kollegen."
+         ],
+         [
+          "F3",
+          "Schade! Wann seid ihr fertig?"
+         ],
+         [
+          "M3",
+          "Um neun. Danach essen wir immer noch etwas zusammen."
+         ],
+         [
+          "F3",
+          "Und morgen? Hast du morgen Zeit?"
+         ],
+         [
+          "M3",
+          "Ja, morgen kann ich. Dann gehen wir zusammen ins Kino."
          ]
         ],
         "titulo": "Text 6"
@@ -101246,6 +101650,26 @@
          [
           "F1",
           "Zum Flughafen, bitte. Mein Flug geht um zwölf."
+         ],
+         [
+          "M1",
+          "Kein Problem, jetzt ist es erst neun. Ist das Ihr Koffer?"
+         ],
+         [
+          "F1",
+          "Ja, und diese Tasche hier."
+         ],
+         [
+          "M1",
+          "Wohin fliegen Sie denn?"
+         ],
+         [
+          "F1",
+          "Nach Athen. Meine Tochter wohnt dort."
+         ],
+         [
+          "M1",
+          "Wie schön! Bitte, steigen Sie ein."
          ]
         ],
         "titulo": "Text 1"
@@ -101266,16 +101690,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Guten Tag! Sie wünschen?"
+         ],
+         [
           "M2",
           "Haben Sie Orangen?"
          ],
          [
           "F2",
-          "Nein, leider nicht mehr."
+          "Nein, leider nicht mehr. Morgen bekommen wir neue."
          ],
          [
           "M2",
-          "Dann nehme ich ein Kilo Trauben."
+          "Dann nehme ich ein Kilo Trauben. Sind die süß?"
+         ],
+         [
+          "F2",
+          "Ja, sehr süß. Möchten Sie probieren?"
+         ],
+         [
+          "M2",
+          "Hm, sehr gut! Und was kosten sie?"
+         ],
+         [
+          "F2",
+          "Drei Euro das Kilo."
+         ],
+         [
+          "M2",
+          "Gut. Und dann brauche ich noch eine Tüte, bitte."
          ]
         ],
         "titulo": "Text 2"
@@ -101296,11 +101740,31 @@
         "lineas": [
          [
           "F3",
-          "Fährt der Bus um acht Uhr zwanzig?"
+          "Entschuldigung, ich muss ins Krankenhaus. Fährt der Bus um acht Uhr zwanzig?"
          ],
          [
           "M3",
           "Heute nicht. Der nächste Bus kommt um acht Uhr dreißig."
+         ],
+         [
+          "F3",
+          "Ach so. Ist das auch die Linie vier?"
+         ],
+         [
+          "M3",
+          "Ja, die Linie vier. Zum Krankenhaus sind es sechs Stationen."
+         ],
+         [
+          "F3",
+          "Und wo kaufe ich eine Fahrkarte?"
+         ],
+         [
+          "M3",
+          "Im Bus, beim Fahrer."
+         ],
+         [
+          "F3",
+          "Danke für die Hilfe!"
          ]
         ],
         "titulo": "Text 3"
@@ -101320,12 +101784,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Hallo, wir sind neue Nachbarn. Ich heiße Karim."
+         ],
+         [
           "F1",
-          "Was sind Sie von Beruf?"
+          "Freut mich! Ich bin Elke. Was sind Sie von Beruf?"
          ],
          [
           "M1",
           "Ich bin Koch. Ich arbeite in einem Restaurant am Markt."
+         ],
+         [
+          "F1",
+          "Oh, interessant! Dann arbeiten Sie sicher viel am Abend."
+         ],
+         [
+          "M1",
+          "Ja, und auch am Wochenende. Und Sie?"
+         ],
+         [
+          "F1",
+          "Ich bin Lehrerin. Ich arbeite nur am Vormittag."
+         ],
+         [
+          "M1",
+          "Kommen Sie doch mal zum Essen!"
          ]
         ],
         "titulo": "Text 4"
@@ -101351,6 +101835,26 @@
          [
           "F2",
           "Im ersten Stock, gleich links."
+         ],
+         [
+          "M2",
+          "Entschuldigung, wo ist die Treppe?"
+         ],
+         [
+          "F2",
+          "Dort hinten, neben der Garderobe. Der Aufzug ist heute leider kaputt."
+         ],
+         [
+          "M2",
+          "Das macht nichts. Kann ich meine Jacke hier lassen?"
+         ],
+         [
+          "F2",
+          "Ja, natürlich. Ich passe auf."
+         ],
+         [
+          "M2",
+          "Sehr nett, danke!"
          ]
         ],
         "titulo": "Text 5"
@@ -101372,11 +101876,27 @@
         "lineas": [
          [
           "F3",
-          "Gestern hat es den ganzen Tag geregnet."
+          "Gestern hat es den ganzen Tag geregnet. Ich war nur zu Hause."
          ],
          [
           "M3",
           "Ja, aber heute scheint die Sonne. Gehen wir spazieren?"
+         ],
+         [
+          "F3",
+          "Ja, gern! Wohin gehen wir?"
+         ],
+         [
+          "M3",
+          "Vielleicht an den Fluss. Dort gibt es auch ein kleines Café."
+         ],
+         [
+          "F3",
+          "Super Idee. Ich nehme den Hund mit, er war auch noch nicht draußen."
+         ],
+         [
+          "M3",
+          "Gut, in zehn Minuten vor der Tür!"
          ]
         ],
         "titulo": "Text 6"
@@ -101612,11 +102132,35 @@
         "lineas": [
          [
           "M1",
+          "Hallo, was möchten Sie bitte?"
+         ],
+         [
+          "F1",
+          "Ich weiß noch nicht. Was haben Sie denn?"
+         ],
+         [
+          "M1",
           "Möchten Sie ein Stück Kuchen?"
          ],
          [
           "F1",
           "Nein danke. Ein Eis, bitte. Mit Schokolade."
+         ],
+         [
+          "M1",
+          "Gern. Ein kleines oder ein großes?"
+         ],
+         [
+          "F1",
+          "Ein großes, bitte. Es ist so heiß heute!"
+         ],
+         [
+          "M1",
+          "Ja, dreißig Grad. Möchten Sie draußen sitzen?"
+         ],
+         [
+          "F1",
+          "Ja, dort unter dem Baum."
          ]
         ],
         "titulo": "Text 1"
@@ -101636,16 +102180,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Guten Morgen, bitte schön?"
+         ],
+         [
           "F2",
           "Eine Fahrkarte in die Stadt, bitte."
          ],
          [
           "M2",
-          "Das macht drei Euro fünfzig."
+          "Einfach? Das macht drei Euro fünfzig."
+         ],
+         [
+          "F2",
+          "Ja, einfach. Meine Freundin fährt mich heute Abend mit dem Auto zurück."
          ],
          [
           "F2",
           "Bitte schön."
+         ],
+         [
+          "M2",
+          "Danke. Bitte setzen Sie sich, wir fahren jetzt."
+         ],
+         [
+          "F2",
+          "Hält der Bus auch am Theater?"
+         ],
+         [
+          "M2",
+          "Ja, das ist die fünfte Haltestelle."
          ]
         ],
         "titulo": "Text 2"
@@ -101671,6 +102235,22 @@
          [
           "M3",
           "Am Montag. Und am Donnerstag bin ich wieder zurück."
+         ],
+         [
+          "F3",
+          "Das ist aber kurz. Musst du dort arbeiten?"
+         ],
+         [
+          "M3",
+          "Ja, unsere Firma hat dort ein Büro. Aber am Abend gehe ich in die Oper."
+         ],
+         [
+          "F3",
+          "Toll! Und wo schläfst du?"
+         ],
+         [
+          "M3",
+          "Bei meinem Bruder. Er wohnt im Zentrum."
          ]
         ],
         "titulo": "Text 3"
@@ -101690,12 +102270,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F1",
+          "Was suchst du denn?"
+         ],
+         [
           "M1",
-          "Wo ist mein Buch? Auf dem Tisch ist es nicht."
+          "Mein Buch. Auf dem Tisch ist es nicht."
          ],
          [
           "F1",
           "Es steht im Regal."
+         ],
+         [
+          "M1",
+          "Wo? Ich sehe es nicht."
+         ],
+         [
+          "F1",
+          "Ganz oben, neben den Fotos. Es ist blau."
+         ],
+         [
+          "M1",
+          "Ah, jetzt habe ich es! Ich möchte im Zug lesen."
+         ],
+         [
+          "F1",
+          "Dann nimm auch deine Brille mit. Und vergiss die Fahrkarte nicht!"
          ]
         ],
         "titulo": "Text 4"
@@ -101715,12 +102315,28 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Das Essen ist lecker!"
+         ],
+         [
           "M2",
-          "Und was machen Sie beruflich?"
+          "Ja, Tom kocht wirklich gut. Und was machen Sie beruflich?"
          ],
          [
           "F2",
           "Ich bin Krankenschwester. Ich arbeite im Krankenhaus."
+         ],
+         [
+          "M2",
+          "Arbeiten Sie auch in der Nacht?"
+         ],
+         [
+          "F2",
+          "Ja, zweimal im Monat. Das ist manchmal schwer, aber ich mag meine Arbeit. Und Sie?"
+         ],
+         [
+          "M2",
+          "Ich studiere noch. Ich möchte Lehrer werden."
          ]
         ],
         "titulo": "Text 5"
@@ -101742,11 +102358,27 @@
         "lineas": [
          [
           "F3",
-          "Hast du ein Haustier?"
+          "Hallo Leo! Du hast ein schönes Zimmer. Hast du ein Haustier?"
          ],
          [
           "M3",
           "Ja, eine Katze. Ich möchte auch einen Hund, aber meine Mutter sagt nein."
+         ],
+         [
+          "F3",
+          "Warum denn nicht?"
+         ],
+         [
+          "M3",
+          "Sie sagt, unsere Wohnung ist zu klein."
+         ],
+         [
+          "F3",
+          "Das stimmt vielleicht. Wie heißt denn deine Katze?"
+         ],
+         [
+          "M3",
+          "Mimi. Sie ist drei Jahre alt und schläft immer in meinem Bett."
          ]
         ],
         "titulo": "Text 6"
@@ -101986,6 +102618,26 @@
          [
           "F1",
           "Nein, am Samstag gehe ich immer auf den Markt. Da ist das Gemüse frisch."
+         ],
+         [
+          "M1",
+          "Und ist das teuer?"
+         ],
+         [
+          "F1",
+          "Ein bisschen. Aber die Tomaten schmecken viel besser!"
+         ],
+         [
+          "M1",
+          "Wo ist denn der Markt?"
+         ],
+         [
+          "F1",
+          "Vor dem Rathaus, von acht bis eins. Komm doch am Samstag mit!"
+         ],
+         [
+          "M1",
+          "Ja, gern. Ich möchte Kartoffeln und Blumen kaufen."
          ]
         ],
         "titulo": "Text 1"
@@ -102007,11 +102659,35 @@
         "lineas": [
          [
           "F2",
+          "Hallo Ben! Bald hast du Geburtstag. Wie alt wirst du?"
+         ],
+         [
+          "M2",
+          "Fünf!"
+         ],
+         [
+          "F2",
           "Was möchtest du zum Geburtstag?"
          ],
          [
           "M2",
           "Einen Ball habe ich schon. Ich möchte einen Zug!"
+         ],
+         [
+          "F2",
+          "Einen Zug? Sehr schön. In welcher Farbe?"
+         ],
+         [
+          "M2",
+          "Rot! Mit vielen Wagen."
+         ],
+         [
+          "F2",
+          "Gut. Und was möchtest du essen?"
+         ],
+         [
+          "M2",
+          "Kuchen mit Schokolade! Und meine Freunde sollen auch kommen."
          ]
         ],
         "titulo": "Text 2"
@@ -102031,12 +102707,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Wollen wir jetzt den Film sehen? Er beginnt um acht."
+         ],
+         [
           "F3",
-          "Wie lange dauert der Film?"
+          "Ich weiß nicht, ich muss morgen früh arbeiten. Wie lange dauert er denn?"
          ],
          [
           "M3",
           "Zwei Stunden. Er ist um zehn zu Ende."
+         ],
+         [
+          "F3",
+          "Gut, das geht. Was für ein Film ist das?"
+         ],
+         [
+          "M3",
+          "Ein Krimi aus Schweden."
+         ],
+         [
+          "F3",
+          "Oh, ich mag Krimis! Ich mache uns noch einen Tee."
+         ],
+         [
+          "M3",
+          "Und ich hole die Schokolade."
          ]
         ],
         "titulo": "Text 3"
@@ -102057,11 +102753,27 @@
         "lineas": [
          [
           "F1",
-          "Wie ist Ihre Telefonnummer, Herr Braun?"
+          "Praxis Doktor Stein, guten Tag."
+         ],
+         [
+          "M1",
+          "Guten Tag, hier ist Braun. Ich möchte mit Frau Doktor Stein sprechen."
+         ],
+         [
+          "F1",
+          "Sie ist im Moment nicht da. Sie ruft Sie später an. Wie ist denn Ihre Telefonnummer, Herr Braun?"
          ],
          [
           "M1",
           "Einunddreißig, siebenundvierzig, zweiundfünfzig."
+         ],
+         [
+          "F1",
+          "Danke. Sind Sie heute Nachmittag zu Hause?"
+         ],
+         [
+          "M1",
+          "Ja, ab drei Uhr. Vielen Dank!"
          ]
         ],
         "titulo": "Text 4"
@@ -102081,12 +102793,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Volksbank, guten Tag!"
+         ],
+         [
           "M2",
-          "Hat die Bank heute bis 16 Uhr geöffnet?"
+          "Guten Tag, ich habe eine Frage. Hat die Bank heute bis 16 Uhr geöffnet?"
          ],
          [
           "F2",
           "Heute ist Donnerstag. Donnerstags haben wir bis 18 Uhr geöffnet."
+         ],
+         [
+          "M2",
+          "Ah, sehr gut. Ich arbeite nämlich bis fünf. Und am Samstag?"
+         ],
+         [
+          "F2",
+          "Am Samstag haben wir leider geschlossen."
+         ],
+         [
+          "M2",
+          "Gut, dann komme ich heute. Ich brauche eine neue Karte."
+         ],
+         [
+          "F2",
+          "Bringen Sie bitte Ihren Ausweis mit."
          ]
         ],
         "titulo": "Text 5"
@@ -102108,11 +102840,35 @@
         "lineas": [
          [
           "M3",
+          "Guten Morgen! Hast du gut geschlafen?"
+         ],
+         [
+          "F3",
+          "Ja, danke. Das Bett ist sehr gut."
+         ],
+         [
+          "M3",
           "Isst du morgens Eier?"
          ],
          [
           "F3",
           "Nein, ich esse immer Müsli mit Joghurt."
+         ],
+         [
+          "M3",
+          "Joghurt habe ich im Kühlschrank. Möchtest du auch Obst?"
+         ],
+         [
+          "F3",
+          "Nein danke. Aber ich möchte gern einen Kaffee."
+         ],
+         [
+          "M3",
+          "Der ist schon fertig. Und was machen wir heute?"
+         ],
+         [
+          "F3",
+          "Zeig mir doch die Stadt!"
          ]
         ],
         "titulo": "Text 6"
@@ -102347,16 +103103,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F1",
+          "Kommst du? Das Essen ist fertig."
+         ],
+         [
           "M1",
-          "Wo ist meine Brille?"
+          "Einen Moment! Wo ist meine Brille?"
          ],
          [
           "F1",
-          "Ich weiß es nicht. Vielleicht im Bad?"
+          "Ich weiß es nicht. Ich habe sie heute noch nicht gesehen. Vielleicht im Bad?"
          ],
          [
           "M1",
           "Ah, ja, hier ist sie!"
+         ],
+         [
+          "F1",
+          "Na also. Jetzt komm, die Suppe wird kalt."
+         ],
+         [
+          "M1",
+          "Ich komme! Was gibt es denn heute?"
+         ],
+         [
+          "F1",
+          "Tomatensuppe und Brot. Und danach Obst."
          ]
         ],
         "titulo": "Text 1"
@@ -102376,12 +103148,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "So, ich muss jetzt nach Hause. Es war sehr schön bei euch!"
+         ],
+         [
           "M2",
-          "Fährt noch ein Bus?"
+          "Schade! Es ist schon spät. Fährt denn noch ein Bus?"
          ],
          [
           "F2",
           "Nein, jetzt fährt kein Bus mehr. Ich nehme ein Taxi."
+         ],
+         [
+          "M2",
+          "Soll ich dir eins rufen?"
+         ],
+         [
+          "F2",
+          "Ja, bitte. Ich wohne in der Parkstraße."
+         ],
+         [
+          "M2",
+          "Gut … So, es kommt in fünf Minuten."
+         ],
+         [
+          "F2",
+          "Danke! Und nächste Woche kommt ihr zu mir."
          ]
         ],
         "titulo": "Text 2"
@@ -102402,11 +103194,31 @@
         "lineas": [
          [
           "F3",
-          "Was kostet der Pullover?"
+          "Entschuldigung, was kostet der Pullover hier?"
          ],
          [
           "M3",
           "Heute nur 29 Euro. Er hat 39 gekostet."
+         ],
+         [
+          "F3",
+          "Das ist günstig. Haben Sie ihn auch in Grün?"
+         ],
+         [
+          "M3",
+          "Nein, nur in Grau und Rot. Welche Größe brauchen Sie?"
+         ],
+         [
+          "F3",
+          "Größe M."
+         ],
+         [
+          "M3",
+          "Hier, bitte. Dort hinten können Sie ihn anprobieren."
+         ],
+         [
+          "F3",
+          "Danke. Rot ist auch schön."
          ]
         ],
         "titulo": "Text 3"
@@ -102426,12 +103238,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F1",
+          "… und dann gehen Sie links. Adios!"
+         ],
+         [
           "M1",
-          "Sie sprechen gut Spanisch. Kommen Sie aus Spanien?"
+          "Wow! Sie sprechen gut Spanisch. Kommen Sie aus Spanien?"
          ],
          [
           "F1",
           "Nein, ich komme aus Portugal."
+         ],
+         [
+          "M1",
+          "Ah! Und wie lange leben Sie schon in Deutschland?"
+         ],
+         [
+          "F1",
+          "Seit vier Jahren. Mein Mann ist Deutscher."
+         ],
+         [
+          "M1",
+          "Und gefällt es Ihnen hier?"
+         ],
+         [
+          "F1",
+          "Ja, sehr. Nur der Winter ist mir zu lang."
+         ],
+         [
+          "M1",
+          "Das verstehe ich gut!"
          ]
         ],
         "titulo": "Text 4"
@@ -102451,12 +103287,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Wohnst du schon lange hier?"
+         ],
+         [
           "F2",
-          "Wann ist das Stadtfest?"
+          "Nein, erst seit zwei Monaten. Ich kenne die Stadt noch nicht so gut. Wann ist das Stadtfest? Alle sprechen davon."
          ],
          [
           "M2",
           "Immer im Juli. Dieses Jahr am zwanzigsten."
+         ],
+         [
+          "F2",
+          "Und was macht man da?"
+         ],
+         [
+          "M2",
+          "Es gibt Musik, Tanz und viel zu essen. Die ganze Stadt ist auf der Straße."
+         ],
+         [
+          "F2",
+          "Da komme ich!"
+         ],
+         [
+          "M2",
+          "Super, dann gehen wir zusammen."
          ]
         ],
         "titulo": "Text 5"
@@ -102483,6 +103339,26 @@
          [
           "M3",
           "Nein, ich koche für meine Freunde."
+         ],
+         [
+          "F3",
+          "Oh, wie nett! Was gibt es denn?"
+         ],
+         [
+          "M3",
+          "Fisch mit Reis und Gemüse. Ich habe heute Morgen alles gekauft."
+         ],
+         [
+          "F3",
+          "Und wie viele Leute kommen?"
+         ],
+         [
+          "M3",
+          "Fünf. Möchtest du auch kommen?"
+         ],
+         [
+          "F3",
+          "Sehr gern! Ich bringe einen Wein mit."
          ]
         ],
         "titulo": "Text 6"
@@ -102717,11 +103593,31 @@
         "lineas": [
          [
           "M1",
-          "Die Wohnung mit Garten ist leider teuer."
+          "So, Frau Peters, jetzt haben Sie zwei Wohnungen gesehen."
          ],
          [
           "F1",
-          "Dann nehme ich die Wohnung mit Balkon."
+          "Ja, sie sind beide schön."
+         ],
+         [
+          "M1",
+          "Die Wohnung mit Garten ist leider teuer. Sie kostet elfhundert Euro im Monat."
+         ],
+         [
+          "F1",
+          "Dann nehme ich die Wohnung mit Balkon. Sie ist nicht so groß, aber hell."
+         ],
+         [
+          "M1",
+          "Gut. Sie können am ersten Juni einziehen."
+         ],
+         [
+          "F1",
+          "Und darf ich eine Katze haben?"
+         ],
+         [
+          "M1",
+          "Ja, eine Katze ist kein Problem."
          ]
         ],
         "titulo": "Text 1"
@@ -102743,11 +103639,31 @@
         "lineas": [
          [
           "F2",
-          "Kann ich Ihnen helfen?"
+          "Guten Tag! Kann ich Ihnen helfen?"
          ],
          [
           "M2",
           "Ja, meine Frau hat Geburtstag. Ich möchte rote Rosen."
+         ],
+         [
+          "F2",
+          "Sehr schön. Wie viele möchten Sie?"
+         ],
+         [
+          "M2",
+          "Zwanzig, bitte."
+         ],
+         [
+          "F2",
+          "Das macht dreißig Euro. Möchten Sie auch eine Karte dazu?"
+         ],
+         [
+          "M2",
+          "Ja, gute Idee. Ich schreibe sie gleich hier."
+         ],
+         [
+          "F2",
+          "Hier ist ein Stift."
          ]
         ],
         "titulo": "Text 2"
@@ -102768,11 +103684,35 @@
         "lineas": [
          [
           "F3",
+          "Hallo, Schatz! Ich bin's."
+         ],
+         [
+          "M3",
+          "Hallo! Schön, dass du anrufst."
+         ],
+         [
+          "F3",
           "Wie lange arbeitest du heute?"
          ],
          [
           "M3",
           "Bis fünf. Dann gehe ich nach Hause."
+         ],
+         [
+          "F3",
+          "Kannst du noch Brot kaufen? Ich habe heute keine Zeit."
+         ],
+         [
+          "M3",
+          "Ja, klar. Brauchen wir auch Milch?"
+         ],
+         [
+          "F3",
+          "Nein, Milch haben wir. Aber bring bitte Käse mit."
+         ],
+         [
+          "M3",
+          "Gut, Brot und Käse. Bis später!"
          ]
         ],
         "titulo": "Text 3"
@@ -102793,11 +103733,31 @@
         "lineas": [
          [
           "M1",
-          "Was ist los? Sind Sie krank?"
+          "Guten Morgen, Frau Koch. Setzen Sie sich. Was ist los? Sind Sie krank?"
          ],
          [
           "F1",
           "Ich habe Kopfschmerzen. Ich brauche eine Tablette."
+         ],
+         [
+          "M1",
+          "Haben Sie auch Fieber?"
+         ],
+         [
+          "F1",
+          "Nein, ich glaube nicht."
+         ],
+         [
+          "M1",
+          "Trinken Sie viel Wasser?"
+         ],
+         [
+          "F1",
+          "Heute nur zwei Tassen Kaffee."
+         ],
+         [
+          "M1",
+          "Das ist nicht gut. Hier ist ein Glas Wasser. Und gehen Sie heute früh nach Hause."
          ]
         ],
         "titulo": "Text 4"
@@ -102817,12 +103777,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Schau, das ist ein Foto von meiner Familie."
+         ],
+         [
           "F2",
-          "Hast du Geschwister?"
+          "Oh, schön! Ist das deine Mutter?"
+         ],
+         [
+          "M2",
+          "Ja, und das ist mein Vater."
+         ],
+         [
+          "F2",
+          "Und hast du Geschwister?"
          ],
          [
           "M2",
           "Ja, zwei Brüder. Eine Schwester habe ich nicht."
+         ],
+         [
+          "F2",
+          "Wohnen sie auch hier?"
+         ],
+         [
+          "M2",
+          "Der eine ja, er studiert hier. Der andere lebt in Kanada."
+         ],
+         [
+          "F2",
+          "So weit weg!"
          ]
         ],
         "titulo": "Text 5"
@@ -102844,11 +103828,31 @@
         "lineas": [
          [
           "M3",
-          "Fahrt ihr im Sommer in die Berge?"
+          "Bald sind Ferien! Habt ihr schon Pläne? Fahrt ihr im Sommer in die Berge?"
          ],
          [
           "F3",
           "Nein, dieses Jahr fahren wir ans Meer."
+         ],
+         [
+          "M3",
+          "Wohin denn?"
+         ],
+         [
+          "F3",
+          "Nach Italien. Wir haben dort ein kleines Haus am Strand."
+         ],
+         [
+          "M3",
+          "Und wie lange bleibt ihr?"
+         ],
+         [
+          "F3",
+          "Zwei Wochen. Die Kinder wollen jeden Tag schwimmen."
+         ],
+         [
+          "M3",
+          "Das klingt schön. Ich muss leider arbeiten."
          ]
         ],
         "titulo": "Text 6"
@@ -103091,7 +104095,27 @@
          ],
          [
           "M1",
-          "Danke."
+          "Danke. Dann fährt mein Zug ja gleich!"
+         ],
+         [
+          "F1",
+          "Wohin fahren Sie denn?"
+         ],
+         [
+          "M1",
+          "Nach Stuttgart, um zwölf."
+         ],
+         [
+          "F1",
+          "Oh, da müssen Sie zu Gleis zehn. Das ist ganz hinten."
+         ],
+         [
+          "M1",
+          "Dann muss ich schnell laufen. Vielen Dank!"
+         ],
+         [
+          "F1",
+          "Bitte. Gute Reise!"
          ]
         ],
         "titulo": "Text 1"
@@ -103113,11 +104137,35 @@
         "lineas": [
          [
           "M2",
-          "Möchten Sie auch Karotten?"
+          "Guten Morgen, Frau Weber! Was darf es sein?"
+         ],
+         [
+          "F2",
+          "Guten Morgen! Ich möchte heute eine Suppe kochen."
+         ],
+         [
+          "M2",
+          "Dann möchten Sie sicher Karotten?"
          ],
          [
           "F2",
           "Nein, die habe ich noch. Nur zwei Kilo Kartoffeln, bitte."
+         ],
+         [
+          "M2",
+          "Zwei Kilo, bitte schön. Und Zwiebeln?"
+         ],
+         [
+          "F2",
+          "Nein, Zwiebeln mag mein Mann nicht."
+         ],
+         [
+          "M2",
+          "Dann sind das drei Euro."
+         ],
+         [
+          "F2",
+          "Hier, bitte. Bis Samstag!"
          ]
         ],
         "titulo": "Text 2"
@@ -103137,12 +104185,28 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Sind Sie auch neu im Deutschkurs?"
+         ],
+         [
           "F3",
-          "Wo arbeiten Sie?"
+          "Ja, das ist mein erster Tag. Ich heiße Ana."
          ],
          [
           "M3",
-          "In einem Hotel am Bahnhof. Ich bin an der Rezeption."
+          "Und ich bin Pedro."
+         ],
+         [
+          "F3",
+          "Arbeiten Sie auch?"
+         ],
+         [
+          "M3",
+          "Ja, in einem Hotel am Bahnhof. Ich bin an der Rezeption. Dort spreche ich viel Englisch, aber ich brauche mehr Deutsch."
+         ],
+         [
+          "F3",
+          "Ich auch. Ich suche noch eine Arbeit."
          ]
         ],
         "titulo": "Text 3"
@@ -103162,12 +104226,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Guten Morgen! Du bist aber früh auf."
+         ],
+         [
           "F1",
-          "Ist heute Dienstag?"
+          "Ja, ich muss gleich zum Sport. Ist heute Dienstag?"
          ],
          [
           "M1",
           "Nein, heute ist schon Mittwoch."
+         ],
+         [
+          "F1",
+          "Oh nein! Dann habe ich ja heute den Termin beim Zahnarzt."
+         ],
+         [
+          "M1",
+          "Um wie viel Uhr?"
+         ],
+         [
+          "F1",
+          "Um neun! Und der Sportkurs war gestern."
+         ],
+         [
+          "M1",
+          "Dann iss schnell etwas. Ich fahre dich."
          ]
         ],
         "titulo": "Text 4"
@@ -103187,12 +104271,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Taxi? Wohin möchten Sie?"
+         ],
+         [
           "M2",
-          "Was kostet die Fahrt?"
+          "Zum Stadion, bitte. Ist das weit?"
+         ],
+         [
+          "F2",
+          "Nein, eine Viertelstunde."
+         ],
+         [
+          "M2",
+          "Und was kostet die Fahrt?"
          ],
          [
           "F2",
           "Zweiundzwanzig Euro, bitte."
+         ],
+         [
+          "M2",
+          "Gut. Fahren Sie bitte schnell, das Spiel beginnt um sechs."
+         ],
+         [
+          "F2",
+          "Das schaffen wir. Sind Sie Fußballfan?"
+         ],
+         [
+          "M2",
+          "Ja, sehr! Mein Sohn spielt heute."
          ]
         ],
         "titulo": "Text 5"
@@ -103213,12 +104321,28 @@
         "veces": 2,
         "lineas": [
          [
+          "F3",
+          "Das ist ein schönes Bild! Ist das von dir?"
+         ],
+         [
           "M3",
-          "Malst du gern?"
+          "Ja, ich male in meiner Freizeit. Malst du auch gern?"
          ],
          [
           "F3",
-          "Nein, aber ich fotografiere sehr gern."
+          "Nein, aber ich fotografiere sehr gern. Am liebsten Tiere und Blumen."
+         ],
+         [
+          "M3",
+          "Kann ich deine Bilder mal sehen?"
+         ],
+         [
+          "F3",
+          "Klar, ich habe viele auf dem Handy. Hier, das ist ein Vogel in unserem Garten."
+         ],
+         [
+          "M3",
+          "Wow, sehr gut!"
          ]
         ],
         "titulo": "Text 6"
@@ -103454,7 +104578,7 @@
         "lineas": [
          [
           "F1",
-          "Was möchten Sie trinken?"
+          "Guten Tag! Was möchten Sie trinken?"
          ],
          [
           "M1",
@@ -103462,7 +104586,23 @@
          ],
          [
           "F1",
-          "Gern."
+          "Gern. Möchten Sie auch etwas essen?"
+         ],
+         [
+          "M1",
+          "Ja, vielleicht. Haben Sie Suppe?"
+         ],
+         [
+          "F1",
+          "Heute haben wir Kartoffelsuppe mit Brot."
+         ],
+         [
+          "M1",
+          "Sehr gut, die nehme ich. Kann ich hier draußen sitzen?"
+         ],
+         [
+          "F1",
+          "Natürlich. Ich bringe Ihnen gleich alles."
          ]
         ],
         "titulo": "Text 1"
@@ -103482,12 +104622,28 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Hotel Sonne, guten Tag!"
+         ],
+         [
           "M2",
-          "Wo kann ich parken?"
+          "Guten Tag, ich komme heute mit dem Auto. Wo kann ich denn parken? Vor dem Haus?"
          ],
          [
           "F2",
-          "Der Parkplatz ist hinter dem Haus."
+          "Nein, dort geht es leider nicht. Der Parkplatz ist hinter dem Haus."
+         ],
+         [
+          "M2",
+          "Und was kostet das?"
+         ],
+         [
+          "F2",
+          "Für unsere Gäste ist er kostenlos. Wann sind Sie da?"
+         ],
+         [
+          "M2",
+          "Ungefähr um sechs."
          ]
         ],
         "titulo": "Text 2"
@@ -103508,11 +104664,35 @@
         "lineas": [
          [
           "M3",
-          "Hast du im Mai Urlaub?"
+          "Ich fahre nächste Woche nach Griechenland."
+         ],
+         [
+          "F3",
+          "Oh, du hast es gut!"
+         ],
+         [
+          "M3",
+          "Hast du im Mai keinen Urlaub?"
          ],
          [
           "F3",
           "Nein, erst im Juni."
+         ],
+         [
+          "M3",
+          "Und was machst du dann?"
+         ],
+         [
+          "F3",
+          "Ich besuche meine Eltern in der Türkei."
+         ],
+         [
+          "M3",
+          "Schön! Fliegst du allein?"
+         ],
+         [
+          "F3",
+          "Nein, mit meinem Sohn. Er freut sich schon sehr auf seine Oma."
          ]
         ],
         "titulo": "Text 3"
@@ -103533,11 +104713,43 @@
         "lineas": [
          [
           "F1",
+          "Guten Tag, Sie vermieten eine Wohnung?"
+         ],
+         [
+          "M1",
+          "Ja, in der Blumenstraße."
+         ],
+         [
+          "F1",
           "Wie groß ist die Wohnung?"
          ],
          [
           "M1",
           "Sie hat drei Zimmer, Küche und Bad."
+         ],
+         [
+          "F1",
+          "Gibt es auch einen Balkon?"
+         ],
+         [
+          "M1",
+          "Ja, einen kleinen."
+         ],
+         [
+          "F1",
+          "Und was kostet sie?"
+         ],
+         [
+          "M1",
+          "Neunhundert Euro im Monat."
+         ],
+         [
+          "F1",
+          "Kann ich sie morgen sehen?"
+         ],
+         [
+          "M1",
+          "Ja, gern. Um fünf Uhr?"
          ]
         ],
         "titulo": "Text 4"
@@ -103558,11 +104770,31 @@
         "lineas": [
          [
           "M2",
-          "Was kostet das Ticket?"
+          "Guten Tag! Wir möchten in den Zoo."
+         ],
+         [
+          "F2",
+          "Guten Tag! Wie viele Personen sind Sie?"
+         ],
+         [
+          "M2",
+          "Ich und meine zwei Kinder. Was kostet das Ticket?"
          ],
          [
           "F2",
           "Für Erwachsene 6 Euro, für Kinder 2 Euro."
+         ],
+         [
+          "M2",
+          "Gut. Und wann schließt der Zoo?"
+         ],
+         [
+          "F2",
+          "Um sieben. Um drei Uhr bekommen die Affen ihr Essen, das ist lustig!"
+         ],
+         [
+          "M2",
+          "Oh, das sehen wir uns an."
          ]
         ],
         "titulo": "Text 5"
@@ -103583,12 +104815,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F3",
+          "Komm rein! Das ist mein Zimmer."
+         ],
+         [
           "M3",
-          "Spielst du Gitarre?"
+          "Schön! Hier ist ja viel Musik. Spielst du auch Gitarre?"
          ],
          [
           "F3",
           "Nein, ich spiele Klavier."
+         ],
+         [
+          "M3",
+          "Schon lange?"
+         ],
+         [
+          "F3",
+          "Seit drei Jahren. Mein Lehrer kommt jeden Mittwoch."
+         ],
+         [
+          "M3",
+          "Kannst du mir etwas spielen?"
+         ],
+         [
+          "F3",
+          "Ja, aber leise. Mein kleiner Bruder schläft."
+         ],
+         [
+          "M3",
+          "Kein Problem."
          ]
         ],
         "titulo": "Text 6"
@@ -103823,7 +105079,7 @@
         "lineas": [
          [
           "M1",
-          "Wo wohnen Sie?"
+          "So, ich brauche noch Ihre Adresse. Wo wohnen Sie?"
          ],
          [
           "F1",
@@ -103836,6 +105092,30 @@
          [
           "F1",
           "Nein, Birkenstraße. B, I, R, K, E, N."
+         ],
+         [
+          "M1",
+          "Danke. Und die Hausnummer?"
+         ],
+         [
+          "F1",
+          "Siebzehn."
+         ],
+         [
+          "M1",
+          "Und Sie wohnen hier in Mainz?"
+         ],
+         [
+          "F1",
+          "Ja, in der Nähe vom Krankenhaus."
+         ],
+         [
+          "M1",
+          "Sehr gut. Dann kommt das neue Bett am Freitag zu Ihnen."
+         ],
+         [
+          "F1",
+          "Prima, vielen Dank!"
          ]
         ],
         "titulo": "Text 1"
@@ -103856,12 +105136,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Ich gehe jetzt einkaufen."
+         ],
+         [
           "F2",
-          "Brauchen wir Milch und Käse?"
+          "Gut. Schau doch bitte in den Kühlschrank. Brauchen wir noch Milch und Käse?"
          ],
          [
           "M2",
           "Nein, das haben wir noch. Ich kaufe nur Eier."
+         ],
+         [
+          "F2",
+          "Wie viele?"
+         ],
+         [
+          "M2",
+          "Zehn. Ich möchte am Sonntag einen Kuchen backen."
+         ],
+         [
+          "F2",
+          "Oh, lecker! Dann haben wir auch etwas für Oma."
+         ],
+         [
+          "M2",
+          "Genau. Bis gleich!"
          ]
         ],
         "titulo": "Text 2"
@@ -103881,12 +105181,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F3",
+          "Zahnarztpraxis Sommer, guten Tag."
+         ],
+         [
           "M3",
-          "Wann ist mein Termin?"
+          "Guten Tag, Weber hier. Ich finde meinen Zettel nicht mehr. Wann ist denn mein Termin?"
          ],
          [
           "F3",
           "Am vierten März um elf Uhr."
+         ],
+         [
+          "M3",
+          "Am vierten, gut. Das ist ein Montag, oder?"
+         ],
+         [
+          "F3",
+          "Ja, richtig. Bitte bringen Sie Ihre Karte mit."
+         ],
+         [
+          "M3",
+          "Mache ich. Wie lange dauert es?"
+         ],
+         [
+          "F3",
+          "Nur eine halbe Stunde."
          ]
         ],
         "titulo": "Text 3"
@@ -103907,11 +105227,35 @@
         "lineas": [
          [
           "M1",
-          "Fährst du mit dem Auto nach München?"
+          "Was machst du am Wochenende?"
+         ],
+         [
+          "F1",
+          "Ich besuche eine Freundin in München."
+         ],
+         [
+          "M1",
+          "Fährst du mit dem Auto?"
          ],
          [
           "F1",
           "Nein, mit dem Zug. Das geht schneller."
+         ],
+         [
+          "M1",
+          "Ist das nicht teuer?"
+         ],
+         [
+          "F1",
+          "Nein, ich habe die Fahrkarte schon im Januar gekauft. Sie kostet nur zwanzig Euro."
+         ],
+         [
+          "M1",
+          "Super! Und was macht ihr dort?"
+         ],
+         [
+          "F1",
+          "Wir gehen tanzen."
          ]
         ],
         "titulo": "Text 4"
@@ -103931,12 +105275,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Ja, hallo?"
+         ],
+         [
           "F2",
-          "Hallo, wo bist du?"
+          "Hallo, hier ist Nina! Wo bist du? Noch im Büro?"
          ],
          [
           "M2",
-          "Ich bin im Garten. Das Wetter ist so schön."
+          "Nein, ich bin im Garten. Das Wetter ist so schön."
+         ],
+         [
+          "F2",
+          "Was machst du da?"
+         ],
+         [
+          "M2",
+          "Ich lese und trinke einen Tee. Und du?"
+         ],
+         [
+          "F2",
+          "Ich komme gerade vom Sport. Kann ich vorbeikommen?"
+         ],
+         [
+          "M2",
+          "Klar! Bring bitte Eis mit."
          ]
         ],
         "titulo": "Text 5"
@@ -103958,11 +105322,27 @@
         "lineas": [
          [
           "M3",
-          "Was machst du am Sonntag? Putzt du?"
+          "Endlich Wochenende! Was machst du am Sonntag? Putzt du?"
          ],
          [
           "F3",
           "Nein! Am Sonntag schlafe ich lange."
+         ],
+         [
+          "M3",
+          "Bis wann denn?"
+         ],
+         [
+          "F3",
+          "Bis elf oder zwölf. In der Woche muss ich immer um fünf Uhr aufstehen."
+         ],
+         [
+          "M3",
+          "Oh, das ist früh! Und am Nachmittag?"
+         ],
+         [
+          "F3",
+          "Da bleibe ich auch zu Hause. Ich möchte einfach nichts tun!"
          ]
         ],
         "titulo": "Text 6"
@@ -104196,12 +105576,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Hallo, ich bin wieder da!"
+         ],
+         [
           "F1",
-          "Wo ist Ben? In seinem Zimmer?"
+          "Hallo! Hast du die Kinder gesehen? Lea ist im Garten. Aber wo ist Ben? In seinem Zimmer?"
          ],
          [
           "M1",
           "Nein, er ist in der Küche. Er isst ein Brot."
+         ],
+         [
+          "F1",
+          "Jetzt? Wir essen doch gleich!"
+         ],
+         [
+          "M1",
+          "Er hat so großen Hunger."
+         ],
+         [
+          "F1",
+          "Na gut. Hat er seine Hausaufgaben gemacht?"
+         ],
+         [
+          "M1",
+          "Ja, in der Schule."
          ]
         ],
         "titulo": "Text 1"
@@ -104223,11 +105623,43 @@
         "lineas": [
          [
           "M2",
-          "Brauchen Sie Handschuhe?"
+          "Guten Tag! Es ist kalt geworden, nicht wahr?"
+         ],
+         [
+          "F2",
+          "Ja, sehr kalt!"
+         ],
+         [
+          "M2",
+          "Dann brauchen Sie sicher Handschuhe?"
          ],
          [
           "F2",
           "Nein, Handschuhe habe ich. Ich suche einen Schal."
+         ],
+         [
+          "M2",
+          "Gern. In welcher Farbe?"
+         ],
+         [
+          "F2",
+          "Gelb oder grün."
+         ],
+         [
+          "M2",
+          "Hier habe ich einen in Gelb, er ist sehr warm."
+         ],
+         [
+          "F2",
+          "Der ist schön! Was kostet er?"
+         ],
+         [
+          "M2",
+          "Achtzehn Euro."
+         ],
+         [
+          "F2",
+          "Gut, den nehme ich."
          ]
         ],
         "titulo": "Text 2"
@@ -104247,12 +105679,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Pension Waldblick, guten Tag!"
+         ],
+         [
           "F3",
-          "Was kostet das Zimmer?"
+          "Guten Tag! Haben Sie am Wochenende noch ein Zimmer frei?"
+         ],
+         [
+          "M3",
+          "Ja, ein Doppelzimmer."
+         ],
+         [
+          "F3",
+          "Schön. Was kostet das?"
          ],
          [
           "M3",
           "Siebzig Euro pro Nacht, mit Frühstück."
+         ],
+         [
+          "F3",
+          "Gut, dann nehme ich es für zwei Nächte."
+         ],
+         [
+          "M3",
+          "Wie ist Ihr Name, bitte?"
+         ],
+         [
+          "F3",
+          "Lindner. Wir kommen am Freitagabend."
          ]
         ],
         "titulo": "Text 3"
@@ -104273,11 +105729,31 @@
         "lineas": [
          [
           "M1",
-          "Wann fährst du in Urlaub?"
+          "Du siehst müde aus. Wann fährst du endlich in Urlaub?"
          ],
          [
           "F1",
           "Nächste Woche. Ich freue mich schon!"
+         ],
+         [
+          "M1",
+          "Wohin geht es denn?"
+         ],
+         [
+          "F1",
+          "Nach Dänemark, mit dem Auto. Wir haben eine kleine Wohnung am Meer."
+         ],
+         [
+          "M1",
+          "Und das Wetter?"
+         ],
+         [
+          "F1",
+          "Das ist mir egal. Ich möchte nur schlafen und lesen!"
+         ],
+         [
+          "M1",
+          "Dann gute Erholung!"
          ]
         ],
         "titulo": "Text 4"
@@ -104298,11 +105774,31 @@
         "lineas": [
          [
           "F2",
-          "Welcher Bus fährt zum Zoo?"
+          "Entschuldigen Sie bitte, welcher Bus fährt zum Zoo?"
          ],
          [
           "M2",
           "Die Linie acht. Die Haltestelle ist dort drüben."
+         ],
+         [
+          "F2",
+          "Und wann kommt der nächste?"
+         ],
+         [
+          "M2",
+          "Moment … in zehn Minuten."
+         ],
+         [
+          "F2",
+          "Danke. Wie viele Stationen sind es?"
+         ],
+         [
+          "M2",
+          "Nur vier. Sie sehen den Zoo dann schon, er ist gleich rechts."
+         ],
+         [
+          "F2",
+          "Sehr nett von Ihnen!"
          ]
         ],
         "titulo": "Text 5"
@@ -104324,11 +105820,27 @@
         "lineas": [
          [
           "F3",
-          "Möchtest du ein Brot?"
+          "Es ist eins. Ich mache mir etwas zu essen. Möchtest du auch ein Brot?"
          ],
          [
           "M3",
           "Nein, mittags esse ich lieber eine Suppe."
+         ],
+         [
+          "F3",
+          "Oh, dafür habe ich keine Zeit."
+         ],
+         [
+          "M3",
+          "Kein Problem, ich habe sie von zu Hause mitgebracht. Ich mache sie nur warm."
+         ],
+         [
+          "F3",
+          "Das riecht gut! Was ist da drin?"
+         ],
+         [
+          "M3",
+          "Kartoffeln, Karotten und ein bisschen Fleisch."
          ]
         ],
         "titulo": "Text 6"
@@ -104563,11 +106075,27 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, haben Sie einen Stadtplan?"
+          "Guten Tag, wir sind heute den ersten Tag hier. Haben Sie einen Stadtplan?"
          ],
          [
           "M1",
           "Ja, hier bitte. Der ist kostenlos."
+         ],
+         [
+          "F1",
+          "Sehr schön, danke. Und wo ist das alte Schloss?"
+         ],
+         [
+          "M1",
+          "Schauen Sie, hier. Sie sind jetzt am Marktplatz. Zum Schloss sind es zehn Minuten zu Fuß."
+         ],
+         [
+          "F1",
+          "Ist es heute geöffnet?"
+         ],
+         [
+          "M1",
+          "Ja, bis fünf Uhr."
          ]
         ],
         "titulo": "Text 1"
@@ -104588,8 +106116,12 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Guten Morgen! Wer ist der Nächste?"
+         ],
+         [
           "M2",
-          "Zwei Brezeln, bitte."
+          "Ich. Guten Morgen! Ich möchte zwei Brezeln, bitte."
          ],
          [
           "F2",
@@ -104598,6 +106130,22 @@
          [
           "M2",
           "Nein danke, Brot habe ich noch."
+         ],
+         [
+          "F2",
+          "Dann sind das ein Euro sechzig."
+         ],
+         [
+          "M2",
+          "Oh, ich habe nur fünfzig Euro. Ist das ein Problem?"
+         ],
+         [
+          "F2",
+          "Nein, das geht. Hier ist Ihr Geld zurück."
+         ],
+         [
+          "M2",
+          "Danke! Bis morgen."
          ]
         ],
         "titulo": "Text 2"
@@ -104617,12 +106165,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F3",
+          "Goethe-Schule, guten Tag!"
+         ],
+         [
           "M3",
-          "Wann beginnt die Schule?"
+          "Guten Tag, mein Sohn kommt am Montag neu in Ihre Schule."
+         ],
+         [
+          "F3",
+          "Ah, Sie sind Herr Silva!"
+         ],
+         [
+          "M3",
+          "Ja. Wann beginnt denn die Schule?"
          ],
          [
           "F3",
           "Um Viertel vor acht."
+         ],
+         [
+          "M3",
+          "So früh? Und bis wann geht sie?"
+         ],
+         [
+          "F3",
+          "Bis ein Uhr. Danach können die Kinder hier essen."
+         ],
+         [
+          "M3",
+          "Danke, das ist gut."
          ]
         ],
         "titulo": "Text 3"
@@ -104642,12 +106214,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Das war ein schöner Abend!"
+         ],
+         [
           "F1",
-          "Wie ist deine Nummer?"
+          "Ja, das finde ich auch. Sehen wir uns am Wochenende?"
          ],
          [
           "M1",
-          "Null eins sieben, sechs acht drei."
+          "Gern!"
+         ],
+         [
+          "F1",
+          "Dann brauche ich deine Nummer."
+         ],
+         [
+          "M1",
+          "Meine Nummer? Null eins sieben, sechs acht drei."
+         ],
+         [
+          "F1",
+          "Null eins sieben, sechs acht drei. Gut, ich rufe dich am Samstag an."
+         ],
+         [
+          "M1",
+          "Super, ich freue mich!"
          ]
         ],
         "titulo": "Text 4"
@@ -104667,12 +106259,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Ich mag den Sommer nicht. Es ist immer so heiß!"
+         ],
+         [
           "F2",
-          "Wohin fährst du im Winter?"
+          "Wirklich? Ich liebe die Sonne. Und wohin fährst du im Winter?"
          ],
          [
           "M2",
           "In die Schweiz, Ski fahren."
+         ],
+         [
+          "F2",
+          "Jedes Jahr?"
+         ],
+         [
+          "M2",
+          "Ja, immer im Februar. Mein Onkel hat dort ein kleines Hotel."
+         ],
+         [
+          "F2",
+          "Kann man bei ihm gut essen?"
+         ],
+         [
+          "M2",
+          "Oh ja, sein Käse ist wunderbar!"
          ]
         ],
         "titulo": "Text 5"
@@ -104694,11 +106306,27 @@
         "lineas": [
          [
           "M3",
-          "Hast du heute Zeit?"
+          "Hallo Sofia! Hast du heute Zeit? Wir können Tennis spielen."
          ],
          [
           "F3",
-          "Nicht viel. Ich muss Wäsche waschen."
+          "Heute leider nicht. Ich muss Wäsche waschen. Meine Kinder haben keine sauberen Hosen mehr!"
+         ],
+         [
+          "M3",
+          "Oh, das ist viel Arbeit."
+         ],
+         [
+          "F3",
+          "Ja, und meine Mutter kommt am Abend. Aber morgen habe ich Zeit."
+         ],
+         [
+          "M3",
+          "Gut, dann morgen um vier."
+         ],
+         [
+          "F3",
+          "Ja, ich bringe die Bälle mit."
          ]
         ],
         "titulo": "Text 6"
@@ -104933,15 +106561,27 @@
         "lineas": [
          [
           "M1",
-          "Eine Zeitung, bitte."
+          "Guten Morgen! Eine Zeitung, bitte. Die hier."
          ],
          [
           "F1",
-          "Zwei Euro fünfzig."
+          "Gern. Das macht zwei Euro fünfzig."
          ],
          [
           "M1",
-          "Bitte."
+          "Bitte. Haben Sie auch Fahrkarten für die Straßenbahn?"
+         ],
+         [
+          "F1",
+          "Nein, leider nicht. Der Automat steht dort an der Haltestelle."
+         ],
+         [
+          "M1",
+          "Ach so, danke. Und wann fährt die nächste Bahn?"
+         ],
+         [
+          "F1",
+          "Ich glaube, in drei Minuten."
          ]
         ],
         "titulo": "Text 1"
@@ -104962,12 +106602,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "So, ich gehe jetzt los."
+         ],
+         [
           "M2",
-          "Nimmst du einen Regenschirm mit?"
+          "Triffst du deine Schwester? Und nimmst du einen Regenschirm mit?"
          ],
          [
           "F2",
           "Nein, die Sonne scheint. Ich nehme meine Sonnenbrille."
+         ],
+         [
+          "M2",
+          "Aber gestern war es nass!"
+         ],
+         [
+          "F2",
+          "Heute nicht. Sieh mal aus dem Fenster!"
+         ],
+         [
+          "M2",
+          "Stimmt, der Himmel ist blau."
+         ],
+         [
+          "F2",
+          "Wir möchten im Park sitzen und reden."
+         ],
+         [
+          "M2",
+          "Viel Spaß!"
          ]
         ],
         "titulo": "Text 2"
@@ -104988,11 +106652,31 @@
         "lineas": [
          [
           "F3",
-          "Wie komme ich zum Bahnhof?"
+          "Entschuldigung, ich bin nicht von hier. Wie komme ich zum Bahnhof?"
          ],
          [
           "M3",
-          "Immer geradeaus, dann sehen Sie ihn."
+          "Das ist nicht schwer. Immer geradeaus, dann sehen Sie ihn."
+         ],
+         [
+          "F3",
+          "Wie lange brauche ich zu Fuß?"
+         ],
+         [
+          "M3",
+          "Ungefähr eine Viertelstunde."
+         ],
+         [
+          "F3",
+          "Oh, mein Koffer ist so schwer!"
+         ],
+         [
+          "M3",
+          "Dann nehmen Sie doch die Straßenbahn. Sie hält hier."
+         ],
+         [
+          "F3",
+          "Gute Idee, danke!"
          ]
         ],
         "titulo": "Text 3"
@@ -105013,11 +106697,35 @@
         "lineas": [
          [
           "F1",
+          "Hallo Jan! Ich habe einen neuen Computer, aber er funktioniert nicht."
+         ],
+         [
+          "M1",
+          "Oh, das ist nicht schön."
+         ],
+         [
+          "F1",
           "Hast du heute Nachmittag Zeit?"
          ],
          [
           "M1",
           "Nein, erst am Abend."
+         ],
+         [
+          "F1",
+          "Um wie viel Uhr?"
+         ],
+         [
+          "M1",
+          "Um acht. Vorher muss ich arbeiten."
+         ],
+         [
+          "F1",
+          "Das ist gut. Ich koche uns etwas."
+         ],
+         [
+          "M1",
+          "Super, dann bis später!"
          ]
         ],
         "titulo": "Text 4"
@@ -105037,12 +106745,32 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Ist hier noch frei?"
+         ],
+         [
           "M2",
-          "Haben Sie Kinder?"
+          "Ja, bitte, setzen Sie sich. Es ist ein schöner Spielplatz, nicht wahr? Sind Ihre Kinder auch hier?"
          ],
          [
           "F2",
           "Ja, zwei Töchter."
+         ],
+         [
+          "M2",
+          "Wie alt sind sie?"
+         ],
+         [
+          "F2",
+          "Vier und sieben. Die Große geht schon in die Schule."
+         ],
+         [
+          "M2",
+          "Mein Sohn ist auch vier. Er heißt Paul."
+         ],
+         [
+          "F2",
+          "Dann können sie zusammen spielen!"
          ]
         ],
         "titulo": "Text 5"
@@ -105064,11 +106792,35 @@
         "lineas": [
          [
           "F3",
+          "Du bist aber fit!"
+         ],
+         [
+          "M3",
+          "Danke! Ich mache viel Sport."
+         ],
+         [
+          "F3",
           "Fährst du morgens Rad?"
          ],
          [
           "M3",
           "Nein, ich laufe jeden Morgen im Park."
+         ],
+         [
+          "F3",
+          "Jeden Morgen? Auch im Winter?"
+         ],
+         [
+          "M3",
+          "Ja, immer eine halbe Stunde. Danach dusche ich und frühstücke."
+         ],
+         [
+          "F3",
+          "Das kann ich nicht. Ich stehe nicht gern früh auf."
+         ],
+         [
+          "M3",
+          "Komm doch einmal mit!"
          ]
         ],
         "titulo": "Text 6"
@@ -105303,11 +107055,35 @@
         "lineas": [
          [
           "M1",
-          "Eine Briefmarke für einen Brief nach Spanien, bitte."
+          "Guten Tag! Ich brauche eine Briefmarke für einen Brief nach Spanien, bitte."
          ],
          [
           "F1",
           "Das macht ein Euro zehn."
+         ],
+         [
+          "M1",
+          "Hier, bitte. Wie lange braucht der Brief?"
+         ],
+         [
+          "F1",
+          "Ungefähr vier Tage."
+         ],
+         [
+          "M1",
+          "Das ist gut. Meine Tante hat nächste Woche Geburtstag."
+         ],
+         [
+          "F1",
+          "Dann kommt er pünktlich an."
+         ],
+         [
+          "M1",
+          "Schön. Wo kann ich ihn einwerfen?"
+         ],
+         [
+          "F1",
+          "Dort drüben."
          ]
         ],
         "titulo": "Text 1"
@@ -105329,11 +107105,35 @@
         "lineas": [
          [
           "M2",
-          "Nehmen Sie die Nudeln?"
+          "Dieses Restaurant ist sehr gut. Hier esse ich oft."
+         ],
+         [
+          "F2",
+          "Ja, die Karte ist lang!"
+         ],
+         [
+          "M2",
+          "Nehmen Sie die Nudeln? Die sind sehr lecker."
          ],
          [
           "F2",
           "Nein, heute nehme ich das Curry mit Reis."
+         ],
+         [
+          "M2",
+          "Vorsicht, das ist scharf!"
+         ],
+         [
+          "F2",
+          "Das ist gut, ich esse gern scharf. Und was nehmen Sie?"
+         ],
+         [
+          "M2",
+          "Ich nehme den Fisch. Möchten Sie Wasser?"
+         ],
+         [
+          "F2",
+          "Ja, gern."
          ]
         ],
         "titulo": "Text 2"
@@ -105354,11 +107154,35 @@
         "lineas": [
          [
           "F3",
-          "Wann sind Sie geboren?"
+          "Guten Tag! Sie möchten Mitglied im Sportverein werden?"
+         ],
+         [
+          "M3",
+          "Ja, ich möchte schwimmen."
+         ],
+         [
+          "F3",
+          "Schön. Dann brauche ich ein paar Informationen. Wann sind Sie geboren?"
          ],
          [
           "M3",
           "Neunzehnhundertneunundachtzig."
+         ],
+         [
+          "F3",
+          "Danke. Und Ihre Adresse?"
+         ],
+         [
+          "M3",
+          "Lindenweg vier, hier in Ulm."
+         ],
+         [
+          "F3",
+          "Gut. Der Verein kostet fünfzehn Euro im Monat."
+         ],
+         [
+          "M3",
+          "Das ist nicht teuer."
          ]
         ],
         "titulo": "Text 3"
@@ -105379,11 +107203,31 @@
         "lineas": [
          [
           "M1",
-          "Hallo, wo bist du?"
+          "Hallo Clara, wo bist du? Wir warten auf dich!"
          ],
          [
           "F1",
           "Ich bin im Zug. Ich bin um sechs da."
+         ],
+         [
+          "M1",
+          "Um sechs erst? Warum denn so spät?"
+         ],
+         [
+          "F1",
+          "Ich musste heute lange arbeiten."
+         ],
+         [
+          "M1",
+          "Hast du schon gegessen?"
+         ],
+         [
+          "F1",
+          "Nein, ich habe großen Hunger!"
+         ],
+         [
+          "M1",
+          "Gut, dann essen wir um halb sieben. Ich hole dich ab."
          ]
         ],
         "titulo": "Text 4"
@@ -105404,11 +107248,31 @@
         "lineas": [
          [
           "F2",
-          "Was kosten die Äpfel?"
+          "Guten Tag! Was kosten die Äpfel?"
          ],
          [
           "M2",
           "Das Kilo zwei Euro neunundneunzig."
+         ],
+         [
+          "F2",
+          "Und sind sie süß?"
+         ],
+         [
+          "M2",
+          "Die roten sind süß, die grünen ein bisschen sauer."
+         ],
+         [
+          "F2",
+          "Dann möchte ich zwei Kilo rote. Ich mache einen Kuchen für meine Familie."
+         ],
+         [
+          "M2",
+          "Oh, lecker! Noch etwas?"
+         ],
+         [
+          "F2",
+          "Nein, das ist alles. Danke."
          ]
         ],
         "titulo": "Text 5"
@@ -105430,11 +107294,27 @@
         "lineas": [
          [
           "F3",
-          "Machst du Hausaufgaben?"
+          "Paul, das Essen ist fertig! Hörst du mich nicht? Was machst du denn? Machst du Hausaufgaben?"
          ],
          [
           "M3",
           "Nein, ich höre Musik. Die Hausaufgaben mache ich später."
+         ],
+         [
+          "F3",
+          "Und wann ist später?"
+         ],
+         [
+          "M3",
+          "Nach dem Essen, Mama. Es ist nicht viel, nur Englisch."
+         ],
+         [
+          "F3",
+          "Gut. Aber dann ohne Musik! Und jetzt komm bitte, Papa wartet schon."
+         ],
+         [
+          "M3",
+          "Ja, ich komme!"
          ]
         ],
         "titulo": "Text 6"
@@ -105674,6 +107554,26 @@
          [
           "M1",
           "Da hinten, neben der Kasse."
+         ],
+         [
+          "F1",
+          "Wo ist die Kasse? Das Kaufhaus ist so groß!"
+         ],
+         [
+          "M1",
+          "Gehen Sie hier geradeaus und an den Jacken vorbei."
+         ],
+         [
+          "F1",
+          "Ah ja, jetzt sehe ich sie."
+         ],
+         [
+          "M1",
+          "Aber gehen Sie schnell. Wir schließen in fünf Minuten."
+         ],
+         [
+          "F1",
+          "Oh! Vielen Dank und einen schönen Abend!"
          ]
         ],
         "titulo": "Text 1"
@@ -105694,8 +107594,12 @@
         "veces": 2,
         "lineas": [
          [
+          "F2",
+          "Guten Morgen! Was darf es heute sein?"
+         ],
+         [
           "M2",
-          "Die Kirschen sind aber teuer."
+          "Ich möchte Obst kaufen. Oh, die Kirschen sind aber teuer."
          ],
          [
           "F2",
@@ -105704,6 +107608,22 @@
          [
           "M2",
           "Gut, dann ein Kilo Erdbeeren."
+         ],
+         [
+          "F2",
+          "Hier, bitte. Sie sind ganz frisch, von heute Morgen."
+         ],
+         [
+          "M2",
+          "Schön! Meine Kinder essen sie gern mit Joghurt."
+         ],
+         [
+          "F2",
+          "Meine auch! Das macht vier Euro."
+         ],
+         [
+          "M2",
+          "Bitte schön."
          ]
         ],
         "titulo": "Text 2"
@@ -105723,12 +107643,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Guten Tag, Reisezentrum."
+         ],
+         [
           "F3",
-          "Wie lange fährt der Zug nach Hamburg?"
+          "Guten Tag! Ich möchte am Samstag fahren. Wie lange fährt der Zug nach Hamburg?"
          ],
          [
           "M3",
           "Ungefähr drei Stunden."
+         ],
+         [
+          "F3",
+          "Gut. Und wann fährt er?"
+         ],
+         [
+          "M3",
+          "Um neun und um elf Uhr."
+         ],
+         [
+          "F3",
+          "Dann nehme ich den Zug um neun. Muss ich umsteigen?"
+         ],
+         [
+          "M3",
+          "Nein, er fährt direkt."
+         ],
+         [
+          "F3",
+          "Wunderbar!"
          ]
         ],
         "titulo": "Text 3"
@@ -105749,11 +107693,31 @@
         "lineas": [
          [
           "M1",
-          "Was machen Sie beruflich?"
+          "Hallo, ich bin Lars, ein Freund von Sabine."
          ],
          [
           "F1",
-          "Ich bin Architektin."
+          "Hallo Lars! Ich bin Inés. Schöne Party, oder?"
+         ],
+         [
+          "M1",
+          "Ja, sehr schön! Was machst du beruflich?"
+         ],
+         [
+          "F1",
+          "Ich bin Architektin. Ich plane Häuser und Schulen."
+         ],
+         [
+          "M1",
+          "Oh, das ist interessant! Meine Schwester studiert das auch."
+         ],
+         [
+          "F1",
+          "Und du?"
+         ],
+         [
+          "M1",
+          "Ich arbeite in einem Museum."
          ]
         ],
         "titulo": "Text 4"
@@ -105773,12 +107737,28 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Ich habe zwei Karten für das Fußballspiel! Kommst du mit?"
+         ],
+         [
           "F2",
-          "Ist das Spiel heute?"
+          "Oh ja, gern! Ich war noch nie im Stadion. Ist das Spiel heute?"
          ],
          [
           "M2",
           "Nein, morgen um sechs."
+         ],
+         [
+          "F2",
+          "Sehr gut, da habe ich Zeit. Wo treffen wir uns?"
+         ],
+         [
+          "M2",
+          "Um fünf am Bahnhof. Zieh dich warm an!"
+         ],
+         [
+          "F2",
+          "Mache ich. Ich bringe auch etwas zu essen mit."
          ]
         ],
         "titulo": "Text 5"
@@ -105799,12 +107779,36 @@
         "veces": 2,
         "lineas": [
          [
+          "F3",
+          "Noch drei Tage, dann haben wir Urlaub!"
+         ],
+         [
           "M3",
-          "Was macht ihr im Urlaub?"
+          "Schön! Was macht ihr denn?"
          ],
          [
           "F3",
           "Wir fahren an einen See und fahren jeden Tag Boot."
+         ],
+         [
+          "M3",
+          "Könnt ihr dort auch schwimmen?"
+         ],
+         [
+          "F3",
+          "Nein, das Wasser ist zu kalt."
+         ],
+         [
+          "M3",
+          "Und wo wohnt ihr?"
+         ],
+         [
+          "F3",
+          "In einem kleinen Haus im Wald. Es gibt dort kein Internet!"
+         ],
+         [
+          "M3",
+          "Das finde ich super."
          ]
         ],
         "titulo": "Text 6"
@@ -106039,11 +108043,31 @@
         "lineas": [
          [
           "F1",
-          "Eine Kugel Schokolade, bitte."
+          "Hallo! Eine Kugel Schokolade, bitte."
          ],
          [
           "M1",
-          "Ein Euro fünfzig."
+          "Gern. Das macht einen Euro fünfzig."
+         ],
+         [
+          "F1",
+          "Hier, bitte. Haben Sie auch Tische?"
+         ],
+         [
+          "M1",
+          "Ja, draußen in der Sonne."
+         ],
+         [
+          "F1",
+          "Schön, dort warte ich auf meine Freundin."
+         ],
+         [
+          "M1",
+          "Möchten Sie auch einen Kaffee?"
+         ],
+         [
+          "F1",
+          "Vielleicht später. Danke!"
          ]
         ],
         "titulo": "Text 1"
@@ -106065,11 +108089,35 @@
         "lineas": [
          [
           "M2",
-          "Was kaufst du für deine Mutter?"
+          "Am Sonntag ist Muttertag!"
+         ],
+         [
+          "F2",
+          "Ich weiß. Ich gehe morgen einkaufen."
+         ],
+         [
+          "M2",
+          "Und was kaufst du für deine Mutter?"
          ],
          [
           "F2",
           "Blumen. Sie liebt Blumen."
+         ],
+         [
+          "M2",
+          "Meine Mutter auch. Aber sie hat eine Allergie."
+         ],
+         [
+          "F2",
+          "Oh, schade. Und was schenkst du ihr?"
+         ],
+         [
+          "M2",
+          "Ich lade sie ins Restaurant ein."
+         ],
+         [
+          "F2",
+          "Das ist auch sehr schön. Da freut sie sich sicher!"
          ]
         ],
         "titulo": "Text 2"
@@ -106090,11 +108138,35 @@
         "lineas": [
          [
           "M3",
-          "Wann kommt der nächste Bus?"
+          "Hallo! Warten Sie auch auf den Bus?"
+         ],
+         [
+          "F3",
+          "Ja, ich fahre ins Zentrum."
+         ],
+         [
+          "M3",
+          "Ich auch. Wann kommt denn der nächste?"
          ],
          [
           "F3",
           "In fünf Minuten."
+         ],
+         [
+          "M3",
+          "Gut. Heute ist es wirklich kalt!"
+         ],
+         [
+          "F3",
+          "Ja, und gestern hat es geschneit."
+         ],
+         [
+          "M3",
+          "Ist der Bus immer pünktlich?"
+         ],
+         [
+          "F3",
+          "Meistens. Nur bei Schnee kommt er manchmal später."
          ]
         ],
         "titulo": "Text 3"
@@ -106115,11 +108187,31 @@
         "lineas": [
          [
           "F1",
-          "Wohnst du noch in Berlin?"
+          "Tobias! Das ist ja eine Überraschung!"
+         ],
+         [
+          "M1",
+          "Hallo Anke! Wie geht es dir?"
+         ],
+         [
+          "F1",
+          "Gut, danke! Sag mal, wohnst du noch in Berlin?"
          ],
          [
           "M1",
           "Nein, jetzt wohne ich in Leipzig."
+         ],
+         [
+          "F1",
+          "Und gefällt es dir dort?"
+         ],
+         [
+          "M1",
+          "Ja, sehr. Die Stadt ist schön, und die Wohnungen sind nicht so teuer. Komm mich doch besuchen!"
+         ],
+         [
+          "F1",
+          "Gern!"
          ]
         ],
         "titulo": "Text 4"
@@ -106140,11 +108232,31 @@
         "lineas": [
          [
           "M2",
-          "Was hat Ihr Sohn?"
+          "Guten Tag, kommen Sie bitte herein."
+         ],
+         [
+          "F2",
+          "Danke, Herr Doktor. Tim, gib dem Doktor die Hand."
+         ],
+         [
+          "M2",
+          "Hallo Tim! Was hat er denn?"
          ],
          [
           "F2",
           "Er hat Zahnschmerzen."
+         ],
+         [
+          "M2",
+          "Seit wann?"
+         ],
+         [
+          "F2",
+          "Seit gestern Abend. Er hat nicht geschlafen und isst nichts."
+         ],
+         [
+          "M2",
+          "Dann machen wir den Mund einmal auf, Tim. Keine Angst, das geht schnell!"
          ]
         ],
         "titulo": "Text 5"
@@ -106165,12 +108277,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Endlich Feierabend!"
+         ],
+         [
           "F3",
-          "Was machst du in der Freizeit?"
+          "Ja, und morgen ist Samstag. Was machst du in deiner Freizeit?"
          ],
          [
           "M3",
           "Ich angle gern am See."
+         ],
+         [
+          "F3",
+          "Das finde ich langweilig. Man sitzt nur und wartet!"
+         ],
+         [
+          "M3",
+          "Nein, es ist so schön ruhig dort. Ich denke dann nicht an die Arbeit."
+         ],
+         [
+          "F3",
+          "Und isst du die Fische auch?"
+         ],
+         [
+          "M3",
+          "Ja, mit Kartoffeln!"
          ]
         ],
         "titulo": "Text 6"
@@ -106404,12 +108536,36 @@
         "veces": 2,
         "lineas": [
          [
+          "M1",
+          "Guten Tag! Eine Fahrkarte für den Zug nach Köln, bitte."
+         ],
+         [
           "F1",
-          "Wo möchten Sie sitzen?"
+          "Gern. Fahren Sie heute?"
          ],
          [
           "M1",
-          "Am Fenster, bitte."
+          "Ja, um zwei Uhr."
+         ],
+         [
+          "F1",
+          "Und wo möchten Sie sitzen?"
+         ],
+         [
+          "M1",
+          "Am Fenster, bitte. Dann kann ich hinaussehen."
+         ],
+         [
+          "F1",
+          "Kein Problem, da ist noch ein Platz frei. Wagen sechs, Platz vierzig."
+         ],
+         [
+          "M1",
+          "Sehr schön."
+         ],
+         [
+          "F1",
+          "Das macht dreißig Euro, bitte."
          ]
         ],
         "titulo": "Text 1"
@@ -106431,11 +108587,35 @@
         "lineas": [
          [
           "M2",
-          "Und für Sie?"
+          "Guten Tag, haben Sie schon gewählt?"
+         ],
+         [
+          "F2",
+          "Ja. Mein Mann möchte nur einen Kaffee."
+         ],
+         [
+          "M2",
+          "Gern. Und für Sie?"
          ],
          [
           "F2",
           "Ein Stück Apfelkuchen, bitte. Mit Sahne."
+         ],
+         [
+          "M2",
+          "Tut mir leid, der Kuchen ist noch warm. Ist das in Ordnung?"
+         ],
+         [
+          "F2",
+          "Oh ja, warm schmeckt er am besten!"
+         ],
+         [
+          "M2",
+          "Und etwas zu trinken?"
+         ],
+         [
+          "F2",
+          "Einen Tee, bitte."
          ]
         ],
         "titulo": "Text 2"
@@ -106456,11 +108636,35 @@
         "lineas": [
          [
           "F3",
-          "Was kostet die Waschmaschine?"
+          "Guten Tag, unsere alte Waschmaschine ist kaputt. Was kostet die hier?"
          ],
          [
           "M3",
           "Sie hat 499 Euro gekostet, heute nur 399."
+         ],
+         [
+          "F3",
+          "Das ist ein guter Preis. Können Sie sie zu uns bringen?"
+         ],
+         [
+          "M3",
+          "Ja, das ist kostenlos. Wohnen Sie hier in der Stadt?"
+         ],
+         [
+          "F3",
+          "Ja, im dritten Stock."
+         ],
+         [
+          "M3",
+          "Gibt es einen Aufzug?"
+         ],
+         [
+          "F3",
+          "Ja, zum Glück!"
+         ],
+         [
+          "M3",
+          "Dann kommen wir am Dienstag."
          ]
         ],
         "titulo": "Text 3"
@@ -106481,11 +108685,31 @@
         "lineas": [
          [
           "M1",
-          "Kommst du im Februar nach Berlin?"
+          "Hallo Laura, hier ist Finn aus Berlin! Kommst du im Februar zu uns?"
          ],
          [
           "F1",
           "Nein, im Februar habe ich keine Zeit. Ich komme im März."
+         ],
+         [
+          "M1",
+          "Wie schön! Wie lange bleibst du?"
+         ],
+         [
+          "F1",
+          "Vier Tage. Kann ich bei euch schlafen?"
+         ],
+         [
+          "M1",
+          "Natürlich, wir haben ein Sofa."
+         ],
+         [
+          "F1",
+          "Danke! Dann gehen wir zusammen ins Museum."
+         ],
+         [
+          "M1",
+          "Ja, und ich zeige dir mein Lieblingscafé."
          ]
         ],
         "titulo": "Text 4"
@@ -106506,11 +108730,35 @@
         "lineas": [
          [
           "F2",
-          "Wie heißt deine Tochter? Lena?"
+          "Oh, was für ein süßes Kind!"
+         ],
+         [
+          "M2",
+          "Danke! Das ist meine Tochter."
+         ],
+         [
+          "F2",
+          "Wie heißt sie? Lena?"
          ],
          [
           "M2",
           "Nein, Lina. Mit i."
+         ],
+         [
+          "F2",
+          "Ein schöner Name! Und wie alt ist sie?"
+         ],
+         [
+          "M2",
+          "Zwei Jahre. Sie spricht schon viel."
+         ],
+         [
+          "F2",
+          "Hallo Lina! Hast du einen Teddy?"
+         ],
+         [
+          "M2",
+          "Ja, den nimmt sie immer mit. Auch ins Bett."
          ]
         ],
         "titulo": "Text 5"
@@ -106532,11 +108780,31 @@
         "lineas": [
          [
           "M3",
-          "Gehst du zur Bank?"
+          "Hallo Eva! Wohin gehst du so schnell? Musst du zur Bank?"
          ],
          [
           "F3",
           "Nein, zur Apotheke. Ich brauche Tabletten."
+         ],
+         [
+          "M3",
+          "Bist du krank?"
+         ],
+         [
+          "F3",
+          "Nein, mein Mann ist krank. Er hat Fieber und liegt im Bett."
+         ],
+         [
+          "M3",
+          "Oh, das tut mir leid!"
+         ],
+         [
+          "F3",
+          "Danke. Ich koche ihm auch eine Suppe."
+         ],
+         [
+          "M3",
+          "Gute Besserung für ihn!"
          ]
         ],
         "titulo": "Text 6"
@@ -106771,11 +109039,31 @@
         "lineas": [
          [
           "M1",
-          "Passt die Hose?"
+          "Hallo, alles in Ordnung? Passt die Hose?"
          ],
          [
           "F1",
           "Nein, Größe 36 ist zu klein. Haben Sie 38?"
+         ],
+         [
+          "M1",
+          "Einen Moment, ich sehe nach … Ja, hier. Aber nur in Schwarz."
+         ],
+         [
+          "F1",
+          "Schwarz ist gut, das passt immer."
+         ],
+         [
+          "M1",
+          "Möchten Sie auch eine Bluse dazu?"
+         ],
+         [
+          "F1",
+          "Nein danke, ich habe schon so viele. Was kostet die Hose?"
+         ],
+         [
+          "M1",
+          "Vierzig Euro."
          ]
         ],
         "titulo": "Text 1"
@@ -106796,12 +109084,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Ich gehe in den Schreibwarenladen. Morgen beginnt mein Deutschkurs!"
+         ],
+         [
           "F2",
-          "Brauchst du Kulis?"
+          "Schön! Was brauchst du denn? Brauchst du Kulis?"
          ],
          [
           "M2",
           "Nein, nur ein Heft."
+         ],
+         [
+          "F2",
+          "Und ein Wörterbuch?"
+         ],
+         [
+          "M2",
+          "Nein, ich habe eins auf dem Handy."
+         ],
+         [
+          "F2",
+          "Gut. Wann beginnt der Kurs?"
+         ],
+         [
+          "M2",
+          "Um neun. Ich bin schon ein bisschen nervös!"
          ]
         ],
         "titulo": "Text 2"
@@ -106821,12 +109129,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Sportstudio Fit, guten Tag."
+         ],
+         [
           "F3",
-          "Wann ist der Yogakurs?"
+          "Hallo! Ich möchte mehr Sport machen. Haben Sie auch Yoga? Wann ist der Kurs?"
          ],
          [
           "M3",
           "Jeden Donnerstag um 18 Uhr."
+         ],
+         [
+          "F3",
+          "Das passt gut. Wie viele Leute sind im Kurs?"
+         ],
+         [
+          "M3",
+          "Zwölf. Die Lehrerin ist sehr nett."
+         ],
+         [
+          "F3",
+          "Was muss ich mitbringen?"
+         ],
+         [
+          "M3",
+          "Nur bequeme Kleidung und ein Handtuch. Die erste Stunde kostet nichts."
          ]
         ],
         "titulo": "Text 3"
@@ -106847,11 +109175,31 @@
         "lineas": [
          [
           "M1",
-          "Wo ist mein Handy?"
+          "Ich muss los, aber ich finde mein Handy nicht! Wo ist es nur?"
          ],
          [
           "F1",
-          "In deiner Jacke."
+          "Hast du in deiner Jacke gesucht? Da ist es immer."
+         ],
+         [
+          "M1",
+          "Moment … Ja, du hast recht, da ist es!"
+         ],
+         [
+          "F1",
+          "Siehst du? Jeden Morgen suchst du etwas."
+         ],
+         [
+          "M1",
+          "Stimmt. Gestern war es der Schlüssel."
+         ],
+         [
+          "F1",
+          "Jetzt geh, dein Bus kommt gleich!"
+         ],
+         [
+          "M1",
+          "Danke, bis heute Abend!"
          ]
         ],
         "titulo": "Text 4"
@@ -106871,12 +109219,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M2",
+          "Bist du fertig?"
+         ],
+         [
           "F2",
-          "Wie spät ist es?"
+          "Nein, ich trinke noch meinen Kaffee. Wie spät ist es denn?"
          ],
          [
           "M2",
           "Zwanzig nach acht. Wir müssen los!"
+         ],
+         [
+          "F2",
+          "Oh! Wann beginnt der Kurs?"
+         ],
+         [
+          "M2",
+          "Um neun. Aber der Bus fährt in fünf Minuten."
+         ],
+         [
+          "F2",
+          "Gut, ich ziehe schnell die Schuhe an."
+         ],
+         [
+          "M2",
+          "Und vergiss dein Buch nicht!"
          ]
         ],
         "titulo": "Text 5"
@@ -106897,12 +109265,32 @@
         "veces": 2,
         "lineas": [
          [
+          "M3",
+          "Es regnet, und mir ist so langweilig."
+         ],
+         [
           "F3",
-          "Spielst du Karten?"
+          "Dann spielen wir doch etwas! Spielst du gern Karten?"
          ],
          [
           "M3",
           "Nein, Karten nicht. Ich spiele gern Schach."
+         ],
+         [
+          "F3",
+          "Schach? Das kann ich leider nicht."
+         ],
+         [
+          "M3",
+          "Ich zeige es dir. Es ist nicht schwer."
+         ],
+         [
+          "F3",
+          "Gut! Wer hat es dir gezeigt?"
+         ],
+         [
+          "M3",
+          "Mein Opa. Wir spielen jeden Sonntag. Möchtest du Weiß oder Schwarz?"
          ]
         ],
         "titulo": "Text 6"
