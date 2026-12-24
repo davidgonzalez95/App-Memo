@@ -5,7 +5,7 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 ## Reglas de trabajo
 - Cambios completos, nada a medias. Si algo no se puede, decirlo claro.
 - Cada versión: subir `versionCode` y `versionName` en `AndroidManifest.xml` y el texto `"versión X.Y"` en `MainActivity.java` (busca `versión `).
-- Compilar: `./build.sh` → `out/Memo.apk`. La llave `memo.keystore` y su contraseña `firma.env` están en el repo (privado, por decisión de David). El repo NUNCA debe hacerse público. No subir APKs. Herramientas: `apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23`.
+- Compilar: `./build.sh` → `out/Memo.apk`. Desde la 4.35 la llave (`memo2.keystore` + `firma2.env`) está FUERA del repo, en `/mnt/project-files/firma/` (o `MEMO_FIRMA`; en Actions, secretos `MEMO_KEYSTORE_B64` y `MEMO_KS_PASS`); nunca subirla. `firma/linaje.bin` une la llave antigua con la nueva: no borrarlo. La antigua (`memo.keystore`) sigue en el historial: no firmar nada más con ella. No subir APKs. Herramientas: `apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23`.
 - No hay emulador: nada se prueba en el móvil desde la nube. Decir qué se ha comprobado y qué no.
 - Diseño: odia lo que "parece hecho por IA" (píldoras, números gigantes, todo en recuadros redondeados, rellenos). Progreso imita las gráficas de AnkiDroid.
 - Mejor sin foto que una foto sin relación con la palabra. No inventar datos.
