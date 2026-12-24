@@ -655,13 +655,18 @@ public class Temario {
 
     /**
      * El color del día, aclarado (en oscuro) u oscurecido (en claro) lo justo para leerse bien como letra,
-     * tanto sobre el fondo de la pantalla como sobre su propia caja suave: contraste mínimo 7:1 en oscuro y 5,5:1 en claro y en azul.
+     * tanto sobre el fondo de la pantalla como sobre su propia caja suave. Primero se le sube el brillo sin
+     * quitarle color, y solo si no basta se acerca al blanco.
      */
     public static int legible(int c) {
-        int hacia = UI.oscuro ? android.graphics.Color.WHITE : android.graphics.Color.BLACK;
-        double minimo = UI.oscuro && !UI.azul ? 7 : 5.5;
+        double fondo = UI.azul ? 4.6 : UI.oscuro ? 9 : 5.5, caja = UI.azul ? 3 : UI.oscuro ? 6.5 : 4.6;
+        int max = Math.max(android.graphics.Color.red(c), Math.max(android.graphics.Color.green(c), android.graphics.Color.blue(c)));
+        float k = 255f / Math.max(1, max);
+        int vivo = android.graphics.Color.rgb((int) (android.graphics.Color.red(c) * k), (int) (android.graphics.Color.green(c) * k), (int) (android.graphics.Color.blue(c) * k));
         int r = c;
-        for (int i = 1; i <= 20 && Math.min(contraste(r, UI.BLANCO), contraste(r, suave(r))) < minimo; i++) r = mezcla(c, hacia, i / 20f);
+        for (int i = 1; i <= 40 && (contraste(r, UI.BLANCO) < fondo || contraste(r, suave(r)) < caja); i++)
+            r = !UI.oscuro ? mezcla(c, android.graphics.Color.BLACK, i / 40f)
+                : i <= 20 ? mezcla(c, vivo, i / 20f) : mezcla(vivo, android.graphics.Color.WHITE, (i - 20) / 20f);
         return r;
     }
 
@@ -898,6 +903,8 @@ public class Temario {
     /** Texto con **negrita** de las tarjetas. */
     public static CharSequence negritas(String x, int color) {
         SpannableStringBuilder sb = new SpannableStringBuilder();
+        // Guion que no se separa de su terminación al partir la línea (-em, -er).
+        x = x.replaceAll("(^|[\\s*(])-(?=\\p{L})", "$1\u2011");
         String[] p = x.split("\\*\\*", -1);
         for (int i = 0; i < p.length; i++) {
             int ini = sb.length();
