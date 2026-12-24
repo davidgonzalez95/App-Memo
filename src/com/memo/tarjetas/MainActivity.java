@@ -1178,11 +1178,19 @@ public class MainActivity extends Activity {
         });
         c.addView(s1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(s1, this, 0, 12, 0, 0);
-        View s2 = segmentado(new String[]{tid.equals("de") ? "Un día" : "Por tema", "Al azar de todos"}, mez ? 1 : 0, new Estadisticas.Elige() {
+        View s2 = segmentado(new String[]{tid.equals("de") ? "Un día" : "Por tema", "Al azar"}, mez ? 1 : 0, new Estadisticas.Elige() {
             @Override public void k(int i) { col.aj.pon("temarioEjMez", i == 1); rehace.run(); }
         });
         c.addView(s2, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(s2, this, 0, 8, 0, 0);
+        // «Solo lo que repaso»: los días (o las preguntas de los días) con alguna tarjeta de teoría ya empezada en Mazos.
+        final boolean solo = col.aj.si("temarioEjSolo", false);
+        final java.util.Set<String> rep = solo ? Temario.repasando(this, col.aj, tid) : null;
+        View s4 = segmentado(new String[]{"Todo el temario", "Solo lo que repaso"}, solo ? 1 : 0, new Estadisticas.Elige() {
+            @Override public void k(int i) { col.aj.pon("temarioEjSolo", i == 1); rehace.run(); }
+        });
+        c.addView(s4, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(s4, this, 0, 8, 0, 0);
         LinearLayout fm = UI.fila(this);
         fm.setGravity(Gravity.CENTER_VERTICAL);
         fm.addView(UI.texto(this, "Máximo", 14, UI.GRIS));
@@ -1196,13 +1204,26 @@ public class MainActivity extends Activity {
         UI.margen(s3, this, 12, 0, 0, 0);
         c.addView(fm, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(fm, this, 0, 8, 0, 6);
+        if (solo && rep.isEmpty()) {
+            TextView no = UI.texto(this, "Aún no has empezado ninguna tarjeta de " + (tid.equals("de") ? "alemán" : "Databricks") + ". Estudia alguna en Mazos y aquí saldrán los ejercicios de ese día.", 14, UI.GRIS);
+            c.addView(no);
+            UI.margen(no, this, 0, 18, 0, 6);
+            filaHoja(c, h, "Ir a Mazos", "›", new Runnable() { @Override public void run() { col.aj.pon("gramVista", "mazos"); pinta(); } });
+            return;
+        }
+        if (solo) {
+            TextView dq = UI.texto(this, rep.size() == 1 ? "Estás repasando 1 día del temario." : "Estás repasando " + rep.size() + " días del temario.", 13.5f, UI.GRIS);
+            c.addView(dq);
+            UI.margen(dq, this, 0, 8, 0, 0);
+        }
         if (tid.equals("db")) {
             if (mez) {
-                int n = Temario.preguntasTema(this, -1).size();
+                int n = Temario.preguntasTema(this, -1, rep).size();
+                if (n == 0) return;
                 TextView b = UI.boton(this, "Empezar " + Math.min(max, n) + " preguntas al azar", true);
                 b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                     if (h != null) h.cierra();
-                    startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", -1).putExtra("max", max));
+                    startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", -1).putExtra("max", max).putExtra("repasando", solo));
                 } });
                 c.addView(b);
                 UI.margen(b, this, 0, 14, 0, 0);
@@ -1212,23 +1233,26 @@ public class MainActivity extends Activity {
             c.addView(rotuloHoja("Temas del examen"));
             for (int sec = 0; sec < 7; sec++) {
                 final int k = sec;
-                int n = Temario.preguntasTema(this, sec).size();
+                int n = Temario.preguntasTema(this, sec, rep).size();
+                if (solo && n == 0) continue;
                 filaHoja(c, h, "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec], n > 0 ? n + " preguntas" : "aún sin preguntas", n == 0 ? null : new Runnable() {
                     @Override public void run() {
-                        startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", k).putExtra("max", max));
+                        startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", k).putExtra("max", max).putExtra("repasando", solo));
                     }
                 });
             }
             return;
         }
-        java.util.List<Temario.Dia> dias = Temario.dias(this, "de");
+        java.util.List<Temario.Dia> dias = new java.util.ArrayList<>();
+        for (Temario.Dia d : Temario.dias(this, "de")) if (!Temario.futuro(d) && (!solo || rep.contains(d.id))) dias.add(d);
         if (mez) {
-            int fr = 0, nd = 0;
-            for (Temario.Dia d : dias) { if (Temario.futuro(d)) continue; int n = Temario.frases(this, d).size(); fr += n; if (n > 0) nd++; }
+            int fr = 0;
+            for (Temario.Dia d : dias) fr += Temario.frases(this, d).size();
+            if (fr == 0) return;
             TextView b = UI.boton(this, "Empezar " + Math.min(max, fr) + " frases al azar", true);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 if (h != null) h.cierra();
-                startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "escribe").putExtra("mezcla", true).putExtra("max", max));
+                startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "escribe").putExtra("mezcla", true).putExtra("max", max).putExtra("repasando", solo));
             } });
             c.addView(b);
             UI.margen(b, this, 0, 12, 0, 0);
@@ -1236,7 +1260,7 @@ public class MainActivity extends Activity {
             return;
         }
         Temario.Dia sig = null;
-        for (Temario.Dia d : dias) if (!Temario.futuro(d) && Temario.progreso(col.aj, d)[0] == 0 && !Temario.frases(this, d).isEmpty()) { sig = d; break; }
+        for (Temario.Dia d : dias) if (Temario.progreso(col.aj, d)[0] == 0 && !Temario.frases(this, d).isEmpty()) { sig = d; break; }
         if (sig != null) {
             final Temario.Dia sg = sig;
             // Verde como el resto de botones principales y el título entero (en dos líneas si hace falta).
@@ -1252,7 +1276,6 @@ public class MainActivity extends Activity {
         }
         String semana = null;
         for (final Temario.Dia d : dias) {
-            if (Temario.futuro(d)) continue;
             String sem = Temario.semana(d);
             if (!sem.equals(semana)) { semana = sem; c.addView(rotuloHoja(sem)); }
             int n = Temario.frases(this, d).size();
@@ -1263,6 +1286,7 @@ public class MainActivity extends Activity {
                 }
             });
         }
+        if (solo) return;
         c.addView(rotuloHoja("Temas de siempre"));
         filaHoja(c, h, "Repaso en tarjetas de los temas A1–C1", null, new Runnable() { @Override public void run() {
             startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("repaso", true).putExtra("nivel", "Todos"));
