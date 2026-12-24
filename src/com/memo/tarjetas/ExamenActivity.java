@@ -615,7 +615,9 @@ public class ExamenActivity extends Activity {
         e.setHintTextColor(UI.GRIS);
         e.setHint("Escribe aquí…");
         e.setGravity(Gravity.TOP | Gravity.START);
-        e.setMinLines(w.max > 0 && w.max <= 40 ? (ancha ? 9 : 5) : ancha ? 16 : 9);
+        // En el ordenador, mientras se escribe, la hoja llega hasta abajo de la ventana.
+        if (ancha && !entregado) e.setMinimumHeight(Math.max(UI.dp(this, 200), getResources().getDisplayMetrics().heightPixels - UI.dp(this, 330)));
+        else e.setMinLines(w.max > 0 && w.max <= 40 ? 5 : 9);
         e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         e.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
         e.setPadding(UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12));
