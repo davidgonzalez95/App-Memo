@@ -1,0 +1,29 @@
+[0;93m2026-12-24 10:09:48.046365234 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+0.182	a2h1-4	A2	13	11.5	de-DE-MajaNeural	
+0.118	b1h1-2	B1	25	12.8	de-DE-MajaNeural	
+0.100	tb2h3-1	B2	15	13.7	de-DE-Mia:MAI-Voice-2.1-Flash	
+0.086	b1h1-4	B1	26	14.8	de-DE-KasperNeural	
+0.083	b1h1-1	B1	22	12.7	de-AT-JonasNeural	
+0.074	b2h1-4	B2	30	15.5	de-DE-KillianNeural	
+0.071	a1h1-2	A1	13	6.0	de-DE-ChristophNeural,de-DE-AmalaNeural	
+0.068	b1h1-3	B1	23	13.1	de-DE-Seraphina:DragonLatestNeural	
+0.059	a2h1-2	A2	19	10.9	de-DE-TanjaNeural	
+0.056	b2h1-2	B2	34	15.9	de-DE-ConradNeural	
+0.053	a2h1-1	A2	16	9.7	de-DE-ElkeNeural	
+0.049	tb1-3	B1	20	14.0	de-DE-Harper:MAI-Voice-2.1-Flash	
+0.046	c1h2	C1	258	12.8	de-DE-ChristophNeural,de-DE-AmalaNeural	
+0.042	c1h1	C1	244	14.1	de-DE-MajaNeural	
+0.036	tc1h1-5	C1	15	13.6	de-DE-Harper:MAI-Voice-2.1-Flash	
+0.035	c1h3-2	C1	89	12.4	de-AT-IngridNeural,de-DE-LouisaNeural	
+0.028	b2h2	B2	126	15.9	de-DE-Grant:MAI-Voice-2.1-Flash,de-DE-Harper:MAI-Voice-2.1-Flash	
+0.026	c1h3-1	C1	83	14.6	de-DE-Mia:MAI-Voice-2.1-Flash,de-DE-Grant:MAI-Voice-2.1-Flash,de-DE-ElkeNeural	
+0.026	b2h4	B2	236	15.2	de-DE-Seraphina:DragonLatestNeural	
+0.000	tc1h1-8	C1	12	16.3	de-DE-Grant:MAI-Voice-2.1-Flash	
+0.000	tc1h1-7	C1	11	14.9	de-DE-Seraphina:DragonLatestNeural	
+0.000	b2h1-3	B2	26	15.0	de-DE-Mia:MAI-Voice-2.1-Flash	
+0.000	b2h1-1	B2	41	12.8	de-DE-LouisaNeural	
+0.000	a2h1-3	A2	11	12.3	de-DE-ConradNeural	
+0.000	a1h1-4	A1	18	7.8	de-DE-KasperNeural,de-DE-LouisaNeural	
+0.000	a1h1-3	A1	16	7.7	de-DE-ElkeNeural,de-DE-KillianNeural	
+0.000	a1h1-1	A1	13	6.3	de-DE-MajaNeural,de-DE-BerndNeural	
