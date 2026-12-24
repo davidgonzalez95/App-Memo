@@ -547,16 +547,9 @@ public class Imagenes {
     }
 
     /** Quita las fotos que la app puso sola (memo_*_w; también lumo_*_w de versiones antiguas). Devuelve cuántas. */
-    public static int quitaAutomaticas(android.content.Context a) { return quita(a, false); }
-
-    /** Quita todas las fotos que vienen de Internet a través de Memo, también las del mazo (memo_<nid>.jpg) y las
-     *  elegidas en el buscador (memo_<nid>_<n>): antes se aceptaban licencias con derechos (CC BY, BY-SA, NC…).
-     *  Las automáticas se vuelven a buscar solo entre fotos de dominio público o CC0. Devuelve cuántas notas cambian. */
-    public static int quitaConDerechos(android.content.Context a) { return quita(a, true); }
-
-    static int quita(android.content.Context a, boolean todas) {
+    public static int quitaAutomaticas(android.content.Context a) {
         Col col = Col.get(a);
-        String fich = todas ? "(?:lumo|memo)_\\d+(?:_w|_\\d+)?\\.(?:jpg|jpeg|png|webp)" : "(?:lumo|memo)_\\d+_w\\.(?:jpg|png)";
+        String fich = "(?:lumo|memo)_\\d+_w\\.(?:jpg|png)";
         int n = 0;
         java.util.List<long[]> ids = new java.util.ArrayList<>();
         try (android.database.Cursor c = col.db.rawQuery("SELECT id FROM notes WHERE (flds LIKE '%lumo_%' OR flds LIKE '%memo_%')", null)) {
@@ -780,7 +773,7 @@ public class Imagenes {
         final Col col = Col.get(a);
         final List<Long> nids = new ArrayList<>();
         try (android.database.Cursor k = col.db.rawQuery("SELECT DISTINCT n.id, n.flds, n.mid FROM notes n JOIN cards c ON c.nid=n.id WHERE "
-                + (d == null ? "1=1" : "c.did IN " + Col.enLista(col.idsSubarbol(d))) + " AND n.flds NOT LIKE '%<img%'", null)) {
+                + "c.did IN " + Col.enLista(col.idsSubarbol(d)) + " AND n.flds NOT LIKE '%<img%'", null)) {
             cargaElegidas(a);
             while (k.moveToNext()) {
                 String el = ELEGIDA.get(k.getLong(0));
@@ -788,7 +781,7 @@ public class Imagenes {
                 if (vale && !col.aj.si("sinImg_" + k.getLong(0), false)) nids.add(k.getLong(0));
             }
         }
-        if (nids.isEmpty()) { android.widget.Toast.makeText(a, d == null ? "Todas las palabras ya tienen imagen." : "Todas las palabras de este mazo ya tienen imagen.", android.widget.Toast.LENGTH_LONG).show(); return; }
+        if (nids.isEmpty()) { android.widget.Toast.makeText(a, "Todas las palabras de este mazo ya tienen imagen.", android.widget.Toast.LENGTH_LONG).show(); return; }
         final Hoja h = new Hoja(a, "Poniendo imágenes");
         final TextView estado = UI.texto(a, "0 de " + nids.size() + " palabras…", 14.5f, UI.GRIS);
         h.anade(estado);

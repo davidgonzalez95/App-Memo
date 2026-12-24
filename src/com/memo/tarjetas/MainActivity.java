@@ -3166,23 +3166,6 @@ public class MainActivity extends Activity {
         interruptor(t, "Tipo de palabra", null, "tipoPalabra", aj.si("tipoPalabra", true));
         interruptor(t, "Mostrar imágenes", null, "imagenes", aj.mostrarImagenes());
         interruptor(t, "Imágenes automáticas", "Busca una foto para cada palabra", "imgAuto", aj.imagenesAuto());
-        boton(t, "Descargar todas las fotos ahora", "si no, se bajan solas con Wi-Fi", new Runnable() {
-            @Override public void run() { Imagenes.todoElMazo(MainActivity.this, null, refresca); }
-        });
-        boton(t, "Quitar las imágenes automáticas", "y buscarlas de nuevo", new Runnable() {
-            @Override public void run() {
-                Hoja.confirma(MainActivity.this, "¿Quitar las imágenes automáticas?", "Se quitan las fotos que puso la app (no las tuyas ni las del mazo). Se vuelven a buscar, con más cuidado, al ver cada tarjeta.", "Quitarlas", true, new Runnable() {
-                    @Override public void run() { int n = Imagenes.quitaAutomaticas(MainActivity.this); Toast.makeText(MainActivity.this, n + " imágenes quitadas", Toast.LENGTH_SHORT).show(); }
-                });
-            }
-        });
-        boton(t, "Quitar fotos con derechos de autor", "y buscar otras de dominio público o CC0", new Runnable() {
-            @Override public void run() {
-                Hoja.confirma(MainActivity.this, "¿Quitar las fotos que pueden tener derechos?", "Se quitan todas las fotos que Memo bajó de Internet: las automáticas, las que venían en el mazo y las que elegiste en el buscador, porque antes se aceptaban licencias con derechos de autor. Las automáticas se vuelven a buscar solo entre fotos de dominio público o CC0. Las imágenes que ya traían tus mazos de AnkiDroid no se tocan.", "Quitarlas", true, new Runnable() {
-                    @Override public void run() { int n = Imagenes.quitaConDerechos(MainActivity.this); Toast.makeText(MainActivity.this, n + " tarjetas sin foto; se buscan de nuevo", Toast.LENGTH_SHORT).show(); }
-                });
-            }
-        });
         } else if (sec == 3) {
         interruptor(t, "Leer automáticamente", null, "audioAuto", aj.audioAuto());
         interruptor(t, "Voz del móvil", "Para tarjetas sin audio", "voz", aj.vozMovil());
@@ -3236,20 +3219,10 @@ public class MainActivity extends Activity {
             boton(t, "Ordenar el inglés por nivel", "Un mazo English con B2, C1 y C2 dentro", new Runnable() { @Override public void run() { ofreceOrdenarIngles(); } });
         boton(t, "Exportar copia de todo", ".colpkg con todos los mazos y todo tu progreso; se abre en AnkiDroid", new Runnable() {
             @Override public void run() {
-                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/octet-stream");
-                i.putExtra(Intent.EXTRA_TITLE, UI.APP + "-" + new SimpleDateFormat("yyyyMMdd", Locale.ROOT).format(new Date()) + ".colpkg");
-                startActivityForResult(i, EXPORTAR);
-            }
-        });
-        boton(t, "Exportar sin audio ni imágenes", ".colpkg ligero: tarjetas y progreso, sin la multimedia", new Runnable() {
-            @Override public void run() {
-                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-                i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/octet-stream");
-                i.putExtra(Intent.EXTRA_TITLE, UI.APP + "-" + new SimpleDateFormat("yyyyMMdd", Locale.ROOT).format(new Date()) + "-sin-multimedia.colpkg");
-                startActivityForResult(i, EXPORTAR_SIN_MEDIA);
+                Hoja h = new Hoja(MainActivity.this, "Exportar copia de todo");
+                h.opcion("Con audio e imágenes", "la copia completa", new Runnable() { @Override public void run() { pideExportar(true); } });
+                h.opcion("Sin audio ni imágenes", "pesa mucho menos: solo tarjetas y progreso", new Runnable() { @Override public void run() { pideExportar(false); } });
+                h.muestra();
             }
         });
         boton(t, "Borrar todo", null, new Runnable() {
@@ -3268,7 +3241,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.41", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.42", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
@@ -3379,6 +3352,15 @@ public class MainActivity extends Activity {
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
         startActivityForResult(i, IMPORTAR);
+    }
+
+    /** Pide dónde guardar la copia de todo, con los archivos de audio e imagen o sin ellos. */
+    void pideExportar(boolean conMedia) {
+        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("application/octet-stream");
+        i.putExtra(Intent.EXTRA_TITLE, UI.APP + "-" + new SimpleDateFormat("yyyyMMdd", Locale.ROOT).format(new Date()) + (conMedia ? "" : "-sin-multimedia") + ".colpkg");
+        startActivityForResult(i, conMedia ? EXPORTAR : EXPORTAR_SIN_MEDIA);
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
