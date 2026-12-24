@@ -2987,7 +2987,7 @@
        ],
        [
         "F1",
-        "Hallo Jan! Ganz gut, danke. Am Anfang war es nicht leicht. Ich kannte dort ja niemanden, und die Wohnungssuche war schrecklich."
+        "Hallo Jan! Ganz gut, danke. Am Anfang war es nicht leicht. Ich kannte dort ja niemanden, und die Wohnungssuche war schrecklich. Manchmal bin ich am Sonntag allein durch die Stadt gelaufen und habe mich gefragt, ob das wirklich eine gute Idee war."
        ],
        [
         "M1",
@@ -2995,7 +2995,15 @@
        ],
        [
         "F1",
-        "Ja, endlich. Die ersten zwei Monate habe ich bei einer Kollegin gewohnt. Jetzt habe ich eine kleine Zweizimmerwohnung, nicht weit vom Büro. Ziemlich teuer, aber ich kann zu Fuß zur Arbeit gehen."
+        "Ja, endlich. Die ersten zwei Monate habe ich bei einer Kollegin gewohnt. Jetzt habe ich eine kleine Zweizimmerwohnung, nicht weit vom Büro. Ziemlich teuer, aber ich kann zu Fuß zur Arbeit gehen. Fünfundvierzig Besichtigungen, stell dir das vor! Bei einer standen über hundert Leute auf der Treppe. Am Ende hat mir eine ältere Dame geholfen, die im gleichen Haus wohnt wie meine Kollegin. Ihr Neffe ist gerade ausgezogen, und sie hat einfach den Vermieter angerufen."
+       ],
+       [
+        "M1",
+        "Da hast du ja richtig Glück gehabt."
+       ],
+       [
+        "F1",
+        "Ja, ohne sie würde ich wahrscheinlich immer noch suchen."
        ],
        [
         "M1",
@@ -3003,7 +3011,7 @@
        ],
        [
         "F1",
-        "Sehr. Das Team ist super, und ich kann viel selbst entscheiden. Nur die Arbeitszeiten sind manchmal lang, besonders wenn wir ein Projekt abschließen müssen."
+        "Sehr. Das Team ist super, und ich kann viel selbst entscheiden. Nur die Arbeitszeiten sind manchmal lang, besonders wenn wir ein Projekt abschließen müssen. Letzten Monat habe ich zweimal bis zehn Uhr abends am Schreibtisch gesessen. Aber dafür kann ich dann an einem anderen Tag später kommen. In meiner alten Firma musste ich bei jeder Kleinigkeit den Chef fragen, das fehlt mir überhaupt nicht."
        ],
        [
         "M1",
@@ -3011,11 +3019,19 @@
        ],
        [
         "F1",
-        "Ich habe angefangen, in einem Chor zu singen. Da habe ich auch die meisten meiner Freunde kennengelernt. Und am Wochenende fahre ich oft in die Berge."
+        "Ich habe angefangen, in einem Chor zu singen. Da habe ich auch die meisten meiner Freunde kennengelernt. Und am Wochenende fahre ich oft in die Berge. Wir proben immer mittwochs, und danach gehen alle noch in ein kleines Lokal um die Ecke."
        ],
        [
         "M1",
-        "Das klingt toll. Ich bin ein bisschen neidisch. Bei mir ist alles wie immer."
+        "Du und singen? In der Schule wolltest du doch nie!"
+       ],
+       [
+        "F1",
+        "Ich weiß, ich habe es selbst nicht geglaubt. Eine Nachbarin hat mich einfach mitgenommen. Im Dezember treten wir sogar in einer Kirche auf, und ich habe jetzt schon furchtbare Angst davor."
+       ],
+       [
+        "M1",
+        "Das klingt toll. Ich bin ein bisschen neidisch. Bei mir ist alles wie immer. Aufstehen, arbeiten, essen, schlafen. Sogar das Café hier an der Ecke hat noch die gleichen Stühle."
        ],
        [
         "F1",
@@ -3023,7 +3039,15 @@
        ],
        [
         "M1",
-        "Ja, zum Projektmanager. Aber das ist neben der Arbeit ganz schön viel. Ich lerne jeden Abend."
+        "Ja, zum Projektmanager. Aber das ist neben der Arbeit ganz schön viel. Ich lerne jeden Abend. Und am Samstag ist auch noch oft Unterricht. Meine Freundin beschwert sich schon, dass sie mich kaum noch sieht. Aber im Juni habe ich die Prüfung, dann ist es zum Glück vorbei."
+       ],
+       [
+        "F1",
+        "Und danach? Bekommst du dann eine bessere Stelle?"
+       ],
+       [
+        "M1",
+        "Das hoffe ich. Mein Chef hat so etwas gesagt, aber versprochen hat er nichts. Wenn nicht, muss ich mich eben woanders bewerben."
        ],
        [
         "F1",
@@ -3031,7 +3055,19 @@
        ],
        [
         "M1",
-        "Gern, vielleicht im Frühling."
+        "Gern, vielleicht im Frühling. Bis dahin habe ich wenigstens den schwersten Teil hinter mir. Darf ich Lisa mitbringen?"
+       ],
+       [
+        "F1",
+        "Natürlich, ich habe sie ja ewig nicht gesehen! Dann zeige ich euch den See, und wir gehen wandern. Nur schnarchen darfst du nicht, die Wände sind ganz dünn."
+       ],
+       [
+        "M1",
+        "Das kann ich leider nicht versprechen! So, jetzt musst du mir aber noch erzählen, wie lange du hier bist."
+       ],
+       [
+        "F1",
+        "Bis Sonntag. Meine Eltern haben mich ganz für sich reserviert, aber morgen Abend könnte ich mich für zwei Stunden davonschleichen."
        ]
       ],
       "titulo": "Gespräch"
@@ -121849,7 +121885,15 @@
        ],
        [
         "F1",
-        "Hallo Markus! Gut, danke. Ich bin gerade auf dem Weg zur Arbeit. Ich habe vor zwei Monaten eine neue Stelle angefangen."
+        "Hallo Markus! Gut, danke. Ich bin gerade auf dem Weg zur Arbeit. Ich habe vor zwei Monaten eine neue Stelle angefangen. Zum Glück fange ich erst um zehn an, heute Morgen habe ich nämlich verschlafen."
+       ],
+       [
+        "M1",
+        "Das ist mir bei dir ja noch nie passiert!"
+       ],
+       [
+        "F1",
+        "Doch, früher ständig, du hast es nur nicht gemerkt."
        ],
        [
         "M1",
@@ -121857,7 +121901,7 @@
        ],
        [
         "F1",
-        "Ja, sechs Jahre lang. Aber das war mir zu langweilig, immer nur am Schreibtisch. Jetzt arbeite ich in einem Reisebüro."
+        "Ja, sechs Jahre lang. Aber das war mir zu langweilig, immer nur am Schreibtisch. Jetzt arbeite ich in einem Reisebüro. Jeden Tag die gleichen Formulare, und am Freitag habe ich schon Angst vor dem Montag gehabt. Meine Schwester hat dann die Anzeige gesehen und sie mir ausgeschnitten."
        ],
        [
         "M1",
@@ -121865,7 +121909,7 @@
        ],
        [
         "F1",
-        "Genau. Und das Beste: Einmal im Jahr darf ich eine Reise machen, um ein Hotel oder ein Land kennenzulernen. Im Herbst fliege ich nach Portugal."
+        "Genau. Und das Beste: Einmal im Jahr darf ich eine Reise machen, um ein Hotel oder ein Land kennenzulernen. Im Herbst fliege ich nach Portugal. Darauf freue ich mich riesig, da war ich nämlich noch nie. Natürlich ist das nicht nur Urlaub. Ich muss mir jeden Tag drei oder vier Hotels ansehen, mit den Leuten dort sprechen und danach einen Bericht schreiben. Aber abends sitzt man dann eben doch am Meer."
        ],
        [
         "M1",
@@ -121873,7 +121917,7 @@
        ],
        [
         "F1",
-        "Nein, leider etwas weniger. Aber das ist mir nicht so wichtig. Ich bin viel zufriedener."
+        "Nein, leider etwas weniger. Aber das ist mir nicht so wichtig. Ich bin viel zufriedener. Ich schlafe besser, ich lache mehr, und mein Mann sagt, ich bin wieder die Alte. Anstrengend ist es natürlich auch. Letzte Woche hat ein Kunde zwei Stunden lang mit mir über Inseln gesprochen, und am Ende hat er gesagt, er bleibt doch lieber zu Hause!"
        ],
        [
         "M1",
@@ -121881,7 +121925,7 @@
        ],
        [
         "F1",
-        "Ja, aber das Reisebüro ist mitten in der Stadt, da gibt es keine Parkplätze. Ich habe mein Auto verkauft und fahre jetzt mit dem Bus. Und du? Was machst du so?"
+        "Ja, aber das Reisebüro ist mitten in der Stadt, da gibt es keine Parkplätze. Ich habe mein Auto verkauft und fahre jetzt mit dem Bus. Und du? Was machst du so? Er hält direkt vor der Tür. Und morgens kann ich dabei lesen, das ist richtig gemütlich, wenn ich einen Sitzplatz bekomme."
        ],
        [
         "M1",
@@ -121889,15 +121933,39 @@
        ],
        [
         "F1",
-        "Herzlichen Glückwunsch! Wie heißt sie?"
+        "Herzlichen Glückwunsch! Wie heißt sie? Und ich rede die ganze Zeit nur von mir! Warum hast du denn nichts gesagt?"
        ],
        [
         "M1",
-        "Emma. Ich bin gerade in Elternzeit, zwei Monate lang. Ich fahre jetzt zum Kinderarzt, meine Frau kommt mit Emma direkt dorthin."
+        "Emma. Ich bin gerade in Elternzeit, zwei Monate lang. Ich fahre jetzt zum Kinderarzt, meine Frau kommt mit Emma direkt dorthin. Heute ist nur die erste große Untersuchung, sie ist ganz gesund."
        ],
        [
         "F1",
-        "Ach, wie schön. Dann grüß deine Frau von mir!"
+        "Und? Schlaft ihr überhaupt noch?"
+       ],
+       [
+        "M1",
+        "Kaum. Sie hat Tag und Nacht verwechselt. Gestern bin ich um vier Uhr morgens mit ihr durch die Wohnung gelaufen und habe ihr die Bundesliga erklärt. Dabei ist sie dann tatsächlich eingeschlafen."
+       ],
+       [
+        "F1",
+        "Das kann ich verstehen! Und was hat dein Chef zu den zwei Monaten gesagt?"
+       ],
+       [
+        "M1",
+        "Begeistert war er nicht. Aber zwei Kollegen haben es letztes Jahr auch gemacht, da konnte er schlecht Nein sagen. Eigentlich wollte ich sogar länger bleiben, aber dann wird es mit dem Geld zu knapp."
+       ],
+       [
+        "F1",
+        "Ach, wie schön. Genieß die Zeit, die Kleinen werden so schnell groß! Meine beiden sind jetzt schon elf und vierzehn. Du, ich habe noch einen Kinderwagen im Keller stehen, der ist fast wie neu. Wollt ihr den haben?"
+       ],
+       [
+        "M1",
+        "Das wäre fantastisch! Wir haben zwar einen, aber der passt nicht in unseren Aufzug."
+       ],
+       [
+        "F1",
+        "Dann ruf mich am Wochenende an und hol ihn dir ab. Meine Nummer ist noch die gleiche. Und grüß deine Frau von mir!"
        ]
       ],
       "titulo": "Gespräch"
@@ -122381,11 +122449,11 @@
        ],
        [
         "M1",
-        "Ja, sehr gut. Setz dich doch! Sag mal, du warst doch letzte Woche im Urlaub. Wo warst du?"
+        "Ja, sehr gut. Setz dich doch! Sag mal, du warst doch letzte Woche im Urlaub. Wo warst du? Ich habe schon die ganze Zeit auf dich gewartet, ich will alles wissen!"
        ],
        [
         "F1",
-        "In Norwegen, mit meinem Freund. Wir sind mit dem Wohnmobil gefahren."
+        "In Norwegen, mit meinem Freund. Wir sind mit dem Wohnmobil gefahren. Drei Wochen lang, von Oslo bis ganz weit in den Norden. Über viertausend Kilometer, und ich bin die Hälfte davon selbst gefahren."
        ],
        [
         "M1",
@@ -122393,7 +122461,15 @@
        ],
        [
         "F1",
-        "Nein, gemietet. Kaufen ist viel zu teuer. Aber es war toll. Man ist so frei und kann bleiben, wo es einem gefällt."
+        "Nein, gemietet. Kaufen ist viel zu teuer. Aber es war toll. Man ist so frei und kann bleiben, wo es einem gefällt. Ein neues kostet so viel wie eine kleine Wohnung! Einmal haben wir an einem See übernachtet, da war im Umkreis von zwanzig Kilometern kein einziger Mensch. Am Morgen stand dann plötzlich ein Elch vor dem Fenster und hat uns beim Frühstück zugesehen."
+       ],
+       [
+        "M1",
+        "Ein richtiger Elch? Hattest du keine Angst?"
+       ],
+       [
+        "F1",
+        "Und wie! Ich habe mich nicht getraut, die Tür aufzumachen. Nach einer halben Stunde ist er zum Glück einfach weitergegangen."
        ],
        [
         "M1",
@@ -122401,7 +122477,7 @@
        ],
        [
         "F1",
-        "Wir hatten Glück. Nur zwei Tage Regen, sonst Sonne. Aber es war kühl, nicht wärmer als fünfzehn Grad."
+        "Wir hatten Glück. Nur zwei Tage Regen, sonst Sonne. Aber es war kühl, nicht wärmer als fünfzehn Grad. Ich bin froh, dass meine Mutter mir noch dicke Socken eingepackt hat. Dafür wurde es nachts nicht richtig dunkel. Um Mitternacht konnte man draußen noch die Zeitung lesen. Schlafen war allerdings schwierig, ich habe mir irgendwann einen Pullover über die Augen gelegt."
        ],
        [
         "M1",
@@ -122409,11 +122485,19 @@
        ],
        [
         "F1",
-        "Viel gewandert. Und einmal haben wir eine Schifffahrt durch einen Fjord gemacht. Das war das Schönste. Und du? Hast du schon Urlaub geplant?"
+        "Viel gewandert. Und einmal haben wir eine Schifffahrt durch einen Fjord gemacht. Das war das Schönste. Links und rechts gehen die Felsen tausend Meter nach oben, und überall fällt Wasser herunter. Ich hatte Tränen in den Augen."
        ],
        [
         "M1",
-        "Ja, im August fliegen wir zu meiner Familie nach Marokko. Meine Schwester heiratet."
+        "Das klingt teuer."
+       ],
+       [
+        "F1",
+        "Ist es leider auch. Ein einfaches Bier kostet dort zwölf Euro. Deshalb haben wir fast immer selbst gekocht, meistens Nudeln. Und du? Hast du schon Urlaub geplant?"
+       ],
+       [
+        "M1",
+        "Ja, im August fliegen wir zu meiner Familie nach Marokko. Meine Schwester heiratet. Sie ist die Jüngste von uns fünf Geschwistern, und meine Eltern reden seit einem halben Jahr über nichts anderes mehr."
        ],
        [
         "F1",
@@ -122421,7 +122505,7 @@
        ],
        [
         "M1",
-        "Sehr groß! Ungefähr dreihundert Gäste. Die Feier dauert drei Tage."
+        "Sehr groß! Ungefähr dreihundert Gäste. Die Feier dauert drei Tage. Und das sind nur die engsten Verwandten, sagt meine Mutter. Ich kenne bestimmt die Hälfte davon gar nicht."
        ],
        [
         "F1",
@@ -122429,7 +122513,27 @@
        ],
        [
         "M1",
-        "Natürlich. Die freuen sich schon sehr auf ihre Cousins. Nur meine Frau ist ein bisschen nervös, sie muss nämlich auf der Hochzeit eine Rede halten."
+        "Natürlich. Die freuen sich schon sehr auf ihre Cousins. Nur meine Frau ist ein bisschen nervös, sie muss nämlich auf der Hochzeit eine Rede halten. Und das auf Arabisch! Sie lernt schon seit Weihnachten jeden Abend zwanzig Minuten mit meiner Cousine am Telefon."
+       ],
+       [
+        "F1",
+        "Wow, das würde ich mich nie trauen."
+       ],
+       [
+        "M1",
+        "Sie macht das wirklich toll. Nur ein Wort spricht sie immer falsch aus, und dann bedeutet es Kartoffel statt Herz. Ich habe ihr das noch gar nicht gesagt."
+       ],
+       [
+        "F1",
+        "Ahmed! Das musst du ihr unbedingt sagen!"
+       ],
+       [
+        "M1",
+        "Ja, heute Abend, versprochen. Und was machen wir jetzt mit dem Nachtisch? Der Pudding soll heute gut sein."
+       ],
+       [
+        "F1",
+        "Ich nehme lieber Obst, nach drei Wochen Nudeln passt mir keine Hose mehr. Aber hol dir ruhig einen, ich zeige dir solange die Fotos vom Elch."
        ]
       ],
       "titulo": "Gespräch"
@@ -122921,19 +123025,27 @@
        ],
        [
         "M1",
-        "Zusammen mit drei anderen Nachbarn. Dieses Jahr ist es größer als letztes Jahr, wir haben sogar eine Band."
+        "Zusammen mit drei anderen Nachbarn. Dieses Jahr ist es größer als letztes Jahr, wir haben sogar eine Band. Die Vorbereitung hat drei Monate gedauert. Wir mussten bei der Stadt eine Erlaubnis holen, damit die Straße gesperrt wird, und dann noch Tische und Bänke leihen. Letztes Jahr waren wir ungefähr sechzig Leute, heute rechne ich mit hundertfünfzig."
        ],
        [
         "F1",
-        "Die spielt wirklich gut. Ich habe übrigens einen Kuchen für das Buffet mitgebracht."
+        "Die spielt wirklich gut. Ich habe übrigens einen Kuchen für das Buffet mitgebracht. Die spielt wirklich gut. Der Sänger ist doch der junge Mann aus der Nummer zwölf, oder?"
        ],
        [
         "M1",
-        "Wunderbar, danke! Sagen Sie mal, Sie haben doch jetzt einen Garten, oder?"
+        "Genau, der Lukas. Ich höre ihn jeden Abend üben, ob ich will oder nicht! Wunderbar, danke! Sagen Sie mal, Sie haben doch jetzt einen Garten, oder? Stellen Sie ihn am besten neben die Salate. Was ist es denn für einer?"
        ],
        [
         "F1",
-        "Nein, leider nicht. Wir haben uns auf eine Warteliste für einen Kleingarten gesetzt, aber da warten wir schon zwei Jahre."
+        "Pflaume mit Streuseln, nach dem Rezept von meiner Großmutter. Aber Sie müssen schnell sein, der ist meistens nach zehn Minuten weg."
+       ],
+       [
+        "M1",
+        "Dann hole ich mir gleich ein Stück."
+       ],
+       [
+        "F1",
+        "Nein, leider nicht. Wir haben uns auf eine Warteliste für einen Kleingarten gesetzt, aber da warten wir schon zwei Jahre. Letzte Woche habe ich angerufen, und die Dame hat mir gesagt, dass noch dreiundvierzig Leute vor uns sind."
        ],
        [
         "M1",
@@ -122941,7 +123053,7 @@
        ],
        [
         "F1",
-        "Ja, viele Leute möchten einen Garten. Bis dahin pflanze ich Tomaten auf dem Balkon."
+        "Ja, viele Leute möchten einen Garten. Bis dahin pflanze ich Tomaten auf dem Balkon. Und Erdbeeren, das klappt sogar ganz gut. Nur die Vögel sind ein Problem, die sind immer schneller als ich. Mein Mann hat jetzt eine alte CD aufgehängt, die soll sie erschrecken. Aber ich glaube, sie finden sie schön."
        ],
        [
         "M1",
@@ -122949,19 +123061,39 @@
        ],
        [
         "F1",
-        "Die hat er abgebrochen. Er hat gemerkt, dass ihm die Arbeit im Büro nicht gefällt. Jetzt lernt er Schreiner."
+        "Die hat er abgebrochen. Er hat gemerkt, dass ihm die Arbeit im Büro nicht gefällt. Jetzt lernt er Schreiner. Für meinen Mann war das zuerst ein Schock. Er hat sich immer gewünscht, dass der Junge einen sicheren Beruf mit Anzug und Krawatte hat. Drei Wochen lang haben die beiden kaum miteinander gesprochen."
        ],
        [
         "M1",
-        "Das ist doch prima. Handwerker werden überall gesucht."
+        "Oh je. Und heute?"
        ],
        [
         "F1",
-        "Genau das sage ich auch. Und er ist viel glücklicher. Oh, da kommt mein Mann. Er hat den Grill mitgebracht."
+        "Heute hat er uns einen Tisch für die Küche gebaut, und mein Mann zeigt ihn jedem, der zur Tür hereinkommt."
        ],
        [
         "M1",
-        "Sehr gut, dann können wir gleich anfangen!"
+        "Das ist doch prima. Handwerker werden überall gesucht. Ich warte selbst seit fünf Wochen auf jemanden, der mir eine neue Haustür einbaut. Vielleicht kann Ihr Sohn mir da einmal helfen?"
+       ],
+       [
+        "F1",
+        "Allein darf er das noch nicht, er ist ja erst im zweiten Jahr. Aber ich frage gern seinen Chef, der wohnt nur zwei Straßen weiter. Genau das sage ich auch. Und er ist viel glücklicher. Früher kam er nach Hause und hat sich gleich in sein Zimmer gesetzt, jetzt erzählt er beim Essen von seinem Tag. Oh, da kommt mein Mann. Er hat den Grill mitgebracht."
+       ],
+       [
+        "M1",
+        "Sehr gut, dann können wir gleich anfangen! Der andere ist nämlich leider kaputt, und die Kinder fragen schon seit einer Stunde nach den Würstchen."
+       ],
+       [
+        "F1",
+        "Er hat auch noch zwei Säcke Kohle im Auto. Können Sie ihm beim Tragen helfen?"
+       ],
+       [
+        "M1",
+        "Natürlich, sofort. Und heute Abend um acht machen wir noch ein kleines Quiz über unsere Straße. Der erste Preis ist ein Frühstück für zwei Personen, zubereitet von mir persönlich."
+       ],
+       [
+        "F1",
+        "Dann muss ich ja gewinnen!"
        ]
       ],
       "titulo": "Gespräch"
@@ -123449,15 +123581,15 @@
       "lineas": [
        [
         "F1",
-        "Hallo Nora! Entschuldige, dass ich zu spät bin. Die Straßenbahn kam nicht."
+        "Hallo Nora! Entschuldige, dass ich zu spät bin. Die Straßenbahn kam nicht. Ich habe zwanzig Minuten an der Haltestelle gestanden, und dann bin ich einfach zu Fuß gegangen. Und mein Handy war auch noch leer."
        ],
        [
         "F2",
-        "Kein Problem, ich habe schon einen Kaffee bestellt. Erzähl, wie war dein erster Monat in der neuen Wohnung?"
+        "Kein Problem, ich habe schon einen Kaffee bestellt. Setz dich erst einmal hin, du bist ja ganz außer Atem. Der Käsekuchen ist heute übrigens sehr zu empfehlen. Erzähl, wie war dein erster Monat in der neuen Wohnung?"
        ],
        [
         "F1",
-        "Ach, eigentlich gut. Die Wohnung ist hell und viel größer als die alte. Und ich habe endlich einen Balkon."
+        "Ach, eigentlich gut. Die Wohnung ist hell und viel größer als die alte. Und ich habe endlich einen Balkon. Dort frühstücke ich jetzt jeden Morgen, auch wenn es kalt ist, einfach mit einer Decke um die Beine. Und vor dem Haus steht ein riesiger Kirschbaum, der hat gerade geblüht, das war wunderschön."
        ],
        [
         "F2",
@@ -123465,15 +123597,15 @@
        ],
        [
         "F1",
-        "Aber die Nachbarn über mir sind sehr laut. Sie haben drei kleine Kinder, und morgens um sechs geht es los."
+        "Aber die Nachbarn über mir sind sehr laut. Sie haben drei kleine Kinder, und morgens um sechs geht es los. Sie rennen durch den Flur, und einer von ihnen lernt gerade Trommeln. Trommeln, Nora! In den ersten zwei Wochen war ich so müde, dass ich im Büro einmal fast eingeschlafen bin."
        ],
        [
         "F2",
-        "Hast du mal mit ihnen gesprochen?"
+        "Hast du mal mit ihnen gesprochen? Oder klopfst du mit dem Besen an die Decke, so wie früher unsere alte Nachbarin?"
        ],
        [
         "F1",
-        "Ja, sie sind sehr nett und haben sich entschuldigt. Sie haben jetzt einen Teppich gekauft. Es ist schon etwas besser."
+        "Ja, sie sind sehr nett und haben sich entschuldigt. Sie haben jetzt einen Teppich gekauft. Es ist schon etwas besser. Und der Kleine darf nur noch am Nachmittag üben, wenn ich nicht da bin. Zur Entschuldigung haben sie mir sogar ein Bild gemalt, das hängt jetzt am Kühlschrank. Man kann ihnen wirklich nicht böse sein."
        ],
        [
         "F2",
@@ -123481,11 +123613,11 @@
        ],
        [
         "F1",
-        "Nur zwanzig Minuten mit dem Rad. Früher war es eine Stunde mit dem Zug."
+        "Nur zwanzig Minuten mit dem Rad. Früher war es eine Stunde mit dem Zug. Ich spare jeden Monat neunzig Euro für die Fahrkarte, und abends habe ich endlich wieder Zeit für mich. Ich gehe jetzt dienstags zum Schwimmen, und einen Italienischkurs möchte ich auch noch anfangen."
        ],
        [
         "F2",
-        "Das ist ja super. Ich überlege übrigens auch umzuziehen. Mein Vermieter will die Miete um zweihundert Euro erhöhen."
+        "Das ist ja super. Ich überlege übrigens auch umzuziehen. Mein Vermieter will die Miete um zweihundert Euro erhöhen. Der Brief kam am Samstag, ich war so wütend, dass ich ihn zuerst in den Müll geworfen habe. Das Haus ist alt, die Fenster sind undicht, und im Bad ist seit zwei Jahren eine Fliese kaputt. Und dafür will er jetzt noch mehr Geld!"
        ],
        [
         "F1",
@@ -123493,11 +123625,27 @@
        ],
        [
         "F2",
-        "Ich weiß es nicht. Ich habe nächste Woche einen Termin beim Mieterverein."
+        "Ich weiß es nicht. Ich habe nächste Woche einen Termin beim Mieterverein. Die kennen sich mit so etwas aus. Ich soll meinen Vertrag und die letzten Abrechnungen mitbringen. Eine Kollegin von mir hatte vor zwei Jahren das gleiche Problem, und am Ende musste sie nur ein Drittel davon bezahlen."
        ],
        [
         "F1",
-        "Gute Idee. Und wenn du umziehen musst, in meinem Haus wird im Sommer eine Wohnung frei. Ich frage mal für dich."
+        "Gute Idee. Und wenn du umziehen musst, in meinem Haus wird im Sommer eine Wohnung frei. Ich frage mal für dich. Sie liegt im Erdgeschoss, mit einer kleinen Terrasse, die alte Dame zieht zu ihrem Sohn."
+       ],
+       [
+        "F2",
+        "Das wäre ja verrückt, wir beide im gleichen Haus! Wie viel kostet sie denn?"
+       ],
+       [
+        "F1",
+        "Das weiß ich nicht genau, aber sicher weniger als meine, sie hat nur zwei Zimmer."
+       ],
+       [
+        "F2",
+        "Zwei Zimmer reichen mir völlig. Und die Kinder über dir, die höre ich ja dann nicht, dazwischen bist du!"
+       ],
+       [
+        "F1",
+        "Vielen Dank! So, und jetzt brauche ich wirklich ein Stück von diesem Käsekuchen."
        ]
       ],
       "titulo": "Gespräch"
@@ -123973,11 +124121,11 @@
       "lineas": [
        [
         "M1",
-        "Hallo Jana! Du bist auch hier im Fitnessstudio? Seit wann denn?"
+        "Hallo Jana! Du bist auch hier im Fitnessstudio? Seit wann denn? Dich hätte ich hier ja am wenigsten erwartet. In der Schule hattest du doch jede Woche eine neue Ausrede für den Sportunterricht!"
        ],
        [
         "F1",
-        "Hallo Ben! Seit einem Monat. Mein Arzt hat gesagt, ich soll mehr Sport machen, wegen meines Rückens."
+        "Hallo Ben! Seit einem Monat. Mein Arzt hat gesagt, ich soll mehr Sport machen, wegen meines Rückens. Vom vielen Stehen und Heben, das kennst du ja. Ich hatte morgens solche Schmerzen, dass ich mir kaum noch die Schuhe zubinden konnte."
        ],
        [
         "M1",
@@ -123985,19 +124133,19 @@
        ],
        [
         "F1",
-        "Ja, ich habe viel weniger Schmerzen. Ich mache vor allem Übungen für den Rücken, zusammen mit einem Trainer."
+        "Ja, ich habe viel weniger Schmerzen. Ich mache vor allem Übungen für den Rücken, zusammen mit einem Trainer. Der achtet genau darauf, dass ich nichts falsch mache. Am Anfang dachte ich, alle schauen mich an, weil ich nur die ganz kleinen Gewichte nehme. Aber eigentlich ist hier jeder mit sich selbst beschäftigt."
        ],
        [
         "M1",
-        "Ich komme seit Jahren hierher, dreimal pro Woche. Aber eigentlich laufe ich lieber draußen. Im Winter ist mir das aber zu dunkel."
+        "Ich komme seit Jahren hierher, dreimal pro Woche. Aber eigentlich laufe ich lieber draußen. Im Winter ist mir das aber zu dunkel. Letztes Jahr bin ich auf dem Waldweg über eine Wurzel gefallen, und seitdem bin ich vorsichtiger. Also laufe ich von November bis März hier drinnen auf dem Band und schaue dabei Serien. Im Mai will ich meinen ersten Marathon schaffen."
        ],
        [
         "F1",
-        "Verstehe. Sag mal, arbeitest du noch bei der Zeitung?"
+        "Einen Marathon! Ich bin schon stolz, wenn ich die Treppe ohne Pause schaffe. Verstehe. Sag mal, arbeitest du noch bei der Zeitung?"
        ],
        [
         "M1",
-        "Nein, die Zeitung hat viele Stellen gestrichen. Jetzt arbeite ich für eine Agentur und schreibe Texte für Internetseiten."
+        "Nein, die Zeitung hat viele Stellen gestrichen. Jetzt arbeite ich für eine Agentur und schreibe Texte für Internetseiten. Fast ein Drittel der Kollegen musste gehen, das war eine schlimme Zeit. Ich war ja elf Jahre dort und dachte, ich bleibe bis zur Rente."
        ],
        [
         "F1",
@@ -124005,11 +124153,11 @@
        ],
        [
         "M1",
-        "Es geht. Ich kann von zu Hause arbeiten, das ist praktisch. Aber die Themen sind manchmal langweilig. Und du? Bist du noch im Krankenhaus?"
+        "Es geht. Ich kann von zu Hause arbeiten, das ist praktisch. Aber die Themen sind manchmal langweilig. Und du? Bist du noch im Krankenhaus? Gestern habe ich den ganzen Tag über Staubsauger geschrieben, vierzehn verschiedene Modelle! Was mir am meisten fehlt, sind die Gespräche mit den Kollegen. Zu Hause habe ich nur meine Katze, und die interessiert sich nicht besonders für Politik."
        ],
        [
         "F1",
-        "Ja, immer noch. Aber ich habe meine Stunden reduziert, ich arbeite jetzt nur noch dreißig Stunden pro Woche."
+        "Ja, immer noch. Aber ich habe meine Stunden reduziert, ich arbeite jetzt nur noch dreißig Stunden pro Woche. Das merkt man sofort. Ich habe wieder Zeit zum Kochen, und wenn meine Tochter aus der Schule kommt, bin ich meistens schon da. Natürlich fehlt das Geld, wir fahren in diesem Jahr nur zu meinen Eltern an die Ostsee. Aber das ist es mir wert."
        ],
        [
         "M1",
@@ -124017,11 +124165,27 @@
        ],
        [
         "F1",
-        "Auch. Aber vor allem, weil ich nebenbei eine Weiterbildung mache. Ich möchte Praxisanleiterin werden und junge Kollegen ausbilden."
+        "Auch. Aber vor allem, weil ich nebenbei eine Weiterbildung mache. Ich möchte Praxisanleiterin werden und junge Kollegen ausbilden. Alle zwei Wochen habe ich freitags und samstags Unterricht, und dazwischen muss ich viel lesen. Als ich damals angefangen habe, hatte niemand Zeit, mir etwas richtig zu erklären. Ich habe oft auf der Toilette gesessen und geweint. Das möchte ich für die Neuen anders machen."
        ],
        [
         "M1",
-        "Toll! Dann viel Erfolg!"
+        "Das finde ich wirklich gut. Solche Leute braucht man überall. Wie lange dauert das denn noch?"
+       ],
+       [
+        "F1",
+        "Bis zum nächsten Frühling, dann kommt die Prüfung."
+       ],
+       [
+        "M1",
+        "Toll! Dann viel Erfolg! Sag mal, darf ich vielleicht einmal etwas über euch schreiben? Nicht über Staubsauger, sondern über Menschen in der Pflege. Eine Zeitschrift hat mich danach gefragt."
+       ],
+       [
+        "F1",
+        "Klar, gern! Aber lass uns das bei einem Kaffee besprechen, unten gibt es ja diese kleine Bar. In zehn Minuten wartet mein Trainer auf mich, und der versteht keinen Spaß."
+       ],
+       [
+        "M1",
+        "Gut, dann treffen wir uns um sieben dort. Und heb nicht zu schwer!"
        ]
       ],
       "titulo": "Gespräch"
@@ -124509,15 +124673,15 @@
       "lineas": [
        [
         "F1",
-        "Entschuldigung, ist hier noch frei? Ach, Herr Schulz! So ein Zufall!"
+        "Entschuldigung, ist hier noch frei? Ach, Herr Schulz! So ein Zufall! Sie habe ich ja bestimmt zwei Jahre nicht mehr gesehen."
        ],
        [
         "M1",
-        "Frau Lange! Setzen Sie sich doch. Fahren Sie auch nach Frankfurt?"
+        "Mindestens! Ich habe Sie zuerst gar nicht erkannt, Sie haben ja jetzt ganz kurze Haare. Frau Lange! Setzen Sie sich doch. Warten Sie, ich stelle Ihren Koffer nach oben. Du liebe Zeit, ist der schwer! Fahren Sie auch nach Frankfurt?"
        ],
        [
         "F1",
-        "Ja, zu einer Messe. Ich arbeite jetzt für eine Firma, die Küchengeräte herstellt."
+        "Ja, zu einer Messe. Ich arbeite jetzt für eine Firma, die Küchengeräte herstellt. Und da drin sind lauter Töpfe, deshalb ist er so schwer. Morgen muss ich sie den Kunden zeigen und dabei auch noch etwas kochen."
        ],
        [
         "M1",
@@ -124525,11 +124689,19 @@
        ],
        [
         "F1",
-        "Nein, seit einem Jahr nicht mehr. Ich wollte etwas Neues ausprobieren. Ich bin jetzt viel unterwegs, das gefällt mir."
+        "Nein, seit einem Jahr nicht mehr. Ich wollte etwas Neues ausprobieren. Ich bin jetzt viel unterwegs, das gefällt mir. Fünfzehn Jahre lang habe ich dort Anträge bearbeitet, und irgendwann konnte ich keine Formulare mehr sehen. Letzten Monat war ich in Mailand, in Wien und in Kopenhagen. Mein Mann sagt immer, er braucht bald einen Termin, wenn er mit mir essen möchte."
        ],
        [
         "M1",
-        "Ich fahre zu meiner Tochter. Sie hat gerade ihr zweites Kind bekommen."
+        "Ich fahre zu meiner Tochter. Sie hat gerade ihr zweites Kind bekommen. Der Wechsel war sicher mutig, mit fünfzig, oder?"
+       ],
+       [
+        "F1",
+        "Alle haben mir abgeraten! Aber ich habe es keinen Tag bereut. Und Sie? Was führt Sie nach Frankfurt?"
+       ],
+       [
+        "M1",
+        "Etwas sehr Schönes. Ich fahre zu meiner Tochter. Sie hat gerade ihr zweites Kind bekommen."
        ],
        [
         "F1",
@@ -124537,7 +124709,7 @@
        ],
        [
         "M1",
-        "Ein Junge, Paul. Ich bleibe zwei Wochen und helfe ein bisschen. Mein Schwiegersohn muss nämlich arbeiten."
+        "Ein Junge, Paul. Er kam am Dienstag um sechs Uhr morgens, fast vier Kilo schwer. Ich bleibe zwei Wochen und helfe ein bisschen. Mein Schwiegersohn muss nämlich arbeiten. Und die große Schwester ist erst drei und ziemlich eifersüchtig. Gestern hat sie am Telefon gefragt, wann das Baby wieder zurück ins Krankenhaus geht!"
        ],
        [
         "F1",
@@ -124545,7 +124717,7 @@
        ],
        [
         "M1",
-        "Seit drei Monaten. Am Anfang war es komisch, nicht mehr jeden Tag ins Büro zu gehen. Aber jetzt genieße ich es."
+        "Seit drei Monaten. Am Anfang war es komisch, nicht mehr jeden Tag ins Büro zu gehen. Aber jetzt genieße ich es. In der ersten Woche bin ich sogar noch um sechs aufgestanden, habe mich angezogen und dann mit der Tasche in der Hand im Flur gestanden. Meine Frau hat sich fast totgelacht."
        ],
        [
         "F1",
@@ -124553,15 +124725,31 @@
        ],
        [
         "M1",
-        "Ich habe mit Italienisch angefangen. Meine Frau und ich wollen im Herbst eine Reise durch die Toskana machen."
+        "Ich habe mit Italienisch angefangen. Meine Frau und ich wollen im Herbst eine Reise durch die Toskana machen. Da möchte ich im Restaurant nicht immer nur auf die Karte zeigen. Zweimal in der Woche sitze ich mit lauter jungen Leuten im Kurs und bin der Schlechteste von allen, aber es macht mir trotzdem Spaß. Und dann ist da ja noch der Garten. Wissen Sie, eigentlich habe ich jetzt weniger Zeit als früher."
        ],
        [
         "F1",
-        "Wie schön! Und wie lange brauchen wir noch bis Frankfurt?"
+        "Das sagen alle Rentner! Mein Vater auch. Waren Sie denn schon einmal in Italien?"
        ],
        [
         "M1",
-        "Normalerweise eine Stunde. Aber der Zug hat schon zwanzig Minuten Verspätung."
+        "Nur einmal, vor vierzig Jahren, auf unserer Hochzeitsreise. Wir wollen sogar versuchen, die gleiche kleine Pension wiederzufinden."
+       ],
+       [
+        "F1",
+        "Das ist ja romantisch! Hoffentlich gibt es sie noch. Sagen Sie, wie lange brauchen wir eigentlich noch bis Frankfurt?"
+       ],
+       [
+        "M1",
+        "Normalerweise eine Stunde. Aber der Zug hat schon zwanzig Minuten Verspätung. Eben kam eine Durchsage, dass vor uns ein Güterzug steht."
+       ],
+       [
+        "F1",
+        "Ach je, um sechs wollte ich im Hotel sein. Dann hole ich uns beiden jetzt einen Kaffee. Mit Milch, wie früher in der Kantine?"
+       ],
+       [
+        "M1",
+        "Dass Sie das noch wissen! Ja, sehr gern, und ich passe solange auf Ihre Töpfe auf."
        ]
       ],
       "titulo": "Gespräch"
@@ -125049,11 +125237,11 @@
       "lineas": [
        [
         "F1",
-        "Guten Morgen, Frau Yilmaz! Sie sind ja heute früh unterwegs."
+        "Guten Morgen, Frau Yilmaz! Sie sind ja heute früh unterwegs. Normalerweise treffe ich Sie doch immer erst um acht hier im Bus."
        ],
        [
         "F2",
-        "Morgen, Frau Hoffmann. Ja, ich muss zum Bürgeramt. Ich brauche einen neuen Reisepass, der alte ist abgelaufen."
+        "Heute ist alles ein bisschen anders. Morgen, Frau Hoffmann. Ja, ich muss zum Bürgeramt. Ich brauche einen neuen Reisepass, der alte ist abgelaufen. Das habe ich erst letzte Woche gemerkt, als ich die Flüge buchen wollte. Da bin ich richtig erschrocken!"
        ],
        [
         "F1",
@@ -125061,7 +125249,7 @@
        ],
        [
         "F2",
-        "Ja, im Juli nach Kanada. Meine Schwester lebt dort seit zehn Jahren, und ich habe sie noch nie besucht."
+        "Ja, im Juli nach Kanada. Meine Schwester lebt dort seit zehn Jahren, und ich habe sie noch nie besucht. Sie hat dort einen Kanadier geheiratet und zwei Söhne, die kenne ich nur vom Bildschirm. Der Ältere hat mir schon geschrieben, dass er mir das Eishockeyspielen beibringen will. Im Juli! Ich weiß noch nicht, wie das gehen soll."
        ],
        [
         "F1",
@@ -125069,7 +125257,7 @@
        ],
        [
         "F2",
-        "Nein, mit meinem Mann. Die Kinder bleiben bei meiner Mutter, die sind schon groß genug."
+        "Nein, mit meinem Mann. Die Kinder bleiben bei meiner Mutter, die sind schon groß genug. Sechzehn und dreizehn. Der Große hat sogar gesagt, er freut sich auf drei Wochen ohne uns. Das wird meine Mutter ihm schon austreiben, bei ihr muss man nämlich um zehn im Bett sein."
        ],
        [
         "F1",
@@ -125077,31 +125265,47 @@
        ],
        [
         "F2",
-        "Ja, um halb neun. Online war es ganz einfach. Früher musste man stundenlang warten."
+        "Ja, um halb neun. Online war es ganz einfach. Früher musste man stundenlang warten. Und dann fehlte am Ende doch immer ein Papier."
        ],
        [
         "F1",
-        "Ich war letzte Woche auch dort, wegen meines Personalausweises. Es ging wirklich schnell. Aber denken Sie an das Foto! Das muss ganz neu sein."
+        "Ich war letzte Woche auch dort, wegen meines Personalausweises. Es ging wirklich schnell. Aber denken Sie an das Foto! Das muss ganz neu sein. Mich hat die Dame wieder nach Hause geschickt, weil ich auf meinem alten Bild noch lange Haare hatte. Dabei sind die nur zwei Jahre her."
        ],
        [
         "F2",
-        "Habe ich schon gemacht, gestern im Fotogeschäft."
+        "Habe ich schon gemacht, gestern im Fotogeschäft. Darauf sehe ich aus wie eine Verbrecherin, man darf ja nicht einmal lächeln. Mein Mann hat gesagt, damit lassen sie mich nie ins Land."
        ],
        [
         "F1",
-        "Übrigens, haben Sie gehört? Im Haus wird im Herbst ein Aufzug eingebaut."
+        "Übrigens, haben Sie gehört? Im Haus wird im Herbst ein Aufzug eingebaut. Es hing gestern ein Zettel unten an der Tür. Die Arbeiten sollen acht Wochen dauern, und in dieser Zeit wird es wohl ziemlich laut und schmutzig."
        ],
        [
         "F2",
-        "Endlich! Für meine Mutter ist die Treppe schon lange zu anstrengend. Wer bezahlt das denn?"
+        "Endlich! Für meine Mutter ist die Treppe schon lange zu anstrengend. Wer bezahlt das denn? Sie besucht uns kaum noch, weil sie auf jeder Etage eine Pause machen muss. Und die Einkäufe trage ich auch nicht gern in den vierten Stock. Gibt es denn einen Haken? Wer bezahlt das denn?"
        ],
        [
         "F1",
-        "Der Vermieter. Die Miete soll aber ein bisschen steigen."
+        "Der Vermieter. Die Miete soll aber ein bisschen steigen. Genaue Zahlen hat er noch nicht genannt, aber es gibt nächsten Mittwoch um sieben ein Treffen im Hof. Herr Krause aus dem Erdgeschoss hat sich schon furchtbar aufgeregt. Er sagt, er braucht keinen Aufzug und bezahlt auch keinen Cent dafür."
        ],
        [
         "F2",
-        "Na ja, das ist es wert. Oh, ich muss hier aussteigen. Schönen Tag noch!"
+        "Das kann ich sogar verstehen, für ihn ändert sich ja nichts."
+       ],
+       [
+        "F1",
+        "Stimmt. Aber irgendwann wird jeder von uns älter und ist dann vielleicht froh. Kommen Sie zu dem Treffen?"
+       ],
+       [
+        "F2",
+        "Mittwoch muss ich lange arbeiten, aber vielleicht kann mein Mann hingehen. Würden Sie mir sonst erzählen, was besprochen wurde? Natürlich, das mache ich gern. Danke, das ist nett. Oh, ich muss hier aussteigen. Schönen Tag noch!"
+       ],
+       [
+        "F1",
+        "Ihnen auch, und viel Erfolg beim Amt! Ach, warten Sie, Ihr Schirm liegt noch auf dem Sitz!"
+       ],
+       [
+        "F2",
+        "Oh, vielen Dank! Den hätte ich jetzt fast vergessen."
        ]
       ],
       "titulo": "Gespräch"
@@ -125581,19 +125785,19 @@
       "lineas": [
        [
         "M1",
-        "Na, Julia, wie war dein Umzug?"
+        "Na, Julia, wie war dein Umzug? Ich habe seit Samstag gar nichts mehr von dir gehört, ich dachte schon, du liegst unter einem Karton."
        ],
        [
         "F1",
-        "Anstrengend, aber jetzt ist alles erledigt. Danke noch mal, dass du mir am Samstag geholfen hast, Tim."
+        "Anstrengend, aber jetzt ist alles erledigt. Danke noch mal, dass du mir am Samstag geholfen hast, Tim. Ohne dich würde der Schrank wahrscheinlich immer noch auf der Straße stehen."
        ],
        [
         "M1",
-        "Gern. Gefällt dir die neue Wohnung?"
+        "Mein Rücken erinnert mich bis heute daran! Gern. Gefällt dir die neue Wohnung?"
        ],
        [
         "F1",
-        "Sehr! Sie ist zwar kleiner als die alte, aber viel heller. Und ich habe endlich einen Balkon. Ich will dort Tomaten und Kräuter pflanzen."
+        "Sehr! Sie ist zwar kleiner als die alte, aber viel heller. Und ich habe endlich einen Balkon. Ich will dort Tomaten und Kräuter pflanzen. Im Moment stehen dort allerdings noch drei Kisten, die ich nicht mehr öffnen will. Wahrscheinlich sind da nur alte Kabel drin. Morgens scheint die Sonne direkt ins Schlafzimmer, da wache ich sogar ohne Wecker auf. In der alten Wohnung war es ja immer so dunkel wie in einem Keller."
        ],
        [
         "M1",
@@ -125601,7 +125805,7 @@
        ],
        [
         "F1",
-        "Die habe ich noch nicht alle kennengelernt. Aber die Frau unter mir hat mir am ersten Tag einen Kuchen gebracht. Das fand ich total nett."
+        "Die habe ich noch nicht alle kennengelernt. Aber die Frau unter mir hat mir am ersten Tag einen Kuchen gebracht. Das fand ich total nett. Und gestern hat ein älterer Herr geklingelt und gefragt, ob ich zufällig Schach spiele. Leider habe ich keine Ahnung davon, aber jetzt will er es mir beibringen. So etwas habe ich in acht Jahren in meinem alten Haus nicht erlebt."
        ],
        [
         "M1",
@@ -125609,7 +125813,7 @@
        ],
        [
         "F1",
-        "Mit dem Fahrrad, das sind nur zehn Minuten. Früher bin ich fast eine Stunde mit der U-Bahn gefahren."
+        "Mit dem Fahrrad, das sind nur zehn Minuten. Früher bin ich fast eine Stunde mit der U-Bahn gefahren. Weißt du, was ich mit der ganzen Zeit mache? Ich frühstücke! Mit Ei und Musik und allem, das kannte ich unter der Woche überhaupt nicht mehr."
        ],
        [
         "M1",
@@ -125617,15 +125821,23 @@
        ],
        [
         "F1",
-        "Ich will es verkaufen. Ich brauche es eigentlich nicht mehr. Kennst du vielleicht jemanden, der ein Auto sucht?"
+        "Ich will es verkaufen. Ich brauche es eigentlich nicht mehr. Kennst du vielleicht jemanden, der ein Auto sucht? Es steht jetzt seit zehn Tagen auf der Straße, und ich habe schon zwei Strafzettel bekommen. Es ist zwölf Jahre alt, aber es fährt noch gut, und die Reifen sind neu. Nur das Radio funktioniert nicht immer."
        ],
        [
         "M1",
-        "Mein Bruder vielleicht. Er fängt im Herbst eine Ausbildung an und braucht etwas Günstiges."
+        "Mein Bruder vielleicht. Er fängt im Herbst eine Ausbildung an und braucht etwas Günstiges. Er hat zwar gerade erst den Führerschein gemacht und fährt noch wie eine Schnecke, aber die Werkstatt liegt auf dem Land, da kommt er mit dem Bus nicht hin. Was willst du denn dafür haben?"
        ],
        [
         "F1",
-        "Er kann es sich gern mal anschauen. Ach, und nächsten Freitag mache ich eine kleine Einweihungsparty. Kommst du?"
+        "Ich dachte an zweitausend, aber für deinen Bruder würde ich natürlich mit dem Preis heruntergehen."
+       ],
+       [
+        "M1",
+        "Ich rufe ihn heute Abend an, er wird sich sicher freuen."
+       ],
+       [
+        "F1",
+        "Er kann es sich gern mal anschauen, am besten am Wochenende. Ach, und nächsten Freitag mache ich eine kleine Einweihungsparty. Nur zwölf oder fünfzehn Leute, mehr passen nicht hinein. Kommst du?"
        ],
        [
         "M1",
@@ -125633,7 +125845,27 @@
        ],
        [
         "F1",
-        "Vielleicht einen Salat. Für Getränke sorge ich."
+        "Vielleicht einen Salat. Für Getränke sorge ich. Und vielleicht noch zwei Stühle, ich habe nämlich nur vier!"
+       ],
+       [
+        "M1",
+        "Kein Problem, die bekomme ich ins Auto. Und was wünschst du dir für die Wohnung?"
+       ],
+       [
+        "F1",
+        "Nichts, wirklich, du hast schon genug getan."
+       ],
+       [
+        "M1",
+        "Ich komme doch nicht mit leeren Händen! Was hältst du von einer großen Pflanze für die Ecke neben dem Fenster?"
+       ],
+       [
+        "F1",
+        "Aber eine, die man nicht oft gießen muss. Du weißt ja, was mit deiner letzten passiert ist."
+       ],
+       [
+        "M1",
+        "Oh ja, die arme Rosa, sie hat nur drei Wochen gelebt. Dann eben ein Kaktus!"
        ]
       ],
       "titulo": "Gespräch"
@@ -126109,31 +126341,31 @@
       "lineas": [
        [
         "F1",
-        "Hallo Peter! Was machst du denn hier?"
+        "Hallo Peter! Was machst du denn hier? Setz dich zu mir, hier ist noch ein Stuhl frei. Aber stell dich auf eine lange Zeit ein, ich sitze schon seit vierzig Minuten hier."
        ],
        [
         "M1",
-        "Hallo Claudia. Ich habe seit einer Woche Rückenschmerzen. Ich glaube, ich sitze zu viel am Computer."
+        "Hallo Claudia. Ich habe seit einer Woche Rückenschmerzen. Ich glaube, ich sitze zu viel am Computer. Heute Morgen konnte ich mich kaum bücken, meine Frau musste mir die Strümpfe anziehen. Das ist mit fünfundvierzig wirklich peinlich."
        ],
        [
         "F1",
-        "Das kenne ich. Ich hatte das letztes Jahr auch. Mir hat Yoga sehr geholfen."
+        "Das kenne ich. Ich hatte das letztes Jahr auch. Mir hat Yoga sehr geholfen. Ich konnte nicht einmal mehr eine Einkaufstasche tragen. Tabletten habe ich auch genommen, aber davon wurde mir nur schlecht. Mir hat Yoga sehr geholfen."
        ],
        [
         "M1",
-        "Yoga? Ich weiß nicht, ob das was für mich ist."
+        "Yoga? Ich weiß nicht, ob das was für mich ist. Da sitzen doch lauter junge Frauen, die sich die Füße hinter den Kopf legen, und ich mache mich lächerlich."
        ],
        [
         "F1",
-        "Probier es doch mal. Es gibt einen Kurs im Sportverein, dienstags um sieben. Die erste Stunde ist kostenlos."
+        "Unsinn! Bei uns sind auch fünf Männer dabei, einer ist über siebzig, der war früher Lastwagenfahrer. Probier es doch mal. Es gibt einen Kurs im Sportverein, dienstags um sieben. Die erste Stunde ist kostenlos. Und die Lehrerin hat ganz viel Geduld. Zuerst habe ich auch nur geschwitzt und auf die Uhr gesehen, aber nach sechs Wochen waren die Schmerzen weg."
        ],
        [
         "M1",
-        "Vielleicht. Und warum bist du hier?"
+        "Vielleicht hast du recht. Dienstags hätte ich sogar Zeit, da ist meine Frau beim Chor. Und warum bist du hier? Du siehst doch ganz gesund aus."
        ],
        [
         "F1",
-        "Nur zur Impfung. Ich fliege im Frühling nach Thailand."
+        "Nur zur Impfung. Ich fliege im Frühling nach Thailand. Danach ist mein Arm immer drei Tage lang dick, aber sicher ist sicher."
        ],
        [
         "M1",
@@ -126141,23 +126373,27 @@
        ],
        [
         "F1",
-        "Nein, mit meiner Freundin Nina. Wir bleiben drei Wochen und wollen mit dem Rucksack durch das Land reisen."
+        "Nein, mit meiner Freundin Nina. Wir bleiben drei Wochen und wollen mit dem Rucksack durch das Land reisen. Nina plant schon seit Monaten, sie hat eine Liste mit zweiundsechzig Tempeln gemacht. Ich möchte eigentlich nur am Strand liegen und scharfe Suppen essen. Mal sehen, ob wir danach noch miteinander reden!"
        ],
        [
         "M1",
-        "Toll. Ich würde auch gern mal weiter weg reisen, aber meine Frau hat Angst vorm Fliegen. Wir fahren deshalb immer mit dem Auto nach Italien."
+        "Drei Wochen mit nur einem Rucksack! Ich brauche ja schon für ein Wochenende zwei Koffer. Ich würde auch gern mal weiter weg reisen, aber meine Frau hat Angst vorm Fliegen. Einmal hat sie es versucht, da mussten wir kurz vor dem Start wieder aussteigen. Wir fahren deshalb immer mit dem Auto nach Italien."
        ],
        [
         "F1",
-        "Das ist doch auch schön."
+        "Das ist doch auch schön. Gutes Essen, nette Leute und viel Sonne. Wohin fahrt ihr denn da genau?"
        ],
        [
         "M1",
-        "Ja, schon. Dieses Jahr wollen wir aber mal mit dem Zug fahren. Das ist entspannter."
+        "Seit zwölf Jahren in den gleichen Ort am Gardasee, sogar ins gleiche Zimmer. Der Besitzer umarmt uns inzwischen wie Verwandte. Ja, schon. Dieses Jahr wollen wir aber mal mit dem Zug fahren. Das ist entspannter. Zehn Stunden am Steuer, das macht mein Rücken nicht mehr mit. Die Karten habe ich schon im Januar gekauft, da waren sie richtig günstig. Und meine Frau freut sich, dass wir unterwegs zusammen im Speisewagen sitzen können."
        ],
        [
         "F1",
-        "Oh, ich glaube, du bist dran. Gute Besserung!"
+        "Siehst du, das ist doch auch ein kleines Abenteuer. Und wenn du bis dahin noch Yoga machst, kannst du sogar deinen Koffer wieder selbst tragen. Oh, ich glaube, du bist dran. Gute Besserung! Und denk an Dienstag, um Viertel vor sieben vor der Halle, ich halte dir eine Matte frei!"
+       ],
+       [
+        "M1",
+        "Du gibst ja nicht auf! Also gut, ich komme. Aber wehe, du lachst. Und dir eine gute Reise, falls wir uns vorher nicht mehr sehen!"
        ]
       ],
       "titulo": "Gespräch"
@@ -126637,11 +126873,11 @@
       "lineas": [
        [
         "M1",
-        "Hallo Silke, darf ich mich zu dir setzen?"
+        "Hallo Silke, darf ich mich zu dir setzen? Alle anderen Tische sind voll, und dahinten beim Vertrieb reden sie nur über Fußball."
        ],
        [
         "F1",
-        "Klar, Ralf. Wie war dein Urlaub?"
+        "Klar, Ralf. Du bist ja richtig braun geworden! Nimm dir ruhig etwas von meinen Pommes, die schaffe ich sowieso nicht. Wie war dein Urlaub?"
        ],
        [
         "M1",
@@ -126649,11 +126885,11 @@
        ],
        [
         "F1",
-        "Mit dem Wohnmobil? Das wolltest du doch nie."
+        "Mit dem Wohnmobil? Das wolltest du doch nie. Du hast doch immer gesagt, das ist nur etwas für Rentner, und du brauchst ein richtiges Bett!"
        ],
        [
         "M1",
-        "Ich weiß. Aber meine Frau wollte es unbedingt ausprobieren. Und ich muss sagen, es war super. Man ist ganz frei und kann überall bleiben, wo es schön ist."
+        "Ich weiß. Aber meine Frau wollte es unbedingt ausprobieren. Und ich muss sagen, es war super. Man ist ganz frei und kann überall bleiben, wo es schön ist. Man parkt, macht die Tür auf und steht im Wald. An die Toilette musste ich mich allerdings gewöhnen. Und am ersten Tag habe ich vergessen, einen Schrank zu schließen. In der ersten Kurve sind uns alle Teller entgegengeflogen!"
        ],
        [
         "F1",
@@ -126661,7 +126897,7 @@
        ],
        [
         "M1",
-        "Gemischt. Viel Regen in der ersten Woche, dann aber Sonne. Die Kinder waren jeden Tag im See schwimmen, obwohl das Wasser ganz kalt war."
+        "Gemischt. Viel Regen in der ersten Woche, dann aber Sonne. Die Kinder waren jeden Tag im See schwimmen, obwohl das Wasser ganz kalt war. Ich war genau einmal drin, für ungefähr drei Sekunden. Abends haben wir dann ein Feuer gemacht und Karten gespielt, ohne Internet, ohne Handy. Mein Sohn ist vierzehn, normalerweise redet er kaum mit uns. Dort hat er mir plötzlich von der Schule und sogar von einem Mädchen erzählt."
        ],
        [
         "F1",
@@ -126669,11 +126905,19 @@
        ],
        [
         "M1",
-        "Nein, nur gemietet. Kaufen ist viel zu teuer. Und du? Wann fährst du weg?"
+        "Nein, nur gemietet. Kaufen ist viel zu teuer. Und du? Wann fährst du weg? Nächstes Jahr wollen wir das unbedingt wieder machen, dann vielleicht in Schottland. Und du? Wann fährst du weg?"
        ],
        [
         "F1",
-        "Ich fahre gar nicht weg dieses Jahr. Wir renovieren unsere Wohnung. Das Bad und die Küche sind ganz neu."
+        "Ich fahre gar nicht weg dieses Jahr. Wir renovieren unsere Wohnung. Das Bad und die Küche sind ganz neu. Seit sechs Wochen waschen wir das Geschirr in der Badewanne. Das heißt, bis letzte Woche, denn jetzt ist auch die weg."
+       ],
+       [
+        "M1",
+        "Du Arme! Und wo duscht ihr?"
+       ],
+       [
+        "F1",
+        "Bei den Nachbarn oder hier in der Firma. Hast du dich nie gefragt, warum ich morgens immer als Erste da bin?"
        ],
        [
         "M1",
@@ -126681,19 +126925,43 @@
        ],
        [
         "F1",
-        "Nur das Streichen. Für den Rest haben wir Handwerker. Aber die kommen nie pünktlich."
+        "Nur das Streichen. Für den Rest haben wir Handwerker. Aber die kommen nie pünktlich. Einmal hieß es, sie kommen um sieben, und um drei Uhr nachmittags waren sie dann da. Am Montag haben sie die falschen Fliesen gebracht, grüne statt weiße. Mein Mann wollte sie schon behalten, nur damit es endlich weitergeht."
        ],
        [
         "M1",
-        "Das kenne ich. Übrigens, hast du schon gehört? Unser Chef geht im Dezember in Rente."
+        "Das kenne ich. Übrigens, hast du schon gehört? Unser Chef geht im Dezember in Rente. Beim Haus meiner Eltern hat es acht Monate gedauert. Am Schluss ist aber alles schön geworden, und dann vergisst man den Ärger auch wieder. Jetzt etwas ganz anderes: Hast du schon gehört? Unser Chef geht im Dezember in Rente."
        ],
        [
         "F1",
-        "Wirklich? Weiß man schon, wer der Neue wird?"
+        "Herr Brinkmann? Der ist doch höchstens sechzig!"
        ],
        [
         "M1",
-        "Noch nicht. Aber es soll jemand aus unserer Abteilung sein."
+        "Dreiundsechzig. Er will mit seiner Frau um die Welt segeln, hat er heute Morgen gesagt."
+       ],
+       [
+        "F1",
+        "Wirklich? Weiß man schon, wer der Neue wird? Hoffentlich nicht wieder jemand, der noch nie ein Produkt von uns in der Hand hatte."
+       ],
+       [
+        "M1",
+        "Noch nicht. Aber es soll jemand aus unserer Abteilung sein. Viele glauben, es wird Frau Özdemir."
+       ],
+       [
+        "F1",
+        "Das wäre doch wunderbar! Sie kennt jeden hier, und sie hört einem wirklich zu."
+       ],
+       [
+        "M1",
+        "Finde ich auch. Offiziell erfahren wir es aber erst bei der Versammlung am zwanzigsten. Bis dahin darfst du es niemandem sagen."
+       ],
+       [
+        "F1",
+        "Ralf, du hast es mir gerade in der vollen Kantine erzählt!"
+       ],
+       [
+        "M1",
+        "Stimmt auch wieder. Möchtest du noch einen Kaffee? Ich hole uns zwei."
        ]
       ],
       "titulo": "Gespräch"
@@ -127173,11 +127441,11 @@
       "lineas": [
        [
         "M1",
-        "Hallo Stefan, schön, dich zu sehen! Bist du jetzt in Elternzeit?"
+        "Hallo Stefan, schön, dich zu sehen! Bist du jetzt in Elternzeit? Mit Kinderwagen und Rucksack hätte ich dich fast nicht erkannt. Setz dich, von hier kann ich meinen Großen auf der Rutsche sehen."
        ],
        [
         "M2",
-        "Ja, seit Anfang des Monats, für sechs Monate. Meine Frau arbeitet wieder."
+        "Ja, seit Anfang des Monats, für sechs Monate. Meine Frau arbeitet wieder. Heute ist ihr dritter Tag, und sie hat schon viermal angerufen, um zu fragen, ob alles in Ordnung ist."
        ],
        [
         "M1",
@@ -127185,15 +127453,15 @@
        ],
        [
         "M2",
-        "Besser als gedacht. Am Anfang war es schwierig, ich wusste nicht, wie man ein Baby beruhigt. Aber jetzt klappt es gut."
+        "Besser als gedacht. Am Anfang war es schwierig, ich wusste nicht, wie man ein Baby beruhigt. Aber jetzt klappt es gut. Ich habe einmal zwei Stunden lang Lieder gesungen, bis ich gemerkt habe, dass sie einfach nur eine neue Windel brauchte. Jetzt erkenne ich schon am Ton, was los ist. Und weißt du, was hilft? Der Staubsauger! Wenn ich den anmache, schläft sie sofort ein. Unsere Wohnung war noch nie so sauber."
        ],
        [
         "M1",
-        "Ich war damals nur zwei Monate zu Hause. Mein Chef war nicht begeistert."
+        "Ich war damals nur zwei Monate zu Hause. Mein Chef war nicht begeistert. Er hat mich gefragt, ob wir zu Hause denn keine Frau haben. Das würde sich heute wohl niemand mehr trauen. Ich ärgere mich immer noch, dass ich damals nicht länger geblieben bin."
        ],
        [
         "M2",
-        "Mein Chef war auch nicht glücklich. Aber er hat es akzeptiert. In unserer Firma machen das jetzt viele Männer."
+        "Mein Chef war auch nicht glücklich. Aber er hat es akzeptiert. In unserer Firma machen das jetzt viele Männer. Zurzeit sind wir vier, sogar einer aus der Leitung ist dabei. Einmal im Monat treffen wir uns alle zum Frühstück, dann liegen da fünf Babys auf einer Decke, und wir reden über Brei statt über Fußball."
        ],
        [
         "M1",
@@ -127201,7 +127469,15 @@
        ],
        [
         "M2",
-        "Wir bekommen Elterngeld, aber natürlich weniger als mein Gehalt. Wir müssen ein bisschen sparen. Den Sommerurlaub machen wir dieses Jahr zu Hause."
+        "Wir bekommen Elterngeld, aber natürlich weniger als mein Gehalt. Wir müssen ein bisschen sparen. Den Sommerurlaub machen wir dieses Jahr zu Hause. Meine Eltern haben uns ein kleines Schwimmbecken für den Garten geschenkt, das reicht völlig. Am teuersten ist im Moment sowieso der Kaffee, den ich trinke, um wach zu bleiben!"
+       ],
+       [
+        "M1",
+        "Schläft sie denn schon durch?"
+       ],
+       [
+        "M2",
+        "Fast. Meistens von acht bis vier. Aber um vier Uhr hat sie dann sehr gute Laune und möchte mit mir spielen."
        ],
        [
         "M1",
@@ -127209,15 +127485,15 @@
        ],
        [
         "M2",
-        "Nein, erst ab nächstem Jahr. Wir haben endlich einen Platz bekommen, aber wir mussten fast ein Jahr warten."
+        "Nein, erst ab nächstem Jahr. Wir haben endlich einen Platz bekommen, aber wir mussten fast ein Jahr warten. Neun Einrichtungen haben wir angeschrieben, und bei jeder mussten wir die gleichen drei Seiten ausfüllen. Bis dahin helfen meine Schwiegereltern. Die Kita ist aber wirklich schön, mit einem großen Garten, und sie liegt auf dem Weg zu meiner Arbeit."
        ],
        [
         "M1",
-        "Bei uns war es genauso. Hast du Lust, nächste Woche mit den Kindern in den Tierpark zu gehen?"
+        "Bei uns war es genauso. Meinen Sohn hatten wir schon angemeldet, da war er noch gar nicht auf der Welt! Jetzt ist er vier und will dort am Nachmittag nie weg. Sag mal, hast du Lust, nächste Woche mit den Kindern in den Tierpark zu gehen? Dort gibt es gerade kleine Ziegen."
        ],
        [
         "M2",
-        "Gern. Aber nicht am Montag, da ist das Babyschwimmen."
+        "Gern. Aber nicht am Montag, da ist das Babyschwimmen. Sie liebt das Wasser. Ich bin der einzige Mann in der Gruppe, und beim Singen treffe ich keinen Ton, aber inzwischen haben sich alle daran gewöhnt."
        ],
        [
         "M1",
@@ -127225,7 +127501,23 @@
        ],
        [
         "M2",
-        "Mittwoch passt."
+        "Mittwoch passt. So gegen zehn? Dann hat sie schon geschlafen und gegessen."
+       ],
+       [
+        "M1",
+        "Prima, wir treffen uns am Haupteingang. Ich bringe belegte Brote mit, denn das Restaurant dort ist teuer und nicht besonders gut."
+       ],
+       [
+        "M2",
+        "Dann kümmere ich mich um Obst und Getränke."
+       ],
+       [
+        "M1",
+        "Und wenn es regnet, gehen wir einfach ins Affenhaus. Oh, warte mal kurz. Emil! Kein Sand in den Mund, bitte!"
+       ],
+       [
+        "M2",
+        "Darauf kann ich mich also auch schon freuen!"
        ]
       ],
       "titulo": "Gespräch"
@@ -127705,11 +127997,11 @@
       "lineas": [
        [
         "F1",
-        "Hallo Nils! Dich habe ich hier ja noch nie gesehen."
+        "Hallo Nils! Dich habe ich hier ja noch nie gesehen. Hier, setz dich kurz zu mir auf die Bank, du bist ja knallrot im Gesicht! Soll ich dir ein Wasser holen?"
        ],
        [
         "M1",
-        "Hallo Eva. Ich bin auch erst seit zwei Wochen Mitglied. Mein Arzt hat gesagt, ich soll mehr Sport machen."
+        "Hallo Eva. Danke, ich habe eins. Ich bin auch erst seit zwei Wochen Mitglied. Mein Arzt hat gesagt, ich soll mehr Sport machen. Mein Blutdruck ist viel zu hoch, und ich habe im letzten Jahr neun Kilo zugenommen. Den ganzen Tag im Büro, abends vor dem Fernseher und dazu immer Chips, das rächt sich irgendwann."
        ],
        [
         "F1",
@@ -127717,43 +128009,63 @@
        ],
        [
         "M1",
-        "Ehrlich gesagt ist es ziemlich anstrengend. Aber ich fühle mich schon besser. Ich schlafe auch viel besser."
+        "Ehrlich gesagt ist es ziemlich anstrengend. Aber ich fühle mich schon besser. Ich schlafe auch viel besser. Früher lag ich bis eins wach und habe über die Arbeit nachgedacht, jetzt bin ich um elf schon weg. Und gestern bin ich im Büro zum ersten Mal die Treppe hinaufgegangen, ohne oben zu sterben."
        ],
        [
         "F1",
-        "Das ist doch toll. Ich komme dreimal pro Woche, immer morgens vor der Arbeit."
+        "Das ist doch toll. Ich komme dreimal pro Woche, immer morgens vor der Arbeit. Um halb sieben bin ich hier, dann dusche ich, und um acht sitze ich mit guter Laune am Schreibtisch. Am schwersten ist das Aufstehen. Ich lege mir abends die Sportsachen direkt neben das Bett, dann habe ich keine Ausrede mehr."
        ],
        [
         "M1",
-        "So früh? Das könnte ich nicht. Ich komme lieber abends."
+        "So früh? Das könnte ich nicht. Ich komme lieber abends. Vor neun Uhr darf mich eigentlich niemand ansprechen, das wissen meine Kollegen schon. Ich komme lieber abends."
        ],
        [
         "F1",
-        "Abends ist es aber immer so voll. Da muss man an den Geräten warten."
+        "Abends ist es aber immer so voll. Da muss man an den Geräten warten. Und einige sitzen dann eine Viertelstunde darauf und schauen nur in ihr Handy. Das macht mich wahnsinnig!"
        ],
        [
         "M1",
-        "Das stimmt. Deshalb mache ich jetzt auch Kurse. Am Donnerstag gehe ich zum Rückentraining."
+        "Das stimmt. Deshalb mache ich jetzt auch Kurse. Am Donnerstag gehe ich zum Rückentraining. Da sind wir zu zwölft, fast alle über vierzig, und keiner muss dem anderen etwas beweisen. Beim ersten Mal habe ich mich ständig in die falsche Richtung gedreht, aber die Trainerin hat nur gelacht und gesagt, das wird schon."
        ],
        [
         "F1",
-        "Den Kurs kenne ich. Die Trainerin ist super. Ich mache aber lieber Zumba, da kann ich tanzen."
+        "Den Kurs kenne ich. Die Trainerin ist super, sie hat früher sogar in der Nationalmannschaft geturnt. Ich mache aber lieber Zumba, da kann ich tanzen. Nach einer Stunde bin ich völlig nass, aber ich merke gar nicht, dass es Sport ist. Komm doch mal mit!"
        ],
        [
         "M1",
-        "Tanzen ist nichts für mich. Ich habe zwei linke Füße."
+        "Tanzen ist nichts für mich. Ich habe zwei linke Füße. Auf meiner eigenen Hochzeit bin ich meiner Frau so auf den Schuh getreten, dass der Absatz abgebrochen ist. Das haben wir sogar auf Video."
        ],
        [
         "F1",
-        "Hast du eigentlich schon eine Probestunde mit einem Trainer gemacht? Die ist im Vertrag enthalten."
+        "Das muss ich unbedingt sehen! Na gut, dann eben kein Zumba. Aber sag mal, hast du eigentlich schon eine Probestunde mit einem Trainer gemacht? Die ist im Vertrag enthalten."
        ],
        [
         "M1",
-        "Nein, das wusste ich gar nicht. Das mache ich nächste Woche."
+        "Nein, das wusste ich gar nicht. Ich habe mir die Übungen bisher bei den anderen abgeschaut. Wahrscheinlich mache ich die Hälfte falsch. Das hole ich nächste Woche nach."
        ],
        [
         "F1",
-        "Unbedingt. Dann lernst du, wie man die Geräte richtig benutzt."
+        "Unbedingt. Dann lernst du, wie man die Geräte richtig benutzt. Ich habe am Anfang einfach irgendwo gezogen und hatte danach zwei Wochen lang Schmerzen in der Schulter. Frag am besten nach Deniz, der erklärt es sehr gut. Er schreibt dir auch einen Plan, der zu dir passt."
+       ],
+       [
+        "M1",
+        "Danke, das ist ein guter Tipp. Wo melde ich mich da an?"
+       ],
+       [
+        "F1",
+        "Vorne am Empfang, die haben eine Liste."
+       ],
+       [
+        "M1",
+        "Dann gehe ich gleich vorbei, wenn ich wieder aufstehen kann. Trinken wir danach noch etwas zusammen?"
+       ],
+       [
+        "F1",
+        "Gern, aber nur etwas Gesundes. Und Chips gibt es keine!"
+       ],
+       [
+        "M1",
+        "Du bist ja strenger als mein Arzt."
        ]
       ],
       "titulo": "Gespräch"
@@ -128233,11 +128545,11 @@
       "lineas": [
        [
         "F1",
-        "Hallo Herr Bauer! Kaufen Sie auch hier ein?"
+        "Hallo Herr Bauer! Kaufen Sie auch hier ein? Bei diesem Wetter macht das ja richtig Spaß."
        ],
        [
         "M1",
-        "Guten Morgen, Frau Rieger. Ja, jeden Samstag. Das Gemüse ist hier viel frischer als im Supermarkt."
+        "Letzte Woche stand ich hier noch mit Mütze und Handschuhen! Guten Morgen, Frau Rieger. Ja, ich kaufe hier ein, jeden Samstag. Das Gemüse ist hier viel frischer als im Supermarkt."
        ],
        [
         "F1",
@@ -128245,27 +128557,27 @@
        ],
        [
         "M1",
-        "Ein bisschen, ja. Aber ich weiß, woher es kommt. Die meisten Bauern hier sind aus der Region."
+        "Ein bisschen, ja. Aber ich weiß, woher es kommt. Die meisten Bauern hier sind aus der Region. Die Eier zum Beispiel sind von einem Hof in Altdorf, da bin ich sogar schon mit dem Fahrrad vorbeigefahren und habe die Hühner gesehen. Und die Verkäufer nehmen sich Zeit. Die Frau am Käsestand legt mir immer etwas zum Probieren hin. Deswegen dauert mein Einkauf auch jedes Mal zwei Stunden!"
        ],
        [
         "F1",
-        "Ich komme sonst nicht oft hierher. Heute brauche ich aber Spargel. Meine Schwiegereltern kommen morgen zum Essen."
+        "Ich komme sonst nicht oft hierher. Heute brauche ich aber Spargel. Meine Schwiegereltern kommen morgen zum Essen. Samstags fahre ich meistens die Kinder zum Sport, und dann geht es eben schnell in den Supermarkt. Heute brauche ich aber Spargel. Meine Schwiegereltern kommen morgen zum Essen. Und meine Schwiegermutter ist, na ja, sagen wir, sie weiß immer alles besser. Beim letzten Besuch war ihr das Fleisch zu trocken und die Soße zu dünn."
        ],
        [
         "M1",
-        "Dann gehen Sie zum Stand ganz hinten links. Der Spargel dort ist der beste."
+        "Dann gehen Sie zum Stand ganz hinten links. Der Spargel dort ist der beste. Man erkennt frischen Spargel übrigens am Geräusch. Reiben Sie zwei Stangen aneinander, dann muss es quietschen. Und fragen Sie nach den Kartoffeln von Herrn Pohl, die passen wunderbar dazu."
        ],
        [
         "F1",
-        "Danke für den Tipp! Wie geht es eigentlich Ihrer Frau? Ich habe gehört, sie war im Krankenhaus."
+        "Danke für den Tipp! Mit quietschendem Spargel kann ja nichts mehr schiefgehen. Wie geht es eigentlich Ihrer Frau? Ich habe gehört, sie war im Krankenhaus."
        ],
        [
         "M1",
-        "Ja, sie hatte eine Operation am Knie. Aber es geht ihr schon viel besser. Nächste Woche fängt sie mit der Physiotherapie an."
+        "Ja, sie hatte eine Operation am Knie. Aber es geht ihr schon viel besser. Nächste Woche fängt sie mit der Physiotherapie an. Am Anfang war sie eine furchtbare Patientin. Der Arzt hat gesagt, sie soll liegen, und am zweiten Tag wollte sie schon wieder die Fenster putzen! Jetzt koche ich seit drei Wochen für uns beide. Ich kann vier Gerichte, und heute muss ich mir dringend ein fünftes überlegen. Nächste Woche fängt sie mit der Physiotherapie an."
        ],
        [
         "F1",
-        "Das freut mich. Grüßen Sie sie bitte von mir."
+        "Das freut mich. Grüßen Sie sie bitte von mir. Und wenn Sie einmal keine Lust zum Kochen haben, dann klingeln Sie einfach bei uns. Bei fünf Personen macht einer mehr am Tisch auch nichts aus."
        ],
        [
         "M1",
@@ -128273,15 +128585,27 @@
        ],
        [
         "F1",
-        "Ich weiß noch nicht. Wir haben ja jedes Jahr mitgeholfen, aber dieses Jahr sind wir vielleicht im Urlaub."
+        "Ich weiß noch nicht. Wir haben ja jedes Jahr mitgeholfen, aber dieses Jahr sind wir vielleicht im Urlaub. Mein Mann möchte in diesem Jahr unbedingt schon vor den Ferien fahren, weil es dann günstiger ist. Entschieden haben wir aber noch nichts."
        ],
        [
         "M1",
-        "Schade. Wir suchen nämlich noch Leute, die Kuchen backen."
+        "Schade. Ohne Sie fehlt uns dann die beste Kraft an der Kasse. Und wir suchen nämlich auch noch Leute, die Kuchen backen. Bis jetzt stehen nur zwei Namen auf der Liste, und einer davon ist meiner!"
        ],
        [
         "F1",
-        "Einen Kuchen kann ich vorher backen, das ist kein Problem."
+        "Einen Kuchen kann ich vorher backen, das ist kein Problem. Den Schokoladenkuchen vom letzten Jahr, den friere ich einfach ein, und meine Nachbarin bringt ihn dann mit."
+       ],
+       [
+        "M1",
+        "Der war großartig, ich habe heimlich drei Stücke gegessen. Dann schreibe ich Sie auf."
+       ],
+       [
+        "F1",
+        "Machen Sie das. So, jetzt muss ich mich aber beeilen, sonst ist der gute Spargel weg."
+       ],
+       [
+        "M1",
+        "Dann viel Erfolg morgen! Und falls Ihre Schwiegermutter wieder etwas findet, sagen Sie ihr, das Rezept ist von mir."
        ]
       ],
       "titulo": "Gespräch"
@@ -128757,15 +129081,15 @@
       "lineas": [
        [
         "F1",
-        "Hey Anna! Fährst du auch zur Uni?"
+        "Hey Anna! Fährst du auch zur Uni? Komm, hier vorne ist noch ein Platz."
        ],
        [
         "F2",
-        "Ja, ich habe gleich eine Prüfung in Statistik. Ich bin total nervös."
+        "Danke, ich kann im Moment sowieso nicht stehen, mir zittern die Knie. Ja, ich habe gleich eine Prüfung in Statistik. Ich bin total nervös. Ich konnte heute Morgen nicht einmal frühstücken, und um fünf war ich schon wach."
        ],
        [
         "F1",
-        "Oh je, Statistik! Die Prüfung hatte ich letztes Semester. Die war schwer."
+        "Oh je, Statistik! Die Prüfung hatte ich letztes Semester. Die war schwer. Die war schwer. Fast die Hälfte ist durchgefallen, und einer ist nach zehn Minuten einfach aufgestanden und gegangen."
        ],
        [
         "F2",
@@ -128773,15 +129097,15 @@
        ],
        [
         "F1",
-        "Entschuldigung! Aber du hast doch bestimmt viel gelernt."
+        "Entschuldigung! Aber du hast doch bestimmt viel gelernt. Das war wirklich dumm von mir. Bei dir ist das außerdem etwas ganz anderes, du bist doch viel besser in Mathe als ich, und ich habe es am Ende ja auch geschafft."
        ],
        [
         "F2",
-        "Ja, drei Wochen lang jeden Tag. Ich hoffe, das reicht. Und was machst du heute?"
+        "Ja, drei Wochen lang jeden Tag. Ich hoffe, das reicht. Und was machst du heute? Meine Mitbewohnerin hat mich jeden Abend abgefragt, die könnte die Prüfung inzwischen selbst schreiben. Ich habe sogar schon von Zahlen geträumt! Ich hoffe, das reicht. Lenk mich bitte ein bisschen ab. Was machst du heute?"
        ],
        [
         "F1",
-        "Ich arbeite heute im Café an der Uni. Ich habe dort einen Nebenjob, zwölf Stunden pro Woche."
+        "Ich arbeite heute im Café an der Uni. Ich habe dort einen Nebenjob, zwölf Stunden pro Woche. Meistens stehe ich hinter der Theke, und wenn viel los ist, bediene ich auch draußen. Es ist ziemlich anstrengend, aber die Leute sind nett, und den übrig gebliebenen Kuchen dürfen wir abends mitnehmen. Meine ganze WG freut sich immer, wenn ich nach Hause komme."
        ],
        [
         "F2",
@@ -128789,7 +129113,7 @@
        ],
        [
         "F1",
-        "Zusammen mit dem Geld von meinen Eltern ja. Aber im Sommer will ich ein Praktikum im Ausland machen, und dafür muss ich sparen."
+        "Zusammen mit dem Geld von meinen Eltern ja. Aber im Sommer will ich ein Praktikum im Ausland machen, und dafür muss ich sparen. Die Miete ist ja schon wieder gestiegen, und jetzt ist auch noch mein Fahrrad kaputt. Aber im Sommer will ich ein Praktikum im Ausland machen, und dafür muss ich sparen. Viele Firmen zahlen den Praktikanten nämlich fast nichts."
        ],
        [
         "F2",
@@ -128797,11 +129121,11 @@
        ],
        [
         "F1",
-        "Am liebsten in Spanien, in einer Firma in Barcelona. Ich habe mich schon beworben, aber noch keine Antwort."
+        "Am liebsten in Spanien, in einer Firma in Barcelona. Ich habe mich schon beworben, aber noch keine Antwort. Das ist jetzt vier Wochen her, und ich schaue bestimmt zwanzigmal am Tag in mein Postfach. Vielleicht rufe ich morgen einfach dort an. Meinst du, das macht einen schlechten Eindruck?"
        ],
        [
         "F2",
-        "Toll! Ich gehe im Sommer nicht weg. Ich muss meine Bachelorarbeit schreiben."
+        "Im Gegenteil! Nach vier Wochen darf man ruhig nachfragen. Mein Bruder hat genau so seine erste Stelle bekommen. Dann drücke ich dir ganz fest die Daumen. Ich gehe im Sommer nicht weg. Ich muss meine Bachelorarbeit schreiben, und meine Professorin nimmt es sehr genau."
        ],
        [
         "F1",
@@ -128809,11 +129133,19 @@
        ],
        [
         "F2",
-        "Über Werbung in sozialen Netzwerken. Ich mache eine Umfrage unter Jugendlichen."
+        "Über Werbung in sozialen Netzwerken. Ich mache eine Umfrage unter Jugendlichen. Ich möchte wissen, ob sie überhaupt merken, wann ihnen jemand etwas verkaufen will. Hundertfünfzig müssen den Fragebogen ausfüllen, bis jetzt habe ich elf!"
        ],
        [
         "F1",
-        "Spannend. Du, ich muss hier umsteigen. Viel Glück bei der Prüfung!"
+        "Meine kleine Schwester ist fünfzehn und hängt den ganzen Tag am Handy. Soll ich sie einmal fragen? Sie könnte ihn auch in ihrer Klasse verteilen."
+       ],
+       [
+        "F2",
+        "Das wäre meine Rettung! Ich schicke dir heute Nachmittag den Link. Falls ich dann noch lebe."
+       ],
+       [
+        "F1",
+        "Spannend. Und natürlich lebst du dann noch! Du, ich muss hier umsteigen. Komm doch nach der Prüfung bei mir im Café vorbei, dann bekommst du den größten Kakao, den wir haben. Viel Glück bei der Prüfung!"
        ]
       ],
       "titulo": "Gespräch"
@@ -129293,11 +129625,19 @@
       "lineas": [
        [
         "M1",
-        "Hallo Jasmin! Du bist auch hier?"
+        "Hallo Jasmin! Du bist auch hier? Welche Nummer hast du denn?"
        ],
        [
         "F1",
-        "Hallo Oliver. Ja, ich muss meine neue Adresse anmelden. Wir sind letzten Monat umgezogen."
+        "Einhundertvierzehn."
+       ],
+       [
+        "M1",
+        "Oh, dann hast du es bald geschafft. Ich habe die einhundertneununddreißig."
+       ],
+       [
+        "F1",
+        "Hallo Oliver. Na ja, dann können wir uns wenigstens ein bisschen unterhalten. Ich muss meine neue Adresse anmelden. Wir sind letzten Monat umgezogen. Eigentlich hätte ich das schon innerhalb von zwei Wochen machen müssen, hoffentlich gibt es keinen Ärger."
        ],
        [
         "M1",
@@ -129305,7 +129645,7 @@
        ],
        [
         "F1",
-        "Nach Lindental, in ein kleines Haus mit Garten. Für die Kinder ist das viel schöner."
+        "Nach Lindental, in ein kleines Haus mit Garten. Für die Kinder ist das viel schöner. Sie rennen morgens im Schlafanzug raus und schauen nach ihren Kaninchen. In unserer alten Wohnung mussten sie immer leise sein, weil unter uns jemand wohnte, der nachts gearbeitet hat. Und stell dir vor, wir haben jetzt sogar einen Apfelbaum! Allerdings ist auch noch furchtbar viel zu tun. Das Dach ist alt, und im Keller steht nach jedem Regen Wasser."
        ],
        [
         "M1",
@@ -129313,7 +129653,7 @@
        ],
        [
         "F1",
-        "Ich arbeite jetzt drei Tage die Woche von zu Hause. Nur zweimal fahre ich ins Büro, mit dem Zug. Das dauert vierzig Minuten."
+        "Ich arbeite jetzt drei Tage die Woche von zu Hause. Nur zweimal fahre ich ins Büro, mit dem Zug. Das dauert vierzig Minuten. Früher waren es mit dem Bus fünfzehn. Aber im Zug kann ich in Ruhe lesen, das schaffe ich zu Hause ja nie."
        ],
        [
         "M1",
@@ -129321,7 +129661,7 @@
        ],
        [
         "F1",
-        "Und du? Warum bist du hier?"
+        "Und du? Warum bist du hier? Einmal ist er allerdings eine Stunde lang mitten auf dem Feld stehen geblieben, das war weniger schön. Und du? Warum bist du hier?"
        ],
        [
         "M1",
@@ -129329,23 +129669,39 @@
        ],
        [
         "F1",
-        "Oh nein! Wo denn?"
+        "Oh nein! Das ist ja schrecklich. Wo ist das denn passiert?"
        ],
        [
         "M1",
-        "In Neapel, in einem vollen Bus. Ich habe es erst am Abend gemerkt. Zum Glück hatte ich meinen Reisepass im Hotel."
+        "In Neapel, in einem vollen Bus. Ich habe es erst am Abend gemerkt. Zum Glück hatte ich meinen Reisepass im Hotel. Es war so eng, dass man sich kaum bewegen konnte. Wahrscheinlich war es der freundliche Mann, der mir noch den Weg zum Museum erklärt hat. Ich habe es erst am Abend gemerkt, im Restaurant, als ich die Pizza bezahlen wollte. Der Kellner war aber sehr nett und hat gesagt, ich soll einfach am nächsten Tag wiederkommen. Zum Glück hatte ich meinen Reisepass im Hotel."
        ],
        [
         "F1",
-        "Hast du die Polizei informiert?"
+        "Da hast du ja noch Glück im Unglück gehabt. Hast du die Polizei informiert?"
        ],
        [
         "M1",
-        "Ja, sofort. Aber die Sachen sind natürlich nicht wieder aufgetaucht. Am schlimmsten war, dass ich die Bankkarten sperren musste."
+        "Ja, noch am gleichen Abend. Ich habe zwei Stunden auf der Wache gesessen und versucht, auf Italienisch zu erklären, wie meine Brieftasche aussieht. Aber die Sachen sind natürlich nicht wieder aufgetaucht. Am schlimmsten war, dass ich die Bankkarten sperren musste. Danach hatte ich nur noch dreißig Euro für vier Tage! Meine Schwester musste mir Geld schicken."
        ],
        [
         "F1",
-        "Was für ein Ärger! Oh, meine Nummer wird aufgerufen."
+        "Was für ein Ärger! Seit mir das einmal in Madrid passiert ist, trage ich im Urlaub immer so eine kleine Tasche unter dem Hemd. Das sieht zwar komisch aus, aber es funktioniert."
+       ],
+       [
+        "M1",
+        "Das mache ich beim nächsten Mal auch. Trotzdem war Neapel wunderschön, ich würde sofort wieder hinfahren."
+       ],
+       [
+        "F1",
+        "Das ist die richtige Einstellung! Komm uns doch mal in Lindental besuchen. Da gibt es keine Taschendiebe, nur einen Fuchs, der unsere Schuhe von der Terrasse holt."
+       ],
+       [
+        "M1",
+        "Sehr gern. Wenn du mir sagst, wann du Hilfe beim Dach brauchst, bringe ich Werkzeug mit."
+       ],
+       [
+        "F1",
+        "Pass auf, das vergesse ich nicht! Oh, meine Nummer wird aufgerufen."
        ]
       ],
       "titulo": "Gespräch"
@@ -129829,11 +130185,11 @@
       "lineas": [
        [
         "F1",
-        "Guten Morgen, Herr Kaya! Sie sind aber früh unterwegs."
+        "Guten Morgen, Herr Kaya! Sie sind aber früh unterwegs. Um diese Zeit bin ich sonst die Einzige hier an der Haltestelle."
        ],
        [
         "M1",
-        "Morgen, Frau Lindner. Ja, ich muss heute nach Berlin, zu einer Konferenz. Mein Zug fährt in einer Stunde."
+        "Morgen, Frau Lindner. Ja, ich muss heute nach Berlin, zu einer Konferenz. Mein Zug fährt in einer Stunde. Eigentlich könnte ich noch zu Hause frühstücken, aber wenn ich zum Bahnhof muss, bin ich immer viel zu früh dran. Meine Frau macht sich schon darüber lustig."
        ],
        [
         "F1",
@@ -129841,15 +130197,23 @@
        ],
        [
         "M1",
-        "Es geht um erneuerbare Energien. Ich halte dort einen kleinen Vortrag über Solaranlagen auf Schulen."
+        "Es geht um erneuerbare Energien. Ich halte dort einen kleinen Vortrag über Solaranlagen auf Schulen. Vor zweihundert Leuten, das habe ich noch nie gemacht. Gestern Abend habe ich ihn dreimal vor dem Badezimmerspiegel geübt, und beim dritten Mal hat meine Tochter von draußen geklatscht."
        ],
        [
         "F1",
-        "Interessant! An der Schule meiner Tochter gibt es auch so eine Anlage. Die Kinder haben dafür Geld gesammelt."
+        "Interessant! An der Schule meiner Tochter gibt es auch so eine Anlage. Die Kinder haben dafür Geld gesammelt. Die Kinder haben dafür Geld gesammelt. Sie haben Kuchen verkauft, Autos gewaschen und sogar einen Lauf organisiert, über ein Jahr lang. In der Eingangshalle hängt jetzt ein Bildschirm, auf dem man sieht, wie viel Strom gerade produziert wird. Meine Tochter erzählt mir das jeden Tag beim Mittagessen."
        ],
        [
         "M1",
-        "Ach, wirklich? Das ist genau so ein Projekt, über das ich spreche."
+        "Ach, wirklich? Das ist genau so ein Projekt, über das ich spreche. Die Technik ist ja gar nicht das Schwierigste. Man muss die Menschen dafür begeistern, und das schaffen Kinder viel besser als wir. Könnten Sie mir vielleicht sagen, an wen ich mich dort wenden kann? Ich würde mir das sehr gern einmal ansehen."
+       ],
+       [
+        "F1",
+        "Am besten an die Direktorin, Frau Albrecht. Ich gebe Ihnen heute Abend ihre E-Mail-Adresse, oder ich werfe sie Ihnen in den Briefkasten."
+       ],
+       [
+        "M1",
+        "Das wäre sehr freundlich, danke."
        ],
        [
         "F1",
@@ -129857,7 +130221,7 @@
        ],
        [
         "M1",
-        "Nur zwei Tage. Am Freitag bin ich wieder zurück, weil mein Sohn Geburtstag hat."
+        "Nur zwei Tage. Am Freitag bin ich wieder zurück, weil mein Sohn Geburtstag hat. Den würde ich für keine Konferenz der Welt verpassen. Der Chef wollte zwar, dass ich noch einen Tag länger bleibe, aber da habe ich sofort Nein gesagt."
        ],
        [
         "F1",
@@ -129865,11 +130229,11 @@
        ],
        [
         "M1",
-        "Zehn. Er wünscht sich ein Fahrrad. Wir haben schon eins gekauft, aber er weiß es noch nicht."
+        "Zehn. Er wünscht sich ein Fahrrad. Wir haben schon eins gekauft, aber er weiß es noch nicht. Es steht seit zwei Wochen bei meinem Bruder in der Garage. Neulich hat er schon ganz traurig gesagt, dass wahrscheinlich sowieso keiner an seinen Wunsch gedacht hat. Ich musste mir richtig auf die Zunge beißen!"
        ],
        [
         "F1",
-        "Da wird er sich freuen. Unsere Tochter hat sich zum Geburtstag einen Hund gewünscht."
+        "Da wird er sich freuen. Unsere Tochter hat sich zum Geburtstag einen Hund gewünscht. Seit Monaten hängen überall in der Wohnung kleine Zettel mit gemalten Pfoten, sogar in meiner Handtasche habe ich einen gefunden."
        ],
        [
         "M1",
@@ -129877,11 +130241,27 @@
        ],
        [
         "F1",
-        "Noch nicht. Wir haben gesagt, sie muss noch ein Jahr warten. Mit acht ist sie noch ein bisschen jung."
+        "Noch nicht. Wir haben gesagt, sie muss noch ein Jahr warten. Mit acht ist sie noch ein bisschen jung. Und am Ende gehen doch wir Eltern um sechs Uhr morgens im Regen spazieren. Zum Üben darf sie jetzt zweimal in der Woche den Dackel von Frau Behrens ausführen. Mal sehen, ob sie das auch im Winter noch so gern macht."
        ],
        [
         "M1",
-        "Das finde ich vernünftig. Oh, ich muss los. Schönen Tag noch!"
+        "Das ist eine sehr gute Idee. Bei uns waren es damals Meerschweinchen. Nach vier Wochen hat nur noch meine Frau den Käfig sauber gemacht. Das finde ich vernünftig. Oh, da kommt endlich meine Bahn, ich muss los."
+       ],
+       [
+        "F1",
+        "Haben Sie auch alles? Die Fahrkarte, den Vortrag?"
+       ],
+       [
+        "M1",
+        "Den Vortrag habe ich dreimal, auf Papier, auf dem Computer und auf dem Handy."
+       ],
+       [
+        "F1",
+        "Dann kann ja nichts passieren! Viel Erfolg, und feiern Sie am Freitag schön!"
+       ],
+       [
+        "M1",
+        "Danke, und Ihnen einen schönen Tag noch!"
        ]
       ],
       "titulo": "Gespräch"
@@ -130365,19 +130745,19 @@
        ],
        [
         "F1",
-        "Nein, ich bin Melanie. Ich bin eine Kollegin von Anna, der Braut. Und Sie?"
+        "Nein, ich bin Melanie. Ich bin eine Kollegin von Anna, der Braut. Und Sie? Und Sie? Sie haben vorhin so laut gelacht, als der Pfarrer den falschen Namen gesagt hat."
        ],
        [
         "M1",
-        "Ich bin der Bruder von Simon, dem Bräutigam. Sagen wir doch du, oder?"
+        "Das haben Sie gehört? Wie peinlich! Ich bin der Bruder von Simon, dem Bräutigam. Und der Pfarrer hat ihn Jakob genannt, also hätte ich fast geheiratet! Sagen wir doch du, oder?"
        ],
        [
         "F1",
-        "Gern. Woher kennen sich die beiden eigentlich? Anna hat nie viel erzählt."
+        "Gern. Woher kennen sich die beiden eigentlich? Anna hat nie viel erzählt. Im Büro hat sie nur manchmal so vor sich hin gelächelt, und wir haben natürlich alle gerätselt."
        ],
        [
         "M1",
-        "Sie haben sich auf einem Segelkurs am Bodensee kennengelernt. Simon ist dabei ins Wasser gefallen, und Anna hat ihn herausgezogen."
+        "Sie haben sich auf einem Segelkurs am Bodensee kennengelernt. Simon ist dabei ins Wasser gefallen, und Anna hat ihn herausgezogen. Er behauptet bis heute, das war Absicht. Aber ich kenne meinen Bruder, der hatte einfach zwei linke Füße. Danach hat sie ihm ihren trockenen Pullover geliehen, einen rosafarbenen mit Katzen darauf. Den hat er immer noch."
        ],
        [
         "F1",
@@ -130385,15 +130765,15 @@
        ],
        [
         "M1",
-        "Fünf Jahre. Und letztes Jahr hat Simon ihr dann auf einem Boot einen Antrag gemacht."
+        "Fünf Jahre. Und letztes Jahr hat Simon ihr dann auf einem Boot einen Antrag gemacht. Eigentlich sollte es bei Sonnenuntergang sein, ganz perfekt. Aber dann kam Nebel, und sie haben zwei Stunden lang den Hafen nicht mehr gefunden. Den Ring hat er ihr schließlich gegeben, während sie auf die Wasserwacht gewartet haben."
        ],
        [
         "F1",
-        "Natürlich auf einem Boot. Arbeitest du auch hier in der Stadt?"
+        "Natürlich auf einem Boot. Das ist ja noch viel schöner als ein Sonnenuntergang! So etwas vergisst man jedenfalls nie. Und was machst du so? Arbeitest du auch hier in der Stadt?"
        ],
        [
         "M1",
-        "Nein, ich lebe seit drei Jahren in Zürich. Ich bin Koch in einem Hotel."
+        "Nein, ich lebe seit drei Jahren in Zürich. Ich bin Koch in einem Hotel. Ich wollte nur eine Saison bleiben, aber dann haben mir die Berge und der See so gut gefallen. Nur meine Familie sehe ich zu selten, wenn andere feiern, stehe ich ja meistens in der Küche. Für heute musste ich mir schon vor einem Jahr freinehmen."
        ],
        [
         "F1",
@@ -130401,15 +130781,15 @@
        ],
        [
         "M1",
-        "Das Essen ist sehr gut. Nur die Suppe war ein bisschen kalt."
+        "Das Essen ist sehr gut. Nur die Suppe war ein bisschen kalt. Ich weiß, das ist eine Berufskrankheit. Meine Mutter lädt mich schon gar nicht mehr gern zum Essen ein, weil ich dann immer in den Topf schaue."
        ],
        [
         "F1",
-        "Ich fand sie lecker. Die Hochzeitsreise geht übrigens nach Norwegen, hat Anna erzählt."
+        "Ich fand sie lecker, aber ich esse zu Hause auch meistens Tiefkühlpizza! Und die Torte sieht ja fantastisch aus, mit dem kleinen Segelboot obendrauf. Die Hochzeitsreise geht übrigens nach Norwegen, hat Anna erzählt."
        ],
        [
         "M1",
-        "Ja, mit dem Schiff. Die zwei können einfach nicht ohne Wasser leben."
+        "Ja, mit dem Schiff. Die zwei können einfach nicht ohne Wasser leben. Sie haben sogar überlegt, unter Wasser zu heiraten, im Taucheranzug. Zum Glück hat meine Großmutter gesagt, dass sie dann nicht kommt."
        ],
        [
         "F1",
@@ -130417,7 +130797,23 @@
        ],
        [
         "M1",
-        "Ja, nach dem Nachtisch. Ich bin ziemlich nervös."
+        "Ja, nach dem Nachtisch. Ich bin ziemlich nervös. Ich habe sie bestimmt zwanzigmal geändert. Soll ich die Geschichte mit dem Pullover erzählen, was meinst du?"
+       ],
+       [
+        "F1",
+        "Auf jeden Fall! Das ist doch genau das, was die Leute hören wollen. Nur das mit den linken Füßen würde ich vielleicht weglassen."
+       ],
+       [
+        "M1",
+        "Schade, das war mein bester Witz. Und wenn ich mittendrin nicht mehr weiterweiß?"
+       ],
+       [
+        "F1",
+        "Dann schaust du zu mir, und ich fange einfach an zu klatschen."
+       ],
+       [
+        "M1",
+        "Abgemacht! Und danach tanzen wir, einverstanden? Aber ich warne dich, das mit den Füßen liegt bei uns in der Familie."
        ]
       ],
       "titulo": "Gespräch"
@@ -130905,39 +131301,39 @@
        ],
        [
         "F1",
-        "Danke. Der Zug ist heute so voll."
+        "Danke. Der Zug ist heute so voll. Ich bin schon durch vier Wagen gelaufen, sogar auf dem Boden sitzen Leute."
        ],
        [
         "M1",
-        "Ja, am Freitag immer. Fahren Sie auch nach München?"
+        "Ja, am Freitag immer. Fahren Sie auch nach München? Heute ist es besonders schlimm, weil morgen auch noch das große Fußballspiel ist. Hören Sie die Gruppe da hinten? Die singen seit Würzburg das gleiche Lied. Fahren Sie auch nach München?"
        ],
        [
         "F1",
-        "Ja, ich besuche meine Tochter. Sie studiert dort Medizin."
+        "Ja, ich besuche meine Tochter. Sie studiert dort Medizin, im achten Semester. Ich habe ihr zwei Gläser Marmelade und einen halben Schinken eingepackt, denn sie isst ja nichts Vernünftiges. Sie behauptet zwar, in München gibt es auch Supermärkte, aber freuen wird sie sich trotzdem."
        ],
        [
         "M1",
-        "Ah, schön. Ich fahre jedes Wochenende nach München. Ich arbeite in Nürnberg, aber meine Familie wohnt in München."
+        "Ganz bestimmt! Meine Mutter hat das bei mir genauso gemacht. Ich fahre jedes Wochenende nach München. Ich arbeite in Nürnberg, aber meine Familie wohnt in München. Unter der Woche habe ich dort ein kleines Zimmer mit einem Bett, einem Stuhl und einer Kaffeemaschine."
        ],
        [
         "F1",
-        "Das ist bestimmt anstrengend."
+        "Das ist bestimmt anstrengend. Und die Kinder vermissen Sie sicher sehr."
        ],
        [
         "M1",
-        "Ja, schon. Aber ab nächstem Jahr kann ich in München arbeiten. Meine Firma eröffnet dort ein Büro."
+        "Ja, schon. Mein Jüngster ist fünf. Er hat sich einen Kalender gemalt und streicht jeden Tag durch, bis Papa wiederkommt. Letzten Freitag stand er mit einem Schild am Bahnsteig, wie bei einem Popstar. Aber ab nächstem Jahr kann ich in München arbeiten. Meine Firma eröffnet dort ein Büro. Dann muss ich nur noch zwanzig Minuten mit dem Fahrrad fahren."
        ],
        [
         "F1",
-        "Das freut mich für Sie. Meine Tochter möchte nach dem Studium übrigens ins Ausland, nach Kanada."
+        "Das freut mich wirklich für Sie, Ihr Sohn wird Luftsprünge machen! Bei mir wird es eher umgekehrt. Meine Tochter möchte nach dem Studium nämlich ins Ausland, nach Kanada."
        ],
        [
         "M1",
-        "Und was sagen Sie dazu?"
+        "Oh, das ist weit weg. Und was sagen Sie dazu?"
        ],
        [
         "F1",
-        "Ich bin ein bisschen traurig. Aber ich verstehe es. Ich war in ihrem Alter auch ein Jahr in Frankreich."
+        "Ich bin ein bisschen traurig. Aber ich verstehe es. Ich war in ihrem Alter auch ein Jahr in Frankreich. Meine Mutter hat damals am Bahnhof geweint, und ich habe mich geschämt und gesagt, sie soll aufhören. Heute weiß ich, wie sie sich gefühlt hat. Es war aber das beste Jahr meines Lebens. Ich habe bei einer Familie in Lyon auf drei Kinder aufgepasst und dort sogar kochen gelernt."
        ],
        [
         "M1",
@@ -130945,15 +131341,31 @@
        ],
        [
         "F1",
-        "Leider nicht mehr so gut. Ich habe es zu wenig benutzt."
+        "Leider nicht mehr so gut. Ich habe es zu wenig benutzt. Lesen geht noch ganz gut, aber wenn jemand schnell spricht, verstehe ich nur die Hälfte. Vielleicht sollte ich noch einmal einen Kurs besuchen, bald habe ich ja mehr Zeit."
        ],
        [
         "M1",
-        "Oh, der Zug hält. Ich glaube, wir haben schon wieder Verspätung."
+        "Machen Sie das! Meine Schwiegermutter hat mit siebzig noch Schwimmen gelernt, und jetzt ist sie jeden Morgen die Erste im Becken. Man ist nie zu alt dafür."
        ],
        [
         "F1",
-        "Hoffentlich nicht zu viel. Meine Tochter wartet am Bahnhof."
+        "Da haben Sie recht. Dann könnte ich meine Tochter später auch einmal in Montreal besuchen und dort alle überraschen!"
+       ],
+       [
+        "M1",
+        "Das ist doch ein schöner Plan. Oh, der Zug hält. Ich glaube, wir haben schon wieder Verspätung."
+       ],
+       [
+        "F1",
+        "Hoffentlich nicht zu viel. Meine Tochter wartet am Bahnhof. Und ich habe ihr gesagt, sie soll pünktlich sein!"
+       ],
+       [
+        "M1",
+        "Schreiben Sie ihr doch schnell eine Nachricht. Mein Sohn weiß inzwischen auch, dass Papa immer zwanzig Minuten später kommt, er hat das schon in seinen Kalender geschrieben."
+       ],
+       [
+        "F1",
+        "So ein kluges Kind! Möchten Sie solange ein Stück Schinken? Der halbe ist für eine Person sowieso zu viel."
        ]
       ],
       "titulo": "Gespräch"
@@ -131429,47 +131841,47 @@
       "lineas": [
        [
         "M1",
-        "Hallo Karin! Was machst du denn hier beim Augenarzt?"
+        "Hallo Karin! Was machst du denn hier beim Augenarzt? Rück mal ein Stück, dann setze ich mich zu dir. Oder wartest du auf jemanden?"
        ],
        [
         "F1",
-        "Hallo Erik. Ich kann in letzter Zeit beim Lesen nicht mehr so gut sehen. Ich glaube, ich brauche eine Brille."
+        "Hallo Erik. Nein, nein, komm nur. Ich kann in letzter Zeit beim Lesen nicht mehr so gut sehen. Ich glaube, ich brauche eine Brille. Gestern habe ich im Café einem Gast statt Zucker Salz auf den Tisch gestellt, weil ich das Etikett nicht lesen konnte. Er hat es erst nach dem ersten Schluck gemerkt!"
        ],
        [
         "M1",
-        "Das geht mir seit einem Jahr so. Ich habe jetzt eine Lesebrille."
+        "Das geht mir seit einem Jahr so. Ich habe jetzt eine Lesebrille. Am Anfang wollte ich es auch nicht glauben und habe die Zeitung einfach immer weiter weggehalten, bis meine Arme zu kurz waren. Und dann ist es ganz plötzlich so schön scharf. Leider sehe ich jetzt auch den Staub in meiner Wohnung viel besser."
        ],
        [
         "F1",
-        "Und du? Wieder eine Kontrolle?"
+        "Das macht mir ja Mut! Und du? Wieder eine Kontrolle?"
        ],
        [
         "M1",
-        "Ja, nur eine normale Kontrolle. Sag mal, wie geht es eigentlich deinem Café?"
+        "Ja, nur eine normale Kontrolle. Sag mal, wie geht es eigentlich deinem Café? Du bist doch damals gleich nach der Eröffnung so erschöpft gewesen, dass du schon wieder aufgeben wolltest."
        ],
        [
         "F1",
-        "Sehr gut! Wir haben seit Mai auch draußen Tische. Im Sommer war immer alles voll."
+        "Sehr gut! Wir haben seit Mai auch draußen Tische. Im Sommer war immer alles voll. Ich habe mehr als tausend Portionen Eis verkauft, und zwei Studentinnen haben mir geholfen. Der erste Winter war dagegen wirklich hart. An manchen Tagen kamen nur fünf oder sechs Gäste, und ich habe nachts gerechnet, statt zu schlafen. Aber jetzt trägt sich das Geschäft, und im Herbst kann ich mir endlich eine neue Kaffeemaschine leisten."
        ],
        [
         "M1",
-        "Das freut mich. Ich wollte schon lange mal vorbeikommen."
+        "Das freut mich wirklich sehr für dich. Du hast ja auch hart dafür gearbeitet. Ich wollte schon lange mal vorbeikommen, aber irgendwie kommt immer etwas dazwischen."
        ],
        [
         "F1",
-        "Komm doch am Samstag. Da haben wir Livemusik, eine Jazzband."
+        "Komm doch am Samstag. Da haben wir Livemusik, eine Jazzband. Vier ältere Herren, zusammen fast dreihundert Jahre alt, aber wenn die anfangen zu spielen, dann tanzen sogar die Kellner."
        ],
        [
         "M1",
-        "Samstag geht leider nicht, da hat meine Tochter einen Auftritt mit ihrer Tanzgruppe."
+        "Samstag geht leider nicht, da hat meine Tochter einen Auftritt mit ihrer Tanzgruppe. Zum ersten Mal auf einer richtigen Bühne, im Stadttheater. Meine Frau hat schon alle Verwandten eingeladen, wir füllen allein zwei ganze Reihen."
        ],
        [
         "F1",
-        "Ach, sie tanzt? Wie alt ist sie jetzt?"
+        "Ach, sie tanzt? Bei eurem letzten Besuch hat sie noch unter dem Tisch mit Puppen gespielt! Wie alt ist sie jetzt?"
        ],
        [
         "M1",
-        "Fünfzehn. Sie trainiert dreimal pro Woche und möchte später Tänzerin werden."
+        "Fünfzehn. Sie trainiert dreimal pro Woche und möchte später Tänzerin werden. Unser Wohnzimmer ist inzwischen eine Turnhalle. Das Sofa steht an der Wand, und mitten im Raum darf niemand etwas hinstellen, weil sie sich dort dreht."
        ],
        [
         "F1",
@@ -131477,11 +131889,19 @@
        ],
        [
         "M1",
-        "Ich finde es ein bisschen unsicher als Beruf. Aber ich unterstütze sie."
+        "Ich finde es ein bisschen unsicher als Beruf. Aber ich unterstütze sie. Man verdient wenig, und eine Verletzung kann alles beenden. Ich habe ihr gesagt, dass sie zuerst das Abitur machen soll, und das hat sie mir versprochen. Aber ich unterstütze sie. Wenn ich sie auf der Bühne sehe, bin ich natürlich der stolzeste Vater der Welt und muss mir heimlich die Augen wischen."
        ],
        [
         "F1",
-        "Das ist richtig. Oh, ich bin dran."
+        "Bei mir haben auch alle gesagt, ein eigenes Café ist viel zu riskant. Wenn ich auf sie gehört hätte, säße ich heute noch bei der Versicherung. Manchmal muss man es einfach versuchen."
+       ],
+       [
+        "M1",
+        "Da hast du wohl recht. Weißt du was? Wir kommen am Sonntag alle drei zu dir, dann kann sie dir selbst davon erzählen."
+       ],
+       [
+        "F1",
+        "Das ist eine wunderbare Idee, ich reserviere euch den Tisch am Fenster. Und keine Sorge, bis dahin habe ich hoffentlich eine Brille, dann bekommt ihr auch wirklich Zucker. Oh, ich bin dran."
        ]
       ],
       "titulo": "Gespräch"
