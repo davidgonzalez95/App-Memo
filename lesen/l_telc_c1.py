@@ -30,17 +30,17 @@ TELC_C1_LESEN=[]
 TELC_C1_LESEN+=[
 TC1(2,
  ("Die Vermessung der Forschung",
-  """Wie gut ist eine Wissenschaftlerin? Um diese Frage zu beantworten, greifen Berufungskommissionen und Förderorganisationen seit Jahren auf Kennzahlen zurück. (1) ___ Je öfter eine Arbeit von anderen zitiert wird, so die Logik, desto einflussreicher ist sie.
+  """Wie gut ist eine Wissenschaftlerin? Um diese Frage zu beantworten, greifen Berufungskommissionen und Förderorganisationen seit Jahren auf Kennzahlen zurück. (1) ___ Je öfter eine Arbeit von anderen zitiert wird, so die Logik, desto einflussreicher ist sie. Auf den ersten Blick wirkt das bestechend: An die Stelle persönlicher Vorlieben tritt ein Wert, den jeder nachrechnen kann.
 
-Der bekannteste dieser Indikatoren ist der sogenannte h-Index. (2) ___ Wer also einen h-Index von 20 hat, hat mindestens 20 Arbeiten veröffentlicht, die jeweils mindestens 20-mal zitiert wurden.
+Der bekannteste dieser Indikatoren ist der sogenannte h-Index. (2) ___ Wer also einen h-Index von 20 hat, hat mindestens 20 Arbeiten veröffentlicht, die jeweils mindestens 20-mal zitiert wurden. Der Wert soll also verhindern, dass ein einziger berühmter Aufsatz das Bild verzerrt oder dass umgekehrt schiere Masse belohnt wird. Berufsanfänger schneiden dabei allerdings zwangsläufig schlecht ab, denn Zitate brauchen Zeit.
 
-Kritiker bemängeln, dass solche Zahlen mehr verschleiern, als sie offenlegen. (3) ___ In der Medizin etwa wird ungleich häufiger zitiert als in der Mathematik oder den Geisteswissenschaften.
+Kritiker bemängeln, dass solche Zahlen mehr verschleiern, als sie offenlegen. (3) ___ In der Medizin etwa wird ungleich häufiger zitiert als in der Mathematik oder den Geisteswissenschaften. Wer die Werte von Personen aus unterschiedlichen Disziplinen nebeneinanderstellt, vergleicht folglich Äpfel mit Birnen. Unberücksichtigt bleibt zudem, ob eine Arbeit zustimmend oder als abschreckendes Beispiel erwähnt wird.
 
-Zudem setzen Kennzahlen Anreize, die der Wissenschaft schaden können. (4) ___ Manche Forschende zerlegen ihre Ergebnisse in möglichst viele kleine Veröffentlichungen oder zitieren sich bevorzugt gegenseitig.
+Zudem setzen Kennzahlen Anreize, die der Wissenschaft schaden können. (4) ___ Manche Forschende zerlegen ihre Ergebnisse in möglichst viele kleine Veröffentlichungen oder zitieren sich bevorzugt gegenseitig. Riskante Vorhaben, deren Ertrag sich womöglich erst nach zehn Jahren zeigt, bleiben dagegen liegen. Auch gute Lehre oder die geduldige Betreuung von Doktorandinnen schlagen sich in keiner dieser Zahlen nieder.
 
-Inzwischen regt sich Widerstand. (5) ___ Darin verpflichten sich die Unterzeichner, Forschung nach ihrem Inhalt und nicht nach dem Ansehen der Zeitschrift zu beurteilen, in der sie erschienen ist.
+Inzwischen regt sich Widerstand. (5) ___ Darin verpflichten sich die Unterzeichner, Forschung nach ihrem Inhalt und nicht nach dem Ansehen der Zeitschrift zu beurteilen, in der sie erschienen ist. Einige Universitäten bitten Bewerber inzwischen, lediglich ihre fünf wichtigsten Arbeiten einzureichen und deren Bedeutung in eigenen Worten zu erläutern. Das kostet die Kommissionen mehr Zeit, führt nach ihrer Darstellung aber zu besseren Gesprächen.
 
-Ganz verzichten will auf Zahlen dennoch kaum jemand. (6) ___ Entscheidend sei, sie als Hinweis zu verstehen und nicht als Urteil.""",
+Ganz verzichten will auf Zahlen dennoch kaum jemand. (6) ___ Entscheidend sei, sie als Hinweis zu verstehen und nicht als Urteil. Wer sie so verwende, laufe weniger Gefahr, ausgerechnet jene zu übersehen, deren Ideen ihrer Zeit voraus sind. Das gründliche Lesen könne einem ohnehin keine Tabelle abnehmen.""",
   [("Die meisten dieser Kennzahlen beruhen auf der Zahl der Zitate.","Base de las métricas; luego la lógica de las citas."),
    ("Er gibt die größte Zahl h an, für die gilt: h Veröffentlichungen wurden jeweils mindestens h-mal zitiert.","Definición; «also» la ilustra con 20."),
    ("Sie lassen etwa außer Acht, dass sich die Zitiergewohnheiten zwischen den Fächern stark unterscheiden.","Concreta lo que ocultan; luego el ejemplo de medicina."),
@@ -89,17 +89,17 @@ Fachleute fordern deshalb, die Promotion stärker als eigenständige Berufsphase
 TELC_C1_LESEN+=[
 TC1(3,
  ("Wenn Maschinen übersetzen",
-  """Noch vor zwanzig Jahren waren maschinelle Übersetzungen vor allem eine Quelle der Erheiterung. (1) ___ Heute liefern Programme in vielen Sprachkombinationen Ergebnisse, die auf den ersten Blick kaum von menschlichen Übersetzungen zu unterscheiden sind.
+  """Noch vor zwanzig Jahren waren maschinelle Übersetzungen vor allem eine Quelle der Erheiterung. (1) ___ Heute liefern Programme in vielen Sprachkombinationen Ergebnisse, die auf den ersten Blick kaum von menschlichen Übersetzungen zu unterscheiden sind. Speisekarten, Bedienungsanleitungen und Geschäftsbriefe werden inzwischen in Sekundenschnelle übertragen, und zwar meist so, dass man sich ohne Weiteres verständigen kann.
 
-Möglich wurde dieser Sprung durch neuronale Netze. (2) ___ Auf diese Weise berücksichtigen sie den Zusammenhang deutlich besser als frühere Verfahren, die Satz für Satz vorgingen.
+Möglich wurde dieser Sprung durch neuronale Netze. (2) ___ Auf diese Weise berücksichtigen sie den Zusammenhang deutlich besser als frühere Verfahren, die Satz für Satz vorgingen. Ein mehrdeutiges Wort wie „Bank“ bereitet ihnen kaum noch Schwierigkeiten, weil sie aus der Umgebung erschließen, ob es um Geld oder um eine Sitzgelegenheit geht.
 
-Für Übersetzerinnen und Übersetzer hat sich das Berufsbild dadurch grundlegend gewandelt. (3) ___ Diese Tätigkeit wird als „Post-Editing“ bezeichnet und ist oft schlechter bezahlt.
+Für Übersetzerinnen und Übersetzer hat sich das Berufsbild dadurch grundlegend gewandelt. (3) ___ Diese Tätigkeit wird als „Post-Editing“ bezeichnet und ist oft schlechter bezahlt. Viele empfinden sie überdies als ermüdend, da man ständig zwischen zwei Texten hin- und herspringt und sich von fremden Formulierungen erst lösen muss. Andere schätzen, dass eintönige Passagen schneller erledigt sind.
 
-Fachleute warnen jedoch davor, die Qualität der Programme zu überschätzen. (4) ___ Gerade bei juristischen oder medizinischen Texten kann ein solcher Fehler gravierende Folgen haben.
+Fachleute warnen jedoch davor, die Qualität der Programme zu überschätzen. (4) ___ Gerade bei juristischen oder medizinischen Texten kann ein solcher Fehler gravierende Folgen haben. Tückisch ist dabei, dass er beim flüchtigen Lesen nicht ins Auge springt: Wo früher ein holpriger Satz Misstrauen weckte, liest man heute arglos weiter. Ohne Vergleich mit dem Original bleibt ein übersehenes „nicht“ unbemerkt.
 
-Hinzu kommt ein Problem, das weniger offensichtlich ist. (5) ___ Für Sprachen mit wenigen Sprechern sind die Ergebnisse deshalb deutlich schlechter.
+Hinzu kommt ein Problem, das weniger offensichtlich ist. (5) ___ Für Sprachen mit wenigen Sprechern sind die Ergebnisse deshalb deutlich schlechter. Für das Isländische oder das Sorbische etwa steht weit weniger Material zur Verfügung als für das Englische oder das Spanische. So droht die Technik ausgerechnet jene Sprachgemeinschaften zu benachteiligen, die von ihr am meisten profitieren könnten.
 
-Ob Übersetzer langfristig überflüssig werden, ist umstritten. (6) ___ Gerade bei literarischen Texten, Werbung oder heiklen Verhandlungen sei menschliches Sprachgefühl unersetzlich.""",
+Ob Übersetzer langfristig überflüssig werden, ist umstritten. (6) ___ Gerade bei literarischen Texten, Werbung oder heiklen Verhandlungen sei menschliches Sprachgefühl unersetzlich. Ein gelungenes Wortspiel lasse sich eben nicht übertragen, sondern nur neu erfinden. Wer den Beruf heute ergreife, müsse sich allerdings darauf einstellen, dass Routineaufträge weitgehend wegfallen.""",
   [("Die Ergebnisse waren oft holprig und mitunter unfreiwillig komisch.","Desarrolla la «Erheiterung»; luego el contraste «Heute»."),
    ("Diese werden mit Millionen von Texten trainiert und verarbeiten ganze Absätze auf einmal.","«Diese» = redes; «Auf diese Weise»."),
    ("Statt selbst zu übersetzen, überarbeiten sie immer häufiger maschinell erzeugte Texte.","«Diese Tätigkeit» = revisar textos de máquina."),
@@ -146,17 +146,17 @@ Nicht zuletzt ist die Mensa ein sozialer Ort. Hier treffen Studierende verschied
   (["Mehr als ein Mittagessen: Die Mensa im Wandel","Mensen schließen wegen Personalmangels","Studierende verlangen mehr Fleisch"],0,"Recoge oferta, precios, desperdicio y función social. Las otras son detalles o contradicen el texto."))),
 TC1(4,
  ("Lernen mit Karteikarten",
-  """Karteikarten gehören zu den ältesten Lernhilfen überhaupt. (1) ___ Gerade im Sprachenlernen und in Fächern mit viel Faktenwissen sind sie bis heute verbreitet.
+  """Karteikarten gehören zu den ältesten Lernhilfen überhaupt. (1) ___ Gerade im Sprachenlernen und in Fächern mit viel Faktenwissen sind sie bis heute verbreitet. Das Prinzip ist denkbar schlicht: vorne die Frage, hinten die Antwort. Man braucht weder Strom noch Vorkenntnisse, und der Stapel passt in jede Jackentasche.
 
-Ihre Wirksamkeit beruht vor allem auf zwei Prinzipien. (2) ___ Wer eine Antwort aktiv aus dem Gedächtnis abrufen muss, behält sie besser, als wenn er sie nur wiederholt liest.
+Ihre Wirksamkeit beruht vor allem auf zwei Prinzipien. (2) ___ Wer eine Antwort aktiv aus dem Gedächtnis abrufen muss, behält sie besser, als wenn er sie nur wiederholt liest. Das fühlt sich zunächst mühsamer an und wird deshalb gern vermieden. Gerade diese Anstrengung ist jedoch entscheidend, wie zahlreiche Experimente gezeigt haben. Bloßes Wiederlesen vermittelt dagegen vor allem das trügerische Gefühl, den Stoff zu beherrschen.
 
-Das zweite Prinzip ist die verteilte Wiederholung. (3) ___ Je sicherer eine Karte sitzt, desto größer werden die Abstände.
+Das zweite Prinzip ist die verteilte Wiederholung. (3) ___ Je sicherer eine Karte sitzt, desto größer werden die Abstände. Wer am Abend vor der Prüfung alles auf einmal paukt, besteht sie womöglich, hat das meiste aber wenige Wochen später wieder verloren. Mit derselben Lernzeit ließe sich, besser verteilt, erheblich mehr erreichen.
 
-In den Siebzigerjahren entwickelte der Journalist Sebastian Leitner daraus ein einfaches System mit mehreren Fächern. (4) ___ Wird sie falsch beantwortet, wandert sie zurück an den Anfang.
+In den Siebzigerjahren entwickelte der Journalist Sebastian Leitner daraus ein einfaches System mit mehreren Fächern. (4) ___ Wird sie falsch beantwortet, wandert sie zurück an den Anfang. So begegnet man den schwierigen Karten häufig und den leichten nur noch gelegentlich. Mehr als ein Schuhkarton mit ein paar Trennwänden ist dafür nicht erforderlich.
 
-Heute übernehmen Lernprogramme diese Aufgabe. (5) ___ Manche passen die Abstände sogar individuell an das Vergessen der Lernenden an.
+Heute übernehmen Lernprogramme diese Aufgabe. (5) ___ Manche passen die Abstände sogar individuell an das Vergessen der Lernenden an. Auf dem Bildschirm erscheint dann jeden Morgen genau das, was an diesem Tag fällig ist. Wer allerdings zwei Wochen lang aussetzt, sieht sich mit einem Berg von Rückständen konfrontiert, vor dem schon mancher kapituliert hat.
 
-Allerdings warnen Lernforscher davor, Karteikarten für alles einzusetzen. (6) ___ Wer komplexe Zusammenhänge verstehen will, braucht andere Methoden.""",
+Allerdings warnen Lernforscher davor, Karteikarten für alles einzusetzen. (6) ___ Wer komplexe Zusammenhänge verstehen will, braucht andere Methoden. Wie es etwa zu einer Revolution kam, lässt sich nicht auf die Rückseite eines Kärtchens schreiben. Dafür muss man lesen, diskutieren und eigene Erklärungen formulieren.""",
   [("Schon im 19. Jahrhundert nutzten Schüler kleine Kärtchen, um Vokabeln zu lernen.","Antigüedad; luego su uso actual."),
    ("Das erste ist der sogenannte Abrufeffekt.","Primer principio; luego su explicación."),
    ("Dabei wird der Lernstoff nicht auf einmal, sondern in wachsenden Zeitabständen wiederholt.","Define; luego distancias crecientes."),
@@ -205,17 +205,17 @@ Manche Hochschulen haben zudem sogenannte laptopfreie Zonen in Hörsälen einger
 TELC_C1_LESEN+=[
 TC1(5,
  ("Offene Wissenschaft",
-  """Wissenschaftliche Erkenntnisse entstehen zu einem großen Teil mit öffentlichen Geldern. (1) ___ Wer einen Fachartikel lesen möchte, muss häufig zahlen oder hat über seine Hochschule Zugang.
+  """Wissenschaftliche Erkenntnisse entstehen zu einem großen Teil mit öffentlichen Geldern. (1) ___ Wer einen Fachartikel lesen möchte, muss häufig zahlen oder hat über seine Hochschule Zugang. Steuerzahler finanzieren die Forschung demnach gewissermaßen doppelt: zuerst die Arbeit selbst und anschließend die Abonnements, über die die Bibliotheken deren Resultate zurückkaufen.
 
-Die Bewegung für „Open Access“ will das ändern. (2) ___ Inzwischen verlangen viele Förderorganisationen, dass die von ihnen finanzierten Studien offen zugänglich sind.
+Die Bewegung für „Open Access“ will das ändern. (2) ___ Inzwischen verlangen viele Förderorganisationen, dass die von ihnen finanzierten Studien offen zugänglich sind. Davon profitieren nicht nur Universitäten, sondern auch Ärztinnen in kleinen Praxen, Lehrkräfte, Journalisten oder Patienten, die sich über eine Behandlung informieren möchten.
 
-Das hat jedoch Folgen für das Geschäftsmodell der Fachverlage. (3) ___ Diese Gebühren können mehrere Tausend Euro pro Artikel betragen.
+Das hat jedoch Folgen für das Geschäftsmodell der Fachverlage. (3) ___ Diese Gebühren können mehrere Tausend Euro pro Artikel betragen. Begründet werden sie mit den Kosten für Begutachtung, Redaktion und dauerhafte Speicherung. Wie sich die Summen im Einzelnen zusammensetzen, legen allerdings nur wenige Häuser offen, was regelmäßig für Unmut sorgt.
 
-Kritiker sehen darin eine neue Ungerechtigkeit. (4) ___ Forschende an weniger wohlhabenden Einrichtungen oder in ärmeren Ländern können sich die Veröffentlichung dann oft nicht leisten.
+Kritiker sehen darin eine neue Ungerechtigkeit. (4) ___ Forschende an weniger wohlhabenden Einrichtungen oder in ärmeren Ländern können sich die Veröffentlichung dann oft nicht leisten. Zwar gewähren etliche Verlage auf Antrag einen Nachlass, doch empfinden es manche als demütigend, darum bitten zu müssen. Wessen Stimme gehört wird, dürfe keine Frage des Budgets sein, heißt es.
 
-Hinzu kommt das Problem sogenannter Raubverlage. (5) ___ Für Laien ist kaum zu erkennen, ob ein Artikel ernsthaft begutachtet wurde.
+Hinzu kommt das Problem sogenannter Raubverlage. (5) ___ Für Laien ist kaum zu erkennen, ob ein Artikel ernsthaft begutachtet wurde. Ihre Internetseiten sehen seriös aus, die Namen erinnern an angesehene Zeitschriften, und die Einladung zur Veröffentlichung klingt schmeichelhaft. Auch erfahrene Fachleute sind darauf schon hereingefallen.
 
-Als Alternative gewinnen Zeitschriften an Bedeutung, die von Hochschulen oder Fachgesellschaften selbst betrieben werden. (6) ___ Ihre Finanzierung ist allerdings oft nicht dauerhaft gesichert.""",
+Als Alternative gewinnen Zeitschriften an Bedeutung, die von Hochschulen oder Fachgesellschaften selbst betrieben werden. (6) ___ Ihre Finanzierung ist allerdings oft nicht dauerhaft gesichert. Häufig hängen sie vom Einsatz weniger Engagierter ab, die Texte in ihrer Freizeit redigieren. Fällt eine solche Person aus, steht mitunter das gesamte Vorhaben auf der Kippe.""",
   [("Die Ergebnisse sind dennoch nicht immer für alle frei verfügbar.","Contraste con el dinero público; luego el ejemplo del pago."),
    ("Ihr Ziel ist es, wissenschaftliche Veröffentlichungen kostenlos im Internet bereitzustellen.","Objetivo; luego las exigencias de financiadores."),
    ("Statt die Leser zahlen zu lassen, verlangen sie nun von den Autoren Gebühren für die Veröffentlichung.","«Diese Gebühren»."),
@@ -262,17 +262,17 @@ Fachleute plädieren dafür, Studienabbrüche zu entstigmatisieren. Wer früh er
   (["Studienabbruch: Nicht immer ein Scheitern","Hochschulen verlieren die Hälfte ihrer Studierenden","Abbrecher finden keine Arbeit"],0,"Idea central matizada; las otras generalizan o contradicen."))),
 TC1(6,
  ("Der Wert der Stille",
-  """In Bibliotheken herrscht traditionell Ruhe. (1) ___ Viele Hochschulbibliotheken haben in den letzten Jahren deshalb ihre Räume neu gestaltet.
+  """In Bibliotheken herrscht traditionell Ruhe. (1) ___ Viele Hochschulbibliotheken haben in den letzten Jahren deshalb ihre Räume neu gestaltet. Wer ihr Gebäude nach längerer Abwesenheit wieder betritt, erkennt es mitunter kaum wieder: Wo früher dunkle Regale standen, laden nun Sofas und bewegliche Tische zum Bleiben ein.
 
-Neben klassischen Lesesälen gibt es nun Gruppenarbeitsräume, Lounges und Cafés. (2) ___ Die Bibliothek wird damit zu einem Ort, an dem nicht nur gelesen, sondern auch diskutiert und gearbeitet wird.
+Neben klassischen Lesesälen gibt es nun Gruppenarbeitsräume, Lounges und Cafés. (2) ___ Die Bibliothek wird damit zu einem Ort, an dem nicht nur gelesen, sondern auch diskutiert und gearbeitet wird. Vielerorts sind die Besucherzahlen seither deutlich gestiegen, obwohl sich die meisten Aufsätze längst von zu Hause aus abrufen ließen. Offenbar kommt man nicht allein der Bücher wegen.
 
-Doch die Veränderung hat eine Kehrseite. (3) ___ Wer konzentriert schreiben oder lernen will, findet in manchen Häusern kaum noch einen ruhigen Platz.
+Doch die Veränderung hat eine Kehrseite. (3) ___ Wer konzentriert schreiben oder lernen will, findet in manchen Häusern kaum noch einen ruhigen Platz. Beschwerden über klingelnde Telefone, Kaffeeduft und lebhafte Unterhaltungen am Nebentisch gehören seither zum Alltag des Personals, das zwischen den verschiedenen Bedürfnissen vermitteln muss.
 
-Einige Bibliotheken haben darauf mit einem Zonenkonzept reagiert. (4) ___ In den Ruhezonen sind selbst Flüstern und Tastaturgeräusche unerwünscht.
+Einige Bibliotheken haben darauf mit einem Zonenkonzept reagiert. (4) ___ In den Ruhezonen sind selbst Flüstern und Tastaturgeräusche unerwünscht. Farbige Markierungen am Boden zeigen an, wo welche Regeln gelten. Nach anfänglicher Skepsis, so berichtet eine Bibliotheksleiterin, achteten die Nutzer inzwischen selbst darauf, dass sie eingehalten würden.
 
-Die Nachfrage nach solchen Bereichen ist erstaunlich hoch. (5) ___ Offenbar suchen gerade Studierende, die zu Hause wenig Platz haben oder in einer lauten WG wohnen, gezielt nach Ruhe.
+Die Nachfrage nach solchen Bereichen ist erstaunlich hoch. (5) ___ Offenbar suchen gerade Studierende, die zu Hause wenig Platz haben oder in einer lauten WG wohnen, gezielt nach Ruhe. Einige beschreiben den Saal, in dem alle schweigend arbeiten, sogar als besonders motivierend. Man sei für sich und trotzdem nicht allein, und es falle schwerer, zum Handy zu greifen, wenn ringsum niemand es tue.
 
-Bibliotheken stehen damit vor einer Doppelaufgabe. (6) ___ Gelingt beides, wird die Bibliothek zu einem der wichtigsten Lernorte der Hochschule.""",
+Bibliotheken stehen damit vor einer Doppelaufgabe. (6) ___ Gelingt beides, wird die Bibliothek zu einem der wichtigsten Lernorte der Hochschule. Misslingt dies, drohen beide Gruppen unzufrieden abzuwandern. Architektinnen betonen daher, man müsse die Nutzer nach ihren Gewohnheiten befragen, bevor man Wände versetze.""",
   [("Doch das Lernverhalten der Studierenden hat sich verändert.","Introduce el cambio; luego «deshalb»."),
    ("Hier darf gesprochen, gegessen und gemeinsam gelernt werden.","Describe los nuevos espacios."),
    ("Mit den neuen Angeboten ist auch der Geräuschpegel gestiegen.","Lado negativo; luego quien quiere concentrarse."),
@@ -321,17 +321,17 @@ Fachleute sind sich einig, dass ein Kulturwandel nötig ist. Daten müssten als 
 TELC_C1_LESEN+=[
 TC1(7,
  ("Prüfungsangst",
-  """Kurz vor einer wichtigen Prüfung nervös zu sein, ist völlig normal. (1) ___ Ein gewisses Maß an Anspannung steigert sogar die Leistungsfähigkeit.
+  """Kurz vor einer wichtigen Prüfung nervös zu sein, ist völlig normal. (1) ___ Ein gewisses Maß an Anspannung steigert sogar die Leistungsfähigkeit. Das Herz schlägt schneller, die Sinne sind geschärft, und Nebensächliches tritt in den Hintergrund. Auch erfahrene Schauspielerinnen und Sportler berichten, dass sie ohne dieses Kribbeln nicht ihr Bestes geben könnten.
 
-Problematisch wird es, wenn die Angst überhandnimmt. (2) ___ Manche Betroffene können nachts nicht schlafen, andere erleben in der Prüfung regelrechte Blackouts.
+Problematisch wird es, wenn die Angst überhandnimmt. (2) ___ Manche Betroffene können nachts nicht schlafen, andere erleben in der Prüfung regelrechte Blackouts. Wieder andere schieben den Termin so lange hinaus, bis er sich nicht mehr verlegen lässt. Kurzfristig verschafft das Erleichterung, auf Dauer wächst die Furcht dadurch jedoch weiter an.
 
-Psychologische Beratungsstellen an Hochschulen berichten von einer wachsenden Nachfrage. (3) ___ Als mögliche Gründe nennen sie den gestiegenen Leistungsdruck und die Sorge um die berufliche Zukunft.
+Psychologische Beratungsstellen an Hochschulen berichten von einer wachsenden Nachfrage. (3) ___ Als mögliche Gründe nennen sie den gestiegenen Leistungsdruck und die Sorge um die berufliche Zukunft. Eine Rolle dürfte aber auch spielen, dass es heute als weniger peinlich gilt, sich Unterstützung zu holen. Was früher verschwiegen wurde, wird inzwischen eher ausgesprochen, gelegentlich sogar am Mensatisch.
 
-Die Ursachen der Angst liegen häufig in bestimmten Denkmustern. (4) ___ Wer etwa glaubt, bei einer schlechten Note sei sein ganzes Studium gescheitert, setzt sich selbst unter enormen Druck.
+Die Ursachen der Angst liegen häufig in bestimmten Denkmustern. (4) ___ Wer etwa glaubt, bei einer schlechten Note sei sein ganzes Studium gescheitert, setzt sich selbst unter enormen Druck. Aus einer einzelnen Klausur wird so in Gedanken eine Entscheidung über das ganze Leben. Verstärkt wird dieser Eindruck, wenn alle anderen scheinbar mühelos zurechtkommen.
 
-In Workshops lernen Studierende deshalb, solche Gedanken zu erkennen und zu hinterfragen. (5) ___ Hinzu kommen Entspannungstechniken und Tipps zur Zeitplanung.
+In Workshops lernen Studierende deshalb, solche Gedanken zu erkennen und zu hinterfragen. (5) ___ Hinzu kommen Entspannungstechniken und Tipps zur Zeitplanung. Ziel ist es ausdrücklich nicht, jede Aufregung zum Verschwinden zu bringen, sondern mit ihr umgehen zu können. Vielen hilft bereits die Erfahrung, in der Gruppe auf Menschen mit ganz ähnlichen Sorgen zu treffen.
 
-Wichtig sei auch, die Prüfungssituation vorher zu üben. (6) ___ Wer weiß, was ihn erwartet, geht entspannter in die eigentliche Prüfung.""",
+Wichtig sei auch, die Prüfungssituation vorher zu üben. (6) ___ Wer weiß, was ihn erwartet, geht entspannter in die eigentliche Prüfung. Dasselbe gilt für mündliche Prüfungen, die man mit Kommilitonen nachstellen kann, mit Tisch, Uhr und möglichst strengem Blick. Dabei darf durchaus auch gelacht werden.""",
   [("Schließlich steht viel auf dem Spiel.","Justifica lo normal; luego «sogar»."),
    ("Dann kann sie körperliche und geistige Reaktionen hervorrufen, die das Lernen behindern.","Concreta «überhandnehmen»; luego los ejemplos."),
    ("Immer mehr Studierende suchen dort Hilfe wegen Prüfungsangst.","Concreta la demanda; luego los motivos."),
@@ -380,17 +380,17 @@ Inzwischen wird an vielen Hochschulen versucht, die Schwächen der Reform zu kor
 TELC_C1_LESEN+=[
 TC1(8,
  ("Wissenschaft auf der Bühne",
-  """Ein Abend im Club, auf der Bühne steht eine Biologin und erklärt in zehn Minuten, warum Ameisen nie im Stau stehen. (1) ___ Science Slams, bei denen Forschende ihre Arbeit möglichst unterhaltsam präsentieren, sind seit Jahren ausverkauft.
+  """Ein Abend im Club, auf der Bühne steht eine Biologin und erklärt in zehn Minuten, warum Ameisen nie im Stau stehen. (1) ___ Science Slams, bei denen Forschende ihre Arbeit möglichst unterhaltsam präsentieren, sind seit Jahren ausverkauft. Mancher Gast, der sich in der Schule durch den Biologieunterricht gequält hat, zahlt heute freiwillig Eintritt, um etwas über Insekten zu erfahren.
 
-Das Prinzip ist einfach. (2) ___ Am Ende entscheidet das Publikum, wer am besten erklärt hat.
+Das Prinzip ist einfach. (2) ___ Am Ende entscheidet das Publikum, wer am besten erklärt hat. Dazu werden etwa Punktetafeln verteilt, oder es wird schlicht gemessen, bei wem der Applaus am lautesten ausfällt. Erlaubt sind je nach Veranstalter auch Requisiten, Gedichte und sogar Gesang.
 
-Für die Forschenden sind die Auftritte eine Herausforderung. (3) ___ Fachbegriffe, Fußnoten und Einschränkungen, die in wissenschaftlichen Vorträgen selbstverständlich sind, müssen weitgehend wegfallen.
+Für die Forschenden sind die Auftritte eine Herausforderung. (3) ___ Fachbegriffe, Fußnoten und Einschränkungen, die in wissenschaftlichen Vorträgen selbstverständlich sind, müssen weitgehend wegfallen. Wer sich jahrelang angewöhnt hat, jede Aussage abzusichern, tut sich damit anfangs schwer. Eine Chemikerin erzählt, sie habe für ihren Zehn-Minuten-Auftritt länger gebraucht als für ihren letzten Kongressvortrag.
 
-Kritiker bemängeln genau diesen Punkt. (4) ___ Wissenschaft lebe aber gerade von der Vorsicht, mit der Ergebnisse formuliert werden.
+Kritiker bemängeln genau diesen Punkt. (4) ___ Wissenschaft lebe aber gerade von der Vorsicht, mit der Ergebnisse formuliert werden. Aus einem „könnte unter bestimmten Bedingungen“ werde auf der Bühne schnell ein „ist so“, und das Publikum gehe mit einer Gewissheit nach Hause, die es in der Forschung gar nicht gebe.
 
-Befürworter halten dagegen, dass ein Slam keine Vorlesung ersetzen soll. (5) ___ Wer einmal neugierig geworden sei, werde sich vielleicht auch eingehender mit einem Thema beschäftigen.
+Befürworter halten dagegen, dass ein Slam keine Vorlesung ersetzen soll. (5) ___ Wer einmal neugierig geworden sei, werde sich vielleicht auch eingehender mit einem Thema beschäftigen. Niemand verlasse schließlich ein Konzert in der Annahme, er könne nun Geige spielen. Gemessen an der Zahl der Menschen, die überhaupt nie mit Forschung in Berührung kämen, sei dieser Anfang bereits ein Erfolg.
 
-Manche Hochschulen bieten inzwischen Kurse an, in denen Nachwuchsforschende das Präsentieren üben. (6) ___ Schließlich gehört es zunehmend zu den Erwartungen an Wissenschaftler, ihre Arbeit auch Laien zu vermitteln.""",
+Manche Hochschulen bieten inzwischen Kurse an, in denen Nachwuchsforschende das Präsentieren üben. (6) ___ Schließlich gehört es zunehmend zu den Erwartungen an Wissenschaftler, ihre Arbeit auch Laien zu vermitteln. Ob im Interview, vor einer Schulklasse oder im Gespräch mit Politikern: Wer auf den Punkt bringen kann, woran er arbeitet und weshalb das von Belang ist, hat es überall leichter.""",
   [("Das Publikum lacht, staunt und applaudiert.","Reacción; luego la generalización."),
    ("Mehrere Vortragende haben jeweils eine feste Zeit, um ihr Forschungsthema vorzustellen.","Concreta el principio; luego vota el público."),
    ("Sie müssen komplexe Inhalte so vereinfachen, dass sie ohne Vorwissen verständlich sind.","Reto; luego lo que sobra."),
@@ -439,17 +439,17 @@ Trotz der Reformen bleibt die Habilitation in manchen Fächern, etwa in Medizin 
 TELC_C1_LESEN+=[
 TC1(9,
  ("Die Rückkehr der Vorlesung",
-  """Während der Pandemie fand die Lehre an Hochschulen monatelang ausschließlich digital statt. (1) ___ Viele Lehrende mussten in kürzester Zeit lernen, mit Videokonferenzen und Lernplattformen umzugehen.
+  """Während der Pandemie fand die Lehre an Hochschulen monatelang ausschließlich digital statt. (1) ___ Viele Lehrende mussten in kürzester Zeit lernen, mit Videokonferenzen und Lernplattformen umzugehen. In den ersten Wochen ging vieles schief, Mikrofone blieben stumm, und Vorträge brachen mitten im Satz ab. Umso erstaunlicher war, wie rasch sich eine gewisse Routine einstellte.
 
-Nach der Rückkehr in die Hörsäle stellte sich die Frage, was von den Erfahrungen bleiben sollte. (2) ___ Studierende schätzten es etwa, Vorlesungen in eigenem Tempo und zu flexiblen Zeiten ansehen zu können.
+Nach der Rückkehr in die Hörsäle stellte sich die Frage, was von den Erfahrungen bleiben sollte. (2) ___ Studierende schätzten es etwa, Vorlesungen in eigenem Tempo und zu flexiblen Zeiten ansehen zu können. Wer nebenher arbeitete, Kinder betreute oder einen weiten Anfahrtsweg hatte, wollte diese Freiheit nicht mehr missen. Auch die Möglichkeit, eine schwierige Passage dreimal anzuhören, wurde häufig gelobt.
 
-Gleichzeitig zeigten Befragungen, dass viele unter der Isolation gelitten hatten. (3) ___ Besonders Erstsemester, die ihre Kommilitonen nie persönlich kennengelernt hatten, fühlten sich allein gelassen.
+Gleichzeitig zeigten Befragungen, dass viele unter der Isolation gelitten hatten. (3) ___ Besonders Erstsemester, die ihre Kommilitonen nie persönlich kennengelernt hatten, fühlten sich allein gelassen. Es fehlten der Kaffee nach der Vorlesung, das Flüstern in der letzten Reihe und die beiläufige Frage, ob der andere das eben verstanden habe. Solche Momente ließen sich durch keine Plattform ersetzen.
 
-Heute setzen viele Hochschulen auf eine Mischung. (4) ___ Die Präsenzzeit wird dagegen für Diskussionen, Übungen und Fragen genutzt.
+Heute setzen viele Hochschulen auf eine Mischung. (4) ___ Die Präsenzzeit wird dagegen für Diskussionen, Übungen und Fragen genutzt. Der Hörsaal wird dadurch vom Ort des Zuhörens zu einem Ort des Mitredens. Was in der Theorie überzeugend klingt, verlangt in der Praxis allen Beteiligten einiges ab.
 
-Dieses Konzept wird oft als „umgedrehter Unterricht“ bezeichnet. (5) ___ Studierende, die sich nicht vorbereiten, können den Präsenzveranstaltungen kaum folgen.
+Dieses Konzept wird oft als „umgedrehter Unterricht“ bezeichnet. (5) ___ Studierende, die sich nicht vorbereiten, können den Präsenzveranstaltungen kaum folgen. Lehrende stehen dann vor der unangenehmen Wahl, entweder den Stoff doch noch einmal vorzutragen oder einen Teil der Anwesenden zurückzulassen. Manche behelfen sich mit einem kurzen Test zu Beginn der Sitzung.
 
-Ob sich das Modell durchsetzt, hängt auch von den Lehrenden ab. (6) ___ Nicht alle sind bereit oder in der Lage, diesen Mehraufwand zu leisten.""",
+Ob sich das Modell durchsetzt, hängt auch von den Lehrenden ab. (6) ___ Nicht alle sind bereit oder in der Lage, diesen Mehraufwand zu leisten. Einige Universitäten stellen deshalb Studios und technisches Personal zur Verfügung oder rechnen die Vorbereitung auf die Lehrverpflichtung an. Andernorts bleibt es beim guten Willen Einzelner.""",
   [("Was zunächst als Notlösung gedacht war, wurde für viele zum Alltag.","Desarrolla lo digital; luego el aprendizaje forzoso."),
    ("Manche Vorteile der digitalen Lehre wollte man nicht wieder aufgeben.","Introduce lo positivo; luego el ejemplo."),
    ("Der Austausch mit anderen hatte ihnen gefehlt.","Concreta el aislamiento; luego los de primer semestre."),
@@ -496,17 +496,17 @@ Hochschulen und Politik versuchen deshalb, die Bedingungen zu verbessern. Dazu g
   (["Studieren in Deutschland: Gefragt, aber nicht ohne Hürden","Deutschland führt hohe Studiengebühren ein","Immer weniger Ausländer kommen nach Deutschland"],0,"Atractivo y obstáculos; las otras contradicen el texto."))),
 TC1(10,
  ("Der lange Weg zur Hausarbeit",
-  """Für viele Studierende ist die erste Hausarbeit eine Herausforderung. (1) ___ Statt Wissen wiederzugeben, sollen sie nun eine eigene Fragestellung entwickeln und begründet beantworten.
+  """Für viele Studierende ist die erste Hausarbeit eine Herausforderung. (1) ___ Statt Wissen wiederzugeben, sollen sie nun eine eigene Fragestellung entwickeln und begründet beantworten. Das verunsichert auch jene, die bisher durchweg gute Noten bekommen haben. Hinzu kommt, dass kaum jemand gern zugibt, nicht zu wissen, was von ihm erwartet wird.
 
-Am Anfang steht die Themenfindung. (2) ___ Ein Thema wie „Die Industrialisierung“ ist für eine Arbeit von fünfzehn Seiten viel zu umfangreich.
+Am Anfang steht die Themenfindung. (2) ___ Ein Thema wie „Die Industrialisierung“ ist für eine Arbeit von fünfzehn Seiten viel zu umfangreich. Wer dagegen untersucht, wie sich der Bau einer Eisenbahnlinie auf eine einzelne Kleinstadt ausgewirkt hat, kann in die Tiefe gehen. Ein Gespräch mit den Betreuenden bewahrt in dieser Phase vor manchem Umweg.
 
-Es folgt die Recherche. (3) ___ Wer hier systematisch vorgeht und Quellen sofort mit vollständigen Angaben notiert, spart sich später viel Arbeit.
+Es folgt die Recherche. (3) ___ Wer hier systematisch vorgeht und Quellen sofort mit vollständigen Angaben notiert, spart sich später viel Arbeit. Fast jeder kennt jemanden, der in der letzten Nacht vor der Abgabe verzweifelt nach einer Seitenzahl gesucht hat. Ebenso wichtig ist es, irgendwann mit dem Sammeln aufzuhören, denn das eine noch fehlende Buch gibt es immer.
 
-Beim Schreiben selbst tun sich viele schwer, einen Anfang zu finden. (4) ___ Es kann daher sinnvoll sein, mit dem Hauptteil zu beginnen.
+Beim Schreiben selbst tun sich viele schwer, einen Anfang zu finden. (4) ___ Es kann daher sinnvoll sein, mit dem Hauptteil zu beginnen. Manche schreiben ihren ersten Satz auch bewusst schlecht, nur um die leere Seite loszuwerden. Verbessern lässt sich schließlich nur, was bereits dasteht.
 
-Häufig unterschätzt wird die Überarbeitung. (5) ___ Hilfreich ist es, den Text einige Tage liegen zu lassen und ihn dann mit frischem Blick zu lesen.
+Häufig unterschätzt wird die Überarbeitung. (5) ___ Hilfreich ist es, den Text einige Tage liegen zu lassen und ihn dann mit frischem Blick zu lesen. Wer die Möglichkeit hat, bittet außerdem jemanden um seine Meinung, der mit dem Thema nicht vertraut ist. Stellen, an denen diese Person ins Stocken gerät, verdienen in aller Regel eine zweite Betrachtung.
 
-Viele Hochschulen bieten inzwischen Schreibzentren an. (6) ___ Die Beratung ist kostenlos und vertraulich.""",
+Viele Hochschulen bieten inzwischen Schreibzentren an. (6) ___ Die Beratung ist kostenlos und vertraulich. Willkommen sind dort ausdrücklich nicht nur diejenigen, die Schwierigkeiten haben. Auch wer lediglich laut über seine Gliederung nachdenken möchte, geht meist mit klareren Vorstellungen wieder hinaus.""",
   [("Aus der Schule kennen sie meist nur Aufsätze, bei denen das Thema vorgegeben war.","Contraste con lo nuevo: pregunta propia."),
    ("Dabei ist es wichtig, das Thema ausreichend einzugrenzen.","Concreta; luego el ejemplo demasiado amplio."),
    ("Sie nimmt oft mehr Zeit in Anspruch als erwartet.","Dificultad; luego el consejo."),
@@ -555,17 +555,17 @@ Nach wie vor ist psychische Gesundheit für viele ein Tabuthema. Gerade männlic
 TELC_C1_LESEN+=[
 TC1(11,
  ("Englisch als Wissenschaftssprache",
-  """Wer heute international wahrgenommen werden will, publiziert auf Englisch. (1) ___ In den Naturwissenschaften erscheinen inzwischen weit über neunzig Prozent aller Fachartikel in dieser Sprache.
+  """Wer heute international wahrgenommen werden will, publiziert auf Englisch. (1) ___ In den Naturwissenschaften erscheinen inzwischen weit über neunzig Prozent aller Fachartikel in dieser Sprache. Wer dagegen in einer anderen Sprache veröffentlicht, muss damit rechnen, dass seine Arbeit jenseits der Landesgrenzen schlicht nicht existiert, so gründlich sie auch sein mag.
 
-Das war nicht immer so. (2) ___ Wer in Chemie oder Physik auf dem neuesten Stand sein wollte, musste damals Deutsch lesen können.
+Das war nicht immer so. (2) ___ Wer in Chemie oder Physik auf dem neuesten Stand sein wollte, musste damals Deutsch lesen können. An amerikanischen Universitäten gehörten entsprechende Kurse für viele Studierende zum Pflichtprogramm. Politische Umbrüche, zwei Weltkriege und die Vertreibung zahlreicher Gelehrter ließen diese Stellung innerhalb weniger Jahrzehnte verschwinden.
 
-Die Vorherrschaft einer einzigen Sprache hat unbestreitbare Vorteile. (3) ___ Ergebnisse können weltweit wahrgenommen und überprüft werden.
+Die Vorherrschaft einer einzigen Sprache hat unbestreitbare Vorteile. (3) ___ Ergebnisse können weltweit wahrgenommen und überprüft werden. Ein Labor in Seoul kann noch am selben Tag nachvollziehen, was eine Gruppe in Uppsala herausgefunden hat. In früheren Jahrhunderten erfüllte das Lateinische einen ganz ähnlichen Zweck.
 
-Sie hat aber auch Nachteile. (4) ___ Studien zeigen, dass Nichtmuttersprachler deutlich mehr Zeit für das Schreiben und Lesen von Fachtexten benötigen.
+Sie hat aber auch Nachteile. (4) ___ Studien zeigen, dass Nichtmuttersprachler deutlich mehr Zeit für das Schreiben und Lesen von Fachtexten benötigen. Diese Stunden fehlen ihnen an anderer Stelle, etwa im Labor. Zudem kommt es vor, dass Gutachter eine Arbeit wegen ihrer sprachlichen Form ablehnen, obwohl inhaltlich nichts einzuwenden wäre.
 
-Hinzu kommt eine Sorge, die vor allem in den Geisteswissenschaften geäußert wird. (5) ___ Wenn Fachbegriffe nur noch auf Englisch geprägt werden, verkümmere die Fachsprache in anderen Sprachen.
+Hinzu kommt eine Sorge, die vor allem in den Geisteswissenschaften geäußert wird. (5) ___ Wenn Fachbegriffe nur noch auf Englisch geprägt werden, verkümmere die Fachsprache in anderen Sprachen. Ein philosophischer Text ist eben kein Messprotokoll. Wer über Begriffe wie „Heimat“ oder „Bildung“ nachdenkt, arbeitet nicht bloß mit der Sprache, sondern in ihr, und jede Übertragung verschiebt die Bedeutung ein wenig.
 
-Einige Wissenschaftsorganisationen setzen sich deshalb für Mehrsprachigkeit ein. (6) ___ So sollen Forschungsergebnisse auch der Öffentlichkeit in den jeweiligen Ländern zugänglich bleiben.""",
+Einige Wissenschaftsorganisationen setzen sich deshalb für Mehrsprachigkeit ein. (6) ___ So sollen Forschungsergebnisse auch der Öffentlichkeit in den jeweiligen Ländern zugänglich bleiben. Schließlich werden sie zu einem erheblichen Teil von Menschen finanziert, die mit einem englischen Fachaufsatz wenig anfangen können. Kritiker wenden ein, dass die doppelte Arbeit in der Praxis an denselben Personen hängen bleibe.""",
   [("Auch in Deutschland ist das längst die Regel.","Desarrolla; luego el dato de ciencias naturales."),
    ("Bis zum Anfang des 20. Jahrhunderts war Deutsch eine der führenden Wissenschaftssprachen.","«damals» remite a esa época."),
    ("Forschende aus verschiedenen Ländern können sich problemlos austauschen.","Primera ventaja; luego la difusión."),
@@ -612,17 +612,17 @@ Studierende wünschen sich nach Umfragen vor allem Lehrende, die ihr Fach verst�
   (["Forschen oder lehren? Ein ungleiches Verhältnis","Professoren müssen künftig mehr unterrichten","Studierende wollen nur noch online lernen"],0,"Desequilibrio entre investigación y docencia."))),
 TC1(12,
  ("Das Gedächtnis der Stadt",
-  """Archive gelten vielen als verstaubte Orte. (1) ___ Doch für Historikerinnen, Journalisten und Familienforscher sind sie unverzichtbar.
+  """Archive gelten vielen als verstaubte Orte. (1) ___ Doch für Historikerinnen, Journalisten und Familienforscher sind sie unverzichtbar. Ohne sie wüssten wir von vielen Ereignissen nur, was irgendwann darüber erzählt wurde, nicht aber, was sich tatsächlich zugetragen hat.
 
-In Stadtarchiven lagern Urkunden, Ratsprotokolle, Baupläne und Fotos, die oft Jahrhunderte zurückreichen. (2) ___ Wer wissen will, wie sich eine Stadt entwickelt hat, findet hier die Quellen.
+In Stadtarchiven lagern Urkunden, Ratsprotokolle, Baupläne und Fotos, die oft Jahrhunderte zurückreichen. (2) ___ Wer wissen will, wie sich eine Stadt entwickelt hat, findet hier die Quellen. Ein Beschwerdebrief über den Lärm einer Schmiede oder die Einkaufsliste eines Krankenhauses kann dabei ebenso aufschlussreich sein wie ein feierlich gesiegelter Vertrag. Was später einmal von Interesse sein wird, lässt sich im Voraus allerdings nur schwer beurteilen.
 
-Wie verletzlich dieses Gedächtnis ist, zeigte das Jahr 2009. (3) ___ Ein Großteil der Bestände wurde verschüttet, zwei Menschen kamen ums Leben.
+Wie verletzlich dieses Gedächtnis ist, zeigte das Jahr 2009. (3) ___ Ein Großteil der Bestände wurde verschüttet, zwei Menschen kamen ums Leben. Unter den Trümmern lagen Handschriften aus dem Mittelalter ebenso wie die Nachlässe von Schriftstellern und Architekten. Freiwillige aus dem ganzen Land reisten an, um zu retten, was zu retten war.
 
-Die Bergung und Restaurierung der Dokumente dauert bis heute an. (4) ___ Manche Schriftstücke sind so stark beschädigt, dass sie nie mehr vollständig lesbar sein werden.
+Die Bergung und Restaurierung der Dokumente dauert bis heute an. (4) ___ Manche Schriftstücke sind so stark beschädigt, dass sie nie mehr vollständig lesbar sein werden. Für die Beteiligten ist es eine Arbeit, deren Ende sie womöglich nicht mehr selbst erleben werden. Umso größer sei die Freude, berichtet eine Restauratorin, wenn zwei Teile nach Jahren endlich zueinanderfänden.
 
-Das Unglück hat eine Debatte über den Schutz von Archiven ausgelöst. (5) ___ Zugleich wird die Digitalisierung vorangetrieben, damit Inhalte auch bei einem Verlust der Originale erhalten bleiben.
+Das Unglück hat eine Debatte über den Schutz von Archiven ausgelöst. (5) ___ Zugleich wird die Digitalisierung vorangetrieben, damit Inhalte auch bei einem Verlust der Originale erhalten bleiben. Für Forschende hat das einen willkommenen Nebeneffekt: Wofür man früher eine weite Reise antreten musste, genügt heute mitunter ein Blick auf den eigenen Bildschirm.
 
-Digitale Kopien bringen allerdings neue Herausforderungen mit sich. (6) ___ Archivare sprechen deshalb vom Problem der digitalen Langzeitarchivierung.""",
+Digitale Kopien bringen allerdings neue Herausforderungen mit sich. (6) ___ Archivare sprechen deshalb vom Problem der digitalen Langzeitarchivierung. Pergament überdauert bei richtiger Lagerung tausend Jahre, während sich eine Diskette aus den Neunzigern schon heute kaum noch auslesen lässt. Die gespeicherten Daten müssen deshalb regelmäßig auf neue Träger übertragen werden.""",
   [("Man stellt sich endlose Regale und Menschen mit weißen Handschuhen vor.","Imagen tópica; luego «Doch»."),
    ("Sie dokumentieren nicht nur politische Entscheidungen, sondern auch das Alltagsleben.","Desarrolla los fondos; luego quien quiere saber."),
    ("Damals stürzte das Historische Archiv der Stadt Köln infolge von U-Bahn-Bauarbeiten ein.","«Damals»; luego los fondos sepultados."),
@@ -671,17 +671,17 @@ Bildungsforscher sehen in der Öffnung der Hochschulen eine Chance, das Potenzia
 TELC_C1_LESEN+=[
 TC1(13,
  ("Peer Review unter Druck",
-  """Bevor ein wissenschaftlicher Artikel in einer Fachzeitschrift erscheint, wird er in der Regel von anderen Fachleuten begutachtet. (1) ___ Dieses Verfahren, das sogenannte Peer Review, gilt als zentrale Qualitätssicherung der Wissenschaft.
+  """Bevor ein wissenschaftlicher Artikel in einer Fachzeitschrift erscheint, wird er in der Regel von anderen Fachleuten begutachtet. (1) ___ Dieses Verfahren, das sogenannte Peer Review, gilt als zentrale Qualitätssicherung der Wissenschaft. Am Ende steht eine Empfehlung: annehmen, überarbeiten oder ablehnen. Die Namen der Beteiligten bleiben dabei meist geheim, damit niemand aus Rücksicht oder aus Furcht mit seiner Meinung hinter dem Berg hält.
 
-Doch das System gerät zunehmend an seine Grenzen. (2) ___ Gleichzeitig wird es immer schwieriger, qualifizierte Gutachterinnen und Gutachter zu finden.
+Doch das System gerät zunehmend an seine Grenzen. (2) ___ Gleichzeitig wird es immer schwieriger, qualifizierte Gutachterinnen und Gutachter zu finden. Redaktionen berichten, dass sie mitunter zehn oder mehr Personen anschreiben müssen, bis zwei von ihnen zusagen. Für die Autoren bedeutet das monatelanges Warten.
 
-Der Grund liegt auch in der Organisation. (3) ___ Für ihre Arbeit, die oft viele Stunden in Anspruch nimmt, erhalten sie weder Geld noch nennenswerte Anerkennung.
+Der Grund liegt auch in der Organisation. (3) ___ Für ihre Arbeit, die oft viele Stunden in Anspruch nimmt, erhalten sie weder Geld noch nennenswerte Anerkennung. Wer eine Anfrage ablehnt, hat dafür also meist gute Gründe. Dass überhaupt noch so viele zusagen, erklärt sich vor allem aus dem Gefühl, der Gemeinschaft etwas schuldig zu sein, von der man selbst profitiert.
 
-Hinzu kommt, dass das Verfahren Fehler nicht zuverlässig verhindert. (4) ___ In manchen Fällen wurden sogar gefälschte Daten übersehen.
+Hinzu kommt, dass das Verfahren Fehler nicht zuverlässig verhindert. (4) ___ In manchen Fällen wurden sogar gefälschte Daten übersehen. Das ist nicht weiter verwunderlich, denn überprüft wird in der Regel nur, was im Manuskript steht. Die Rohdaten bekommt kaum jemand zu Gesicht, und wiederholt wird ein Versuch zu diesem Zweck so gut wie nie.
 
-Reformvorschläge gibt es viele. (5) ___ Andere Zeitschriften veröffentlichen die Gutachten zusammen mit dem Artikel, um das Verfahren transparenter zu machen.
+Reformvorschläge gibt es viele. (5) ___ Andere Zeitschriften veröffentlichen die Gutachten zusammen mit dem Artikel, um das Verfahren transparenter zu machen. Befürworter versprechen sich davon einen höflicheren Ton und gründlichere Urteile. Gegner befürchten, dass gerade Jüngere sich dann mit offener Kritik an einflussreichen Kollegen zurückhalten könnten.
 
-Ob diese Ansätze das Grundproblem lösen, ist offen. (6) ___ Solange sich daran nichts ändert, dürfte der Mangel an Gutachtern bestehen bleiben.""",
+Ob diese Ansätze das Grundproblem lösen, ist offen. (6) ___ Solange sich daran nichts ändert, dürfte der Mangel an Gutachtern bestehen bleiben. Vorerst behelfen sich viele Redaktionen mit freundlichen Erinnerungen, Dankeslisten zum Jahresende und der Hoffnung, dass die nächste Anfrage auf einen ruhigen Nachmittag trifft.""",
   [("Diese prüfen, ob die Methoden angemessen und die Schlussfolgerungen nachvollziehbar sind.","«Diese» = expertos; luego el nombre del procedimiento."),
    ("Die Zahl der eingereichten Manuskripte steigt seit Jahren stark an.","Primer límite; «Gleichzeitig»."),
    ("Gutachter arbeiten in der Regel ehrenamtlich und neben ihren eigentlichen Aufgaben.","Organización; luego «ihre Arbeit»."),
@@ -728,17 +728,17 @@ Unabhängig davon hat der Doktortitel in Deutschland nach wie vor einen hohen ge
   (["Abgeschrieben: Plagiate und ihre Folgen","Doktortitel werden in Deutschland abgeschafft","Software ersetzt die Gutachter"],0,"Tema general; las otras contradicen el texto."))),
 TC1(14,
  ("Zuhören lernen",
-  """In Vorlesungen, Seminaren und Gesprächen verbringen Studierende einen großen Teil ihrer Zeit mit Zuhören. (1) ___ Dabei ist Zuhören eine anspruchsvolle Fähigkeit, die man trainieren kann.
+  """In Vorlesungen, Seminaren und Gesprächen verbringen Studierende einen großen Teil ihrer Zeit mit Zuhören. (1) ___ Dabei ist Zuhören eine anspruchsvolle Fähigkeit, die man trainieren kann. Während es für das Reden und das Schreiben an nahezu jeder Hochschule Kurse gibt, wird diese Fähigkeit stillschweigend vorausgesetzt.
 
-Kommunikationsforscher unterscheiden zwischen passivem und aktivem Zuhören. (2) ___ Aktive Zuhörer dagegen versuchen, das Gesagte wirklich zu verstehen, und zeigen dies auch.
+Kommunikationsforscher unterscheiden zwischen passivem und aktivem Zuhören. (2) ___ Aktive Zuhörer dagegen versuchen, das Gesagte wirklich zu verstehen, und zeigen dies auch. Von außen ist der Unterschied nicht immer zu erkennen. Auch wer freundlich nickt und Blickkontakt hält, kann mit seinen Gedanken längst beim Abendessen sein, während ein anderer mit gesenktem Kopf jedes Wort verfolgt.
 
-Dazu gehört etwa, Nachfragen zu stellen oder das Gehörte mit eigenen Worten zusammenzufassen. (3) ___ Zugleich signalisieren sie dem Gegenüber, dass man sich für das Gesagte interessiert.
+Dazu gehört etwa, Nachfragen zu stellen oder das Gehörte mit eigenen Worten zusammenzufassen. (3) ___ Zugleich signalisieren sie dem Gegenüber, dass man sich für das Gesagte interessiert. Manchmal bemerkt der Sprechende dabei erst, dass er sich unklar ausgedrückt hat. Sparsam eingesetzt, wirkt das hilfreich, wer allerdings jeden Satz wiederholt, geht seinem Gesprächspartner rasch auf die Nerven.
 
-Eine der größten Hürden ist die eigene Ungeduld. (4) ___ Wer gedanklich schon an seiner Antwort feilt, nimmt nur noch einen Teil des Gesagten wahr.
+Eine der größten Hürden ist die eigene Ungeduld. (4) ___ Wer gedanklich schon an seiner Antwort feilt, nimmt nur noch einen Teil des Gesagten wahr. In Diskussionen führt das dazu, dass Beiträge aneinander vorbeigehen und derselbe Einwand dreimal vorgebracht wird. Abhilfe schafft schon eine kurze Pause, bevor man selbst das Wort ergreift.
 
-Auch digitale Geräte erschweren das Zuhören. (5) ___ Studien zeigen, dass schon ein auf dem Tisch liegendes Smartphone die Qualität eines Gesprächs mindern kann.
+Auch digitale Geräte erschweren das Zuhören. (5) ___ Studien zeigen, dass schon ein auf dem Tisch liegendes Smartphone die Qualität eines Gesprächs mindern kann. Dabei muss es nicht einmal klingeln. Allein die Möglichkeit, dass gleich etwas eintreffen könnte, bindet offenbar einen Teil der Aufmerksamkeit. In manchen Seminaren wandern die Telefone deshalb zu Beginn in eine Kiste.
 
-In manchen Studiengängen, etwa in Medizin oder Psychologie, wird Zuhören inzwischen gezielt geübt. (6) ___ Ihre Erfahrung: Patienten fühlen sich besser verstanden und geben mehr Informationen preis.""",
+In manchen Studiengängen, etwa in Medizin oder Psychologie, wird Zuhören inzwischen gezielt geübt. (6) ___ Ihre Erfahrung: Patienten fühlen sich besser verstanden und geben mehr Informationen preis. Anschließend wird besprochen, an welcher Stelle das Gegenüber gern weitererzählt hätte, aber unterbrochen wurde. Viele sind überrascht, wie früh dieser Moment eintritt.""",
   [("Trotzdem wird kaum gelehrt, wie man richtig zuhört.","Contraste; luego «Dabei» es entrenable."),
    ("Passive Zuhörer nehmen Informationen auf, ohne sich aktiv mit ihnen auseinanderzusetzen.","Primera forma; «dagegen» la activa."),
    ("Solche Techniken helfen, Missverständnisse zu vermeiden.","«Solche Techniken»; «Zugleich»."),
@@ -787,17 +787,17 @@ Fachleute sind sich einig, dass mehr Studienplätze ein wichtiger Teil der Lösu
 TELC_C1_LESEN+=[
 TC1(15,
  ("Die Kunst des Zitierens",
-  """Wer wissenschaftlich arbeitet, baut auf den Erkenntnissen anderer auf. (1) ___ Zitate und Quellenangaben machen sichtbar, welche Gedanken von wem stammen.
+  """Wer wissenschaftlich arbeitet, baut auf den Erkenntnissen anderer auf. (1) ___ Zitate und Quellenangaben machen sichtbar, welche Gedanken von wem stammen. Zugleich ermöglichen sie es den Lesenden, eine Behauptung bis zu ihrem Ursprung zurückzuverfolgen und sich selbst ein Urteil zu bilden.
 
-Für Studienanfänger sind die Regeln des Zitierens oft verwirrend. (2) ___ In den Geisteswissenschaften sind Fußnoten üblich, in den Naturwissenschaften Kurzbelege im Text.
+Für Studienanfänger sind die Regeln des Zitierens oft verwirrend. (2) ___ In den Geisteswissenschaften sind Fußnoten üblich, in den Naturwissenschaften Kurzbelege im Text. Hinzu kommen persönliche Vorlieben von Lehrenden, die auf einem Komma bestehen, wo andere einen Punkt verlangen. Wichtiger als die Wahl eines bestimmten Systems ist letztlich, dass man es vom ersten bis zum letzten Beleg einheitlich anwendet.
 
-Grundsätzlich unterscheidet man zwischen direkten und indirekten Zitaten. (3) ___ Bei einem indirekten Zitat wird der Gedanke mit eigenen Worten wiedergegeben, die Quelle aber trotzdem angegeben.
+Grundsätzlich unterscheidet man zwischen direkten und indirekten Zitaten. (3) ___ Bei einem indirekten Zitat wird der Gedanke mit eigenen Worten wiedergegeben, die Quelle aber trotzdem angegeben. Bloß einzelne Wörter auszutauschen und den Satzbau beizubehalten, reicht dabei nicht aus. Bewährt hat es sich, die Vorlage beiseitezulegen und aus dem Gedächtnis zu formulieren, was man verstanden hat.
 
-Ein häufiger Fehler besteht darin, zu viel wörtlich zu zitieren. (4) ___ Lehrende erwarten, dass Studierende fremde Gedanken einordnen und mit eigenen Überlegungen verbinden.
+Ein häufiger Fehler besteht darin, zu viel wörtlich zu zitieren. (4) ___ Lehrende erwarten, dass Studierende fremde Gedanken einordnen und mit eigenen Überlegungen verbinden. Sinnvoll ist eine wörtliche Übernahme vor allem dort, wo es auf die genaue Formulierung ankommt, etwa bei einer Definition oder wenn die Sprache eines Autors selbst untersucht wird.
 
-Hilfreich sind Literaturverwaltungsprogramme. (5) ___ Viele Hochschulen stellen solche Programme ihren Studierenden kostenlos zur Verfügung.
+Hilfreich sind Literaturverwaltungsprogramme. (5) ___ Viele Hochschulen stellen solche Programme ihren Studierenden kostenlos zur Verfügung. Blind vertrauen sollte man ihnen allerdings nicht. Übernommene Angaben sind mitunter lückenhaft oder enthalten Tippfehler, und wer sie vor der Abgabe nicht noch einmal durchsieht, erlebt unter Umständen eine unangenehme Überraschung.
 
-Am Ende gilt eine einfache Regel. (6) ___ Im Zweifel lieber einmal zu viel als einmal zu wenig zitieren.""",
+Am Ende gilt eine einfache Regel. (6) ___ Im Zweifel lieber einmal zu viel als einmal zu wenig zitieren. Ausgenommen ist nur, was in einem Fach als selbstverständlich gilt. Dass die Erde um die Sonne kreist, braucht niemand mit einer Fußnote zu versehen.""",
   [("Damit diese Leistung gewürdigt wird, müssen sie kenntlich gemacht werden.","«sie» = los conocimientos ajenos; luego citas."),
    ("Je nach Fach gelten unterschiedliche Konventionen.","Concreta; luego humanidades vs. ciencias."),
    ("Bei einem direkten Zitat wird eine Stelle wörtlich übernommen und in Anführungszeichen gesetzt.","Primera clase; luego la indirecta."),
@@ -844,17 +844,17 @@ Fachleute betonen, dass Lebensmittelverschwendung nicht nur ein ethisches, sonde
   (["Zu gut für die Tonne: Warum so viel Essen im Müll landet","Supermärkte verschenken alle Reste","Mindesthaltbarkeitsdatum wird abgeschafft"],0,"Tema global; las otras son falsas según el texto."))),
 TC1(16,
  ("Musik beim Lernen",
-  """Viele Studierende lernen mit Kopfhörern. (1) ___ Doch ob Musik beim Lernen hilft oder schadet, ist unter Forschenden umstritten.
+  """Viele Studierende lernen mit Kopfhörern. (1) ___ Doch ob Musik beim Lernen hilft oder schadet, ist unter Forschenden umstritten. Wer sich in einem Lesesaal umsieht, könnte meinen, ohne Beschallung sei geistige Arbeit gar nicht mehr möglich.
 
-Einige Studien deuten darauf hin, dass Musik die Stimmung hebt. (2) ___ Wer gut gelaunt ist, lernt nach dieser Annahme motivierter und ausdauernder.
+Einige Studien deuten darauf hin, dass Musik die Stimmung hebt. (2) ___ Wer gut gelaunt ist, lernt nach dieser Annahme motivierter und ausdauernder. Zudem hilft Musik manchen dabei, überhaupt anzufangen: Das immer gleiche Album wird zum Signal dafür, dass nun gearbeitet wird. Mit der eigentlichen Aufnahme des Stoffes hat das allerdings noch nichts zu tun.
 
-Andere Untersuchungen zeigen jedoch, dass Musik die Konzentration beeinträchtigen kann. (3) ___ Das Gehirn muss dann Sprache aus zwei Quellen gleichzeitig verarbeiten.
+Andere Untersuchungen zeigen jedoch, dass Musik die Konzentration beeinträchtigen kann. (3) ___ Das Gehirn muss dann Sprache aus zwei Quellen gleichzeitig verarbeiten. Dass sich beides mühelos nebeneinander bewältigen lasse, ist eine verbreitete Selbsttäuschung. Befragt man die Versuchspersonen, so halten sie sich häufig für ebenso aufmerksam wie sonst, obwohl ihre Ergebnisse das Gegenteil belegen.
 
-Entscheidend scheint auch die Art der Aufgabe zu sein. (4) ___ Beim Auswendiglernen oder Verstehen komplexer Texte schneiden Versuchspersonen in Stille dagegen meist besser ab.
+Entscheidend scheint auch die Art der Aufgabe zu sein. (4) ___ Beim Auswendiglernen oder Verstehen komplexer Texte schneiden Versuchspersonen in Stille dagegen meist besser ab. Wer Adressen sortiert, hat eben noch Kapazitäten frei. Wer einem verschachtelten Argument folgen will, braucht sie dagegen vollständig, sodass jede zusätzliche Anregung zur Last wird.
 
-Zudem spielen persönliche Unterschiede eine Rolle. (5) ___ Introvertierte Menschen lassen sich nach einigen Studien leichter ablenken als extrovertierte.
+Zudem spielen persönliche Unterschiede eine Rolle. (5) ___ Introvertierte Menschen lassen sich nach einigen Studien leichter ablenken als extrovertierte. Auch die Gewohnheit spielt hinein: Wer mit vier Geschwistern in einer kleinen Wohnung aufgewachsen ist, empfindet eine belebte Umgebung womöglich als normal und vollkommene Ruhe eher als bedrückend.
 
-Fachleute empfehlen deshalb, selbst auszuprobieren, was funktioniert. (6) ___ Wer merkt, dass er dieselbe Seite dreimal lesen muss, sollte die Musik vielleicht ausschalten.""",
+Fachleute empfehlen deshalb, selbst auszuprobieren, was funktioniert. (6) ___ Wer merkt, dass er dieselbe Seite dreimal lesen muss, sollte die Musik vielleicht ausschalten. Denkbar ist auch ein Kompromiss, bei dem Musik nur in den Pausen läuft. So bleibt sie, was sie für die meisten ohnehin sein soll, nämlich ein Vergnügen.""",
   [("Manche schwören auf klassische Musik, andere auf elektronische Klänge ohne Text.","Desarrolla; luego «Doch»."),
    ("Eine bessere Stimmung kann wiederum die Leistung positiv beeinflussen.","Encadena; luego la suposición."),
    ("Das gilt besonders für Lieder mit Text, wenn man gleichzeitig liest oder schreibt.","Concreta; luego dos fuentes de lenguaje."),
@@ -903,17 +903,17 @@ Einige Hochschulen haben daraus Konsequenzen gezogen. Sie verpflichten internati
 TELC_C1_LESEN+=[
 TC1(17,
  ("Reallabore",
-  """Wissenschaft findet nicht nur im Labor statt. (1) ___ Immer häufiger erproben Forschende neue Lösungen direkt im Alltag – in sogenannten Reallaboren.
+  """Wissenschaft findet nicht nur im Labor statt. (1) ___ Immer häufiger erproben Forschende neue Lösungen direkt im Alltag – in sogenannten Reallaboren. Wie Menschen auf eine gesperrte Straße oder einen gemeinsam genutzten Garten reagieren, lässt sich nun einmal nicht im Reagenzglas beobachten.
 
-Ein Reallabor kann ein Stadtviertel, ein Dorf oder ein Unternehmen sein. (2) ___ So wird etwa getestet, ob sich durch neue Mobilitätsangebote der Autoverkehr in einem Quartier verringern lässt.
+Ein Reallabor kann ein Stadtviertel, ein Dorf oder ein Unternehmen sein. (2) ___ So wird etwa getestet, ob sich durch neue Mobilitätsangebote der Autoverkehr in einem Quartier verringern lässt. Dafür werden beispielsweise für einige Monate Leihräder bereitgestellt oder Parkplätze in Sitzflächen umgewandelt, während gleichzeitig gezählt, gemessen und befragt wird. Am Ende steht im günstigsten Fall eine Lösung, die sich anderswo ebenfalls anwenden lässt.
 
-Das Besondere ist die Zusammenarbeit. (3) ___ Bewohnerinnen und Bewohner bringen ihr Wissen über den Ort ein und gestalten die Experimente mit.
+Das Besondere ist die Zusammenarbeit. (3) ___ Bewohnerinnen und Bewohner bringen ihr Wissen über den Ort ein und gestalten die Experimente mit. Das verlangt allen einiges an Geduld ab, denn eine Behörde denkt in anderen Zeiträumen als ein Verein, und nicht jede Sitzung verläuft harmonisch. Mitunter dauert es Monate, bis man sich auch nur auf eine Fragestellung geeinigt hat.
 
-Die Vorteile liegen auf der Hand. (4) ___ Zudem steigt die Akzeptanz neuer Maßnahmen, wenn die Betroffenen von Anfang an beteiligt sind.
+Die Vorteile liegen auf der Hand. (4) ___ Zudem steigt die Akzeptanz neuer Maßnahmen, wenn die Betroffenen von Anfang an beteiligt sind. Eine Anwohnerin, die einem Projekt anfangs ablehnend gegenüberstand, erzählt, sie habe ihre Meinung geändert, als ihr Vorschlag für den Standort einer Haltestelle tatsächlich umgesetzt worden sei.
 
-Allerdings bringt das Format auch Schwierigkeiten mit sich. (5) ___ Wissenschaftliche Gütekriterien wie Vergleichbarkeit und Wiederholbarkeit lassen sich daher nur eingeschränkt erfüllen.
+Allerdings bringt das Format auch Schwierigkeiten mit sich. (5) ___ Wissenschaftliche Gütekriterien wie Vergleichbarkeit und Wiederholbarkeit lassen sich daher nur eingeschränkt erfüllen. Ein verregneter Sommer oder eine Baustelle in der Nachbarstraße genügt, um sämtliche Werte durcheinanderzubringen. Hinzu kommt, dass Forschende hier zugleich beobachten und mitgestalten, was ihre Unabhängigkeit auf die Probe stellt.
 
-Kritiker fragen zudem, was nach dem Ende eines Projekts geschieht. (6) ___ Damit sich der Aufwand lohnt, müssten erfolgreiche Ansätze dauerhaft übernommen werden.""",
+Kritiker fragen zudem, was nach dem Ende eines Projekts geschieht. (6) ___ Damit sich der Aufwand lohnt, müssten erfolgreiche Ansätze dauerhaft übernommen werden. Bei den Beteiligten hinterlässt es sonst Enttäuschung, wenn die liebgewonnene Bank eines Morgens wieder abgebaut ist. Wer einmal eine solche Erfahrung gemacht hat, lässt sich kein zweites Mal so leicht begeistern.""",
   [("Viele gesellschaftliche Probleme lassen sich unter kontrollierten Bedingungen nur begrenzt untersuchen.","Razón; luego «Immer häufiger» en la vida real."),
    ("Dort werden Veränderungen unter realen Bedingungen ausprobiert und wissenschaftlich begleitet.","«Dort»; luego el ejemplo."),
    ("Forschende arbeiten eng mit Verwaltung, Unternehmen und Zivilgesellschaft zusammen.","Colaboración; luego los vecinos."),
@@ -960,17 +960,17 @@ Manche Psychologen weisen darauf hin, dass Klimaangst auch Ausdruck von Verantwo
   (["Wenn die Sorge ums Klima belastet","Klimawandel weniger dramatisch als gedacht","Studierende verlieren das Interesse an Umweltthemen"],0,"Tema central; las otras contradicen."))),
 TC1(18,
  ("Die Debatte um Tierversuche",
-  """In der biomedizinischen Forschung werden in Deutschland jedes Jahr mehrere Millionen Tiere eingesetzt. (1) ___ Die meisten von ihnen sind Mäuse, Ratten und Fische.
+  """In der biomedizinischen Forschung werden in Deutschland jedes Jahr mehrere Millionen Tiere eingesetzt. (1) ___ Die meisten von ihnen sind Mäuse, Ratten und Fische. Kaum ein Thema aus der Wissenschaft wird so emotional diskutiert, denn hier steht das Leid der einen gegen die Hoffnung der anderen auf Heilung.
 
-Tierversuche sind in Deutschland streng reguliert. (2) ___ Die Behörden prüfen dabei unter anderem, ob das Ziel nicht auch ohne Tiere erreicht werden kann.
+Tierversuche sind in Deutschland streng reguliert. (2) ___ Die Behörden prüfen dabei unter anderem, ob das Ziel nicht auch ohne Tiere erreicht werden kann. Zudem müssen die Beteiligten eine entsprechende Ausbildung nachweisen, und an jeder Einrichtung gibt es Beauftragte, die die Haltung überwachen. Kritiker halten diese Kontrollen dennoch für unzureichend, während manche Labore über lange Wartezeiten klagen.
 
-Als Leitlinie gilt das sogenannte 3R-Prinzip. (3) ___ Versuche sollen also ersetzt, die Zahl der Tiere verringert und ihr Leiden gemindert werden.
+Als Leitlinie gilt das sogenannte 3R-Prinzip. (3) ___ Versuche sollen also ersetzt, die Zahl der Tiere verringert und ihr Leiden gemindert werden. Formuliert wurde der Gedanke bereits Ende der Fünfzigerjahre von zwei britischen Wissenschaftlern. Bis er in Gesetze und Richtlinien einging, vergingen allerdings noch mehrere Jahrzehnte.
 
-In den letzten Jahren wurden zahlreiche Alternativmethoden entwickelt. (4) ___ Damit lassen sich bestimmte Fragestellungen bereits ohne Tierversuche beantworten.
+In den letzten Jahren wurden zahlreiche Alternativmethoden entwickelt. (4) ___ Damit lassen sich bestimmte Fragestellungen bereits ohne Tierversuche beantworten. Häufig erweisen sie sich sogar als schneller und kostengünstiger. Bis ein neues Verfahren von den zuständigen Stellen anerkannt wird, dauert es jedoch oft Jahre, weil zunächst nachgewiesen werden muss, dass seine Ergebnisse verlässlich sind.
 
-Ganz verzichten können Forschende nach eigener Aussage dennoch nicht. (5) ___ Die Wirkung eines Medikaments auf den gesamten Körper lasse sich mit Zellkulturen nicht vollständig erfassen.
+Ganz verzichten können Forschende nach eigener Aussage dennoch nicht. (5) ___ Die Wirkung eines Medikaments auf den gesamten Körper lasse sich mit Zellkulturen nicht vollständig erfassen. Leber, Niere und Immunsystem beeinflussten sich schließlich gegenseitig, und manche Nebenwirkung zeige sich erst dort, wo niemand mit ihr gerechnet habe.
 
-Tierschutzorganisationen halten dagegen, dass Ergebnisse aus Tierversuchen sich oft nicht auf den Menschen übertragen lassen. (6) ___ Sie fordern deshalb, deutlich mehr Geld in tierfreie Methoden zu investieren.""",
+Tierschutzorganisationen halten dagegen, dass Ergebnisse aus Tierversuchen sich oft nicht auf den Menschen übertragen lassen. (6) ___ Sie fordern deshalb, deutlich mehr Geld in tierfreie Methoden zu investieren. In einem Punkt sind sich beide Seiten immerhin einig: Ein Versuch, auf den man verzichten kann, sollte nicht stattfinden. Strittig bleibt, wer im Einzelfall darüber entscheidet.""",
   [("Hinzu kommen Tiere, die für Versuchszwecke gezüchtet, aber nicht verwendet werden.","Completa la cifra; luego qué animales."),
    ("Jeder Versuch muss beantragt und genehmigt werden.","Concreta la regulación; «dabei»."),
    ("Die drei R stehen für Replace, Reduce und Refine.","Define; «also»."),
@@ -1019,17 +1019,17 @@ Für Hochschulen ist das Thema ebenfalls relevant. Viele haben überdachte Fahrr
 TELC_C1_LESEN+=[
 TC1(19,
  ("Wissenschaft in leichter Sprache",
-  """Wissenschaftliche Texte gelten als schwer verständlich. (1) ___ Für Fachleute ist das kein Problem, für die breite Öffentlichkeit aber schon.
+  """Wissenschaftliche Texte gelten als schwer verständlich. (1) ___ Für Fachleute ist das kein Problem, für die breite Öffentlichkeit aber schon. Schon der Titel schreckt häufig ab, von den verschachtelten Sätzen und den Tabellen im Anhang ganz zu schweigen. Mitunter kapitulieren selbst Angehörige des Nachbarfachs.
 
-Dabei haben viele Menschen ein Interesse an Forschungsergebnissen. (2) ___ Wer etwa wissen will, ob ein neues Medikament hilft, stößt schnell auf Fachartikel, die er kaum verstehen kann.
+Dabei haben viele Menschen ein Interesse an Forschungsergebnissen. (2) ___ Wer etwa wissen will, ob ein neues Medikament hilft, stößt schnell auf Fachartikel, die er kaum verstehen kann. Manche geben an dieser Stelle auf, andere greifen auf Quellen zurück, die zwar leichter zu lesen, aber nicht unbedingt zuverlässig sind. So entsteht eine Lücke, die ausgerechnet von jenen gefüllt wird, die etwas verkaufen wollen.
 
-Einige Fachzeitschriften verlangen deshalb von ihren Autoren eine allgemeinverständliche Zusammenfassung. (3) ___ Sie soll in wenigen Sätzen erklären, was untersucht wurde und warum es wichtig ist.
+Einige Fachzeitschriften verlangen deshalb von ihren Autoren eine allgemeinverständliche Zusammenfassung. (3) ___ Sie soll in wenigen Sätzen erklären, was untersucht wurde und warum es wichtig ist. Als Maßstab gilt dabei oft die Vorstellung, man müsse die eigene Arbeit einem neugierigen Nachbarn am Gartenzaun erklären. Geprüft werden diese Texte in manchen Redaktionen inzwischen auch von Laien, die alles Unklare anstreichen dürfen.
 
-Das Schreiben solcher Texte fällt vielen Forschenden schwer. (4) ___ Zudem befürchten manche, dass sie durch Vereinfachungen ungenau werden.
+Das Schreiben solcher Texte fällt vielen Forschenden schwer. (4) ___ Zudem befürchten manche, dass sie durch Vereinfachungen ungenau werden. Ein Physiker berichtet, er habe für zehn einfache Zeilen einen ganzen Tag gebraucht. Bei jedem gestrichenen Fachwort habe er im Geiste die missbilligenden Blicke seiner Kollegen gespürt.
 
-Kommunikationsexperten halten diese Sorge für teilweise berechtigt. (5) ___ Es komme darauf an, das Wesentliche korrekt darzustellen, ohne jedes Detail erklären zu wollen.
+Kommunikationsexperten halten diese Sorge für teilweise berechtigt. (5) ___ Es komme darauf an, das Wesentliche korrekt darzustellen, ohne jedes Detail erklären zu wollen. Auch eine gute Landkarte lasse schließlich vieles weg, was in der Wirklichkeit vorhanden sei, und gerade deshalb finde man sich mit ihr zurecht. Unzulässig werde es erst dort, wo eine offene Frage als geklärt hingestellt werde.
 
-Inzwischen gibt es an vielen Hochschulen Kurse, in denen verständliches Schreiben geübt wird. (6) ___ Auch für die eigene Forschung sei es hilfreich, die Kernaussage einer Arbeit klar formulieren zu können.""",
+Inzwischen gibt es an vielen Hochschulen Kurse, in denen verständliches Schreiben geübt wird. (6) ___ Auch für die eigene Forschung sei es hilfreich, die Kernaussage einer Arbeit klar formulieren zu können. Wer daran scheitere, stelle gelegentlich fest, dass nicht die Sprache das Problem gewesen sei, sondern der Gedanke dahinter.""",
   [("Sie enthalten viele Fachbegriffe und setzen umfangreiches Vorwissen voraus.","Concreta la dificultad; luego expertos vs. público."),
    ("Besonders gilt das für Themen, die das eigene Leben betreffen, wie Gesundheit oder Ernährung.","Concreta el interés; luego el ejemplo del medicamento."),
    ("Diese erscheint neben der fachlichen Zusammenfassung.","«Sie» la resume; ubicación."),
@@ -1076,17 +1076,17 @@ Einige Hochschulen veröffentlichen inzwischen Listen ihrer Kooperationsverträg
   (["Forschung mit fremdem Geld: Chancen und Risiken","Unternehmen übernehmen die Hochschulen","Drittmittel werden abgeschafft"],0,"Recoge ventajas y críticas."))),
 TC1(20,
  ("Schlaf und Studium",
-  """Studierende schlafen im Durchschnitt weniger, als Schlafforscher empfehlen. (1) ___ Gerade in Prüfungsphasen wird die Nacht oft zum Tag gemacht.
+  """Studierende schlafen im Durchschnitt weniger, als Schlafforscher empfehlen. (1) ___ Gerade in Prüfungsphasen wird die Nacht oft zum Tag gemacht. In manchen Freundeskreisen gilt es fast schon als Auszeichnung, bis zum Morgengrauen am Schreibtisch gesessen zu haben. Wer um elf ins Bett geht, muss sich beinahe rechtfertigen.
 
-Dabei ist Schlaf für das Lernen unverzichtbar. (2) ___ Wer nach dem Lernen ausreichend schläft, kann sich am nächsten Tag deutlich besser an die Inhalte erinnern.
+Dabei ist Schlaf für das Lernen unverzichtbar. (2) ___ Wer nach dem Lernen ausreichend schläft, kann sich am nächsten Tag deutlich besser an die Inhalte erinnern. Die Stunden vor einer Klausur sind im Bett daher häufig besser angelegt als über den Büchern, auch wenn sich das für viele zunächst nach Aufgeben anfühlt.
 
-Schlafmangel wirkt sich zudem auf die Konzentration aus. (3) ___ Studien zeigen, dass schon eine Nacht mit wenig Schlaf die Leistung in Tests messbar verschlechtert.
+Schlafmangel wirkt sich zudem auf die Konzentration aus. (3) ___ Studien zeigen, dass schon eine Nacht mit wenig Schlaf die Leistung in Tests messbar verschlechtert. Tückisch ist, dass die Betroffenen den eigenen Zustand meist falsch einschätzen. Sie halten sich für einigermaßen fit und schreiben ein schwaches Ergebnis dem Schwierigkeitsgrad der Aufgaben zu.
 
-Ein Grund für den Schlafmangel ist der unregelmäßige Tagesablauf vieler Studierender. (4) ___ Hinzu kommen Nebenjobs, Freizeitaktivitäten und das abendliche Starren auf Bildschirme.
+Ein Grund für den Schlafmangel ist der unregelmäßige Tagesablauf vieler Studierender. (4) ___ Hinzu kommen Nebenjobs, Freizeitaktivitäten und das abendliche Starren auf Bildschirme. Am Wochenende wird dann versucht, das Versäumte bis in den Mittag hinein nachzuholen, was den Rhythmus zusätzlich durcheinanderbringt. Am Montag beginnt das Spiel von vorn.
 
-Hinzu kommt der biologische Rhythmus junger Erwachsener. (5) ___ Veranstaltungen um acht Uhr morgens passen daher schlecht zu ihrer inneren Uhr.
+Hinzu kommt der biologische Rhythmus junger Erwachsener. (5) ___ Veranstaltungen um acht Uhr morgens passen daher schlecht zu ihrer inneren Uhr. Mit mangelnder Disziplin hat das entgegen einem verbreiteten Vorurteil wenig zu tun. Erst im Laufe der Zwanzigerjahre verschiebt sich dieser Takt bei den meisten allmählich wieder nach vorne.
 
-Einige Hochschulen haben darauf reagiert. (6) ___ Erste Auswertungen deuten darauf hin, dass die Studierenden dadurch ausgeschlafener und aufmerksamer sind.""",
+Einige Hochschulen haben darauf reagiert. (6) ___ Erste Auswertungen deuten darauf hin, dass die Studierenden dadurch ausgeschlafener und aufmerksamer sind. Nicht überall lässt sich eine solche Lösung ohne Weiteres umsetzen, denn Räume sind knapp und müssen den ganzen Tag über genutzt werden. Bei den Betroffenen stößt sie erwartungsgemäß auf große Zustimmung.""",
   [("Viele kommen nur auf fünf bis sechs Stunden pro Nacht.","Concreta el déficit; luego los exámenes."),
    ("Im Schlaf werden neue Informationen gefestigt und ins Langzeitgedächtnis übertragen.","Por qué; luego la consecuencia práctica."),
    ("Wer müde ist, macht mehr Fehler und reagiert langsamer.","Concentración; luego estudios."),

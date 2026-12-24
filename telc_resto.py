@@ -324,17 +324,17 @@ tb2_schreiben=[
 tc1_lesen={"id":"telc-c1-lesen-1","examen":"telc","nivel":"C1","modulo":"lesen","titulo":"Modellsatz 1","minutos":60,"teile":[
 {"titulo":"Teil 1 · Textrekonstruktion","consigna":"Lesen Sie den Text. Welcher Satz a–h passt in welche Lücke 1–6? Zwei Sätze passen nicht.","texto":"""Plagiat im Zeitalter der Sprachmodelle
 
-Seit Studierende Texte mit wenigen Klicks von KI-Programmen erzeugen lassen können, stehen die Hochschulen vor einer neuen Herausforderung. (1) ___ Doch die Hoffnung, solche Texte mithilfe von Software zuverlässig zu erkennen, hat sich bislang nicht erfüllt.
+Seit Studierende Texte mit wenigen Klicks von KI-Programmen erzeugen lassen können, stehen die Hochschulen vor einer neuen Herausforderung. (1) ___ Doch die Hoffnung, solche Texte mithilfe von Software zuverlässig zu erkennen, hat sich bislang nicht erfüllt. Die Anbieter werben zwar mit beeindruckenden Trefferquoten, doch halten diese einer unabhängigen Überprüfung nur selten stand.
 
-Mehrere Studien haben gezeigt, dass Erkennungsprogramme sowohl übersehen, was maschinell erzeugt wurde, als auch menschliche Texte fälschlich als KI-Produkt einstufen. (2) ___ Eine Universität, die sich allein auf solche Werkzeuge verlässt, riskiert also, Unschuldige zu beschuldigen.
+Mehrere Studien haben gezeigt, dass Erkennungsprogramme sowohl übersehen, was maschinell erzeugt wurde, als auch menschliche Texte fälschlich als KI-Produkt einstufen. (2) ___ Eine Universität, die sich allein auf solche Werkzeuge verlässt, riskiert also, Unschuldige zu beschuldigen. Für die Betroffenen ist ein solcher Verdacht kaum zu entkräften, denn wie soll jemand beweisen, dass er einen Satz ohne fremde Hilfe geschrieben hat? Mehrere Prüfungsausschüsse mussten entsprechende Verfahren bereits ergebnislos einstellen.
 
-Einige Hochschulen haben daraus Konsequenzen gezogen. (3) ___ Stattdessen werden mündliche Prüfungsanteile ausgebaut oder Hausarbeiten durch Lernportfolios ersetzt, in denen der Arbeitsprozess dokumentiert wird.
+Einige Hochschulen haben daraus Konsequenzen gezogen. (3) ___ Stattdessen werden mündliche Prüfungsanteile ausgebaut oder Hausarbeiten durch Lernportfolios ersetzt, in denen der Arbeitsprozess dokumentiert wird. Notizen, verworfene Gliederungen und erste Fassungen werden damit selbst zum Gegenstand der Beurteilung. Der Aufwand für die Betreuenden ist allerdings beträchtlich, zumal in Fächern mit mehreren Hundert Anfängern.
 
-Andere gehen noch einen Schritt weiter und beziehen die neuen Werkzeuge ausdrücklich in die Lehre ein. (4) ___ Ziel sei es, so eine Hamburger Dozentin, die Studierenden zu einem kritischen Umgang mit maschinell erzeugten Inhalten zu befähigen.
+Andere gehen noch einen Schritt weiter und beziehen die neuen Werkzeuge ausdrücklich in die Lehre ein. (4) ___ Ziel sei es, so eine Hamburger Dozentin, die Studierenden zu einem kritischen Umgang mit maschinell erzeugten Inhalten zu befähigen. Manche Teilnehmende stellten dabei überrascht fest, wie oberflächlich ein auf den ersten Blick überzeugender Absatz sein kann, sobald man jede einzelne Behauptung nachprüft.
 
-Kritiker halten dem entgegen, dass grundlegende Fähigkeiten wie das selbstständige Formulieren eines Gedankengangs verloren gehen könnten. (5) ___ Wer nie gelernt habe, einen Text zu strukturieren, könne auch die Qualität eines maschinellen Entwurfs kaum beurteilen.
+Kritiker halten dem entgegen, dass grundlegende Fähigkeiten wie das selbstständige Formulieren eines Gedankengangs verloren gehen könnten. (5) ___ Wer nie gelernt habe, einen Text zu strukturieren, könne auch die Qualität eines maschinellen Entwurfs kaum beurteilen. Sie verweisen auf den Taschenrechner, der das Kopfrechnen ja auch nicht überflüssig gemacht habe, wenn man erkennen wolle, ob ein Ergebnis überhaupt stimmen kann.
 
-Eine einheitliche Linie ist bislang nicht in Sicht. (6) ___ Bis dahin bleibt es den einzelnen Lehrenden überlassen, Regeln für ihre Veranstaltungen festzulegen.
+Eine einheitliche Linie ist bislang nicht in Sicht. (6) ___ Bis dahin bleibt es den einzelnen Lehrenden überlassen, Regeln für ihre Veranstaltungen festzulegen. Für Studierende bedeutet das, dass sie sich zu Beginn jedes Semesters aufs Neue erkundigen müssen, was in welchem Seminar erlaubt ist. Im Zweifelsfall hilft nur eine offene Nachfrage.
 
 
 a  Besonders häufig betroffen sind dabei Personen, die nicht in ihrer Muttersprache schreiben.
