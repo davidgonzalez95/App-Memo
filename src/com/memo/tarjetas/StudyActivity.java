@@ -27,7 +27,7 @@ import java.util.Locale;
 public class StudyActivity extends Activity {
 
     /** Escala de texto de la tarjeta, la misma en todos los mazos: tipo, palabra, respuesta y texto secundario. */
-    static final float T_TIPO = 13f, T_PALABRA = 22f, T_RESP = 20f, T_SEC = 16f;
+    static float T_TIPO = 13f, T_PALABRA = 22f, T_RESP = 20f, T_SEC = 16f;
 
     Col col;
     Col.Deck mazo;
@@ -55,6 +55,9 @@ public class StudyActivity extends Activity {
      *  que falte para que quede exactamente a la misma altura en las dos caras. */
     long fotoYCid;
     int fotoY;
+    /** Pantalla ancha del ordenador, y el hueco de la foto a la izquierda (null en el móvil). */
+    boolean ancha;
+    FrameLayout panelFoto;
     TextToSpeech tts;
     boolean ttsListo;
     MediaPlayer mp;
@@ -77,6 +80,9 @@ public class StudyActivity extends Activity {
         } else mazo = col.mazos.get(getIntent().getLongExtra("mazo", 0));
         if (mazo == null) { finish(); return; }
 
+        // Ordenador: la foto en grande a la izquierda y la palabra con sus botones a la derecha, con la letra mayor.
+        ancha = Plataforma.ancho(this);
+        T_TIPO = ancha ? 14f : 13f; T_PALABRA = ancha ? 34f : 22f; T_RESP = ancha ? 30f : 20f; T_SEC = ancha ? 20f : 16f;
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
 
@@ -115,15 +121,26 @@ public class StudyActivity extends Activity {
             @Override public void onClick(View v) { if (carta != null) { respuesta = !respuesta; pinta(); } }
         });
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        LinearLayout lado = raiz;
+        if (ancha) {
+            Plataforma.ventanaEntera(this);
+            lado = UI.columna(this);
+            panelFoto = Plataforma.foto(this);
+            panelFoto.setPadding(UI.dp(this, 32), UI.dp(this, 32), 0, UI.dp(this, 32));
+            LinearLayout dos = UI.fila(this);
+            dos.addView(panelFoto, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.1f));
+            dos.addView(lado, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            raiz.addView(dos, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        }
+        lado.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         contenido.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() { boolean a = ajustaFoto(); boolean b = fijaAltura(); return !(a || b); }
         });
 
-        abajo = UI.columna(this);
-        abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
-        raiz.addView(UI.linea(this));
-        raiz.addView(abajo);
+        abajo = Plataforma.tope(this, 640);
+        abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, ancha ? 32 : 14));
+        if (!ancha) raiz.addView(UI.linea(this));
+        lado.addView(abajo);
         setContentView(raiz);
 
         tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
@@ -235,7 +252,30 @@ public class StudyActivity extends Activity {
         return true;
     }
 
+    /** Ancho para el texto de la tarjeta. */
+    int anchoTexto() {
+        int w = ancha ? Plataforma.anchoVentana(this) * 10 / (panelFoto.getVisibility() == View.VISIBLE ? 21 : 10) : getResources().getDisplayMetrics().widthPixels;
+        return w - UI.dp(this, ancha ? 64 : 44);
+    }
+
+    /** Ordenador: hueco para la foto si la tarjeta lleva foto; si en esta cara no se ve, pinta() lo quita y la palabra va centrada. */
+    void preparaFoto() {
+        if (!ancha) return;
+        boolean hay = false;
+        if (col.aj.mostrarImagenes()) for (String f : campos(carta.nid)) if (f.contains("<img")) hay = true;
+        panelFoto.removeAllViews();
+        panelFoto.setVisibility(hay ? View.VISIBLE : View.GONE);
+        // La palabra, a un cuarto de la altura: queda centrada a la vista y no se mueve al salir la respuesta.
+        contenido.setPadding(UI.dp(this, 32), getResources().getDisplayMetrics().heightPixels / 5, UI.dp(this, 32), UI.dp(this, 26));
+    }
+
     void pinta() {
+        preparaFoto();
+        pintaCara();
+        if (ancha && panelFoto.getChildCount() == 0) panelFoto.setVisibility(View.GONE);
+    }
+
+    void pintaCara() {
         contenido.setClipChildren(true);
         contenido.setClipToPadding(true);
         fotoActual = null;
@@ -368,7 +408,7 @@ public class StudyActivity extends Activity {
         TextView w = UI.texto(this, "", T_PALABRA, UI.TINTA);
         w.setText(conAlternativas(e.palabra));
         w.setGravity(Gravity.CENTER);
-        if (!e.palabra.trim().contains(" ")) cabeEnUna(w, getResources().getDisplayMetrics().widthPixels - UI.dp(this, 44), 16);
+        if (!e.palabra.trim().contains(" ")) cabeEnUna(w, anchoTexto(), 16);
         contenido.addView(w);
         if (e.sentido != null) {
             TextView s = UI.texto(this, "(" + e.sentido + ")", T_SEC, UI.GRIS);
@@ -389,7 +429,7 @@ public class StudyActivity extends Activity {
             l.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
             if (e.espanol != null) {
                 CharSequence es = espanol(Espanol.canonico(e.espRaw, e.enRaw, Espanol.tipoIngles(e.tipoRaw)));
-                TextView t = UI.texto(this, "", 22, UI.TINTA);
+                TextView t = UI.texto(this, "", T_PALABRA, UI.TINTA);
                 t.setText(es != null ? es : e.espanol);
                 t.setGravity(Gravity.CENTER);
                 contenido.addView(t);
@@ -480,7 +520,7 @@ public class StudyActivity extends Activity {
             for (int k = 0; k < arts.length; k++) {
                 int c = arts[k].equals("der") ? DER : arts[k].equals("die") ? DIE : DAS;
                 TextView art = UI.chipColor(this, arts[k], Color.WHITE, c);
-                art.setTextSize(15 * UI.ESCALA);
+                art.setTextSize((ancha ? 21 : 15) * UI.ESCALA);
                 fila.addView(art);
                 if (k > 0) UI.margen(art, this, 6, 0, 0, 0);
             }
@@ -490,7 +530,7 @@ public class StudyActivity extends Activity {
             fila.addView(pal);
             UI.margen(pal, this, 10, 0, 0, 0);
             // Palabras largas (Arbeitsbedingungen): se encoge la letra para que quepa entera en una línea, sin partirla.
-            int libre = getResources().getDisplayMetrics().widthPixels - UI.dp(this, 44 + 10);
+            int libre = anchoTexto() - UI.dp(this, 10);
             for (int k = 0; k < fila.getChildCount() - 1; k++) {
                 View ch = fila.getChildAt(k);
                 ch.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
@@ -514,7 +554,7 @@ public class StudyActivity extends Activity {
             LinearLayout f = UI.fila(this);
             f.setGravity(Gravity.CENTER);
             TextView si = UI.chipColor(this, "sich", Color.WHITE, SICH);
-            si.setTextSize(15 * UI.ESCALA);
+            si.setTextSize((ancha ? 21 : 15) * UI.ESCALA);
             f.addView(si);
             TextView v = UI.negrita(this, "", T_PALABRA * esc, UI.TINTA);
             v.setText(conPrefijo(verbo));
@@ -577,7 +617,7 @@ public class StudyActivity extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setTextIsSelectable(false);
         // Una sola palabra larga: que no se parta a mitad, mejor encoger la letra.
-        if (!plano.trim().contains(" ")) cabeEnUna(t, getResources().getDisplayMetrics().widthPixels - UI.dp(this, 44), 16);
+        if (!plano.trim().contains(" ")) cabeEnUna(t, anchoTexto(), 16);
         UI.margen(t, this, 0, 4, 0, 4);
         return t;
     }
@@ -647,7 +687,7 @@ public class StudyActivity extends Activity {
     View imagen(String nombre, final long nid) {
         File f = new File(Col.carpetaMedia(this), nombre.replace("/", "_"));
         if (!f.exists()) return null;
-        int ancho = getResources().getDisplayMetrics().widthPixels - UI.dp(this, 44);
+        int ancho = anchoTexto();
         Bitmap bm = Imagenes.carga(f, ancho);
         if (bm == null) return null;
         // Ocupa todo el ancho de la tarjeta, como en AnkiDroid; si la foto es muy alta, se limita a casi media pantalla.
@@ -664,6 +704,10 @@ public class StudyActivity extends Activity {
         im.setScaleType(ImageView.ScaleType.FIT_XY);
         im.setClipToOutline(true);
         im.setBackground(UI.redondo(UI.PAPEL, 14, this));
+        if (ancha && panelFoto.getChildCount() == 0) {
+            panelFoto.addView(im, new FrameLayout.LayoutParams(bm.getWidth(), bm.getHeight()));
+            return null;
+        }
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, h);
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         lp.topMargin = UI.dp(this, 14);
@@ -781,7 +825,7 @@ public class StudyActivity extends Activity {
     }
 
     int altoNatural(View v) {
-        int ancho = getResources().getDisplayMetrics().widthPixels - UI.dp(this, 32);
+        int ancho = Math.min(anchoTexto(), UI.dp(this, ancha ? 640 : 9999));
         v.measure(View.MeasureSpec.makeMeasureSpec(ancho, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         return v.getMeasuredHeight();
     }
@@ -946,6 +990,7 @@ public class StudyActivity extends Activity {
     }
 
     void fin() {
+        if (ancha) { panelFoto.setVisibility(View.GONE); contenido.setPadding(0, UI.dp(this, 26), 0, UI.dp(this, 26)); }
         contenido.removeAllViews();
         contenido.setGravity(Gravity.CENTER);
         abajo.removeAllViews();

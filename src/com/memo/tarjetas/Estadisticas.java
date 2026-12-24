@@ -31,6 +31,7 @@ public class Estadisticas {
     boolean tiempo = false;
     int anio = Calendar.getInstance().get(Calendar.YEAR);
     final Runnable eligeMazo;
+    public boolean resumen;           // solo calendario y pronóstico (al lado de los mazos, en el ordenador)
     public boolean selector = true;   // el desplegable de mazo, si no lo pone la página
 
     static final String[] P3 = {"1 mes", "3 meses", "1 año"};
@@ -81,6 +82,7 @@ public class Estadisticas {
         UI.margen(sel, c, 0, 0, 0, 6);
         }
 
+        if (resumen) { calendario(); pronostico(); return; }
         // Lo que de verdad sirve para estudiar; el resto, plegado.
         calendario();
         conteo();

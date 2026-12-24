@@ -280,7 +280,7 @@ public class MainActivity extends Activity {
     final NubePantalla nube = new NubePantalla(this);   // sincronizar con los otros aparatos
 
     @Override public void onBackPressed() {
-        if (pantalla == AJUSTES && ajSec >= 0) { ajSec = -1; pinta(); return; }
+        if (pantalla == AJUSTES && ajSec >= 0 && !Plataforma.ancho(this)) { ajSec = -1; pinta(); return; }
         if (pantalla == TARJETAS && seleccion != null) { seleccion = null; pintaConLista(svTarjetas == null ? 0 : svTarjetas.getScrollY()); return; }
         if (pantalla != 0) { pantalla = 0; pinta(); return; }
         super.onBackPressed();
@@ -533,7 +533,8 @@ public class MainActivity extends Activity {
         TextView info = UI.texto(this, "Se aprueba con un " + tipo.aprobado + " % en cada módulo", 13, UI.GRIS);
         c.addView(info);
         UI.margen(info, this, 0, 14, 0, 4);
-        for (final Examen.Modulo mo : nv.modulos) {
+        if (Plataforma.ancho(this)) modulosAnchos(c, tipo, nivel, nv);
+        else for (final Examen.Modulo mo : nv.modulos) {
             int[] r = Examen.resumen(col.aj, tipo.id, nivel, mo.id);
             LinearLayout f = UI.fila(this);
             f.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 14));
@@ -570,8 +571,10 @@ public class MainActivity extends Activity {
             final int minutos = min;
             LinearLayout sim = UI.fila(this);
             sim.setPadding(0, UI.dp(this, 16), 0, UI.dp(this, 16));
-            sim.addView(UI.texto(this, "Examen completo · " + minutos + " min", 14, UI.GRIS), UI.lpPeso(1));
-            sim.addView(UI.texto(this, "Empezar", 14, UI.VERDE));
+            sim.addView(UI.texto(this, "Examen completo · " + minutos + " min", 14, UI.GRIS), Plataforma.ancho(this) ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT) : UI.lpPeso(1));
+            TextView em = UI.texto(this, "Empezar", 14, UI.VERDE);
+            sim.addView(em);
+            if (Plataforma.ancho(this)) UI.margen(em, this, 16, 0, 0, 0);
             UI.pulsable(sim);
             sim.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 Hoja.confirma(MainActivity.this, "Examen completo", "Harás los " + ids.size() + " módulos seguidos, cada uno con su tiempo oficial ("
@@ -590,6 +593,11 @@ public class MainActivity extends Activity {
         if (ex.length() == 0) return;
         View sep = new View(this);
         c.addView(sep, new LinearLayout.LayoutParams(1, UI.dp(this, 4)));
+        final LinearLayout pag = c;
+        if (Plataforma.ancho(this)) {
+            c = Plataforma.seguido(this, 300);
+            pag.addView(c, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         for (int i = 0; i < ex.length(); i++) {
             final int n = i;
             org.json.JSONObject e = ex.optJSONObject(i);
@@ -611,8 +619,15 @@ public class MainActivity extends Activity {
         }
         if (ex.length() < 20) {
             TextView f = UI.texto(this, "Hay " + ex.length() + " de 20 simulacros; el resto llega en las próximas versiones.", 13, UI.GRIS);
-            c.addView(f);
+            pag.addView(f);
             UI.margen(f, this, 0, 12, 0, 0);
+        }
+        if (Plataforma.ancho(this)) {   // debajo cabe cómo te ha ido en los simulacros
+            LinearLayout m = Plataforma.muro(this, 400, 3);
+            pag.addView(m, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(m, this, 0, 28, 0, 0);
+            m.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            ProgresoExamen.databricks(this, col, m);
         }
     }
 
@@ -639,11 +654,17 @@ public class MainActivity extends Activity {
             @Override public void k(int i) { col.aj.pon("gramVista", VISTAS[i]); temarioIr = true; pinta(); }
         });
         LinearLayout abajo = UI.columna(this);
+        final boolean ancha = Plataforma.ancho(this);
+        if (ancha) {   // en el ordenador, arriba, junto al título
+            fijo.addView(seg);
+            seg = new View(this);
+        }
         abajo.addView(UI.linea(this));
         LinearLayout pieSeg = UI.columna(this);
         pieSeg.setPadding(UI.dp(this, 20), UI.dp(this, 10), UI.dp(this, 20), UI.dp(this, 10));
         pieSeg.addView(seg, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         abajo.addView(pieSeg);
+        if (sel == 0 && ancha) return conResumen(pg, "gramatica");
         if (sel == 0) {
             // Mazos: la misma página que la pestaña Mazos (cabecera de 44 dp que se desliza con la lista, sin raya
             // debajo, y el mismo hueco antes de la primera fila), así los mazos de las dos pestañas empiezan a la misma altura.
@@ -656,7 +677,7 @@ public class MainActivity extends Activity {
             todo.addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return todo;
         }
-        pg[0].addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!ancha) pg[0].addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (sel == 2) {
             LinearLayout ej = UI.columna(this);
             c.addView(ej, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -689,8 +710,11 @@ public class MainActivity extends Activity {
         UI.margen(fM, this, 10, 0, 0, 0);
         fijo.addView(dos, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(dos, this, 0, 12, 0, 0);
+        if (!porTemas && ancha) return temarioAncho(pg, sv, c, id);
         if (!porTemas) { temarioPorDias(sv, c, id); return pg[0]; }
-        if (id.equals("db")) { temasDb(c); return pg[0]; }
+        final LinearLayout temas = Plataforma.seguido(this, 420);
+        c.addView(temas, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (id.equals("db")) { temasDb(temas); return pg[0]; }
         // Alemán por temas: los temas de siempre con buscador, tema y nivel, y en qué días salen.
         final String nivel = col.aj.texto("gramNivel", "Todos");
         final String cat = col.aj.texto("gramCat", "Todos");
@@ -726,7 +750,7 @@ public class MainActivity extends Activity {
         UI.margen(fn, this, 10, 0, 0, 0);
         fijo.addView(filtros, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) filtros.getLayoutParams()).topMargin = UI.dp(this, 10);
-        final Runnable lista = new Runnable() { @Override public void run() { listaGramatica(c, nivel, cat, gramBusca); } };
+        final Runnable lista = new Runnable() { @Override public void run() { listaGramatica(temas, nivel, cat, gramBusca); } };
         q.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int d) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int d) { }
@@ -768,6 +792,7 @@ public class MainActivity extends Activity {
         LinearLayout cabM = UI.fila(this);
         cabM.setPadding(UI.dp(this, 26), 0, UI.dp(this, 2), UI.dp(this, 8));
         cabM.addView(UI.texto(this, "", 12, UI.GRIS), UI.lpPeso(1));
+        rotulosColumnas(cabM);
         c.addView(cabM);
         UI.margen(cabM, this, 0, 8, 0, 0);
         ((LinearLayout.LayoutParams) cabM.getLayoutParams()).width = ViewGroup.LayoutParams.MATCH_PARENT;
@@ -808,6 +833,7 @@ public class MainActivity extends Activity {
             });
         }
         LinearLayout txt = UI.columna(this);
+        View barraT = null;
         TextView nom = UI.texto(this, nombre, 16, UI.TINTA);
         if (hijo < 0) nom.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         nom.setSingleLine(true);
@@ -844,9 +870,10 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3));
             lp.topMargin = UI.dp(this, 7);
             lp.rightMargin = UI.dp(this, 28);
-            txt.addView(v, lp);
+            if (Plataforma.ancho(this)) barraT = v; else txt.addView(v, lp);
         }
         f.addView(txt, UI.lpPeso(1));
+        if (Plataforma.ancho(this)) f.addView(barraT == null ? new View(this) : barraT, lpBarraAncha());
         int[] k = Temario.cuentas(s, cs, Temario.topes(this, col.aj, s, pad, hijo));
         f.addView(cuenta(k[0], UI.AZUL));
         f.addView(cuenta(k[1], UI.ROJO));
@@ -1007,10 +1034,12 @@ public class MainActivity extends Activity {
         pieza.addView(UI.linea(this));
         UI.pulsable(pieza);
         pieza.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abreDia(d); } });
+        filasDia.put(d.clave, pieza);
         return pieza;
     }
 
     void abreDia(Temario.Dia d) {
+        if (panelDia != null && panelDia.isAttachedToWindow()) { enPanel(d); return; }
         TemarioActivity.abreDia(this, d, new Runnable() { @Override public void run() { pinta(); } });
     }
 
@@ -1143,7 +1172,8 @@ public class MainActivity extends Activity {
     // ---------------- Botón Ejercicios ----------------
 
     /** Llena c con los ejercicios: en la pestaña Ejercicios de Gramática (h == null) o en una hoja. */
-    void llenaEjercicios(final LinearLayout c, final Hoja h) {
+    void llenaEjercicios(final LinearLayout todo, final Hoja h) {
+        LinearLayout c = todo;
         c.removeAllViews();
         final String tid = col.aj.texto("temarioEjT", "de").equals("db") ? "db" : "de";
         final boolean mez = col.aj.si("temarioEjMez", false);
@@ -1151,7 +1181,7 @@ public class MainActivity extends Activity {
         TextView ay = UI.texto(this, tid.equals("de") ? "Escribes la respuesta en el hueco y «Mostrar» te dice si está bien y por qué."
                 : "Preguntas tipo examen, en inglés, con 4 opciones. Al marcar te dice si está bien y en qué día se vio.", 13.5f, UI.GRIS);
         c.addView(ay);
-        final Runnable rehace = new Runnable() { @Override public void run() { if (h != null) llenaEjercicios(c, h); else pinta(); } };
+        final Runnable rehace = new Runnable() { @Override public void run() { if (h != null) llenaEjercicios(todo, h); else pinta(); } };
         View s1 = segmentado(new String[]{"Alemán", "Databricks"}, tid.equals("de") ? 0 : 1, new Estadisticas.Elige() {
             @Override public void k(int i) { col.aj.pon("temarioEjT", i == 0 ? "de" : "db"); rehace.run(); }
         });
@@ -1175,6 +1205,17 @@ public class MainActivity extends Activity {
         UI.margen(s3, this, 12, 0, 0, 0);
         c.addView(fm, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(fm, this, 0, 8, 0, 6);
+        if (Plataforma.ancho(this) && h == null) {
+            // Ordenador: las opciones a la izquierda y la lista, en columnas, a la derecha.
+            LinearLayout ops = UI.columna(this), l = Plataforma.seguido(this, 380), dos = UI.fila(this);
+            while (c.getChildCount() > 0) { View v = c.getChildAt(0); c.removeView(v); ops.addView(v); }
+            dos.setGravity(Gravity.TOP);
+            dos.addView(ops, new LinearLayout.LayoutParams(UI.dp(this, 320), ViewGroup.LayoutParams.WRAP_CONTENT));
+            dos.addView(l, UI.lpPeso(1));
+            UI.margen(l, this, 48, 0, 0, 0);
+            c.addView(dos, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            c = mez ? ops : l;
+        }
         if (tid.equals("db")) {
             if (mez) {
                 int n = Temario.preguntasTema(this, -1).size();
@@ -1505,8 +1546,9 @@ public class MainActivity extends Activity {
     /** Título y filtros fijos arriba; solo el contenido se desplaza. {todo, fijo, contenido}. */
     LinearLayout[] paginaFija(ScrollView sv, String titulo, View derecha) {
         LinearLayout todo = UI.columna(this);
-        LinearLayout fijo = UI.columna(this);
-        fijo.setPadding(UI.dp(this, 20), UI.dp(this, 20), UI.dp(this, 20), UI.dp(this, 12));
+        LinearLayout fijo = Plataforma.cabecera(this);
+        int lado = UI.dp(this, Plataforma.ancho(this) ? 32 : 20);
+        fijo.setPadding(lado, UI.dp(this, Plataforma.ancho(this) ? 14 : 20), lado, UI.dp(this, 12));
         LinearLayout cab = UI.fila(this);
         cab.setGravity(Gravity.CENTER_VERTICAL);
         TextView tt = UI.texto(this, titulo, 22, UI.TINTA);
@@ -1517,7 +1559,7 @@ public class MainActivity extends Activity {
         todo.addView(fijo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         todo.addView(UI.linea(this));
         LinearLayout c = UI.columna(this);
-        c.setPadding(UI.dp(this, 20), 0, UI.dp(this, 20), UI.dp(this, 28));
+        c.setPadding(lado, 0, lado, UI.dp(this, 28));
         sv.addView(c);
         sv.setFillViewport(true);
         todo.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
@@ -1691,7 +1733,9 @@ public class MainActivity extends Activity {
 
     View mazos() {
         ScrollView sv = new ScrollView(this);
-        LinearLayout c = pagina(sv, UI.APP, cabeceraInicio());
+        final boolean ancha = Plataforma.ancho(this);
+        LinearLayout[] pg = ancha ? paginaFija(sv, UI.APP, cabeceraInicio()) : null;
+        LinearLayout c = ancha ? pg[2] : pagina(sv, UI.APP, cabeceraInicio());
         final Col.Deck principal = principal();
         composicion = null;
         // Cabecera de columnas (también sirve para soltar un mazo y sacarlo arriba).
@@ -1701,6 +1745,7 @@ public class MainActivity extends Activity {
         // Sin rótulos: solo aparece al arrastrar un mazo, para sacarlo arriba del todo.
         TextView s = UI.texto(this, "", 12, UI.GRIS);
         cabM.addView(s, UI.lpPeso(1));
+        rotulosColumnas(cabM);
         anadir = new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Hoja h = new Hoja(MainActivity.this, "Añadir");
@@ -1748,6 +1793,7 @@ public class MainActivity extends Activity {
         TextView hoy = UI.texto(this, hoyEstudiado(), 12.5f, UI.GRIS);
         c.addView(hoy);
         UI.margen(hoy, this, 0, 16, 0, 0);
+        if (ancha) { masFalladas(c); return conResumen(pg, "tarjetas"); }
         return sv;
     }
 
@@ -1941,9 +1987,10 @@ public class MainActivity extends Activity {
             txt.addView(fn);
         } else {
             txt.addView(nom);
-            txt.addView(barraMazo(d));
+            if (!Plataforma.ancho(this)) txt.addView(barraMazo(d));
         }
         f.addView(txt, UI.lpPeso(1));
+        if (Plataforma.ancho(this)) f.addView(barraMazo(d), lpBarraAncha());
         f.addView(cuenta(d.n, UI.AZUL));
         f.addView(cuenta(d.l, UI.ROJO));
         f.addView(cuenta(d.r, UI.VERDE));
@@ -1992,6 +2039,245 @@ public class MainActivity extends Activity {
     }
 
     static final int COLW = 44;
+
+    // ---------------- Pantallas anchas (ordenador) ----------------
+
+    /** ¿Cabe además el resumen a la derecha de los mazos? */
+    int anchoDp() { android.util.DisplayMetrics dm = getResources().getDisplayMetrics(); return (int) (dm.widthPixels / dm.density); }
+    boolean cabeResumen() { return anchoDp() >= 1080; }
+    int anchoCuenta() { return !Plataforma.ancho(this) ? COLW : cabeResumen() && anchoDp() < 1350 ? 92 : 100; }
+
+    /** La barra de avance de un mazo, en su propia columna. */
+    LinearLayout.LayoutParams lpBarraAncha() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, cabeResumen() && anchoDp() < 1350 ? 130 : 180), UI.dp(this, 5));
+        lp.leftMargin = UI.dp(this, 16);
+        return lp;
+    }
+
+    /** Títulos de las columnas de la tabla de mazos. */
+    void rotulosColumnas(LinearLayout cab) {
+        if (!Plataforma.ancho(this)) return;
+        String[] t = {"Avance", "Nuevas", "Aprendiendo", "Repasar"};
+        for (int i = 0; i < t.length; i++) {
+            TextView v = UI.texto(this, t[i], 12, UI.GRIS);
+            v.setSingleLine(true);
+            v.setGravity(i == 0 ? Gravity.START : Gravity.END);
+            if (i == 0) { LinearLayout.LayoutParams lp = lpBarraAncha(); lp.height = ViewGroup.LayoutParams.WRAP_CONTENT; cab.addView(v, lp); }
+            else cab.addView(v, new LinearLayout.LayoutParams(UI.dp(this, anchoCuenta()), ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        cab.addView(new View(this), new LinearLayout.LayoutParams(UI.dp(this, 36), 1));
+    }
+
+    /** Los mazos a la izquierda y, a la derecha, el calendario y lo que viene. */
+    View conResumen(LinearLayout[] pg, String que) {
+        final boolean teoria = que.equals("gramatica");
+        if (teoria) { mazosTeoria(pg[2]); siguientesDias(pg[2]); }
+        if (!cabeResumen()) return pg[0];
+        View izq = pg[0].getChildAt(pg[0].getChildCount() - 1);
+        pg[0].removeView(izq);
+        ScrollView sd = new ScrollView(this);
+        LinearLayout d = UI.columna(this);
+        d.setPadding(UI.dp(this, 24), UI.dp(this, 14), UI.dp(this, 24), UI.dp(this, 20));
+        sd.addView(d);
+        Estadisticas e = new Estadisticas(this, col, d, null, null);
+        e.selector = false;
+        e.resumen = true;
+        if (teoria) {
+            if (gramDb != null) gramDb.close();
+            e.otraDb = gramDb = Temario.baseStats(this, col.aj, col.hoyCol());
+        }
+        e.pinta();
+        pg[0].addView(Plataforma.paneles(this, izq, sd, 1.75f, 1f), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        return pg[0];
+    }
+
+    /** Debajo de los mazos de teoría: los próximos días sin hacer de cada temario; tocar uno lo abre en Temario. */
+    void siguientesDias(LinearLayout c) {
+        java.util.Set<String> leidos = Temario.leidos(col.aj);
+        LinearLayout g = Plataforma.rejilla(this, 330);
+        for (int i = 0; i < Temario.IDS.length; i++) {
+            final String id = Temario.IDS[i];
+            LinearLayout l = UI.columna(this);
+            TextView t = UI.texto(this, "Sigue en " + Temario.NOMBRES[i], 17, UI.TINTA);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            l.addView(t);
+            UI.margen(t, this, 0, 0, 0, 6);
+            int n = 0;
+            for (final Temario.Dia d : Temario.dias(this, id)) {
+                if (Temario.hecho(col.aj, d, leidos.contains(d.clave))) continue;
+                View f = filaDia(d, leidos.contains(d.clave));
+                f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    col.aj.pon("gramVista", "temario");
+                    col.aj.pon("temarioId", id);
+                    col.aj.pon("temarioModo", "dias");
+                    diaVisto = d.clave;
+                    temarioIr = true;
+                    pinta();
+                } });
+                l.addView(f);
+                if (++n == 5) break;
+            }
+            if (n > 0) g.addView(l);
+        }
+        if (g.getChildCount() == 0) return;
+        c.addView(g, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(g, this, 0, 28, 0, 0);
+        g.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+    }
+
+    /** Debajo de los mazos: las tarjetas que más veces has fallado, con su foto. */
+    void masFalladas(LinearLayout c) {
+        java.util.List<Object[]> l = new java.util.ArrayList<>();
+        // Tantas como llenen lo que queda de ventana debajo de los mazos (tres filas al menos).
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        int mazos = 0;
+        for (Col.Deck d : col.mazos.values()) if (!oculto(d) && (d.padre == null || !plegado(d.padre))) mazos++;
+        int cols = Math.max(1, (int) ((dm.widthPixels / dm.density * (cabeResumen() ? 0.636f : 1f) - 64 + 12) / 262)), filas = Math.max(3, (int) ((dm.heightPixels / dm.density - 230 - mazos * 53) / 72));
+        try (Cursor k = col.db.rawQuery("SELECT n.id, n.mid, n.flds, max(c.lapses) f FROM notes n JOIN cards c ON c.nid=n.id WHERE c.lapses>=2 AND c.queue<>-1 GROUP BY n.id ORDER BY f DESC, n.id LIMIT " + Math.min(48, cols * filas), null)) {
+            while (k.moveToNext()) l.add(new Object[]{k.getLong(0), k.getLong(1), k.getString(2), k.getInt(3)});
+        } catch (Exception e) { return; }
+        if (l.size() < 4) return;
+        TextView t = UI.texto(this, "Las que más fallas", 17, UI.TINTA);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        c.addView(t);
+        UI.margen(t, this, 0, 32, 0, 12);
+        LinearLayout g = Plataforma.rejilla(this, 250);
+        c.addView(g, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        for (Object[] o : l) {
+            final long nid = (Long) o[0];
+            Ficha fi = Ficha.de(col, nid, (Long) o[1], (String) o[2]);
+            LinearLayout f = UI.fila(this);
+            f.setPadding(0, UI.dp(this, 4), 0, UI.dp(this, 4));
+            android.widget.ImageView im = new android.widget.ImageView(this);
+            im.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            im.setClipToOutline(true);
+            im.setBackground(UI.redondo(UI.PIEDRA, 8, this));
+            FrameLayout caja = new FrameLayout(this);
+            TextView ini = UI.negrita(this, fi.palabra.isEmpty() ? "?" : fi.palabra.substring(0, 1).toUpperCase(Locale.ROOT), 18, UI.GRIS);
+            ini.setGravity(Gravity.CENTER);
+            if (fi.imagen != null) cargaMini(im, fi.imagen);
+            caja.addView(im, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            if (fi.imagen == null) caja.addView(ini, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            f.addView(caja, new LinearLayout.LayoutParams(UI.dp(this, 64), UI.dp(this, 52)));
+            LinearLayout tx = UI.columna(this);
+            TextView a = UI.negrita(this, (fi.articulo == null ? "" : fi.articulo + " ") + fi.palabra, 15, UI.TINTA);
+            TextView b = UI.texto(this, fi.espanol, 13.5f, UI.GRIS), n = UI.texto(this, o[3] + " fallos", 12, UI.ROJO);
+            for (TextView v : new TextView[]{a, b, n}) { v.setSingleLine(true); v.setEllipsize(android.text.TextUtils.TruncateAt.END); tx.addView(v); }
+            f.addView(tx, UI.lpPeso(1));
+            UI.margen(tx, this, 12, 0, 0, 0);
+            UI.pulsable(f);
+            f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { Editor.abre(MainActivity.this, nid, refresca); } });
+            g.addView(f);
+        }
+    }
+
+    /** Temario por días: la lista a la izquierda y la hoja del día elegido a la derecha. */
+    LinearLayout panelDia;
+    String diaVisto;
+    final java.util.Map<String, View> filasDia = new java.util.HashMap<>();
+    View temarioAncho(LinearLayout[] pg, final ScrollView sv, LinearLayout c, String id) {
+        filasDia.clear();
+        c.setPadding(UI.dp(this, 32), 0, UI.dp(this, 16), UI.dp(this, 28));
+        temarioPorDias(sv, c, id);
+        pg[0].removeView(sv);
+        ScrollView sd = new ScrollView(this);
+        panelDia = UI.columna(this);
+        panelDia.setPadding(UI.dp(this, 32), UI.dp(this, 22), UI.dp(this, 32), UI.dp(this, 32));
+        sd.addView(panelDia);
+        pg[0].addView(Plataforma.paneles(this, sv, sd, 1f, cabeResumen() ? 2.1f : 1.5f), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        java.util.Set<String> leidos = Temario.leidos(col.aj);
+        Temario.Dia ver = null, hoy = null, ultimo = null;
+        for (Temario.Dia d : Temario.dias(this, id)) {
+            if (d.clave.equals(diaVisto)) ver = d;
+            if (!Temario.futuro(d)) { ultimo = d; if (hoy == null && (Temario.esHoy(d) || !Temario.hecho(col.aj, d, leidos.contains(d.clave)))) hoy = d; }
+        }
+        if (ver == null) ver = hoy != null ? hoy : ultimo != null ? ultimo : Temario.dias(this, id).isEmpty() ? null : Temario.dias(this, id).get(0);
+        if (ver != null) enPanel(ver);
+        return pg[0];
+    }
+
+    void enPanel(Temario.Dia d) {
+        View antes = filasDia.get(diaVisto), ahora = filasDia.get(d.clave);
+        if (antes != null) antes.setBackgroundColor(0);
+        if (ahora != null) ahora.setBackgroundColor(UI.PIEDRA);
+        diaVisto = d.clave;
+        panelDia.removeAllViews();
+        LinearLayout cu = Plataforma.seguido(this, 380);
+        panelDia.addView(cu, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TemarioActivity.llenaDia(this, d, cu, new Runnable() { @Override public void run() { } }, new Runnable() { @Override public void run() { pinta(); } });
+        ((ScrollView) panelDia.getParent()).scrollTo(0, 0);
+    }
+
+    /** Examen: cada módulo en su columna, con sus modelos y los ejercicios de cada Teil a un clic. */
+    void modulosAnchos(LinearLayout c, final Examen.Tipo tipo, final String nivel, Examen.Nivel nv) {
+        LinearLayout g = Plataforma.rejilla(this, 250);
+        c.addView(g, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(g, this, 0, 12, 0, 6);
+        g.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        for (Examen.Modulo mo : nv.modulos) {
+            java.util.List<Examen.Modelo> modelos = Examen.de(tipo.id, nivel, mo.id);
+            LinearLayout m = UI.columna(this);
+            m.setBackground(UI.borde(UI.BLANCO, UI.LINEA, 8, this));
+            m.setPadding(UI.dp(this, 18), UI.dp(this, 16), UI.dp(this, 18), UI.dp(this, 18));
+            int[] r = Examen.resumen(col.aj, tipo.id, nivel, mo.id);
+            LinearLayout f = UI.fila(this);
+            TextView n = UI.texto(this, mo.nombre, 18, UI.TINTA);
+            n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            f.addView(n, UI.lpPeso(1));
+            if (r[0] > 0) f.addView(UI.texto(this, r[2] + " %", 16, r[2] >= tipo.aprobado ? UI.VERDE : UI.ROJO));
+            m.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            m.addView(UI.texto(this, mo.sub + " · " + mo.minutos + " min", 13, UI.GRIS));
+            casillas(m, "Examen completo", modelos, tipo.aprobado);
+            int nt = modelos.isEmpty() ? 0 : modelos.get(0).teile.size();
+            for (int i = 1; i <= nt; i++) {
+                String t = modelos.get(0).teile.get(i - 1).titulo, nombre = "Teil " + i;
+                if (t != null && !t.isEmpty() && !t.equalsIgnoreCase(nombre)) nombre = t.startsWith("Teil") ? t : nombre + " · " + t;
+                casillas(m, nombre, Examen.practicas(tipo.id, nivel, mo.id, i), tipo.aprobado);
+            }
+            g.addView(m);
+        }
+    }
+
+    /** Un número por modelo, en verde o rojo con su nota si ya está hecho. */
+    void casillas(LinearLayout m, String titulo, java.util.List<Examen.Modelo> l, int aprobado) {
+        if (l.isEmpty()) return;
+        int hechos = 0;
+        for (Examen.Modelo e : l) if (Examen.nota(col.aj, e.id) >= 0) hechos++;
+        LinearLayout cab = UI.fila(this);
+        TextView t = UI.texto(this, titulo, 14, UI.TINTA);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        cab.addView(t, UI.lpPeso(1));
+        cab.addView(UI.texto(this, hechos + " de " + l.size(), 13, UI.GRIS));
+        m.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(cab, this, 0, 16, 0, 0);
+        cab.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        LinearLayout f = null;
+        for (int i = 0; i < l.size(); i++) {
+            if (i % 10 == 0) {
+                f = UI.fila(this);
+                m.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 30)));
+                UI.margen(f, this, 0, i == 0 ? 7 : 4, 0, 0);
+                f.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            }
+            final Examen.Modelo e = l.get(i);
+            int nota = Examen.nota(col.aj, e.id);
+            TextView v = UI.texto(this, String.valueOf(i + 1), 12.5f, nota < 0 ? UI.TINTA : nota >= aprobado ? UI.VERDE : UI.ROJO);
+            if (nota >= 0) v.setTypeface(v.getTypeface(), Typeface.BOLD);
+            v.setGravity(Gravity.CENTER);
+            v.setBackground(UI.redondo(nota < 0 ? UI.PIEDRA : nota >= aprobado ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 5, this));
+            UI.pulsable(v);
+            v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { abreExamen(e.id); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            if (i % 10 > 0) lp.leftMargin = UI.dp(this, 4);
+            f.addView(v, lp);
+        }
+        for (int i = l.size() % 10; i > 0 && i < 10; i++) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 1, 1f);
+            lp.leftMargin = UI.dp(this, 4);
+            f.addView(new View(this), lp);
+        }
+    }
 
     /** DE / EN según el mazo de idioma. */
     String idioma(Col.Deck d) {
@@ -2064,7 +2350,7 @@ public class MainActivity extends Activity {
         TextView t = UI.texto(this, String.valueOf(v), 14.5f, v == 0 ? UI.BORDE : color);
         if (v > 0) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setGravity(Gravity.END);
-        t.setLayoutParams(new LinearLayout.LayoutParams(UI.dp(this, COLW), ViewGroup.LayoutParams.WRAP_CONTENT));
+        t.setLayoutParams(new LinearLayout.LayoutParams(UI.dp(this, anchoCuenta()), ViewGroup.LayoutParams.WRAP_CONTENT));
         return t;
     }
 
@@ -2263,7 +2549,10 @@ public class MainActivity extends Activity {
         cuentaRes = UI.texto(this, "", 12.5f, UI.GRIS);
         c.addView(cuentaRes);
         UI.margen(cuentaRes, this, 2, 14, 0, 8);
-        resultados = tarjeta(c);
+        if (Plataforma.ancho(this)) {
+            resultados = Plataforma.rejilla(this, 330);
+            c.addView(resultados, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else resultados = tarjeta(c);
         svTarjetas = sv;
         sv.setOnScrollChangeListener(new View.OnScrollChangeListener() {
             @Override public void onScrollChange(View v, int x, int y, int ox, int oy) {
@@ -2295,7 +2584,8 @@ public class MainActivity extends Activity {
     }
 
     void marcaFila(View[] v, boolean on) {
-        v[0].setBackgroundColor(on ? UI.VERDE_SUAVE : 0);
+        if (Plataforma.ancho(this)) v[0].setBackground(UI.borde(on ? UI.VERDE_SUAVE : UI.BLANCO, on ? UI.VERDE : UI.LINEA, 8, this));
+        else v[0].setBackgroundColor(on ? UI.VERDE_SUAVE : 0);
         TextView m = (TextView) v[1];
         m.setVisibility(seleccion != null ? View.VISIBLE : View.GONE);
         m.setText(on ? "✓" : "");
@@ -2423,7 +2713,7 @@ public class MainActivity extends Activity {
         if (resultados == null || mostradas >= filas.size()) return;
         int hasta = Math.min(filas.size(), mostradas + 80);
         for (int i = mostradas; i < hasta; i++) {
-            if (i > 0) resultados.addView(UI.linea(this));
+            if (i > 0 && !Plataforma.ancho(this)) resultados.addView(UI.linea(this));
             resultados.addView(fichaVista(filas.get(i), filasFlds.get(i)));
         }
         mostradas = hasta;
@@ -2461,7 +2751,7 @@ public class MainActivity extends Activity {
         caja.addView(ini, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         caja.addView(mini, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         caja.setBackground(UI.redondo(UI.PIEDRA, 12, this));
-        f.addView(caja, new LinearLayout.LayoutParams(UI.dp(this, 48), UI.dp(this, 48)));
+        f.addView(caja, new LinearLayout.LayoutParams(UI.dp(this, Plataforma.ancho(this) ? 72 : 48), UI.dp(this, Plataforma.ancho(this) ? 60 : 48)));
         if (fi.imagen != null) cargaMini(mini, fi.imagen);
         else mini.setBackground(null);
         LinearLayout t = UI.columna(this);
@@ -2555,7 +2845,7 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         final LinearLayout[] pg = paginaFija(sv, "Progreso", engranaje());
         LinearLayout c = pg[2];
-        LinearLayout cuerpo = UI.columna(this);
+        LinearLayout cuerpo = Plataforma.muro(this, 400, 3);
         c.addView(cuerpo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(cuerpo, this, 0, 14, 0, 0);
         cuerpo.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
@@ -2686,15 +2976,36 @@ public class MainActivity extends Activity {
         {"aj_info", "Acerca de", null},
     };
 
+    /** Ordenador: todas las secciones a la vez, en columnas. */
     View ajustes() {
+        if (!Plataforma.ancho(this)) return ajustes(ajSec, null);
         ScrollView sv = new ScrollView(this);
-        final int sec = ajSec;
-        LinearLayout c = pagina(sv, sec < 0 ? "Ajustes" : SECCIONES[sec][1], null);
-        View volver = UI.icono(this, "atras");
-        volver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { onBackPressed(); } });
-        ((LinearLayout) c.getChildAt(0)).addView(volver, 0, new LinearLayout.LayoutParams(UI.dp(this, 40), UI.dp(this, 40)));
-        ((LinearLayout) c.getChildAt(0)).setGravity(Gravity.CENTER_VERTICAL);
-        UI.margen(volver, this, -10, 0, 4, 0);
+        LinearLayout[] pg = paginaFija(sv, "Ajustes", null);
+        LinearLayout m = Plataforma.muro(this, 380, 4);
+        pg[2].addView(m, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        for (int i = 0; i < SECCIONES.length; i++) {
+            LinearLayout s = UI.columna(this);
+            s.setPadding(0, UI.dp(this, 20), 0, UI.dp(this, 6));
+            TextView t = UI.texto(this, SECCIONES[i][1], 17, UI.TINTA);
+            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            s.addView(t);
+            ajustes(i, s);
+            m.addView(s);
+        }
+        return pg[0];
+    }
+
+    /** Una sección de Ajustes (o la lista de secciones, -1), en su pantalla o dentro de otra. */
+    View ajustes(final int sec, LinearLayout dentro) {
+        ScrollView sv = new ScrollView(this);
+        LinearLayout c = dentro != null ? dentro : pagina(sv, sec < 0 ? "Ajustes" : SECCIONES[sec][1], null);
+        if (dentro == null) {
+            View volver = UI.icono(this, "atras");
+            volver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { onBackPressed(); } });
+            ((LinearLayout) c.getChildAt(0)).addView(volver, 0, new LinearLayout.LayoutParams(UI.dp(this, 40), UI.dp(this, 40)));
+            ((LinearLayout) c.getChildAt(0)).setGravity(Gravity.CENTER_VERTICAL);
+            UI.margen(volver, this, -10, 0, 4, 0);
+        }
         final Ajustes aj = col.aj;
         if (sec < 0) {
             LinearLayout lista = UI.columna(this);
@@ -2723,7 +3034,7 @@ public class MainActivity extends Activity {
             return sv;
         }
         LinearLayout t = tarjeta(c);
-        UI.margen(t, this, 0, 18, 0, 0);
+        UI.margen(t, this, 0, dentro != null ? 10 : 18, 0, 0);
         if (sec == 0) {
         numero(t, "Nuevas al día", "Para cada mazo: ⋮ › Nuevas al día", "nuevas", aj.nuevasDia(), "tarjetas");
         numero(t, "Repasos al día", null, "repasos", aj.repasosDia(), "tarjetas");

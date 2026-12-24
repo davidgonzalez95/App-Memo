@@ -54,6 +54,11 @@ public class ExamenActivity extends Activity {
 
     LinearLayout contenido, abajo, pestanas;
     ScrollView scroll;
+    /** Ordenador: un Teil cada vez, con el texto (o la consigna y el audio) a la izquierda y las preguntas a la derecha. */
+    boolean ancha;
+    LinearLayout lectura, panelIzq;
+    ScrollView scrollIzq;
+    int visto;
     TextView tTitulo, tReloj, tPrueba;
     /** Modo prueba: tocar una palabra (o mantener pulsado y elegir una frase) para traducirla y añadirla a un mazo. */
     boolean prueba;
@@ -83,6 +88,8 @@ public class ExamenActivity extends Activity {
         ids = getIntent().getStringArrayListExtra("ids");
         if (ids == null || ids.isEmpty()) { finish(); return; }
 
+        ancha = Plataforma.ancho(this);
+        if (ancha) Plataforma.ventanaEntera(this);
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
         LinearLayout cab = UI.fila(this);
@@ -135,8 +142,16 @@ public class ExamenActivity extends Activity {
         contenido = UI.columna(this);
         contenido.setPadding(UI.dp(this, 20), UI.dp(this, 6), UI.dp(this, 20), UI.dp(this, 32));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        abajo = UI.columna(this);
+        if (ancha) {
+            contenido.setPadding(UI.dp(this, 40), UI.dp(this, 14), UI.dp(this, 40), UI.dp(this, 32));
+            scrollIzq = new ScrollView(this);
+            lectura = UI.columna(this);
+            lectura.setPadding(UI.dp(this, 40), UI.dp(this, 14), UI.dp(this, 40), UI.dp(this, 32));
+            scrollIzq.addView(lectura);
+            panelIzq = Plataforma.paneles(this, scrollIzq, scroll, 1f, 1f);
+            raiz.addView(panelIzq, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        } else raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        abajo = Plataforma.tope(this, 560);
         abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
         raiz.addView(UI.linea(this));
         raiz.addView(abajo);
@@ -183,6 +198,8 @@ public class ExamenActivity extends Activity {
         turno++;
         entregado = false;
         guardado = false;
+        visto = 0;
+        if (ancha) scrollIzq.setVisibility(View.VISIBLE);
         tPrueba.setVisibility(View.VISIBLE);
         oidas.clear();
         hablantes.clear();
@@ -237,6 +254,7 @@ public class ExamenActivity extends Activity {
     // ------------------------------------------------------------------ pantalla
 
     void pinta() {
+        if (ancha) { pintaAncho(); return; }
         contenido.removeAllViews();
         secciones.clear();
         int n = 1;
@@ -273,6 +291,74 @@ public class ExamenActivity extends Activity {
         pintaAbajo();
     }
 
+    /** El Teil elegido en dos paneles. */
+    void pintaAncho() {
+        contenido.removeAllViews();
+        lectura.removeAllViews();
+        secciones.clear();
+        int n = 1;
+        for (int i = 0; i < visto; i++) n += m.teile.get(i).items.size();
+        final int ti = visto;
+        Examen.Teil t = m.teile.get(ti);
+        TextView h = UI.negrita(this, t.titulo + (t.items.isEmpty() ? "" : "  ·  Aufgaben " + n + "–" + (n + t.items.size() - 1)), 20, UI.TINTA);
+        lectura.addView(h);
+        UI.margen(h, this, 0, 12, 0, 6);
+        if (entregado && !t.items.isEmpty()) {
+            int a = 0;
+            for (int k = 0; k < t.items.size(); k++) if (bien(ti, k)) a++;
+            TextView r = UI.texto(this, a + " de " + t.items.size() + " correctas", 14, a * 10 >= t.items.size() * 6 ? UI.VERDE : UI.ROJO);
+            lectura.addView(r);
+            UI.margen(r, this, 0, 0, 0, 6);
+        }
+        lectura.addView(traducible(UI.texto(this, t.consigna, 15.5f, UI.GRIS)));
+        if (t.audio != null) lectura.addView(botonAudio(t.audio));
+        if (t.bilder != null) lectura.addView(rejilla(t.bilder));
+        if (t.texto != null) { View c = caja(t.texto); lectura.addView(c); UI.margen(c, this, 0, 14, 0, 0); c.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT; }
+        if (t.escribir != null && t.escribir.puntos != null) lectura.addView(puntos(t.escribir));
+        if (t.beispiel != null) lectura.addView(beispiel(t));
+        if (entregado && hayAudio()) {
+            TextView tr = UI.titulo(this, "Transcripción");
+            lectura.addView(tr);
+            UI.margen(tr, this, 0, 30, 0, 8);
+            lectura.addView(caja(transcripcion()));
+        }
+        // Sin texto que leer, las preguntas mandan: el panel izquierdo se estrecha y ellas van en columnas.
+        boolean leer = t.texto != null || t.bilder != null || t.escribir != null;
+        ((LinearLayout.LayoutParams) scrollIzq.getLayoutParams()).weight = leer ? 1f : 0.5f;
+        scrollIzq.requestLayout();
+        LinearLayout qs = leer ? UI.columna(this) : Plataforma.seguido(this, 340);
+        contenido.addView(qs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        for (int k = 0; k < t.items.size(); k++) {
+            LinearLayout una = UI.columna(this);
+            pintaItem(una, t, ti, k, n++);
+            qs.addView(una, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        if (t.escribir != null) pintaEscribir(contenido, t, ti);
+        if (visto + 1 < m.teile.size()) {
+            TextView s = UI.boton(this, "Seguir con " + m.teile.get(visto + 1).titulo, false);
+            s.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { veTeil(ti + 1); } });
+            contenido.addView(s);
+            UI.margen(s, this, 0, 28, 0, 0);
+        }
+        pintaPestanas();
+        pintaAbajo();
+    }
+
+    void veTeil(int k) {
+        visto = k;
+        pinta();
+        scroll.scrollTo(0, 0);
+        scrollIzq.scrollTo(0, 0);
+    }
+
+    View puntos(Examen.Escribir w) {
+        StringBuilder sb = new StringBuilder();
+        for (String s : w.puntos) { if (sb.length() > 0) sb.append('\n'); sb.append("•  ").append(s); }
+        View c = caja(sb.toString());
+        UI.margen(c, this, 0, 12, 0, 0);
+        return c;
+    }
+
     void pintaPestanas() {
         pestanas.removeAllViews();
         for (int i = 0; i < m.teile.size(); i++) {
@@ -281,7 +367,12 @@ public class ExamenActivity extends Activity {
             c.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 16, this));
             c.setPadding(UI.dp(this, 12), UI.dp(this, 6), UI.dp(this, 12), UI.dp(this, 6));
             UI.pulsable(c);
+            if (ancha && i == visto) {
+                c.setBackground(UI.borde(UI.VERDE_SUAVE, UI.VERDE, 16, this));
+                c.setTextColor(UI.VERDE);
+            }
             c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (ancha) { veTeil(k); return; }
                 if (k < secciones.size()) scroll.smoothScrollTo(0, secciones.get(k).getTop());
             } });
             pestanas.addView(c);
@@ -512,13 +603,7 @@ public class ExamenActivity extends Activity {
 
     void pintaEscribir(LinearLayout sec, Examen.Teil t, final int ti) {
         final Examen.Escribir w = t.escribir;
-        if (w.puntos != null) {
-            StringBuilder sb = new StringBuilder();
-            for (String s : w.puntos) { if (sb.length() > 0) sb.append('\n'); sb.append("•  ").append(s); }
-            View c = caja(sb.toString());
-            sec.addView(c);
-            UI.margen(c, this, 0, 12, 0, 0);
-        }
+        if (w.puntos != null && !ancha) sec.addView(puntos(w));
         if (w.min > 0) {
             TextView pal = UI.texto(this, "Schreiben Sie " + w.min + "–" + w.max + " Wörter.", 13.5f, UI.GRIS);
             sec.addView(pal);
@@ -530,7 +615,7 @@ public class ExamenActivity extends Activity {
         e.setHintTextColor(UI.GRIS);
         e.setHint("Escribe aquí…");
         e.setGravity(Gravity.TOP | Gravity.START);
-        e.setMinLines(w.max > 0 && w.max <= 40 ? 5 : 9);
+        e.setMinLines(w.max > 0 && w.max <= 40 ? (ancha ? 9 : 5) : ancha ? 16 : 9);
         e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         e.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
         e.setPadding(UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12));
@@ -868,6 +953,7 @@ public class ExamenActivity extends Activity {
         tPrueba.setVisibility(View.GONE);
         tReloj.setText("");
         pestanas.removeAllViews();
+        if (ancha) scrollIzq.setVisibility(View.GONE);
         contenido.removeAllViews();
         abajo.removeAllViews();
         TextView t = UI.negrita(this, "Resultado", 22, UI.TINTA);
@@ -1044,9 +1130,9 @@ public class ExamenActivity extends Activity {
     // ------------------------------------------------------------------ ayudas
 
     void pintaSinSaltar() {
-        final int y = scroll.getScrollY();
+        final int y = scroll.getScrollY(), yi = ancha ? scrollIzq.getScrollY() : 0;
         pinta();
-        scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); } });
+        scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); if (ancha) scrollIzq.scrollTo(0, yi); } });
     }
 
     View caja(String texto) {

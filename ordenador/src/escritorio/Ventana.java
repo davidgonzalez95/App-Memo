@@ -9,8 +9,11 @@ public final class Ventana extends JComponent {
     public static int anchoHoja() { return Math.min(Math.round(HOJA * METRICAS.density), METRICAS.widthPixels); }
     static Activity arriba() { return pila.isEmpty() ? null : pila.get(pila.size() - 1); } public static Activity actual() { return arriba(); }
     public static void repinta() { if (V != null) V.repaint(); }
-    static void mide(int w, int h, float s) { W = Math.max(1, w); H = Math.max(1, h); escala = s; METRICAS.density = METRICAS.scaledDensity = s; int lado = W >= (COLUMNA * .8f + LATERAL) * s ? Math.round(LATERAL * s) : 0; METRICAS.widthPixels = Math.min(W - lado, Math.round(COLUMNA * s)); METRICAS.heightPixels = H; }
+    static void mide(int w, int h, float s) { W = Math.max(1, w); H = Math.max(1, h); escala = s; METRICAS.density = METRICAS.scaledDensity = s; int lado = W >= (COLUMNA * .8f + LATERAL) * s ? Math.round(LATERAL * s) : 0; METRICAS.widthPixels = W - lado; METRICAS.heightPixels = H; }
     public static final int LATERAL = 196;
+    public static int ancho() { return W; }
+    /** Lo que queda para la pantalla, quitando la barra lateral. */
+    public static int anchoUtil() { return METRICAS.widthPixels; }
     /** Ancho de la barra lateral ahora mismo (0 si la ventana es estrecha y las pestañas van abajo). */
     public static int lateral() { return W >= (COLUMNA * .8f + LATERAL) * escala ? Math.round(LATERAL * escala) : 0; }
     // --- pantallas
@@ -113,7 +116,7 @@ public final class Ventana extends JComponent {
         SwingUtilities.invokeLater(() -> {
             V = new Ventana(); marco = new JFrame("Memo"); try { List<Image> ic = new ArrayList<>(); for (int n : new int[]{16, 32, 48, 256}) ic.add(javax.imageio.ImageIO.read(Ventana.class.getResource("/icono/" + n + ".png"))); marco.setIconImages(ic); } catch (Exception e) { android.util.Log.e("Memo", "icono", e); }
             marco.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); marco.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { cierra(); } @Override public void windowActivated(WindowEvent e) { if (arriba() != null) Teclado.despierta(arriba()); } }); marco.setContentPane(V); marco.getContentPane().setBackground(new Color(0x2F5EA8)); marco.setMinimumSize(new Dimension(420, 560));
-            Preferencias p = Preferencias.de("ventana"); Rectangle s = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds(); int w = Math.min(p.getInt("w", 1060), s.width), h = Math.min(p.getInt("h", 820), s.height); marco.setSize(w, h); Rectangle r = new Rectangle(p.getInt("x", -99999), p.getInt("y", 0), w, h); boolean cabe = false; for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) { Rectangle q = d.getDefaultConfiguration().getBounds().intersection(r); cabe |= q.width > 200 && q.height > 200; } if (cabe) marco.setLocation(r.x, r.y); else marco.setLocation(s.x + (s.width - w) / 2, s.y + (s.height - h) / 2);
+            Preferencias p = Preferencias.de("ventana"); Rectangle s = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds(); int w = Math.min(p.getInt("w", Math.max(1060, Math.min(1500, s.width * 9 / 10))), s.width), h = Math.min(p.getInt("h", Math.max(820, Math.min(960, s.height * 9 / 10))), s.height); marco.setSize(w, h); Rectangle r = new Rectangle(p.getInt("x", -99999), p.getInt("y", 0), w, h); boolean cabe = false; for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) { Rectangle q = d.getDefaultConfiguration().getBounds().intersection(r); cabe |= q.width > 200 && q.height > 200; } if (cabe) marco.setLocation(r.x, r.y); else marco.setLocation(s.x + (s.width - w) / 2, s.y + (s.height - h) / 2);
             if (p.getBoolean("max", false)) marco.setExtendedState(Frame.MAXIMIZED_BOTH); marco.setVisible(true); double e = marco.getGraphicsConfiguration().getDefaultTransform().getScaleX(); mide((int) Math.ceil(V.getWidth() * e), (int) Math.ceil(V.getHeight() * e), (float) e); recuerda();
             Intent i = new Intent(null, com.memo.tarjetas.MainActivity.class); lanza(i, null, 0); if (ar.length > 0 && new File(ar[0]).isFile()) Teclado.archivo(arriba(), Uri.fromFile(new File(ar[0]).getAbsoluteFile())); V.requestFocusInWindow();
         });

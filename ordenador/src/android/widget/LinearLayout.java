@@ -6,6 +6,7 @@ public class LinearLayout extends ViewGroup {
     public static class LayoutParams extends ViewGroup.MarginLayoutParams { public float weight; public int gravity = -1; public LayoutParams(int w, int h) { super(w, h); } public LayoutParams(int w, int h, float p) { super(w, h); weight = p; } }
     public LinearLayout(Context c) { super(c); } public void setOrientation(int o) { or = o; requestLayout(); } public int getOrientation() { return or; }
     public void setGravity(int g) { if ((g & 7) == 0) g |= 3; if ((g & 112) == 0) g |= 48; gr = g; requestLayout(); }
+    public int getGravedad() { return gr; }
     @Override protected ViewGroup.LayoutParams defecto() { return or == VERTICAL ? new LayoutParams(-1, -2) : new LayoutParams(-2, -2); }
     @Override protected ViewGroup.LayoutParams adapta(ViewGroup.LayoutParams p) { if (p instanceof LayoutParams) return p; LayoutParams n = new LayoutParams(p.width, p.height); margenes(p, n); return n; }
     static LayoutParams lp(View v) { return (LayoutParams) v.getLayoutParams(); }

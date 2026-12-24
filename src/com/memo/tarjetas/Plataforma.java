@@ -1,6 +1,10 @@
 package com.memo.tarjetas;
 
 import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 /** Lo que cambia entre el móvil y el ordenador. Esta es la versión del móvil; la del ordenador está en ordenador/src/. */
 final class Plataforma {
@@ -14,6 +18,19 @@ final class Plataforma {
 
     /** Ancho de una hoja: en el móvil, el de la pantalla. */
     static int anchoHoja(Activity a) { return a.getResources().getDisplayMetrics().widthPixels; }
+
+    /** Lo de repartir la pantalla en columnas o en paneles es solo del ordenador: aquí todo va en una columna. */
+    static boolean ancho(Context c) { return false; }
+    static int anchoVentana(Activity a) { return a.getResources().getDisplayMetrics().widthPixels; }
+    static int xFlotante(Activity a, View ancla, int ancho) { return (anchoVentana(a) - ancho) / 2; }
+    static LinearLayout cabecera(Context c) { return UI.columna(c); }
+    static LinearLayout muro(Context c, int min, int max) { return UI.columna(c); }
+    static LinearLayout rejilla(Context c, int min) { return UI.columna(c); }
+    static LinearLayout seguido(Context c, int min) { return UI.columna(c); }
+    static LinearLayout tope(Context c, int dp) { return UI.columna(c); }
+    static LinearLayout derecha(LinearLayout c, int desde) { return c; }
+    static LinearLayout paneles(Context c, View izq, View der, float pesoIzq, float pesoDer) { return null; }
+    static FrameLayout foto(Context c) { return null; }
 
     private static int abiertas = -1;
     /** Pantallas de estudio o de examen que siguen vivas aunque Memo no esté delante: no se les cambia la colección por debajo. */

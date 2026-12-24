@@ -309,7 +309,7 @@ public class Temario {
         tv.setLineSpacing(UI.dp(a, 2), 1.05f);
         tv.setPadding(UI.dp(a, 12), UI.dp(a, 10), UI.dp(a, 12), UI.dp(a, 10));
         // Ancho libre: la pantalla menos los márgenes de la hoja o de la tarjeta, la raya y el relleno.
-        float libre = a.getResources().getDisplayMetrics().widthPixels - UI.dp(a, 48 + 3 + 24);
+        float libre = Plataforma.anchoHoja(a) - UI.dp(a, 48 + 3 + 24);
         android.graphics.Paint pt = new android.graphics.Paint(tv.getPaint());
         float ancho = 0;
         for (String l : x.split("\n")) ancho = Math.max(ancho, pt.measureText(l));
