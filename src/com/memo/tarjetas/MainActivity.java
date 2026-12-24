@@ -268,7 +268,15 @@ public class MainActivity extends Activity {
         col.cuenta();
         pinta();
         if (!enEntrada) Imagenes.fondo(this);
+        sincro.vuelve();
     }
+
+    @Override protected void onPause() {
+        super.onPause();
+        sincro.sale();
+    }
+
+    final SincroPantalla sincro = new SincroPantalla(this);   // sincronizar con el otro aparato
 
     @Override public void onBackPressed() {
         if (pantalla == AJUSTES && ajSec >= 0) { ajSec = -1; pinta(); return; }
@@ -414,6 +422,25 @@ public class MainActivity extends Activity {
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } });
             navegacion.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 46)));
         }
+        if (!Sincro.enlazado(this)) return;
+        navegacion.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
+        LinearLayout b = UI.fila(this);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageView ic = new android.widget.ImageView(this);
+        ic.setImageResource(getResources().getIdentifier("sincroniza", "drawable", getPackageName()));
+        ic.setColorFilter(UI.GRIS);
+        LinearLayout.LayoutParams li = new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22));
+        li.leftMargin = UI.dp(this, 22);
+        b.addView(ic, li);
+        TextView t = UI.texto(this, "Sincronizar", 15, UI.TINTA);
+        t.setSingleLine(true);
+        b.addView(t);
+        UI.margen(t, this, 14, 0, 0, 0);
+        UI.pulsable(b);
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sincro.sincroniza(); } });
+        LinearLayout.LayoutParams lb = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 46));
+        lb.bottomMargin = UI.dp(this, 14);
+        navegacion.addView(b, lb);
     }
 
     /** Ordenador: la ventana ha cambiado de tamaño y hay que rehacer lo que depende de su ancho, sin perder el sitio. */
@@ -1592,7 +1619,7 @@ public class MainActivity extends Activity {
         UI.margen(pasos, this, 0, 22, 0, 0);
         pasos.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         String[] ps = {"En AnkiDroid: Mazos › ⋮ › Exportar colección.", "Marca \"Incluir multimedia\" y \"Compatibilidad con versiones antiguas\".", "Aquí: Importar y elige el archivo .colpkg o .apkg."};
-        if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Exportar copia de todo.", "Pasa el archivo .colpkg al ordenador (por cable, Drive o correo).", "Suéltalo encima de esta ventana, o pulsa Importar y elígelo. También valen los archivos de Anki."};
+        if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Sincronizar con el ordenador. Verás un código.", "Aquí: pulsa Traer del móvil y escribe el código. Los dos tienen que estar en la misma Wi-Fi.", "Si prefieres un archivo, suéltalo encima de esta ventana o pulsa Importar. También valen los de Anki."};
         for (int i = 0; i < ps.length; i++) {
             if (i > 0) pasos.addView(UI.linea(this));
             LinearLayout f = UI.fila(this);
@@ -1606,10 +1633,17 @@ public class MainActivity extends Activity {
             ((LinearLayout.LayoutParams) t.getLayoutParams()).width = 0;
             pasos.addView(f);
         }
-        TextView b = UI.boton(this, "Importar", true);
+        if (Plataforma.ORDENADOR) {
+            TextView m = UI.boton(this, "Traer del móvil", true);
+            m.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (Sincro.enlazado(MainActivity.this)) sincro.sincroniza(); else sincro.enlaza(); } });
+            c.addView(m);
+            UI.margen(m, this, 0, 22, 0, 0);
+            m.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        }
+        TextView b = UI.boton(this, "Importar", !Plataforma.ORDENADOR);
         b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { eligeArchivo(); } });
         c.addView(b);
-        UI.margen(b, this, 0, 22, 0, 0);
+        UI.margen(b, this, 0, Plataforma.ORDENADOR ? 8 : 22, 0, 0);
         b.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         return sv;
     }
@@ -2771,6 +2805,12 @@ public class MainActivity extends Activity {
         });
         interruptor(t, "Estadísticas avanzadas", "Hoy, retención, facilidad, horas, botones y añadidas", "statsAvanzadas", aj.si("statsAvanzadas", false));
         } else if (sec == 5) {
+        final boolean enl = Sincro.enlazado(this);
+        boton(t, Plataforma.ORDENADOR ? "Sincronizar con el móvil" : "Sincronizar con el ordenador",
+                enl ? "Enlazado con " + Sincro.enlace(this).optString("nombre") + ", " + Sincro.cuando(this)
+                    : "Tarjetas, progreso, gramática, temarios y exámenes, por la Wi-Fi de casa", new Runnable() { @Override public void run() {
+            if (Plataforma.ORDENADOR && enl) sincro.opciones(); else if (Plataforma.ORDENADOR) sincro.enlaza(); else sincro.espera();
+        } });
         boton(t, "Importar", ".apkg o .colpkg de AnkiDroid", new Runnable() { @Override public void run() { eligeArchivo(); } });
         int nh = Hoeren.cuantos(this);
         boton(t, "Audios de los Hören", nh > 0 ? nh + " audios grabados importados" : "Importa Memo-Hoeren.zip; sin él suenan con la voz del móvil", new Runnable() { @Override public void run() {
@@ -2784,7 +2824,7 @@ public class MainActivity extends Activity {
         } });
         if (!col.vacia() && !col.inglesSinOrdenar().isEmpty())
             boton(t, "Ordenar el inglés por nivel", "Un mazo English con B2, C1 y C2 dentro", new Runnable() { @Override public void run() { ofreceOrdenarIngles(); } });
-        boton(t, "Exportar copia de todo", ".colpkg con todos los mazos; se abre en AnkiDroid", new Runnable() {
+        boton(t, "Exportar copia de todo", ".colpkg con todos los mazos y todo tu progreso; se abre en AnkiDroid", new Runnable() {
             @Override public void run() {
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -2806,6 +2846,7 @@ public class MainActivity extends Activity {
             @Override public void run() {
                 Hoja.confirma(MainActivity.this, "¿Borrar la colección?", "Se borran de este móvil todas las tarjetas, el progreso y la multimedia. Tu AnkiDroid no se toca.", "Borrar todo", true, new Runnable() {
                     @Override public void run() {
+                        Sincro.olvida(MainActivity.this);
                         col.cierra();
                         Col.fichero(MainActivity.this).delete();
                         java.io.File[] fs = Col.carpetaMedia(MainActivity.this).listFiles();
@@ -2978,7 +3019,7 @@ public class MainActivity extends Activity {
     void preguntaImportar(final Uri uri) {
         if (col.vacia()) { importa(uri, true); return; }
         Hoja h = new Hoja(this, "Importar");
-        TextView t = UI.texto(this, "Ya tienes tarjetas en " + UI.APP + ". Añadir mete solo las que no tengas.", 14, UI.GRIS);
+        TextView t = UI.texto(this, "Ya tienes tarjetas en " + UI.APP + ". Añadir mete las que no tengas; si es una copia de Memo, de cada tarjeta queda el progreso más reciente.", 14, UI.GRIS);
         h.anade(t);
         UI.margen(t, this, 0, 0, 0, 6);
         h.opcion("Añadir (recomendado)", "junto a lo que ya hay, sin perder tu progreso", new Runnable() { @Override public void run() { importa(uri, false); } });

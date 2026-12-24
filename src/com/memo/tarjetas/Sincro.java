@@ -447,7 +447,7 @@ class Sincro {
                         k.di(new JSONObject().put("ok", ok));
                     } else if (op.equals("fin")) {
                         resumen = j.optString("resumen");
-                        k.di(new JSONObject().put("ok", true));
+                        try { k.di(new JSONObject().put("ok", true)); } catch (IOException e) { /* ya está todo guardado */ }
                         break;
                     } else if (op.equals("mal")) {
                         error = j.optString("que", "Se ha cancelado en el ordenador.");
@@ -704,7 +704,7 @@ class Sincro {
         }
     }
 
-    private static String repite(Canal k) throws Exception { k.di(new JSONObject().put("op", "mal").put("que", "Algo ha cambiado a la vez. Se está repitiendo.")); return null; }
+    private static String repite(Canal k) throws Exception { k.di(new JSONObject().put("op", "fin").put("resumen", "")); k.oye(); return null; }
 
     static void duplica(File de, File a) throws IOException {
         try (InputStream i = new FileInputStream(de); OutputStream o = new FileOutputStream(a)) { Importa.copia(i, o); }

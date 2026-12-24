@@ -14,4 +14,7 @@ final class Plataforma {
 
     /** Ancho de una hoja: en el móvil, el de la pantalla. */
     static int anchoHoja(Activity a) { return a.getResources().getDisplayMetrics().widthPixels; }
+
+    /** En la sincronización, el móvil espera y el ordenador lo busca. */
+    static final boolean ESPERA = true;
 }

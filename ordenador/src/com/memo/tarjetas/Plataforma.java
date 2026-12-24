@@ -15,4 +15,7 @@ final class Plataforma {
 
     /** Ancho de una hoja (diálogo). */
     static int anchoHoja(Activity a) { return escritorio.Ventana.anchoHoja(); }
+
+    /** En la sincronización, el móvil espera y el ordenador lo busca. memo.movil=true hace que este espere como si fuera el móvil (para probar con dos ventanas). */
+    static final boolean ESPERA = Boolean.getBoolean("memo.movil");
 }
