@@ -1,0 +1,18 @@
+name: Juntar lo comprobado
+on:
+  push:
+    branches: [hoeren-azure]
+    paths: ['.github/workflows/hoeren-parcial.yml']
+permissions: {contents: write, actions: read}
+jobs:
+  junta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {path: partes, merge-multiple: true, run-id: '51567389704', github-token: '${{ github.token }}'}
+      - run: |
+          mkdir -p .github/logs && cat partes/*.jsonl > .github/logs/dudosos-parcial.jsonl
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .github/logs && git commit -qm "Hören: dudosos, parcial" && git pull -q --rebase origin hoeren-azure && git push -q origin HEAD:hoeren-azure
