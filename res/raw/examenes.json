@@ -238583,11 +238583,19 @@
        ],
        [
         "F1",
-        "Ja, meinen ersten! Ich habe erst mit sechzig angefangen zu laufen, nach dem Tod meines Mannes. Ich brauchte etwas, das mir Kraft gibt."
+        "Ja, meinen ersten! Ich habe erst mit sechzig angefangen zu laufen, nach dem Tod meines Mannes. Ich brauchte etwas, das mir Kraft gibt. In den ersten Wochen bin ich nur im Dunkeln gelaufen, damit mich die Nachbarn nicht sehen. Nach fünf Minuten musste ich mich schon auf eine Bank setzen."
+       ],
+       [
+        "M1",
+        "Und zehn Jahre später dann zweiundvierzig Kilometer!"
+       ],
+       [
+        "F1",
+        "Ich war die Drittletzte. Aber im Ziel haben meine vier Enkel mit einem Plakat gestanden, da habe ich nur noch geweint."
        ],
        [
         "M2",
-        "Das ist beeindruckend. Und es zeigt: Man kann in jedem Alter anfangen. Der Körper reagiert auch mit siebzig noch auf Training."
+        "Das ist beeindruckend. Und es zeigt: Man kann in jedem Alter anfangen. Der Körper reagiert auch mit siebzig noch auf Training. Ich betreue zurzeit einen Herrn von dreiundachtzig Jahren. Im Januar konnte er nicht ohne Hilfe aus dem Sessel aufstehen, und jetzt trägt er seine Getränkekisten wieder selbst in den dritten Stock."
        ],
        [
         "M1",
@@ -238595,35 +238603,63 @@
        ],
        [
         "M2",
-        "Natürlich sollte man vorher zum Arzt gehen und sich untersuchen lassen. Und langsam anfangen. Viele machen am Anfang zu viel und verletzen sich."
+        "Natürlich sollte man vorher zum Arzt gehen und sich untersuchen lassen. Und langsam anfangen. Besonders bei Problemen mit dem Herzen oder mit den Gelenken muss man das vorher wissen. Viele machen am Anfang zu viel und verletzen sich. Vor allem Männer, die früher einmal gut im Fußball waren. Die denken dann, sie sind noch immer zwanzig."
        ],
        [
         "F1",
-        "So war es bei mir auch. Nach drei Wochen hatte ich Knieschmerzen. Dann habe ich mir eine Laufgruppe gesucht. Die Trainerin hat mir gezeigt, wie man richtig läuft."
+        "So war es bei mir auch. Nach drei Wochen hatte ich Knieschmerzen. Dann habe ich mir eine Laufgruppe gesucht. Die Trainerin hat mir gezeigt, wie man richtig läuft. Ich hatte immer viel zu große Schritte gemacht und die Schultern bis zu den Ohren gezogen. Seitdem habe ich keine Probleme mehr."
        ],
        [
         "M1",
-        "Welcher Sport ist für ältere Menschen besonders gut?"
-       ],
-       [
-        "M2",
-        "Am wichtigsten ist Krafttraining, weil man im Alter Muskeln verliert. Das schützt auch vor Stürzen. Laufen, Radfahren oder Schwimmen sind gut fürs Herz."
+        "Und wie alt sind die anderen in der Gruppe?"
        ],
        [
         "F1",
-        "Für mich ist das Wichtigste aber die Gemeinschaft. Nach dem Training trinken wir immer zusammen Kaffee."
-       ],
-       [
-        "M2",
-        "Das ist medizinisch auch wichtig. Einsamkeit ist im Alter ein großes Gesundheitsrisiko."
+        "Die Jüngste ist achtundzwanzig, der Älteste neunundsiebzig. Der erzählt unterwegs so viele Witze, dass wir manchmal vor Lachen stehen bleiben müssen."
        ],
        [
         "M1",
-        "Was sagen Sie Menschen, die keine Lust auf Sport haben?"
+        "Nicht jeder möchte ja gleich so weit laufen. Welcher Sport ist für ältere Menschen besonders gut?"
+       ],
+       [
+        "M2",
+        "Am wichtigsten ist Krafttraining, weil man im Alter Muskeln verliert. Das schützt auch vor Stürzen. Dafür braucht man kein teures Studio, man kann auch zu Hause mit zwei Wasserflaschen üben oder zehnmal vom Stuhl aufstehen, ohne die Hände zu benutzen. Laufen, Radfahren oder Schwimmen sind gut fürs Herz."
        ],
        [
         "F1",
-        "Einfach jeden Tag spazieren gehen. Das ist auch schon Sport."
+        "Für mich ist das Wichtigste aber die Gemeinschaft. Das mit den Wasserflaschen mache ich inzwischen auch, beim Fernsehen. Nach dem Training trinken wir immer zusammen Kaffee. Als ich letztes Jahr krank war, hat mir jeden Tag jemand eine Suppe gebracht. So etwas bekommt man von keiner Maschine."
+       ],
+       [
+        "M2",
+        "Das ist medizinisch auch wichtig. Einsamkeit ist im Alter ein großes Gesundheitsrisiko. Es gibt Studien, nach denen das fast so schädlich ist wie Rauchen. Deshalb frage ich meine Patienten immer auch, mit wem sie in der letzten Woche gelacht haben."
+       ],
+       [
+        "M1",
+        "Das ist eine ungewöhnliche Frage."
+       ],
+       [
+        "M2",
+        "Ja, und manche müssen sehr lange überlegen."
+       ],
+       [
+        "M1",
+        "Ich gebe zu, dass ich selbst dazugehöre. Was sagen Sie Menschen, die keine Lust auf Sport haben?"
+       ],
+       [
+        "F1",
+        "Einfach jeden Tag spazieren gehen. Das ist auch schon Sport. Nehmen Sie die Treppe, steigen Sie eine Haltestelle früher aus oder tanzen Sie in der Küche, wenn ein gutes Lied im Radio kommt."
+       ],
+       [
+        "M2",
+        "Und wenn Sie es sich zu zweit vornehmen, sagen Sie nicht so leicht ab."
+       ],
+       [
+        "M1",
+        "Dann fange ich morgen an, versprochen. Haben Sie denn noch ein sportliches Ziel, Frau Hartung?"
+       ],
+       [
+        "F1",
+        "Zu meinem achtzigsten Geburtstag möchte ich noch einmal mitmachen. Und diesmal werde ich Viertletzte!"
        ],
        [
         "M1",
@@ -238746,55 +238782,83 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! Spülmaschine ausräumen, Müll rausbringen, Zimmer aufräumen: Sollen Kinder im Haushalt mithelfen? Herr Meyer, wie ist das bei Ihnen?"
+        "Guten Abend! Spülmaschine ausräumen, Müll rausbringen, Zimmer aufräumen: Sollen Kinder im Haushalt mithelfen? In manchen Familien wird darüber jeden Tag diskutiert, in anderen redet man gar nicht darüber. Herr Meyer, wie ist das bei Ihnen?"
        ],
        [
         "M2",
-        "Ehrlich gesagt mache ich das meiste selbst. Mein Sohn ist zwölf und hat viel Schule und Training. Ich möchte nicht, dass er noch mehr Stress hat."
+        "Ehrlich gesagt mache ich das meiste selbst. Mein Sohn ist zwölf und hat viel Schule und Training. Ich möchte nicht, dass er noch mehr Stress hat. Abends sitzt er oft bis neun an seinen Büchern, und dann stehe ich eben allein in der Küche. Meine Schwester sagt, ich bin sein persönlicher Hotelchef."
        ],
        [
         "F1",
-        "Das verstehe ich, aber ich sehe das anders. Kinder, die im Haushalt helfen, werden selbstständiger. Sie lernen, dass eine Familie ein Team ist."
+        "Das verstehe ich, aber ich sehe das anders. Kinder, die im Haushalt helfen, werden selbstständiger. Sie lernen, dass eine Familie ein Team ist. Und wer mit achtzehn auszieht und noch nie eine Waschmaschine angestellt hat, der ruft dann jede Woche verzweifelt zu Hause an."
+       ],
+       [
+        "M2",
+        "Ich war genauso! Mein erstes weißes Hemd war danach rosa."
+       ],
+       [
+        "F1",
+        "Sehen Sie, und das könnten Sie Ihrem Sohn ersparen."
        ],
        [
         "M1",
-        "Ab welchem Alter kann man damit anfangen?"
+        "Man kann einem Baby ja schlecht den Staubsauger geben. Ab welchem Alter kann man damit anfangen?"
        ],
        [
         "F1",
-        "Schon mit drei Jahren können Kinder kleine Aufgaben übernehmen, zum Beispiel ihre Spielsachen wegräumen oder die Servietten auf den Tisch legen."
+        "Schon mit drei Jahren können Kinder kleine Aufgaben übernehmen, zum Beispiel ihre Spielsachen wegräumen oder die Servietten auf den Tisch legen. Kleine Kinder wollen sogar helfen, sie stehen neben einem und rufen: Ich auch! Viele Eltern sagen dann, geh lieber spielen, weil es allein schneller geht. Und zehn Jahre später wundern sie sich."
        ],
        [
         "M2",
-        "Bei uns gab es immer Streit, wenn ich etwas verlangt habe. Irgendwann habe ich aufgegeben."
+        "Bei uns gab es immer Streit, wenn ich etwas verlangt habe. Irgendwann habe ich aufgegeben. Einmal hat er für zwei Teller eine ganze Stunde gebraucht und dabei so laut gestöhnt, dass die Nachbarin gefragt hat, ob er krank ist. Da mache ich es lieber selbst, das dauert drei Minuten."
        ],
        [
         "F1",
-        "Das passiert oft. Hilfreich ist ein Plan, den man gemeinsam macht. Dann diskutiert man nicht jeden Tag neu."
+        "Das passiert oft. Hilfreich ist ein Plan, den man gemeinsam macht. Dann diskutiert man nicht jeden Tag neu. Man setzt sich am Sonntag zusammen, schreibt alles auf, was in einer Woche zu tun ist, und jeder darf sich zuerst etwas aussuchen. In einer Familie, die ich berate, kümmert sich der Zehnjährige um die Wäsche und ist richtig stolz darauf."
        ],
        [
         "M1",
-        "Und sollte man Kinder für ihre Hilfe bezahlen?"
+        "Einige Hörer haben uns erzählt, dass bei ihnen jeder Teller seinen Preis hat. Und sollte man Kinder für ihre Hilfe bezahlen?"
        ],
        [
         "F1",
-        "Für normale Aufgaben nicht. Sonst denken Kinder, sie machen etwas für die Eltern, nicht für die Familie."
-       ],
-       [
-        "M2",
-        "Mein Sohn fragt immer, was er dafür bekommt. Vielleicht sollte ich das wirklich ändern."
+        "Für normale Aufgaben nicht. Sonst denken Kinder, sie machen etwas für die Eltern, nicht für die Familie. Und irgendwann sagt das Kind dann: Heute brauche ich kein Geld, also mache ich auch nichts."
        ],
        [
         "M1",
-        "Was ist Ihr wichtigster Tipp, Frau Busch?"
+        "Und wenn es einmal etwas Größeres ist, zum Beispiel den Keller aufräumen?"
        ],
        [
         "F1",
-        "Nicht alles perfekt erwarten. Wenn das Kind den Tisch deckt, liegt die Gabel vielleicht falsch. Das ist nicht wichtig."
+        "Dann kann man danach zusammen ins Kino gehen. Das ist schöner als ein Schein auf dem Tisch."
        ],
        [
         "M2",
-        "Gut, dann probiere ich es nochmal mit einem Plan."
+        "Mein Sohn fragt immer, was er dafür bekommt. Das mit dem Kino gefällt mir gut. Vielleicht sollte ich das wirklich ändern. Letzte Woche sollte er nur eine Flasche Milch holen, und er wollte zwei Euro dafür haben."
+       ],
+       [
+        "M1",
+        "Ich glaube, Herr Meyer schreibt schon mit. Was ist Ihr wichtigster Tipp, Frau Busch?"
+       ],
+       [
+        "F1",
+        "Nicht alles perfekt erwarten. Wenn das Kind den Tisch deckt, liegt die Gabel vielleicht falsch. Das ist nicht wichtig. Und bitte nicht heimlich alles noch einmal machen, das merken Kinder sofort. Sagen Sie lieber einfach Danke, das hören sie viel zu selten."
+       ],
+       [
+        "M2",
+        "Gut, dann probiere ich es nochmal mit einem Plan. Am Sonntag gibt es Pizza, und dabei machen wir die Liste. Er bekommt den Müll und die Spülmaschine, und ich behalte die Wäsche, sonst haben wir wieder alles in Rosa."
+       ],
+       [
+        "F1",
+        "Lassen Sie ihn selbst wählen! Vielleicht möchte er ja kochen."
+       ],
+       [
+        "M2",
+        "Kochen? Er kann nur Toast mit Käse."
+       ],
+       [
+        "F1",
+        "Dann gibt es eben am Mittwoch Toast mit Käse. Das ist doch ein Anfang."
        ],
        [
         "M1",
@@ -238917,51 +238981,87 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! In großen Städten kennen viele ihre Nachbarn kaum. Herr Weber, Sie haben eine App gegründet, die das ändern soll. Wie funktioniert sie?"
+        "Guten Abend! In großen Städten kennen viele ihre Nachbarn kaum. Herr Weber, Sie haben eine App gegründet, die das ändern soll. Man wohnt zehn Jahre Tür an Tür und weiß nicht einmal, wie der andere heißt. Wie funktioniert sie?"
        ],
        [
         "M2",
-        "Ganz einfach: Man kann dort Hilfe anbieten oder suchen, zum Beispiel beim Einkaufen, beim Tragen von Möbeln oder beim Blumengießen im Urlaub. Alles nur in der eigenen Straße oder im Viertel."
-       ],
-       [
-        "F1",
-        "Ich benutze diese App seit einem Jahr. Meine Enkelin hat sie mir auf dem Handy installiert. Seitdem bringt mir ein junger Mann aus dem Nachbarhaus jeden Samstag die Einkäufe."
+        "Ganz einfach: Man kann dort Hilfe anbieten oder suchen, zum Beispiel beim Einkaufen, beim Tragen von Möbeln oder beim Blumengießen im Urlaub. Alles nur in der eigenen Straße oder im Viertel. Auf die Idee bin ich gekommen, als ich nach einer Operation mit zwei Krücken in meiner Wohnung saß. In dem Haus lebten zweiundfünfzig Leute, und ich wusste nicht, bei wem ich klingeln könnte."
        ],
        [
         "M1",
-        "Frau Sommer, bezahlen Sie ihn dafür?"
-       ],
-       [
-        "F1",
-        "Nein, das möchte er nicht. Aber ich backe ihm immer einen Kuchen. Und manchmal helfe ich seiner Tochter bei den Hausaufgaben. Ich war früher Lehrerin."
+        "Und wie viele machen heute mit?"
        ],
        [
         "M2",
-        "Genau das ist die Idee. Jeder kann etwas geben."
+        "In unserer Stadt sind es inzwischen elftausend."
+       ],
+       [
+        "F1",
+        "Ich benutze diese App seit einem Jahr. Meine Enkelin hat sie mir auf dem Handy installiert. Zuerst wollte ich das nicht, ich habe gesagt: Wer hilft denn einer fremden alten Frau? Seitdem bringt mir ein junger Mann aus dem Nachbarhaus jeden Samstag die Einkäufe. Er heißt Bilal und weiß inzwischen sogar, welche Birnen ich mag und welche nicht."
        ],
        [
         "M1",
-        "Gibt es auch Probleme, zum Beispiel mit der Sicherheit?"
-       ],
-       [
-        "M2",
-        "Wir prüfen, ob die Nutzer wirklich in der angegebenen Straße wohnen. Trotzdem sollte man vorsichtig sein und am Anfang nicht gleich jedem seinen Schlüssel geben."
+        "Vier Stockwerke mit schweren Taschen, das ist ja richtige Arbeit. Frau Sommer, bezahlen Sie ihn dafür?"
        ],
        [
         "F1",
-        "Ich habe den jungen Mann erst einige Male getroffen, bevor ich ihm vertraut habe."
+        "Nein, das möchte er nicht. Aber ich backe ihm immer einen Kuchen. Und manchmal helfe ich seiner Tochter bei den Hausaufgaben. Ich war früher Lehrerin. Am liebsten mag sie Diktate, das können Sie sich gar nicht vorstellen. Und an meinem Geburtstag standen die drei plötzlich mit einem Blumenstrauß vor der Tür. Meine eigene Familie wohnt ja fast zweihundert Kilometer weit weg."
+       ],
+       [
+        "M2",
+        "Genau das ist die Idee. Jeder kann etwas geben. Der eine kann eine Lampe anschließen, der andere kann gut zuhören. Eine Frau bei uns im Viertel bietet sogar an, für andere schwierige Telefongespräche zu führen, zum Beispiel mit dem Finanzamt. Die ist immer ausgebucht!"
        ],
        [
         "M1",
-        "Und was ist mit älteren Menschen ohne Smartphone?"
+        "Man lässt ja nicht jeden gern in seine Wohnung. Gibt es auch Probleme, zum Beispiel mit der Sicherheit?"
        ],
        [
         "M2",
-        "Das ist ein wichtiger Punkt. Wir arbeiten deshalb mit Seniorenzentren zusammen, wo man Hilfe auch telefonisch suchen kann."
+        "Wir prüfen, ob die Nutzer wirklich in der angegebenen Straße wohnen. Trotzdem sollte man vorsichtig sein und am Anfang nicht gleich jedem seinen Schlüssel geben. Nach jeder Hilfe kann man außerdem eine kleine Bewertung schreiben. Bis jetzt mussten wir nur vier Personen wieder ausschließen, weil sie etwas verkaufen wollten."
        ],
        [
         "F1",
-        "Das finde ich sehr gut. Viele meiner Freundinnen haben kein Handy."
+        "Ich habe den jungen Mann erst einige Male getroffen, bevor ich ihm vertraut habe. Wir haben uns zuerst unten vor dem Haus unterhalten, dann in dem Café an der Ecke. Meine Tochter wollte auch unbedingt seinen Ausweis sehen, das war mir sehr peinlich."
+       ],
+       [
+        "M1",
+        "Und wie hat er reagiert?"
+       ],
+       [
+        "F1",
+        "Er hat gelacht und gesagt, seine Mutter hätte es genauso gemacht."
+       ],
+       [
+        "M1",
+        "Wir sprechen hier die ganze Zeit von einer App. Und was ist mit älteren Menschen ohne Smartphone?"
+       ],
+       [
+        "M2",
+        "Das ist ein wichtiger Punkt. Wir arbeiten deshalb mit Seniorenzentren zusammen, wo man Hilfe auch telefonisch suchen kann. Dort sitzt jemand am Telefon, schreibt den Wunsch auf und stellt ihn für die Leute ins Netz. Und an zwanzig Stellen haben wir ganz altmodische Tafeln aufgehängt, mit Zetteln zum Abreißen."
+       ],
+       [
+        "F1",
+        "Das finde ich sehr gut. Viele meiner Freundinnen haben kein Handy. Meine Freundin Hilde hat dort angerufen, weil ihre Uhr stehen geblieben war. Jetzt kommt jede Woche ein Student zum Kartenspielen, und die Uhr steht immer noch!"
+       ],
+       [
+        "M2",
+        "Solche Geschichten sind für mich der schönste Lohn."
+       ],
+       [
+        "M1",
+        "Und was planen Sie als Nächstes, Herr Weber?"
+       ],
+       [
+        "M2",
+        "Im Juni machen wir ein großes Fest, bei dem jede Straße einen langen Tisch aufstellt."
+       ],
+       [
+        "F1",
+        "Da bringe ich natürlich Kuchen mit."
+       ],
+       [
+        "M2",
+        "Davon war ich eigentlich schon ausgegangen!"
        ],
        [
         "M1",
@@ -239084,15 +239184,23 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! In Deutschland fehlen Zehntausende Pflegekräfte. Frau Koch, Sie arbeiten seit zehn Jahren in der Altenpflege. Warum haben Sie diesen Beruf gewählt?"
+        "Guten Abend! In Deutschland fehlen Zehntausende Pflegekräfte. Frau Koch, Sie arbeiten seit zehn Jahren in der Altenpflege. Und in zwanzig Jahren wird es noch viel mehr ältere Menschen geben als heute. Warum haben Sie diesen Beruf gewählt?"
        ],
        [
         "F1",
-        "Ich habe als Schülerin ein Praktikum im Altenheim gemacht und gemerkt, wie dankbar die Menschen sind. Das hat mich nicht mehr losgelassen."
+        "Ich habe als Schülerin ein Praktikum im Altenheim gemacht und gemerkt, wie dankbar die Menschen sind. Das hat mich nicht mehr losgelassen. Eigentlich wollte ich Friseurin werden. Aber dann hat mir an meinem letzten Tag eine Bewohnerin ihre selbst gestrickten Handschuhe geschenkt, und die habe ich heute noch."
+       ],
+       [
+        "M1",
+        "Und haben Sie es jemals bereut?"
+       ],
+       [
+        "F1",
+        "An manchen Tagen, wenn ich nachts um drei nicht mehr weiß, wo ich zuerst hinlaufen soll. Aber am nächsten Morgen ist das wieder vergessen."
        ],
        [
         "M2",
-        "Das hören wir oft. Die Arbeit mit Menschen ist sehr erfüllend. Das Problem sind die Bedingungen."
+        "Das hören wir oft. Die Arbeit mit Menschen ist sehr erfüllend. Das Problem sind die Bedingungen. Ich habe selbst sechzehn Jahre am Bett gearbeitet, bevor ich die Leitung übernommen habe, und ich vermisse diese Gespräche oft."
        ],
        [
         "M1",
@@ -239100,23 +239208,23 @@
        ],
        [
         "M2",
-        "Zu wenig Personal, zu viel Bürokratie. Meine Mitarbeiter verbringen fast ein Drittel ihrer Zeit mit Dokumentation statt mit den Bewohnern."
+        "Zu wenig Personal, zu viel Bürokratie. Meine Mitarbeiter verbringen fast ein Drittel ihrer Zeit mit Dokumentation statt mit den Bewohnern. Jede Tablette, jedes Glas Wasser und jeder neue Verband muss aufgeschrieben werden, manches sogar zweimal, auf Papier und im Computer. Ich verstehe, dass man kontrollieren muss, aber so geht es nicht weiter."
        ],
        [
         "F1",
-        "Das frustriert mich am meisten. Ich hätte gern mehr Zeit, einfach mal mit jemandem zu sprechen."
+        "Das frustriert mich am meisten. Ich hätte gern mehr Zeit, einfach mal mit jemandem zu sprechen. Frau Lindner auf meiner Station war früher Tänzerin und hat in der ganzen Welt gearbeitet. Sie fängt eine Geschichte an, und mitten im Satz klingelt es irgendwo, und ich muss weiter."
        ],
        [
         "M1",
-        "Und das Gehalt?"
+        "Darüber wird ja seit Jahren diskutiert. Und das Gehalt?"
        ],
        [
         "F1",
-        "Es ist besser geworden in den letzten Jahren. Aber für die Verantwortung und die Schichtarbeit ist es immer noch zu wenig."
+        "Es ist besser geworden in den letzten Jahren. Meine erste Abrechnung habe ich noch aufgehoben, die war wirklich traurig. Aber für die Verantwortung und die Schichtarbeit ist es immer noch zu wenig. Meine Schwester arbeitet in einer Bank und hat jedes Wochenende frei. An Weihnachten sitzt sie zu Hause, und ich stehe seit sechs Uhr auf der Station."
        ],
        [
         "M2",
-        "Wir versuchen, flexible Arbeitszeiten anzubieten, besonders für Eltern. Das hilft, Personal zu halten."
+        "Wir versuchen, flexible Arbeitszeiten anzubieten, besonders für Eltern. Das hilft, Personal zu halten. Eine Mutter kann bei uns zum Beispiel erst um halb neun anfangen, wenn die Kinder in der Schule sind. Das macht den Plan sehr kompliziert, ich sitze jeden Monat zwei Tage daran. Aber seitdem hat kaum noch jemand gekündigt."
        ],
        [
         "M1",
@@ -239124,19 +239232,47 @@
        ],
        [
         "M2",
-        "Ja, bei uns arbeiten Kolleginnen aus den Philippinen und aus Brasilien. Sie sind sehr gut ausgebildet. Das Schwierigste ist für sie am Anfang die Sprache."
+        "Ja, bei uns arbeiten Kolleginnen aus den Philippinen und aus Brasilien. Sie sind sehr gut ausgebildet. Das Schwierigste ist für sie am Anfang die Sprache. Im Unterricht lernen sie schönes Hochdeutsch, und dann kommen sie zu uns, und die Bewohner reden Dialekt, manche auch ohne Zähne!"
        ],
        [
         "F1",
-        "Wir helfen ihnen dabei. Ich bin Patin für eine Kollegin aus Manila. Wir sind inzwischen richtig gute Freundinnen."
+        "Ich komme von hier und verstehe Herrn Gruber manchmal selbst nicht."
+       ],
+       [
+        "M2",
+        "Wir haben jetzt eine Lehrerin, die zweimal pro Woche ins Haus kommt."
+       ],
+       [
+        "F1",
+        "Wir helfen ihnen dabei. Ich bin Patin für eine Kollegin aus Manila. Am Anfang schreiben wir ihnen die wichtigsten Wörter auf kleine Karten. Wir sind inzwischen richtig gute Freundinnen. Letzten Sommer durfte ich mit ihr nach Hause fliegen und ihre ganze Familie kennenlernen, das waren über sechzig Leute!"
        ],
        [
         "M1",
-        "Würden Sie den Beruf jungen Leuten empfehlen?"
+        "Dann haben Sie sicher auch ein paar Wörter gelernt."
        ],
        [
         "F1",
-        "Ja, auf jeden Fall. Man bekommt so viel zurück."
+        "Danke, Guten Appetit und Ich bin satt. Das Letzte war das wichtigste."
+       ],
+       [
+        "M1",
+        "Wir haben heute auch viele kritische Sätze gehört. Würden Sie den Beruf jungen Leuten empfehlen?"
+       ],
+       [
+        "F1",
+        "Ja, auf jeden Fall. Man bekommt so viel zurück. Machen Sie zuerst ein Praktikum, zwei Wochen genügen schon, dann wissen Sie es."
+       ],
+       [
+        "M2",
+        "Und kommen Sie gern zu uns, die Tür steht offen. Bei uns gibt es auch einen Hund, der jeden Morgen von Zimmer zu Zimmer geht."
+       ],
+       [
+        "F1",
+        "Er ist eigentlich unser bester Mitarbeiter."
+       ],
+       [
+        "M2",
+        "Und der einzige, der nichts aufschreiben muss!"
        ],
        [
         "M1",
@@ -239259,51 +239395,83 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! Jedes Jahr landen in Deutschland Millionen Tonnen Lebensmittel im Müll. Frau Wolf, Sie engagieren sich gegen diese Verschwendung. Was machen Sie?"
+        "Guten Abend! Jedes Jahr landen in Deutschland Millionen Tonnen Lebensmittel im Müll. Frau Wolf, Sie engagieren sich gegen diese Verschwendung. Wenn man die Lastwagen dafür hintereinander stellt, reicht die Schlange einmal um die halbe Welt. Was machen Sie?"
        ],
        [
         "F1",
-        "Ich hole mehrmals pro Woche Lebensmittel bei Bäckereien und Supermärkten ab, die sie nicht mehr verkaufen können. Die verteile ich dann an Freunde, Nachbarn oder in einem offenen Kühlschrank im Viertel."
-       ],
-       [
-        "M2",
-        "In unserem Supermarkt arbeiten wir mit solchen Gruppen zusammen. Brot vom Vortag, Obst mit kleinen Flecken, Joghurt kurz vor dem Mindesthaltbarkeitsdatum: Das wäre früher alles weggeworfen worden."
+        "Ich hole mehrmals pro Woche Lebensmittel bei Bäckereien und Supermärkten ab, die sie nicht mehr verkaufen können. Die verteile ich dann an Freunde, Nachbarn oder in einem offenen Kühlschrank im Viertel. Angefangen habe ich als Studentin, weil ich kein Geld hatte. Heute verdiene ich gut und mache es trotzdem weiter. Gestern waren es vierzig Brötchen und sechs Kilo Bananen."
        ],
        [
         "M1",
-        "Herr Berger, warum werfen Supermärkte überhaupt so viel weg?"
-       ],
-       [
-        "M2",
-        "Die Kunden erwarten volle Regale bis zum Abend und perfekte Ware. Eine krumme Gurke kauft fast niemand."
+        "Sechs Kilo? Was macht man denn damit?"
        ],
        [
         "F1",
-        "Daran müssen wir als Kunden etwas ändern. Ich kaufe extra das Obst, das nicht so schön aussieht."
+        "Bananenkuchen! Das ganze Haus hat danach gerochen, und die Nachbarn haben freiwillig geklingelt."
+       ],
+       [
+        "M2",
+        "In unserem Supermarkt arbeiten wir mit solchen Gruppen zusammen. Brot vom Vortag, Obst mit kleinen Flecken, Joghurt kurz vor dem Mindesthaltbarkeitsdatum: Das wäre früher alles weggeworfen worden. Am Anfang waren wir ein bisschen skeptisch, ob das zuverlässig klappt. Aber die Leute stehen jeden Abend pünktlich um acht an der Tür, manchmal pünktlicher als meine eigenen Mitarbeiter."
        ],
        [
         "M1",
-        "Sind die geretteten Lebensmittel denn noch gut?"
-       ],
-       [
-        "F1",
-        "Fast immer. Das Mindesthaltbarkeitsdatum heißt nicht, dass etwas danach schlecht ist. Man sollte einfach riechen und probieren."
+        "Man könnte ja auch einfach weniger bestellen. Herr Berger, warum werfen Supermärkte überhaupt so viel weg?"
        ],
        [
         "M2",
-        "Bei Fleisch und Fisch sind wir aber vorsichtig. Die geben wir aus Sicherheitsgründen nicht weiter."
+        "Die Kunden erwarten volle Regale bis zum Abend und perfekte Ware. Eine krumme Gurke kauft fast niemand. Wenn um halb acht nur noch zwei Sorten Brot da sind, beschweren sich die Leute bei mir. Und bei Äpfeln wird jeder einzelne umgedreht. Ich habe einmal vierzehn Minuten lang einen Herrn beobachtet, der drei Tomaten ausgesucht hat."
+       ],
+       [
+        "F1",
+        "Daran müssen wir als Kunden etwas ändern. Ich kaufe extra das Obst, das nicht so schön aussieht. Meine Karotten haben manchmal zwei Beine oder eine Nase. Meine Kinder geben ihnen Namen, bevor sie in die Suppe kommen."
+       ],
+       [
+        "M2",
+        "Von solchen Kundinnen wünsche ich mir mehr! Wir verkaufen diese Ware jetzt auch in einer Kiste für drei Euro."
        ],
        [
         "M1",
-        "Was kann jeder Einzelne tun?"
-       ],
-       [
-        "M2",
-        "Mit einer Einkaufsliste einkaufen und nicht hungrig in den Supermarkt gehen."
+        "Einige unserer Hörer haben da sicher Bedenken. Sind die geretteten Lebensmittel denn noch gut?"
        ],
        [
         "F1",
-        "Und Reste kreativ verwenden. Aus altem Brot kann man wunderbare Gerichte machen."
+        "Fast immer. Das Mindesthaltbarkeitsdatum heißt nicht, dass etwas danach schlecht ist. Vor zwei Wochen habe ich Quark gegessen, der war neun Tage darüber, und ich sitze heute gesund hier. Man sollte einfach riechen und probieren."
+       ],
+       [
+        "M2",
+        "Bei Fleisch und Fisch sind wir aber vorsichtig. Die geben wir aus Sicherheitsgründen nicht weiter. Wenn da einmal etwas passiert, bin ich dafür verantwortlich. Auch Eier kontrollieren wir sehr genau. Alles, was nicht mehr geht, holt ein Unternehmen ab und macht daraus Strom."
+       ],
+       [
+        "M1",
+        "Nicht jeder kann abends mit dem Fahrrad zu den Bäckereien fahren. Was kann jeder Einzelne tun?"
+       ],
+       [
+        "M2",
+        "Mit einer Einkaufsliste einkaufen und nicht hungrig in den Supermarkt gehen. Mir ist das selbst einmal passiert, in meinem eigenen Geschäft! Nach einem langen Tag ohne Mittagspause bin ich mit drei Pizzen und zwei Torten nach Hause gekommen. Ich lebe allein."
+       ],
+       [
+        "F1",
+        "Und Reste kreativ verwenden. Aus altem Brot kann man wunderbare Gerichte machen. Ich mache Knödel daraus oder röste es mit Knoblauch in der Pfanne. Und einmal in der Woche gibt es bei uns Überraschungssuppe, da kommt alles hinein, was noch da ist."
+       ],
+       [
+        "M1",
+        "Und schmeckt die Überraschung immer?"
+       ],
+       [
+        "F1",
+        "Fast immer. Nur die mit den sauren Gurken und den Erdbeeren haben wir nicht wiederholt."
+       ],
+       [
+        "M2",
+        "Das Rezept brauchen Sie mir auch nicht zu schicken!"
+       ],
+       [
+        "F1",
+        "Dafür lade ich Sie zu unserem nächsten Treffen ein. Wir kochen einmal im Monat mit fünfzig Leuten auf dem Marktplatz."
+       ],
+       [
+        "M2",
+        "Da komme ich gern, und das Gemüse bringe ich mit."
        ],
        [
         "M1",
@@ -239426,39 +239594,55 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! Viele Eltern möchten, dass ihre Kinder ein Instrument lernen. Herr Hahn, Ihre Tochter spielt Geige. Wie kam es dazu?"
+        "Guten Abend! Viele Eltern möchten, dass ihre Kinder ein Instrument lernen. Herr Hahn, Ihre Tochter spielt Geige. Im Wohnzimmer steht dann ein Klavier, und niemand spielt darauf. Wie kam es dazu?"
        ],
        [
         "M2",
-        "Sie hat im Kindergarten ein Konzert gesehen und wollte sofort anfangen. Sie war damals fünf. Inzwischen ist sie neun und übt jeden Tag."
-       ],
-       [
-        "F1",
-        "Das ist ideal, wenn der Wunsch vom Kind kommt. Leider erlebe ich oft das Gegenteil: Die Eltern wollen es, das Kind nicht."
+        "Sie hat im Kindergarten ein Konzert gesehen und wollte sofort anfangen. Sie war damals fünf. Inzwischen ist sie neun und übt jeden Tag. Meistens zwanzig Minuten nach dem Abendessen. Am Anfang klang es ehrlich gesagt wie eine Katze, der jemand auf den Schwanz tritt. Unser Hund ist jedes Mal in den Keller gegangen."
        ],
        [
         "M1",
-        "Frau Popescu, was passiert dann?"
-       ],
-       [
-        "F1",
-        "Meistens hören die Kinder nach einem Jahr wieder auf, und alle sind frustriert. Ich empfehle deshalb, verschiedene Instrumente auszuprobieren, bevor man sich entscheidet."
+        "Und heute?"
        ],
        [
         "M2",
-        "Bei uns gab es trotzdem schwierige Phasen. Letztes Jahr wollte meine Tochter aufhören, weil ihre Freundinnen alle Fußball spielen."
+        "Heute bleibt er liegen und schläft dabei ein. Das ist für uns ein großes Lob."
+       ],
+       [
+        "F1",
+        "Das ist ideal, wenn der Wunsch vom Kind kommt. Leider erlebe ich oft das Gegenteil: Die Eltern wollen es, das Kind nicht. Neulich hat mir ein Vater am Telefon gesagt, sein Sohn soll Klavier lernen, weil er es selbst nie lernen durfte. Der Junge saß dann vor mir und hat nur aus dem Fenster geschaut."
+       ],
+       [
+        "M1",
+        "Das klingt nach einer schwierigen Stunde, für alle. Frau Popescu, was passiert dann?"
+       ],
+       [
+        "F1",
+        "Meistens hören die Kinder nach einem Jahr wieder auf, und alle sind frustriert. Mit dem Jungen am Fenster habe ich dann einfach geredet, und es stellte sich heraus, dass er Schlagzeug liebt. Jetzt trommelt er bei einem Kollegen. Ich empfehle deshalb, verschiedene Instrumente auszuprobieren, bevor man sich entscheidet. Bei uns gibt es dafür im September einen offenen Samstag. Da darf jeder in die Trompete blasen und auf dem Cello kratzen, es ist furchtbar laut und wunderschön."
+       ],
+       [
+        "M2",
+        "Bei uns gab es trotzdem schwierige Phasen. Letztes Jahr wollte meine Tochter aufhören, weil ihre Freundinnen alle Fußball spielen. Drei Wochen lang lag die Geige unter dem Bett, und wenn ich danach gefragt habe, gab es Tränen. Meine Frau wollte schon alles verkaufen."
+       ],
+       [
+        "M1",
+        "Ich kann mir vorstellen, dass Sie da unsicher waren. Und was haben Sie gemacht?"
+       ],
+       [
+        "M2",
+        "Wir haben einen Kompromiss gefunden: Sie macht jetzt beides. Und seit sie in einem Kinderorchester spielt, hat sie wieder viel mehr Spaß. Dort sitzen achtundzwanzig Kinder zusammen, und in der Pause wird getobt wie auf dem Fußballplatz. Im Dezember hatten sie ihr erstes großes Konzert. Sie hat an einer Stelle einen falschen Ton gespielt und mich dann von der Bühne aus angegrinst."
+       ],
+       [
+        "F1",
+        "Gemeinsam Musik machen motiviert enorm. Allein üben ist manchmal langweilig. Wenn man in der Mitte von so einem Orchester sitzt und alles klingt um einen herum, das vergisst man sein ganzes Leben nicht. Mein eigener Lehrer hat mich mit neun Jahren einfach dazugesetzt, obwohl ich nur vier Töne konnte."
        ],
        [
         "M1",
         "Und was haben Sie gemacht?"
        ],
        [
-        "M2",
-        "Wir haben einen Kompromiss gefunden: Sie macht jetzt beides. Und seit sie in einem Kinderorchester spielt, hat sie wieder viel mehr Spaß."
-       ],
-       [
         "F1",
-        "Gemeinsam Musik machen motiviert enorm. Allein üben ist manchmal langweilig."
+        "Ich habe diese vier Töne gespielt, und bei allen anderen habe ich nur den Bogen bewegt."
        ],
        [
         "M1",
@@ -239466,11 +239650,31 @@
        ],
        [
         "M2",
-        "Das stimmt. Wir zahlen achtzig Euro im Monat. Für viele Familien ist das zu viel."
+        "Das stimmt. Wir zahlen achtzig Euro im Monat. Für viele Familien ist das zu viel. Dazu kommt noch das Instrument, das wir alle zwei Jahre gegen ein größeres tauschen müssen. Zum Glück beteiligen sich die Großeltern. Eine Kollegin von mir hat drei Kinder, die musste sich entscheiden, wer Unterricht bekommt und wer nicht."
        ],
        [
         "F1",
-        "Deshalb finde ich Programme an Schulen so wichtig, bei denen jedes Kind ein Instrument ausleihen kann. Musik darf keine Frage des Geldes sein."
+        "Deshalb finde ich Programme an Schulen so wichtig, bei denen jedes Kind ein Instrument ausleihen kann. Musik darf keine Frage des Geldes sein. Vor sechs Jahren haben wir das in einer Grundschule gestartet, zuerst mit zwanzig alten Gitarren. Inzwischen sind es vier Schulen, und bei den Konzerten reichen die Stühle nicht mehr."
+       ],
+       [
+        "M2",
+        "Davon habe ich noch nie gehört, das müsste viel bekannter sein."
+       ],
+       [
+        "F1",
+        "Dann hilft uns ja diese Sendung heute ein bisschen."
+       ],
+       [
+        "M1",
+        "Eine letzte Frage: Ist man irgendwann zu alt, um anzufangen?"
+       ],
+       [
+        "F1",
+        "Mein ältester Schüler ist zweiundsiebzig und lernt Flöte. Er übt mehr als alle Kinder zusammen."
+       ],
+       [
+        "M2",
+        "Dann muss ich mir wohl auch etwas aussuchen. Aber Schlagzeug lieber nicht, sonst zieht der Hund endgültig aus!"
        ],
        [
         "M1",
@@ -239593,15 +239797,15 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! Immer mehr junge Menschen studieren, während Handwerksbetriebe keine Lehrlinge finden. Herr Müller, Sie sind Tischlermeister. Wie sieht es bei Ihnen aus?"
+        "Guten Abend! Immer mehr junge Menschen studieren, während Handwerksbetriebe keine Lehrlinge finden. Herr Müller, Sie sind Tischlermeister. Wer heute einen neuen Schrank oder ein neues Fenster braucht, muss oft monatelang warten. Wie sieht es bei Ihnen aus?"
        ],
        [
         "M2",
-        "Ich suche seit zwei Jahren einen Auszubildenden. Viele Eltern glauben, dass ihre Kinder nur mit einem Studium Erfolg haben. Das stimmt einfach nicht."
+        "Ich suche seit zwei Jahren einen Auszubildenden. Viele Eltern glauben, dass ihre Kinder nur mit einem Studium Erfolg haben. Früher hatte ich jedes Jahr zwanzig Bewerbungen auf dem Tisch, heute freue ich mich über eine einzige. Das stimmt einfach nicht. Bei einem Informationsabend hat ein Mädchen lange mit mir gesprochen und ganz leuchtende Augen bekommen. Dann hat ihr Vater sie am Arm genommen und gesagt: Komm, du wirst Anwältin."
        ],
        [
         "F1",
-        "Da muss ich Herrn Müller recht geben. Ich sehe an der Universität viele Studierende, die nicht wissen, warum sie hier sind. Ungefähr ein Drittel bricht das Studium ab."
+        "Da muss ich Herrn Müller recht geben. Ich sehe an der Universität viele Studierende, die nicht wissen, warum sie hier sind. Ungefähr ein Drittel bricht das Studium ab. In der Beratung sitzen sie vor mir und sagen: Meine Eltern waren hier, also bin ich auch hier. Manche haben schon im dritten Semester keine einzige Vorlesung mehr besucht und trauen sich nicht, es zu Hause zu erzählen."
        ],
        [
         "M1",
@@ -239609,31 +239813,63 @@
        ],
        [
         "F1",
-        "Weil viele nach der Schule keine Orientierung haben. Ein Studium scheint der sichere Weg zu sein. Aber nicht jeder lernt gern aus Büchern."
+        "Weil viele nach der Schule keine Orientierung haben. Ein Studium scheint der sichere Weg zu sein. Aber nicht jeder lernt gern aus Büchern. Ich frage dann immer: Wann haben Sie zuletzt die Zeit vergessen? Einer hat geantwortet: Als ich mein altes Motorrad repariert habe. Da mussten wir beide lachen, denn er studierte Philosophie."
        ],
        [
         "M2",
-        "Bei uns arbeitet ein junger Mann, der sein Studium abgebrochen hat. Jetzt ist er einer meiner besten Mitarbeiter. Er sagt, er ist endlich glücklich."
+        "Bei uns arbeitet ein junger Mann, der sein Studium abgebrochen hat. Jetzt ist er einer meiner besten Mitarbeiter. Er sagt, er ist endlich glücklich. Am ersten Tag hat er ein Brett falsch gesägt und sich hundertmal entschuldigt. Ich habe ihm gezeigt, was ich alles schon falsch gesägt habe, damit könnte man ein Haus bauen."
+       ],
+       [
+        "F1",
+        "Diese Ruhe würde ich mir für unsere Prüfungen auch wünschen."
        ],
        [
         "M1",
-        "Verdient man im Handwerk genug?"
+        "Glück ist schön, aber man muss ja auch seine Miete bezahlen. Verdient man im Handwerk genug?"
        ],
        [
         "M2",
-        "Ein Meister verdient oft mehr als viele Akademiker. Und man kann sich selbstständig machen. Ich habe mit dreißig meine eigene Firma gegründet."
+        "Ein Meister verdient oft mehr als viele Akademiker. Und man kann sich selbstständig machen. Ich habe mit dreißig meine eigene Firma gegründet. Am Anfang war das hart, ich habe in den ersten beiden Jahren keinen Urlaub gemacht. Aber wenn ich heute durch die Stadt gehe, sehe ich überall Türen, die ich gebaut habe. Welcher Büroangestellte kann das von sich sagen?"
        ],
        [
         "F1",
-        "Trotzdem braucht unsere Gesellschaft auch Ärzte, Ingenieure und Lehrer. Ein Studium hat natürlich seinen Wert."
+        "Trotzdem braucht unsere Gesellschaft auch Ärzte, Ingenieure und Lehrer. Ein Studium hat natürlich seinen Wert. Wer Herzen operieren will, der muss vorher viele Jahre lernen, das geht nicht nebenbei."
        ],
        [
         "M2",
-        "Das sage ich ja auch nicht. Beide Wege sollten den gleichen Respekt bekommen."
+        "Das ist mir auch lieber so!"
        ],
        [
         "F1",
-        "Genau. Und es gibt ja auch Mischformen, zum Beispiel ein duales Studium mit Praxis im Betrieb."
+        "Und für die Forschung gilt das Gleiche."
+       ],
+       [
+        "M2",
+        "Das sage ich ja auch nicht. Meine eigene Tochter studiert Biologie, und ich bin sehr stolz auf sie. Mein Sohn arbeitet bei mir in der Werkstatt, und auf ihn bin ich genauso stolz. Beide Wege sollten den gleichen Respekt bekommen. Beim Familienfest wird aber immer nur sie gefragt, was sie macht. Das ärgert mich."
+       ],
+       [
+        "F1",
+        "Genau. Und es gibt ja auch Mischformen, zum Beispiel ein duales Studium mit Praxis im Betrieb. Ich hatte gerade eine Studentin, die drei Monate in der Firma war und dann drei Monate bei uns. Sie sagt, sie langweilt sich nie. Nur Semesterferien hat sie leider keine."
+       ],
+       [
+        "M1",
+        "Was müsste sich an den Schulen ändern?"
+       ],
+       [
+        "F1",
+        "Alle sollten in der neunten Klasse zwei verschiedene Praktika machen, eines im Büro und eines in einer Werkstatt."
+       ],
+       [
+        "M2",
+        "Da mache ich sofort mit. Ich habe Platz für drei Jugendliche, und mittags kocht meine Mutter für alle."
+       ],
+       [
+        "M1",
+        "Dann werden Sie bald wieder viele Bewerbungen bekommen."
+       ],
+       [
+        "M2",
+        "Wenn es an der Suppe liegt, ist mir das auch recht."
        ],
        [
         "M1",
@@ -239760,11 +239996,19 @@
        ],
        [
         "F1",
-        "Ja, und ich bin optimistisch. Die Zahl der Besucher ist zwar gesunken, aber die, die kommen, sind begeistert. Kino ist ein Erlebnis, das man mit anderen teilt."
+        "Ja, und ich bin optimistisch. Die Zahl der Besucher ist zwar gesunken, aber die, die kommen, sind begeistert. Wir haben nur sechsundachtzig Plätze, und die Sessel sind noch von neunzehnhundertfünfundfünfzig. Kino ist ein Erlebnis, das man mit anderen teilt. Gestern haben bei einer Szene achtzig fremde Menschen gleichzeitig geweint, und danach haben sie sich gegenseitig Taschentücher gegeben."
+       ],
+       [
+        "M1",
+        "Und Sie selbst?"
+       ],
+       [
+        "F1",
+        "Ich habe den Film schon elfmal gesehen und weine immer noch."
        ],
        [
         "M2",
-        "Ich sehe das etwas anders. Ich schaue fast alles zu Hause. Ich kann den Film anhalten, wann ich will, und niemand isst neben mir laut Popcorn."
+        "Ich sehe das etwas anders. Ich schaue fast alles zu Hause. Mein Sofa ist bequemer als jeder Sessel, und der Kühlschrank steht nur vier Meter entfernt. Ich kann den Film anhalten, wann ich will, und niemand isst neben mir laut Popcorn. Beim letzten Mal hat hinter mir jemand telefoniert und seiner Frau die ganze Handlung erklärt, falsch übrigens."
        ],
        [
         "M1",
@@ -239772,35 +240016,63 @@
        ],
        [
         "M2",
-        "Zweimal, ehrlich gesagt. Bei großen Actionfilmen lohnt sich die Leinwand schon. Aber die Karten sind teuer, für eine Familie fast fünfzig Euro."
+        "Zweimal, ehrlich gesagt. Bei großen Actionfilmen lohnt sich die Leinwand schon. Aber die Karten sind teuer, für eine Familie fast fünfzig Euro. Dazu noch Getränke und der Parkplatz, da überlegt man sich das zweimal. Für das gleiche Geld kann ich vier Monate lang zu Hause so viel sehen, wie ich will."
        ],
        [
         "F1",
-        "Das verstehe ich. Deshalb haben wir einen Kinotag am Dienstag eingeführt, da kostet jede Karte nur sechs Euro."
-       ],
-       [
-        "M1",
-        "Was machen kleine Kinos sonst, um Besucher zu gewinnen?"
-       ],
-       [
-        "F1",
-        "Wir zeigen Filme im Original mit Untertiteln und laden Regisseure zu Gesprächen ein. Außerdem gibt es bei uns eine Bar, wo man nach dem Film diskutieren kann."
+        "Aber wissen Sie am nächsten Tag noch, was Sie gesehen haben?"
        ],
        [
         "M2",
-        "Das klingt eigentlich sehr gut. So etwas kann mir kein Streamingdienst bieten."
+        "Nicht immer, das muss ich zugeben. Neulich habe ich erst nach einer Stunde gemerkt, dass ich den Film schon kannte."
        ],
        [
         "F1",
-        "Genau das ist unsere Chance. Wir müssen mehr bieten als nur den Film."
+        "Das verstehe ich. Deshalb haben wir einen Kinotag am Dienstag eingeführt, da kostet jede Karte nur sechs Euro. Seitdem kommen auch viele Studenten, und an diesen Abenden ist fast jeder Platz besetzt. Und wer seine Großeltern mitbringt, bekommt eine Tüte Popcorn umsonst. Die Großeltern lieben das!"
        ],
        [
         "M1",
-        "Und glauben Sie, Herr Neumann, dass Sie öfter ins Kino gehen werden?"
+        "Mit niedrigen Preisen allein kann man sicher nicht überleben. Was machen kleine Kinos sonst, um Besucher zu gewinnen?"
+       ],
+       [
+        "F1",
+        "Wir zeigen Filme im Original mit Untertiteln und laden Regisseure zu Gesprächen ein. Außerdem gibt es bei uns eine Bar, wo man nach dem Film diskutieren kann. Einmal war ein Regisseur aus Island da und wollte nur zehn Minuten bleiben. Um halb zwei Uhr morgens saß er immer noch mit dreißig Leuten an der Theke und hat uns isländische Lieder beigebracht."
        ],
        [
         "M2",
-        "Wenn es in meiner Nähe so ein Kino gibt, sicher."
+        "Das klingt eigentlich sehr gut. So etwas kann mir kein Streamingdienst bieten. Wenn bei mir der Film zu Ende ist, startet nach fünf Sekunden schon der nächste, und ich sitze da und kann mit niemandem darüber reden."
+       ],
+       [
+        "F1",
+        "Genau das ist unsere Chance. Oft gehen die Leute mit jemandem nach Hause, den sie vorher noch nie gesehen haben, und reden auf der Straße weiter. Wir müssen mehr bieten als nur den Film. Letztes Jahr hat sich bei uns sogar ein Paar kennengelernt, die beiden hatten aus Versehen dieselbe Platznummer. Im August heiraten sie, und natürlich feiern sie im Kinosaal."
+       ],
+       [
+        "M1",
+        "Ich habe das Gefühl, hier ändert gerade jemand seine Meinung. Und glauben Sie, Herr Neumann, dass Sie öfter ins Kino gehen werden?"
+       ],
+       [
+        "M2",
+        "Sie haben mich ehrlich gesagt neugierig gemacht. Das große Kino am Stadtrand hat zwölf Säle, aber da kennt mich keiner. Wenn es in meiner Nähe so ein Kino gibt, sicher."
+       ],
+       [
+        "F1",
+        "Wo wohnen Sie denn?"
+       ],
+       [
+        "M2",
+        "In der Südstadt."
+       ],
+       [
+        "F1",
+        "Dann sind es genau vier Haltestellen mit der Straßenbahn! Am nächsten Dienstag läuft bei uns eine italienische Komödie."
+       ],
+       [
+        "M2",
+        "Und Popcorn neben mir?"
+       ],
+       [
+        "F1",
+        "In der letzten Reihe ist es verboten, extra für Leute wie Sie."
        ],
        [
         "M1",
@@ -239923,51 +240195,75 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! In vielen Ländern sind Schuluniformen normal, in Deutschland kaum. Frau Becker, an Ihrer Schule gibt es seit drei Jahren einheitliche Kleidung. Warum?"
+        "Guten Abend! In vielen Ländern sind Schuluniformen normal, in Deutschland kaum. Frau Becker, an Ihrer Schule gibt es seit drei Jahren einheitliche Kleidung. Bei meinen Cousins in Irland hängt der blaue Pullover jeden Morgen fertig über dem Stuhl. Warum?"
        ],
        [
         "F1",
-        "Wir hatten Probleme mit Mobbing wegen teurer Markenkleidung. Kinder aus ärmeren Familien wurden ausgelacht. Mit der Schulkleidung ist das viel weniger geworden."
+        "Wir hatten Probleme mit Mobbing wegen teurer Markenkleidung. Kinder aus ärmeren Familien wurden ausgelacht. Mit der Schulkleidung ist das viel weniger geworden. Eine Mutter hat damals zwei Nachtschichten extra gearbeitet, nur damit ihr Sohn die richtigen Turnschuhe bekommt. Da haben wir Lehrer gesagt: Jetzt müssen wir etwas tun."
        ],
        [
         "M2",
-        "Das stimmt, das Mobbing ist weniger geworden. Trotzdem waren viele Schüler am Anfang dagegen. Man möchte ja zeigen, wer man ist."
+        "Das stimmt, das Mobbing ist weniger geworden. Trotzdem waren viele Schüler am Anfang dagegen. Auch ich habe am ersten Tag einen Zettel mit einem großen Nein an meine Jacke geklebt. Man möchte ja zeigen, wer man ist. In der achten Klasse haben sich einige sogar die Haare grün gefärbt, damit man sie noch erkennt."
+       ],
+       [
+        "F1",
+        "Ich erinnere mich gut daran, das waren interessante Wochen!"
+       ],
+       [
+        "M2",
+        "Meine Mutter erinnert sich auch noch."
        ],
        [
         "M1",
-        "Lukas, wie ist die Stimmung heute?"
+        "Inzwischen sind ja drei Jahre vergangen. Lukas, wie ist die Stimmung heute?"
        ],
        [
         "M2",
-        "Besser. Wir durften die Kleidung mitgestalten. Es gibt Pullover und T-Shirts in drei Farben, und das Schullogo haben Schüler entworfen."
+        "Besser. Wir durften die Kleidung mitgestalten. Es gibt Pullover und T-Shirts in drei Farben, und das Schullogo haben Schüler entworfen. Es zeigt eine Eule mit einer Brille, die hat meine Freundin Mia gezeichnet. Sogar der Hausmeister trägt jetzt einen Pullover mit der Eule, und der war früher der größte Gegner von allen."
        ],
        [
         "F1",
-        "Das war uns sehr wichtig. Eine Uniform, die die Schüler hassen, funktioniert nicht."
+        "Das war uns sehr wichtig. Eine Uniform, die die Schüler hassen, funktioniert nicht. In einer Nachbarschule hat die Leitung einfach graue Hemden bestellt, ohne jemanden zu fragen. Nach vier Monaten lagen die alle im Keller. Dort liegen sie wahrscheinlich noch heute."
        ],
        [
         "M1",
-        "Was kostet die Kleidung?"
+        "Eltern mit drei oder vier Kindern rechnen jetzt sicher schon mit. Was kostet die Kleidung?"
        ],
        [
         "F1",
-        "Etwa hundert Euro für die Grundausstattung. Familien mit wenig Geld bekommen sie vom Förderverein kostenlos."
+        "Etwa hundert Euro für die Grundausstattung. Familien mit wenig Geld bekommen sie vom Förderverein kostenlos. Und einmal im Jahr machen wir einen großen Tausch, weil die Kinder ja so schnell wachsen. Da geht ein Pullover manchmal durch vier Familien, und wir finden innen noch alle Namen."
        ],
        [
         "M2",
-        "Was mich noch stört: Wir müssen sie auch bei Ausflügen tragen. Da hätte ich gern mehr Freiheit."
+        "In meinem standen drei Namen, der erste war von meinem Fußballtrainer! Was mich noch stört: Wir müssen sie auch bei Ausflügen tragen. Im Winter in den Bergen hatte ich unter dem T-Shirt zwei andere Pullover an und sah aus wie ein Schneemann. Da hätte ich gern mehr Freiheit."
        ],
        [
         "F1",
-        "Darüber können wir gern sprechen. Bei Wandertagen wäre das vielleicht wirklich nicht nötig."
+        "Darüber können wir gern sprechen. Bei Wandertagen wäre das vielleicht wirklich nicht nötig. Nur bei einem Besuch in der Großstadt finde ich es praktisch, wenn ich hundertzwanzig Schüler schnell wiedererkenne. Schreiben Sie mir doch einen Vorschlag, dann besprechen wir ihn in der nächsten Konferenz."
+       ],
+       [
+        "M2",
+        "Den Vorschlag habe ich schon in meiner Tasche, drei Seiten!"
+       ],
+       [
+        "F1",
+        "Das hätte ich mir ja denken können."
        ],
        [
         "M1",
-        "Ein guter Kompromiss! Würdest du Schulkleidung anderen Schulen empfehlen, Lukas?"
+        "Ein guter Kompromiss! Und das alles live bei uns in der Sendung. Würdest du Schulkleidung anderen Schulen empfehlen, Lukas?"
        ],
        [
         "M2",
-        "Ja, wenn die Schüler mitentscheiden dürfen. Und morgens muss ich nicht lange überlegen, was ich anziehe."
+        "Ja, wenn die Schüler mitentscheiden dürfen. Wenn man es uns nur von oben gesagt hätte, dann würde ich heute noch mit meinem Zettel herumlaufen. Und morgens muss ich nicht lange überlegen, was ich anziehe. Früher stand meine Schwester vierzig Minuten vor dem Spiegel, und ich kam nicht ins Bad."
+       ],
+       [
+        "M1",
+        "Und was ziehst du am Wochenende an?"
+       ],
+       [
+        "M2",
+        "Letzten Samstag bin ich aus Versehen mit der Eule zum Geburtstag meiner Oma gegangen. Sie fand das sehr elegant."
        ],
        [
         "M1",
@@ -240090,27 +240386,35 @@
       "lineas": [
        [
         "M1",
-        "Guten Abend! Online-Banking, Arzttermine per App, Videoanrufe mit den Enkeln: Ohne Internet wird das Leben schwieriger. Herr Frank, wie sind Sie zum Computer gekommen?"
+        "Guten Abend! Online-Banking, Arzttermine per App, Videoanrufe mit den Enkeln: Ohne Internet wird das Leben schwieriger. Die Bank um die Ecke hat inzwischen geschlossen, und auf dem Amt heißt es: Schauen Sie bitte auf unsere Internetseite. Herr Frank, wie sind Sie zum Computer gekommen?"
        ],
        [
         "M2",
-        "Mein Enkel hat mir vor drei Jahren ein Tablet geschenkt. Am Anfang lag es nur in der Schublade, ich hatte Angst, etwas kaputtzumachen."
-       ],
-       [
-        "F1",
-        "Das höre ich sehr oft. Viele ältere Menschen glauben, sie sind zu alt, um das zu lernen. Dabei geht es nur um Übung."
+        "Mein Enkel hat mir vor drei Jahren ein Tablet geschenkt. Am Anfang lag es nur in der Schublade, ich hatte Angst, etwas kaputtzumachen. Einmal hat es in der Nacht plötzlich geleuchtet, da habe ich ein Handtuch darübergelegt."
        ],
        [
         "M1",
-        "Frau Hoffmann, wie läuft Ihr Kurs ab?"
-       ],
-       [
-        "F1",
-        "Wir arbeiten in kleinen Gruppen mit maximal sechs Personen. Jeder bringt sein eigenes Gerät mit. Und wir gehen langsam vor, manche Dinge wiederholen wir fünfmal."
+        "Und wann haben Sie es wieder herausgeholt?"
        ],
        [
         "M2",
-        "Genau das hat mir geholfen. Bei meinem Enkel ging immer alles so schnell, ich habe nichts verstanden."
+        "Als mein Enkel zu Besuch kam und gefragt hat, wo es ist. Ich habe gesagt, der Akku ist leer. Das war ja nicht einmal gelogen."
+       ],
+       [
+        "F1",
+        "Das höre ich sehr oft. Viele ältere Menschen glauben, sie sind zu alt, um das zu lernen. Dabei geht es nur um Übung. Meine älteste Teilnehmerin ist einundneunzig. In der ersten Stunde hat sie die Maus in die Luft gehalten, wie eine Fernbedienung. Heute schreibt sie jeden Morgen einen kleinen Text über ihren Garten, und dreihundert Leute lesen das."
+       ],
+       [
+        "M1",
+        "Dreihundert Leser, davon träumt mancher Journalist! Frau Hoffmann, wie läuft Ihr Kurs ab?"
+       ],
+       [
+        "F1",
+        "Wir arbeiten in kleinen Gruppen mit maximal sechs Personen. Jeder bringt sein eigenes Gerät mit. Und wir gehen langsam vor, manche Dinge wiederholen wir fünfmal. Niemand muss sich schämen. Wenn jemand fragt, wo noch einmal der Knopf zum Ausschalten ist, dann nicken meistens drei andere erleichtert. Und nach der Hälfte der Zeit gibt es immer Kaffee."
+       ],
+       [
+        "M2",
+        "Genau das hat mir geholfen. Der Kaffee war auch sehr gut, das möchte ich hier einmal sagen. Bei meinem Enkel ging immer alles so schnell, ich habe nichts verstanden. Er hat die Finger so schnell bewegt wie ein Klavierspieler und dann gesagt: Siehst du, Opa, ganz einfach! Ich habe nur genickt und mir danach heimlich im Buchladen ein Buch darüber gekauft. Das war aber noch schlimmer."
        ],
        [
         "M1",
@@ -240118,31 +240422,63 @@
        ],
        [
         "M2",
-        "Ich lese die Zeitung, schaue Fotos von meiner Familie an und mache jeden Sonntag einen Videoanruf mit meiner Tochter in Kanada."
+        "Ich lese die Zeitung, schaue Fotos von meiner Familie an und mache jeden Sonntag einen Videoanruf mit meiner Tochter in Kanada. Bei ihr ist es dann früh am Morgen, sie sitzt im Bademantel in der Küche, und ich esse schon mein Mittagessen. Letzten Sonntag haben wir zusammen einen Apfelkuchen gebacken, sie dort und ich hier."
        ],
        [
         "F1",
-        "Das ist für viele der wichtigste Grund. Der Kontakt zur Familie."
+        "Und welcher war besser?"
        ],
        [
-        "M1",
-        "Gibt es auch Gefahren?"
+        "M2",
+        "Meiner war außen schwarz und innen noch flüssig. Aber wir haben so gelacht!"
        ],
        [
         "F1",
-        "Leider ja. Betrüger schicken falsche E-Mails, zum Beispiel angeblich von der Bank. Darüber sprechen wir in jedem Kurs."
-       ],
-       [
-        "M2",
-        "Ich habe schon so eine Mail bekommen. Aber ich wusste sofort, dass sie falsch ist."
+        "Das ist für viele der wichtigste Grund. Der Kontakt zur Familie. Eine Dame in meinem Kurs hat ihr erstes Urenkelkind zuerst auf dem Bildschirm gesehen. Da hat der ganze Raum mitgeweint, und den Rest der Stunde konnten wir natürlich vergessen."
        ],
        [
         "M1",
-        "Was raten Sie anderen Senioren?"
+        "Wir wollen aber auch die andere Seite nicht verschweigen. Gibt es auch Gefahren?"
+       ],
+       [
+        "F1",
+        "Leider ja. Betrüger schicken falsche E-Mails, zum Beispiel angeblich von der Bank. Darüber sprechen wir in jedem Kurs. Ich sage immer: Keine Bank fragt Sie nach Ihrem Passwort, niemals! Und wenn Sie unsicher sind, warten Sie einen Tag und rufen Sie jemanden an, dem Sie vertrauen."
        ],
        [
         "M2",
-        "Keine Angst haben und einfach anfangen!"
+        "Ich habe schon so eine Mail bekommen. Aber ich wusste sofort, dass sie falsch ist. Darin stand nämlich: Sehr geehrte Frau Frank. Und mein angebliches Konto war bei einer Bank, die es in unserer Stadt gar nicht gibt."
+       ],
+       [
+        "F1",
+        "Sehr gut aufgepasst!"
+       ],
+       [
+        "M2",
+        "Ich habe sie ausgedruckt und mit in den Kurs gebracht, als Unterrichtsmaterial."
+       ],
+       [
+        "M1",
+        "Vielleicht liegt ja gerade irgendwo noch ein Tablet unter einem Handtuch. Was raten Sie anderen Senioren?"
+       ],
+       [
+        "M2",
+        "Keine Angst haben und einfach anfangen! Kaputtmachen kann man fast nichts, das weiß ich jetzt. Und suchen Sie sich jemanden, der langsam spricht."
+       ],
+       [
+        "F1",
+        "Der nächste Kurs beginnt übrigens im März, und Herr Frank hilft dann auch mit."
+       ],
+       [
+        "M1",
+        "Als Lehrer?"
+       ],
+       [
+        "M2",
+        "Als Assistent! Ich zeige den Neuen, wo der Knopf zum Ausschalten ist."
+       ],
+       [
+        "F1",
+        "Und wo der Kaffee steht, das ist mindestens genauso wichtig."
        ],
        [
         "M1",
