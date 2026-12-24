@@ -184,6 +184,7 @@ public class StudyActivity extends Activity {
     int vistas;
     void siguiente(long saltar) {
         carta = col.siguiente(mazo, saltar);
+        leido = null;
         altoCid = -1; fotoCid = 0; fotoYCid = 0;
         if (vistas++ % 15 == 0 && mazo != null) { java.util.List<Long> px = col.proximas(mazo, 25); if (carta != null) px.remove(Long.valueOf(carta.nid)); Imagenes.adelanta(this, px); }
         respuesta = false;
@@ -690,7 +691,14 @@ public class StudyActivity extends Activity {
 
     // ---------------- Voz y audio ----------------
 
+    /** Se está repintando sin que haya cambiado la tarjeta (la ventana del ordenador cambia de tamaño): no se vuelve a leer. */
+    boolean callada;
+    /** Lo último que se ha leído, para repetirlo con el teclado en el ordenador. */
+    List<Plantilla.Bloque> leido;
+
     void leer(List<Plantilla.Bloque> bs) {
+        if (callada) return;
+        leido = new ArrayList<>(bs);
         para();
         boolean primero = true;
         for (Plantilla.Bloque b : bs) {
@@ -715,6 +723,12 @@ public class StudyActivity extends Activity {
             tts.speak(loc.getLanguage().equals("en") ? Ingles.voz(b.valor) : Texto.paraVoz(b.valor, col.aj.pluralesEnteros()), primero ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, "memo" + System.nanoTime());
             primero = false;
         }
+    }
+
+    void editaNota() {
+        Editor.abre(this, carta.nid, new Runnable() { @Override public void run() {
+            if (carta == null || col.carta(carta.id) == null) siguiente(0); else pinta();
+        } });
     }
 
     void para() {
@@ -907,13 +921,7 @@ public class StudyActivity extends Activity {
             h.opcion("Quitar imagen", null, new Runnable() {
                 @Override public void run() { Imagenes.quita(col, carta.nid); col.aj.pon("sinImg_" + carta.nid, true); pinta(); }
             });
-            h.opcion("Editar nota", null, new Runnable() {
-                @Override public void run() {
-                    Editor.abre(StudyActivity.this, carta.nid, new Runnable() { @Override public void run() {
-                        if (carta == null || col.carta(carta.id) == null) siguiente(0); else pinta();
-                    } });
-                }
-            });
+            h.opcion("Editar nota", null, new Runnable() { @Override public void run() { editaNota(); } });
             h.opcion("Eliminar tarjeta", null, new Runnable() {
                 @Override public void run() {
                     final long nid = carta.nid;

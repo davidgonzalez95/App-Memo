@@ -208,7 +208,7 @@ public class Importa {
         try (Cursor c = col.db.rawQuery("SELECT dconf FROM col", null)) {
             c.moveToFirst();
             JSONObject todos = new JSONObject(c.getString(0));
-            JSONObject o = todos.has("1") ? todos.getJSONObject("1") : todos.getJSONObject(todos.keys().next());
+            JSONObject o = todos.has("1") ? todos.getJSONObject("1") : todos.getJSONObject((String) todos.keys().next());
             JSONObject n = o.getJSONObject("new"), r = o.getJSONObject("rev"), l = o.getJSONObject("lapse");
             col.aj.pon("nuevas", n.optInt("perDay", 20));
             col.aj.pon("repasos", r.optInt("perDay", 200));

@@ -1,0 +1,14 @@
+Memo para ordenador lleva dentro estas piezas de otros autores:
+
+Java (Eclipse Temurin 21): GPL v2 con Classpath Exception. https://adoptium.net
+Piper (voz): MIT. https://github.com/rhasspy/piper
+eSpeak NG (pronunciación, usado por Piper): GPL v3. https://github.com/espeak-ng/espeak-ng
+ONNX Runtime: MIT. https://github.com/microsoft/onnxruntime
+Voz alemana «Thorsten»: CC0. Voz inglesa «Cori»: dominio público. Ver voz_*.txt
+Tesseract y sus modelos (lector de fotos): Apache 2.0. https://github.com/tesseract-ocr
+Leptonica: BSD de 2 cláusulas. JavaCPP: Apache 2.0
+Apache PDFBox, FontBox y Commons Logging: Apache 2.0
+SQLite JDBC: Apache 2.0. SQLite: dominio público
+org.json de Android: Apache 2.0. SLF4J: MIT
+Concentus (Opus): BSD de 3 cláusulas. java-vorbis-support y JLayer: LGPL 2.1
+Letras Roboto (Apache 2.0), JetBrains Mono (OFL 1.1) y DejaVu Sans (licencia libre Bitstream Vera)

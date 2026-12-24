@@ -105,10 +105,26 @@ public class MainActivity extends Activity {
             @Override public void mueve(float dx) { MainActivity.this.mueve(dx); }
             @Override public void termina(float dx, float vx) { MainActivity.this.suelta(dx, vx); }
         });
-        raiz.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        raiz.addView(UI.linea(this));
-        navegacion = UI.fila(this);
-        raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 62)));
+        int lateral = Plataforma.lateral(this);
+        if (lateral > 0) {
+            // Ordenador con la ventana ancha: las pestañas van en una barra a la izquierda y la pantalla, centrada en el resto.
+            Plataforma.ventanaEntera(this);
+            raiz.setOrientation(LinearLayout.HORIZONTAL);
+            navegacion = UI.columna(this);
+            navegacion.setPadding(0, UI.dp(this, 18), 0, 0);
+            raiz.addView(navegacion, new LinearLayout.LayoutParams(lateral, ViewGroup.LayoutParams.MATCH_PARENT));
+            View raya = new View(this);
+            raya.setBackgroundColor(UI.BORDE);
+            raiz.addView(raya, new LinearLayout.LayoutParams(Math.max(1, UI.dp(this, 1)), ViewGroup.LayoutParams.MATCH_PARENT));
+            FrameLayout centro = new FrameLayout(this);
+            centro.addView(hueco, new FrameLayout.LayoutParams(getResources().getDisplayMetrics().widthPixels, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL));
+            raiz.addView(centro, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        } else {
+            raiz.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            raiz.addView(UI.linea(this));
+            navegacion = UI.fila(this);
+            raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 62)));
+        }
         FrameLayout marco = new FrameLayout(this);
         marco.addView(raiz, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(marco);
@@ -295,6 +311,7 @@ public class MainActivity extends Activity {
     private boolean animando = false;
 
     boolean inicia(int dir) {
+        if (Plataforma.ORDENADOR) return false; // con ratón no se arrastra la pantalla: se cambia al momento
         if (animando || entrante != null || col.vacia() || aparte(pantalla)) return false;
         int destino = pantalla + dir;
         if (destino < 0 || destino >= PESTANAS.length) return false;
@@ -356,7 +373,7 @@ public class MainActivity extends Activity {
 
     void preparaVecinas() {
         listas.clear();
-        if (enEntrada || col.vacia() || aparte(pantalla)) return;
+        if (Plataforma.ORDENADOR || enEntrada || col.vacia() || aparte(pantalla)) return;
         hueco.postDelayed(new Runnable() {
             @Override public void run() {
                 if (animando || entrante != null || aparte(pantalla) || !UI.viva(MainActivity.this)) return;
@@ -372,8 +389,59 @@ public class MainActivity extends Activity {
         }, 120);
     }
 
+    /** Pestañas en la barra de la izquierda (ordenador): icono y nombre en la misma línea, con la raya de la abierta a la izquierda. */
+    void pintaLateral() {
+        for (int i = 0; i < PESTANAS.length; i++) {
+            final int cual = i;
+            boolean activa = i == pantalla;
+            LinearLayout b = UI.fila(this);
+            b.setGravity(Gravity.CENTER_VERTICAL);
+            View raya = new View(this);
+            raya.setBackgroundColor(activa ? UI.ACENTO : 0);
+            b.addView(raya, new LinearLayout.LayoutParams(UI.dp(this, 3), UI.dp(this, 24)));
+            android.widget.ImageView ic = new android.widget.ImageView(this);
+            ic.setImageResource(getResources().getIdentifier(ICONOS[i], "drawable", getPackageName()));
+            ic.setColorFilter(activa ? UI.ACENTO : UI.GRIS);
+            LinearLayout.LayoutParams li = new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22));
+            li.leftMargin = UI.dp(this, 19);
+            b.addView(ic, li);
+            TextView t = UI.texto(this, PESTANAS[i], 15, activa ? UI.ACENTO : UI.TINTA);
+            if (activa) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            t.setSingleLine(true);
+            b.addView(t);
+            UI.margen(t, this, 14, 0, 0, 0);
+            UI.pulsable(b);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } });
+            navegacion.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 46)));
+        }
+    }
+
+    /** Ordenador: la ventana ha cambiado de tamaño y hay que rehacer lo que depende de su ancho, sin perder el sitio. */
+    void cambiaTamano() {
+        if (hueco.getParent() instanceof FrameLayout && Plataforma.lateral(this) > 0) {
+            hueco.getLayoutParams().width = getResources().getDisplayMetrics().widthPixels;
+            hueco.requestLayout();
+        }
+        ScrollView antes = lista(hueco);
+        final int y = antes == null ? 0 : antes.getScrollY();
+        pinta();
+        final ScrollView sv = lista(hueco);
+        if (sv != null && y > 0) sv.post(new Runnable() { @Override public void run() { sv.scrollTo(0, y); } });
+    }
+
+    static ScrollView lista(ViewGroup g) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View v = g.getChildAt(i);
+            if (v instanceof ScrollView) return (ScrollView) v;
+            ScrollView r = v instanceof ViewGroup ? lista((ViewGroup) v) : null;
+            if (r != null) return r;
+        }
+        return null;
+    }
+
     void pintaNavegacion() {
         navegacion.removeAllViews();
+        if (navegacion.getOrientation() == LinearLayout.VERTICAL) { pintaLateral(); return; }
         for (int i = 0; i < PESTANAS.length; i++) {
             final int cual = i;
             // Icono de línea y nombre debajo; la pestaña abierta en verde, con una raya fina arriba.
@@ -1514,7 +1582,7 @@ public class MainActivity extends Activity {
     View vacio() {
         ScrollView sv = new ScrollView(this);
         LinearLayout c = pagina(sv, UI.APP, cabeceraInicio());
-        TextView h = UI.negrita(this, "Trae tus tarjetas de AnkiDroid", 26, UI.TINTA);
+        TextView h = UI.negrita(this, Plataforma.ORDENADOR ? "Trae tus tarjetas del móvil" : "Trae tus tarjetas de AnkiDroid", 26, UI.TINTA);
         c.addView(h);
         UI.margen(h, this, 0, 28, 0, 0);
         TextView p = UI.texto(this, "Se importan tus mazos tal cual: tarjetas, progreso, estadísticas, audio e imágenes.", 15, UI.GRIS);
@@ -1524,6 +1592,7 @@ public class MainActivity extends Activity {
         UI.margen(pasos, this, 0, 22, 0, 0);
         pasos.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         String[] ps = {"En AnkiDroid: Mazos › ⋮ › Exportar colección.", "Marca \"Incluir multimedia\" y \"Compatibilidad con versiones antiguas\".", "Aquí: Importar y elige el archivo .colpkg o .apkg."};
+        if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Exportar copia de todo.", "Pasa el archivo .colpkg al ordenador (por cable, Drive o correo).", "Suéltalo encima de esta ventana, o pulsa Importar y elígelo. También valen los archivos de Anki."};
         for (int i = 0; i < ps.length; i++) {
             if (i > 0) pasos.addView(UI.linea(this));
             LinearLayout f = UI.fila(this);
@@ -1669,8 +1738,8 @@ public class MainActivity extends Activity {
     void anadirTarjeta(final Col.Deck mazo, final Runnable hecho) {
         Hoja h = new Hoja(this, "Añadir tarjetas");
         h.baldosas(new String[]{"archivo", "camara", "lapiz"},
-                new String[]{"PDF o imagen", "Hacer foto", "Manual"},
-                new String[]{"Lee el texto", "A una página", "Escribir la tarjeta"},
+                new String[]{"PDF o imagen", Plataforma.ORDENADOR ? "Pegar imagen" : "Hacer foto", "Manual"},
+                new String[]{"Lee el texto", Plataforma.ORDENADOR ? "Un recorte copiado" : "A una página", "Escribir la tarjeta"},
                 new Runnable[]{
                         new Runnable() { @Override public void run() { Captura.archivo(MainActivity.this); } },
                         new Runnable() { @Override public void run() { Captura.camara(MainActivity.this); } },
@@ -2669,7 +2738,7 @@ public class MainActivity extends Activity {
         interruptor(t, "Leer automáticamente", null, "audioAuto", aj.audioAuto());
         interruptor(t, "Voz del móvil", "Para tarjetas sin audio", "voz", aj.vozMovil());
         interruptor(t, "Plurales enteros", "Lee \"die Besprechungen\", no \"-en\"", "plurales", aj.pluralesEnteros());
-        boton(t, "Voces del teléfono", null, new Runnable() {
+        if (!Plataforma.ORDENADOR) boton(t, "Voces del teléfono", null, new Runnable() {
             @Override public void run() {
                 try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
                 catch (Exception e) { Toast.makeText(MainActivity.this, "Ábrelo en Ajustes › Accesibilidad › Texto a voz", Toast.LENGTH_LONG).show(); }

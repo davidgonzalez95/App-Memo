@@ -1,0 +1,5 @@
+package android.view;
+
+import android.content.Context; import android.graphics.drawable.*; import android.widget.FrameLayout;
+public class Window { public static final int FEATURE_NO_TITLE = 1; public final FrameLayout decor; public int barra = -1, gravedad = Gravity.CENTER, ancho = -2, alto = -2; public float velo = .32f; public boolean completo; public Window(Context c) { decor = new escritorio.Decorado(c, this); decor.setRaiz(); }
+    public View getDecorView() { return decor; } public void addFlags(int f) { if ((f & 128) != 0) escritorio.Sistema.despierto(true); } public void clearFlags(int f) { if ((f & 128) != 0) escritorio.Sistema.despierto(false); } public void setBackgroundDrawable(Drawable d) { } public void setDimAmount(float f) { velo = f; } public void setGravity(int g) { gravedad = g; } public void setLayout(int w, int h) { ancho = w; alto = h; } public void setNavigationBarColor(int c) { } public void setStatusBarColor(int c) { barra = c; decor.invalidate(); } public void setSoftInputMode(int m) { } }

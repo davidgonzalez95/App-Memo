@@ -29,7 +29,7 @@ public class Hoja {
         GradientDrawable g = new GradientDrawable();
         g.setColor(UI.BLANCO);
         float r = UI.dp(a, 22);
-        g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        g.setCornerRadii(new float[]{r, r, r, r, Plataforma.ORDENADOR ? r : 0, Plataforma.ORDENADOR ? r : 0, Plataforma.ORDENADOR ? r : 0, Plataforma.ORDENADOR ? r : 0});
         raiz.setBackground(g);
         raiz.setPadding(UI.dp(a, 20), UI.dp(a, 4), UI.dp(a, 20), UI.dp(a, 22));
         // Cabecera (asa + título): se puede arrastrar hacia abajo para cerrar la hoja.
@@ -39,7 +39,7 @@ public class Hoja {
         LinearLayout.LayoutParams la = new LinearLayout.LayoutParams(UI.dp(a, 38), UI.dp(a, 4));
         la.gravity = Gravity.CENTER_HORIZONTAL;
         la.bottomMargin = UI.dp(a, 14);
-        cab.addView(asa, la);
+        if (!Plataforma.ORDENADOR) cab.addView(asa, la); else cab.addView(new View(a), new LinearLayout.LayoutParams(1, UI.dp(a, 10)));
         if (titulo != null) {
             TextView t = UI.negrita(a, titulo, 17, UI.TINTA);
             cab.addView(t);
@@ -48,7 +48,7 @@ public class Hoja {
         cab.setPadding(0, UI.dp(a, 6), 0, 0);
         raiz.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         final View hoja = raiz;
-        cab.setOnTouchListener(new View.OnTouchListener() {
+        if (!Plataforma.ORDENADOR) cab.setOnTouchListener(new View.OnTouchListener() {
             float y0; android.view.VelocityTracker vt;
             @Override public boolean onTouch(View v, android.view.MotionEvent e) {
                 switch (e.getActionMasked()) {
@@ -73,11 +73,16 @@ public class Hoja {
         cuerpo = UI.columna(a);
         ScrollView sv = new Cuadrada(a, cuerpo, hoja, this);
         sv.addView(cuerpo);
+        if (Plataforma.ORDENADOR) { // sitio a la derecha para la barra de desplazamiento
+            raiz.setPadding(UI.dp(a, 20), UI.dp(a, 4), UI.dp(a, 5), UI.dp(a, 22));
+            cab.setPadding(0, UI.dp(a, 6), UI.dp(a, 15), 0);
+            cuerpo.setPadding(0, 0, UI.dp(a, 15), 0);
+        }
         raiz.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         d.setContentView(raiz);
         Window w = d.getWindow();
         w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        w.setGravity(Gravity.BOTTOM);
+        w.setGravity(Plataforma.ORDENADOR ? Gravity.CENTER : Gravity.BOTTOM);
         w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         w.setDimAmount(0.32f);
@@ -218,6 +223,12 @@ public class Hoja {
         b.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { h.cierra(); al.listo(e.getText().toString().trim()); }
         });
+        if (Plataforma.ORDENADOR) { // Intro guarda
+            e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+            e.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override public boolean onEditorAction(TextView v, int id, android.view.KeyEvent k) { h.cierra(); al.listo(e.getText().toString().trim()); return true; }
+            });
+        }
         h.anade(b);
         UI.margen(b, a, 0, 14, 0, 0);
         ((LinearLayout.LayoutParams) b.getLayoutParams()).width = ViewGroup.LayoutParams.MATCH_PARENT;
@@ -297,6 +308,7 @@ public class Hoja {
         }
 
         @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e) {
+            if (Plataforma.ORDENADOR) return super.onInterceptTouchEvent(e); // con el ratón la hoja no se arrastra para cerrarla
             switch (e.getActionMasked()) {
                 case android.view.MotionEvent.ACTION_DOWN:
                     y0 = yUlt = e.getRawY(); x0 = e.getRawX(); bajando = false;
@@ -315,6 +327,7 @@ public class Hoja {
         }
 
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (Plataforma.ORDENADOR) return super.onTouchEvent(e);
             if (bajando) {
                 if (vt != null) crudo(vt, e);
                 switch (e.getActionMasked()) {

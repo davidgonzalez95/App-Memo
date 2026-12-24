@@ -120,7 +120,7 @@ public class Imagenes {
 
     static void pinta(final Activity a, final Hoja h, ExecutorService hilos, LinearLayout rejilla,
                       List<String[]> fotos, final long nid, final Hecho hecho) {
-        int lado = (a.getResources().getDisplayMetrics().widthPixels - UI.dp(a, 40) - UI.dp(a, 16)) / 3;
+        int lado = (Plataforma.anchoHoja(a) - UI.dp(a, 40) - UI.dp(a, 16)) / 3;
         LinearLayout fila = null;
         for (int i = 0; i < fotos.size(); i++) {
             if (i % 3 == 0) {

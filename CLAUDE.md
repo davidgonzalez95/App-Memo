@@ -28,6 +28,12 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 - `Estadisticas` + `Graficos`: pestaña Progreso (gráficas dibujadas a mano).
 - `UI`: colores y medidas compartidos (`UI.APP = "Memo"`). `Ajustes`, `Hoja` (hoja inferior), `Deslizador` (cambio de pantalla con el dedo).
 
+## Versión para ordenador (Windows), carpeta `ordenador/`
+- Es el mismo código de `src/` sin cambios: `ordenador/src/android/**` es una versión propia de las piezas de Android que usa Memo (vistas, textos, SQLite, sonido, preferencias…) dibujada con Java2D, y `ordenador/src/escritorio/**` pone la ventana, el ratón, el teclado, las voces (Piper: Thorsten en alemán y Cori en inglés, sin internet) y el arranque. Si el código del móvil usa algo de Android que falta, `construye.sh` lo dice al compilar y se añade ahí.
+- `Plataforma` (dos versiones: `src/` y `ordenador/src/com/memo/tarjetas/`) dice si es el ordenador (`Plataforma.ORDENADOR`) y las medidas: pestañas en una barra a la izquierda (abajo si la ventana es estrecha), contenido en una columna de 720 dp como mucho y hojas centradas. `Teclado` (solo ordenador): atajos, cambio de tamaño y archivos soltados en la ventana. `Ocr` del ordenador usa Tesseract en vez de ML Kit. Los textos que dicen «móvil» los cambia `construye.sh`.
+- Compilar: `ordenador/baja.sh` una vez (librerías, voces, Java de Windows; no van en el repo) y `ordenador/construye.sh` → instalador `out/ordenador/MEMO_MemoWindows_vX.Y_AAAAMMDD.exe` (`construye.sh jar` solo compila). Versión propia (`VERSION` en `construye.sh`), aparte de la del móvil.
+- Datos del usuario en `%APPDATA%\Memo` (`files/`, `prefs/memo.txt`, `errores.txt`). No se sincroniza con el móvil: los mazos y su progreso pasan con «Exportar copia de todo» e Importar; el progreso de gramática, temario y exámenes no va en esa copia.
+
 ## Recursos
 - `libs/mlkit/` (jars, .so ARM y `res/` de las librerías que usan su R) y `assets/mlkit-google-ocr-models/`: ML Kit text-recognition 16.0.1. Desde la nube dl.google.com está bloqueado: los baja el workflow de la rama `ocr-dependencias` (GitHub Actions, `.github/scripts/bajar.py`) y se copian a mano. `build.sh` los mete en el APK (multidex, modelos sin comprimir) y el manifiesto lleva a mano lo que Gradle fusionaría.
 - `res/raw/`: `examenes.json`, `gramatica.json`, `espanol.txt`, `traducciones.txt`, `imagenes.txt`. Los 2.300 `hoeren_*.ogg` están en `hoeren/` (fuera del APK).
