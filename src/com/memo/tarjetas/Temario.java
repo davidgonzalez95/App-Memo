@@ -725,6 +725,54 @@ public class Temario {
         return null;
     }
 
+    /** Una frase de «En corto» con más contraste: lo que va en negrita (las formas que hay que saber) en el color
+     *  del día, las flechas también, y lo que va entre paréntesis (ejemplos y traducciones) en gris, para que la
+     *  regla se lea primero. El texto es el mismo, solo cambia cómo se ve. */
+    public static CharSequence claro(Context c, String x, int color) {
+        SpannableStringBuilder sb = (SpannableStringBuilder) rico(c, x);
+        for (StyleSpan st : sb.getSpans(0, sb.length(), StyleSpan.class))
+            if (st.getStyle() == Typeface.BOLD) sb.setSpan(new ForegroundColorSpan(color), sb.getSpanStart(st), sb.getSpanEnd(st), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        int par = 0, ini = -1;
+        for (int k = 0; k < sb.length(); k++) {
+            char ch = sb.charAt(k);
+            if (ch == '(') { if (par++ == 0) ini = k; }
+            else if (ch == ')' && par > 0 && --par == 0) sb.setSpan(new ForegroundColorSpan(UI.GRIS), ini, k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            else if (ch == '\u2192' && par == 0) sb.setSpan(new ForegroundColorSpan(color), k, k + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return sb;
+    }
+
+    /** «En corto» partido en frases, para leerlo como una lista y no como un bloque: corta tras «. » fuera de
+     *  paréntesis y con la negrita y la cursiva cerradas, y no antes de un número («Kap. 1»). */
+    public static List<String> frasesCortas(String x) {
+        List<String> r = new ArrayList<>();
+        int ini = 0, par = 0;
+        boolean b = false, it = false;
+        for (int k = 0; k < x.length(); k++) {
+            char ch = x.charAt(k);
+            if (ch == '\u0001') b = !b;
+            else if (ch == '\u0002') it = !it;
+            else if (ch == '(') par++;
+            else if (ch == ')') par = Math.max(0, par - 1);
+            else if (ch == '.' && par == 0) {
+                int j = k + 1;
+                boolean b2 = b, i2 = it;
+                while (j < x.length() && x.charAt(j) <= '\u0003') { if (x.charAt(j) == '\u0001') b2 = !b2; else if (x.charAt(j) == '\u0002') i2 = !i2; j++; }
+                if (j >= x.length() || x.charAt(j) != ' ' || b2 || i2) continue;
+                int m = j;
+                while (m < x.length() && (x.charAt(m) == ' ' || x.charAt(m) <= '\u0003')) m++;
+                if (m >= x.length() || Character.isDigit(x.charAt(m))) continue;
+                if (plano(x.substring(ini, j)).trim().length() < 12) continue;
+                r.add(x.substring(ini, j).trim());
+                b = b2; it = i2;
+                ini = j + 1;
+                k = j;
+            }
+        }
+        if (ini < x.length() && !plano(x.substring(ini)).trim().isEmpty()) r.add(x.substring(ini).trim());
+        return r;
+    }
+
     /** Los bloques del día sin el que ya salió en «En corto». */
     public static JSONArray sinEnCorto(Dia d, Object[] ec) {
         if (ec == null) return d.b;
@@ -849,7 +897,7 @@ public class Temario {
         return r;
     }
 
-    // Repetición espaciada sencilla, en el ajuste «temarioSRS»: {cid: [intervalo en días, vence (ms), primera vez (ms)]}.
+    // Repetición espaciada en el ajuste «temarioSRS» (formato en `tipo`), con el planificador de los mazos de vocabulario.
     public static final int NUEVAS_DIA = 20;
 
     public static JSONObject srs(Ajustes aj) {
@@ -905,14 +953,17 @@ public class Temario {
         return new int[]{Math.min(k[0], tope[0]), k[1], Math.min(k[2], tope[1])};
     }
 
+    /** Como en Mazos: aprendiendo = las que ya han cumplido su hora; para repasar = las que vencen hoy. */
     public static int[] cuentas(JSONObject s, List<Carta> l) {
         long ahora = System.currentTimeMillis();
         int n = 0, ap = 0, re = 0;
         for (Carta k : l) {
             JSONArray v = s.optJSONArray(k.cid);
-            if (v == null) n++;
-            else if (v.optDouble(0) == 0 && v.optLong(1) <= ahora + 20 * 60000L) ap++;
-            else if (v.optDouble(0) > 0 && v.optLong(1) <= ahora) re++;
+            int t = tipo(v);
+            if (t == 0) n++;
+            else if (v.optLong(1) > ahora) continue;
+            else if (t == 2) re++;
+            else ap++;
         }
         return new int[]{n, ap, re};
     }
@@ -922,72 +973,107 @@ public class Temario {
         int m = 0, j = 0, a = 0;
         for (Carta k : l) {
             JSONArray v = s.optJSONArray(k.cid);
-            if (v == null) continue;
-            double ivl = v.optDouble(0);
-            if (ivl >= 21) m++; else if (ivl > 0) j++; else a++;
+            int t = tipo(v);
+            if (t == 0) continue;
+            if (t != 2) a++;
+            else if (v.optDouble(0) >= 21) m++;
+            else j++;
         }
         return new int[]{m, j, a, l.size()};
     }
 
-    /** Lo que toca ahora: primero los repasos, luego las que se están aprendiendo y al final las nuevas. */
-    public static List<Carta> cola(JSONObject s, List<Carta> l, int[] topes) {
-        long ahora = System.currentTimeMillis();
-        List<Carta> re = new ArrayList<>(), ap = new ArrayList<>(), nu = new ArrayList<>();
-        int tope = topes[0];
+    /** Lo que toca ahora, en el mismo orden que un mazo de vocabulario (`Col.siguiente`): primero las que se están
+     *  aprendiendo y ya han cumplido su hora; luego nuevas y repasos según «Orden» de Ajustes › Diario; y al final,
+     *  solo si no queda nada más, las que se aprenden y vuelven en menos de 20 minutos. Así «Otra vez» no repite
+     *  la misma tarjeta enseguida: vuelve cuando toca su paso (con los pasos de Ajustes, igual que el vocabulario). */
+    public static List<Carta> cola(JSONObject s, List<Carta> l, int[] topes, int orden) {
+        final long ahora = System.currentTimeMillis();
+        List<Carta> ya = new ArrayList<>(), re = new ArrayList<>(), nu = new ArrayList<>(), luego = new ArrayList<>();
         for (Carta k : l) {
             JSONArray v = s.optJSONArray(k.cid);
-            if (v == null) { if (nu.size() < tope) nu.add(k); }
-            else if (v.optDouble(0) == 0 && v.optLong(1) <= ahora + 20 * 60000L) ap.add(k);
-            else if (v.optDouble(0) > 0 && v.optLong(1) <= ahora) re.add(k);
+            int t = tipo(v);
+            if (t == 0) { if (nu.size() < topes[0]) nu.add(k); continue; }
+            long due = v.optLong(1);
+            if (t == 2) { if (due <= ahora) re.add(k); }
+            else if (due <= ahora) ya.add(k);
+            else if (due <= ahora + 20 * 60000L) luego.add(k);
         }
         while (re.size() > topes[1]) re.remove(re.size() - 1);
-        re.addAll(ap);
-        re.addAll(nu);
-        return re;
+        final JSONObject fs = s;
+        java.util.Comparator<Carta> porHora = new java.util.Comparator<Carta>() {
+            @Override public int compare(Carta a, Carta b) { return Long.compare(fs.optJSONArray(a.cid).optLong(1), fs.optJSONArray(b.cid).optLong(1)); }
+        };
+        java.util.Collections.sort(ya, porHora);
+        java.util.Collections.sort(luego, porHora);
+        List<Carta> r = new ArrayList<>(ya);
+        if (orden == 1) { r.addAll(nu); r.addAll(re); } else { r.addAll(re); r.addAll(nu); }
+        r.addAll(luego);
+        return r;
     }
 
-    /** Intervalo que daría cada botón (0 Otra vez, 1 Difícil, 2 Bien, 3 Fácil), en días; negativo = minutos. */
-    public static double intervalo(JSONObject s, Carta k, int boton) {
-        JSONArray v = s.optJSONArray(k.cid);
-        double ivl = v == null ? 0 : v.optDouble(0);
-        if (boton == 0) return -1;
-        if (boton == 1) return ivl == 0 ? -6 : Math.max(1, ivl * 1.2);
-        if (boton == 2) return ivl == 0 ? 1 : Math.max(1, Math.round(ivl * 2.5));
-        return ivl == 0 ? 4 : Math.round(ivl * 3.5);
+    // Estado de una tarjeta de teoría en «temarioSRS»: [intervalo (días), vence (ms), primera vez (ms), tipo, pasos que quedan, facilidad].
+    // tipo como en Anki: 1 aprendiendo, 2 repaso, 3 reaprendiendo (0 = nueva, sin entrada). Hasta la 4.30 solo había
+    // las tres primeras posiciones: intervalo 0 = aprendiendo, > 0 = repaso.
+
+    public static int tipo(JSONArray v) {
+        if (v == null) return 0;
+        if (v.length() >= 4) return v.optInt(3);
+        return v.optDouble(0) > 0 ? 2 : 1;
     }
 
-    public static String textoIntervalo(double d) {
-        if (d < 0) return d == -1 ? "<1 min" : (int) -d + " min";
-        int n = (int) Math.round(d);
-        if (n < 30) return n + " d";
-        if (n < 365) return Math.round(n / 30.0) + " m";
-        return Math.round(n / 36.5) / 10.0 + " a";
+    /** La tarjeta de teoría como una carta de la colección, para calcularla con el mismo planificador que el vocabulario. */
+    static Col.Card carta(Col col, JSONArray v) {
+        Col.Card c = new Col.Card();
+        int t = tipo(v);
+        c.type = t;
+        c.factor = 2500;
+        if (t == 0) { c.queue = 0; return c; }
+        c.ivl = (int) Math.round(v.optDouble(0));
+        c.factor = v.length() >= 6 ? v.optInt(5, 2500) : 2500;
+        c.left = v.length() >= 5 ? v.optInt(4) : col.aj.pasosAprender().length;
+        long due = v.optLong(1), ini = col.inicioDia();
+        int dia = col.hoyCol() + (int) Math.round((due - ini) / 86400000.0);
+        if (t == 2) { c.queue = 2; c.due = dia; }
+        else if (due >= ini + 86400000L) { c.queue = 3; c.due = dia; }
+        else { c.queue = 1; c.due = due / 1000; }
+        if (v.length() < 5 && t == 1) c.queue = 0;   // de antes de la 4.31: vuelve a empezar los pasos
+        return c;
     }
 
-    public static void responde(Context c, Ajustes aj, JSONObject s, Carta k, int boton, long ms) {
+    /** Lo que haría cada botón (0 Otra vez, 1 Difícil, 2 Bien, 3 Fácil): el mismo cálculo que los mazos de vocabulario. */
+    public static Col.Paso paso(Col col, JSONObject s, Carta k, int boton) {
+        return col.calcula(carta(col, s.optJSONArray(k.cid)), boton + 1);
+    }
+
+    public static void responde(Context c, Col col, JSONObject s, Carta k, int boton, long ms) {
         try {
             JSONArray v = s.optJSONArray(k.cid);
-            anota(c, k.cid, boton, v, intervalo(s, k, boton), ms);
+            Col.Paso p = paso(col, s, k, boton);
+            anota(c, k.cid, boton, v, p, ms);
             long ini = v == null ? System.currentTimeMillis() : v.optLong(2);
-            double d = intervalo(s, k, boton);
+            long vence = p.queue == 1 ? p.due * 1000L : col.inicioDia() + (p.due - col.hoyCol()) * 86400000L;
             JSONArray n = new JSONArray();
-            if (d < 0) { n.put(0); n.put(System.currentTimeMillis() + (long) (-d * 60000L)); }
-            else { n.put(d); n.put(inicioHoy() + Math.round(d) * 86400000L); }
+            n.put(p.type == 1 ? 0 : p.ivl);
+            n.put(vence);
             n.put(ini);
+            n.put(p.type);
+            n.put(p.left);
+            n.put(p.factor);
             s.put(k.cid, n);
-            aj.pon("temarioSRS", s.toString());
+            col.aj.pon("temarioSRS", s.toString());
         } catch (Exception e) { /* nada */ }
     }
 
 
     // ---------------- Historial de repasos de las tarjetas de teoría (desde la 4.24) ----------------
-    // files/temario_log.txt, una línea por respuesta: ms|cid|botón 1-4|tipo (0 aprendiendo, 1 repaso)|intervalo antes|intervalo nuevo|ms pensando.
+    // files/temario_log.txt, una línea por respuesta: ms|cid|botón 1-4|tipo (0 aprendiendo, 1 repaso, 2 reaprendiendo)|intervalo antes|intervalo nuevo|ms pensando.
     // Los intervalos van como en el revlog de Anki: días si es positivo, segundos en negativo.
 
-    static void anota(Context c, String cid, int boton, JSONArray antes, double nuevo, long ms) {
-        double ivl = antes == null ? 0 : antes.optDouble(0);
-        int tipo = ivl > 0 ? 1 : 0;
-        long ni = nuevo < 0 ? Math.round(nuevo * 60) : Math.round(nuevo);
+    static void anota(Context c, String cid, int boton, JSONArray antes, Col.Paso p, long ms) {
+        int t = tipo(antes);
+        double ivl = t == 2 ? antes.optDouble(0) : 0;
+        int tipo = t == 2 ? 1 : t == 3 ? 2 : 0;
+        long ni = p.queue == 2 ? p.ivl : -p.segundos;
         String l = System.currentTimeMillis() + "|" + cid + "|" + (boton + 1) + "|" + tipo + "|" + Math.round(ivl) + "|" + ni + "|" + Math.max(0, Math.min(ms, 60000)) + "\n";
         try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "temario_log.txt"), true)) {
             o.write(l.getBytes("UTF-8"));
@@ -1027,11 +1113,9 @@ public class Temario {
                 int h = p == 0 ? (k.d.g.startsWith("Repaso A1") ? 0 : 1) : 0;
                 JSONArray v = s.optJSONArray(k.cid);
                 int queue = 0, type = 0, ivl = 0, due = 0;
-                if (v != null) {
-                    double d = v.optDouble(0);
-                    if (d > 0) { queue = 2; type = 2; ivl = (int) Math.round(d); due = hoyCol + (int) Math.round((v.optLong(1) - hoy) / 86400000.0); }
-                    else { queue = 1; type = 1; }
-                }
+                int t = tipo(v);
+                if (t == 2) { queue = 2; type = 2; ivl = (int) Math.round(v.optDouble(0)); due = hoyCol + (int) Math.round((v.optLong(1) - hoy) / 86400000.0); }
+                else if (t != 0) { queue = 1; type = t; ivl = (int) Math.round(v.optDouble(0)); }
                 db.execSQL("INSERT INTO cards VALUES (" + id + "," + didStats(p, h) + "," + queue + "," + type + "," + ivl + "," + due + ",2500)");
             }
             // Repasos anotados desde la 4.24.

@@ -157,7 +157,7 @@ public class TemarioActivity extends Activity {
     void tarjeta() {
         contenido.removeAllViews();
         int[] tp = Temario.topes(this, col.aj, srs, getIntent().getIntExtra("pad", 0), getIntent().getIntExtra("hijo", -1));
-        List<Temario.Carta> q = Temario.cola(srs, cartas, tp);
+        List<Temario.Carta> q = Temario.cola(srs, cartas, tp, col.aj.entero("ordenCola", 1));
         int[] k = Temario.cuentas(srs, cartas, tp);
         SpannableStringBuilder sb = new SpannableStringBuilder();
         int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
@@ -178,6 +178,18 @@ public class TemarioActivity extends Activity {
                     : "Has hecho todas las tarjetas de teoría que tocaban. Mañana salen las nuevas y vuelven las que toque repasar.", 15, UI.GRIS);
             contenido.addView(e);
             UI.margen(e, this, 0, 8, 0, 0);
+            // Como en un mazo de vocabulario: si alguna se está aprendiendo, cuándo vuelve.
+            long prox = Long.MAX_VALUE, ahora = System.currentTimeMillis(), finDia = col.inicioDia() + 86400000L;
+            for (Temario.Carta x : cartas) {
+                org.json.JSONArray v = srs.optJSONArray(x.cid);
+                int tp2 = Temario.tipo(v);
+                if (tp2 == 1 || tp2 == 3) { long d = v.optLong(1); if (d > ahora && d < finDia) prox = Math.min(prox, d); }
+            }
+            if (prox != Long.MAX_VALUE) {
+                TextView pr = UI.texto(this, "La siguiente tarjeta en aprendizaje vuelve en " + Col.etiqueta((prox - ahora) / 1000) + ".", 14, UI.GRIS);
+                contenido.addView(pr);
+                UI.margen(pr, this, 0, 8, 0, 0);
+            }
             TextView v = boton("Volver", false, 0);
             v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { finish(); } });
             ponPie(v);
@@ -247,29 +259,34 @@ public class TemarioActivity extends Activity {
             dia.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abreDia(TemarioActivity.this, c.d, null); } });
             contenido.addView(dia);
             LinearLayout fila = UI.fila(this);
+            // Los mismos botones que al estudiar un mazo de vocabulario: intervalo arriba, nombre debajo, y los
+            // intervalos de Ajustes (pasos de aprendizaje, al fallar, graduar, fácil), calculados con `Col.calcula`.
             String[] nom = {"Otra vez", "Difícil", "Bien", "Fácil"};
-            int[] col4 = {UI.ROJO, UI.NARANJA, UI.VERDE, UI.AZUL};
+            int[] colores = {UI.ROJO, UI.GRIS, UI.VERDE, UI.AZUL};
+            int[] fondos = {UI.ROJO_SUAVE, UI.PIEDRA, UI.VERDE_SUAVE, UI.AZUL_SUAVE};
             for (int i = 0; i < 4; i++) {
                 final int bt = i;
-                TextView b = UI.boton(this, "", false);
-                SpannableStringBuilder s = new SpannableStringBuilder(nom[i] + "\n");
-                s.setSpan(new android.text.style.ForegroundColorSpan(col4[i]), 0, nom[i].length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                int a = s.length();
-                s.append(Temario.textoIntervalo(Temario.intervalo(srs, c, i)));
-                s.setSpan(new android.text.style.ForegroundColorSpan(UI.GRIS), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                s.setSpan(new android.text.style.StyleSpan(Typeface.NORMAL), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                s.setSpan(new android.text.style.RelativeSizeSpan(0.8f), a, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                b.setText(s);
-                b.setTextSize(14 * UI.ESCALA);
-                b.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
+                Col.Paso p = Temario.paso(col, srs, c, i);
+                LinearLayout b = UI.columna(this);
+                b.setGravity(Gravity.CENTER);
+                b.setBackground(UI.redondo(fondos[i], 13, this));
+                b.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 10));
+                TextView iv = UI.texto(this, Col.etiqueta(p.segundos), 12.5f, colores[i]);
+                iv.setGravity(Gravity.CENTER);
+                b.addView(iv);
+                TextView n = UI.negrita(this, nom[i], 14.5f, colores[i] == UI.GRIS ? UI.TINTA : colores[i]);
+                n.setGravity(Gravity.CENTER);
+                b.addView(n);
+                UI.pulsable(b);
                 b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-                    Temario.responde(TemarioActivity.this, col.aj, srs, c, bt, System.currentTimeMillis() - cartaDesde);
+                    Temario.responde(TemarioActivity.this, col, srs, c, bt, System.currentTimeMillis() - cartaDesde);
                     vuelta = false;
                     tarjeta();
                     arriba();
                 } });
-                fila.addView(b, UI.lpPeso(1));
-                if (i > 0) UI.margen(b, this, 6, 0, 0, 0);
+                LinearLayout.LayoutParams lp = UI.lpPeso(1);
+                if (i > 0) lp.leftMargin = UI.dp(this, 8);
+                fila.addView(b, lp);
             }
             pie.removeAllViews();
             pie.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -957,11 +974,27 @@ public class TemarioActivity extends Activity {
             e.setLetterSpacing(0.1f);
             e.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             box.addView(e);
-            TextView tx = UI.texto(a, "", 15.5f, UI.TINTA);
-            tx.setText(Temario.rico(a, (String) ec[0]));
-            tx.setLineSpacing(UI.dp(a, 4), 1.1f);
-            box.addView(tx);
-            UI.margen(tx, a, 0, 6, 0, 0);
+            // Una frase por línea, con su punto: un párrafo entero de reglas y ejemplos costaba de leer.
+            java.util.List<String> fr = Temario.frasesCortas((String) ec[0]);
+            if (fr.size() < 2) {
+                TextView tx = UI.texto(a, "", 15.5f, UI.TINTA);
+                tx.setText(Temario.claro(a, (String) ec[0], color));
+                tx.setLineSpacing(UI.dp(a, 4), 1.1f);
+                box.addView(tx);
+                UI.margen(tx, a, 0, 6, 0, 0);
+            } else {
+                for (int i = 0; i < fr.size(); i++) {
+                    LinearLayout p = UI.fila(a);
+                    p.setGravity(Gravity.TOP);
+                    p.addView(UI.texto(a, "\u2022", 15.5f, color), new LinearLayout.LayoutParams(UI.dp(a, 20), ViewGroup.LayoutParams.WRAP_CONTENT));
+                    TextView tv = UI.texto(a, "", 15.5f, UI.TINTA);
+                    tv.setText(Temario.claro(a, fr.get(i), color));
+                    tv.setLineSpacing(UI.dp(a, 5), 1.1f);
+                    p.addView(tv, UI.lpPeso(1f));
+                    box.addView(p, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    UI.margen(p, a, 0, i == 0 ? 8 : 12, 0, 0);
+                }
+            }
             caja.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(box, a, 0, 16, 0, 0);
         }

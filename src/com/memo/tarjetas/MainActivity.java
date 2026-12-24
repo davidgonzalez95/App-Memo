@@ -548,11 +548,19 @@ public class MainActivity extends Activity {
         pieSeg.setPadding(UI.dp(this, 20), UI.dp(this, 10), UI.dp(this, 20), UI.dp(this, 10));
         pieSeg.addView(seg, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         abajo.addView(pieSeg);
-        pg[0].addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (sel == 0) {
-            mazosTeoria(c);
-            return pg[0];
+            // Mazos: la misma página que la pestaña Mazos (cabecera de 44 dp que se desliza con la lista, sin raya
+            // debajo, y el mismo hueco antes de la primera fila), así los mazos de las dos pestañas empiezan a la misma altura.
+            LinearLayout todo = UI.columna(this);
+            ScrollView sm = new ScrollView(this);
+            LinearLayout cm = pagina(sm, "Gramática", engranaje());
+            cm.getChildAt(0).setMinimumHeight(UI.dp(this, 44));
+            mazosTeoria(cm);
+            todo.addView(sm, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            todo.addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return todo;
         }
+        pg[0].addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (sel == 2) {
             LinearLayout ej = UI.columna(this);
             c.addView(ej, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -660,9 +668,16 @@ public class MainActivity extends Activity {
 
     void mazosTeoria(LinearLayout c) {
         org.json.JSONObject s = Temario.srs(col.aj);
+        // El mismo hueco que la fila de columnas de Mazos (`cabM`: margen 8, texto de 12 sp vacío y 8 debajo) y la raya de arriba.
+        LinearLayout cabM = UI.fila(this);
+        cabM.setPadding(UI.dp(this, 26), 0, UI.dp(this, 2), UI.dp(this, 8));
+        cabM.addView(UI.texto(this, "", 12, UI.GRIS), UI.lpPeso(1));
+        c.addView(cabM);
+        UI.margen(cabM, this, 0, 8, 0, 0);
+        ((LinearLayout.LayoutParams) cabM.getLayoutParams()).width = ViewGroup.LayoutParams.MATCH_PARENT;
         LinearLayout lista = UI.columna(this);
         c.addView(lista, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(lista, this, 0, 8, 0, 0);
+        lista.addView(UI.linea(this));
         for (int pad = 0; pad < Temario.MAZOS.length; pad++) {
             java.util.List<Temario.Carta> todas = Temario.cartasMazo(this, pad, -1);
             final boolean pl = col.aj.si("temPleg_" + pad, false);
@@ -677,7 +692,7 @@ public class MainActivity extends Activity {
         lista.addView(UI.linea(this));
         int hoy = Temario.nuevasHoy(s);
         TextView t = UI.texto(this, hoy > 0 ? "Hoy has visto " + hoy + (hoy == 1 ? " tarjeta nueva" : " tarjetas nuevas") + " de teoría."
-                : "Hoy aún no has repasado la teoría. Toca un mazo para empezar.", 14, UI.GRIS);
+                : "Hoy aún no has repasado la teoría. Toca un mazo para empezar.", 12.5f, UI.GRIS);
         c.addView(t);
         UI.margen(t, this, 0, 16, 0, 0);
     }
@@ -792,11 +807,12 @@ public class MainActivity extends Activity {
         for (final Temario.Carta k : cs) {
             org.json.JSONArray v = s.optJSONArray(k.cid);
             String est;
-            if (v == null) est = "nueva";
-            else if (v.optDouble(0) == 0) est = "aprendiendo";
+            int t = Temario.tipo(v);
+            if (t == 0) est = "nueva";
+            else if (t != 2) est = "aprendiendo";
             else {
                 long dias = Math.round((v.optLong(1) - hoy) / 86400000.0);
-                est = dias <= 0 ? "hoy" : "en " + Temario.textoIntervalo(dias);
+                est = dias <= 0 ? "hoy" : "en " + Col.etiqueta(dias * 86400L);
             }
             h.opcion(k.q, est, new Runnable() { @Override public void run() { TemarioActivity.abreDia(MainActivity.this, k.d, null); } });
         }
@@ -2620,7 +2636,7 @@ public class MainActivity extends Activity {
                 h.muestra();
             }
         });
-        interruptor(t, "Separar tarjetas hermanas", "ES→DE y DE→ES de una palabra no salen el mismo día, como en Anki", "enterrarHermanas", aj.si("enterrarHermanas", true));
+        interruptor(t, "Separar tarjetas hermanas", "Al responder ES→DE, DE→ES espera a mañana (y al revés)", "separarHermanas", aj.si("separarHermanas", true));
         } else if (sec == 1) {
         texto(t, "Pasos de aprendizaje", "En minutos: 60 720 = 1 h y 12 h", "pasos", aj.pasosTexto());
         texto(t, "Pasos al fallar", "En minutos", "pasosRe", col.aj.pasosReaprender().length == 0 ? "10" : unir(aj.pasosReaprender()));
@@ -2729,7 +2745,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.30", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.34", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
