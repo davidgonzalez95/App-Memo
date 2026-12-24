@@ -111,10 +111,10 @@ Verbraucherschützer fordern daher mehr Transparenz. Bewerberinnen und Bewerber 
  ("die Nutzungsbedingungen eines Coworking-Space",
   ["Mitgliedschaft und Tarife","Kündigung","Nutzung der Besprechungsräume","Haftung für persönliche Gegenstände","Telefonieren und Lautstärke","Gäste","Internet und Datenschutz","Reinigung"],
   "Nutzungsbedingungen · Coworking „Werkbank“",
-  ("Die Mitgliedschaft kann als Tagespass, Zehnerkarte oder Monatsvertrag abgeschlossen werden. Monatsmitglieder erhalten einen eigenen Schlüssel und können die Räume rund um die Uhr nutzen.","a"),
-  [("Die Konferenzräume im ersten Stock können von Mitgliedern bis zu vier Stunden pro Woche kostenlos gebucht werden. Darüber hinaus wird eine Gebühr von 15 € pro Stunde berechnet. Bitte stornieren Sie nicht benötigte Buchungen rechtzeitig.","c","Reserva de salas de reuniones."),
-   ("Für Wertgegenstände, die in den Räumen zurückgelassen werden, übernimmt die Werkbank keine Verantwortung. Mitglieder können gegen eine geringe Gebühr ein abschließbares Fach mieten.","d","Responsabilidad por objetos personales. La a es trampa por la «Gebühr», pero trata de otra cosa."),
-   ("Im offenen Arbeitsbereich bitten wir um Rücksicht. Längere Gespräche – auch per Video – sind ausschließlich in den Telefonkabinen zu führen. Kopfhörer werden empfohlen.","e","Llamadas y volumen.")])),
+  ("Die Mitgliedschaft kann als Tagespass, Zehnerkarte oder Monatsvertrag abgeschlossen werden. Monatsmitglieder erhalten einen eigenen Schlüssel und können die Räume rund um die Uhr nutzen. Tagespässe gelten von 8 bis 20 Uhr und sind nicht auf andere Personen übertragbar. Ein Wechsel in eine andere Preisgruppe ist jeweils zum Ersten des Folgemonats möglich.","a"),
+  [("Die Konferenzräume im ersten Stock können von Mitgliedern bis zu vier Stunden pro Woche kostenlos gebucht werden. Darüber hinaus wird eine Gebühr von 15 € pro Stunde berechnet. Bitte stornieren Sie nicht benötigte Buchungen rechtzeitig. Beamer, Leinwand und Tafel sind im Preis enthalten. Nach der Benutzung sind Tische und Stühle wieder so aufzustellen, wie es der Aushang neben der Tür zeigt.","c","Reserva de salas de reuniones."),
+   ("Für Wertgegenstände, die in den Räumen zurückgelassen werden, übernimmt die Werkbank keine Verantwortung. Mitglieder können gegen eine geringe Gebühr ein abschließbares Fach mieten. Dies gilt auch für Laptops, die während einer Pause unbeaufsichtigt auf dem Tisch bleiben, sowie für Kleidung an der Garderobe. Gefundene Sachen bewahrt der Empfang drei Monate lang auf.","d","Responsabilidad por objetos personales. La a es trampa por la «Gebühr», pero trata de otra cosa."),
+   ("Im offenen Arbeitsbereich bitten wir um Rücksicht. Längere Gespräche – auch per Video – sind ausschließlich in den Telefonkabinen zu führen. Kopfhörer werden empfohlen. Klingeltöne sind auszuschalten. Wer sich gestört fühlt, kann sich an das Team am Empfang wenden. Für ein kurzes Gespräch unter Kollegen bieten sich außerdem die Küche und die Dachterrasse an.","e","Llamadas y volumen.")])),
 ]
 B2_LESEN+=[
 B2(3,
@@ -196,10 +196,10 @@ Wie das Zusammenleben langfristig gelingen kann, ist offen. Einig sind sich die 
  ("die Benutzungsordnung einer Universitätsbibliothek",
   ["Zugang und Bibliotheksausweis","Ausleihfristen","Arbeitsplätze und Gruppenräume","Essen und Trinken","Mahngebühren","Fernleihe","Kopieren und Scannen","Verlust von Medien"],
   "Benutzungsordnung · Universitätsbibliothek",
-  ("Die Bibliothek steht allen Studierenden und Beschäftigten der Universität offen. Externe Nutzer können gegen eine Jahresgebühr von 20 € einen Ausweis erhalten.","a"),
-  [("Bücher, die in unserem Bestand nicht vorhanden sind, können aus anderen Bibliotheken bestellt werden. Pro Bestellung wird eine Gebühr von 1,50 € erhoben. Die Lieferzeit beträgt in der Regel zwei Wochen.","f","Préstamo interbibliotecario. La e es trampa por la tasa."),
-   ("In den Lesesälen sind nur verschlossene Getränkeflaschen erlaubt. Speisen dürfen ausschließlich in der Cafeteria im Erdgeschoss verzehrt werden.","d","Comer y beber."),
-   ("Wird ein ausgeliehenes Buch nicht zurückgegeben oder beschädigt, muss der Nutzer die Kosten für die Wiederbeschaffung übernehmen. Zusätzlich fällt eine Bearbeitungsgebühr von 10 € an.","h","Pérdida de medios. La e (recargos por retraso) es trampa.")])),
+  ("Die Bibliothek steht allen Studierenden und Beschäftigten der Universität offen. Externe Nutzer können gegen eine Jahresgebühr von 20 € einen Ausweis erhalten. Er ist persönlich und darf nicht an andere weitergegeben werden. Bei einem Umzug ist die neue Anschrift innerhalb von vier Wochen mitzuteilen. Schülerinnen und Schüler ab 16 Jahren sind von der Zahlung befreit.","a"),
+  [("Bücher, die in unserem Bestand nicht vorhanden sind, können aus anderen Bibliotheken bestellt werden. Pro Bestellung wird eine Gebühr von 1,50 € erhoben. Die Lieferzeit beträgt in der Regel zwei Wochen. Sobald der gewünschte Titel eingetroffen ist, werden Sie per E-Mail benachrichtigt und können ihn an der Information abholen. Einige besonders wertvolle Werke dürfen auf Wunsch der verleihenden Einrichtung nur im Haus eingesehen werden.","f","Préstamo interbibliotecario. La e es trampa por la tasa."),
+   ("In den Lesesälen sind nur verschlossene Getränkeflaschen erlaubt. Speisen dürfen ausschließlich in der Cafeteria im Erdgeschoss verzehrt werden. Kaffee aus dem Automaten darf auch in der Eingangshalle verzehrt werden, nicht aber in der Nähe der Regale. Bei Verstößen kann das Personal Sie bitten, den Raum zu verlassen.","d","Comer y beber."),
+   ("Wird ein ausgeliehenes Buch nicht zurückgegeben oder beschädigt, muss der Nutzer die Kosten für die Wiederbeschaffung übernehmen. Zusätzlich fällt eine Bearbeitungsgebühr von 10 € an. Alternativ kann nach Absprache ein gleichwertiges Exemplar derselben Auflage beschafft werden. Bitte prüfen Sie deshalb schon beim Ausleihen, ob Seiten fehlen oder Flecken vorhanden sind, und melden Sie dies sofort an der Theke.","h","Pérdida de medios. La e (recargos por retraso) es trampa.")])),
 ]
 B2_LESEN+=[
 B2(4,
@@ -281,10 +281,10 @@ Die Europäische Zentralbank hat angekündigt, Bargeld auch in Zukunft zu erhalt
  ("die Hausordnung einer Wohnanlage",
   ["Ruhezeiten","Müllentsorgung","Treppenhaus und Flure","Haustiere","Grillen auf Balkonen","Waschküche","Fahrräder und Kinderwagen","Schäden und Reparaturen"],
   "Hausordnung · Wohnanlage Lindenhof",
-  ("Von 13 bis 15 Uhr und von 22 bis 6 Uhr ist Rücksicht auf die Nachtruhe zu nehmen. Musikinstrumente dürfen in dieser Zeit nicht gespielt werden.","a"),
-  [("Die Benutzung der Waschmaschinen im Keller ist nach dem ausgehängten Plan geregelt. Nach dem Waschen sind die Geräte zu reinigen und die Wäsche spätestens am nächsten Tag abzunehmen.","f","Lavandería."),
-   ("Wer einen Schaden in seiner Wohnung oder im Haus bemerkt, muss diesen unverzüglich der Hausverwaltung melden. Für Reparaturen, die durch Mieter verursacht wurden, haften diese selbst.","h","Daños y reparaciones."),
-   ("Das Treppenhaus dient als Fluchtweg und ist stets freizuhalten. Schuhe, Pflanzen oder sonstige Gegenstände dürfen dort nicht abgestellt werden. Für Fahrräder steht ein eigener Raum zur Verfügung.","c","Escalera y pasillos. La g es trampa: las bicis solo se mencionan al final.")])),
+  ("Von 13 bis 15 Uhr und von 22 bis 6 Uhr ist Rücksicht auf die Nachtruhe zu nehmen. Musikinstrumente dürfen in dieser Zeit nicht gespielt werden. An Sonn- und Feiertagen gilt dies ganztägig für Arbeiten mit Bohrmaschinen oder ähnlichen Geräten. Private Feste sind den Nachbarn einige Tage vorher durch einen Aushang anzukündigen.","a"),
+  [("Die Benutzung der Waschmaschinen im Keller ist nach dem ausgehängten Plan geregelt. Nach dem Waschen sind die Geräte zu reinigen und die Wäsche spätestens am nächsten Tag abzunehmen. Wer seinen Termin nicht wahrnehmen kann, darf ihn mit einer anderen Partei tauschen. Das Trocknen in der Wohnung ist wegen der Gefahr von Schimmel nach Möglichkeit zu vermeiden. Die Kellertür bleibt aus Sicherheitsgründen verschlossen.","f","Lavandería."),
+   ("Wer einen Schaden in seiner Wohnung oder im Haus bemerkt, muss diesen unverzüglich der Hausverwaltung melden. Für Reparaturen, die durch Mieter verursacht wurden, haften diese selbst. Bei einem Wasserrohrbruch oder Heizungsausfall am Wochenende rufen Sie bitte die Notrufnummer an, die neben den Briefkästen aushängt. Handwerkern ist nach vorheriger Ankündigung Zutritt zur Wohnung zu gewähren.","h","Daños y reparaciones."),
+   ("Das Treppenhaus dient als Fluchtweg und ist stets freizuhalten. Schuhe, Pflanzen oder sonstige Gegenstände dürfen dort nicht abgestellt werden. Für Fahrräder steht ein eigener Raum zur Verfügung. Die Haustür ist ab 22 Uhr zu schließen, darf jedoch nicht abgeschlossen werden. Gereinigt werden die Stufen einmal wöchentlich durch eine Firma, grober Schmutz ist vom Verursacher sofort selbst zu beseitigen.","c","Escalera y pasillos. La g es trampa: las bicis solo se mencionan al final.")])),
 ]
 B2_LESEN+=[
 B2(5,
@@ -366,10 +366,10 @@ Ganz ablegen müsse man die Hilfsbereitschaft übrigens nicht, betont die Psycho
  ("die Teilnahmebedingungen eines Volkshochschulkurses",
   ["Anmeldung","Kursgebühren und Ermäßigungen","Rücktritt","Kursausfall","Teilnahmebescheinigung","Haftung","Datenschutz","Lehrmaterial"],
   "Allgemeine Geschäftsbedingungen · Volkshochschule",
-  ("Anmeldungen sind online, telefonisch oder persönlich möglich und verbindlich. Sie erhalten eine schriftliche Bestätigung.","a"),
-  [("Schüler, Studierende und Empfänger von Sozialleistungen erhalten auf Nachweis 30 % Nachlass. Die Gebühr ist vor Kursbeginn vollständig zu überweisen.","b","Tasas y descuentos."),
-   ("Kommt ein Kurs wegen zu geringer Teilnehmerzahl nicht zustande, werden Sie spätestens drei Tage vorher informiert. Bereits gezahlte Gebühren werden vollständig erstattet.","d","Cancelación del curso. La c es trampa: aquí no se retira el alumno."),
-   ("Wer mindestens 75 % der Termine besucht hat, kann am Ende des Kurses eine Bestätigung über seine Teilnahme erhalten.","e","Certificado de asistencia.")])),
+  ("Anmeldungen sind online, telefonisch oder persönlich möglich und verbindlich. Sie erhalten eine schriftliche Bestätigung. Bei Sprachkursen empfehlen wir, zuvor den kostenlosen Einstufungstest auf unserer Internetseite zu machen. Ist die Gruppe bereits voll, setzen wir Sie auf Wunsch auf eine Warteliste und rufen Sie an, sobald ein Platz frei wird.","a"),
+  [("Schüler, Studierende und Empfänger von Sozialleistungen erhalten auf Nachweis 30 % Nachlass. Die Gebühr ist vor Kursbeginn vollständig zu überweisen. Bei Kursen, die mehr als 200 € kosten, ist auf Antrag eine Zahlung in zwei Raten möglich. Mehrere Vergünstigungen können nicht miteinander kombiniert werden. Für Einzelveranstaltungen gilt der angegebene Preis.","b","Tasas y descuentos."),
+   ("Kommt ein Kurs wegen zu geringer Teilnehmerzahl nicht zustande, werden Sie spätestens drei Tage vorher informiert. Bereits gezahlte Gebühren werden vollständig erstattet. Dasselbe gilt, wenn die Kursleitung längerfristig erkrankt und kein Ersatz gefunden werden kann. Einzelne Termine, die aus diesem Grund entfallen, werden am Ende des Semesters nachgeholt. Weitere Ansprüche bestehen nicht.","d","Cancelación del curso. La c es trampa: aquí no se retira el alumno."),
+   ("Wer mindestens 75 % der Termine besucht hat, kann am Ende des Kurses eine Bestätigung über seine Teilnahme erhalten. Sie enthält den Titel, die Dauer und die wichtigsten Inhalte und wird von vielen Arbeitgebern anerkannt. Bitte sagen Sie der Kursleitung spätestens in der vorletzten Stunde Bescheid, wenn Sie ein solches Dokument benötigen.","e","Certificado de asistencia.")])),
 ]
 B2_LESEN+=[
 B2(6,
@@ -451,10 +451,10 @@ Ganz verteufeln will der Mediziner die Geräte allerdings nicht. Für manche Men
  ("die Benutzungsordnung eines Schwimmbads",
   ["Öffnungszeiten","Eintrittspreise","Kinder und Jugendliche","Verhalten im Becken","Sprunganlage","Fundsachen","Kleidung","Hausrecht"],
   "Badeordnung · Hallenbad Nord",
-  ("Das Bad ist montags bis freitags von 6.30 bis 21 Uhr, am Wochenende von 8 bis 18 Uhr geöffnet. Einlass ist bis eine Stunde vor Schließung.","a"),
-  [("Kinder unter acht Jahren dürfen das Bad nur in Begleitung einer erwachsenen Person besuchen. Nichtschwimmer müssen sich im Lehrschwimmbecken aufhalten.","c","Niños y jóvenes."),
-   ("Gegenstände, die im Bad gefunden werden, sind an der Kasse abzugeben. Sie werden vier Wochen aufbewahrt und danach dem städtischen Fundbüro übergeben.","f","Objetos perdidos."),
-   ("Das Personal ist berechtigt, Personen, die gegen diese Ordnung verstoßen, des Bades zu verweisen. In schweren Fällen kann ein Hausverbot ausgesprochen werden.","h","Derecho de admisión. La d es trampa: no habla de conducta concreta en el agua.")])),
+  ("Das Bad ist montags bis freitags von 6.30 bis 21 Uhr, am Wochenende von 8 bis 18 Uhr geöffnet. Einlass ist bis eine Stunde vor Schließung. An gesetzlichen Feiertagen sowie in den ersten beiden Augustwochen bleibt es geschlossen. Für Vereine und Schulklassen können vormittags einzelne Bahnen gesperrt sein. Die Termine hängen am Eingang aus.","a"),
+  [("Kinder unter acht Jahren dürfen das Bad nur in Begleitung einer erwachsenen Person besuchen. Nichtschwimmer müssen sich im Lehrschwimmbecken aufhalten. Schwimmflügel und Schwimmnudeln verleiht das Personal kostenlos. Wir weisen darauf hin, dass die Aufsichtspflicht auch dann bei den Eltern liegt, wenn eine Schwimmmeisterin in der Nähe ist. Geburtstagsfeiern sind vorher anzumelden.","c","Niños y jóvenes."),
+   ("Gegenstände, die im Bad gefunden werden, sind an der Kasse abzugeben. Sie werden vier Wochen aufbewahrt und danach dem städtischen Fundbüro übergeben. Bei Schlüsseln, Schmuck und Geldbörsen erfolgt die Übergabe bereits nach drei Tagen. Wer etwas vermisst, wird gebeten, es möglichst genau zu beschreiben. Badekleidung wird aus hygienischen Gründen nicht aufgehoben.","f","Objetos perdidos."),
+   ("Das Personal ist berechtigt, Personen, die gegen diese Ordnung verstoßen, des Bades zu verweisen. In schweren Fällen kann ein Hausverbot ausgesprochen werden. Das bereits gezahlte Eintrittsgeld wird in diesen Fällen nicht zurückgegeben. Den Anweisungen der Mitarbeitenden ist unverzüglich Folge zu leisten, insbesondere bei einem Alarm. Beschwerden richten Sie bitte schriftlich an die Leitung.","h","Derecho de admisión. La d es trampa: no habla de conducta concreta en el agua.")])),
 ]
 B2_LESEN+=[
 B2(7,
@@ -536,10 +536,10 @@ Und wie steht es mit dem Akzent? „Ein leichter Akzent ist kein Zeichen von Ver
  ("die Geschäftsbedingungen eines Fitnessstudios",
   ["Vertragslaufzeit","Kündigung","Ruhen der Mitgliedschaft","Öffnungszeiten","Haftung","Gesundheitliche Voraussetzungen","Hausordnung","Preisänderungen"],
   "Allgemeine Geschäftsbedingungen · FitPoint",
-  ("Der Vertrag wird für eine Mindestlaufzeit von zwölf Monaten geschlossen und verlängert sich danach jeweils um einen Monat.","a"),
-  [("Bei Krankheit, Schwangerschaft oder einem längeren Auslandsaufenthalt kann die Mitgliedschaft auf Antrag für bis zu sechs Monate ausgesetzt werden. In dieser Zeit fallen keine Beiträge an.","c","Suspensión temporal. La b es trampa: no se rescinde."),
-   ("Vor Beginn des Trainings empfehlen wir eine ärztliche Untersuchung. Mitglieder mit Herz-Kreislauf-Erkrankungen müssen eine Bescheinigung vorlegen, dass gegen das Training keine Bedenken bestehen.","f","Requisitos de salud."),
-   ("Erhöht FitPoint die Beiträge, wird dies mindestens sechs Wochen vorher mitgeteilt. Das Mitglied hat in diesem Fall ein Sonderkündigungsrecht.","h","Cambios de precio. La b es trampa: la rescisión es solo consecuencia.")])),
+  ("Der Vertrag wird für eine Mindestlaufzeit von zwölf Monaten geschlossen und verlängert sich danach jeweils um einen Monat. Auf Wunsch kann auch ein Zeitraum von 24 Monaten vereinbart werden, für den ein günstigerer Tarif gilt. Eine kostenlose Probewoche ist einmalig möglich und wird nicht angerechnet.","a"),
+  [("Bei Krankheit, Schwangerschaft oder einem längeren Auslandsaufenthalt kann die Mitgliedschaft auf Antrag für bis zu sechs Monate ausgesetzt werden. In dieser Zeit fallen keine Beiträge an. Der Antrag ist schriftlich mit einem geeigneten Nachweis einzureichen. Rückwirkend ist dies nicht möglich. Die Laufzeit des Vertrages verlängert sich um die Dauer der Unterbrechung, der Mitgliedsausweis bleibt gültig.","c","Suspensión temporal. La b es trampa: no se rescinde."),
+   ("Vor Beginn des Trainings empfehlen wir eine ärztliche Untersuchung. Mitglieder mit Herz-Kreislauf-Erkrankungen müssen eine Bescheinigung vorlegen, dass gegen das Training keine Bedenken bestehen. Bei Schmerzen oder Schwindel ist die Übung sofort abzubrechen und ein Trainer zu informieren. Schwangeren raten wir, sich vorab beraten zu lassen. In der ersten Woche erstellt unser Team mit Ihnen einen persönlichen Plan.","f","Requisitos de salud."),
+   ("Erhöht FitPoint die Beiträge, wird dies mindestens sechs Wochen vorher mitgeteilt. Das Mitglied hat in diesem Fall ein Sonderkündigungsrecht. Darauf weisen wir in der Mitteilung ausdrücklich hin. Reagiert das Mitglied innerhalb von vier Wochen nicht, gilt die neue Regelung als angenommen. Senkungen, etwa durch eine niedrigere Mehrwertsteuer, geben wir ohne weitere Ankündigung weiter.","h","Cambios de precio. La b es trampa: la rescisión es solo consecuencia.")])),
 ]
 B2_LESEN+=[
 B2(8,
@@ -621,10 +621,10 @@ Dass Vinyl das Streaming verdrängen wird, glaubt niemand ernsthaft. Am Gesamtum
  ("die Mietbedingungen eines Ferienhauses",
   ["Buchung und Anzahlung","Anreise und Abreise","Endreinigung","Haustiere","Rauchen","Stornierung","Schäden","Höchstbelegung"],
   "Mietbedingungen · Ferienhaus Seeblick",
-  ("Mit der Buchungsbestätigung wird eine Anzahlung von 30 % des Mietpreises fällig. Der Restbetrag ist bis spätestens vier Wochen vor Anreise zu überweisen.","a"),
-  [("Das Haus steht am Anreisetag ab 16 Uhr zur Verfügung und muss am Abreisetag bis 10 Uhr geräumt werden. Die Schlüssel erhalten Sie im Schlüsselkasten neben der Eingangstür.","b","Llegada y salida."),
-   ("Das Haus ist für maximal sechs Personen ausgelegt. Eine Überbelegung ist nicht gestattet, auch nicht mit Kleinkindern oder zusätzlichen Matratzen.","h","Ocupación máxima."),
-   ("Bei Rücktritt bis 60 Tage vor Anreise wird die Anzahlung erstattet. Bei einem späteren Rücktritt ist der volle Mietpreis zu zahlen, sofern das Haus nicht anderweitig vermietet werden kann.","f","Cancelación. La a es trampa por la «Anzahlung».")])),
+  ("Mit der Buchungsbestätigung wird eine Anzahlung von 30 % des Mietpreises fällig. Der Restbetrag ist bis spätestens vier Wochen vor Anreise zu überweisen. Der Vertrag gilt erst dann als geschlossen, wenn die Zahlung bei uns eingegangen ist. Bei kurzfristigen Reservierungen, die weniger als vier Wochen im Voraus erfolgen, ist der gesamte Betrag sofort zu überweisen.","a"),
+  [("Das Haus steht am Anreisetag ab 16 Uhr zur Verfügung und muss am Abreisetag bis 10 Uhr geräumt werden. Die Schlüssel erhalten Sie im Schlüsselkasten neben der Eingangstür. Den dazugehörigen Code schicken wir Ihnen zwei Tage vorher per SMS. Sollten Sie sich verspäten, ist das kein Problem, da niemand vor Ort auf Sie wartet. Bitte legen Sie zum Schluss alles dorthin zurück.","b","Llegada y salida."),
+   ("Das Haus ist für maximal sechs Personen ausgelegt. Eine Überbelegung ist nicht gestattet, auch nicht mit Kleinkindern oder zusätzlichen Matratzen. Gäste, die Sie tagsüber besuchen, sind willkommen, dürfen jedoch nicht im Haus übernachten. Auch das Aufstellen von Zelten oder Wohnwagen im Garten ist untersagt. Ein Kinderbett stellen wir auf Anfrage bereit.","h","Ocupación máxima."),
+   ("Bei Rücktritt bis 60 Tage vor Anreise wird die Anzahlung erstattet. Bei einem späteren Rücktritt ist der volle Mietpreis zu zahlen, sofern das Haus nicht anderweitig vermietet werden kann. Teilen Sie uns Ihre Entscheidung bitte in jedem Fall schriftlich mit. Gründe wie Krankheit oder schlechtes Wetter können wir leider nicht berücksichtigen, weshalb wir zu einer entsprechenden Versicherung raten.","f","Cancelación. La a es trampa por la «Anzahlung».")])),
 ]
 B2_LESEN+=[
 B2(9,
@@ -706,10 +706,10 @@ Wer keinen Ruheraum zur Verfügung hat, kann sich laut Experten auch anders behe
  ("die Bedingungen eines Carsharing-Anbieters",
   ["Registrierung","Buchung","Tanken und Laden","Rückgabe des Fahrzeugs","Schäden und Unfälle","Rauchen und Haustiere","Fahrten ins Ausland","Abrechnung"],
   "Nutzungsbedingungen · StadtAuto",
-  ("Für die Nutzung ist eine einmalige Anmeldung mit gültigem Führerschein und Personalausweis erforderlich. Der Führerschein muss seit mindestens einem Jahr bestehen.","a"),
-  [("Fällt der Tankfüllstand während der Fahrt unter ein Viertel, ist das Fahrzeug mit der im Handschuhfach liegenden Karte aufzutanken. Die Kosten trägt StadtAuto.","c","Repostar."),
-   ("Das Fahrzeug ist am Ende der Buchung an seinem festen Stellplatz abzustellen und zu verschließen. Wird es zu spät zurückgebracht, berechnen wir eine Gebühr von 15 € pro angefangene halbe Stunde.","d","Devolución. La h es trampa por la tasa."),
-   ("Fahrten in die Nachbarländer Österreich, Schweiz und Frankreich sind gestattet. Für alle anderen Länder ist vorab eine Genehmigung einzuholen.","g","Viajes al extranjero.")])),
+  ("Für die Nutzung ist eine einmalige Anmeldung mit gültigem Führerschein und Personalausweis erforderlich. Der Führerschein muss seit mindestens einem Jahr bestehen. Die Dokumente werden bei einem kurzen Termin in unserem Büro oder per Videoanruf geprüft. Danach erhalten Sie Ihre persönliche Karte, mit der sich die Wagen öffnen lassen. Eine Weitergabe an Dritte ist untersagt.","a"),
+  [("Fällt der Tankfüllstand während der Fahrt unter ein Viertel, ist das Fahrzeug mit der im Handschuhfach liegenden Karte aufzutanken. Die Kosten trägt StadtAuto. Bitte achten Sie dabei auf die richtige Sorte, sie steht auf der Innenseite der Klappe. Bei Elektrowagen genügt es, das Kabel am Ende mit der Säule zu verbinden. Funktioniert die Karte nicht, erstatten wir den Betrag gegen Beleg.","c","Repostar."),
+   ("Das Fahrzeug ist am Ende der Buchung an seinem festen Stellplatz abzustellen und zu verschließen. Wird es zu spät zurückgebracht, berechnen wir eine Gebühr von 15 € pro angefangene halbe Stunde. Bitte schließen Sie alle Fenster und nehmen Sie Ihre persönlichen Gegenstände mit. Ist der Platz von einem fremden Wagen belegt, rufen Sie uns an. Wir nennen Ihnen dann eine Alternative in der Nähe.","d","Devolución. La h es trampa por la tasa."),
+   ("Fahrten in die Nachbarländer Österreich, Schweiz und Frankreich sind gestattet. Für alle anderen Länder ist vorab eine Genehmigung einzuholen. Planen Sie dafür mindestens fünf Werktage ein. Mautgebühren und Vignetten sind von Ihnen selbst zu bezahlen. Informieren Sie sich bitte auch, welche Ausrüstung in dem jeweiligen Land vorgeschrieben ist, etwa Warnwesten für alle Mitfahrenden.","g","Viajes al extranjero.")])),
 ]
 B2_LESEN+=[
 B2(10,
@@ -791,10 +791,10 @@ Rauch rät beiden Seiten zu mehr Gelassenheit. Ältere Führungskräfte sollten 
  ("die Regeln eines Gemeinschaftsgartens",
   ["Mitgliedschaft","Beete und Parzellen","Gießen und Wasser","Werkzeug","Kompost","Pflanzenschutz","Ernte","Veranstaltungen"],
   "Gartenordnung · Gemeinschaftsgarten Grüne Mitte",
-  ("Mitglied kann jede Person werden, die im Stadtteil wohnt. Der Jahresbeitrag beträgt 25 € und wird zur Deckung der laufenden Kosten verwendet.","a"),
-  [("Gemeinschaftliches Werkzeug befindet sich im Gerätehaus. Es ist nach Gebrauch zu reinigen und an seinen Platz zurückzustellen. Defekte Geräte melden Sie bitte im Gartenbüro.","d","Herramientas."),
-   ("Chemische Mittel gegen Schädlinge und Unkraut sind im gesamten Garten verboten. Ratschläge zu natürlichen Alternativen gibt es bei unseren monatlichen Gartentreffen.","f","Protección de plantas. La h es trampa: las reuniones se citan al final."),
-   ("Obst und Gemüse aus den Gemeinschaftsbeeten dürfen alle Mitglieder pflücken. Bitte nehmen Sie nur so viel, wie Sie selbst verbrauchen. Die privaten Parzellen sind tabu.","g","Cosecha.")])),
+  ("Mitglied kann jede Person werden, die im Stadtteil wohnt. Der Jahresbeitrag beträgt 25 € und wird zur Deckung der laufenden Kosten verwendet. Familien zahlen gemeinsam 40 €. Wer länger als ein halbes Jahr nicht mehr mitgearbeitet hat, wird angeschrieben und gefragt, ob er seinen Platz behalten möchte, denn die Warteliste ist lang.","a"),
+  [("Gemeinschaftliches Werkzeug befindet sich im Gerätehaus. Es ist nach Gebrauch zu reinigen und an seinen Platz zurückzustellen. Defekte Geräte melden Sie bitte im Gartenbüro. Den Schlüssel erhalten Sie gegen Unterschrift. Ein Mitnehmen nach Hause ist auch über Nacht nicht gestattet. Der Rasenmäher darf nur von Personen bedient werden, die ihn sich haben erklären lassen.","d","Herramientas."),
+   ("Chemische Mittel gegen Schädlinge und Unkraut sind im gesamten Garten verboten. Ratschläge zu natürlichen Alternativen gibt es bei unseren monatlichen Gartentreffen. Auch sogenannte Hausmittel wie Salz oder Essig schaden dem Boden und dürfen nicht verwendet werden. Schnecken sammeln wir von Hand ein. Bei stark befallenen Gewächsen fragen Sie bitte zuerst unsere Fachgruppe.","f","Protección de plantas. La h es trampa: las reuniones se citan al final."),
+   ("Obst und Gemüse aus den Gemeinschaftsbeeten dürfen alle Mitglieder pflücken. Bitte nehmen Sie nur so viel, wie Sie selbst verbrauchen. Die privaten Parzellen sind tabu. Welche Reihen bereits reif sind, zeigen kleine grüne Fähnchen an. Größere Mengen, zum Beispiel im September bei den Äpfeln, verarbeiten wir gemeinsam zu Saft, den anschließend jeder zum Selbstkostenpreis erhalten kann.","g","Cosecha.")])),
 ]
 B2_LESEN+=[
 B2(11,
@@ -876,10 +876,10 @@ Was also tun? Bach empfiehlt, bewusst Lücken im Alltag zu lassen – für Kinde
  ("die Nutzungsbedingungen einer Stadtbibliothek-App",
   ["Registrierung","Ausleihe von E-Books","Leihfrist und Rückgabe","Vormerkungen","Geräte und Formate","Datenschutz","Gebühren","Störungen"],
   "Nutzungsbedingungen · Onleihe Stadtbibliothek",
-  ("Für die Nutzung benötigen Sie einen gültigen Bibliotheksausweis. Melden Sie sich mit Ihrer Ausweisnummer und Ihrem Passwort an.","a"),
-  [("Ist ein Titel bereits ausgeliehen, können Sie ihn reservieren. Sobald er verfügbar ist, erhalten Sie eine E-Mail und haben 48 Stunden Zeit, ihn auszuleihen.","d","Reservas."),
-   ("E-Books können auf Smartphones, Tablets und den meisten E-Readern gelesen werden. Geräte eines bestimmten Herstellers werden wegen eines geschlossenen Systems nicht unterstützt.","e","Dispositivos y formatos."),
-   ("Ihre Ausleihdaten werden nach der Rückgabe automatisch gelöscht. Eine Weitergabe an Dritte erfolgt nicht.","f","Protección de datos. La c es trampa por «Rückgabe».")])),
+  ("Für die Nutzung benötigen Sie einen gültigen Bibliotheksausweis. Melden Sie sich mit Ihrer Ausweisnummer und Ihrem Passwort an. Beim ersten Mal werden Sie gebeten, ein neues zu wählen, das aus mindestens acht Zeichen besteht. Ist Ihr Ausweis abgelaufen, können Sie ihn an jeder unserer Zweigstellen oder telefonisch verlängern lassen.","a"),
+  [("Ist ein Titel bereits ausgeliehen, können Sie ihn reservieren. Sobald er verfügbar ist, erhalten Sie eine E-Mail und haben 48 Stunden Zeit, ihn auszuleihen. Reagieren Sie nicht rechtzeitig, geht das Angebot an die nächste Person auf der Liste. Gleichzeitig sind bis zu fünf solcher Wünsche möglich. In Ihrem Konto sehen Sie jederzeit, an welcher Stelle Sie stehen.","d","Reservas."),
+   ("E-Books können auf Smartphones, Tablets und den meisten E-Readern gelesen werden. Geräte eines bestimmten Herstellers werden wegen eines geschlossenen Systems nicht unterstützt. Eine aktuelle Übersicht finden Sie auf unserer Hilfeseite. Hörbücher lassen sich mit der kostenlosen App auch ohne Internetverbindung anhören, wenn Sie sie vorher heruntergeladen haben. Bitte achten Sie auf ausreichend freien Speicherplatz.","e","Dispositivos y formatos."),
+   ("Ihre Ausleihdaten werden nach der Rückgabe automatisch gelöscht. Eine Weitergabe an Dritte erfolgt nicht. Für unsere Statistik verwenden wir ausschließlich anonyme Zahlen, aus denen nicht hervorgeht, wer welchen Titel gelesen hat. Auf Anfrage teilen wir Ihnen mit, welche Angaben zu Ihrer Person bei uns vorliegen.","f","Protección de datos. La c es trampa por «Rückgabe».")])),
 ]
 B2_LESEN+=[
 B2(12,
@@ -961,10 +961,10 @@ Wichtig ist vor allem, bei einem plötzlich auftretenden Tinnitus nicht zu lange
  ("die Bedingungen eines Online-Sprachkurses",
   ["Vertragsabschluss","Kursformat","Technische Voraussetzungen","Zahlungsbedingungen","Widerrufsrecht","Zertifikat","Verschieben von Stunden","Datenschutz"],
   "Teilnahmebedingungen · Sprachschule digital",
-  ("Der Vertrag kommt zustande, sobald Sie die Buchung abgeschlossen und eine Bestätigungs-E-Mail erhalten haben.","a"),
-  [("Für die Teilnahme benötigen Sie einen Computer oder ein Tablet mit Kamera, Mikrofon und stabiler Internetverbindung. Smartphones sind nur eingeschränkt geeignet.","c","Requisitos técnicos."),
-   ("Sie können Ihre Buchung innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Haben Sie in dieser Zeit bereits Unterricht genommen, wird dieser anteilig berechnet.","e","Derecho de desistimiento. La d es trampa por el pago."),
-   ("Einzelstunden können bis 24 Stunden vor Beginn kostenlos auf einen anderen Termin gelegt werden. Bei kurzfristigeren Absagen verfällt die Stunde.","g","Aplazar clases.")])),
+  ("Der Vertrag kommt zustande, sobald Sie die Buchung abgeschlossen und eine Bestätigungs-E-Mail erhalten haben. Minderjährige benötigen dafür die Zustimmung eines Elternteils. Sollte die Nachricht nicht innerhalb einer Stunde eintreffen, sehen Sie bitte zuerst im Spam-Ordner nach und melden Sie sich dann bei unserem Service.","a"),
+  [("Für die Teilnahme benötigen Sie einen Computer oder ein Tablet mit Kamera, Mikrofon und stabiler Internetverbindung. Smartphones sind nur eingeschränkt geeignet. Mit einem kostenlosen Test auf unserer Seite können Sie prüfen, ob alles funktioniert. Für Probleme, die durch Ihre eigene Ausstattung entstehen, können wir keine Verantwortung übernehmen. Wir empfehlen die Verwendung eines Headsets.","c","Requisitos técnicos."),
+   ("Sie können Ihre Buchung innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Haben Sie in dieser Zeit bereits Unterricht genommen, wird dieser anteilig berechnet. Hierfür genügt eine formlose E-Mail an unsere Verwaltung. Den Restbetrag überweisen wir spätestens zwei Wochen später auf dasselbe Konto, von dem Ihre Zahlung gekommen ist. Zugesandte Bücher sind auf eigene Kosten zurückzuschicken.","e","Derecho de desistimiento. La d es trampa por el pago."),
+   ("Einzelstunden können bis 24 Stunden vor Beginn kostenlos auf einen anderen Termin gelegt werden. Bei kurzfristigeren Absagen verfällt die Stunde. Nutzen Sie dafür bitte den Kalender in Ihrem Konto, nicht den Chat mit der Lehrkraft. Muss umgekehrt die Lehrkraft absagen, können Sie sich einen neuen Tag aussuchen und erhalten zusätzlich eine halbe Stunde geschenkt.","g","Aplazar clases.")])),
 ]
 B2_LESEN+=[
 B2(13,
@@ -1046,10 +1046,10 @@ Solange keine Entscheidung fällt, bleibt alles beim Alten. Für die meisten Men
  ("die Vertragsbedingungen eines Stromanbieters",
   ["Vertragsbeginn","Abschlagszahlungen","Preisanpassungen","Kündigung","Umzug","Zählerstand","Ökostrom","Kundenservice"],
   "Allgemeine Geschäftsbedingungen · Stadtwerke",
-  ("Die Belieferung beginnt zum vereinbarten Termin, frühestens jedoch nach Abschluss des Wechsels beim bisherigen Anbieter.","a"),
-  [("Ziehen Sie innerhalb unseres Versorgungsgebiets um, können Sie den Vertrag an Ihrer neuen Adresse fortsetzen. Teilen Sie uns die neue Anschrift bitte mindestens zwei Wochen im Voraus mit.","e","Mudanza. La d es trampa: no se rescinde."),
-   ("Einmal im Jahr bitten wir Sie, den Stand Ihres Stromzählers abzulesen und uns mitzuteilen. Alternativ kommt ein Mitarbeiter zu Ihnen.","f","Lectura del contador."),
-   ("Der von uns gelieferte Strom stammt zu 100 % aus erneuerbaren Energien, überwiegend aus Wasserkraft. Herkunftsnachweise legen wir jährlich vor.","g","Electricidad verde.")])),
+  ("Die Belieferung beginnt zum vereinbarten Termin, frühestens jedoch nach Abschluss des Wechsels beim bisherigen Anbieter. Diesen Schritt übernehmen wir für Sie, eine Unterbrechung ist dabei ausgeschlossen. Verzögert sich der Ablauf, informieren wir Sie umgehend. Sie erhalten in jedem Fall ein Schreiben, in dem das genaue Datum genannt ist.","a"),
+  [("Ziehen Sie innerhalb unseres Versorgungsgebiets um, können Sie den Vertrag an Ihrer neuen Adresse fortsetzen. Teilen Sie uns die neue Anschrift bitte mindestens zwei Wochen im Voraus mit. Liegt die neue Wohnung außerhalb, endet unsere Zusammenarbeit zum Tag der Schlüsselübergabe, ohne dass Ihnen Kosten entstehen. Bitte vergessen Sie nicht, uns auch die Namen der Nachmieter zu nennen, falls diese bekannt sind.","e","Mudanza. La d es trampa: no se rescinde."),
+   ("Einmal im Jahr bitten wir Sie, den Stand Ihres Stromzählers abzulesen und uns mitzuteilen. Alternativ kommt ein Mitarbeiter zu Ihnen. Der Termin wird zwei Wochen vorher angekündigt. Erhalten wir keine Angaben, sind wir berechtigt, Ihren Verbrauch auf Grundlage des Vorjahres zu schätzen. Am einfachsten geht es mit einem Foto über unsere App.","f","Lectura del contador."),
+   ("Der von uns gelieferte Strom stammt zu 100 % aus erneuerbaren Energien, überwiegend aus Wasserkraft. Herkunftsnachweise legen wir jährlich vor. Einen Teil unserer Einnahmen verwenden wir für neue Solaranlagen auf Schulen und Sporthallen der Region. Wer möchte, kann diese an unserem Tag der offenen Tür im Juni unter fachkundiger Führung besichtigen.","g","Electricidad verde.")])),
 ]
 B2_LESEN+=[
 B2(14,
@@ -1131,10 +1131,10 @@ Fachleute sind sich einig, dass die wirksamsten Maßnahmen im eigenen Haushalt b
  ("die Ordnung einer Jugendherberge",
   ["Anreise und Zimmerbezug","Nachtruhe","Mahlzeiten","Alkohol und Rauchen","Aufsichtspflicht","Bettwäsche","Abreise","Schäden"],
   "Hausordnung · Jugendherberge am See",
-  ("Die Zimmer stehen ab 15 Uhr zur Verfügung. Bei früherer Anreise kann Gepäck an der Rezeption abgegeben werden.","a"),
-  [("Frühstück wird von 7 bis 9 Uhr, Abendessen von 18 bis 19.30 Uhr serviert. Lunchpakete für Ausflüge müssen bis 18 Uhr am Vortag bestellt werden.","c","Comidas."),
-   ("Bei Gruppen mit Minderjährigen sind die Begleitpersonen während des gesamten Aufenthalts für ihre Gruppe verantwortlich. Sie müssen nachts erreichbar sein.","e","Deber de vigilancia. La b es trampa por «nachts»."),
-   ("Am Abreisetag sind die Zimmer bis 10 Uhr zu räumen. Bettwäsche ist abzuziehen und an der Rezeption abzugeben.","g","Salida. La f es trampa: la ropa de cama es solo un detalle.")])),
+  ("Die Zimmer stehen ab 15 Uhr zur Verfügung. Bei früherer Anreise kann Gepäck an der Rezeption abgegeben werden. Bitte zeigen Sie beim Empfang Ihren Mitgliedsausweis vor. Wer nach 22 Uhr eintrifft, muss dies vorher telefonisch mitteilen und erhält einen Code für die Eingangstür. Die Verteilung der Betten nehmen Gruppen selbst vor.","a"),
+  [("Frühstück wird von 7 bis 9 Uhr, Abendessen von 18 bis 19.30 Uhr serviert. Lunchpakete für Ausflüge müssen bis 18 Uhr am Vortag bestellt werden. Allergien und Unverträglichkeiten teilen Sie uns bitte schon bei der Buchung mit, eine vegetarische Variante gibt es immer. Geschirr stellen Sie bitte selbst auf den Wagen. Die Küche ist für Gäste nicht zugänglich.","c","Comidas."),
+   ("Bei Gruppen mit Minderjährigen sind die Begleitpersonen während des gesamten Aufenthalts für ihre Gruppe verantwortlich. Sie müssen nachts erreichbar sein. Baden im See ist nur gestattet, wenn mindestens eine von ihnen am Ufer steht und selbst sicher schwimmen kann. Ihre Zimmer befinden sich auf demselben Flur, sodass sie in wenigen Schritten vor Ort sind.","e","Deber de vigilancia. La b es trampa por «nachts»."),
+   ("Am Abreisetag sind die Zimmer bis 10 Uhr zu räumen. Bettwäsche ist abzuziehen und an der Rezeption abzugeben. Koffer können Sie danach noch bis 18 Uhr im Keller unterstellen. Wer länger bleiben möchte, erkundigt sich bitte spätestens am Vortag, ob noch etwas frei ist. Vergessen Sie nicht, die Schlüsselkarte einzuwerfen.","g","Salida. La f es trampa: la ropa de cama es solo un detalle.")])),
 ]
 B2_LESEN+=[
 B2(15,
@@ -1216,10 +1216,10 @@ Ob Genossenschaften die Wohnungsnot lösen können, ist allerdings fraglich. Ihr
  ("die Regeln einer Kleiderbörse",
   ["Annahme von Waren","Preise","Provision","Abholung nicht verkaufter Ware","Haftung","Spenden","Öffnungszeiten","Verkäufernummer"],
   "Teilnahmebedingungen · Kinderkleiderbörse St. Martin",
-  ("Angenommen werden saubere, gut erhaltene Kinderkleidung der Saison, Spielzeug und Bücher. Pro Verkäufer sind höchstens 50 Teile erlaubt.","a"),
-  [("Vom Verkaufserlös behalten wir 15 % ein. Damit decken wir die Kosten für Saalmiete und Werbung; der Rest geht an den Kindergarten.","c","Comisión."),
-   ("Nicht verkaufte Artikel können am Sonntag zwischen 16 und 17 Uhr abgeholt werden. Was bis dahin nicht abgeholt wird, geben wir an eine Kleiderkammer weiter.","d","Recogida de lo no vendido. La f es trampa: la donación es consecuencia."),
-   ("Für verloren gegangene oder beschädigte Artikel übernehmen die Veranstalter keine Verantwortung.","e","Responsabilidad.")])),
+  ("Angenommen werden saubere, gut erhaltene Kinderkleidung der Saison, Spielzeug und Bücher. Pro Verkäufer sind höchstens 50 Teile erlaubt. Bringen Sie alles bitte am Freitag zwischen 15 und 18 Uhr in stabilen Kisten in den Gemeindesaal. Kuscheltiere, Unterwäsche und Schuhe mit deutlichen Gebrauchsspuren müssen wir leider zurückweisen.","a"),
+  [("Vom Verkaufserlös behalten wir 15 % ein. Damit decken wir die Kosten für Saalmiete und Werbung; der Rest geht an den Kindergarten. Im vergangenen Jahr konnte auf diese Weise ein neues Klettergerüst angeschafft werden. Wer beim Auf- oder Abbau mindestens drei Stunden mithilft, erhält sein Geld ohne diesen Abzug. Ausgezahlt wird am Sonntag in bar.","c","Comisión."),
+   ("Nicht verkaufte Artikel können am Sonntag zwischen 16 und 17 Uhr abgeholt werden. Was bis dahin nicht abgeholt wird, geben wir an eine Kleiderkammer weiter. Bitte prüfen Sie sofort, ob alles vollständig ist, spätere Reklamationen sind nicht möglich. Sie können auch eine andere Person schicken, die Ihren Zettel mitbringt. Der Nebeneingang ist an diesem Tag geöffnet.","d","Recogida de lo no vendido. La f es trampa: la donación es consecuencia."),
+   ("Für verloren gegangene oder beschädigte Artikel übernehmen die Veranstalter keine Verantwortung. Unsere Helferinnen und Helfer arbeiten ehrenamtlich und geben sich große Mühe, doch bei mehreren Tausend Teilen lässt sich nicht alles im Blick behalten. Besonders wertvolle Stücke sollten Sie daher lieber privat anbieten.","e","Responsabilidad.")])),
 ]
 B2_LESEN+=[
 B2(16,
@@ -1301,10 +1301,10 @@ Und was ist mit Wunschlisten? Viele empfinden sie als langweilig, weil die Über
  ("die Bedingungen eines Fahrradverleihs",
   ["Ausleihe","Preise","Kaution","Rückgabe","Pannen unterwegs","Diebstahl","Helm und Zubehör","Kinder"],
   "Mietbedingungen · Radstation am Bahnhof",
-  ("Für die Ausleihe benötigen Sie einen gültigen Personalausweis oder Reisepass. Die Räder werden nach Prüfung des Zustands übergeben.","a"),
-  [("Bei der Ausleihe ist eine Sicherheit von 50 € in bar oder per Karte zu hinterlegen. Sie wird bei ordnungsgemäßer Rückgabe vollständig erstattet.","c","Fianza. La d es trampa por la devolución."),
-   ("Bei einem Defekt während der Fahrt rufen Sie bitte unsere Service-Nummer an. Kleinere Reparaturen dürfen Sie selbst durchführen; die Kosten für Ersatzteile erstatten wir gegen Quittung.","e","Averías en ruta."),
-   ("Wird das Fahrrad gestohlen, ist dies sofort bei der Polizei anzuzeigen. Für Räder, die nicht abgeschlossen waren, haftet der Mieter in voller Höhe.","f","Robo.")])),
+  ("Für die Ausleihe benötigen Sie einen gültigen Personalausweis oder Reisepass. Die Räder werden nach Prüfung des Zustands übergeben. Auf Wunsch stellen wir Sattel und Lenker für Sie ein und machen mit Ihnen eine kurze Proberunde im Hof. Pro Person geben wir höchstens zwei Stück heraus, für Gruppen bitten wir um Reservierung.","a"),
+  [("Bei der Ausleihe ist eine Sicherheit von 50 € in bar oder per Karte zu hinterlegen. Sie wird bei ordnungsgemäßer Rückgabe vollständig erstattet. Bei Elektrorädern erhöht sich der Betrag auf 200 €. Sind Teile beschädigt oder fehlt etwas, ziehen wir die entstandenen Kosten davon ab und händigen Ihnen eine Aufstellung aus. Ein Ausweis wird nicht als Ersatz akzeptiert.","c","Fianza. La d es trampa por la devolución."),
+   ("Bei einem Defekt während der Fahrt rufen Sie bitte unsere Service-Nummer an. Kleinere Reparaturen dürfen Sie selbst durchführen; die Kosten für Ersatzteile erstatten wir gegen Quittung. Ein kleines Werkzeugset mit Flickzeug und Luftpumpe befindet sich in der Tasche unter dem Sattel. Lässt sich das Problem nicht vor Ort beheben, holen wir Sie im Umkreis von 20 Kilometern kostenlos ab.","e","Averías en ruta."),
+   ("Wird das Fahrrad gestohlen, ist dies sofort bei der Polizei anzuzeigen. Für Räder, die nicht abgeschlossen waren, haftet der Mieter in voller Höhe. Bringen Sie uns anschließend bitte die Bestätigung und den Schlüssel vorbei. Stellen Sie das Rad immer an einem festen Gegenstand ab, auch wenn Sie nur für einen Moment in ein Geschäft gehen.","f","Robo.")])),
 ]
 B2_LESEN+=[
 B2(17,
@@ -1386,10 +1386,10 @@ Ob sich die Arbeitskultur grundlegend ändert, bleibt abzuwarten. Fachleute sind
  ("die Benutzungsordnung eines Grillplatzes",
   ["Reservierung","Gebühren","Feuerstellen","Lautstärke","Müll","Hunde","Parken","Haftung"],
   "Benutzungsordnung · Grillplatz am Waldsee",
-  ("Der Grillplatz kann für private Feiern beim Ordnungsamt reserviert werden. Ohne Reservierung steht er allen Bürgern frei zur Verfügung.","a"),
-  [("Feuer darf ausschließlich in den dafür vorgesehenen gemauerten Grillstellen entzündet werden. Bei erhöhter Waldbrandgefahr ist das Grillen ganz untersagt.","c","Fogones."),
-   ("Abfälle sind vollständig mitzunehmen. Für Asche stehen Metallbehälter bereit. Die Reinigungskosten bei Verstößen werden dem Verursacher in Rechnung gestellt.","e","Basura. La b es trampa por los costes."),
-   ("Fahrzeuge sind auf dem ausgewiesenen Wanderparkplatz abzustellen. Die Zufahrt zum Grillplatz ist nur zum Be- und Entladen gestattet.","g","Aparcamiento.")])),
+  ("Der Grillplatz kann für private Feiern beim Ordnungsamt reserviert werden. Ohne Reservierung steht er allen Bürgern frei zur Verfügung. Bitte beantragen Sie dies mindestens zehn Tage im Voraus unter Angabe der ungefähren Personenzahl. Die Bestätigung ist mitzubringen und auf Verlangen vorzuzeigen. Für Veranstaltungen von Firmen gelten besondere Regeln.","a"),
+  [("Feuer darf ausschließlich in den dafür vorgesehenen gemauerten Grillstellen entzündet werden. Bei erhöhter Waldbrandgefahr ist das Grillen ganz untersagt. Ob dies der Fall ist, erfahren Sie auf der Internetseite der Stadt und am Schild neben dem Eingang. Verwenden Sie nur trockenes Holz oder Kohle. Vor dem Verlassen ist die Glut mit Wasser zu löschen.","c","Fogones."),
+   ("Abfälle sind vollständig mitzunehmen. Für Asche stehen Metallbehälter bereit. Die Reinigungskosten bei Verstößen werden dem Verursacher in Rechnung gestellt. Essensreste ziehen Ratten und Wildschweine an, auch wenn sie im Gebüsch zunächst nicht auffallen. Verzichten Sie nach Möglichkeit auf Einweggeschirr. Tüten erhalten Sie kostenlos im Kiosk am Seeufer, solange dieser geöffnet hat.","e","Basura. La b es trampa por los costes."),
+   ("Fahrzeuge sind auf dem ausgewiesenen Wanderparkplatz abzustellen. Die Zufahrt zum Grillplatz ist nur zum Be- und Entladen gestattet. Der Weg dient zugleich als Zufahrt für die Feuerwehr und muss immer frei bleiben. Von der Bushaltestelle „Seestraße“ sind es zu Fuß nur etwa zehn Minuten. Wohnmobile dürfen über Nacht nicht stehen bleiben.","g","Aparcamiento.")])),
 ]
 B2_LESEN+=[
 B2(18,
@@ -1471,10 +1471,10 @@ Ist Nachhilfe also überflüssig? Nicht unbedingt, meint Hartmann. Bei vorüberg
  ("die Teilnahmebedingungen eines Stadtlaufs",
   ["Anmeldung","Startgebühr","Startnummer","Strecke","Verpflegung","Zeitmessung","Haftungsausschluss","Absage der Veranstaltung"],
   "Ausschreibung · 10. Stadtlauf Rheinufer",
-  ("Die Anmeldung erfolgt ausschließlich online bis zum 15. Mai. Nachmeldungen am Veranstaltungstag sind nicht möglich.","a"),
-  [("Die Startunterlagen können am Vortag von 14 bis 18 Uhr im Rathaus abgeholt werden. Die Nummer ist gut sichtbar auf der Vorderseite des Oberkörpers zu tragen.","c","Dorsal."),
-   ("Nach fünf Kilometern und im Ziel stehen Wasser, Tee und Bananen bereit. Bitte werfen Sie Becher nur in die dafür vorgesehenen Behälter.","e","Avituallamiento."),
-   ("Muss der Lauf aufgrund von Unwetter oder behördlicher Anordnung abgesagt werden, wird die Startgebühr nicht erstattet. Ein Ersatztermin wird nach Möglichkeit angeboten.","h","Cancelación. La b es trampa por la cuota.")])),
+  ("Die Anmeldung erfolgt ausschließlich online bis zum 15. Mai. Nachmeldungen am Veranstaltungstag sind nicht möglich. Insgesamt stehen 2.000 Plätze zur Verfügung. Ist diese Zahl vorher erreicht, wird das Formular geschlossen. Eine Übertragung auf eine andere Person ist bis eine Woche vor dem Lauf möglich und kostet nichts.","a"),
+  [("Die Startunterlagen können am Vortag von 14 bis 18 Uhr im Rathaus abgeholt werden. Die Nummer ist gut sichtbar auf der Vorderseite des Oberkörpers zu tragen. Bringen Sie bitte die Bestätigung mit, ausgedruckt oder auf dem Handy. Sicherheitsnadeln liegen bereit. Auf der Rückseite tragen Sie ein, wen wir im Notfall anrufen sollen. Falten oder Abschneiden ist nicht erlaubt.","c","Dorsal."),
+   ("Nach fünf Kilometern und im Ziel stehen Wasser, Tee und Bananen bereit. Bitte werfen Sie Becher nur in die dafür vorgesehenen Behälter. Bei hohen Temperaturen richten wir eine zusätzliche Station am Zoo ein. Eigene Flaschen dürfen Sie mitführen, jedoch nicht aus Glas. Am Nachmittag verkauft der Sportverein auf dem Festplatz Kuchen und Gegrilltes.","e","Avituallamiento."),
+   ("Muss der Lauf aufgrund von Unwetter oder behördlicher Anordnung abgesagt werden, wird die Startgebühr nicht erstattet. Ein Ersatztermin wird nach Möglichkeit angeboten. Mit den bereits entstandenen Ausgaben, etwa für Absperrungen und Rettungsdienst, können wir leider nicht anders verfahren. Informieren Sie sich bei unsicherer Lage bitte ab sechs Uhr morgens auf unserer Internetseite, ob gelaufen wird.","h","Cancelación. La b es trampa por la cuota.")])),
 ]
 B2_LESEN+=[
 B2(19,
@@ -1556,10 +1556,10 @@ Fachleute plädieren daher dafür, genauer hinzuschauen. Nicht alles, was unter 
  ("die Regeln einer Gemeinschaftswerkstatt",
   ["Mitgliedschaft","Einweisung","Öffnungszeiten","Sicherheit","Materialkosten","Aufräumen","Kinder","Ausleihe von Werkzeug"],
   "Werkstattordnung · Offene Werkstatt Holzwurm",
-  ("Die Werkstatt steht allen Mitgliedern offen. Der Monatsbeitrag beträgt 15 €, für Schüler und Studierende 8 €.","a"),
-  [("Maschinen wie Kreissäge oder Fräse dürfen erst benutzt werden, nachdem man an einer Einführung durch unsere Fachleute teilgenommen hat. Die Termine finden Sie am Schwarzen Brett.","b","Formación previa."),
-   ("Beim Arbeiten an Maschinen sind Schutzbrille und Gehörschutz zu tragen. Lange Haare müssen zusammengebunden werden; Schmuck ist abzulegen.","d","Seguridad."),
-   ("Holz und Schrauben aus dem Lager werden nach Verbrauch abgerechnet. Eine Preisliste hängt neben der Kasse.","e","Coste del material.")])),
+  ("Die Werkstatt steht allen Mitgliedern offen. Der Monatsbeitrag beträgt 15 €, für Schüler und Studierende 8 €. Beiträge werden zum Ersten des Monats abgebucht. Wer uns erst kennenlernen möchte, kann einmal kostenlos für zwei Stunden vorbeikommen und sich umsehen. Austreten können Sie jederzeit zum Monatsende, eine kurze Nachricht genügt.","a"),
+  [("Maschinen wie Kreissäge oder Fräse dürfen erst benutzt werden, nachdem man an einer Einführung durch unsere Fachleute teilgenommen hat. Die Termine finden Sie am Schwarzen Brett. Danach erhalten Sie einen Eintrag in Ihren Ausweis, der dauerhaft gültig bleibt. Für Handwerkzeug wie Hammer, Feile oder Handsäge ist das nicht notwendig. Wer beruflich damit arbeitet, legt bitte einen Nachweis vor.","b","Formación previa."),
+   ("Beim Arbeiten an Maschinen sind Schutzbrille und Gehörschutz zu tragen. Lange Haare müssen zusammengebunden werden; Schmuck ist abzulegen. Lose Ärmel und offene Schuhe sind nicht zulässig. Arbeiten Sie nie allein im Raum, wenn eine Säge läuft. Der rote Knopf neben der Tür schaltet im Notfall den gesamten Strom ab, der Verbandskasten hängt darunter.","d","Seguridad."),
+   ("Holz und Schrauben aus dem Lager werden nach Verbrauch abgerechnet. Eine Preisliste hängt neben der Kasse. Tragen Sie bitte alles in die Liste ein, bevor Sie nach Hause gehen. Reste, die kürzer als 30 Zentimeter sind, dürfen Sie kostenlos verwenden. Selbst Mitgebrachtes sollte frei von Nägeln und Lack sein.","e","Coste del material.")])),
 ]
 B2_LESEN+=[
 B2(20,
@@ -1641,8 +1641,8 @@ Bereut haben die beiden ihren Schritt nie. Auf die Frage, ob sie anderen dazu ra
  ("die Bedingungen eines Konzertveranstalters",
   ["Ticketkauf","Einlass","Taschen und Gegenstände","Foto- und Videoaufnahmen","Jugendschutz","Absage und Verschiebung","Barrierefreiheit","Garderobe"],
   "Veranstaltungsbedingungen · Konzerthalle Nord",
-  ("Tickets sind ausschließlich über unsere Webseite und an der Abendkasse erhältlich. Für Tickets von anderen Anbietern übernehmen wir keine Gewähr.","a"),
-  [("Taschen größer als DIN A4 sind nicht erlaubt. Glasflaschen, Dosen und Schirme müssen am Eingang abgegeben werden.","c","Bolsos y objetos."),
-   ("Personen unter 16 Jahren haben nur in Begleitung eines Erwachsenen Zutritt. Ab 22 Uhr gilt dies auch für Jugendliche unter 18 Jahren.","e","Protección de menores. La b es trampa: no trata de la entrada en sí."),
-   ("Rollstuhlplätze stehen in begrenzter Zahl zur Verfügung. Eine Begleitperson erhält freien Eintritt. Bitte melden Sie Ihren Bedarf beim Ticketkauf an.","g","Accesibilidad.")])),
+  ("Tickets sind ausschließlich über unsere Webseite und an der Abendkasse erhältlich. Für Tickets von anderen Anbietern übernehmen wir keine Gewähr. Bitte bewahren Sie sie bis zum Ende der Veranstaltung auf. Verlorene können wir nur ersetzen, wenn Sie uns die Bestellnummer nennen. Pro Person werden höchstens sechs Stück abgegeben.","a"),
+  [("Taschen größer als DIN A4 sind nicht erlaubt. Glasflaschen, Dosen und Schirme müssen am Eingang abgegeben werden. Selbstverständlich ausgenommen sind Medikamente sowie Nahrung für Babys. Rucksäcke können Sie gegen eine Gebühr in den Schließfächern vor dem Gebäude unterbringen. Durch die Kontrollen kann es zu Wartezeiten kommen, planen Sie deshalb etwas mehr Zeit ein.","c","Bolsos y objetos."),
+   ("Personen unter 16 Jahren haben nur in Begleitung eines Erwachsenen Zutritt. Ab 22 Uhr gilt dies auch für Jugendliche unter 18 Jahren. Halten Sie bitte einen Ausweis bereit. Eltern können diese Aufgabe schriftlich einer anderen volljährigen Person übertragen, ein entsprechendes Formular steht auf unserer Webseite. An der Bar werden Alkohol und Tabak nur nach Kontrolle verkauft.","e","Protección de menores. La b es trampa: no trata de la entrada en sí."),
+   ("Rollstuhlplätze stehen in begrenzter Zahl zur Verfügung. Eine Begleitperson erhält freien Eintritt. Bitte melden Sie Ihren Bedarf beim Ticketkauf an. Der Zugang erfolgt über den Aufzug an der Westseite, dort hilft Ihnen unser Team gern weiter. Für Menschen mit Hörgerät gibt es im vorderen Bereich eine spezielle Anlage. Assistenzhunde sind willkommen.","g","Accesibilidad.")])),
 ]

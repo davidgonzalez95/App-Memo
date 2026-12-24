@@ -129,16 +129,16 @@ h  Kursänderungen durch den Veranstalter
 Teilnahmebedingungen · Sprachreisen „Lingua Plus“
 
 § 0 (Beispiel)
-Die Anmeldung erfolgt online oder schriftlich. Nach Eingang der Anmeldung erhalten Sie eine Bestätigung und die Rechnung. Eine Anzahlung von 20 % ist innerhalb von 14 Tagen fällig, der Restbetrag spätestens vier Wochen vor Kursbeginn.
+Die Anmeldung erfolgt online oder schriftlich. Nach Eingang der Anmeldung erhalten Sie eine Bestätigung und die Rechnung. Eine Anzahlung von 20 % ist innerhalb von 14 Tagen fällig, der Restbetrag spätestens vier Wochen vor Kursbeginn. Bei Zahlungen aus dem Ausland trägt der Teilnehmende die Bankgebühren. Geht der Restbetrag nicht fristgerecht ein, sind wir berechtigt, den Platz anderweitig zu vergeben.
 
 § 28
-Sie können jederzeit vor Beginn der Reise schriftlich zurücktreten. Bei einem Rücktritt bis 30 Tage vor Kursbeginn berechnen wir 10 % des Reisepreises, danach 50 %. Wir empfehlen, eine Reiserücktrittsversicherung abzuschließen.
+Sie können jederzeit vor Beginn der Reise schriftlich zurücktreten. Bei einem Rücktritt bis 30 Tage vor Kursbeginn berechnen wir 10 % des Reisepreises, danach 50 %. Wir empfehlen, eine Reiserücktrittsversicherung abzuschließen. Maßgeblich ist das Datum, an dem Ihre Erklärung bei uns eingeht. Statt Ihrer Person kann auch jemand anderes die Reise antreten, sofern der Kurs für ihn geeignet ist.
 
 § 29
-Die Teilnehmenden wohnen in sorgfältig ausgewählten Familien in Einzelzimmern mit Frühstück und Abendessen. Besondere Wünsche, etwa vegetarische Ernährung oder Allergien, teilen Sie uns bitte bei der Anmeldung mit.
+Die Teilnehmenden wohnen in sorgfältig ausgewählten Familien in Einzelzimmern mit Frühstück und Abendessen. Besondere Wünsche, etwa vegetarische Ernährung oder Allergien, teilen Sie uns bitte bei der Anmeldung mit. Die Schule liegt in der Regel höchstens 40 Minuten mit öffentlichen Verkehrsmitteln entfernt. Sollte es vor Ort zu Schwierigkeiten kommen, wenden Sie sich bitte an unsere Betreuung, die einen Wechsel organisieren kann.
 
 § 30
-Wer mindestens 80 % des Unterrichts besucht hat, erhält am letzten Kurstag eine Bestätigung über das erreichte Sprachniveau. Für einen offiziellen Sprachnachweis kann zusätzlich eine externe Prüfung abgelegt werden.""",
+Wer mindestens 80 % des Unterrichts besucht hat, erhält am letzten Kurstag eine Bestätigung über das erreichte Sprachniveau. Für einen offiziellen Sprachnachweis kann zusätzlich eine externe Prüfung abgelegt werden. Wird das Dokument später noch einmal benötigt, stellen wir es gegen eine Gebühr von 10 € erneut aus. Bei geringerer Anwesenheit bescheinigen wir lediglich den Zeitraum des Aufenthalts.""",
  "beispiel":it("§ 0",["a"],0),
  "items":[
  it("§ 28",["b","c","d","e","f","g","h"],1,"Trata de cancelar la reserva. La d es la trampa: el seguro solo se recomienda al final."),
