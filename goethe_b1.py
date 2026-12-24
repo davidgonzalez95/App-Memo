@@ -95,28 +95,28 @@ Mathe und Deutsch für Schülerinnen und Schüler der Klassen 5 bis 10, in klein
 {"titulo":"Teil 4","consigna":"Lesen Sie die Texte 20 bis 26. Wählen Sie: Ist die Person für ein Handyverbot an Schulen?","texto":"""In einer Zeitschrift lesen Sie Kommentare zu einem Artikel über Handyverbote an Schulen.
 
 Beispiel · Markus, 42
-Als Vater sehe ich jeden Tag, wie sehr mein Sohn am Handy hängt. In der Schule sollte er sich auf den Unterricht konzentrieren. Deshalb finde ich ein Verbot richtig.
+Als Vater sehe ich jeden Tag, wie sehr mein Sohn am Handy hängt. In der Schule sollte er sich auf den Unterricht konzentrieren. Deshalb finde ich ein Verbot richtig. Zu Hause gibt es bei uns auch Regeln: Beim Essen und nach neun Uhr abends liegt das Gerät im Flur. Das hat am Anfang Streit gegeben, jetzt klappt es gut.
 
 20 · Lena, 16
-Ich verstehe die Lehrer, aber ein komplettes Verbot ist übertrieben. Wir benutzen das Handy auch im Unterricht, zum Beispiel als Wörterbuch oder für kurze Recherchen. Man sollte lieber lernen, vernünftig damit umzugehen.
+Ich verstehe die Lehrer, aber ein komplettes Verbot ist übertrieben. Wir benutzen das Handy auch im Unterricht, zum Beispiel als Wörterbuch oder für kurze Recherchen. Man sollte lieber lernen, vernünftig damit umzugehen. Neulich haben wir in Erdkunde zum Beispiel eine Karte mit den Vulkanen in Italien gesucht und in fünf Minuten mehr gelernt als sonst in einer ganzen Stunde.
 
 21 · Bernd Abel, 55, Lehrer
-Seit unsere Schule die Handys morgens einsammelt, reden die Schüler in den Pausen wieder miteinander. Das ist ein großer Gewinn, und ich möchte nicht mehr zurück.
+Seit unsere Schule die Handys morgens einsammelt, reden die Schüler in den Pausen wieder miteinander. Das ist ein großer Gewinn, und ich möchte nicht mehr zurück. Am Anfang haben sich viele beschwert, auch einige Eltern. Heute spielen die Kleinen in der großen Pause wieder Fußball, und im Lehrerzimmer ist die Stimmung besser.
 
 22 · Sandra, 38
-Mein Kind hat einen langen Schulweg. Ich muss es erreichen können, wenn der Bus ausfällt oder etwas passiert. Ein Verbot macht mir ehrlich gesagt Angst.
+Mein Kind hat einen langen Schulweg. Ich muss es erreichen können, wenn der Bus ausfällt oder etwas passiert. Ein Verbot macht mir ehrlich gesagt Angst. Letzten Winter stand meine Tochter fast eine Stunde im Schnee an der Haltestelle. Zum Glück konnte sie mich anrufen, und ich habe sie sofort abgeholt.
 
 23 · Tobias, 19
-Ich bin froh, dass ich in meiner Schulzeit noch kein Smartphone hatte. Bei meinen jüngeren Geschwistern sehe ich, wie schwer es ihnen fällt, sich länger auf etwas zu konzentrieren. Die Schule sollte ein Ort ohne Handy sein.
+Ich bin froh, dass ich in meiner Schulzeit noch kein Smartphone hatte. Bei meinen jüngeren Geschwistern sehe ich, wie schwer es ihnen fällt, sich länger auf etwas zu konzentrieren. Die Schule sollte ein Ort ohne Handy sein. Mein kleiner Bruder schaut beim Lesen nach jeder Seite nach, ob ihm jemand geschrieben hat. Für ein dünnes Buch hat er so fast drei Monate gebraucht.
 
 24 · Aylin Kaya, 47
-Verbote bringen nichts, die Kinder finden immer einen Weg. Viel wichtiger ist, dass die Eltern zu Hause ein gutes Vorbild sind.
+Verbote bringen nichts, die Kinder finden immer einen Weg. Viel wichtiger ist, dass die Eltern zu Hause ein gutes Vorbild sind. Bei uns in der Familie schaltet deshalb auch mein Mann sein Telefon aus, wenn wir zusammen am Tisch sitzen. Dann muss man gar nicht mehr viel diskutieren.
 
 25 · Jonas, 15
-Klar nervt es manchmal, aber ehrlich: Ohne Handy lerne ich im Unterricht mehr. Seit es bei uns verboten ist, sind meine Noten besser geworden.
+Klar nervt es manchmal, aber ehrlich: Ohne Handy lerne ich im Unterricht mehr. Seit es bei uns verboten ist, sind meine Noten besser geworden. In den ersten zwei Wochen war es komisch, und ich habe ständig in meine leere Tasche gegriffen. Jetzt vergesse ich manchmal sogar nach der Schule, es wieder einzuschalten.
 
 26 · Dr. Ute Weiß, 51, Psychologin
-Studien zeigen, dass Handys in der Klasse die Konzentration stören. Ich halte es trotzdem für falsch, sie ganz zu verbieten. Klare Regeln für bestimmte Zeiten wären die bessere Lösung.""",
+Studien zeigen, dass Handys in der Klasse die Konzentration stören. Ich halte es trotzdem für falsch, sie ganz zu verbieten. Klare Regeln für bestimmte Zeiten wären die bessere Lösung. Man könnte zum Beispiel vereinbaren, dass alle ihr Gerät in der großen Pause benutzen dürfen, sonst aber nicht. An einigen Schulen funktioniert das bereits sehr gut.""",
  "beispiel":jn("Markus",True),
  "items":[
  jn("Lena",False,"«ein komplettes Verbot ist übertrieben»."),
