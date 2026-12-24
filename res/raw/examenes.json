@@ -137482,16 +137482,6 @@
      },
      "items": [
       {
-       "p": "Die Handlung ist sehr ruhig.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«Es passiert fast nichts»."
-      },
-      {
        "p": "Der Autor kennt die Branche aus eigener Erfahrung.",
        "o": [
         "Buch 1",
@@ -137502,24 +137492,14 @@
        "exp": "Quince años en finanzas."
       },
       {
-       "p": "Für manche Leser sind Teile schwer verständlich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Sin saber de bolsa, hay que releer."
-      },
-      {
-       "p": "Das Buch beruht auf Dokumenten aus der Familie.",
+       "p": "Die Moderatorin mag dieses Buch am meisten.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
        "c": 2,
-       "exp": "Cartas de la abuela."
+       "exp": "«Mein persönlicher Favorit»."
       },
       {
        "p": "Die Erinnerungen an die Kindheit passen nicht ganz zum Rest.",
@@ -137532,14 +137512,34 @@
        "exp": "«wirken etwas angehängt»."
       },
       {
-       "p": "Die Moderatorin mag dieses Buch am meisten.",
+       "p": "Die Handlung ist sehr ruhig.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«Es passiert fast nichts»."
+      },
+      {
+       "p": "Das Buch beruht auf Dokumenten aus der Familie.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
        "c": 2,
-       "exp": "«Mein persönlicher Favorit»."
+       "exp": "Cartas de la abuela."
+      },
+      {
+       "p": "Für manche Leser sind Teile schwer verständlich.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Sin saber de bolsa, hay que releer."
       }
      ]
     },
@@ -138017,14 +138017,24 @@
      },
      "items": [
       {
-       "p": "Das Buch ist in einem Teil etwas langatmig.",
+       "p": "Der Autor hat die Illustrationen selbst gemacht.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«in der Mitte zieht er sich»."
+       "c": 2,
+       "exp": "Dibujos propios."
+      },
+      {
+       "p": "Das Buch trennt Fakten von Vermutungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Lehnert, más serio."
       },
       {
        "p": "Es handelt sich um das erste Buch der Autorin.",
@@ -138057,24 +138067,14 @@
        "exp": "«sehr abrupt»."
       },
       {
-       "p": "Das Buch trennt Fakten von Vermutungen.",
+       "p": "Das Buch ist in einem Teil etwas langatmig.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Lehnert, más serio."
-      },
-      {
-       "p": "Der Autor hat die Illustrationen selbst gemacht.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Dibujos propios."
+       "c": 0,
+       "exp": "«in der Mitte zieht er sich»."
       }
      ]
     },
@@ -138536,6 +138536,16 @@
      },
      "items": [
       {
+       "p": "Das Buch eignet sich für Leser mit wenig Zeit.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Relatos cortos."
+      },
+      {
        "p": "Die Zeitsprünge sind zu Beginn schwer zu verfolgen.",
        "o": [
         "Buch 1",
@@ -138564,16 +138574,6 @@
        ],
        "c": 1,
        "exp": "Parece un libro de derecho ambiental."
-      },
-      {
-       "p": "Das Buch eignet sich für Leser mit wenig Zeit.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Relatos cortos."
       },
       {
        "p": "Die Qualität der Texte ist unterschiedlich.",
@@ -139059,36 +139059,6 @@
      },
      "items": [
       {
-       "p": "Es handelt sich um einen Tatsachenbericht.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«eine Reportage, keine Fiktion»."
-      },
-      {
-       "p": "Die Kapitelüberschriften sind ungewöhnlich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Nombres de herramientas."
-      },
-      {
-       "p": "Die Handlung wird zum Schluss etwas absehbar.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«etwas vorhersehbar»."
-      },
-      {
        "p": "Das Buch ist humorvoll.",
        "o": [
         "Buch 1",
@@ -139109,6 +139079,26 @@
        "exp": "«kaum eigene Lösungen»."
       },
       {
+       "p": "Es handelt sich um einen Tatsachenbericht.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«eine Reportage, keine Fiktion»."
+      },
+      {
+       "p": "Die Handlung wird zum Schluss etwas absehbar.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«etwas vorhersehbar»."
+      },
+      {
        "p": "Der Moderator fand dieses Buch am eindrucksvollsten.",
        "o": [
         "Buch 1",
@@ -139117,6 +139107,16 @@
        ],
        "c": 0,
        "exp": "«am meisten bewegt»."
+      },
+      {
+       "p": "Die Kapitelüberschriften sind ungewöhnlich.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Nombres de herramientas."
       }
      ]
     },
@@ -139582,6 +139582,16 @@
      },
      "items": [
       {
+       "p": "Die Geschichte wird ausschließlich aus Sicht der Hauptfigur erzählt.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Primera persona."
+      },
+      {
        "p": "Die einheimischen Figuren sind wenig ausgearbeitet.",
        "o": [
         "Buch 1",
@@ -139592,14 +139602,14 @@
        "exp": "Personajes secundarios."
       },
       {
-       "p": "Die Geschichte wird ausschließlich aus Sicht der Hauptfigur erzählt.",
+       "p": "Eine kritische Sicht auf das Land fehlt.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "Primera persona."
+       "c": 2,
+       "exp": "«zu schwärmerisch»."
       },
       {
        "p": "Das Buch ist in Monate gegliedert.",
@@ -139620,16 +139630,6 @@
        ],
        "c": 2,
        "exp": "Fotos propias."
-      },
-      {
-       "p": "Eine kritische Sicht auf das Land fehlt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "«zu schwärmerisch»."
       },
       {
        "p": "Die Moderatorin konnte das Buch nicht weglegen.",
@@ -140101,16 +140101,6 @@
      },
      "items": [
       {
-       "p": "Das Buch verzichtet auf große Emotionen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«große Zurückhaltung»."
-      },
-      {
        "p": "Der Autor berichtet von Erfahrungen mit Patienten.",
        "o": [
         "Buch 1",
@@ -140121,24 +140111,24 @@
        "exp": "Ejemplos de su consulta."
       },
       {
-       "p": "Jedes Kapitel endet mit praktischen Hinweisen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Resumen sobre el aprendizaje."
-      },
-      {
-       "p": "Das Buch erzählt von einem Ort, der zerstört wurde.",
+       "p": "Es gibt ein Verzeichnis mit Erklärungen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
        "c": 2,
-       "exp": "Minería de lignito."
+       "exp": "Glosario."
+      },
+      {
+       "p": "Das Buch verzichtet auf große Emotionen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«große Zurückhaltung»."
       },
       {
        "p": "Die Sprache ist schwierig.",
@@ -140151,14 +140141,24 @@
        "exp": "Frases largas, dialecto."
       },
       {
-       "p": "Es gibt ein Verzeichnis mit Erklärungen.",
+       "p": "Das Buch erzählt von einem Ort, der zerstört wurde.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
        "c": 2,
-       "exp": "Glosario."
+       "exp": "Minería de lignito."
+      },
+      {
+       "p": "Jedes Kapitel endet mit praktischen Hinweisen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Resumen sobre el aprendizaje."
       }
      ]
     },
@@ -140620,36 +140620,6 @@
      },
      "items": [
       {
-       "p": "Unterschiedliche Meinungen werden fair dargestellt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«Ausgewogenheit»."
-      },
-      {
-       "p": "Die Hauptfiguren waren selten zu sehen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Solo tres veces."
-      },
-      {
-       "p": "Einige Texte sind der Moderatorin zu knapp.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«fast leer»."
-      },
-      {
        "p": "Die Geschichte spielt in der Zukunft.",
        "o": [
         "Buch 1",
@@ -140670,6 +140640,16 @@
        "exp": "«überraschenden Ende»."
       },
       {
+       "p": "Einige Texte sind der Moderatorin zu knapp.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«fast leer»."
+      },
+      {
        "p": "Bald gibt es eine Verfilmung.",
        "o": [
         "Buch 1",
@@ -140678,6 +140658,26 @@
        ],
        "c": 2,
        "exp": "Serie el año que viene."
+      },
+      {
+       "p": "Unterschiedliche Meinungen werden fair dargestellt.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«Ausgewogenheit»."
+      },
+      {
+       "p": "Die Hauptfiguren waren selten zu sehen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Solo tres veces."
       }
      ]
     },
@@ -141139,26 +141139,6 @@
      },
      "items": [
       {
-       "p": "Das Thema ist nicht neu.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«so oft behandelt»."
-      },
-      {
-       "p": "Der Autor erzählt aus seinem eigenen Leben.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Autobiográfico."
-      },
-      {
        "p": "Der Moderator hält es für eine besondere Entdeckung.",
        "o": [
         "Buch 1",
@@ -141167,6 +141147,16 @@
        ],
        "c": 1,
        "exp": "«die größte Entdeckung»."
+      },
+      {
+       "p": "Die Autorin warnt vor zu schnellen Folgerungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "«voreiligen Schlüssen»."
       },
       {
        "p": "Es ist das Debüt des Autors.",
@@ -141179,14 +141169,24 @@
        "exp": "Su primer libro."
       },
       {
-       "p": "Die Autorin warnt vor zu schnellen Folgerungen.",
+       "p": "Der Autor erzählt aus seinem eigenen Leben.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "«voreiligen Schlüssen»."
+       "c": 1,
+       "exp": "Autobiográfico."
+      },
+      {
+       "p": "Das Thema ist nicht neu.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«so oft behandelt»."
       },
       {
        "p": "Das Buch ist teilweise wenig lebendig.",
@@ -141662,16 +141662,6 @@
      },
      "items": [
       {
-       "p": "Die Autorin kennt die Welt, die sie beschreibt, aus eigener Erfahrung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Fue música de orquesta."
-      },
-      {
        "p": "Ein Teil der Handlung ist für die Moderatorin unnötig.",
        "o": [
         "Buch 1",
@@ -141700,6 +141690,16 @@
        ],
        "c": 2,
        "exp": "Retratos."
+      },
+      {
+       "p": "Die Autorin kennt die Welt, die sie beschreibt, aus eigener Erfahrung.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Fue música de orquesta."
       },
       {
        "p": "Der Autor stellt sich selbst zu sehr in den Vordergrund.",
@@ -142177,6 +142177,16 @@
      },
      "items": [
       {
+       "p": "Die Autorin unterrichtet an einer Universität.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "En Gotinga."
+      },
+      {
        "p": "Der Moderator hat Anleitungen aus dem Buch selbst getestet.",
        "o": [
         "Buch 1",
@@ -142187,16 +142197,6 @@
        "exp": "Recetas probadas."
       },
       {
-       "p": "Der Stil ist nicht besonders kunstvoll.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«nicht besonders elegant»."
-      },
-      {
        "p": "Die vielen Zahlen machen das Lesen anstrengend.",
        "o": [
         "Buch 1",
@@ -142205,16 +142205,6 @@
        ],
        "c": 1,
        "exp": "«mühsam»."
-      },
-      {
-       "p": "Die Autorin unterrichtet an einer Universität.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "En Gotinga."
       },
       {
        "p": "Das Buch eignet sich als leichte Lektüre.",
@@ -142235,6 +142225,16 @@
        ],
        "c": 2,
        "exp": "En el epílogo."
+      },
+      {
+       "p": "Der Stil ist nicht besonders kunstvoll.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«nicht besonders elegant»."
       }
      ]
     },
@@ -142704,24 +142704,14 @@
      },
      "items": [
       {
-       "p": "Eine Familiengeschichte spielt eine wichtige Rolle.",
+       "p": "Im Alltag hatte der Autor praktische Schwierigkeiten.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "La madre enferma."
-      },
-      {
-       "p": "Man muss sich nicht mit Technik auskennen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Sin conocimientos previos."
+       "c": 2,
+       "exp": "Del billete de tren a la cita médica."
       },
       {
        "p": "Die Autorin macht konkrete Verbesserungsvorschläge.",
@@ -142744,6 +142734,16 @@
        "exp": "«erklärt Fachbegriffe immer»."
       },
       {
+       "p": "Eine Familiengeschichte spielt eine wichtige Rolle.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "La madre enferma."
+      },
+      {
        "p": "Der Autor macht sich über sich selbst lustig.",
        "o": [
         "Buch 1",
@@ -142754,14 +142754,14 @@
        "exp": "«selbstironisch»."
       },
       {
-       "p": "Im Alltag hatte der Autor praktische Schwierigkeiten.",
+       "p": "Man muss sich nicht mit Technik auskennen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Del billete de tren a la cita médica."
+       "c": 0,
+       "exp": "Sin conocimientos previos."
       }
      ]
     },
@@ -143229,16 +143229,6 @@
        "exp": "Agua, escuela en el sótano."
       },
       {
-       "p": "Das Buch ist international erfolgreich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Quince idiomas."
-      },
-      {
        "p": "Die Hauptfigur verschweigt seiner Familie etwas.",
        "o": [
         "Buch 1",
@@ -143249,14 +143239,24 @@
        "exp": "Su despido."
       },
       {
-       "p": "Das Ende ist zu harmonisch.",
+       "p": "Das Buch ist international erfolgreich.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "«fast kitschig»."
+       "c": 0,
+       "exp": "Quince idiomas."
+      },
+      {
+       "p": "Das Buch bietet praktische Übungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Para probar directamente."
       },
       {
        "p": "Die Autorin verspricht keine schnellen Erfolge.",
@@ -143269,14 +143269,14 @@
        "exp": "A diferencia de otros."
       },
       {
-       "p": "Das Buch bietet praktische Übungen.",
+       "p": "Das Ende ist zu harmonisch.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Para probar directamente."
+       "c": 1,
+       "exp": "«fast kitschig»."
       }
      ]
     },
@@ -143746,26 +143746,6 @@
      },
      "items": [
       {
-       "p": "Die Dialoge sind gelungen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«witzig und lebendig»."
-      },
-      {
-       "p": "Einige Figuren sind wenig originell.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«schablonenhaft»."
-      },
-      {
        "p": "Die Hauptfigur sucht nach dem Berufsleben einen neuen Sinn.",
        "o": [
         "Buch 1",
@@ -143774,16 +143754,6 @@
        ],
        "c": 1,
        "exp": "Jubilación."
-      },
-      {
-       "p": "Manche finden das Erzähltempo zu gemächlich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«zu langsam»."
       },
       {
        "p": "Die Autorin hat viele Interviews geführt.",
@@ -143796,6 +143766,16 @@
        "exp": "Más de cien personas."
       },
       {
+       "p": "Einige Figuren sind wenig originell.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«schablonenhaft»."
+      },
+      {
        "p": "Es geht auch um Menschen, die heimgekehrt sind.",
        "o": [
         "Buch 1",
@@ -143804,6 +143784,26 @@
        ],
        "c": 2,
        "exp": "Un capítulo."
+      },
+      {
+       "p": "Manche finden das Erzähltempo zu gemächlich.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«zu langsam»."
+      },
+      {
+       "p": "Die Dialoge sind gelungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«witzig und lebendig»."
       }
      ]
     },
@@ -144261,26 +144261,6 @@
      },
      "items": [
       {
-       "p": "Die Autorin kennt das beschriebene Milieu aus eigener Erfahrung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Viene de una granja."
-      },
-      {
-       "p": "Der Stil ist teilweise ungelenk.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«etwas hölzern»."
-      },
-      {
        "p": "Die Handlung dauert nur wenige Stunden.",
        "o": [
         "Buch 1",
@@ -144289,6 +144269,16 @@
        ],
        "c": 1,
        "exp": "Una sola noche."
+      },
+      {
+       "p": "Der Autor hat lange recherchiert.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Tres años."
       },
       {
        "p": "Der Autor verwendet verschiedene Sprachformen.",
@@ -144311,14 +144301,24 @@
        "exp": "Tiendas de pueblo, autobuses a demanda."
       },
       {
-       "p": "Der Autor hat lange recherchiert.",
+       "p": "Der Stil ist teilweise ungelenk.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Tres años."
+       "c": 0,
+       "exp": "«etwas hölzern»."
+      },
+      {
+       "p": "Die Autorin kennt das beschriebene Milieu aus eigener Erfahrung.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Viene de una granja."
       }
      ]
     },
@@ -144780,36 +144780,6 @@
      },
      "items": [
       {
-       "p": "Die Autorin hat eine passende Ausbildung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Historia del arte."
-      },
-      {
-       "p": "Die Lösung des Rätsels wirkt künstlich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«etwas konstruiert»."
-      },
-      {
-       "p": "Das Buch ist reich bebildert.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Ilustraciones en color."
-      },
-      {
        "p": "Das Buch eignet sich zum Verschenken.",
        "o": [
         "Buch 1",
@@ -144818,6 +144788,16 @@
        ],
        "c": 1,
        "exp": "«Ein ideales Geschenk»."
+      },
+      {
+       "p": "Die Autorin hat eine passende Ausbildung.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Historia del arte."
       },
       {
        "p": "Das Buch besteht aus Briefen.",
@@ -144830,6 +144810,16 @@
        "exp": "Cartas al marido fallecido."
       },
       {
+       "p": "Das Buch ist reich bebildert.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Ilustraciones en color."
+      },
+      {
        "p": "Das Ende lässt etwas Hoffnung.",
        "o": [
         "Buch 1",
@@ -144838,6 +144828,16 @@
        ],
        "c": 2,
        "exp": "«Hoffnungsschimmer»."
+      },
+      {
+       "p": "Die Lösung des Rätsels wirkt künstlich.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«etwas konstruiert»."
       }
      ]
     },
@@ -145295,16 +145295,6 @@
      },
      "items": [
       {
-       "p": "Der Schluss ist dem Moderator zu harmonisch.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«etwas zu versöhnlich»."
-      },
-      {
        "p": "Das Buch enthält Ergebnisse aus Versuchen.",
        "o": [
         "Buch 1",
@@ -145315,14 +145305,14 @@
        "exp": "Experimentos con agua helada."
       },
       {
-       "p": "Das Buch ist teilweise zu lang.",
+       "p": "Der Schluss ist dem Moderator zu harmonisch.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "Se repite en la segunda mitad."
+       "c": 0,
+       "exp": "«etwas zu versöhnlich»."
       },
       {
        "p": "Eine Figur verweigert sich der Rolle, die man ihr zugedacht hat.",
@@ -145353,6 +145343,16 @@
        ],
        "c": 0,
        "exp": "Escenas cortas y reflexiones."
+      },
+      {
+       "p": "Das Buch ist teilweise zu lang.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Se repite en la segunda mitad."
       }
      ]
     },
@@ -145814,16 +145814,6 @@
      },
      "items": [
       {
-       "p": "Der Autor hat beruflich mit dem Thema zu tun gehabt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Fue periodista deportivo."
-      },
-      {
        "p": "Die Sprache wirkt stellenweise stereotyp.",
        "o": [
         "Buch 1",
@@ -145844,16 +145834,6 @@
        "exp": "A los cincuenta."
       },
       {
-       "p": "Das Buch hat die Moderatorin selbst zum Sport angeregt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Sacó las zapatillas."
-      },
-      {
        "p": "Man braucht kein Vorwissen, um die Handlung zu verstehen.",
        "o": [
         "Buch 1",
@@ -145872,6 +145852,26 @@
        ],
        "c": 2,
        "exp": "Más de seiscientas páginas."
+      },
+      {
+       "p": "Das Buch hat die Moderatorin selbst zum Sport angeregt.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Sacó las zapatillas."
+      },
+      {
+       "p": "Der Autor hat beruflich mit dem Thema zu tun gehabt.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Fue periodista deportivo."
       }
      ]
     },
@@ -146333,14 +146333,14 @@
      },
      "items": [
       {
-       "p": "Die berufliche Zukunft der Hauptfigur ist unsicher.",
+       "p": "Das Zusammenleben einer kleinen Gruppe steht im Mittelpunkt.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Se acaba su contrato."
+       "c": 1,
+       "exp": "Doce personas."
       },
       {
        "p": "Manche Teile sind für Laien schwer zu lesen.",
@@ -146363,14 +146363,14 @@
        "exp": "Medio año en la estación."
       },
       {
-       "p": "Das Zusammenleben einer kleinen Gruppe steht im Mittelpunkt.",
+       "p": "Die berufliche Zukunft der Hauptfigur ist unsicher.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "Doce personas."
+       "c": 0,
+       "exp": "Se acaba su contrato."
       },
       {
        "p": "Das Buch gibt keine endgültigen Antworten.",
@@ -146848,36 +146848,6 @@
      },
      "items": [
       {
-       "p": "Das Buch besteht aus vielen einzelnen Geschichten.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Un pasajero por capítulo."
-      },
-      {
-       "p": "Die Hauptfigur ist nicht überzeugend gestaltet.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "El conductor queda pálido."
-      },
-      {
-       "p": "Die Autorin schreibt aus beruflicher Erfahrung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Es arqueóloga."
-      },
-      {
        "p": "Der Moderatorin hat eine Orientierungshilfe gefehlt.",
        "o": [
         "Buch 1",
@@ -146896,6 +146866,36 @@
        ],
        "c": 2,
        "exp": "Vecinos que no se saludaban."
+      },
+      {
+       "p": "Die Autorin schreibt aus beruflicher Erfahrung.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Es arqueóloga."
+      },
+      {
+       "p": "Die Hauptfigur ist nicht überzeugend gestaltet.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "El conductor queda pálido."
+      },
+      {
+       "p": "Das Buch besteht aus vielen einzelnen Geschichten.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Un pasajero por capítulo."
       },
       {
        "p": "Der Ausgang der Geschichte überrascht nicht.",
@@ -147518,7 +147518,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tienen que ir a la entrada del museo.",
        "audio": {
         "id": "ta1m2-2-2",
@@ -147538,7 +147538,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hoy sale del andén siete.",
        "audio": {
         "id": "ta1m2-2-3",
@@ -147903,7 +147903,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Está en el primer piso.",
        "audio": {
         "id": "ta1m3-2-2",
@@ -147923,7 +147923,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo una línea, la U2, no funciona.",
        "audio": {
         "id": "ta1m3-2-3",
@@ -148287,7 +148287,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Diez minutos de retraso.",
        "audio": {
         "id": "ta1m4-2-3",
@@ -148307,7 +148307,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La cena es a las 18:30.",
        "audio": {
         "id": "ta1m4-2-4",
@@ -148616,7 +148616,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre a las 18:00.",
        "audio": {
         "id": "ta1m5-2-1",
@@ -148676,7 +148676,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El aviso es de embarque, no de café.",
        "audio": {
         "id": "ta1m5-2-4",
@@ -149001,7 +149001,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Llega al andén nueve.",
        "audio": {
         "id": "ta1m6-2-2",
@@ -149021,7 +149021,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cerrado los lunes.",
        "audio": {
         "id": "ta1m6-2-3",
@@ -149374,7 +149374,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La oferta es de naranjas.",
        "audio": {
         "id": "ta1m7-2-2",
@@ -149414,7 +149414,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Está cerrada por una avería.",
        "audio": {
         "id": "ta1m7-2-4",
@@ -149722,7 +149722,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre como siempre.",
        "audio": {
         "id": "ta1m8-2-1",
@@ -149782,7 +149782,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cuestan doce.",
        "audio": {
         "id": "ta1m8-2-4",
@@ -150130,7 +150130,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las 21.",
        "audio": {
         "id": "ta1m9-2-3",
@@ -150150,7 +150150,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Es fruta, no pan.",
        "audio": {
         "id": "ta1m9-2-4",
@@ -150475,7 +150475,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Es el bus 15.",
        "audio": {
         "id": "ta1m10-2-2",
@@ -150495,7 +150495,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los padres de Emma deben ir.",
        "audio": {
         "id": "ta1m10-2-3",
@@ -150819,7 +150819,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Del andén cuatro.",
        "audio": {
         "id": "ta1m11-2-1",
@@ -150879,7 +150879,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El sábado abre hasta las 13.",
        "audio": {
         "id": "ta1m11-2-4",
@@ -151212,7 +151212,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A la una y cuarto.",
        "audio": {
         "id": "ta1m12-2-2",
@@ -151252,7 +151252,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hoy no para en Colonia.",
        "audio": {
         "id": "ta1m12-2-4",
@@ -151577,7 +151577,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Viene de Múnich.",
        "audio": {
         "id": "ta1m13-2-2",
@@ -151617,7 +151617,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una hora.",
        "audio": {
         "id": "ta1m13-2-4",
@@ -151922,7 +151922,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hay sesión a las 20:00.",
        "audio": {
         "id": "ta1m14-2-1",
@@ -151982,7 +151982,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En verano está cerrada.",
        "audio": {
         "id": "ta1m14-2-4",
@@ -152307,7 +152307,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hoy solo efectivo.",
        "audio": {
         "id": "ta1m15-2-2",
@@ -152347,7 +152347,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gratis el domingo.",
        "audio": {
         "id": "ta1m15-2-4",
@@ -152672,7 +152672,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al vestíbulo.",
        "audio": {
         "id": "ta1m16-2-2",
@@ -152692,7 +152692,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cerrado.",
        "audio": {
         "id": "ta1m16-2-3",
@@ -153037,7 +153037,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tiene vagones extra.",
        "audio": {
         "id": "ta1m17-2-2",
@@ -153077,7 +153077,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las diez.",
        "audio": {
         "id": "ta1m17-2-4",
@@ -153401,7 +153401,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El aparcamiento está cerrado.",
        "audio": {
         "id": "ta1m18-2-2",
@@ -153441,7 +153441,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Llega 15 minutos tarde.",
        "audio": {
         "id": "ta1m18-2-4",
@@ -153766,7 +153766,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En la planta baja.",
        "audio": {
         "id": "ta1m19-2-2",
@@ -153806,7 +153806,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Vagón tres.",
        "audio": {
         "id": "ta1m19-2-4",
@@ -154150,7 +154150,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al comedor.",
        "audio": {
         "id": "ta1m20-2-3",
@@ -154170,7 +154170,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sala catorce.",
        "audio": {
         "id": "ta1m20-2-4",
@@ -160744,7 +160744,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se la llevan a casa el jueves.",
        "audio": {
         "id": "tb1m2-1-2",
@@ -160764,7 +160764,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo en el sur; en el norte llueve.",
        "audio": {
         "id": "tb1m2-1-3",
@@ -160893,7 +160893,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cuatro meses."
       },
       {
@@ -160902,7 +160902,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Después del trabajo todos se van a casa."
       },
       {
@@ -160929,7 +160929,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Nadie canta solo."
       },
       {
@@ -160947,7 +160947,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lo vendió."
       },
       {
@@ -160965,7 +160965,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El sueldo es mejor."
       },
       {
@@ -161009,7 +161009,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre menos horas.",
        "audio": {
         "id": "tb1m2-3-2",
@@ -161049,7 +161049,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo en ropa de invierno.",
        "audio": {
         "id": "tb1m2-3-4",
@@ -161069,7 +161069,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hay que llamar al servicio de urgencias.",
        "audio": {
         "id": "tb1m2-3-5",
@@ -161145,7 +161145,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Para todos los oyentes.",
        "audio": {
         "id": "tb1m3-1-3",
@@ -161185,7 +161185,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Busca piso.",
        "audio": {
         "id": "tb1m3-1-5",
@@ -161283,7 +161283,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lo hacen cada año."
       },
       {
@@ -161301,7 +161301,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta veinte personas por sala."
       },
       {
@@ -161319,7 +161319,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No había cobertura."
       },
       {
@@ -161337,7 +161337,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Para ella sería difícil."
       },
       {
@@ -161346,7 +161346,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi siempre bueno."
       },
       {
@@ -161370,7 +161370,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al punto de encuentro junto a la tienda.",
        "audio": {
         "id": "tb1m3-3-1",
@@ -161430,7 +161430,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo con tarjeta.",
        "audio": {
         "id": "tb1m3-3-4",
@@ -161450,7 +161450,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Empieza en cinco minutos.",
        "audio": {
         "id": "tb1m3-3-5",
@@ -161486,7 +161486,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se juega, pero un día después.",
        "audio": {
         "id": "tb1m4-1-1",
@@ -161546,7 +161546,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre todos los días.",
        "audio": {
         "id": "tb1m4-1-4",
@@ -161665,7 +161665,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La pagaba la empresa."
       },
       {
@@ -161674,7 +161674,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una cuarta parte."
       },
       {
@@ -161701,7 +161701,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algunos son antipáticos."
       },
       {
@@ -161710,7 +161710,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Trabaja por turnos."
       },
       {
@@ -161719,7 +161719,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ya son mayores."
       },
       {
@@ -161743,7 +161743,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El aviso es sobre el aparcamiento.",
        "audio": {
         "id": "tb1m4-3-1",
@@ -161803,7 +161803,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta la semana que viene, cerrado.",
        "audio": {
         "id": "tb1m4-3-4",
@@ -161899,7 +161899,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se gana una bicicleta.",
        "audio": {
         "id": "tb1m5-1-3",
@@ -161939,7 +161939,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más frío.",
        "audio": {
         "id": "tb1m5-1-5",
@@ -162037,7 +162037,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Eso solo se aprende en la práctica."
       },
       {
@@ -162064,7 +162064,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los fines de semana."
       },
       {
@@ -162082,7 +162082,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo entre semana hasta las 18."
       },
       {
@@ -162091,7 +162091,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El deporte."
       },
       {
@@ -162109,7 +162109,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Fijo."
       }
      ]
@@ -162144,7 +162144,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se traslada a otra plaza.",
        "audio": {
         "id": "tb1m5-3-2",
@@ -162164,7 +162164,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo el cajero automático.",
        "audio": {
         "id": "tb1m5-3-3",
@@ -162184,7 +162184,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Piden no dejar equipaje en el pasillo.",
        "audio": {
         "id": "tb1m5-3-4",
@@ -162300,7 +162300,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los martes.",
        "audio": {
         "id": "tb1m6-1-4",
@@ -162410,7 +162410,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "De muchos países."
       },
       {
@@ -162419,7 +162419,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algunas no las conocía."
       },
       {
@@ -162446,7 +162446,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se reparte."
       },
       {
@@ -162464,7 +162464,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algunos estaban en contra."
       },
       {
@@ -162482,7 +162482,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Para niños."
       }
      ]
@@ -162497,7 +162497,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo cambia de vía.",
        "audio": {
         "id": "tb1m6-3-1",
@@ -162557,7 +162557,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Empieza más tarde.",
        "audio": {
         "id": "tb1m6-3-4",
@@ -162653,7 +162653,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sol y calor.",
        "audio": {
         "id": "tb1m7-1-3",
@@ -162693,7 +162693,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una semana gratis.",
        "audio": {
         "id": "tb1m7-1-5",
@@ -162782,7 +162782,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La última semana fue de vacaciones."
       },
       {
@@ -162800,7 +162800,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En inglés."
       },
       {
@@ -162818,7 +162818,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Nadie habla por teléfono."
       },
       {
@@ -162827,7 +162827,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi no hay."
       },
       {
@@ -162836,7 +162836,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hay mucho más."
       },
       {
@@ -162854,7 +162854,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En el suelo."
       },
       {
@@ -162898,7 +162898,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abierto hasta las 17.",
        "audio": {
         "id": "tb1m7-3-2",
@@ -162938,7 +162938,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El miércoles.",
        "audio": {
         "id": "tb1m7-3-4",
@@ -163014,7 +163014,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La invitan a una entrevista.",
        "audio": {
         "id": "tb1m8-1-2",
@@ -163074,7 +163074,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quiere cancelarla.",
        "audio": {
         "id": "tb1m8-1-5",
@@ -163155,7 +163155,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hace medio año."
       },
       {
@@ -163182,7 +163182,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Todavía no."
       },
       {
@@ -163200,7 +163200,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi todos los fines de semana."
       },
       {
@@ -163218,7 +163218,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Es lo más difícil."
       },
       {
@@ -163236,7 +163236,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gana menos."
       }
      ]
@@ -163271,7 +163271,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo no se acepta efectivo grande.",
        "audio": {
         "id": "tb1m8-3-2",
@@ -163331,7 +163331,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Termina en Hannover.",
        "audio": {
         "id": "tb1m8-3-5",
@@ -163407,7 +163407,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sobre cocina.",
        "audio": {
         "id": "tb1m9-1-3",
@@ -163447,7 +163447,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lloverá el domingo.",
        "audio": {
         "id": "tb1m9-1-5",
@@ -163541,7 +163541,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sin dieta."
       },
       {
@@ -163568,7 +163568,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lleva comida de casa."
       },
       {
@@ -163586,7 +163586,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se acuesta antes."
       },
       {
@@ -163604,7 +163604,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le aburre; nada."
       },
       {
@@ -163668,7 +163668,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Prohibido.",
        "audio": {
         "id": "tb1m9-3-3",
@@ -163688,7 +163688,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En la plaza del mercado.",
        "audio": {
         "id": "tb1m9-3-4",
@@ -163804,7 +163804,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Pide información sobre el precio.",
        "audio": {
         "id": "tb1m10-1-4",
@@ -163913,7 +163913,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con sueldo."
       },
       {
@@ -163940,7 +163940,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Conoció a mucha gente."
       },
       {
@@ -163949,7 +163949,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cerca de casa."
       },
       {
@@ -163967,7 +163967,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La cocina."
       },
       {
@@ -163985,7 +163985,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Fue dura."
       },
       {
@@ -164029,7 +164029,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se cancela por tormenta.",
        "audio": {
         "id": "tb1m10-3-2",
@@ -164089,7 +164089,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Prohibido dar comida.",
        "audio": {
         "id": "tb1m10-3-5",
@@ -164165,7 +164165,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con un cocinero.",
        "audio": {
         "id": "tb1m11-1-3",
@@ -164185,7 +164185,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ha encontrado uno.",
        "audio": {
         "id": "tb1m11-1-4",
@@ -164290,7 +164290,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Segundo año."
       },
       {
@@ -164308,7 +164308,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A menudo sí."
       },
       {
@@ -164335,7 +164335,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo un postre."
       },
       {
@@ -164344,7 +164344,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Dos días."
       },
       {
@@ -164371,7 +164371,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algún día."
       }
      ]
@@ -164406,7 +164406,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los martes.",
        "audio": {
         "id": "tb1m11-3-2",
@@ -164446,7 +164446,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las 11.",
        "audio": {
         "id": "tb1m11-3-4",
@@ -164542,7 +164542,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Es una lectura.",
        "audio": {
         "id": "tb1m12-1-3",
@@ -164582,7 +164582,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lluvia en el sur.",
        "audio": {
         "id": "tb1m12-1-5",
@@ -164671,7 +164671,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El sótano."
       },
       {
@@ -164680,7 +164680,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi nada."
       },
       {
@@ -164707,7 +164707,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lo vendió por 50."
       },
       {
@@ -164716,7 +164716,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más pequeña."
       },
       {
@@ -164752,7 +164752,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Un balcón grande."
       }
      ]
@@ -164787,7 +164787,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quedan plazas.",
        "audio": {
         "id": "tb1m12-3-2",
@@ -164847,7 +164847,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre hasta las 18.",
        "audio": {
         "id": "tb1m12-3-5",
@@ -164883,7 +164883,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo retrasos.",
        "audio": {
         "id": "tb1m13-1-1",
@@ -164943,7 +164943,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Busca un compañero de piso.",
        "audio": {
         "id": "tb1m13-1-4",
@@ -165061,7 +165061,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En junio."
       },
       {
@@ -165070,7 +165070,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "También no socios."
       },
       {
@@ -165079,7 +165079,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Entrada gratis."
       },
       {
@@ -165115,7 +165115,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Necesitan gente."
       },
       {
@@ -165133,7 +165133,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El viernes trabaja."
       }
      ]
@@ -165168,7 +165168,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El aparato está averiado.",
        "audio": {
         "id": "tb1m13-3-2",
@@ -165208,7 +165208,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En septiembre.",
        "audio": {
         "id": "tb1m13-3-4",
@@ -165304,7 +165304,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Para personas mayores.",
        "audio": {
         "id": "tb1m14-1-3",
@@ -165344,7 +165344,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Fresco.",
        "audio": {
         "id": "tb1m14-1-5",
@@ -165434,7 +165434,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una vez por semana."
       },
       {
@@ -165461,7 +165461,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se siente sola a veces."
       },
       {
@@ -165470,7 +165470,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Trabaja en el salón."
       },
       {
@@ -165497,7 +165497,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Apaga a las cinco."
       },
       {
@@ -165506,7 +165506,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quizá dos días."
       }
      ]
@@ -165521,7 +165521,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Por la izquierda.",
        "audio": {
         "id": "tb1m14-3-1",
@@ -165561,7 +165561,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se celebra como previsto.",
        "audio": {
         "id": "tb1m14-3-3",
@@ -165657,7 +165657,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le mandan uno nuevo.",
        "audio": {
         "id": "tb1m15-1-2",
@@ -165717,7 +165717,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lluvia.",
        "audio": {
         "id": "tb1m15-1-5",
@@ -165806,7 +165806,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Todavía no."
       },
       {
@@ -165824,7 +165824,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Media jornada."
       },
       {
@@ -165842,7 +165842,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La mayoría bien."
       },
       {
@@ -165860,7 +165860,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Su suegra."
       },
       {
@@ -165878,7 +165878,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los dos media jornada larga."
       },
       {
@@ -165922,7 +165922,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con retraso.",
        "audio": {
         "id": "tb1m15-3-2",
@@ -165982,7 +165982,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo en la UCI.",
        "audio": {
         "id": "tb1m15-3-5",
@@ -166058,7 +166058,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sobre libros.",
        "audio": {
         "id": "tb1m16-1-3",
@@ -166078,7 +166078,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Busca.",
        "audio": {
         "id": "tb1m16-1-4",
@@ -166188,7 +166188,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una semana, luego tres de rehabilitación."
       },
       {
@@ -166215,7 +166215,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Distancias largas aún no."
       },
       {
@@ -166233,7 +166233,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada día en casa."
       },
       {
@@ -166242,7 +166242,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sí, sentada."
       },
       {
@@ -166295,7 +166295,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta las 20.",
        "audio": {
         "id": "tb1m16-3-2",
@@ -166335,7 +166335,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con billete propio.",
        "audio": {
         "id": "tb1m16-3-4",
@@ -166451,7 +166451,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quiere apuntarse.",
        "audio": {
         "id": "tb1m17-1-4",
@@ -166561,7 +166561,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Empezó a los cuarenta."
       },
       {
@@ -166570,7 +166570,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muchos errores."
       },
       {
@@ -166597,7 +166597,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Son tolerantes."
       },
       {
@@ -166606,7 +166606,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le cuesta; prefiere rock."
       },
       {
@@ -166624,7 +166624,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Todavía no."
       },
       {
@@ -166648,7 +166648,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Desayuno de 7 a 10.",
        "audio": {
         "id": "tb1m17-3-1",
@@ -166708,7 +166708,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cuestan 20 céntimos.",
        "audio": {
         "id": "tb1m17-3-4",
@@ -166824,7 +166824,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ofrece empleo.",
        "audio": {
         "id": "tb1m18-1-4",
@@ -166844,7 +166844,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo por la mañana.",
        "audio": {
         "id": "tb1m18-1-5",
@@ -166925,7 +166925,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cinco meses."
       },
       {
@@ -166952,7 +166952,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Residencia de estudiantes."
       },
       {
@@ -166979,7 +166979,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al principio fue duro."
       },
       {
@@ -166997,7 +166997,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se tutea a todos."
       },
       {
@@ -167061,7 +167061,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El primer domingo de mes.",
        "audio": {
         "id": "tb1m18-3-3",
@@ -167101,7 +167101,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada veinte.",
        "audio": {
         "id": "tb1m18-3-5",
@@ -167217,7 +167217,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Viento fuerte.",
        "audio": {
         "id": "tb1m19-1-5",
@@ -167302,7 +167302,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El mes pasado."
       },
       {
@@ -167320,7 +167320,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Por hora y kilómetro."
       },
       {
@@ -167329,7 +167329,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Una vez por semana."
       },
       {
@@ -167356,7 +167356,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tren o coche de alquiler."
       },
       {
@@ -167374,7 +167374,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Nada."
       },
       {
@@ -167398,7 +167398,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los vagones se separan.",
        "audio": {
         "id": "tb1m19-3-1",
@@ -167458,7 +167458,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las 22.",
        "audio": {
         "id": "tb1m19-3-4",
@@ -167554,7 +167554,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sobre baloncesto.",
        "audio": {
         "id": "tb1m20-1-3",
@@ -167683,7 +167683,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Final de mes."
       },
       {
@@ -167701,7 +167701,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Siempre en la misma."
       },
       {
@@ -167719,7 +167719,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Al principio tenía miedo."
       },
       {
@@ -167746,7 +167746,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Dos meses."
       },
       {
@@ -167764,7 +167764,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quiere aprenderlo."
       }
      ]
@@ -167819,7 +167819,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Por transferencia.",
        "audio": {
         "id": "tb1m20-3-3",
@@ -167859,7 +167859,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Prohibido bañarse.",
        "audio": {
         "id": "tb1m20-3-5",
@@ -167926,7 +167926,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Poco a poco; primero el último año."
       },
       {
@@ -167953,7 +167953,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta mañana a mediodía."
       },
       {
@@ -167962,7 +167962,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más de la mitad sigue usando efectivo."
       }
      ]
@@ -168059,7 +168059,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Volvió a participar."
       },
       {
@@ -168077,7 +168077,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más difícil."
       },
       {
@@ -168095,7 +168095,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tiene dos empleados."
       },
       {
@@ -168104,7 +168104,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo la mitad."
       },
       {
@@ -168113,7 +168113,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se buscan en todas partes."
       }
      ]
@@ -168188,7 +168188,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se traslada al pabellón.",
        "audio": {
         "id": "tb2m2-3-4",
@@ -168208,7 +168208,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Para todos los clientes.",
        "audio": {
         "id": "tb2m2-3-5",
@@ -168284,7 +168284,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Piden piezas más baratas."
       },
       {
@@ -168293,7 +168293,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más despacio."
       },
       {
@@ -168302,7 +168302,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sin peligro."
       },
       {
@@ -168399,7 +168399,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Repintaban mucho."
       },
       {
@@ -168417,7 +168417,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con colegas."
       },
       {
@@ -168444,7 +168444,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Autónoma."
       },
       {
@@ -168453,7 +168453,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Varía mucho."
       },
       {
@@ -168462,7 +168462,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Un cuadro familiar."
       }
      ]
@@ -168537,7 +168537,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta el miércoles.",
        "audio": {
         "id": "tb2m3-3-4",
@@ -168557,7 +168557,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre con horario reducido.",
        "audio": {
         "id": "tb2m3-3-5",
@@ -168624,7 +168624,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lo comparten con los municipios."
       },
       {
@@ -168651,7 +168651,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Piden no revelarlo."
       },
       {
@@ -168660,7 +168660,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sobre todo adultos."
       }
      ]
@@ -168739,7 +168739,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada vez más."
       },
       {
@@ -168748,7 +168748,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Habitaciones de cuatro."
       },
       {
@@ -168775,7 +168775,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muchos nunca lo han visto."
       },
       {
@@ -168793,7 +168793,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Difícil."
       },
       {
@@ -168802,7 +168802,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Subieron un poco."
       },
       {
@@ -168866,7 +168866,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Directo.",
        "audio": {
         "id": "tb2m4-3-3",
@@ -168906,7 +168906,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Descuento del 10 %.",
        "audio": {
         "id": "tb2m4-3-5",
@@ -168973,7 +168973,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La aplauden."
       },
       {
@@ -168991,7 +168991,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Aumentaron."
       },
       {
@@ -169000,7 +169000,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Nadie."
       },
       {
@@ -169079,7 +169079,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En el campo."
       },
       {
@@ -169097,7 +169097,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A cuarenta kilómetros."
       },
       {
@@ -169124,7 +169124,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los comparten."
       },
       {
@@ -169133,7 +169133,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No la sustituyen."
       },
       {
@@ -169160,7 +169160,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No."
       }
      ]
@@ -169195,7 +169195,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se aplaza.",
        "audio": {
         "id": "tb2m5-3-2",
@@ -169255,7 +169255,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quedan pocas.",
        "audio": {
         "id": "tb2m5-3-5",
@@ -169340,7 +169340,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gratis a cambio de ayuda."
       },
       {
@@ -169349,7 +169349,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cobrarlas."
       },
       {
@@ -169358,7 +169358,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Calor hasta el jueves."
       }
      ]
@@ -169437,7 +169437,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le ofrecieron otro puesto."
       },
       {
@@ -169455,7 +169455,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algunos la vieron una locura."
       },
       {
@@ -169464,7 +169464,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más joven."
       },
       {
@@ -169482,7 +169482,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Agotada al principio."
       },
       {
@@ -169509,7 +169509,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Trabajo duro."
       }
      ]
@@ -169564,7 +169564,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo camiones.",
        "audio": {
         "id": "tb2m6-3-3",
@@ -169604,7 +169604,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gratis.",
        "audio": {
         "id": "tb2m6-3-5",
@@ -169680,7 +169680,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No, según se sabe."
       },
       {
@@ -169698,7 +169698,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Récord."
       },
       {
@@ -169794,7 +169794,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Monocultivos."
       },
       {
@@ -169812,7 +169812,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Unos sesenta."
       },
       {
@@ -169830,7 +169830,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No lo está."
       },
       {
@@ -169848,7 +169848,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No a todos."
       },
       {
@@ -169866,7 +169866,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A menudo mejor."
       }
      ]
@@ -169921,7 +169921,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo una zona.",
        "audio": {
         "id": "tb2m7-3-3",
@@ -169961,7 +169961,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "30 días.",
        "audio": {
         "id": "tb2m7-3-5",
@@ -170046,7 +170046,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Caso por caso."
       },
       {
@@ -170055,7 +170055,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Anuncian protestas."
       },
       {
@@ -170064,7 +170064,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Se crearán doscientos."
       }
      ]
@@ -170143,7 +170143,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A veces sí."
       },
       {
@@ -170161,7 +170161,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hay que ser muy bueno antes."
       },
       {
@@ -170179,7 +170179,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Menos del diez por ciento."
       },
       {
@@ -170215,7 +170215,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "También en un rocódromo."
       }
      ]
@@ -170250,7 +170250,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hay sitios libres.",
        "audio": {
         "id": "tb2m8-3-2",
@@ -170310,7 +170310,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Bebidas gratis, comida a la venta.",
        "audio": {
         "id": "tb2m8-3-5",
@@ -170386,7 +170386,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Advierten."
       },
       {
@@ -170395,7 +170395,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Bajo control."
       },
       {
@@ -170413,7 +170413,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Decisión en otoño."
       }
      ]
@@ -170492,7 +170492,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Pensaba en un año."
       },
       {
@@ -170501,7 +170501,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ni una palabra."
       },
       {
@@ -170528,7 +170528,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tras tres años de mercado."
       },
       {
@@ -170546,7 +170546,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Mayoría alemanes."
       },
       {
@@ -170564,7 +170564,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quizá de mayor."
       }
      ]
@@ -170639,7 +170639,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Diez minutos tarde.",
        "audio": {
         "id": "tb2m9-3-4",
@@ -170659,7 +170659,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cerrado por el tiempo.",
        "audio": {
         "id": "tb2m9-3-5",
@@ -170735,7 +170735,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Teme perder clientes."
       },
       {
@@ -170744,7 +170744,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Faltan años."
       },
       {
@@ -170753,7 +170753,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Paradas."
       },
       {
@@ -170832,7 +170832,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Médico."
       },
       {
@@ -170859,7 +170859,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La aerolínea pagó gran parte."
       },
       {
@@ -170868,7 +170868,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Corta distancia."
       },
       {
@@ -170886,7 +170886,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada día es distinto."
       },
       {
@@ -170913,7 +170913,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sector inestable."
       }
      ]
@@ -170988,7 +170988,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta las 16.",
        "audio": {
         "id": "tb2m10-3-4",
@@ -171008,7 +171008,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Toda la semana.",
        "audio": {
         "id": "tb2m10-3-5",
@@ -171075,7 +171075,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quiere evitar despidos."
       },
       {
@@ -171093,7 +171093,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Desde primavera."
       },
       {
@@ -171111,7 +171111,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tormenta en el norte."
       }
      ]
@@ -171181,7 +171181,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Médico, administraciones, universidad…"
       },
       {
@@ -171190,7 +171190,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada país la suya."
       },
       {
@@ -171226,7 +171226,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A veces era una carga."
       },
       {
@@ -171235,7 +171235,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Estudió."
       },
       {
@@ -171253,7 +171253,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Esperan semanas."
       },
       {
@@ -171297,7 +171297,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Llega como siempre.",
        "audio": {
         "id": "tb2m11-3-2",
@@ -171357,7 +171357,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cerrada.",
        "audio": {
         "id": "tb2m11-3-5",
@@ -171433,7 +171433,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Acaba el viernes."
       },
       {
@@ -171442,7 +171442,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Algunos no."
       },
       {
@@ -171460,7 +171460,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lluvia desde mediodía."
       }
      ]
@@ -171539,7 +171539,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi nada."
       },
       {
@@ -171557,7 +171557,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hace años que no."
       },
       {
@@ -171584,7 +171584,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Han ayudado."
       },
       {
@@ -171593,7 +171593,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Pocos."
       },
       {
@@ -171611,7 +171611,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Agosto, con el brezo en flor."
       }
      ]
@@ -171646,7 +171646,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo de 8 a 20.",
        "audio": {
         "id": "tb2m12-3-2",
@@ -171706,7 +171706,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Abre más tarde.",
        "audio": {
         "id": "tb2m12-3-5",
@@ -171782,7 +171782,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Estable."
       },
       {
@@ -171800,7 +171800,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Nadie."
       },
       {
@@ -171809,7 +171809,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Mucha demanda."
       }
      ]
@@ -171879,7 +171879,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Juega menos que antes."
       },
       {
@@ -171906,7 +171906,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Unas sesenta."
       },
       {
@@ -171942,7 +171942,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le alegran."
       },
       {
@@ -171951,7 +171951,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Aunque no sean perfectos."
       },
       {
@@ -172015,7 +172015,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Gratis.",
        "audio": {
         "id": "tb2m13-3-3",
@@ -172055,7 +172055,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sí, por teléfono.",
        "audio": {
         "id": "tb2m13-3-5",
@@ -172140,7 +172140,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Récord."
       },
       {
@@ -172149,7 +172149,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La mayoría reparados."
       },
       {
@@ -172158,7 +172158,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tormentas y bochorno."
       }
      ]
@@ -172237,7 +172237,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Tras tres meses de aburrimiento."
       },
       {
@@ -172255,7 +172255,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Grupos mixtos."
       },
       {
@@ -172264,7 +172264,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sin plan."
       },
       {
@@ -172300,7 +172300,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Dos veces por semana."
       },
       {
@@ -172364,7 +172364,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo con experiencia.",
        "audio": {
         "id": "tb2m14-3-3",
@@ -172404,7 +172404,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las 21.",
        "audio": {
         "id": "tb2m14-3-5",
@@ -172480,7 +172480,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Critican."
       },
       {
@@ -172498,7 +172498,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Le dieron la razón."
       },
       {
@@ -172577,7 +172577,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo comadronas."
       },
       {
@@ -172595,7 +172595,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cinco minutos."
       },
       {
@@ -172604,7 +172604,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sobre todo partos largos."
       },
       {
@@ -172631,7 +172631,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No encuentran."
       },
       {
@@ -172649,7 +172649,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Parte de la guardia."
       },
       {
@@ -172693,7 +172693,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Sale más tarde.",
        "audio": {
         "id": "tb2m15-3-2",
@@ -172753,7 +172753,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cuestan.",
        "audio": {
         "id": "tb2m15-3-5",
@@ -172820,7 +172820,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quieren demandar."
       },
       {
@@ -172829,7 +172829,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ayudar, no sustituir."
       },
       {
@@ -172944,7 +172944,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Dos días por semana."
       },
       {
@@ -172962,7 +172962,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Van andando."
       },
       {
@@ -172971,7 +172971,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A veces, compartiendo."
       },
       {
@@ -172989,7 +172989,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Desagradable."
       },
       {
@@ -173082,7 +173082,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "En la plaza de la iglesia.",
        "audio": {
         "id": "tb2m16-3-4",
@@ -173102,7 +173102,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Prohibido.",
        "audio": {
         "id": "tb2m16-3-5",
@@ -173178,7 +173178,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El presupuesto regional."
       },
       {
@@ -173205,7 +173205,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Pequeña."
       }
      ]
@@ -173275,7 +173275,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Varía."
       },
       {
@@ -173293,7 +173293,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muchos no la conocen."
       },
       {
@@ -173329,7 +173329,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada vez más."
       },
       {
@@ -173347,7 +173347,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Corre mucho."
       },
       {
@@ -173356,7 +173356,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Si se es resistente."
       }
      ]
@@ -173411,7 +173411,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A las 19:30.",
        "audio": {
         "id": "tb2m17-3-3",
@@ -173451,7 +173451,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta las 15.",
        "audio": {
         "id": "tb2m17-3-5",
@@ -173527,7 +173527,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Con metanol."
       },
       {
@@ -173545,7 +173545,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Va un empleado."
       },
       {
@@ -173554,7 +173554,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Chubascos."
       }
      ]
@@ -173633,7 +173633,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muchos jóvenes."
       },
       {
@@ -173651,7 +173651,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Ha subido un poco."
       },
       {
@@ -173660,7 +173660,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "No los sustituyen."
       },
       {
@@ -173678,7 +173678,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muy bien acogida."
       },
       {
@@ -173687,7 +173687,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Recortes."
       },
       {
@@ -173760,7 +173760,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Quedan plazas.",
        "audio": {
         "id": "tb2m18-3-3",
@@ -173780,7 +173780,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Viene un técnico.",
        "audio": {
         "id": "tb2m18-3-4",
@@ -173885,7 +173885,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Falta."
       },
       {
@@ -173894,7 +173894,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Medicamentos."
       },
       {
@@ -173903,7 +173903,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hasta 30 grados."
       }
      ]
@@ -173973,7 +173973,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Lista de espera."
       },
       {
@@ -174000,7 +174000,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Olvida el tiempo."
       },
       {
@@ -174018,7 +174018,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Pocos."
       },
       {
@@ -174036,7 +174036,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Otro producto."
       },
       {
@@ -174045,7 +174045,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cada cinco a siete."
       },
       {
@@ -174089,7 +174089,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "A la puerta B7.",
        "audio": {
         "id": "tb2m19-3-2",
@@ -174109,7 +174109,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "El primer sábado del mes.",
        "audio": {
         "id": "tb2m19-3-3",
@@ -174216,7 +174216,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Temen perder zonas."
       },
       {
@@ -174234,7 +174234,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más."
       },
       {
@@ -174252,7 +174252,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Horas cortada."
       }
      ]
@@ -174322,7 +174322,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Mitad en la oficina."
       },
       {
@@ -174349,7 +174349,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Grandes superficies."
       },
       {
@@ -174358,7 +174358,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Bosques mixtos."
       },
       {
@@ -174376,7 +174376,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Muchos más."
       },
       {
@@ -174403,7 +174403,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Casi un tercio."
       }
      ]
@@ -174438,7 +174438,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Más tarde.",
        "audio": {
         "id": "tb2m20-3-2",
@@ -174478,7 +174478,7 @@
         "Richtig",
         "Falsch"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Solo transferencia.",
        "audio": {
         "id": "tb2m20-3-4",
@@ -256716,14 +256716,14 @@
      },
      "items": [
       {
-       "p": "Der Verfasser kennt den beschriebenen Beruf aus eigener Erfahrung.",
+       "p": "Es beruht auf langen Beobachtungen im Alltag.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«saß früher selbst am Steuer»."
+       "c": 2,
+       "exp": "Dos años observando colas."
       },
       {
        "p": "Ein Teil der Handlung passt nicht recht zum Rest.",
@@ -256736,16 +256736,6 @@
        "exp": "La historia de amor «wie nachträglich eingefügt»."
       },
       {
-       "p": "Ohne Vorkenntnisse ist das Buch schwer zu verstehen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Hay que conocer los dos primeros tomos."
-      },
-      {
        "p": "Eine Übersicht im Anhang erleichtert die Lektüre.",
        "o": [
         "Buch 1",
@@ -256756,14 +256746,14 @@
        "exp": "El árbol genealógico."
       },
       {
-       "p": "Es beruht auf langen Beobachtungen im Alltag.",
+       "p": "Der Verfasser kennt den beschriebenen Beruf aus eigener Erfahrung.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Dos años observando colas."
+       "c": 0,
+       "exp": "«saß früher selbst am Steuer»."
       },
       {
        "p": "Eine internationale Perspektive fehlt.",
@@ -256774,6 +256764,16 @@
        ],
        "c": 2,
        "exp": "«ein Blick über die Grenze»."
+      },
+      {
+       "p": "Ohne Vorkenntnisse ist das Buch schwer zu verstehen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Hay que conocer los dos primeros tomos."
       }
      ]
     }
@@ -256831,6 +256831,36 @@
      },
      "items": [
       {
+       "p": "Der Podcaster hat Vorschläge aus dem Buch selbst getestet.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Probó tres excursiones."
+      },
+      {
+       "p": "Der Autor hatte Zugang zu bisher unbekanntem Material.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Las cartas privadas."
+      },
+      {
+       "p": "Einige Informationen sind nicht mehr aktuell.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Los horarios."
+      },
+      {
        "p": "Der Leser weiß mehr als die erzählende Figur.",
        "o": [
         "Buch 1",
@@ -256851,16 +256881,6 @@
        "exp": "«einige Szenen sind wirklich hart»."
       },
       {
-       "p": "Der Autor hatte Zugang zu bisher unbekanntem Material.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Las cartas privadas."
-      },
-      {
        "p": "Kritische Aspekte kommen zu kurz.",
        "o": [
         "Buch 1",
@@ -256869,26 +256889,6 @@
        ],
        "c": 1,
        "exp": "«Schattenseiten nur in einem Nebensatz»."
-      },
-      {
-       "p": "Einige Informationen sind nicht mehr aktuell.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Los horarios."
-      },
-      {
-       "p": "Der Podcaster hat Vorschläge aus dem Buch selbst getestet.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Probó tres excursiones."
       }
      ]
     }
@@ -256956,36 +256956,6 @@
        "exp": "«Erst in der letzten Erzählung begreift man»."
       },
       {
-       "p": "Die Qualität der einzelnen Teile ist unterschiedlich.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«Nicht jede Geschichte hat dasselbe Niveau»."
-      },
-      {
-       "p": "Das Buch wurde bereits ausgezeichnet.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«gleich einen wichtigen Preis»."
-      },
-      {
-       "p": "An die Sprache muss man sich erst gewöhnen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Diálogos en dialecto."
-      },
-      {
        "p": "Das Thema wird trotz ernster Lage unterhaltsam behandelt.",
        "o": [
         "Buch 1",
@@ -257004,6 +256974,36 @@
        ],
        "c": 2,
        "exp": "Grabaciones en internet."
+      },
+      {
+       "p": "An die Sprache muss man sich erst gewöhnen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Diálogos en dialecto."
+      },
+      {
+       "p": "Das Buch wurde bereits ausgezeichnet.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«gleich einen wichtigen Preis»."
+      },
+      {
+       "p": "Die Qualität der einzelnen Teile ist unterschiedlich.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«Nicht jede Geschichte hat dasselbe Niveau»."
       }
      ]
     }
@@ -257061,6 +257061,46 @@
      },
      "items": [
       {
+       "p": "Der Inhalt bietet wenig Neues.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Está gratis en cualquier revista de farmacia."
+      },
+      {
+       "p": "Es wird einen weiteren Band geben.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«die Fortsetzung, die schon angekündigt ist»."
+      },
+      {
+       "p": "Der Anfang ist besser als der weitere Verlauf.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«die ersten hundert Seiten sind ein Rausch. Dann aber…»."
+      },
+      {
+       "p": "Der Autor verfolgt auch geschäftliche Interessen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Anuncia productos que él vende."
+      },
+      {
        "p": "Die Gespräche der Hauptfiguren sind sehr witzig.",
        "o": [
         "Buch 1",
@@ -257079,46 +257119,6 @@
        ],
        "c": 0,
        "exp": "Hermanos que no se hablan desde hace 40 años."
-      },
-      {
-       "p": "Der Anfang ist besser als der weitere Verlauf.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«die ersten hundert Seiten sind ein Rausch. Dann aber…»."
-      },
-      {
-       "p": "Es wird einen weiteren Band geben.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«die Fortsetzung, die schon angekündigt ist»."
-      },
-      {
-       "p": "Der Inhalt bietet wenig Neues.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Está gratis en cualquier revista de farmacia."
-      },
-      {
-       "p": "Der Autor verfolgt auch geschäftliche Interessen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Anuncia productos que él vende."
       }
      ]
     }
@@ -257176,6 +257176,16 @@
      },
      "items": [
       {
+       "p": "Das Buch hat einen hohen Preis.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Casi 80 euros."
+      },
+      {
        "p": "Im Buch kommen sehr viele Figuren vor.",
        "o": [
         "Buch 1",
@@ -257184,16 +257194,6 @@
        ],
        "c": 0,
        "exp": "Tuvo que apuntarse los nombres."
-      },
-      {
-       "p": "Das Werk ist trotz seines Alters aktuell.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«erstaunlich modern»."
       },
       {
        "p": "Eine überraschende Entwicklung verändert die Sicht auf die Geschichte.",
@@ -257206,16 +257206,6 @@
        "exp": "«eine Wendung, mit der ich nie gerechnet hätte»."
       },
       {
-       "p": "Die Geschichte entwickelt sich nur langsam.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«Das Tempo ist langsam, sehr langsam»."
-      },
-      {
        "p": "Die Texte sind schwächer als der Rest.",
        "o": [
         "Buch 1",
@@ -257226,14 +257216,24 @@
        "exp": "Los textos, «pathetisch»."
       },
       {
-       "p": "Das Buch hat einen hohen Preis.",
+       "p": "Das Werk ist trotz seines Alters aktuell.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Casi 80 euros."
+       "c": 0,
+       "exp": "«erstaunlich modern»."
+      },
+      {
+       "p": "Die Geschichte entwickelt sich nur langsam.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«Das Tempo ist langsam, sehr langsam»."
       }
      ]
     }
@@ -257291,6 +257291,16 @@
      },
      "items": [
       {
+       "p": "Der Podcaster hatte zunächst keine hohen Erwartungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "«Ich hätte nie gedacht, dass mich das fesseln könnte»."
+      },
+      {
        "p": "Leser mit politischem Vorwissen haben mehr von dem Buch.",
        "o": [
         "Buch 1",
@@ -257301,14 +257311,14 @@
        "exp": "«wenn man regelmäßig Zeitung liest»."
       },
       {
-       "p": "Das Buch macht sich über eine Berufsgruppe lustig.",
+       "p": "Die vielen Anmerkungen stören beim Lesen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«bissige Satire auf den politischen Betrieb»."
+       "c": 2,
+       "exp": "«die zahllosen Fußnoten»."
       },
       {
        "p": "Die Handlung wird nicht chronologisch erzählt.",
@@ -257321,6 +257331,16 @@
        "exp": "Tres planos temporales."
       },
       {
+       "p": "Das Buch macht sich über eine Berufsgruppe lustig.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«bissige Satire auf den politischen Betrieb»."
+      },
+      {
        "p": "Der Stoff wird auch auf einer Bühne zu sehen sein.",
        "o": [
         "Buch 1",
@@ -257329,26 +257349,6 @@
        ],
        "c": 1,
        "exp": "Teatro de Bochum."
-      },
-      {
-       "p": "Der Podcaster hatte zunächst keine hohen Erwartungen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "«Ich hätte nie gedacht, dass mich das fesseln könnte»."
-      },
-      {
-       "p": "Die vielen Anmerkungen stören beim Lesen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "«die zahllosen Fußnoten»."
       }
      ]
     }
@@ -257416,6 +257416,16 @@
        "exp": "Su parte en el fracaso matrimonial."
       },
       {
+       "p": "Die Autorin ist vom Fach.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Historiadora del arte."
+      },
+      {
        "p": "Das Buch ist nicht für Leser geeignet, die Spannung wollen.",
        "o": [
         "Buch 1",
@@ -257424,6 +257434,16 @@
        ],
        "c": 0,
        "exp": "«Wer Abenteuer sucht, wird enttäuscht»."
+      },
+      {
+       "p": "Man braucht einen Partner, um von allem zu profitieren.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Los ejercicios, a dos."
       },
       {
        "p": "Der Text auf dem Umschlag nimmt zu viel vorweg.",
@@ -257436,16 +257456,6 @@
        "exp": "El Klappentext revela al culpable."
       },
       {
-       "p": "Die Autorin ist vom Fach.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Historiadora del arte."
-      },
-      {
        "p": "Grundlage des Buches sind echte Dialoge.",
        "o": [
         "Buch 1",
@@ -257454,16 +257464,6 @@
        ],
        "c": 2,
        "exp": "«tatsächlich so stattgefunden»."
-      },
-      {
-       "p": "Man braucht einen Partner, um von allem zu profitieren.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "Los ejercicios, a dos."
       }
      ]
     }
@@ -257521,16 +257521,6 @@
      },
      "items": [
       {
-       "p": "Nicht alle Details der Handlung passen zusammen.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«kleinen Widersprüchen»."
-      },
-      {
        "p": "Beim Schreiben gab es keine Absprachen.",
        "o": [
         "Buch 1",
@@ -257539,6 +257529,16 @@
        ],
        "c": 0,
        "exp": "«keiner wusste vorher, was der andere plante»."
+      },
+      {
+       "p": "Man sollte sich beim Lesen Zeit nehmen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "«nicht hastig lesen»."
       },
       {
        "p": "Für die Recherche hat die Autorin körperlich gearbeitet.",
@@ -257551,16 +257551,6 @@
        "exp": "Cosechó bajo los plásticos."
       },
       {
-       "p": "Die Verpackung steht im Widerspruch zum Inhalt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Envuelto en plástico."
-      },
-      {
        "p": "Der Autor schreibt in einer Fremdsprache.",
        "o": [
         "Buch 1",
@@ -257571,14 +257561,24 @@
        "exp": "«nicht seine Muttersprache»."
       },
       {
-       "p": "Man sollte sich beim Lesen Zeit nehmen.",
+       "p": "Die Verpackung steht im Widerspruch zum Inhalt.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "«nicht hastig lesen»."
+       "c": 1,
+       "exp": "Envuelto en plástico."
+      },
+      {
+       "p": "Nicht alle Details der Handlung passen zusammen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«kleinen Widersprüchen»."
       }
      ]
     }
@@ -257636,14 +257636,24 @@
      },
      "items": [
       {
-       "p": "Gegen Ende lässt das Buch etwas nach.",
+       "p": "Die Thesen der Autorin gehen teilweise sehr weit.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Se pierde en cifras."
+       "c": 2,
+       "exp": "«manche Forderung ist radikal»."
+      },
+      {
+       "p": "Das Buch ist nicht nur für die eigentliche Zielgruppe interessant.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Juvenil, pero también para adultos."
       },
       {
        "p": "Besonders gelungen sind die Passagen über den Krieg.",
@@ -257656,14 +257666,14 @@
        "exp": "«das sind die stärksten Seiten»."
       },
       {
-       "p": "Das Buch ist nicht nur für die eigentliche Zielgruppe interessant.",
+       "p": "Gegen Ende lässt das Buch etwas nach.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "Juvenil, pero también para adultos."
+       "c": 0,
+       "exp": "Se pierde en cifras."
       },
       {
        "p": "Die Ereignisse werden in umgekehrter Reihenfolge erzählt.",
@@ -257684,16 +257694,6 @@
        ],
        "c": 2,
        "exp": "«ohne ein einziges Foto»."
-      },
-      {
-       "p": "Die Thesen der Autorin gehen teilweise sehr weit.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 2,
-       "exp": "«manche Forderung ist radikal»."
       }
      ]
     }
@@ -257751,14 +257751,24 @@
      },
      "items": [
       {
-       "p": "Das Werk ist unvollständig.",
+       "p": "Das Buch verkauft sich ausgesprochen gut.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Los últimos capítulos son notas."
+       "c": 1,
+       "exp": "Número uno."
+      },
+      {
+       "p": "Das Buch hat das Verhalten des Podcasters beeinflusst.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "Saluda a los cuervos."
       },
       {
        "p": "Der Podcaster hat Zweifel, ob die Veröffentlichung richtig war.",
@@ -257771,26 +257781,6 @@
        "exp": "«ich bin mir nicht sicher»."
       },
       {
-       "p": "Die Grundidee ist nicht neu.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«kennt man aus unzähligen Filmen»."
-      },
-      {
-       "p": "Das Buch verkauft sich ausgesprochen gut.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Número uno."
-      },
-      {
        "p": "Auch Misserfolge werden offen dargestellt.",
        "o": [
         "Buch 1",
@@ -257801,14 +257791,24 @@
        "exp": "«wo ihre eigenen Experimente gescheitert sind»."
       },
       {
-       "p": "Das Buch hat das Verhalten des Podcasters beeinflusst.",
+       "p": "Das Werk ist unvollständig.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Saluda a los cuervos."
+       "c": 0,
+       "exp": "Los últimos capítulos son notas."
+      },
+      {
+       "p": "Die Grundidee ist nicht neu.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«kennt man aus unzähligen Filmen»."
       }
      ]
     }
@@ -257866,24 +257866,24 @@
      },
      "items": [
       {
-       "p": "Die digitale Version ist praktischer.",
+       "p": "Das Buch gefällt auch Menschen, die wenig lesen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Le dolían las muñecas."
+       "c": 1,
+       "exp": "Su hermano."
       },
       {
-       "p": "Trotz der Länge wird das Buch nicht langweilig.",
+       "p": "Kenner des Themas erfahren nicht nur Neues.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«keine einzige überflüssige Szene»."
+       "c": 2,
+       "exp": "Reconocerán experimentos."
       },
       {
        "p": "Man sollte nicht zu viel davon auf einmal lesen.",
@@ -257896,14 +257896,14 @@
        "exp": "«in kleinen Portionen»."
       },
       {
-       "p": "Das Buch gefällt auch Menschen, die wenig lesen.",
+       "p": "Trotz der Länge wird das Buch nicht langweilig.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "Su hermano."
+       "c": 0,
+       "exp": "«keine einzige überflüssige Szene»."
       },
       {
        "p": "Der Autor macht keine unrealistischen Versprechen.",
@@ -257916,14 +257916,14 @@
        "exp": "«verspricht keinen Reichtum»."
       },
       {
-       "p": "Kenner des Themas erfahren nicht nur Neues.",
+       "p": "Die digitale Version ist praktischer.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Reconocerán experimentos."
+       "c": 0,
+       "exp": "Le dolían las muñecas."
       }
      ]
     }
@@ -257981,24 +257981,14 @@
      },
      "items": [
       {
-       "p": "Das Buch kommt mit sehr wenigen Wörtern aus.",
+       "p": "Die Ausstattung ist besonders sorgfältig.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Pocas líneas por página."
-      },
-      {
-       "p": "Eine einzelne Farbe spielt eine besondere Rolle.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "La bufanda roja."
+       "c": 1,
+       "exp": "Fotos pegadas y plano desplegable."
       },
       {
        "p": "Man errät zu früh, wie es ausgeht.",
@@ -258011,16 +258001,6 @@
        "exp": "«schon nach der Hälfte klar»."
       },
       {
-       "p": "Die Ausstattung ist besonders sorgfältig.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Fotos pegadas y plano desplegable."
-      },
-      {
        "p": "Falsche Hoffnungen werden korrigiert.",
        "o": [
         "Buch 1",
@@ -258031,6 +258011,16 @@
        "exp": "«räumt mit modischen Versprechen auf»."
       },
       {
+       "p": "Eine einzelne Farbe spielt eine besondere Rolle.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "La bufanda roja."
+      },
+      {
        "p": "Der Stil ist stellenweise trocken.",
        "o": [
         "Buch 1",
@@ -258039,6 +258029,16 @@
        ],
        "c": 2,
        "exp": "«wie ein Lehrbuch»."
+      },
+      {
+       "p": "Das Buch kommt mit sehr wenigen Wörtern aus.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Pocas líneas por página."
       }
      ]
     }
@@ -258096,16 +258096,6 @@
      },
      "items": [
       {
-       "p": "Das Ende wird unterschiedlich bewertet.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«streiten sich die Kritiker»."
-      },
-      {
        "p": "Sinneseindrücke werden sehr präzise geschildert.",
        "o": [
         "Buch 1",
@@ -258114,26 +258104,6 @@
        ],
        "c": 0,
        "exp": "Superficies y temperaturas."
-      },
-      {
-       "p": "Die Charaktere sind zu einfach gezeichnet.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«reine Klischees»."
-      },
-      {
-       "p": "Eine andere Fassung ist angeblich empfehlenswerter.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "El audiolibro."
       },
       {
        "p": "Man kann etwas aus dem Buch praktisch nachmachen.",
@@ -258154,6 +258124,36 @@
        ],
        "c": 2,
        "exp": "El índice de nombres latinos."
+      },
+      {
+       "p": "Die Charaktere sind zu einfach gezeichnet.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«reine Klischees»."
+      },
+      {
+       "p": "Das Ende wird unterschiedlich bewertet.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«streiten sich die Kritiker»."
+      },
+      {
+       "p": "Eine andere Fassung ist angeblich empfehlenswerter.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "El audiolibro."
       }
      ]
     }
@@ -258211,6 +258211,16 @@
      },
      "items": [
       {
+       "p": "Das Buch vertritt eine provokante Meinung.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«angriffslustig», contra la industria del buen humor."
+      },
+      {
        "p": "Nur ein Teil des Romans überzeugt ganz.",
        "o": [
         "Buch 1",
@@ -258219,6 +258229,16 @@
        ],
        "c": 0,
        "exp": "El presente es «ein bisschen fad»."
+      },
+      {
+       "p": "Sprachlich ist die deutsche Fassung nicht immer gelungen.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 2,
+       "exp": "«holprige Sätze»."
       },
       {
        "p": "Die Autorin trennt Tatsachen und Erfindung.",
@@ -258231,26 +258251,6 @@
        "exp": "En el epílogo."
       },
       {
-       "p": "Das Buch vertritt eine provokante Meinung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«angriffslustig», contra la industria del buen humor."
-      },
-      {
-       "p": "Schwierige Ausdrücke werden erläutert.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«sie erklärt jeden Begriff»."
-      },
-      {
        "p": "Die Handlung geht auf eine wahre Begebenheit zurück.",
        "o": [
         "Buch 1",
@@ -258261,14 +258261,14 @@
        "exp": "«wirklich so geschehen»."
       },
       {
-       "p": "Sprachlich ist die deutsche Fassung nicht immer gelungen.",
+       "p": "Schwierige Ausdrücke werden erläutert.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "«holprige Sätze»."
+       "c": 1,
+       "exp": "«sie erklärt jeden Begriff»."
       }
      ]
     }
@@ -258336,24 +258336,14 @@
        "exp": "«für den Unterricht vormerken»."
       },
       {
-       "p": "Der Autor hat früher bereits etwas veröffentlicht.",
+       "p": "Das Buch entstand während der Arbeit.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«das zweite Buch»."
-      },
-      {
-       "p": "Die Erläuterungen sind umfangreicher als der eigentliche Text.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«doppelt so lang»."
+       "c": 2,
+       "exp": "En las pausas de la UCI."
       },
       {
        "p": "Es gibt eine billigere Alternative.",
@@ -258366,14 +258356,14 @@
        "exp": "«anderswo eine günstigere Ausgabe»."
       },
       {
-       "p": "Das Buch entstand während der Arbeit.",
+       "p": "Der Autor hat früher bereits etwas veröffentlicht.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "En las pausas de la UCI."
+       "c": 0,
+       "exp": "«das zweite Buch»."
       },
       {
        "p": "Mit dem Kauf unterstützt man eine soziale Einrichtung.",
@@ -258384,6 +258374,16 @@
        ],
        "c": 2,
        "exp": "Dona a un hospicio."
+      },
+      {
+       "p": "Die Erläuterungen sind umfangreicher als der eigentliche Text.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«doppelt so lang»."
       }
      ]
     }
@@ -258441,24 +258441,24 @@
      },
      "items": [
       {
-       "p": "Das Buch gehört zu einer Reihe.",
+       "p": "Ein Familienmitglied hat an dem Buch mitgearbeitet.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Séptimo caso."
+       "c": 2,
+       "exp": "Las ilustraciones de su mujer."
       },
       {
-       "p": "Die Atmosphäre ist wichtiger als die Handlung.",
+       "p": "Die Ideen für das Buch stammen von Kindern.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«der Mord ist fast Nebensache»."
+       "c": 2,
+       "exp": "Cien preguntas en el acuario."
       },
       {
        "p": "Der Leser soll sich absichtlich ein wenig verloren fühlen.",
@@ -258481,24 +258481,24 @@
        "exp": "Hacía de intérprete para sus padres."
       },
       {
-       "p": "Die Ideen für das Buch stammen von Kindern.",
+       "p": "Die Atmosphäre ist wichtiger als die Handlung.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Cien preguntas en el acuario."
+       "c": 0,
+       "exp": "«der Mord ist fast Nebensache»."
       },
       {
-       "p": "Ein Familienmitglied hat an dem Buch mitgearbeitet.",
+       "p": "Das Buch gehört zu einer Reihe.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Las ilustraciones de su mujer."
+       "c": 0,
+       "exp": "Séptimo caso."
       }
      ]
     }
@@ -258556,34 +258556,14 @@
      },
      "items": [
       {
-       "p": "Der Autor hat eine persönliche Beziehung zum Schauplatz.",
+       "p": "Man sollte sich mit dem Kauf beeilen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "Vive ahí desde que nació."
-      },
-      {
-       "p": "Die Personen wechseln ständig.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«In jedem Kapitel ziehen neue Leute ein»."
-      },
-      {
-       "p": "Hinter den Geschichten steckt eine Forderung.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Más dinero para investigación sin utilidad previsible."
+       "c": 2,
+       "exp": "Tirada minúscula."
       },
       {
        "p": "Bekanntes wird hier besonders gut dargestellt.",
@@ -258606,14 +258586,34 @@
        "exp": "Declaraciones de la renta, lavadoras."
       },
       {
-       "p": "Man sollte sich mit dem Kauf beeilen.",
+       "p": "Hinter den Geschichten steckt eine Forderung.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Tirada minúscula."
+       "c": 1,
+       "exp": "Más dinero para investigación sin utilidad previsible."
+      },
+      {
+       "p": "Die Personen wechseln ständig.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«In jedem Kapitel ziehen neue Leute ein»."
+      },
+      {
+       "p": "Der Autor hat eine persönliche Beziehung zum Schauplatz.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Vive ahí desde que nació."
       }
      ]
     }
@@ -258671,24 +258671,14 @@
      },
      "items": [
       {
-       "p": "Das eigentliche Ziel wurde nicht erreicht.",
+       "p": "Die Autorin zeigt Verständnis für die Schwächen ihrer Leser.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "No encontró la partitura."
-      },
-      {
-       "p": "Die Autorin hat im Ausland recherchiert.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Siete archivos en cuatro países."
+       "c": 2,
+       "exp": "Ella misma es desordenada."
       },
       {
        "p": "Der Erzählstil könnte manche Leser überfordern.",
@@ -258699,6 +258689,16 @@
        ],
        "c": 1,
        "exp": "Cambia de perspectiva a mitad de frase."
+      },
+      {
+       "p": "Das eigentliche Ziel wurde nicht erreicht.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "No encontró la partitura."
       },
       {
        "p": "Der Podcaster brauchte eine Weile, um sich für das Buch zu begeistern.",
@@ -258721,14 +258721,14 @@
        "exp": "«eine sehr kleine Type»."
       },
       {
-       "p": "Die Autorin zeigt Verständnis für die Schwächen ihrer Leser.",
+       "p": "Die Autorin hat im Ausland recherchiert.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "Ella misma es desordenada."
+       "c": 0,
+       "exp": "Siete archivos en cuatro países."
       }
      ]
     }
@@ -258786,16 +258786,6 @@
      },
      "items": [
       {
-       "p": "Nicht alles in der Handlung ist glaubwürdig.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "Casualidades «arg unwahrscheinlich»."
-      },
-      {
        "p": "Das Buch weckt die Reiselust.",
        "o": [
         "Buch 1",
@@ -258806,14 +258796,14 @@
        "exp": "«sofort den Koffer zu packen»."
       },
       {
-       "p": "Das Buch geht auf eine Lehrveranstaltung zurück.",
+       "p": "Das Buch könnte Familien zum Reden bringen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 1,
-       "exp": "«aus einer Vorlesung»."
+       "c": 2,
+       "exp": "«wird es Gespräche auslösen»."
       },
       {
        "p": "Die Aussagen werden durch Bilder gestützt.",
@@ -258836,14 +258826,24 @@
        "exp": "«erhält keine Antwort»."
       },
       {
-       "p": "Das Buch könnte Familien zum Reden bringen.",
+       "p": "Das Buch geht auf eine Lehrveranstaltung zurück.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "«wird es Gespräche auslösen»."
+       "c": 1,
+       "exp": "«aus einer Vorlesung»."
+      },
+      {
+       "p": "Nicht alles in der Handlung ist glaubwürdig.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "Casualidades «arg unwahrscheinlich»."
       }
      ]
     }
@@ -258901,44 +258901,14 @@
      },
      "items": [
       {
-       "p": "Die praktischen Anweisungen sind nicht zuverlässig.",
+       "p": "An einigen Stellen wünscht man sich mehr Informationen.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 0,
-       "exp": "«die Mengenangaben stimmen einfach nicht»."
-      },
-      {
-       "p": "Der Podcaster schätzt vor allem den erzählenden Teil.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 0,
-       "exp": "«Die Geschichten dagegen sind köstlich»."
-      },
-      {
-       "p": "Eine Gruppe von Menschen wird kaum berücksichtigt.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "Casi no hay mujeres."
-      },
-      {
-       "p": "Der Autor hat äußerst genau recherchiert.",
-       "o": [
-        "Buch 1",
-        "Buch 2",
-        "Buch 3"
-       ],
-       "c": 1,
-       "exp": "«jede Zahl darin ist nachprüfbar»."
+       "c": 2,
+       "exp": "«so knapp»."
       },
       {
        "p": "Das Buch ist ein geeignetes Geschenk.",
@@ -258951,14 +258921,44 @@
        "exp": "Ya ha comprado cuatro."
       },
       {
-       "p": "An einigen Stellen wünscht man sich mehr Informationen.",
+       "p": "Der Podcaster schätzt vor allem den erzählenden Teil.",
        "o": [
         "Buch 1",
         "Buch 2",
         "Buch 3"
        ],
-       "c": 2,
-       "exp": "«so knapp»."
+       "c": 0,
+       "exp": "«Die Geschichten dagegen sind köstlich»."
+      },
+      {
+       "p": "Der Autor hat äußerst genau recherchiert.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "«jede Zahl darin ist nachprüfbar»."
+      },
+      {
+       "p": "Die praktischen Anweisungen sind nicht zuverlässig.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 0,
+       "exp": "«die Mengenangaben stimmen einfach nicht»."
+      },
+      {
+       "p": "Eine Gruppe von Menschen wird kaum berücksichtigt.",
+       "o": [
+        "Buch 1",
+        "Buch 2",
+        "Buch 3"
+       ],
+       "c": 1,
+       "exp": "Casi no hay mujeres."
       }
      ]
     }
