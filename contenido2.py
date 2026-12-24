@@ -72,5 +72,10 @@ for _s in sets:
       if len(_o)<3 or _o in _FIJAS or any(len(x)<=2 for x in _o) or _o[0].startswith(("Buch","Moderator")) or "Moderator" in _o or any(x.startswith("Buch") for x in _o): continue
       if _s["modulo"]=="lesen" and _t["titulo"]=="Teil 1" and _s["nivel"]=="C1": pass
       _ok=_o[_q["c"]]; _n=_o[:]; _g.shuffle(_n); _q["o"]=_n; _q["c"]=_n.index(_ok)
+# Goethe C1 Hören Teil 1: las afirmaciones estaban en el orden de los libros (1, 1, 2, 2, 3, 3) y se acertaban sin escuchar.
+for _s in sets:
+  if (_s["examen"],_s["nivel"],_s["modulo"])!=("goethe","C1","hoeren") or _s.get("teil",1)!=1: continue
+  _it=_s["teile"][0]["items"]; _m=_r.Random(_s["id"])
+  while sum(a["c"]>b["c"] for a,b in zip(_it,_it[1:]))<2: _m.shuffle(_it)
 json.dump({"examenes":examenes,"sets":sets},open(sys.argv[1] if len(sys.argv)>1 else D+'/res/raw/examenes.json','w'),ensure_ascii=False,indent=1)
 print(len(sets),[s["id"] for s in sets])
