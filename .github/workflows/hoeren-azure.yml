@@ -1,8 +1,8 @@
 name: Grabar Hören (voces Azure)
 
 # Se lanza al subir a la rama hoeren-azure. .github/azure_modo.txt dice qué hacer:
-#   muestras -> una frase con cada voz en .github/muestras/ (para escucharlas)
-#   todo     -> graba los audios que falten hasta el tope de caracteres del mes (plan F0: 500.000)
+#   piloto -> unos pocos audios de cada nivel, para comprobarlos
+#   todo   -> graba los que falten (.github/azure_hechos.txt lleva la cuenta)
 on:
   push:
     branches: [hoeren-azure]
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   grabar:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 300
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
@@ -31,21 +31,23 @@ jobs:
         run: |
           mkdir -p salida .github/logs
           if [ -z "$AZURE_SPEECH_KEY" ]; then echo "Falta el secreto AZURE_SPEECH_KEY: no se graba nada ($(date -u))" | tee .github/logs/azure-log.txt; exit 0; fi
-          modo=$(tr -d ' \n' < .github/azure_modo.txt)
-          if [ "$modo" = muestras ]; then
-            python3 hoeren_azure.py salida --muestras 2>&1 | tee .github/logs/azure-log.txt
-          else
-            timeout 330m python3 hoeren_azure.py salida --max-car "${MAXCAR:-480000}" 2>&1 | tee .github/logs/azure-log.txt || true
-          fi
+          [ "$(tr -d ' \n' < .github/azure_modo.txt)" = piloto ] && P=--piloto || P=
+          timeout 150m python3 hoeren_azure.py salida $P 2>&1 | tee .github/logs/azure-log.txt || true
       - name: Guardar en la rama
         if: always()
         run: |
-          mkdir -p .github/muestras
-          mv salida/muestra_*.ogg .github/muestras/ 2>/dev/null || true
-          cp salida/*.ogg hoeren/ 2>/dev/null || true
+          cat > guarda.sh <<'F'
+          for f in salida/*.ogg; do [ -e "$f" ] && cp "$f" hoeren/; done
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          for f in hoeren .github/muestras .github/logs .github/azure_hechos.txt; do [ -e "$f" ] && git add -A "$f"; done; true
-          git commit -m "Hören: audios grabados con Azure" || exit 0
-          git pull --rebase origin hoeren-azure
-          git push origin HEAD:hoeren-azure
+          for f in hoeren .github/logs .github/azure_hechos.txt; do [ -e "$f" ] && git add -A "$f"; done
+          git commit -qm "$1" || exit 0
+          git pull -q --rebase origin hoeren-azure
+          git push -q origin HEAD:hoeren-azure
+          F
+          bash guarda.sh "Hören: audios grabados con Azure"
+      - name: Comprobar con Whisper
+        run: |
+          pip install -q faster-whisper
+          timeout 120m python3 .github/scripts/prueba_azure.py salida 500 2>&1 | tail -45
+          bash guarda.sh "Hören: comprobación con Whisper"
