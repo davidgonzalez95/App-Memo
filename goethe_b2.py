@@ -89,25 +89,25 @@ g  Mehr Platz für Fußgänger macht die Stadt lebendiger.
 h  Elektroautos lösen das Problem.
 
 Beispiel · Lea, Freiburg
-In Kopenhagen und Utrecht hat man vor Jahren angefangen, die Zentren für Autos zu sperren. Heute möchte dort niemand mehr zurück. Warum sollte das bei uns nicht klappen?
+In Kopenhagen und Utrecht hat man vor Jahren angefangen, die Zentren für Autos zu sperren. Heute möchte dort niemand mehr zurück. Warum sollte das bei uns nicht klappen? Ich war letzten Sommer selbst mit dem Zug dort und habe einen Wirt gefragt, ob er sich die Straße von früher zurückwünscht. Er hat nur gelacht.
 
 22 · Herbert, Kassel
-Ich habe seit zwanzig Jahren ein Schuhgeschäft in der Altstadt. Seit die Parkplätze vor der Tür weggefallen sind, kommen deutlich weniger Kunden. Viele fahren jetzt lieber ins Einkaufszentrum am Stadtrand, wo man kostenlos parken kann.
+Ich habe seit zwanzig Jahren ein Schuhgeschäft in der Altstadt. Seit die Parkplätze vor der Tür weggefallen sind, kommen deutlich weniger Kunden. Viele fahren jetzt lieber ins Einkaufszentrum am Stadtrand, wo man kostenlos parken kann. Meine Stammkundinnen rufen mich an und entschuldigen sich, dass sie mit ihren Tüten nicht so weit laufen wollen. Im letzten Jahr musste ich zum ersten Mal einer Mitarbeiterin kündigen.
 
 23 · Selin, Dortmund
-Ich würde mein Auto sofort stehen lassen. Aber der Bus in mein Viertel fährt abends nur einmal pro Stunde und am Sonntag gar nicht. Solange sich das nicht ändert, ist ein Autoverbot unfair.
+Ich würde mein Auto sofort stehen lassen. Aber der Bus in mein Viertel fährt abends nur einmal pro Stunde und am Sonntag gar nicht. Solange sich das nicht ändert, ist ein Autoverbot unfair. Neulich stand ich nach dem Kino um halb elf an der Haltestelle und bin am Ende fünf Kilometer zu Fuß gelaufen. Im Sommer geht das, im Januar nicht.
 
 24 · Robert, Bremen
-Meine Mutter sitzt im Rollstuhl. Für sie ist das Auto die einzige Möglichkeit, zum Arzt in der Innenstadt zu kommen. Ich bin nicht grundsätzlich gegen autofreie Zonen, aber man darf solche Menschen nicht vergessen.
+Meine Mutter sitzt im Rollstuhl. Für sie ist das Auto die einzige Möglichkeit, zum Arzt in der Innenstadt zu kommen. Ich bin nicht grundsätzlich gegen autofreie Zonen, aber man darf solche Menschen nicht vergessen. Neulich mussten wir so weit weg halten, dass ich sie fast einen Kilometer über Kopfsteinpflaster geschoben habe. Danach war sie völlig erschöpft, und der Arzt hatte schon Mittagspause.
 
 25 · Anja, Münster
-Seit unsere Hauptstraße eine Fußgängerzone ist, sitzen die Leute draußen in Cafés, Kinder spielen, und abends ist mehr los als früher. Ich hätte nie gedacht, wie sehr sich die Atmosphäre verändern würde.
+Seit unsere Hauptstraße eine Fußgängerzone ist, sitzen die Leute draußen in Cafés, Kinder spielen, und abends ist mehr los als früher. Ich hätte nie gedacht, wie sehr sich die Atmosphäre verändern würde. Letzten Freitag hat sogar jemand ein Klavier vor die Tür gestellt, und wildfremde Leute haben zusammen gesungen. Früher hat man sich dort nicht einmal gegrüßt.
 
 26 · Peter, Augsburg
-Solche Entscheidungen werden viel zu oft im Rathaus getroffen, ohne dass man die Betroffenen fragt. Eine Bürgerbefragung wäre der richtige Weg – egal, wie das Ergebnis aussieht.
+Solche Entscheidungen werden viel zu oft im Rathaus getroffen, ohne dass man die Betroffenen fragt. Eine Bürgerbefragung wäre der richtige Weg – egal, wie das Ergebnis aussieht. Von der Sperrung vor unserem Haus habe ich aus der Zeitung erfahren. So etwas macht die Leute wütend, selbst diejenigen, die eigentlich dafür gewesen wären.
 
 27 · Maria, Stuttgart
-Ich wohne an einer der meistbefahrenen Straßen der Stadt. Im Sommer kann ich die Fenster kaum öffnen, so schlecht ist die Luft. Jedes Auto weniger ist für mich ein Gewinn.""",
+Ich wohne an einer der meistbefahrenen Straßen der Stadt. Im Sommer kann ich die Fenster kaum öffnen, so schlecht ist die Luft. Jedes Auto weniger ist für mich ein Gewinn. Auf dem Fensterbrett liegt nach zwei Tagen schon wieder grauer Staub, und meine Tochter hustet, sobald sie auf dem Balkon spielt. Am Sonntag früh merkt man, wie es sein könnte.""",
  "beispiel":it("Lea",["e"],0),
  "items":[
  it("Herbert",["a","b","c","d","f","g","h"],0,"Su tienda tiene menos clientes desde que quitaron el aparcamiento."),
