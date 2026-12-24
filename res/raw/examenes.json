@@ -732,7 +732,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung an Gleis 5: Der Zug nach Dortmund fährt heute von Gleis 8."
+          "Achtung an Gleis fünf: Der Zug nach Dortmund, Abfahrt zehn Uhr zwanzig, fährt heute nicht hier ab. Er fährt heute von Gleis acht. Ich wiederhole: Der Zug nach Dortmund fährt heute von Gleis acht. Bitte gehen Sie jetzt zu Gleis acht."
          ]
         ],
         "titulo": "Text 7"
@@ -752,7 +752,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kundinnen und Kunden, unser Geschäft schließt in 15 Minuten. Bitte kommen Sie zur Kasse."
+          "Liebe Kundinnen und Kunden, unser Geschäft schließt in 15 Minuten. Bitte kommen Sie zur Kasse. Haben Sie noch eine Frage? Unsere Kollegen an der Information helfen Ihnen gern. Morgen sind wir ab neun Uhr wieder für Sie da. Wir wünschen Ihnen einen schönen Abend!"
          ]
         ],
         "titulo": "Text 8"
@@ -772,7 +772,7 @@
         "lineas": [
          [
           "F3",
-          "Herr Thomas Weber, bitte kommen Sie zur Information im Erdgeschoss. Ihre Frau wartet dort auf Sie."
+          "Herr Thomas Weber, bitte kommen Sie zur Information im Erdgeschoss. Ihre Frau wartet dort auf Sie. Ich wiederhole: Herr Thomas Weber, bitte zur Information. Sie finden uns im Erdgeschoss, direkt neben der Kasse. Vielen Dank."
          ]
         ],
         "titulo": "Text 9"
@@ -792,7 +792,7 @@
         "lineas": [
          [
           "M2",
-          "Flug LH 340 nach Madrid: Bitte gehen Sie jetzt zu Ausgang B12. Der Flug hat 30 Minuten Verspätung."
+          "Eine Information für alle Gäste nach Madrid: Ihr Flug startet heute nicht pünktlich. Er hat leider dreißig Minuten Verspätung. Bitte gehen Sie jetzt zu Ausgang zwölf. Dort bekommen Sie kostenlos Wasser und Kaffee. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 10"
@@ -819,7 +819,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Jonas, hier ist Mia. Ich habe morgen leider keine Zeit, ich muss arbeiten. Können wir uns am Donnerstag treffen? Ruf mich bitte an!"
+          "Hallo Jonas, hier ist Mia. Wir wollten morgen zusammen Deutsch lernen. Aber ich habe leider keine Zeit, ich muss arbeiten. Eine Kollegin ist krank. Können wir uns am Donnerstag treffen? Vielleicht um fünf bei mir? Ich mache uns dann einen Tee. Ruf mich bitte an! Tschüss!"
          ]
         ],
         "titulo": "Text 11"
@@ -840,7 +840,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Frau Schneider, hier ist die Autowerkstatt Brandt. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr abholen. Die Reparatur kostet 240 Euro."
+          "Guten Tag, Frau Schneider, hier ist die Autowerkstatt Brandt. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr abholen. Die Reparatur kostet 240 Euro. Bitte bringen Sie Ihren Autoschlüssel mit, denn wir haben nur einen. Morgen ist Samstag, da haben wir leider geschlossen. Haben Sie noch Fragen? Dann rufen Sie uns bitte an. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 12"
@@ -861,7 +861,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo Papa, ich bin's, Lukas. Ich bin noch in der Schule, wir haben heute Sport bis 16 Uhr. Kannst du mich um halb fünf abholen?"
+          "Hallo Papa, ich bin's, Lukas. Ich bin noch in der Schule, wir haben heute Sport bis 16 Uhr. Kannst du mich um halb fünf abholen? Der Bus fährt heute nicht, und meine Tasche ist so schwer. Ich warte vor der Sporthalle auf dich. Und Papa, ich habe großen Hunger! Bis später."
          ]
         ],
         "titulo": "Text 13"
@@ -882,7 +882,7 @@
         "lineas": [
          [
           "F2",
-          "Hier ist die Zahnarztpraxis Doktor Kern. Frau Öztürk, Sie haben morgen um 10 Uhr einen Termin. Bitte bringen Sie Ihre Versichertenkarte mit."
+          "Guten Tag! Hier ist die Zahnarztpraxis Doktor Kern. Frau Öztürk, Sie haben morgen um 10 Uhr einen Termin. Bitte bringen Sie Ihre Versichertenkarte mit. Sie müssen nicht bezahlen. Bitte kommen Sie zehn Minuten früher, dann haben Sie noch Zeit für das Formular. Können Sie nicht kommen? Dann rufen Sie uns bitte heute noch an. Vielen Dank!"
          ]
         ],
         "titulo": "Text 14"
@@ -904,7 +904,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Sandra, hier ist Tim. Wir machen am Samstag eine Party. Kannst du einen Salat mitbringen? Getränke haben wir genug."
+          "Hallo Sandra, hier ist Tim. Wir machen am Samstag eine Party. Kannst du einen Salat mitbringen? Getränke haben wir genug. Meine Schwester backt einen Kuchen. Die Party beginnt um sieben Uhr. Wir feiern im Garten, also zieh dich bitte warm an. Du kannst auch gern deinen Freund mitbringen. Bis Samstag!"
          ]
         ],
         "titulo": "Text 15"
@@ -100468,7 +100468,7 @@
         "lineas": [
          [
           "N1",
-          "Information zu ICE 571 nach Berlin: Der Zug hat heute circa 20 Minuten Verspätung."
+          "Information zu ICE 571 nach Berlin: Der Zug hat heute circa 20 Minuten Verspätung. Grund ist ein Problem mit der Technik. Der Zug kommt also erst um elf Uhr zehn an. Bitte warten Sie auf Gleis zwei oder in unserem Warteraum. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 7"
@@ -100488,7 +100488,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kunden, heute im Angebot: Alle Äpfel und Orangen kosten nur einen Euro pro Kilo."
+          "Liebe Kunden, heute im Angebot: Alle Äpfel und Orangen kosten nur einen Euro pro Kilo. Sie finden das Obst gleich hier vorne am Eingang. Und an der Käsetheke können Sie heute Käse aus Frankreich probieren. Wir wünschen Ihnen einen schönen Einkauf!"
          ]
         ],
         "titulo": "Text 8"
@@ -100508,7 +100508,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Gäste, heute ist das kleine Becken geschlossen. Das große Becken ist offen. Wir wünschen viel Spaß!"
+          "Liebe Gäste, herzlich willkommen im Schwimmbad! Eine Information für Familien: Das kleine Becken ist heute leider geschlossen. Das große Becken ist aber bis acht Uhr für Sie offen. Auch unser Café ist geöffnet, dort gibt es Eis und Getränke. Wir wünschen Ihnen viel Spaß!"
          ]
         ],
         "titulo": "Text 9"
@@ -100528,7 +100528,7 @@
         "lineas": [
          [
           "N1",
-          "Liebe Fahrgäste, dieser Zug fährt heute nur bis Hannover. Bitte steigen Sie in Hannover um."
+          "Liebe Fahrgäste, dieser Zug fährt heute nur bis Hannover. Bitte steigen Sie in Hannover um. Der nächste Zug nach Hamburg wartet dort auf Gleis neun. Er fährt um vierzehn Uhr fünfzehn ab. Haben Sie Fragen? Unser Personal hilft Ihnen gern."
          ]
         ],
         "titulo": "Text 10"
@@ -100555,7 +100555,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Anna, hier ist Peter. Ich bin noch im Büro. Ich komme heute erst um acht nach Hause. Bis später!"
+          "Hallo Anna, hier ist Peter. Du, ich bin noch im Büro. Wir haben heute so viel Arbeit! Um sieben habe ich noch ein Gespräch mit meinem Chef. Ich komme also heute erst um acht nach Hause. Iss bitte schon mit den Kindern. Für mich reicht ein Brot. Bis später!"
          ]
         ],
         "titulo": "Text 11"
@@ -100576,7 +100576,7 @@
         "lineas": [
          [
           "F2",
-          "Guten Tag, Herr Wolf, hier ist Frau Lehmann vom Reisebüro. Ihre Tickets sind da. Rufen Sie mich bitte zurück. Meine Nummer ist 0 4 1 8 8 3 2."
+          "Guten Tag, Herr Wolf, hier ist Frau Lehmann vom Reisebüro. Ich habe gute Nachrichten: Ihre Tickets für den Flug nach Lissabon sind da. Ich habe aber noch eine Frage zu Ihrem Hotel. Rufen Sie mich bitte zurück. Meine Nummer ist null vier eins, acht acht drei zwei. Ich bin bis achtzehn Uhr im Büro. Vielen Dank!"
          ]
         ],
         "titulo": "Text 12"
@@ -100597,7 +100597,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Ben, hier ist Lea. Der Film beginnt um acht. Treffen wir uns um halb acht am Bahnhof? Dann gehen wir zusammen zum Kino."
+          "Hallo Ben, hier ist Lea. Der Film beginnt um acht. Treffen wir uns um halb acht am Bahnhof? Dann gehen wir zusammen zum Kino. Dort ist es am Abend immer voll, wir müssen also pünktlich sein. Die Karten habe ich schon. Sie kosten neun Euro. Nach dem Film können wir ja noch etwas trinken. Bis dann!"
          ]
         ],
         "titulo": "Text 13"
@@ -100619,7 +100619,7 @@
         "lineas": [
          [
           "M2",
-          "Maria, ich bin's. Milch haben wir noch, die musst du nicht kaufen. Kauf bitte Käse. Danke!"
+          "Maria, ich bin's. Bist du noch im Supermarkt? Ich stehe gerade vor dem Kühlschrank. Milch haben wir noch, die musst du nicht kaufen. Eier sind auch noch genug da. Aber wir haben keinen Käse mehr! Kauf bitte Käse für heute Abend. Und komm bald, ich habe schon den Tisch gedeckt. Danke!"
          ]
         ],
         "titulo": "Text 14"
@@ -100640,7 +100640,7 @@
         "lineas": [
          [
           "F3",
-          "Hier ist das Hotel Sonne. Für Reservierungen rufen Sie bitte unsere Nummer an: null sechs neun, zwei vier fünf. Danke!"
+          "Guten Tag, hier ist das Hotel Sonne. Unser Büro ist im Moment leider nicht besetzt. Wir sind von acht bis zwanzig Uhr für Sie da. Für Reservierungen rufen Sie bitte unsere Nummer an: null sechs neun, zwei vier fünf. Ich wiederhole: null sechs neun, zwei vier fünf. Danke für Ihren Anruf!"
          ]
         ],
         "titulo": "Text 15"
@@ -100962,7 +100962,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kunden, in zehn Minuten schließen wir. Bitte kommen Sie jetzt zur Kasse."
+          "Liebe Kunden, in zehn Minuten schließen wir. Bitte kommen Sie jetzt zur Kasse. Suchen Sie noch etwas? Fragen Sie schnell unsere Kolleginnen und Kollegen. Morgen früh sind wir ab acht Uhr wieder für Sie da. Danke für Ihren Einkauf und einen schönen Abend!"
          ]
         ],
         "titulo": "Text 7"
@@ -100982,7 +100982,7 @@
         "lineas": [
          [
           "M2",
-          "Achtung, Fahrgäste der Linie 12: Wegen einer Baustelle hält der Bus heute nicht am Rathaus."
+          "Achtung, Fahrgäste der Linie 12: Wegen einer Baustelle hält der Bus heute nicht am Rathaus. Bitte steigen Sie am Marktplatz aus. Von dort sind es zum Rathaus nur fünf Minuten zu Fuß. Ab Montag fährt der Bus wieder normal. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -101002,7 +101002,7 @@
         "lineas": [
          [
           "F3",
-          "Herzlich willkommen im Stadtmuseum. Wir sind von Dienstag bis Sonntag geöffnet. Montags ist das Museum geschlossen."
+          "Herzlich willkommen im Stadtmuseum. Wir sind von Dienstag bis Sonntag geöffnet. Montags ist das Museum geschlossen. Der Eintritt kostet sechs Euro, Kinder bezahlen nichts. Bitte lassen Sie große Taschen an der Garderobe. Um elf Uhr beginnt eine Führung. Wir wünschen Ihnen einen schönen Tag."
          ]
         ],
         "titulo": "Text 9"
@@ -101022,7 +101022,7 @@
         "lineas": [
          [
           "N1",
-          "Information zum Flug nach Rom: Der Flug startet nicht um 14 Uhr, sondern erst um 15 Uhr."
+          "Information zum Flug nach Rom: Der Flug startet nicht um 14 Uhr, sondern erst um 15 Uhr. In Rom ist das Wetter im Moment leider sehr schlecht. Bitte bleiben Sie in der Nähe von Ausgang sieben. Dort gibt es auch ein Café und Toiletten. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 10"
@@ -101049,7 +101049,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, hier ist Herr Simon aus der Wohnung drei. Die Heizung ist kaputt. Können Sie bitte morgen kommen?"
+          "Guten Tag, hier ist Herr Simon aus der Wohnung drei. Die Heizung ist kaputt. Können Sie bitte morgen kommen? Am besten am Vormittag, da bin ich zu Hause. In der Wohnung ist es sehr kalt, und wir haben ein kleines Kind. Meine Nummer haben Sie ja schon. Vielen Dank und auf Wiederhören."
          ]
         ],
         "titulo": "Text 11"
@@ -101070,7 +101070,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Tom, hier ist Julia. Ich habe Geburtstag und mache am Samstag eine Party. Kommst du? Um acht Uhr bei mir."
+          "Hallo Tom, hier ist Julia. Ich habe Geburtstag und mache am Samstag eine Party. Kommst du? Um acht Uhr bei mir. Es gibt Pizza und viel Musik. Am Freitag bin ich noch bei meinen Eltern, aber danach habe ich Zeit. Ruf mich doch kurz an. Ich freue mich auf dich!"
          ]
         ],
         "titulo": "Text 12"
@@ -101091,7 +101091,7 @@
         "lineas": [
          [
           "F2",
-          "Hier ist die Volkshochschule. Der Kochkurs beginnt am 3. Mai und kostet 80 Euro. Bitte bezahlen Sie bis Ende April."
+          "Guten Tag, Frau Morales! Hier ist die Volkshochschule. Der Kochkurs beginnt am 3. Mai und kostet 80 Euro. Bitte bezahlen Sie bis Ende April. Der Kurs ist immer am Dienstagabend von sechs bis neun Uhr. Das Essen ist im Preis schon dabei. Bitte bringen Sie eine Schürze mit. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 13"
@@ -101113,7 +101113,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo, hier ist Markus. Danke für die Einladung! Ich bringe einen Kuchen mit. Wein habt ihr ja schon."
+          "Hallo, hier ist Markus. Danke für die Einladung! Ich bringe einen Kuchen mit. Wein habt ihr ja schon. Der Kuchen ist mit Äpfeln, den mag deine Frau doch so gern. Ich komme mit dem Zug und bin um vier Uhr bei euch. Ihr müsst mich nicht abholen. Bis Sonntag!"
          ]
         ],
         "titulo": "Text 14"
@@ -101134,7 +101134,7 @@
         "lineas": [
          [
           "F3",
-          "Hallo Herr Bauer, hier ist Krause. Morgen bin ich nicht im Büro, ich bin in Hamburg. Am Mittwoch bin ich wieder da."
+          "Hallo Herr Bauer, hier ist Krause. Morgen bin ich nicht im Büro, ich bin in Hamburg. Am Mittwoch bin ich wieder da. Meine Kollegin Frau Lang ist aber hier und kann Ihnen helfen. Bitte schicken Sie mir noch die Liste mit den Preisen. Ich lese sie dann morgen Abend im Hotel. Vielen Dank und schönen Feierabend!"
          ]
         ],
         "titulo": "Text 15"
@@ -101436,7 +101436,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Eltern, die Kinder von der Klasse 2b warten am Eingang. Bitte holen Sie sie dort ab."
+          "Liebe Eltern, eine kurze Information: Die Kinder von der Klasse zwei b sind wieder da. Sie hatten einen schönen Tag im Zoo. Sie warten jetzt nicht an der Kasse, sondern am Eingang. Bitte holen Sie sie dort ab. Und vergessen Sie die Rucksäcke nicht! Vielen Dank."
          ]
         ],
         "titulo": "Text 7"
@@ -101456,7 +101456,7 @@
         "lineas": [
          [
           "M2",
-          "Liebe Kunden, an unserer Fischtheke ist heute der Lachs besonders günstig: nur 2 Euro für 100 Gramm."
+          "Liebe Kunden, an unserer Fischtheke ist heute der Lachs besonders günstig: nur 2 Euro für 100 Gramm. Auch frische Garnelen haben wir für Sie. Möchten Sie den Lachs heute Abend kochen? Dann nehmen Sie gern ein Rezept mit. Es kostet nichts. Die Theke finden Sie hinten links. Guten Appetit!"
          ]
         ],
         "titulo": "Text 8"
@@ -101476,7 +101476,7 @@
         "lineas": [
          [
           "N1",
-          "Auf Gleis 3 fährt ein: Regionalexpress nach Frankfurt. Bitte Vorsicht bei der Einfahrt."
+          "Auf Gleis 3 fährt ein: Regionalexpress nach Frankfurt. Bitte Vorsicht bei der Einfahrt. Der Zug fährt um neun Uhr zwölf wieder ab. Die Wagen der ersten Klasse sind heute ganz vorne. Fahrräder bitte nur in den letzten Wagen."
          ]
         ],
         "titulo": "Text 9"
@@ -101496,7 +101496,7 @@
         "lineas": [
          [
           "F3",
-          "Liebe Besucher, heute schließt die Bibliothek schon um 16 Uhr. Morgen sind wir wieder bis 18 Uhr da."
+          "Liebe Besucher, heute schließt die Bibliothek schon um 16 Uhr. Morgen sind wir wieder bis 18 Uhr da. Möchten Sie noch Bücher ausleihen? Dann kommen Sie bitte bis Viertel vor vier zur Information. Bitte vergessen Sie auch Ihre Jacken und Taschen nicht. Vielen Dank!"
          ]
         ],
         "titulo": "Text 10"
@@ -101523,7 +101523,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Frau Berg, hier ist die Praxis Doktor Roth. Ihr Termin ist nicht um neun, sondern um zehn Uhr. Danke!"
+          "Guten Tag, Frau Berg, hier ist die Praxis Doktor Roth. Es geht um Ihren Termin am Donnerstag. Der Doktor muss am Morgen ins Krankenhaus. Ihr Termin ist deshalb nicht um neun, sondern um zehn Uhr. Passt das für Sie? Dann müssen Sie nicht anrufen. Bitte essen Sie vorher nichts. Danke und auf Wiederhören!"
          ]
         ],
         "titulo": "Text 11"
@@ -101545,7 +101545,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Mama, hier ist Jan. Ich habe meine Schlüssel vergessen. Bist du um vier zu Hause?"
+          "Hallo Mama, hier ist Jan. Ich habe meine Schlüssel vergessen. Bist du um vier zu Hause? Ich stehe jetzt vor der Tür und kann nicht hinein. Es regnet auch noch! Oma ist leider beim Arzt. Ich gehe jetzt erst einmal zu Lukas, er wohnt ja nebenan. Mein Handy habe ich dabei, ruf mich bitte an! Tschüss!"
          ]
         ],
         "titulo": "Text 12"
@@ -101566,7 +101566,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Paul, hier ist Eva. Das Wetter am Sonntag ist super. Fahren wir an den See? Ich nehme die Badesachen mit!"
+          "Hallo Paul, hier ist Eva. Das Wetter am Sonntag ist super. Fahren wir an den See? Ich nehme die Badesachen mit! Wir können mit dem Bus fahren, das dauert nur eine halbe Stunde. Oder nehmen wir die Fahrräder? Ich mache auch einen Salat und kaufe Getränke. Sag mir bitte bis morgen Bescheid. Tschüss!"
          ]
         ],
         "titulo": "Text 13"
@@ -101587,7 +101587,7 @@
         "lineas": [
          [
           "M3",
-          "Guten Abend, hier ist Familie Kraus. Wir möchten für Samstag einen Tisch reservieren, für fünf Personen: meine Frau, ich und unsere drei Kinder."
+          "Guten Abend, hier ist Familie Kraus. Wir möchten für Samstag einen Tisch reservieren, für fünf Personen: meine Frau, ich und unsere drei Kinder. Wir kommen um neunzehn Uhr. Haben Sie einen Tisch am Fenster? Das wäre sehr schön. Und meine Tochter isst kein Fleisch. Gibt es bei Ihnen auch Nudeln mit Gemüse? Bitte rufen Sie mich zurück. Danke!"
          ]
         ],
         "titulo": "Text 14"
@@ -101608,7 +101608,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Frau Schulz, hier ist das Restaurant Adler. Sie haben gestern Ihr Handy bei uns vergessen. Sie können es heute abholen."
+          "Hallo Frau Schulz, hier ist das Restaurant Adler. Sie haben gestern Ihr Handy bei uns vergessen. Sie können es heute abholen. Wir haben von elf bis dreiundzwanzig Uhr geöffnet. Bitte fragen Sie an der Bar nach mir, mein Name ist Hofer. Morgen haben wir leider Ruhetag. Wir hoffen, das Essen hat Ihnen geschmeckt. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 15"
@@ -101922,7 +101922,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Morgen, liebe Gäste! Das Wetter ist schön, das Frühstück gibt es heute im Garten."
+          "Guten Morgen, liebe Gäste! Das Wetter ist schön, das Frühstück gibt es heute im Garten. Es gibt frische Brötchen, Eier und Obst. Kaffee und Tee bringen wir Ihnen an den Tisch. Um elf Uhr fährt ein Bus zum Strand. Möchten Sie mitfahren? Dann kommen Sie bitte zur Rezeption."
          ]
         ],
         "titulo": "Text 7"
@@ -101942,7 +101942,7 @@
         "lineas": [
          [
           "M3",
-          "Liebe Kunden, morgen ist Sonntag. Wir haben geschlossen. Am Montag sind wir ab 7 Uhr wieder für Sie da."
+          "Liebe Kunden, morgen ist Sonntag. Wir haben geschlossen. Am Montag sind wir ab 7 Uhr wieder für Sie da. Kaufen Sie also heute noch Brot, Milch und Getränke für das Wochenende! Heute sind wir bis zwanzig Uhr hier. Wir wünschen Ihnen einen schönen Samstag!"
          ]
         ],
         "titulo": "Text 8"
@@ -101962,7 +101962,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung: Dieser Zug hat heute nur vier Wagen. Bitte steigen Sie vorne ein."
+          "Achtung: Dieser Zug hat heute nur vier Wagen. Bitte steigen Sie vorne ein. Die letzten Wagen bleiben hier im Bahnhof. Dort können Sie nicht einsteigen. Der Zug fährt in fünf Minuten ab. Er hält heute in Bonn, Köln und Düsseldorf. Vielen Dank."
          ]
         ],
         "titulo": "Text 9"
@@ -101982,7 +101982,7 @@
         "lineas": [
          [
           "F2",
-          "Der kleine Max sucht seine Mama. Max wartet an der Information im Erdgeschoss."
+          "Eine Information für alle Eltern: Der kleine Max sucht seine Mama. Max ist vier Jahre alt und trägt einen roten Pullover. Er ist hier bei uns und wartet an der Information im Erdgeschoss. Liebe Mama von Max, bitte kommen Sie zu uns! Danke."
          ]
         ],
         "titulo": "Text 10"
@@ -102009,7 +102009,7 @@
         "lineas": [
          [
           "M1",
-          "Herr Fischer, hier ist die Werkstatt Neumann. Ihr Auto ist leider heute nicht fertig. Sie können es morgen früh abholen."
+          "Herr Fischer, hier ist die Werkstatt Neumann. Ihr Auto ist leider heute nicht fertig. Sie können es morgen früh abholen. Wir öffnen um halb acht. Uns fehlt noch ein Teil, es kommt erst heute Abend. Brauchen Sie heute ein Auto? Dann können Sie eins von uns haben. Das kostet nichts. Rufen Sie mich bitte an. Danke!"
          ]
         ],
         "titulo": "Text 11"
@@ -102031,7 +102031,7 @@
         "lineas": [
          [
           "F1",
-          "Tina, ich bin's, Mama. Brot haben wir noch. Bitte kauf Tomaten für den Salat!"
+          "Tina, ich bin's, Mama. Brot haben wir noch. Bitte kauf Tomaten für den Salat! Ich mache heute Abend einen großen Salat mit Käse, und Papa macht Fisch. Butter und Öl sind auch noch da. Nimm bitte zwanzig Euro aus der Küche mit. Um sechs Uhr essen wir. Danke, mein Schatz!"
          ]
         ],
         "titulo": "Text 12"
@@ -102052,7 +102052,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Sara, ich habe die Konzertkarten. Der Einlass ist um 19 Uhr, das Konzert beginnt um 20 Uhr. Bis dann!"
+          "Hallo Sara, ich habe die Konzertkarten. Der Einlass ist um 19 Uhr, das Konzert beginnt um 20 Uhr. Bis dann! Wir können vorher noch etwas essen, neben der Halle gibt es einen kleinen Imbiss. Ich fahre mit dem Auto und kann dich zu Hause abholen. Sag mir bitte kurz Bescheid."
          ]
         ],
         "titulo": "Text 13"
@@ -102073,7 +102073,7 @@
         "lineas": [
          [
           "F3",
-          "Hallo Herr Weiß, hier ist Frau König. Mein Zug hat Verspätung. Ich komme 30 Minuten später zum Termin. Entschuldigung!"
+          "Hallo Herr Weiß, hier ist Frau König. Mein Zug hat Verspätung. Ich komme 30 Minuten später zum Termin. Entschuldigung! Ich sitze seit einer Stunde im Bahnhof von Kassel, und es ist sehr kalt hier. Bitte fangen Sie schon ohne mich an. Die Papiere hat mein Kollege Herr Maier. Ich nehme dann am Bahnhof ein Taxi. Bis gleich!"
          ]
         ],
         "titulo": "Text 14"
@@ -102094,7 +102094,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo, hier ist Klaus. Ich warte an der Haltestelle am Markt. Dann gehen wir zusammen ins Restaurant, okay?"
+          "Hallo, hier ist Klaus. Ich warte an der Haltestelle am Markt. Dann gehen wir zusammen ins Restaurant, okay? Ich habe einen Tisch für halb acht reserviert. Das Restaurant ist ein bisschen schwer zu finden, aber ich kenne den Weg. Kommt bitte pünktlich, denn es ist kalt hier draußen! Bis gleich!"
          ]
         ],
         "titulo": "Text 15"
@@ -102404,7 +102404,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Gäste, heute ist Sonntag. Das Frühstück gibt es bis 11 Uhr."
+          "Liebe Gäste, heute ist Sonntag. Das Frühstück gibt es bis 11 Uhr. Sie können also lange schlafen! Heute haben wir auch Kuchen und frischen Orangensaft für Sie. Den Frühstücksraum finden Sie neben der Rezeption. Und um zwölf Uhr beginnt eine Tour durch die Altstadt. Einen schönen Sonntag!"
          ]
         ],
         "titulo": "Text 7"
@@ -102424,7 +102424,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung, eine Information: Der Bus nach Steinheim fällt heute aus."
+          "Achtung, eine Information: Der Bus nach Steinheim fällt heute aus. Der Fahrer ist krank. Der nächste Bus fährt erst in einer Stunde, um sechzehn Uhr. Sie können auch den Zug nehmen. Er fährt um halb vier von Gleis zwei. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 8"
@@ -102444,7 +102444,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kunden, heute im dritten Stock: Alle Schuhe sind 20 Prozent billiger!"
+          "Liebe Kunden, heute im dritten Stock: Alle Schuhe sind 20 Prozent billiger! Wir haben Schuhe für Damen, Herren und Kinder. Den Aufzug finden Sie neben der Kasse. Das Angebot gibt es nur heute, bis zwanzig Uhr. Kommen Sie und probieren Sie die Schuhe an!"
          ]
         ],
         "titulo": "Text 9"
@@ -102464,7 +102464,7 @@
         "lineas": [
          [
           "M2",
-          "Frau Hansen, bitte kommen Sie in Raum 15. Frau Hansen, bitte in Raum 15."
+          "Guten Morgen! Eine Information für Frau Hansen: Der Arzt hat jetzt Zeit für Sie. Bitte kommen Sie in Raum fünfzehn. Raum fünfzehn ist im ersten Stock, rechts neben dem Aufzug. Bitte bringen Sie Ihre Karte mit. Ich wiederhole: Frau Hansen, bitte in Raum fünfzehn."
          ]
         ],
         "titulo": "Text 10"
@@ -102491,7 +102491,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, Herr Yilmaz, hier ist das Elektrogeschäft Schmitz. Ihr Fernseher ist fertig. Bringen Sie bitte die Rechnung mit."
+          "Guten Tag, Herr Yilmaz, hier ist das Elektrogeschäft Schmitz. Ihr Fernseher ist fertig. Bringen Sie bitte die Rechnung mit. Das Bild ist jetzt wieder sehr gut. Sie müssen nichts bezahlen, der Fernseher ist ja noch neu. Er ist aber schwer, kommen Sie also besser mit dem Auto. Wir haben bis neunzehn Uhr geöffnet. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 11"
@@ -102512,7 +102512,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Mia, hier ist Lena. Wir treffen uns heute um vier im Park, ja? Ich bringe einen Ball mit."
+          "Hallo Mia, hier ist Lena. Wir treffen uns heute um vier im Park, ja? Ich bringe einen Ball mit. Mein Bruder kommt auch, er hat bis drei Uhr Schule. Dann können wir zusammen spielen. Bei Regen gehen wir zu mir, meine Mutter hat einen Kuchen gebacken. Wartest du am großen Baum? Bis später!"
          ]
         ],
         "titulo": "Text 12"
@@ -102533,7 +102533,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo, hier ist Daniel. Ich bin krank und kann heute nicht zur Arbeit kommen. Ich gehe jetzt zum Arzt."
+          "Hallo, hier ist Daniel. Ich bin krank und kann heute nicht zur Arbeit kommen. Ich gehe jetzt zum Arzt. Mein Kopf tut weh, und ich habe Fieber. Morgen früh rufe ich wieder an. Können Sie bitte Frau Neumann etwas sagen? Die Briefe für heute liegen auf meinem Tisch. Vielen Dank und bis bald!"
          ]
         ],
         "titulo": "Text 13"
@@ -102554,7 +102554,7 @@
         "lineas": [
          [
           "F3",
-          "Hier ist die Pension Lindner. Ein Zimmer für eine Nacht kostet 55 Euro, mit Frühstück. Bitte rufen Sie zurück."
+          "Guten Tag, Frau Sanchez, hier ist die Pension Lindner. Danke für Ihre E-Mail. Ja, wir haben am zehnten Juni noch etwas frei. Ein Zimmer für eine Nacht kostet fünfundfünfzig Euro, mit Frühstück. Das Zimmer ist klein, aber sehr ruhig. Es hat eine Dusche und einen Balkon. Möchten Sie es haben? Bitte rufen Sie zurück."
          ]
         ],
         "titulo": "Text 14"
@@ -102576,7 +102576,7 @@
         "lineas": [
          [
           "M3",
-          "Paul, hier ist Papa. Heute Nachmittag regnet es. Nimm bitte einen Regenschirm mit!"
+          "Paul, hier ist Papa. Heute Nachmittag regnet es. Nimm bitte einen Regenschirm mit! Du hast doch Fußball und kommst erst um sechs nach Hause. Deine Jacke hast du ja schon an, das ist gut. Mama ist heute länger im Büro. Ich koche uns Spaghetti. Bis heute Abend!"
          ]
         ],
         "titulo": "Text 15"
@@ -102894,7 +102894,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Kunden, heute ist langer Einkaufsabend. Wir haben bis 22 Uhr für Sie geöffnet."
+          "Liebe Kunden, heute ist langer Einkaufsabend. Wir haben bis 22 Uhr für Sie geöffnet. Im Restaurant im vierten Stock bekommen Sie heute ein Glas Saft kostenlos. Und im Erdgeschoss spielt ab neunzehn Uhr Musik. Bringen Sie auch Ihre Freunde mit. Viel Spaß beim Einkaufen!"
          ]
         ],
         "titulo": "Text 7"
@@ -102914,7 +102914,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung: Der Zug nach Leipzig fährt heute nicht von Gleis 7, sondern von Gleis 2."
+          "Achtung: Der Zug nach Leipzig fährt heute nicht von Gleis 7, sondern von Gleis 2. Ich wiederhole: Der Zug nach Leipzig fährt heute von Gleis zwei. Abfahrt ist um dreizehn Uhr fünf. Bitte gehen Sie durch den Tunnel und dann links. Sie haben noch zehn Minuten Zeit."
          ]
         ],
         "titulo": "Text 8"
@@ -102934,7 +102934,7 @@
         "lineas": [
          [
           "M2",
-          "Liebe Gäste, die Vorstellung beginnt in fünf Minuten. Bitte machen Sie jetzt Ihr Handy aus."
+          "Liebe Gäste, die Vorstellung beginnt in fünf Minuten. Bitte machen Sie jetzt Ihr Handy aus. Fotos und Videos sind nicht erlaubt. Essen und Trinken bitte nur draußen. Die Pause ist um halb neun, dann ist auch unser Café offen. Wir wünschen Ihnen einen schönen Abend im Theater!"
          ]
         ],
         "titulo": "Text 9"
@@ -102954,7 +102954,7 @@
         "lineas": [
          [
           "F2",
-          "Frau Sommer, bitte kommen Sie in die Cafeteria. Herr Lang wartet dort auf Sie."
+          "Frau Sommer, bitte kommen Sie in die Cafeteria. Herr Lang wartet dort auf Sie. Die Cafeteria finden Sie im zweiten Stock, gleich neben dem Aufzug. Ich wiederhole: Frau Sommer, bitte in die Cafeteria. Herr Lang hat Ihre Tasche gefunden."
          ]
         ],
         "titulo": "Text 10"
@@ -102981,7 +102981,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo, hier ist Salon Haarscharf. Wir haben für Sie einen Termin am Freitag um drei Uhr. Bis dann!"
+          "Guten Tag, Frau Aydin, hier ist der Salon Haarscharf. Sie möchten sich die Haare schneiden lassen. Am Montag haben wir geschlossen, und am Mittwoch ist leider alles voll. Wir haben für Sie einen Termin am Freitag um drei Uhr. Schneiden und Waschen kostet vierzig Euro. Passt das? Dann bis Freitag!"
          ]
         ],
         "titulo": "Text 11"
@@ -103002,7 +103002,7 @@
         "lineas": [
          [
           "F2",
-          "Sven, hier ist Mama. Ich habe schon eingekauft. Bitte räum dein Zimmer auf, wir haben heute Abend Gäste."
+          "Sven, hier ist Mama. Ich habe schon eingekauft. Bitte räum dein Zimmer auf, wir haben heute Abend Gäste. Onkel Karl und Tante Rosa kommen um sieben. Kochen musst du nicht, das macht Papa. Und bring bitte auch deine Schuhe in den Keller. Ich bin um fünf zu Hause. Danke dir!"
          ]
         ],
         "titulo": "Text 12"
@@ -103023,7 +103023,7 @@
         "lineas": [
          [
           "F3",
-          "Guten Tag, hier ist der Anrufbeantworter von Leyla Ahmadi. Ich bin bis Montag im Urlaub. Bitte sprechen Sie nach dem Ton."
+          "Guten Tag, hier ist der Anrufbeantworter von Leyla Ahmadi. Ich bin bis Montag im Urlaub. Bitte sprechen Sie nach dem Ton. Oder schreiben Sie mir eine E-Mail. Ab Dienstag bin ich wieder im Büro und rufe Sie dann zurück. Ist es wichtig? Dann hilft Ihnen mein Kollege Herr Seidel. Er hat die Nummer zwei drei vier. Vielen Dank!"
          ]
         ],
         "titulo": "Text 13"
@@ -103045,7 +103045,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo, hier ist Oliver. Wir sehen heute Abend Fußball, ja? Ich bringe Pizza mit. Bis später!"
+          "Hallo, hier ist Oliver. Wir sehen heute Abend Fußball, ja? Ich bringe Pizza mit. Bis später! Das Spiel beginnt um halb neun. Mein Fernseher ist leider kaputt, wir müssen also bei dir schauen. Hast du noch Saft und Wasser? Dann muss ich nichts mehr kaufen. Mein Bruder möchte auch kommen. Ist das in Ordnung?"
          ]
         ],
         "titulo": "Text 14"
@@ -103066,7 +103066,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo, hier ist Robert. Ich verkaufe mein Fahrrad. Es ist fast neu und kostet 190 Euro. Rufen Sie mich an!"
+          "Guten Tag, hier ist Robert Klein. Sie haben meine Anzeige im Supermarkt gesehen. Ja, ich verkaufe mein Fahrrad noch. Es ist fast neu und kostet hundertneunzig Euro. Es ist grün und hat ein gutes Licht. Sie können es heute oder morgen ansehen. Ich wohne in der Schulstraße. Rufen Sie mich an!"
          ]
         ],
         "titulo": "Text 15"
@@ -103384,7 +103384,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Gäste, der Ausflug beginnt morgen um 9 Uhr. Bitte seien Sie pünktlich am Bus."
+          "Liebe Gäste, der Ausflug beginnt morgen um 9 Uhr. Bitte seien Sie pünktlich am Bus. Er steht direkt vor dem Hotel. Wir fahren zuerst zum Schloss und dann an den See. Nehmen Sie bitte etwas zu trinken und eine warme Jacke mit. Um siebzehn Uhr sind wir wieder hier."
          ]
         ],
         "titulo": "Text 7"
@@ -103404,7 +103404,7 @@
         "lineas": [
          [
           "N1",
-          "Der Intercity nach Bremen hat heute circa 40 Minuten Verspätung."
+          "Der Intercity nach Bremen hat heute circa 40 Minuten Verspätung. Grund ist ein Baum auf der Strecke. Der Zug fährt heute erst um zehn Uhr fünfzig ab. Möchten Sie einen anderen Zug nehmen? Dann gehen Sie bitte zum Schalter. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 8"
@@ -103424,7 +103424,7 @@
         "lineas": [
          [
           "M2",
-          "Liebe Gäste, heute Abend ab 20 Uhr spielt bei uns eine Band. Viel Spaß!"
+          "Guten Tag und herzlich willkommen in unserem Restaurant! Liebe Gäste, heute Abend ab 20 Uhr spielt bei uns eine Band. Viel Spaß! Bis zweiundzwanzig Uhr können Sie warm essen. Heute empfehlen wir Ihnen Fisch mit Reis und Salat. Bei der Musik dürfen Sie natürlich auch tanzen!"
          ]
         ],
         "titulo": "Text 9"
@@ -103444,7 +103444,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kunden, heute schließen wir schon um 14 Uhr. Wir öffnen wie immer um 9 Uhr."
+          "Liebe Kunden, morgen ist ein Feiertag. Deshalb schließen wir heute schon um vierzehn Uhr. Geöffnet haben wir heute wie immer um neun Uhr. Übermorgen sind wir dann wieder bis zwanzig Uhr für Sie da. Bitte kommen Sie jetzt langsam zur Kasse. Schöne Feiertage!"
          ]
         ],
         "titulo": "Text 10"
@@ -103471,7 +103471,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Tom, hier ist Nina. Ich warte vor dem Café Central. Wo bist du?"
+          "Hallo Tom, hier ist Nina. Ich warte vor dem Café Central. Wo bist du? Es ist schon zehn nach vier! Das Café ist heute leider geschlossen. Wir können aber zu Fuß ins Zentrum gehen, da gibt es noch andere Cafés. Ich habe eine rote Mütze auf, du siehst mich also sofort. Ruf mich bitte an!"
          ]
         ],
         "titulo": "Text 11"
@@ -103492,7 +103492,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, hier ist die Firma Elektro Graf. Unser Techniker kommt morgen um zehn Uhr. Bitte seien Sie zu Hause."
+          "Guten Tag, hier ist die Firma Elektro Graf. Unser Techniker kommt morgen um zehn Uhr. Bitte seien Sie zu Hause. Er repariert Ihre Spülmaschine. Das dauert ungefähr eine Stunde. Bitte stellen Sie vorher nichts vor die Maschine. Sie sind morgen nicht da? Dann rufen Sie uns bitte heute bis achtzehn Uhr an. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 12"
@@ -103514,7 +103514,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Frau Sommer, hier ist Schuhhaus Becker. Ihre Schuhe sind da. Sie können sie ab heute abholen."
+          "Hallo Frau Sommer, hier ist Schuhhaus Becker. Ihre Schuhe sind da. Sie können sie ab heute abholen. Wir haben sie in Braun und in Größe neununddreißig bekommen. Sie können sie gern noch einmal bei uns anprobieren. Passen sie nicht? Kein Problem, dann suchen wir andere. Wir sind bis neunzehn Uhr hier. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 13"
@@ -103535,7 +103535,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo Lisa, hier ist Jonas. Ich habe drei Karten für das Konzert: für dich, für Ben und für mich!"
+          "Hallo Lisa, hier ist Jonas. Ich habe drei Karten für das Konzert: für dich, für Ben und für mich! Das Konzert ist am Freitag um zwanzig Uhr in der Stadthalle. Du musst mir noch kein Geld geben, das machen wir später. Ben holt uns mit dem Auto ab. Ich freue mich schon so! Ruf mich an, ja?"
          ]
         ],
         "titulo": "Text 14"
@@ -103556,7 +103556,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo, hier ist Frau Klein, die Deutschlehrerin. Am Montag schreiben wir einen Test. Bitte lernen Sie Kapitel 5."
+          "Hallo, hier ist Frau Klein, die Deutschlehrerin. Am Montag schreiben wir einen Test. Bitte lernen Sie Kapitel 5. Der Test ist nicht schwer und dauert nur dreißig Minuten. Bitte bringen Sie einen Stift mit, das Wörterbuch bleibt zu Hause. Nach dem Test trinken wir zusammen Kaffee. Schönes Wochenende und viel Erfolg!"
          ]
         ],
         "titulo": "Text 15"
@@ -103878,7 +103878,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Besucher, unser Museumscafé bleibt heute geschlossen. Getränke gibt es am Automaten."
+          "Liebe Besucher, unser Museumscafé bleibt heute geschlossen. Getränke gibt es am Automaten. Sie finden ihn im Erdgeschoss neben den Toiletten. Kaffee kostet zwei Euro, Wasser einen Euro. Möchten Sie etwas essen? Gegenüber vom Museum gibt es eine gute Bäckerei. Morgen ist unser Café wieder offen."
          ]
         ],
         "titulo": "Text 7"
@@ -103898,7 +103898,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung, die Straßenbahn Linie 4 fährt heute nur bis zum Marktplatz."
+          "Achtung, die Straßenbahn Linie 4 fährt heute nur bis zum Marktplatz. Wir bauen am Hauptbahnhof. Möchten Sie zum Hauptbahnhof? Dann steigen Sie bitte am Marktplatz aus und nehmen Sie dort den Bus. Er fährt alle zehn Minuten. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -103918,7 +103918,7 @@
         "lineas": [
          [
           "M2",
-          "Liebe Zoobesucher, heute ist Kindertag: Kinder bis 12 Jahre haben freien Eintritt!"
+          "Liebe Zoobesucher, heute ist Kindertag: Kinder bis 12 Jahre haben freien Eintritt! Um elf Uhr bekommen die Affen ihr Essen, und um vierzehn Uhr könnt ihr die kleinen Elefanten sehen. Erwachsene bezahlen zwölf Euro. Der Zoo ist heute bis achtzehn Uhr offen. Viel Spaß!"
          ]
         ],
         "titulo": "Text 9"
@@ -103938,7 +103938,7 @@
         "lineas": [
          [
           "F3",
-          "Passagiere nach Wien, bitte gehen Sie jetzt zu Ausgang D 3."
+          "Eine Information für unsere Gäste nach Wien: Das Flugzeug ist jetzt da. Bitte gehen Sie zu Ausgang drei. Ich wiederhole: Ausgang drei. Haben Sie kleine Kinder dabei? Dann dürfen Sie zuerst einsteigen. Bitte zeigen Sie Ihre Bordkarte und Ihren Pass. Guten Flug!"
          ]
         ],
         "titulo": "Text 10"
@@ -103965,7 +103965,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo, hier ist Anna. Ich bin bis Sonntag bei meiner Mutter. Am Sonntagabend bin ich wieder zu Hause."
+          "Hallo, hier ist Anna. Ich bin bis Sonntag bei meiner Mutter. Am Sonntagabend bin ich wieder zu Hause. Meine Mutter hat Geburtstag, und die ganze Familie ist da. Kannst du morgen bitte meinen Blumen Wasser geben? Den Schlüssel hast du ja. Ich bringe dir auch ein Stück Kuchen mit. Danke und bis bald!"
          ]
         ],
         "titulo": "Text 11"
@@ -103986,7 +103986,7 @@
         "lineas": [
          [
           "M1",
-          "Herr Koch, hier ist Hausverwaltung Weber. Bitte geben Sie bis Freitag den Schlüssel für den Keller bei uns ab. Danke."
+          "Herr Koch, hier ist Hausverwaltung Weber. Bitte geben Sie bis Freitag den Schlüssel für den Keller bei uns ab. Danke. Unser Büro ist im ersten Stock und jeden Tag von acht bis zwölf Uhr offen. Am Montag bekommt der Keller eine neue Tür, und dann bekommen Sie einen neuen Schlüssel. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 12"
@@ -104008,7 +104008,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Ben, hier ist Lea. Am Wochenende gehe ich schwimmen. Kommst du mit?"
+          "Hallo Ben, hier ist Lea. Am Wochenende gehe ich schwimmen. Kommst du mit? Das neue Schwimmbad am Stadtpark ist wirklich toll und kostet nur fünf Euro. Ich fahre am Samstag um zehn Uhr mit dem Bus los. Danach können wir bei mir etwas essen. Sag mir bitte bis Freitag Bescheid. Tschüss!"
          ]
         ],
         "titulo": "Text 13"
@@ -104029,7 +104029,7 @@
         "lineas": [
          [
           "M2",
-          "Willkommen beim Kino Apollo. Der Eintritt kostet heute 8 Euro. Für Kinder 5 Euro."
+          "Herzlich willkommen beim Kino Apollo. Heute zeigen wir um achtzehn Uhr einen Film für die ganze Familie. Der Eintritt kostet heute acht Euro, für Kinder fünf Euro. Bitte kommen Sie eine halbe Stunde früher und kaufen Sie Ihre Karten an der Kasse. Am Montag ist unser Kino geschlossen. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 14"
@@ -104050,7 +104050,7 @@
         "lineas": [
          [
           "F3",
-          "Hallo Schatz, ich habe deine Brille gefunden. Sie ist im Auto. Bis heute Abend!"
+          "Hallo Schatz, ich bin's. Du hast doch heute Morgen deine Brille gesucht. Ich habe sie gefunden! Sie ist nicht im Büro. Sie ist im Auto, unter deinem Sitz. Ich lasse sie dort, dann hast du sie morgen gleich. Ich gehe jetzt noch einkaufen. Bis heute Abend!"
          ]
         ],
         "titulo": "Text 15"
@@ -104368,7 +104368,7 @@
         "lineas": [
          [
           "N1",
-          "Liebe Fahrgäste, dieser Zug endet an der nächsten Station. Bitte steigen Sie dort aus."
+          "Liebe Fahrgäste, dieser Zug endet an der nächsten Station. Bitte steigen Sie dort aus. Vergessen Sie bitte Ihre Taschen und Koffer nicht. Die Züge in Richtung Süden fahren von Gleis eins und Gleis zwei. Vor dem Bahnhof finden Sie auch Busse und Taxis. Wir wünschen Ihnen einen guten Tag."
          ]
         ],
         "titulo": "Text 7"
@@ -104388,7 +104388,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Kunden, heute ist Kaffee im Angebot: ein Paket nur 3 Euro 99."
+          "Liebe Kunden, heute ist Kaffee im Angebot: ein Paket nur 3 Euro 99. Das Angebot gibt es nur heute. Der Kaffee steht im zweiten Gang neben dem Tee. Und dazu passt unser Apfelkuchen, ganz frisch aus der Bäckerei. Wir wünschen Ihnen einen schönen Einkauf!"
          ]
         ],
         "titulo": "Text 8"
@@ -104408,7 +104408,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Badegäste, das Schwimmbad schließt heute um 20 Uhr. Bitte verlassen Sie das Wasser um 19 Uhr 45."
+          "Liebe Badegäste, es ist jetzt neunzehn Uhr dreißig. Unser Schwimmbad schließt heute um zwanzig Uhr. Bitte verlassen Sie das Wasser um Viertel vor acht. Dann haben Sie noch Zeit für die Dusche. Morgen können Sie ab sieben Uhr wieder schwimmen. Vielen Dank und einen schönen Abend!"
          ]
         ],
         "titulo": "Text 9"
@@ -104428,7 +104428,7 @@
         "lineas": [
          [
           "F2",
-          "Herr Kaya, bitte kommen Sie zum Schalter 8. Herr Kaya, bitte zum Schalter 8."
+          "Guten Tag! Herr Kaya, bitte kommen Sie zum Schalter acht. Herr Kaya, bitte zum Schalter acht. Der Schalter ist hinten rechts, neben dem Automaten. Alle anderen Kunden müssen leider noch ein bisschen warten. Bitte nehmen Sie eine Nummer. Vielen Dank."
          ]
         ],
         "titulo": "Text 10"
@@ -104455,7 +104455,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Frau Wagner, hier ist Herr Stein. Die Besprechung ist nicht am Montag, sondern am Dienstag um 9 Uhr."
+          "Hallo Frau Wagner, hier ist Herr Stein. Die Besprechung ist nicht am Montag, sondern am Dienstag um 9 Uhr. Herr Vogel ist am Montag nicht da, und wir brauchen ihn. Wir treffen uns in Raum vier, im zweiten Stock. Bitte bringen Sie Ihren Computer mit. Es dauert ungefähr zwei Stunden. Vielen Dank und schönes Wochenende!"
          ]
         ],
         "titulo": "Text 11"
@@ -104476,7 +104476,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Laura, hier ist Pia. Wir machen heute ein Picknick im Park. Teller habe ich. Bring bitte Gläser mit!"
+          "Hallo Laura, hier ist Pia. Wir machen heute ein Picknick im Park. Teller habe ich. Bring bitte Gläser mit! Stühle brauchen wir nicht, wir sitzen auf dem Boden. Petra macht einen Nudelsalat, und ich habe Brot und Käse gekauft. Wir treffen uns um eins am kleinen See. Das Wetter ist wunderbar! Bis gleich!"
          ]
         ],
         "titulo": "Text 12"
@@ -104498,7 +104498,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Mama, hier ist Martin. Keine Angst, aber ich bin im Krankenhaus. Ich habe den Arm gebrochen."
+          "Hallo Mama, hier ist Martin. Keine Angst, aber ich bin im Krankenhaus. Ich habe den Arm gebrochen. Es ist in der Schule passiert, beim Sport. Der Arzt sagt, ich kann heute Nachmittag schon wieder nach Hause. Kannst du mich abholen? Bitte bring mir auch eine Jacke mit. Mir ist ein bisschen kalt. Bis bald!"
          ]
         ],
         "titulo": "Text 13"
@@ -104519,7 +104519,7 @@
         "lineas": [
          [
           "F2",
-          "Hier ist Blumen Engel. Heute haben wir nur bis 13 Uhr geöffnet. Morgen wieder von 9 bis 18 Uhr."
+          "Guten Tag! Hier ist Blumen Engel. Heute haben wir nur bis 13 Uhr geöffnet. Morgen wieder von 9 bis 18 Uhr. Sie brauchen Blumen für einen Geburtstag? Dann rufen Sie uns bitte einen Tag vorher an. Wir bringen die Blumen auch zu Ihnen nach Hause. Das kostet fünf Euro. Sie finden uns am Marktplatz. Bis bald!"
          ]
         ],
         "titulo": "Text 14"
@@ -104540,7 +104540,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo Jan, hier ist Tim. Kann ich am Samstag dein Fahrrad haben? Mein Fahrrad ist kaputt."
+          "Hallo Jan, hier ist Tim. Kann ich am Samstag dein Fahrrad haben? Mein Fahrrad ist kaputt. Ich möchte mit meiner Freundin einen Ausflug an den Fluss machen. Ein Auto brauche ich dafür nicht, es ist nicht weit. Am Sonntag bringe ich dir das Rad zurück. Ich lade dich dafür auf ein Eis ein. Danke!"
          ]
         ],
         "titulo": "Text 15"
@@ -104870,7 +104870,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung, Information: Der Zug nach Stuttgart hält heute nicht in Ulm."
+          "Achtung, Information: Der Zug nach Stuttgart hält heute nicht in Ulm. Der Bahnhof in Ulm ist wegen einer Baustelle geschlossen. Möchten Sie nach Ulm? Dann steigen Sie bitte schon hier aus. Vor dem Bahnhof steht ein Bus für Sie. Er fährt in zehn Minuten ab."
          ]
         ],
         "titulo": "Text 7"
@@ -104890,7 +104890,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Besucher, ab 15 Uhr gibt es Kaffee und Kuchen im Garten."
+          "Liebe Besucher, ab 15 Uhr gibt es Kaffee und Kuchen im Garten. Der Kuchen kostet drei Euro und ist ganz frisch. Bei Regen sitzen wir natürlich im Haus. Um sechzehn Uhr zeigen wir den Kindern einen Film über das alte Schloss. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 8"
@@ -104910,7 +104910,7 @@
         "lineas": [
          [
           "M2",
-          "Information zum Flug nach Paris: Der Flug hat leider eine Stunde Verspätung."
+          "Information zum Flug nach Paris: Der Flug hat leider eine Stunde Verspätung. Das Flugzeug ist noch nicht hier. Der neue Abflug ist also um neunzehn Uhr. Sie können jetzt noch etwas essen oder einkaufen. Bitte seien Sie um halb sieben wieder hier am Ausgang. Vielen Dank."
          ]
         ],
         "titulo": "Text 9"
@@ -104930,7 +104930,7 @@
         "lineas": [
          [
           "F3",
-          "Lisa Meier, bitte kommen Sie zur Kasse 2. Ihre Mutter wartet dort."
+          "Lisa Meier, bitte kommen Sie zur Kasse 2. Ihre Mutter wartet dort. Lisa ist neun Jahre alt und hat lange braune Haare. Sie trägt eine blaue Jacke. Haben Sie Lisa gesehen? Dann sagen Sie es bitte unseren Mitarbeitern. Ich wiederhole: Lisa, bitte zur Kasse zwei. Danke!"
          ]
         ],
         "titulo": "Text 10"
@@ -104957,7 +104957,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Thomas, ich bin's. Vergiss nicht: Heute um 19 Uhr ist Elternabend in der Schule."
+          "Hallo Thomas, ich bin's. Vergiss nicht: Heute um 19 Uhr ist Elternabend in der Schule. Ich kann leider nicht mitkommen, ich muss heute lange arbeiten. Das Zimmer ist im ersten Stock, neben dem Musikraum. Bitte frag die Lehrerin auch nach dem Ausflug im Mai. Was kostet er? Danke dir! Bis später!"
          ]
         ],
         "titulo": "Text 11"
@@ -104978,7 +104978,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Frau Neumann, hier ist die Bank. Bitte rufen Sie heute noch zurück. Es ist wichtig."
+          "Guten Tag, Frau Neumann, hier ist die Bank. Bitte rufen Sie heute noch zurück. Es ist wichtig. Es geht um Ihre neue Karte. Sie ist da, aber wir haben noch eine Frage zu Ihrer Adresse. Unsere Nummer ist acht acht null, zwei drei. Wir sind bis siebzehn Uhr für Sie da. Vielen Dank."
          ]
         ],
         "titulo": "Text 12"
@@ -105000,7 +105000,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Max, ich bin beim Friseur. Ich komme um drei nach Hause."
+          "Hallo Max, hier ist Sabine. Ich gehe jetzt zum Friseur, meine Haare sind viel zu lang! Danach muss ich noch kurz zur Post. Ich komme also erst um drei nach Hause. Hast du Hunger? Im Kühlschrank steht noch Suppe von gestern. Du musst sie nur warm machen. Bis später!"
          ]
         ],
         "titulo": "Text 13"
@@ -105021,7 +105021,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Möbel Krämer. Das Sofa ist jetzt im Angebot. Es kostet nur 250 Euro."
+          "Guten Tag, Herr Aslan, hier ist Möbel Krämer. Sie waren am Samstag bei uns und haben ein graues Sofa gesehen. Dieses Sofa ist jetzt im Angebot. Es kostet nur zweihundertfünfzig Euro. Wir haben aber nur noch zwei Stück. Möchten Sie es kaufen? Dann rufen Sie uns bitte bis Freitag an. Danke!"
          ]
         ],
         "titulo": "Text 14"
@@ -105042,7 +105042,7 @@
         "lineas": [
          [
           "F3",
-          "Hallo, hier ist Sophie. Die Party ist am Samstag bei mir. Lukas bringt die Musik mit."
+          "Hallo, hier ist Sophie. Die Party ist am Samstag bei mir. Lukas bringt die Musik mit. Er hat eine große Box und viele gute Lieder. Das Essen mache ich, es gibt Pizza. Meine neue Adresse ist Gartenstraße acht. Der Bus hält direkt vor dem Haus. Du kannst auch hier schlafen, ich habe Platz. Bis Samstag!"
          ]
         ],
         "titulo": "Text 15"
@@ -105368,7 +105368,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Hotelgäste, das Frühstück gibt es ab halb sieben im Restaurant."
+          "Liebe Hotelgäste, das Frühstück gibt es ab halb sieben im Restaurant. Unter der Woche ist es bis zehn Uhr offen, am Wochenende bis elf Uhr. Das Restaurant ist im Erdgeschoss. Müssen Sie morgen sehr früh los? Dann machen wir Ihnen gern ein paar Brote. Bitte fragen Sie an der Rezeption."
          ]
         ],
         "titulo": "Text 7"
@@ -105388,7 +105388,7 @@
         "lineas": [
          [
           "N1",
-          "Heute fährt ab 17 Uhr ein Sonderbus zum Stadion. Abfahrt am Hauptbahnhof."
+          "Heute fährt ab 17 Uhr ein Sonderbus zum Stadion. Abfahrt am Hauptbahnhof. Der Bus ist für Fans mit Karte kostenlos. Er fährt alle fünfzehn Minuten. Bitte nehmen Sie heute nicht das Auto, denn am Stadion gibt es keine Parkplätze mehr. Viel Spaß beim Spiel!"
          ]
         ],
         "titulo": "Text 8"
@@ -105408,7 +105408,7 @@
         "lineas": [
          [
           "M1",
-          "Besuchen Sie unser Café im vierten Stock. Heute: Kaffee und Kuchen für 4 Euro."
+          "Liebe Kunden, haben Sie schon eine Pause gemacht? Besuchen Sie unser Café im vierten Stock. Heute: Kaffee und Kuchen für 4 Euro. Von dort haben Sie einen schönen Blick auf die Stadt. Für Kinder gibt es Kakao und einen kleinen Spielplatz. Das Café ist bis achtzehn Uhr offen. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 9"
@@ -105428,7 +105428,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Fahrgäste, bitte beachten Sie: Im ganzen Zug ist Rauchen verboten."
+          "Liebe Fahrgäste, bitte beachten Sie: Im ganzen Zug ist Rauchen verboten. Essen und trinken dürfen Sie natürlich. In der Mitte vom Zug finden Sie unser Restaurant, dort gibt es heute warme Suppe. In zwanzig Minuten sind wir in Augsburg. Wir wünschen Ihnen eine gute Reise."
          ]
         ],
         "titulo": "Text 10"
@@ -105455,7 +105455,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, Herr Schmidt, hier ist das Bürgeramt. Ihr Termin ist am Mittwoch um 10 Uhr. Bitte bringen Sie Ihren Ausweis mit."
+          "Guten Tag, Herr Schmidt, hier ist das Bürgeramt. Ihr Termin ist am Mittwoch um 10 Uhr. Bitte bringen Sie Ihren Ausweis mit. Fotos brauchen Sie nicht, die machen wir hier. Gehen Sie bitte in den zweiten Stock, Zimmer zwölf. Sie können den Termin nicht nehmen? Dann rufen Sie uns bitte vorher an. Vielen Dank und auf Wiederhören."
          ]
         ],
         "titulo": "Text 11"
@@ -105476,7 +105476,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Mia, hier ist Papa. Unser Flug geht um 8 Uhr. Wir fahren um 6 Uhr von zu Hause los."
+          "Hallo Mia, hier ist Papa. Unser Flug geht um 8 Uhr. Wir fahren um 6 Uhr von zu Hause los. Dann haben wir am Flughafen genug Zeit. Mach bitte heute Abend deinen Koffer fertig und geh früh ins Bett. Und hast du deinen Pass? In Spanien ist es im Moment sehr warm. Du brauchst also keinen dicken Pullover. Ich freue mich!"
          ]
         ],
         "titulo": "Text 12"
@@ -105498,7 +105498,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Oma, hier ist Clara. Ich habe ein neues Fahrrad gekauft! Es ist blau."
+          "Hallo Oma, hier ist Clara. Ich habe ein neues Fahrrad gekauft! Es ist blau. Und ein Licht hat es auch. Jetzt kann ich immer damit zur Arbeit fahren, das ist gesund und kostet nichts. Am Sonntag besuche ich dich, dann zeige ich es dir. Machst du wieder deinen guten Kakao? Ich freue mich! Tschüss, Oma!"
          ]
         ],
         "titulo": "Text 13"
@@ -105519,7 +105519,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Lars. Das Café ist heute zu. Treffen wir uns in der Bibliothek?"
+          "Hallo, hier ist Lars. Das Café ist heute zu. Treffen wir uns in der Bibliothek? Dort ist es ruhig, und wir können gut lernen. Ich habe meine Bücher schon dabei. Bring bitte deinen Computer mit. Danach können wir noch in die Stadt gehen. Ich bin um drei Uhr da und warte am Eingang. Bis dann!"
          ]
         ],
         "titulo": "Text 14"
@@ -105540,7 +105540,7 @@
         "lineas": [
          [
           "F3",
-          "Tom, hier ist Mama. Kauf bitte sechs Brötchen für das Frühstück. Danke!"
+          "Tom, hier ist Mama. Du kommst doch an der Bäckerei vorbei. Kauf bitte sechs Brötchen für das Frühstück. Oma isst morgen auch mit uns. Marmelade und Butter haben wir noch. Und frag bitte: Ist die Bäckerei am Sonntag offen? Ich gebe dir das Geld heute Abend zurück. Danke!"
          ]
         ],
         "titulo": "Text 15"
@@ -105866,7 +105866,7 @@
         "lineas": [
          [
           "M2",
-          "Liebe Gäste, heute haben wir ein Mittagsmenü: Suppe und Hauptgericht für nur 9 Euro."
+          "Liebe Gäste, heute haben wir ein Mittagsmenü: Suppe und Hauptgericht für nur 9 Euro. Sie können Fleisch, Fisch oder ein Gericht mit Gemüse wählen. Das Menü gibt es von zwölf bis vierzehn Uhr. Ein Wasser bekommen Sie kostenlos dazu. Draußen sind noch ein paar Tische frei. Guten Appetit!"
          ]
         ],
         "titulo": "Text 7"
@@ -105886,7 +105886,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung: Der Regionalexpress nach Kiel fährt heute von Gleis 11."
+          "Achtung: Der Regionalexpress nach Kiel fährt heute von Gleis 11. Ich wiederhole: Gleis elf. Abfahrt ist um acht Uhr dreißig. Gehen Sie bitte schnell, der Weg ist ein bisschen lang. Gleis elf finden Sie ganz hinten, neben dem Parkplatz. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -105906,7 +105906,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Kinder, heute um 15 Uhr ist Bastelnachmittag in der Bibliothek. Kommt alle!"
+          "Liebe Kinder, heute um 15 Uhr ist Bastelnachmittag in der Bibliothek. Kommt alle! Wir machen Tiere aus Papier. Ihr braucht nichts mitzubringen, Papier und Farben haben wir hier. Eure Eltern können in dieser Zeit lesen oder einen Kaffee trinken. Um siebzehn Uhr sind wir fertig. Wir freuen uns auf euch!"
          ]
         ],
         "titulo": "Text 9"
@@ -105926,7 +105926,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Kunden, unser Markt schließt jetzt. Bitte gehen Sie zum Ausgang."
+          "Liebe Kunden, unser Markt schließt jetzt. Bitte gehen Sie zum Ausgang. Haben Sie noch nicht bezahlt? Dann gehen Sie bitte zur Kasse drei, sie ist noch offen. Morgen sind wir ab sieben Uhr wieder da, mit frischem Obst und Gemüse. Danke und einen schönen Abend!"
          ]
         ],
         "titulo": "Text 10"
@@ -105953,7 +105953,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Jan, hier ist der Trainer. Das Spiel ist am Sonntag um drei Uhr. Sei bitte um halb drei da."
+          "Hallo Jan, hier ist der Trainer. Das Spiel ist am Sonntag um drei Uhr. Sei bitte um halb drei da. Wir spielen gegen die Mannschaft aus Bonn, das wird nicht einfach! Bring bitte dein rotes Trikot und viel Wasser mit. Deine Eltern dürfen gern zuschauen. Bist du krank? Dann ruf mich bitte am Samstag an. Bis Sonntag!"
          ]
         ],
         "titulo": "Text 11"
@@ -105974,7 +105974,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, Frau Roth, hier ist die Sprachschule. Bitte füllen Sie das Formular aus und bringen Sie es am Montag mit."
+          "Guten Tag, Frau Roth, hier ist die Sprachschule. Bitte füllen Sie das Formular aus und bringen Sie es am Montag mit. Sie finden das Formular in unserer E-Mail. Fotos brauchen wir nicht. Der Kurs beginnt um neun Uhr, bitte kommen Sie eine halbe Stunde früher. Das Geld können Sie im Büro bezahlen. Vielen Dank und bis Montag!"
          ]
         ],
         "titulo": "Text 12"
@@ -105996,7 +105996,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, Herr Paul Weber? Hier ist das Restaurant Linde. Ihr Regenschirm ist noch hier."
+          "Hallo, Herr Paul Weber? Hier ist das Restaurant Linde. Ihr Regenschirm ist noch hier. Sie haben gestern Abend bei uns gegessen, am Tisch neben der Tür. Der Schirm ist groß und schwarz, richtig? Sie können ihn jeden Tag ab zwölf Uhr abholen. Am Dienstag haben wir geschlossen. Einen schönen Tag noch!"
          ]
         ],
         "titulo": "Text 13"
@@ -106017,7 +106017,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo, hier ist Oma. Ich komme am Freitag und bleibe eine Woche. Ich freue mich!"
+          "Hallo, hier ist Oma. Ich komme am Freitag und bleibe eine Woche. Ich freue mich! Mein Zug kommt um halb drei an. Holt ihr mich vom Bahnhof ab? Mein Koffer ist so schwer, ich habe viele Geschenke für die Kinder. Ich möchte auch einmal mit euch in den Zoo gehen. Bis bald, ihr Lieben!"
          ]
         ],
         "titulo": "Text 14"
@@ -106038,7 +106038,7 @@
         "lineas": [
          [
           "M3",
-          "Hier ist Handy-Service Özdemir. Ihr Handy ist fertig. Die Reparatur kostet 35 Euro."
+          "Guten Tag, Frau Peters, hier ist der Handy-Service Özdemir. Ihr Handy ist fertig. Es hat jetzt ein neues Glas und funktioniert wieder sehr gut. Die Reparatur kostet fünfunddreißig Euro. Sie können bar oder mit Karte bezahlen. Heute sind wir bis achtzehn Uhr da. Bitte bringen Sie den Zettel mit. Bis später!"
          ]
         ],
         "titulo": "Text 15"
@@ -106352,7 +106352,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Leser, morgen ist Feiertag. Die Bibliothek ist geschlossen."
+          "Liebe Leser, morgen ist Feiertag. Die Bibliothek ist geschlossen. Heute sind wir noch bis achtzehn Uhr hier. Möchten Sie Bücher ausleihen? Dann kommen Sie bitte zu uns. Am Freitag öffnen wir wieder um zehn Uhr. Bücher zurückgeben können Sie immer, auch am Feiertag. Der Kasten ist neben der Tür."
          ]
         ],
         "titulo": "Text 7"
@@ -106372,7 +106372,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung: Der Bus der Linie 7 kommt heute circa 10 Minuten später."
+          "Achtung: Der Bus der Linie 7 kommt heute circa 10 Minuten später. Im Zentrum sind heute sehr viele Autos. Möchten Sie zum Krankenhaus? Dann können Sie auch die Linie neun nehmen. Sie fährt hier in zwei Minuten ab. Wir bitten um Entschuldigung und danken für Ihre Geduld."
          ]
         ],
         "titulo": "Text 8"
@@ -106392,7 +106392,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Kunden, heute im Restaurant: Frühstück für nur 2 Euro!"
+          "Liebe Kunden, heute im Restaurant: Frühstück für nur 2 Euro! Dazu gehören zwei Brötchen, Butter, Käse und ein Kaffee. Das Frühstück gibt es bis elf Uhr. Und danach? In der ersten Etage haben wir neue Tische und Stühle. Kommen Sie vorbei! Wir wünschen Ihnen einen schönen Tag."
          ]
         ],
         "titulo": "Text 9"
@@ -106412,7 +106412,7 @@
         "lineas": [
          [
           "F2",
-          "Flug nach Berlin: Bitte steigen Sie jetzt ein."
+          "Flug nach Berlin: Bitte steigen Sie jetzt ein. Zuerst bitte die Familien mit kleinen Kindern, dann alle anderen Gäste. Zeigen Sie bitte Ihre Bordkarte und Ihren Ausweis. Große Taschen müssen Sie unter den Sitz stellen. Wir wünschen Ihnen einen guten Flug!"
          ]
         ],
         "titulo": "Text 10"
@@ -106439,7 +106439,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo, hier ist Krüger. Ich bin im Stau. Ich komme eine Stunde später, also um 16 Uhr."
+          "Hallo, hier ist Krüger. Ich bin im Stau. Ich komme eine Stunde später, also um 16 Uhr. Mein Handy hat auch nicht mehr viel Strom. Bitte sagen Sie es den anderen Kollegen. Die Papiere für die Besprechung sind schon auf meinem Schreibtisch, Sie können sie gern lesen. Ich bitte um Entschuldigung. Bis später!"
          ]
         ],
         "titulo": "Text 11"
@@ -106460,7 +106460,7 @@
         "lineas": [
          [
           "F1",
-          "Eva, hier ist Papa. Wir haben kein Wasser mehr. Kauf bitte zwei Flaschen."
+          "Eva, hier ist Papa. Wir haben kein Wasser mehr. Kauf bitte zwei Flaschen. Der kleine Laden an der Ecke hat bis acht Uhr offen. Brot und Obst habe ich schon gekauft. Das Essen ist gleich fertig, es gibt Reis mit Huhn. Um halb sieben essen wir. Bitte sei pünktlich! Danke, mein Schatz."
          ]
         ],
         "titulo": "Text 12"
@@ -106482,7 +106482,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Opa. Keine Angst, die Katze ist hier. Sie schläft auf dem Sofa."
+          "Hallo, hier ist Opa. Ihr habt sicher schon die Katze gesucht. Keine Angst, sie ist hier bei mir. Sie hat etwas Fisch gegessen und schläft jetzt auf dem Sofa. Ich glaube, sie war im Garten und hat euer Haus nicht gefunden. Ihr könnt sie heute Abend abholen. Ich bin den ganzen Tag zu Hause. Tschüss!"
          ]
         ],
         "titulo": "Text 13"
@@ -106503,7 +106503,7 @@
         "lineas": [
          [
           "F2",
-          "Hier ist Mode Hoffmann. Die Jacke in Ihrer Größe ist da. Sie kostet 69 Euro."
+          "Guten Tag, Frau Jensen, hier ist Mode Hoffmann. Ich habe gute Nachrichten für Sie. Die Jacke in Ihrer Größe ist da. Sie kostet neunundsechzig Euro. Wir haben sie in Blau und in Grau. Ich lege beide für Sie zurück, dann können Sie sie anprobieren. Wir sind bis Samstag für Sie da. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 14"
@@ -106524,7 +106524,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo Lisa, hier ist Leon. Am Montag habe ich frei. Wollen wir zusammen frühstücken?"
+          "Hallo Lisa, hier ist Leon. Am Montag habe ich frei. Wollen wir zusammen frühstücken? Das neue Café in der Goethestraße soll sehr gut sein. Es öffnet um neun Uhr. Danach können wir noch in den Park gehen, die Sonne scheint am Montag. Am Dienstag muss ich leider wieder arbeiten. Ruf mich an, ja? Tschüss!"
          ]
         ],
         "titulo": "Text 15"
@@ -106846,7 +106846,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Gäste, das Konzert beginnt heute eine halbe Stunde später, um 20 Uhr 30."
+          "Liebe Gäste, das Konzert beginnt heute eine halbe Stunde später, um 20 Uhr 30. Die Musiker sind noch nicht alle hier, ihr Zug hatte Verspätung. Unser Café ist jetzt für Sie offen. Dort bekommen Sie warme und kalte Getränke. Bitte gehen Sie um Viertel nach acht auf Ihren Platz. Vielen Dank!"
          ]
         ],
         "titulo": "Text 7"
@@ -106866,7 +106866,7 @@
         "lineas": [
          [
           "N1",
-          "Reisende nach Dresden: Bitte steigen Sie in Berlin um."
+          "Reisende nach Dresden: Bitte steigen Sie in Berlin um. Der Zug nach Dresden wartet dort auf Gleis sechs. Sie haben acht Minuten Zeit. Reisende nach Leipzig bleiben bitte in diesem Zug. Wir sind in zehn Minuten in Berlin und wünschen Ihnen noch einen schönen Tag."
          ]
         ],
         "titulo": "Text 8"
@@ -106886,7 +106886,7 @@
         "lineas": [
          [
           "M1",
-          "Heute in Ihrer Apotheke: Sonnencreme 20 Prozent billiger."
+          "Endlich ist der Sommer da! Heute in Ihrer Apotheke: Sonnencreme 20 Prozent billiger. Kommen Sie zu uns, wir haben Creme für Kinder und für Erwachsene. Alle anderen Produkte kosten so viel wie immer. Haben Sie Fragen? Wir helfen Ihnen gern. Heute sind wir bis achtzehn Uhr da."
          ]
         ],
         "titulo": "Text 9"
@@ -106906,7 +106906,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Besucher, der Parkplatz am Stadion ist voll. Bitte parken Sie am Bahnhof."
+          "Liebe Besucher, der Parkplatz am Stadion ist voll. Bitte parken Sie am Bahnhof. Vom Bahnhof fährt alle fünf Minuten ein Bus zum Stadion. Mit Ihrer Eintrittskarte kostet der Bus nichts. Zu Fuß sind es ungefähr zwanzig Minuten. Das Spiel beginnt um halb vier. Wir wünschen viel Spaß!"
          ]
         ],
         "titulo": "Text 10"
@@ -106933,7 +106933,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, Herr Albrecht, hier ist die Firma Lenz. Sie können am Montag um 8 Uhr anfangen. Willkommen!"
+          "Guten Tag, Herr Albrecht, hier ist die Firma Lenz. Sie können am Montag um 8 Uhr anfangen. Willkommen! Bitte kommen Sie zum Eingang am Parkplatz und fragen Sie nach mir, mein Name ist Vogt. Ich zeige Ihnen dann Ihr Büro und die Kollegen. Bringen Sie bitte Ihren Ausweis mit. Mittags können Sie hier essen. Bis dann!"
          ]
         ],
         "titulo": "Text 11"
@@ -106954,7 +106954,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo, hier ist Ralf. Ich kann heute nicht kommen. Meine Tochter ist krank, sie hat Fieber."
+          "Hallo, hier ist Ralf. Ich kann heute nicht kommen. Meine Tochter ist krank, sie hat Fieber. Meine Frau ist in Köln und kommt erst morgen zurück. Ich bleibe also zu Hause bei der Kleinen. Können wir uns nächste Woche sehen? Am Mittwoch habe ich am Nachmittag Zeit. Es tut mir wirklich leid! Bis bald!"
          ]
         ],
         "titulo": "Text 12"
@@ -106976,7 +106976,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo, hier ist Sina. Ich komme zur Party und bringe Kekse mit. Bis Samstag!"
+          "Hallo, hier ist Sina. Ich komme zur Party und bringe Kekse mit. Bis Samstag! Salat und Getränke habt ihr ja schon, oder? Die Kekse sind mit Schokolade, die mögen alle. Kann meine Schwester auch mitkommen? Sie ist gerade bei mir zu Besuch und kennt hier noch niemanden. Schreib mir kurz. Danke!"
          ]
         ],
         "titulo": "Text 13"
@@ -106997,7 +106997,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Herr Kraus. Die Wohnung ist noch frei. Sie ist im zweiten Stock und hat einen Balkon."
+          "Hallo, hier ist Herr Kraus. Die Wohnung ist noch frei. Sie ist im zweiten Stock und hat einen Balkon. Leider gibt es keinen Aufzug. Die Wohnung hat drei Zimmer und kostet achthundert Euro im Monat. Die Küche ist ganz neu. Möchten Sie sie sehen? Ich bin am Samstag von zehn bis zwölf Uhr dort. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 14"
@@ -107018,7 +107018,7 @@
         "lineas": [
          [
           "F3",
-          "Hier ist die Praxis Doktor Sander. Am Mittwochnachmittag ist die Praxis geschlossen. Bitte rufen Sie morgen wieder an."
+          "Hier ist die Praxis Doktor Sander. Am Mittwochnachmittag ist die Praxis geschlossen. Bitte rufen Sie morgen wieder an. Unsere Zeiten sind Montag bis Freitag von acht bis zwölf Uhr und am Nachmittag von drei bis sechs. Brauchen Sie heute noch einen Arzt? Dann gehen Sie bitte ins Krankenhaus in der Parkstraße. Vielen Dank."
          ]
         ],
         "titulo": "Text 15"
@@ -107340,7 +107340,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Gäste, die Stadtführung beginnt heute um 14 Uhr am Rathaus."
+          "Liebe Gäste, die Stadtführung beginnt heute um 14 Uhr am Rathaus. Sie dauert zwei Stunden und kostet acht Euro. Unsere Stadtführerin zeigt Ihnen die alte Brücke, den Markt und die Kirche. Karten bekommen Sie hier bei uns. Ziehen Sie bitte bequeme Schuhe an. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 7"
@@ -107360,7 +107360,7 @@
         "lineas": [
          [
           "N1",
-          "Achtung: Der Zug nach Koblenz endet heute in Mainz."
+          "Achtung: Der Zug nach Koblenz endet heute in Mainz. Grund sind Bauarbeiten. Bitte steigen Sie in Mainz aus. Vor dem Bahnhof stehen Busse, sie bringen Sie nach Koblenz. Die Fahrt dauert ungefähr eine Stunde. Fahrräder können Sie im Bus leider nicht mitnehmen. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -107380,7 +107380,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Kunden, wir suchen neue Kolleginnen und Kollegen für die Kasse. Fragen Sie an der Information."
+          "Liebe Kunden, wir suchen neue Kolleginnen und Kollegen für die Kasse. Fragen Sie an der Information. Sie können zwanzig oder vierzig Stunden pro Woche arbeiten. Sie sind freundlich und arbeiten gern mit Menschen? Dann freuen wir uns auf Sie! Und jetzt noch ein Angebot: Alle Joghurts kosten heute nur fünfzig Cent."
          ]
         ],
         "titulo": "Text 9"
@@ -107400,7 +107400,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Gäste, bitte verlassen Sie Ihr Zimmer am Abreisetag bis 11 Uhr."
+          "Liebe Gäste, bitte verlassen Sie Ihr Zimmer am Abreisetag bis 11 Uhr. Ihre Koffer können Sie danach noch an der Rezeption lassen. Bitte geben Sie auch Ihren Schlüssel dort ab. Brauchen Sie ein Taxi zum Flughafen? Wir rufen es gern für Sie. Vielen Dank und gute Reise!"
          ]
         ],
         "titulo": "Text 10"
@@ -107427,7 +107427,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Schatz, unsere Gäste kommen heute um sieben. Kannst du früher nach Hause kommen?"
+          "Hallo Schatz, unsere Gäste kommen heute um sieben. Kannst du früher nach Hause kommen? Ich habe schon gekocht, aber die Wohnung sieht schlimm aus! Du kannst den Tisch decken und das Bad putzen. Und bring bitte noch eine Flasche Wein mit. Meine Eltern trinken gern Rotwein. Schaffst du es bis sechs? Danke, bis gleich!"
          ]
         ],
         "titulo": "Text 11"
@@ -107448,7 +107448,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Herr Pohl, hier ist die Firma Gärtner. Bitte bezahlen Sie unsere Rechnung bis Ende Mai."
+          "Guten Tag, Herr Pohl, hier ist die Firma Gärtner. Bitte bezahlen Sie unsere Rechnung bis Ende Mai. Wir haben im April Ihren Garten gemacht, und Sie haben den Brief sicher schon bekommen. Es sind hundertzwanzig Euro. Haben Sie Fragen? Dann rufen Sie uns bitte an, wir sind immer vormittags im Büro. Vielen Dank und auf Wiederhören."
          ]
         ],
         "titulo": "Text 12"
@@ -107470,7 +107470,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Oma, hier ist Mia. Am Wochenende gehen wir zelten! Ich rufe dich am Montag an."
+          "Hallo Oma, hier ist Mia. Am Wochenende gehen wir zelten! Ich rufe dich am Montag an. Papa hat alles gekauft, und wir schlafen im Wald! Hoffentlich regnet es nicht. Am Abend machen wir ein Feuer und essen Würstchen. Mein Bruder hat ein bisschen Angst vor den Tieren, aber ich nicht! Tschüss, Oma!"
          ]
         ],
         "titulo": "Text 13"
@@ -107491,7 +107491,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Erik. Heute Abend gehe ich mit meinen Kollegen ins Restaurant Rosengarten. Ich komme spät."
+          "Hallo, hier ist Erik. Heute Abend gehe ich mit meinen Kollegen ins Restaurant Rosengarten. Ich komme spät. Ein Kollege hat heute seinen letzten Arbeitstag, und wir feiern ein bisschen. Du musst nicht auf mich warten. Den Hund habe ich schon gefüttert, aber er muss noch einmal in den Park. Kannst du das machen? Danke dir und gute Nacht!"
          ]
         ],
         "titulo": "Text 14"
@@ -107512,7 +107512,7 @@
         "lineas": [
          [
           "F3",
-          "Liebe Kunden, unser Geschäft ist von Montag bis Mittwoch geschlossen. Ab Donnerstag sind wir wieder da."
+          "Guten Tag! Sie hören den Anrufbeantworter von Schreibwaren Winter. Liebe Kunden, wir machen unser Geschäft neu und schön. Deshalb ist es von Montag bis Mittwoch geschlossen. Ab Donnerstag sind wir wieder da, von neun bis achtzehn Uhr. An diesem Tag bekommen Sie bei uns auch einen Kaffee. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 15"
@@ -107834,7 +107834,7 @@
         "lineas": [
          [
           "F1",
-          "Das Stadttheater sucht Kinder zwischen 8 und 12 Jahren für ein neues Stück."
+          "Das Stadttheater sucht Kinder zwischen 8 und 12 Jahren für ein neues Stück. Kannst du gut singen oder tanzen? Dann komm am Samstag um zehn Uhr ins Theater! Bring bitte deine Mutter oder deinen Vater mit. Wir üben zweimal pro Woche am Nachmittag. Das Stück zeigen wir im Dezember. Wir freuen uns auf dich!"
          ]
         ],
         "titulo": "Text 7"
@@ -107854,7 +107854,7 @@
         "lineas": [
          [
           "N1",
-          "Information: Im Zug nach Hannover gibt es heute keinen Speisewagen."
+          "Information: Im Zug nach Hannover gibt es heute keinen Speisewagen. Sie möchten etwas essen oder trinken? Hier im Bahnhof gibt es ein Café und einen kleinen Supermarkt. Beide sind auf Gleis eins. Der Zug fährt erst in fünfzehn Minuten ab. Sie haben also noch Zeit. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -107874,7 +107874,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Gäste, die Eisbahn ist heute bis 20 Uhr geöffnet."
+          "Liebe Gäste, die Eisbahn ist heute bis 20 Uhr geöffnet. Schlittschuhe bekommen Sie für vier Euro an der Kasse. Bitte tragen Sie warme Kleidung und Handschuhe. Heißen Tee und Kakao gibt es an unserem Kiosk. Und morgen haben wir einen Kurs für Kinder. Viel Spaß auf dem Eis!"
          ]
         ],
         "titulo": "Text 9"
@@ -107894,7 +107894,7 @@
         "lineas": [
          [
           "F2",
-          "Herr Nowak, bitte kommen Sie zum Ausgang B. Ihr Taxi wartet."
+          "Herr Nowak, bitte kommen Sie zum Ausgang B. Ihr Taxi wartet. Das Taxi ist gelb und steht direkt vor der Tür. Der Fahrer kann dort nur fünf Minuten parken. Ich wiederhole: Herr Nowak, bitte zum Ausgang B. Vielen Dank."
          ]
         ],
         "titulo": "Text 10"
@@ -107921,7 +107921,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Frau Ludwig, hier ist die Firma Bauer. Wir möchten Sie zum Gespräch einladen. Bringen Sie bitte Ihre Zeugnisse mit."
+          "Guten Tag, Frau Ludwig, hier ist die Firma Bauer. Wir möchten Sie zum Gespräch einladen. Bringen Sie bitte Ihre Zeugnisse mit. Das Gespräch ist am Donnerstag um elf Uhr in unserem Büro in der Hafenstraße. Ein Foto haben wir schon, vielen Dank. Mit der U-Bahn sind Sie in zehn Minuten vom Bahnhof hier. Bitte sagen Sie uns kurz Bescheid. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 11"
@@ -107942,7 +107942,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Sara, hier ist Kim. Wir treffen uns morgen um zehn vor der Uni."
+          "Hallo Sara, hier ist Kim. Wir treffen uns morgen um zehn vor der Uni. Zuerst gehen wir in die Bibliothek und lernen für den Test. Um zwölf können wir dann zusammen in der Mensa essen, morgen gibt es Lasagne! Paul kommt vielleicht auch mit. Vergiss dein Deutschbuch nicht. Bis morgen!"
          ]
         ],
         "titulo": "Text 12"
@@ -107964,7 +107964,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo Anna, hier ist Robert. Ich habe im Park einen kleinen Hund gefunden. Ist das euer Hund?"
+          "Hallo Anna, hier ist Robert. Ich habe im Park einen kleinen Hund gefunden. Ist das euer Hund? Er ist braun und hat ein grünes Halsband, aber keinen Namen. Er ist sehr lieb. Ich habe ihm Wasser gegeben, und jetzt sitzt er hier in meiner Küche. Ich bin den ganzen Abend zu Hause. Ruf mich bitte schnell an!"
          ]
         ],
         "titulo": "Text 13"
@@ -107985,7 +107985,7 @@
         "lineas": [
          [
           "F2",
-          "Hier ist die Tanzschule Moll. Der Kurs für Anfänger kostet 30 Euro im Monat."
+          "Hier ist die Tanzschule Moll. Der Kurs für Anfänger kostet 30 Euro im Monat. Er ist immer mittwochs um neunzehn Uhr und dauert neunzig Minuten. Sie können allein oder zu zweit kommen. Die erste Stunde ist kostenlos. Bitte tragen Sie bequeme Schuhe. Haben Sie Lust? Dann rufen Sie uns an. Bis bald!"
          ]
         ],
         "titulo": "Text 14"
@@ -108006,7 +108006,7 @@
         "lineas": [
          [
           "M3",
-          "Hallo, hier ist Papa. Der Schlüssel ist bei Herrn Schulz, unserem Nachbarn. Bis heute Abend!"
+          "Hallo, hier ist Papa. Ich bin schon weg, ich muss heute früher zur Arbeit. Du suchst sicher den Schlüssel. Er ist nicht im Briefkasten. Er ist bei Herrn Schulz, unserem Nachbarn. Klingel einfach bei ihm, er ist den ganzen Tag da. Essen steht im Kühlschrank. Bis heute Abend!"
          ]
         ],
         "titulo": "Text 15"
@@ -108328,7 +108328,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Eltern, heute ist der Kindergarten nur bis 12 Uhr geöffnet. Bitte holen Sie Ihre Kinder um 12 Uhr ab."
+          "Liebe Eltern, heute ist der Kindergarten nur bis 12 Uhr geöffnet. Bitte holen Sie Ihre Kinder um 12 Uhr ab. Am Nachmittag haben alle Lehrerinnen eine Besprechung. Mittagessen gibt es heute leider nicht. Bitte geben Sie Ihrem Kind ein Brot mit. Morgen ist der Kindergarten wieder bis sechzehn Uhr offen."
          ]
         ],
         "titulo": "Text 7"
@@ -108348,7 +108348,7 @@
         "lineas": [
          [
           "N1",
-          "Auf Gleis 6 fährt ein: der Zug nach Basel. Der Zug ist pünktlich."
+          "Auf Gleis 6 fährt ein: der Zug nach Basel. Der Zug ist pünktlich. Er fährt um elf Uhr vierzig ab. Bitte lassen Sie zuerst die anderen Leute aussteigen. Der Zug hält in Karlsruhe und in Freiburg. Das Restaurant finden Sie heute in Wagen fünf. Wir wünschen Ihnen eine gute Reise."
          ]
         ],
         "titulo": "Text 8"
@@ -108368,7 +108368,7 @@
         "lineas": [
          [
           "M1",
-          "Achtung: Der Deutschkurs ist heute in Raum 7."
+          "Guten Morgen, liebe Schülerinnen und Schüler! Achtung: Der Deutschkurs ist heute in Raum 7. In Raum zwei ist die Heizung kaputt, und es ist zu kalt. Raum sieben ist im ersten Stock, gegenüber von der Bibliothek. Der Kurs beginnt wie immer um neun Uhr. Bitte sagen Sie es auch den anderen. Danke!"
          ]
         ],
         "titulo": "Text 9"
@@ -108388,7 +108388,7 @@
         "lineas": [
          [
           "F2",
-          "Liebe Kunden, heute gibt es im Erdgeschoss gratis Kaffee für alle!"
+          "Liebe Kunden, heute gibt es im Erdgeschoss gratis Kaffee für alle! Unser Kaufhaus hat Geburtstag, es ist heute fünfzig Jahre alt! Möchten Sie auch ein Stück Kuchen? Das kostet nur einen Euro. Um fünfzehn Uhr kommt ein Clown für die Kinder. Feiern Sie mit uns!"
          ]
         ],
         "titulo": "Text 10"
@@ -108415,7 +108415,7 @@
         "lineas": [
          [
           "M1",
-          "Guten Tag, Frau Engel, hier ist Autohaus Berger. Ihr Auto ist am Freitag fertig."
+          "Guten Tag, Frau Engel, hier ist Autohaus Berger. Ihr Auto ist am Freitag fertig. Heute und morgen haben wir leider zu viel Arbeit. Wir haben die Bremsen gemacht und das Licht repariert. Das kostet zusammen dreihundert Euro. Sie können ab neun Uhr kommen. Bitte bringen Sie Ihre Papiere mit. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 11"
@@ -108436,7 +108436,7 @@
         "lineas": [
          [
           "F1",
-          "Hallo Max, hier ist Clara. Wir spielen morgen in der Halle Basketball. Bring Sportschuhe mit!"
+          "Hallo Max, hier ist Clara. Wir spielen morgen in der Halle Basketball. Bring Sportschuhe mit! Wir spielen von fünf bis sieben, und danach gehen wir noch etwas essen. Handtücher gibt es dort, die musst du nicht mitnehmen. Hast du auch eine Flasche Wasser? In der Halle ist es immer sehr warm. Ich freue mich! Bis morgen!"
          ]
         ],
         "titulo": "Text 12"
@@ -108458,7 +108458,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Lorenz. Ich sitze im Zug und komme um zwei an."
+          "Guten Tag, Frau Meister, hier ist Lorenz. Ich sitze im Zug und komme um zwei an. Mit dem Flugzeug war es leider zu teuer. Können wir uns am Bahnhof treffen? Ich trage einen grauen Mantel und habe einen blauen Koffer. Dann können wir zusammen in Ihr Büro fahren. Ich freue mich. Bis später!"
          ]
         ],
         "titulo": "Text 13"
@@ -108479,7 +108479,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo, hier ist Familie Wolf. Wir möchten am Samstag einen Tisch für acht Personen reservieren."
+          "Hallo, hier ist Familie Wolf. Wir möchten am Samstag einen Tisch für acht Personen reservieren. Es ist der siebzigste Geburtstag von meinem Vater. Wir kommen um zwölf Uhr zum Mittagessen. Zwei Personen essen kein Fleisch. Haben Sie auch einen Stuhl für ein kleines Kind? Bitte rufen Sie mich zurück. Vielen Dank!"
          ]
         ],
         "titulo": "Text 14"
@@ -108500,7 +108500,7 @@
         "lineas": [
          [
           "F3",
-          "Hier ist die Praxis Doktor Busch. Sie haben am Donnerstag um 9 Uhr einen Termin."
+          "Guten Tag, Frau Romero! Hier ist die Praxis Doktor Busch. Sie haben am Donnerstag um 9 Uhr einen Termin. Bitte kommen Sie pünktlich und bringen Sie Ihre Karte mit. Nehmen Sie im Moment Medikamente? Dann schreiben Sie bitte alles auf einen Zettel. Vor dem Haus können Sie kostenlos parken. Vielen Dank und auf Wiederhören!"
          ]
         ],
         "titulo": "Text 15"
@@ -108830,7 +108830,7 @@
         "lineas": [
          [
           "N1",
-          "Der Zug nach Nürnberg fährt heute 15 Minuten später ab."
+          "Der Zug nach Nürnberg fährt heute 15 Minuten später ab. Wir warten noch auf den Zug aus Würzburg. Die neue Abfahrt ist um zehn Uhr fünfundzwanzig. Der Zug steht schon auf Gleis vier. Sie können also schon einsteigen. Dort ist es warm. Wir bitten um Entschuldigung."
          ]
         ],
         "titulo": "Text 7"
@@ -108850,7 +108850,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Besucher, um 11 Uhr gibt es eine Führung für Kinder bei den Elefanten."
+          "Liebe Besucher, um 11 Uhr gibt es eine Führung für Kinder bei den Elefanten. Die Tiere bekommen dann ihr Essen, und ihr dürft helfen! Die Führung dauert eine halbe Stunde und kostet nichts. Treffpunkt ist das große Tor neben dem Restaurant. Liebe Eltern, bitte bleiben Sie bei Ihren Kindern. Viel Spaß!"
          ]
         ],
         "titulo": "Text 8"
@@ -108870,7 +108870,7 @@
         "lineas": [
          [
           "M1",
-          "Unsere Öffnungszeiten: Montag bis Freitag 9 bis 19 Uhr, Samstag 9 bis 16 Uhr."
+          "Guten Tag! Sie rufen leider zu spät an, unser Laden ist jetzt geschlossen. Unsere Öffnungszeiten: Montag bis Freitag 9 bis 19 Uhr, Samstag 9 bis 16 Uhr. Am Sonntag haben wir nicht geöffnet. Sie finden uns in der Bahnhofstraße zehn, gleich neben der Apotheke. Sie können uns auch eine E-Mail schreiben. Auf Wiederhören!"
          ]
         ],
         "titulo": "Text 9"
@@ -108890,7 +108890,7 @@
         "lineas": [
          [
           "F2",
-          "Guten Tag, Fahrkartenkontrolle. Bitte zeigen Sie Ihre Fahrkarten."
+          "Guten Tag, Fahrkartenkontrolle. Bitte zeigen Sie Ihre Fahrkarten. Haben Sie Ihre Fahrkarte auf dem Handy? Kein Problem, dann zeigen Sie mir bitte das Handy. Kinder bis sechs Jahre brauchen keine Fahrkarte. Haben Sie noch Fragen zu Ihrer Reise? Ich helfe Ihnen gern. Vielen Dank!"
          ]
         ],
         "titulo": "Text 10"
@@ -108917,7 +108917,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Schatz, hier ist Peter. Ich muss bis Mittwoch in München bleiben. Am Donnerstag bin ich wieder zu Hause."
+          "Hallo Schatz, hier ist Peter. Meine Arbeit dauert leider länger. Ich muss bis Mittwoch in München bleiben. Am Mittwochabend essen wir noch mit den Kunden. Am Donnerstag bin ich wieder zu Hause. Mein Zug kommt um elf Uhr an. Du musst mich nicht abholen, ich nehme den Bus. Gib den Kindern einen Kuss! Tschüss!"
          ]
         ],
         "titulo": "Text 11"
@@ -108938,7 +108938,7 @@
         "lineas": [
          [
           "F1",
-          "Julia, hier ist Mama. Ich backe einen Kuchen. Mehl und Zucker habe ich, bitte kauf Butter."
+          "Julia, hier ist Mama. Ich backe einen Kuchen. Mehl und Zucker habe ich, bitte kauf Butter. Der Kuchen ist für Papa, er hat doch morgen Geburtstag. Aber sag ihm nichts, das ist eine Überraschung! Der Supermarkt schließt um acht, du hast also noch Zeit. Und nimm bitte eine Tasche mit. Danke dir!"
          ]
         ],
         "titulo": "Text 12"
@@ -108960,7 +108960,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Ali. Wir gehen heute Abend bowlen. Kommst du mit?"
+          "Hallo, hier ist Ali. Wir gehen heute Abend bowlen. Kommst du mit? Mein Bruder und zwei Kollegen kommen auch. Wir treffen uns um acht Uhr am Rathaus und gehen dann zusammen hin. Es kostet zehn Euro mit Schuhen. Du kannst es nicht? Das macht nichts, ich spiele auch sehr schlecht! Ruf mich an!"
          ]
         ],
         "titulo": "Text 13"
@@ -108981,7 +108981,7 @@
         "lineas": [
          [
           "F2",
-          "Guten Tag, hier ist Frau Hahn. Mein Büro ist im dritten Stock, Zimmer 305."
+          "Guten Tag, hier ist Frau Hahn. Mein Büro ist im dritten Stock, Zimmer 305. Sie haben morgen um neun Uhr einen Termin bei mir. Kommen Sie bitte durch die Glastür und nehmen Sie den Aufzug. Im ersten Stock ist nur die Kantine. Bringen Sie bitte Ihren Vertrag mit. Das Gespräch dauert ungefähr eine Stunde. Bis morgen!"
          ]
         ],
         "titulo": "Text 14"
@@ -109002,7 +109002,7 @@
         "lineas": [
          [
           "M3",
-          "Hier ist Reisebüro Sonnenschein. Die Reise nach Mallorca kostet 350 Euro pro Person."
+          "Guten Tag, Herr Costa, hier ist das Reisebüro Sonnenschein. Sie suchen eine Reise im September. Ich habe etwas Schönes für Sie gefunden: Die Reise nach Mallorca kostet dreihundertfünfzig Euro pro Person. Das ist für eine Woche mit Flug und Hotel. Das Hotel ist direkt am Strand. Es gibt nur noch vier Plätze. Rufen Sie mich bitte bald an!"
          ]
         ],
         "titulo": "Text 15"
@@ -109316,7 +109316,7 @@
         "lineas": [
          [
           "F1",
-          "Liebe Gäste, bitte parken Sie auf dem Parkplatz hinter dem Hotel."
+          "Liebe Gäste, bitte parken Sie auf dem Parkplatz hinter dem Hotel. Vor dem Hotel ist das Parken leider verboten. Der Parkplatz kostet acht Euro pro Tag. Sie können an der Rezeption bezahlen. Haben Sie viele Koffer? Dann rufen Sie uns bitte, wir helfen Ihnen gern. Wir wünschen Ihnen einen schönen Urlaub!"
          ]
         ],
         "titulo": "Text 7"
@@ -109336,7 +109336,7 @@
         "lineas": [
          [
           "N1",
-          "Wegen Bauarbeiten fährt die Linie 3 heute nur alle 20 Minuten."
+          "Wegen Bauarbeiten fährt die Linie 3 heute nur alle 20 Minuten. Die nächste Bahn kommt in zwölf Minuten. Möchten Sie zur Universität? Dann können Sie auch den Bus nehmen. Er hält gegenüber, vor der Bäckerei. Ab morgen fährt die Linie drei wieder normal. Vielen Dank."
          ]
         ],
         "titulo": "Text 8"
@@ -109356,7 +109356,7 @@
         "lineas": [
          [
           "M1",
-          "Liebe Kunden, unser Geschäft wird 10 Jahre alt. Heute bekommt jeder Kunde ein kleines Geschenk."
+          "Liebe Kunden, unser Geschäft wird 10 Jahre alt. Heute bekommt jeder Kunde ein kleines Geschenk. Das Geschenk bekommen Sie an der Kasse, auch die Kinder bekommen etwas. Und um fünfzehn Uhr schneiden wir eine große Torte an! Sie können gern ein Stück essen. Danke, dass Sie bei uns einkaufen. Bis bald!"
          ]
         ],
         "titulo": "Text 9"
@@ -109376,7 +109376,7 @@
         "lineas": [
          [
           "F2",
-          "Herr Graf, bitte kommen Sie sofort zu Ausgang A 4. Ihr Flug ist bereit."
+          "Eine Information für Herrn Graf. Herr Graf, Ihr Flug nach Zürich ist bereit. Alle anderen Gäste sitzen schon im Flugzeug. Bitte kommen Sie sofort zu Ausgang vier. Ich wiederhole: Herr Graf, bitte sofort zu Ausgang vier. Wir schließen in fünf Minuten. Vielen Dank."
          ]
         ],
         "titulo": "Text 10"
@@ -109403,7 +109403,7 @@
         "lineas": [
          [
           "F1",
-          "Guten Tag, Frau Kim, hier ist die Praxis Doktor Fuchs. Ihr Rezept liegt bei uns. Sie können es heute holen."
+          "Guten Tag, Frau Kim, hier ist die Praxis Doktor Fuchs. Ihr Rezept liegt bei uns. Sie können es heute holen. Einen Termin brauchen Sie dafür nicht. Kommen Sie einfach zur Anmeldung. Heute sind wir bis siebzehn Uhr da. Die Tabletten nehmen Sie dann bitte dreimal am Tag nach dem Essen. Gute Besserung und auf Wiederhören!"
          ]
         ],
         "titulo": "Text 11"
@@ -109424,7 +109424,7 @@
         "lineas": [
          [
           "M1",
-          "Hallo Kinder, hier ist Papa. Das Abendessen ist heute um sieben. Seid pünktlich!"
+          "Hallo Kinder, hier ist Papa. Das Abendessen ist heute um sieben. Seid pünktlich! Oma und Opa kommen auch, und es gibt euer Lieblingsessen: Pizza! Habt ihr eure Hausaufgaben schon gemacht? Macht sie bitte vor dem Essen. Danach spielen wir alle zusammen. Um halb sieben bin ich zu Hause. Bis später!"
          ]
         ],
         "titulo": "Text 12"
@@ -109446,7 +109446,7 @@
         "lineas": [
          [
           "F2",
-          "Hallo Tina, hier ist Nora. Ich habe eine neue Tasche gekauft. Sie ist grün!"
+          "Hallo Tina, hier ist Nora. Ich habe eine neue Tasche gekauft. Sie ist grün! Du weißt ja, meine alte war kaputt. Ich habe zwei Stunden in der Stadt gesucht! Ein Kleid und Schuhe habe ich auch gesehen, aber die waren zu teuer. Hast du am Samstag Zeit? Dann gehen wir zusammen einkaufen. Tschüss!"
          ]
         ],
         "titulo": "Text 13"
@@ -109467,7 +109467,7 @@
         "lineas": [
          [
           "M2",
-          "Hallo, hier ist Weiß. Ich möchte die Stelle gern, aber nur zwanzig Stunden pro Woche."
+          "Guten Tag, Frau Becker, hier ist Martin Weiß. Danke für das Gespräch gestern. Ich möchte die Stelle gern, aber nur zwanzig Stunden pro Woche. Ich habe zwei kleine Kinder, und meine Frau arbeitet vierzig Stunden. Am besten kann ich vormittags arbeiten. Geht das? Ich kann am ersten März anfangen. Bitte rufen Sie mich zurück."
          ]
         ],
         "titulo": "Text 14"
@@ -109488,7 +109488,7 @@
         "lineas": [
          [
           "F3",
-          "Liebe Eltern, unser Sommerfest ist am Freitag im Park. Bei Regen feiern wir in der Schule."
+          "Liebe Eltern, hier ist die Lindenschule. Unser Sommerfest ist am Freitag im Park. Es beginnt um fünfzehn Uhr. Nur bei Regen feiern wir in der Schule, aber das Wetter wird sehr schön! Die Kinder singen und tanzen für Sie. Bitte bringen Sie einen Kuchen oder einen Salat mit. Wir freuen uns auf Sie!"
          ]
         ],
         "titulo": "Text 15"
