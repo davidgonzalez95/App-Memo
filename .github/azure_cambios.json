@@ -1,0 +1,28 @@
+{
+"ga1m17-2-4": {
+"F2": "de-DE-KlarissaNeural"
+},
+"gb1m2-3": {
+"F1": "de-DE-ElkeNeural",
+"M1": "de-DE-KillianNeural"
+},
+"gb1t1p6-5": {
+"M3": "de-DE-KasperNeural"
+},
+"gb1t2p5": {
+"F1": "de-DE-MajaNeural"
+},
+"gb2m15-2": {
+"F1": "de-DE-AmalaNeural",
+"M1": "de-DE-RalfNeural"
+},
+"tb2m3-1": {
+"M3": "de-DE-ChristophNeural"
+},
+"tc1m14-3": {
+"M2": "de-DE-KlausNeural"
+},
+"tc1m8-3": {
+"M2": "de-DE-RalfNeural"
+}
+}

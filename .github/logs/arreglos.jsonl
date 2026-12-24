@@ -1,0 +1,40 @@
+{"id": "c1h4", "nivel": "C1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p6-5", "nivel": "B1", "voces": {"M3": "de-CH-JanNeural"}, "antes": [["geschlossen", "beschlossen"]], "cambio": {"M3": "de-DE-KasperNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 272}
+{"id": "ga1m10-2-4", "nivel": "A1", "voces": {"F2": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t2p5", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["anja", "aya"], ["eier", ""]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 947}
+{"id": "gc1m17-3-1", "nivel": "C1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "M2": "de-DE-BerndNeural"}, "antes": [["art", "artikel"]], "cambio": null, "quedan": [["art", "artikel"]], "intentos": 2}
+{"gasto": 1228}
+{"id": "ta2m11-2", "nivel": "A2", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "tb1m13-2", "nivel": "B1", "voces": {"F2": "de-AT-IngridNeural", "M2": "de-DE-ConradNeural"}, "antes": [["hundertjähriges", "einhundert jähriges"]], "cambio": null, "quedan": [["hundertjähriges", "einhundert jähriges"]], "intentos": 2}
+{"gasto": 2480}
+{"id": "tb2m3-1", "nivel": "B2", "voces": {"M3": "de-DE-Grant:MAI-Voice-2.1-Flash"}, "antes": [["für badegäste", "köln die stadt will bis ende"], ["trinkbrunnen aufstellen", ""]], "cambio": {"M3": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1106}
+{"id": "tb2m18-1", "nivel": "B2", "voces": {"M3": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "tc1m8-3", "nivel": "C1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [["polyester", "polyvester"], ["second", "sie konnt"]], "cambio": {"M2": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1978}
+{"id": "tc1m14-3", "nivel": "C1", "voces": {"M2": "de-DE-BerndNeural"}, "antes": [["taschenuhren", "taschenohren"], ["armbanduhren", "armbandohren"]], "cambio": {"M2": "de-DE-KlausNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 4200}
+{"id": "tc1m17-3", "nivel": "C1", "voces": {"F1": "de-DE-TanjaNeural"}, "antes": [["der zweite", "ii"]], "cambio": null, "quedan": [["der zweite", "ii"]], "intentos": 2}
+{"gasto": 4072}
+{"id": "tc1m20-3", "nivel": "C1", "voces": {"M2": "de-AT-JonasNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "ga1m17-2-4", "nivel": "A1", "voces": {"F2": "de-DE-AmalaNeural"}, "antes": [["b", "d"]], "cambio": {"F2": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 91}
+{"id": "gb1m2-3", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [["ach", ""]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1420}
+{"id": "gb1m4-2", "nivel": "B1", "voces": {"M1": "de-DE-KasperNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gb2m13-3", "nivel": "B2", "voces": {"F1": "de-DE-LouisaNeural", "F2": "de-CH-LeniNeural", "M1": "de-DE-ConradNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gb2m15-2", "nivel": "B2", "voces": {"F1": "de-AT-IngridNeural", "M1": "de-CH-JanNeural"}, "antes": [["grafikdesign", "grafikdieseln"], ["sprayern", "sprären"]], "cambio": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1879}
+{"id": "gc1m2-3-1", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural", "F2": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gc1m13-1", "nivel": "C1", "voces": {"M1": "de-DE-KillianNeural"}, "antes": [["hodzic", "hocic"], ["hodzic", "hotzisch"], ["hodzic", "hotsitch"]], "cambio": null, "quedan": [["hodzic", "hocic"], ["hodzic", "hotzisch"], ["hodzic", "hotsitch"]], "intentos": 2}
+{"gasto": 3154}
+{"id": "gc1m15-2", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural", "M1": "de-DE-RalfNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
