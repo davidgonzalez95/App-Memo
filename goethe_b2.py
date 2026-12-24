@@ -32,17 +32,17 @@ Ich studiere in Leipzig, wohne aber noch bei meinen Eltern auf dem Dorf. Jeden T
  it("Wer hat seine Freunde vor allem über einen Verein gefunden?",P4,3,"Kai: casi todos sus amigos son del club de fútbol.")]},
 {"titulo":"Teil 2","consigna":"Lesen Sie den Text. Welche Sätze a bis h passen in die Lücken 10 bis 15? Zwei Sätze passen nicht.","texto":"""Abschalten auf Zeit
 
-Smartphone abgeben, Laptop zu Hause lassen: Immer mehr Menschen buchen sogenannte Digital-Detox-Urlaube. (10) ___ Die Teilnehmenden geben ihre Geräte am ersten Tag an der Rezeption ab und bekommen sie erst bei der Abreise zurück.
+Smartphone abgeben, Laptop zu Hause lassen: Immer mehr Menschen buchen sogenannte Digital-Detox-Urlaube. (10) ___ Die Teilnehmenden geben ihre Geräte am ersten Tag an der Rezeption ab und bekommen sie erst bei der Abreise zurück. Auch Armbanduhren mit Internetverbindung und Lesegeräte müssen in das kleine Schließfach, für das nur die Leitung einen Schlüssel besitzt.
 
-Marion Fuchs leitet seit vier Jahren ein solches Camp im Schwarzwald. „Die ersten zwei Tage sind für fast alle schwierig“, erzählt sie. (11) ___ Danach aber, so Fuchs, verändere sich etwas: Die Gäste schliefen besser, redeten mehr miteinander und nähmen ihre Umgebung bewusster wahr.
+Marion Fuchs leitet seit vier Jahren ein solches Camp im Schwarzwald. „Die ersten zwei Tage sind für fast alle schwierig“, erzählt sie. (11) ___ Danach aber, so Fuchs, verändere sich etwas: Die Gäste schliefen besser, redeten mehr miteinander und nähmen ihre Umgebung bewusster wahr. Ein Gast habe ihr einmal gesagt, er habe zum ersten Mal seit Jahren wieder bemerkt, wie laut die Vögel am Morgen singen.
 
-Das Programm ist bewusst einfach gehalten. Es gibt gemeinsame Wanderungen, Kochkurse und Abende am Lagerfeuer. (12) ___ „Viele merken erst hier, wie oft sie sonst aus reiner Gewohnheit aufs Handy schauen“, sagt Fuchs.
+Das Programm ist bewusst einfach gehalten. Es gibt gemeinsame Wanderungen, Kochkurse und Abende am Lagerfeuer. (12) ___ „Viele merken erst hier, wie oft sie sonst aus reiner Gewohnheit aufs Handy schauen“, sagt Fuchs. Für dringende Fälle gibt es im Büro ein altes Festnetztelefon mit Wählscheibe. Benutzt wird es erstaunlich selten.
 
-Wissenschaftler sehen den Trend mit gemischten Gefühlen. (13) ___ Der Psychologe Jan Berger von der Universität Tübingen warnt jedoch davor, zu viel zu erwarten: „Eine Woche ohne Handy ändert wenig, wenn man danach genauso weitermacht wie vorher.“
+Wissenschaftler sehen den Trend mit gemischten Gefühlen. (13) ___ Der Psychologe Jan Berger von der Universität Tübingen warnt jedoch davor, zu viel zu erwarten: „Eine Woche ohne Handy ändert wenig, wenn man danach genauso weitermacht wie vorher.“ Er vergleicht das mit einer Diät: Auch da sei nicht die erste Woche das Problem, sondern die Zeit danach.
 
-(14) ___ Fuchs gibt ihren Gästen deshalb zum Abschied ein paar Tipps mit: das Handy nachts nicht im Schlafzimmer laden, Benachrichtigungen ausschalten, feste handyfreie Zeiten einplanen.
+(14) ___ Fuchs gibt ihren Gästen deshalb zum Abschied ein paar Tipps mit: das Handy nachts nicht im Schlafzimmer laden, Benachrichtigungen ausschalten, feste handyfreie Zeiten einplanen. Manche schreiben ihr noch Monate später eine Postkarte und berichten, was davon sie tatsächlich durchgehalten haben und was nicht.
 
-Billig ist das Angebot übrigens nicht: Eine Woche im Camp kostet rund 900 Euro. (15) ___ Offenbar sind viele bereit, für etwas Ruhe tief in die Tasche zu greifen.
+Billig ist das Angebot übrigens nicht: Eine Woche im Camp kostet rund 900 Euro. (15) ___ Offenbar sind viele bereit, für etwas Ruhe tief in die Tasche zu greifen. Eine Lehrerin aus Stuttgart hat gerade zum dritten Mal gebucht. Eigentlich, sagt sie lachend, könnte sie ihr Handy ja auch zu Hause ausschalten. Nur mache sie es dort eben nie.
 
 
 a  Trotzdem ist das Camp fast das ganze Jahr ausgebucht.

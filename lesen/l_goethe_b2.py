@@ -49,17 +49,17 @@ B2(2,
    ("Wer beschreibt eine Regelung, die erst nicht gut ankam?","c","Dos días presenciales: al principio nadie estaba contento."),
    ("Wer hat zu Hause keine geeigneten Arbeitsbedingungen?","b","La cocina del piso compartido no sirve para concentrarse.")]),
  ("Kleidung mit Vergangenheit",
-  """Second-Hand-Mode hat ihr verstaubtes Image längst abgelegt. Was früher als Notlösung für Menschen mit wenig Geld galt, ist heute vor allem bei jungen Erwachsenen angesagt. (10) ___ Laut einer aktuellen Umfrage hat mehr als die Hälfte der 18- bis 29-Jährigen im letzten Jahr mindestens ein gebrauchtes Kleidungsstück gekauft.
+  """Second-Hand-Mode hat ihr verstaubtes Image längst abgelegt. Was früher als Notlösung für Menschen mit wenig Geld galt, ist heute vor allem bei jungen Erwachsenen angesagt. (10) ___ Laut einer aktuellen Umfrage hat mehr als die Hälfte der 18- bis 29-Jährigen im letzten Jahr mindestens ein gebrauchtes Kleidungsstück gekauft. Wo man früher verschwieg, dass der Mantel schon einmal jemandem gehört hatte, erzählt man heute stolz, wie wenig er gekostet hat und wo man ihn entdeckt hat.
 
-Die Gründe sind vielfältig. Viele wollen der Umwelt zuliebe weniger Neuware kaufen, denn die Herstellung eines einzigen T-Shirts verbraucht rund 2.700 Liter Wasser. (11) ___ Wer auf Flohmärkten oder in Vintage-Läden stöbert, findet oft Einzelstücke, die niemand sonst trägt.
+Die Gründe sind vielfältig. Viele wollen der Umwelt zuliebe weniger Neuware kaufen, denn die Herstellung eines einzigen T-Shirts verbraucht rund 2.700 Liter Wasser. (11) ___ Wer auf Flohmärkten oder in Vintage-Läden stöbert, findet oft Einzelstücke, die niemand sonst trägt. Die Studentin Marta Lind trägt zum Beispiel am liebsten eine Lederjacke aus den Achtzigerjahren, in deren Innentasche noch eine alte Kinokarte steckte.
 
-Auch der Handel hat den Trend erkannt. Große Modeketten haben inzwischen eigene Second-Hand-Abteilungen eingerichtet oder nehmen getragene Kleidung gegen Gutscheine zurück. (12) ___ Kritiker sprechen deshalb von „Greenwashing“: Solange die Ketten gleichzeitig jede Woche neue Kollektionen auf den Markt bringen, ändere sich am Grundproblem wenig.
+Auch der Handel hat den Trend erkannt. Große Modeketten haben inzwischen eigene Second-Hand-Abteilungen eingerichtet oder nehmen getragene Kleidung gegen Gutscheine zurück. (12) ___ Kritiker sprechen deshalb von „Greenwashing“: Solange die Ketten gleichzeitig jede Woche neue Kollektionen auf den Markt bringen, ändere sich am Grundproblem wenig. Sprecher der Unternehmen weisen das zurück und erklären, man stehe erst am Anfang und lerne ständig dazu.
 
-Ein besonderes Phänomen sind Online-Plattformen, auf denen Privatleute ihre Kleidung direkt verkaufen. (13) ___ Manche Nutzerinnen berichten allerdings, dass sie seitdem eher mehr kaufen als früher – schließlich lässt sich alles, was nicht gefällt, ja wieder verkaufen.
+Ein besonderes Phänomen sind Online-Plattformen, auf denen Privatleute ihre Kleidung direkt verkaufen. (13) ___ Manche Nutzerinnen berichten allerdings, dass sie seitdem eher mehr kaufen als früher – schließlich lässt sich alles, was nicht gefällt, ja wieder verkaufen. So wandern manche Pullover innerhalb eines Jahres durch vier Haushalte und legen dabei in Paketen mehr Kilometer zurück als ihre Besitzer.
 
-Experten raten daher, den eigenen Konsum ehrlich zu überprüfen. (14) ___ Am nachhaltigsten sei immer noch das Kleidungsstück, das schon im eigenen Schrank hängt.
+Experten raten daher, den eigenen Konsum ehrlich zu überprüfen. (14) ___ Am nachhaltigsten sei immer noch das Kleidungsstück, das schon im eigenen Schrank hängt. Hilfreich sei eine einfache Frage vor jedem Kauf: Würde ich es auch nehmen, wenn es den vollen Preis kosten würde?
 
-Ob der Boom anhält, ist offen. (15) ___ Doch selbst wenn die Begeisterung nachlässt, dürfte gebrauchte Kleidung ihren festen Platz im Markt behalten.""",
+Ob der Boom anhält, ist offen. (15) ___ Doch selbst wenn die Begeisterung nachlässt, dürfte gebrauchte Kleidung ihren festen Platz im Markt behalten. Dafür spricht, dass inzwischen auch Eltern, die für ihre Kinder ständig neue Größen brauchen, und ältere Menschen zu den Stammkunden der Läden gehören.""",
   ["Andere schätzen vor allem die Möglichkeit, sich von der Masse abzuheben.",
    "Sie sind bequem, schnell und haben den Kauf gebrauchter Ware massentauglich gemacht.",
    "Wer gebrauchte Kleidung kauft, aber genauso viel wie vorher, hat wenig gewonnen.",
@@ -134,17 +134,17 @@ B2(3,
    ("Wer erklärt, warum das Ehrenamt für seinen Ort unverzichtbar ist?","d","El pueblo no puede pagar bomberos profesionales."),
    ("Wer kritisiert das Verhalten von Eltern?","b","Se quejan a gritos si pierden.")]),
  ("Lesen auf Rezept",
-  """In Großbritannien können Ärztinnen und Ärzte ihren Patienten seit einigen Jahren nicht nur Medikamente, sondern auch Bücher verschreiben. (10) ___ Wer beispielsweise unter leichten Depressionen oder Angststörungen leidet, erhält eine Liste mit Ratgebern und Romanen, die er kostenlos in der Bibliothek ausleihen kann.
+  """In Großbritannien können Ärztinnen und Ärzte ihren Patienten seit einigen Jahren nicht nur Medikamente, sondern auch Bücher verschreiben. (10) ___ Wer beispielsweise unter leichten Depressionen oder Angststörungen leidet, erhält eine Liste mit Ratgebern und Romanen, die er kostenlos in der Bibliothek ausleihen kann. Auf dem Rezept steht dann kein Wirkstoff, sondern ein Titel. Eine Zuzahlung wie in der Apotheke gibt es nicht.
 
-Inzwischen interessieren sich auch deutsche Krankenkassen für die sogenannte Bibliotherapie. (11) ___ Doch was genau bewirkt das Lesen? Psychologen gehen davon aus, dass sich Leserinnen und Leser mit den Figuren eines Romans identifizieren und so ihre eigenen Probleme aus einer gewissen Distanz betrachten können.
+Inzwischen interessieren sich auch deutsche Krankenkassen für die sogenannte Bibliotherapie. (11) ___ Doch was genau bewirkt das Lesen? Psychologen gehen davon aus, dass sich Leserinnen und Leser mit den Figuren eines Romans identifizieren und so ihre eigenen Probleme aus einer gewissen Distanz betrachten können. Wer liest, wie eine erfundene Person mit Angst oder Trauer umgeht, fühlt sich weniger allein und findet manchmal Worte für etwas, das er bisher nicht ausdrücken konnte.
 
-Hinzu kommt ein ganz einfacher Effekt: Lesen beruhigt. (12) ___ Bereits sechs Minuten mit einem Buch senken laut einer britischen Studie den Stresspegel deutlicher als ein Spaziergang oder Musikhören.
+Hinzu kommt ein ganz einfacher Effekt: Lesen beruhigt. (12) ___ Bereits sechs Minuten mit einem Buch senken laut einer britischen Studie den Stresspegel deutlicher als ein Spaziergang oder Musikhören. Der Puls wird ruhiger, die Muskeln entspannen sich. Wichtig ist allerdings, dass man dabei nicht ständig vom Telefon unterbrochen wird.
 
-Allerdings warnen Fachleute davor, die Wirkung zu überschätzen. (13) ___ Bei schweren psychischen Erkrankungen sei professionelle Behandlung unverzichtbar; Bücher könnten diese höchstens ergänzen.
+Allerdings warnen Fachleute davor, die Wirkung zu überschätzen. (13) ___ Bei schweren psychischen Erkrankungen sei professionelle Behandlung unverzichtbar; Bücher könnten diese höchstens ergänzen. Eine Therapeutin aus Hamburg berichtet, sie gebe Patienten gern ein Buch mit, um die Wochen zwischen zwei Terminen zu überbrücken. Darüber zu sprechen, sei dann oft leichter als über sich selbst.
 
-Auch die Auswahl der Bücher will gut überlegt sein. (14) ___ Ein Roman über Verlust kann für den einen tröstlich sein, für den anderen aber alte Wunden aufreißen. Deshalb arbeiten in einigen Projekten Bibliothekare und Therapeuten eng zusammen.
+Auch die Auswahl der Bücher will gut überlegt sein. (14) ___ Ein Roman über Verlust kann für den einen tröstlich sein, für den anderen aber alte Wunden aufreißen. Deshalb arbeiten in einigen Projekten Bibliothekare und Therapeuten eng zusammen. Sie sprechen mit den Teilnehmenden zunächst darüber, was sie früher gern gelesen haben und was sie im Moment lieber meiden möchten.
 
-Für die Bibliotheken ist die Entwicklung eine Chance. (15) ___ Mit Angeboten wie der Bibliotherapie können sie zeigen, dass sie mehr sind als ein Ort, an dem man Bücher ausleiht.""",
+Für die Bibliotheken ist die Entwicklung eine Chance. (15) ___ Mit Angeboten wie der Bibliotherapie können sie zeigen, dass sie mehr sind als ein Ort, an dem man Bücher ausleiht. In einer Münchner Stadtteilbibliothek ist daraus ein fester Lesekreis entstanden, der sich jeden zweiten Montag trifft. Über Krankheiten wird dort kaum geredet, über Bücher dafür umso mehr.""",
   ["Wer sich in eine Geschichte vertieft, vergisst für eine Weile die eigenen Sorgen.",
    "Was einem Menschen hilft, kann einem anderen schaden.",
    "Die Liste der empfohlenen Bücher wird von Fachleuten zusammengestellt.",
@@ -219,17 +219,17 @@ B2(4,
    ("Wer warnt andere davor, die Ausgaben zu unterschätzen?","b","Informarse bien de los costes."),
    ("Wer versucht, eine Lücke durch Weiterbildung zu schließen?","d","Cursos de idiomas por la noche.")]),
  ("Die Stadt als Schwamm",
-  """Starkregen, überflutete Keller, vollgelaufene Unterführungen: Was früher als Jahrhundertereignis galt, erleben deutsche Städte inzwischen fast jeden Sommer. (10) ___ Gleichzeitig leiden dieselben Städte in Hitzeperioden unter Trockenheit, und Bäume vertrocknen.
+  """Starkregen, überflutete Keller, vollgelaufene Unterführungen: Was früher als Jahrhundertereignis galt, erleben deutsche Städte inzwischen fast jeden Sommer. (10) ___ Gleichzeitig leiden dieselben Städte in Hitzeperioden unter Trockenheit, und Bäume vertrocknen. Innerhalb weniger Minuten verwandeln sich Straßen in Bäche, Autos bleiben stecken, und die Feuerwehr ist die ganze Nacht im Einsatz.
 
-Eine Lösung für beide Probleme verspricht das Konzept der „Schwammstadt“. (11) ___ Statt Regenwasser so schnell wie möglich in die Kanalisation abzuleiten, soll es dort gespeichert werden, wo es fällt.
+Eine Lösung für beide Probleme verspricht das Konzept der „Schwammstadt“. (11) ___ Statt Regenwasser so schnell wie möglich in die Kanalisation abzuleiten, soll es dort gespeichert werden, wo es fällt. Wie das funktioniert, lässt sich im Wald beobachten: Dort versickert selbst nach einem heftigen Gewitter der größte Teil im Boden, statt an der Oberfläche abzufließen.
 
-Dafür gibt es eine ganze Reihe von Maßnahmen. Begrünte Dächer nehmen Wasser auf und geben es langsam wieder ab. (12) ___ Unter Straßen und Plätzen werden unterirdische Speicher angelegt, aus denen Bäume in trockenen Wochen versorgt werden.
+Dafür gibt es eine ganze Reihe von Maßnahmen. Begrünte Dächer nehmen Wasser auf und geben es langsam wieder ab. (12) ___ Unter Straßen und Plätzen werden unterirdische Speicher angelegt, aus denen Bäume in trockenen Wochen versorgt werden. An der Oberfläche ist davon nichts zu sehen. Auch private Haushalte können etwas beitragen, etwa mit einer Regentonne oder einem Vorgarten ohne Kies.
 
-Kopenhagen gilt als Vorreiter. (13) ___ Seitdem hat die dänische Hauptstadt Hunderte Projekte umgesetzt, darunter Parks, die bei Starkregen gezielt geflutet werden können.
+Kopenhagen gilt als Vorreiter. (13) ___ Seitdem hat die dänische Hauptstadt Hunderte Projekte umgesetzt, darunter Parks, die bei Starkregen gezielt geflutet werden können. An trockenen Tagen spielen dort Kinder Basketball oder fahren Skateboard. Nur eine Markierung an der Mauer verrät, wie hoch das Wasser im Ernstfall steigen darf.
 
-In Deutschland geht es dagegen nur langsam voran. (14) ___ Außerdem sind die Zuständigkeiten oft auf viele verschiedene Ämter verteilt, die sich erst abstimmen müssen.
+In Deutschland geht es dagegen nur langsam voran. (14) ___ Außerdem sind die Zuständigkeiten oft auf viele verschiedene Ämter verteilt, die sich erst abstimmen müssen. Bis ein einziger Platz umgebaut ist, vergehen deshalb nicht selten sieben oder acht Jahre. In manchen Rathäusern gibt es inzwischen eine eigene Stelle, die nur dafür sorgt, dass alle miteinander reden.
 
-Experten betonen jedoch, dass sich die Investitionen lohnen. (15) ___ Hinzu kommt, dass grünere Städte im Sommer spürbar kühler und für die Bewohner angenehmer sind.""",
+Experten betonen jedoch, dass sich die Investitionen lohnen. (15) ___ Hinzu kommt, dass grünere Städte im Sommer spürbar kühler und für die Bewohner angenehmer sind. Und nicht zuletzt gewinnt das Stadtbild: Wo früher grauer Asphalt war, sitzen heute Menschen im Schatten.""",
   ["Nach einem verheerenden Unwetter im Jahr 2011 entschied man sich dort für einen radikalen Umbau.",
    "Der Grund: Asphalt und Beton lassen kaum Wasser durch, die Kanäle sind überlastet.",
    "Die Idee dahinter ist im Grunde einfach.",
@@ -304,17 +304,17 @@ B2(5,
    ("Wer weist darauf hin, dass die Wohnform nicht für jeden leicht zugänglich ist?","d","Pisos caros y largas listas de espera."),
    ("Wer hat weniger Zeit für die eigene Partnerschaft?","c","Casi no tienen tiempo para ellos.")]),
  ("Insekten auf dem Teller",
-  """Seit 2023 dürfen in der Europäischen Union bestimmte Insekten als Lebensmittel verkauft werden, darunter Mehlwürmer, Heuschrecken und Grillen. (10) ___ In vielen Ländern Asiens, Afrikas und Lateinamerikas gehören Insekten dagegen seit Jahrhunderten selbstverständlich zur Ernährung.
+  """Seit 2023 dürfen in der Europäischen Union bestimmte Insekten als Lebensmittel verkauft werden, darunter Mehlwürmer, Heuschrecken und Grillen. (10) ___ In vielen Ländern Asiens, Afrikas und Lateinamerikas gehören Insekten dagegen seit Jahrhunderten selbstverständlich zur Ernährung. In Thailand etwa kauft man sie abends am Straßenstand, geröstet und gesalzen, und knabbert sie wie hier Erdnüsse oder Chips.
 
-Befürworter sehen in Insekten eine Antwort auf die Frage, wie sich eine wachsende Weltbevölkerung ernähren lässt. (11) ___ Für ein Kilogramm Insektenprotein werden nur ein Bruchteil des Futters, des Wassers und der Fläche benötigt, die für die gleiche Menge Rindfleisch nötig wären.
+Befürworter sehen in Insekten eine Antwort auf die Frage, wie sich eine wachsende Weltbevölkerung ernähren lässt. (11) ___ Für ein Kilogramm Insektenprotein werden nur ein Bruchteil des Futters, des Wassers und der Fläche benötigt, die für die gleiche Menge Rindfleisch nötig wären. Außerdem lassen sie sich auch auf kleinem Raum züchten, zum Beispiel in Kisten, die in einer leeren Halle übereinandergestapelt werden.
 
-Auch ernährungsphysiologisch schneiden Insekten gut ab. (12) ___ Zudem enthalten sie wertvolle Fettsäuren, Eisen und Vitamine.
+Auch ernährungsphysiologisch schneiden Insekten gut ab. (12) ___ Zudem enthalten sie wertvolle Fettsäuren, Eisen und Vitamine. Sportler interessieren sich deshalb schon länger dafür. In einigen Fitnessstudios liegen entsprechende Riegel bereits neben der Kasse.
 
-Trotzdem ist die Skepsis groß. (13) ___ Viele Verbraucherinnen und Verbraucher empfinden schlicht Ekel bei dem Gedanken, ein Tier mit Beinen und Fühlern zu essen.
+Trotzdem ist die Skepsis groß. (13) ___ Viele Verbraucherinnen und Verbraucher empfinden schlicht Ekel bei dem Gedanken, ein Tier mit Beinen und Fühlern zu essen. Bei Garnelen, die bei genauer Betrachtung nicht viel anders aussehen, stört das dagegen kaum jemanden. Was als appetitlich gilt, ist offenbar vor allem eine Frage der Gewohnheit.
 
-Hersteller setzen deshalb vor allem auf verarbeitete Produkte. (14) ___ Wer einen Burger oder Nudeln aus Insektenmehl isst, sieht im Idealfall gar nicht, was er zu sich nimmt.
+Hersteller setzen deshalb vor allem auf verarbeitete Produkte. (14) ___ Wer einen Burger oder Nudeln aus Insektenmehl isst, sieht im Idealfall gar nicht, was er zu sich nimmt. Auf der Packung muss es allerdings deutlich stehen. Bei Verkostungen auf Messen zeigten sich viele überrascht, wie unauffällig und leicht nussig das Ganze schmeckt.
 
-Ob sich Insekten in Europa durchsetzen werden, ist offen. (15) ___ Doch auch Sushi galt hierzulande vor dreißig Jahren noch als exotisch – heute findet man es in jedem Supermarkt.""",
+Ob sich Insekten in Europa durchsetzen werden, ist offen. (15) ___ Doch auch Sushi galt hierzulande vor dreißig Jahren noch als exotisch – heute findet man es in jedem Supermarkt. Vielleicht braucht es also nur etwas Zeit und ein paar gute Rezepte. Kinder, so berichten Köche, greifen ohnehin meist ohne Zögern zu, während die Eltern noch überlegen.""",
   ["Ihr Eiweißgehalt ist mit dem von Fleisch oder Fisch vergleichbar.",
    "Der Grund ist weniger der Geschmack als die Vorstellung.",
    "Sie werden zu Mehl gemahlen und Brot, Pasta oder Riegeln beigemischt.",
@@ -389,17 +389,17 @@ B2(6,
    ("Wer lehnt einen Vorschlag seines Kindes ab?","d","No se imagina mudarse a la ciudad."),
    ("Wer kann sich ein Auto derzeit nicht leisten?","c","Le falta el dinero.")]),
  ("Wenn Roboter pflegen",
-  """Der demografische Wandel stellt die Pflege in Deutschland vor enorme Herausforderungen. (10) ___ Bis 2035 könnten nach Berechnungen des Instituts der deutschen Wirtschaft rund 500.000 Pflegekräfte fehlen.
+  """Der demografische Wandel stellt die Pflege in Deutschland vor enorme Herausforderungen. (10) ___ Bis 2035 könnten nach Berechnungen des Instituts der deutschen Wirtschaft rund 500.000 Pflegekräfte fehlen. Schon heute bleiben in manchen Heimen Zimmer leer, nicht weil es an Interessenten mangelt, sondern weil niemand da ist, der sich um sie kümmern könnte.
 
-Große Hoffnungen ruhen deshalb auf der Technik. (11) ___ Manche können Bewohner beim Aufstehen unterstützen, andere erinnern an die Einnahme von Medikamenten oder spielen mit Demenzkranken Gedächtnisspiele.
+Große Hoffnungen ruhen deshalb auf der Technik. (11) ___ Manche können Bewohner beim Aufstehen unterstützen, andere erinnern an die Einnahme von Medikamenten oder spielen mit Demenzkranken Gedächtnisspiele. In einem Haus in Bayern heißt das Gerät Emma, trägt eine Fliege und wird von den Bewohnern beim Frühstück mit Namen begrüßt.
 
-In Japan, wo die Gesellschaft noch schneller altert als in Deutschland, sind solche Geräte bereits weiter verbreitet. (12) ___ Dort ist zum Beispiel eine robbenähnliche Kuschelfigur namens Paro im Einsatz, die auf Berührung und Stimmen reagiert.
+In Japan, wo die Gesellschaft noch schneller altert als in Deutschland, sind solche Geräte bereits weiter verbreitet. (12) ___ Dort ist zum Beispiel eine robbenähnliche Kuschelfigur namens Paro im Einsatz, die auf Berührung und Stimmen reagiert. Eine Bewohnerin in Osaka soll das Tier sogar jeden Abend zugedeckt haben. Ob man Menschen damit täuscht oder ihnen einfach eine Freude macht, darüber wird auch dort diskutiert.
 
-Pflegewissenschaftler sehen die Entwicklung differenziert. (13) ___ Was Pflege aber im Kern ausmache – Zuwendung, Empathie, ein echtes Gespräch –, könne keine Maschine ersetzen.
+Pflegewissenschaftler sehen die Entwicklung differenziert. (13) ___ Was Pflege aber im Kern ausmache – Zuwendung, Empathie, ein echtes Gespräch –, könne keine Maschine ersetzen. Wer nachts Angst habe, brauche keine freundliche Computerstimme, sondern jemanden, der sich ans Bett setzt und die Hand hält.
 
-Auch ethische Fragen sind noch ungeklärt. (14) ___ Und wer haftet, wenn ein Roboter einen Fehler macht und ein Mensch zu Schaden kommt?
+Auch ethische Fragen sind noch ungeklärt. (14) ___ Und wer haftet, wenn ein Roboter einen Fehler macht und ein Mensch zu Schaden kommt? Bisher gibt es darauf je nach Land ganz unterschiedliche Antworten. Fachleute fordern deshalb klare Regeln, bevor die Geräte in großer Zahl eingesetzt werden.
 
-Die Pflegekräfte selbst stehen der Technik übrigens offener gegenüber als vermutet. (15) ___ Voraussetzung sei allerdings, dass die Geräte zuverlässig funktionieren und keine zusätzliche Arbeit verursachen.""",
+Die Pflegekräfte selbst stehen der Technik übrigens offener gegenüber als vermutet. (15) ___ Voraussetzung sei allerdings, dass die Geräte zuverlässig funktionieren und keine zusätzliche Arbeit verursachen. „Wenn mir jemand das schwere Heben abnimmt, ist mir egal, ob er aus Metall ist“, sagt ein Pfleger aus Bremen. Geärgert habe er sich nur, als er einmal eine halbe Stunde nach der Gebrauchsanweisung suchen musste.""",
   ["Die Zahl der Pflegebedürftigen steigt, während immer weniger junge Menschen den Beruf ergreifen.",
    "In mehreren Pilotprojekten werden derzeit Roboter in Pflegeheimen getestet.",
    "Roboter könnten durchaus Routineaufgaben übernehmen und das Personal entlasten, räumen sie ein.",
@@ -474,17 +474,17 @@ B2(7,
    ("Wer fördert kreative Tätigkeiten am Computer?","b","Programan juegos y editan vídeos."),
    ("Wer kann sein eigenes Verhalten einschätzen und korrigieren?","d","Lo nota y deja el móvil.")]),
  ("Die Renaissance der Nachtzüge",
-  """Noch vor wenigen Jahren schienen Nachtzüge in Europa ein Auslaufmodell zu sein. (10) ___ Die Deutsche Bahn stellte ihre Schlafwagen 2016 ganz ein.
+  """Noch vor wenigen Jahren schienen Nachtzüge in Europa ein Auslaufmodell zu sein. (10) ___ Die Deutsche Bahn stellte ihre Schlafwagen 2016 ganz ein. Die Fahrgäste stiegen auf günstige Flüge um, und an vielen Bahnhöfen erinnerte nur noch ein altes Schild an die Verbindungen nach Rom oder Paris.
 
-Inzwischen hat sich das Bild gewandelt. (11) ___ Allen voran die Österreichischen Bundesbahnen, die die Wagen der Deutschen Bahn übernommen und ein großes Netz aufgebaut haben.
+Inzwischen hat sich das Bild gewandelt. (11) ___ Allen voran die Österreichischen Bundesbahnen, die die Wagen der Deutschen Bahn übernommen und ein großes Netz aufgebaut haben. An langen Wochenenden und in den Ferien sind die Betten auf beliebten Strecken heute oft schon Monate im Voraus vergeben.
 
-Ein Grund für den Erfolg ist das wachsende Umweltbewusstsein. (12) ___ Hinzu kommt der Komfort: Man steigt abends im Stadtzentrum ein und wacht morgens am Ziel auf.
+Ein Grund für den Erfolg ist das wachsende Umweltbewusstsein. (12) ___ Hinzu kommt der Komfort: Man steigt abends im Stadtzentrum ein und wacht morgens am Ziel auf. Dazwischen liegen ein Abendessen im Abteil, das leise Rattern der Räder und manchmal ein Gespräch mit Fremden, die man sonst nie getroffen hätte.
 
-Doch der Boom hat seine Schattenseiten. (13) ___ Die Wagen sind oft alt, Klimaanlagen fallen aus, und Verspätungen von mehreren Stunden sind keine Seltenheit.
+Doch der Boom hat seine Schattenseiten. (13) ___ Die Wagen sind oft alt, Klimaanlagen fallen aus, und Verspätungen von mehreren Stunden sind keine Seltenheit. Eine Familie aus Köln erzählt, sie habe den Anschluss in Wien so knapp verpasst, dass sie den Zug noch habe abfahren sehen. Lustig finde sie das erst heute.
 
-Hinzu kommt der Preis. (14) ___ Ein Grund dafür sind die hohen Gebühren, die die Bahnunternehmen für die Nutzung der Gleise in jedem Land zahlen müssen, durch das der Zug fährt.
+Hinzu kommt der Preis. (14) ___ Ein Grund dafür sind die hohen Gebühren, die die Bahnunternehmen für die Nutzung der Gleise in jedem Land zahlen müssen, durch das der Zug fährt. Dazu kommt, dass ein Wagen mit Betten viel weniger Personen befördert als ein gewöhnlicher Sitzwagen und tagsüber meist ungenutzt auf einem Abstellgleis steht.
 
-Die EU will den Nachtzugverkehr nun gezielt fördern. (15) ___ Ob das reicht, um mit Billigfliegern mithalten zu können, bleibt abzuwarten.""",
+Die EU will den Nachtzugverkehr nun gezielt fördern. (15) ___ Ob das reicht, um mit Billigfliegern mithalten zu können, bleibt abzuwarten. Geduld ist in jedem Fall nötig: Zwischen der Bestellung eines Zuges und seiner ersten Fahrt vergehen mehrere Jahre. Die Freunde des nächtlichen Reisens stört das wenig. Mit Warten kennen sie sich schließlich aus.""",
   ["Viele Strecken wurden eingestellt, weil sie sich wirtschaftlich nicht mehr lohnten.",
    "Mehrere Bahngesellschaften haben neue Verbindungen eingeführt.",
    "Wer nicht fliegt, verursacht deutlich weniger CO₂.",
@@ -559,17 +559,17 @@ B2(8,
    ("Wer fand die Verwaltungsarbeit besonders belastend?","b","La burocracia lo desgastó."),
    ("Wer hat Probleme, qualifiziertes Personal zu finden?","d","Cada año más difícil.")]),
  ("Schule im Grünen",
-  """In Skandinavien sind sie seit Jahrzehnten verbreitet, in Deutschland noch eine Ausnahme: Schulen, in denen ein Teil des Unterrichts regelmäßig im Freien stattfindet. (10) ___ Mathematik wird mit Stöcken und Steinen geübt, Biologie direkt am Bach, und im Deutschunterricht schreiben die Kinder Gedichte über das, was sie im Wald beobachten.
+  """In Skandinavien sind sie seit Jahrzehnten verbreitet, in Deutschland noch eine Ausnahme: Schulen, in denen ein Teil des Unterrichts regelmäßig im Freien stattfindet. (10) ___ Mathematik wird mit Stöcken und Steinen geübt, Biologie direkt am Bach, und im Deutschunterricht schreiben die Kinder Gedichte über das, was sie im Wald beobachten. Bei Regen wird nicht abgesagt, sondern eine Plane zwischen die Bäume gespannt. Im Klassenzimmer stehen dafür an solchen Tagen zwanzig Paar nasse Stiefel.
 
-Die Idee stößt bei Eltern auf großes Interesse. (11) ___ Viele Familien nehmen sogar weite Wege in Kauf, damit ihr Kind einen Platz bekommt.
+Die Idee stößt bei Eltern auf großes Interesse. (11) ___ Viele Familien nehmen sogar weite Wege in Kauf, damit ihr Kind einen Platz bekommt. „Mein Sohn kommt schmutzig, müde und glücklich nach Hause“, sagt eine Mutter, die jeden Morgen vierzig Minuten fährt. „Früher hat er sonntagabends Bauchschmerzen bekommen.“
 
-Wissenschaftliche Untersuchungen bestätigen die positiven Effekte. (12) ___ Außerdem bewegen sie sich mehr und sind seltener krank, wie eine dänische Langzeitstudie zeigt.
+Wissenschaftliche Untersuchungen bestätigen die positiven Effekte. (12) ___ Außerdem bewegen sie sich mehr und sind seltener krank, wie eine dänische Langzeitstudie zeigt. Auch das Miteinander scheint sich zu verändern: Beim gemeinsamen Bauen einer Hütte zählt plötzlich, wer gute Ideen hat, und nicht, wer am schnellsten rechnet.
 
-Kritiker geben allerdings zu bedenken, dass nicht jeder Lernstoff draußen vermittelt werden kann. (13) ___ Auch für Prüfungen müssten die Kinder schließlich lernen, still an einem Tisch zu sitzen.
+Kritiker geben allerdings zu bedenken, dass nicht jeder Lernstoff draußen vermittelt werden kann. (13) ___ Auch für Prüfungen müssten die Kinder schließlich lernen, still an einem Tisch zu sitzen. Die meisten Schulen setzen deshalb auf eine Mischung und verbringen den größeren Teil der Woche weiterhin im Gebäude.
 
-Eine große Herausforderung ist zudem die Ausbildung der Lehrkräfte. (14) ___ Einige Hochschulen bieten inzwischen Weiterbildungen in „Draußenpädagogik“ an.
+Eine große Herausforderung ist zudem die Ausbildung der Lehrkräfte. (14) ___ Einige Hochschulen bieten inzwischen Weiterbildungen in „Draußenpädagogik“ an. Dort üben die Teilnehmenden zum Beispiel, wie man eine Gruppe im Gelände im Blick behält und was zu tun ist, wenn jemand von einer Wespe gestochen wird.
 
-Nicht zuletzt hängt vieles vom Standort ab. (15) ___ Doch selbst in Großstädten finden engagierte Schulen Wege, etwa in Parks oder auf Brachflächen.""",
+Nicht zuletzt hängt vieles vom Standort ab. (15) ___ Doch selbst in Großstädten finden engagierte Schulen Wege, etwa in Parks oder auf Brachflächen. In Berlin etwa hat eine Klasse einen vergessenen Winkel hinter dem Güterbahnhof zu ihrem Revier erklärt. Zwischen alten Gleisen haben die Kinder dort bereits dreißig verschiedene Pflanzen bestimmt.""",
   ["Fremdsprachen oder komplexe Texte lassen sich am Schreibtisch oft besser erarbeiten, sagen sie.",
    "An mindestens einem Tag pro Woche wird dort im Wald oder auf Wiesen gelernt.",
    "Die Anmeldezahlen an solchen Schulen übersteigen die verfügbaren Plätze bei Weitem.",
@@ -644,17 +644,17 @@ B2(9,
    ("Wer hat mit der Zeit Freude an etwas Neuem entdeckt?","c","Experimentar con verduras le divierte."),
    ("Wer hat seinen Fleischkonsum reduziert?","a","Solo los fines de semana.")]),
  ("Wer rettet die Innenstädte?",
-  """Leere Schaufenster, geschlossene Kaufhäuser, Ein-Euro-Läden: In vielen deutschen Innenstädten ist der Niedergang unübersehbar. (10) ___ Allein in den letzten fünf Jahren haben Zehntausende Geschäfte geschlossen.
+  """Leere Schaufenster, geschlossene Kaufhäuser, Ein-Euro-Läden: In vielen deutschen Innenstädten ist der Niedergang unübersehbar. (10) ___ Allein in den letzten fünf Jahren haben Zehntausende Geschäfte geschlossen. Wo früher am Samstag kaum ein Durchkommen war, hört man heute die eigenen Schritte. In einem verlassenen Schuhgeschäft hängt noch das Plakat vom letzten Räumungsverkauf.
 
-Die Hauptursache ist bekannt: der Onlinehandel. (11) ___ Hinzu kommen hohe Mieten, die sich vor allem kleine Läden kaum noch leisten können.
+Die Hauptursache ist bekannt: der Onlinehandel. (11) ___ Hinzu kommen hohe Mieten, die sich vor allem kleine Läden kaum noch leisten können. Mancher Inhaber gibt auch einfach auf, weil er keinen Nachfolger findet, der das Risiko übernehmen möchte.
 
-Viele Städte suchen deshalb nach neuen Konzepten. (12) ___ In Hanau etwa ist in ein ehemaliges Kaufhaus eine Stadtbibliothek gezogen, in Lübeck eine Markthalle mit regionalen Produkten.
+Viele Städte suchen deshalb nach neuen Konzepten. (12) ___ In Hanau etwa ist in ein ehemaliges Kaufhaus eine Stadtbibliothek gezogen, in Lübeck eine Markthalle mit regionalen Produkten. Wo einst Mäntel und Koffer verkauft wurden, sitzen jetzt Schulklassen beim Vorlesen, und im Erdgeschoss gibt es Kaffee. Die umliegenden Geschäfte berichten, dass seither auch zu ihnen wieder mehr Menschen kommen.
 
-Stadtplaner betonen, dass die Innenstadt der Zukunft nicht mehr allein vom Einkaufen leben kann. (13) ___ Wer in der Innenstadt wohnt, sorgt dafür, dass sie auch abends belebt ist.
+Stadtplaner betonen, dass die Innenstadt der Zukunft nicht mehr allein vom Einkaufen leben kann. (13) ___ Wer in der Innenstadt wohnt, sorgt dafür, dass sie auch abends belebt ist. Vor hundert Jahren war das übrigens selbstverständlich: Unten befand sich der Laden, darüber lebte die Familie des Besitzers, und im Hof wurde gearbeitet.
 
-Ein Problem sind allerdings die Eigentümer der Immobilien. (14) ___ Statt die Miete zu senken, lassen manche Besitzer Läden lieber jahrelang leer stehen.
+Ein Problem sind allerdings die Eigentümer der Immobilien. (14) ___ Statt die Miete zu senken, lassen manche Besitzer Läden lieber jahrelang leer stehen. Für die Nachbarn ist das ärgerlich, denn ein dunkles Schaufenster schadet der ganzen Straße. Einen Ansprechpartner zu finden, ist für die Stadtverwaltung mitunter reine Detektivarbeit.
 
-Einige Kommunen greifen deshalb zu ungewöhnlichen Mitteln. (15) ___ Junge Unternehmer können dort für einige Monate zu günstigen Bedingungen ausprobieren, ob ihre Geschäftsidee funktioniert.""",
+Einige Kommunen greifen deshalb zu ungewöhnlichen Mitteln. (15) ___ Junge Unternehmer können dort für einige Monate zu günstigen Bedingungen ausprobieren, ob ihre Geschäftsidee funktioniert. In einer Stadt in Hessen ist auf diese Weise eine Werkstatt für Taschen entstanden, die inzwischen vier Personen beschäftigt. Eine Eisdiele mit Gemüsesorten musste dagegen nach drei Monaten wieder schließen.""",
   ["Die Pandemie hat diese Entwicklung noch beschleunigt.",
    "Immer mehr Menschen bestellen Kleidung, Bücher und Elektronik bequem im Internet.",
    "Statt Geschäften sollen Kultur, Bildung und Gastronomie die Menschen anlocken.",
@@ -729,17 +729,17 @@ B2(10,
    ("Wer nimmt lieber finanzielle Nachteile in Kauf, als einen unpassenden Mitbewohner aufzunehmen?","d","Dejan el cuarto vacío dos meses."),
    ("Wer schätzt die Mischung aus Gemeinschaft und Privatsphäre?","a","Nunca sola, pero con cuarto propio.")]),
  ("Zurück in die Natur",
-  """Der Begriff „Rewilding“ stammt aus dem Englischen und bedeutet so viel wie „Wiederverwilderung“. (10) ___ Statt Landschaften aufwendig zu pflegen, überlässt man sie wieder sich selbst und siedelt gegebenenfalls Tiere an, die früher dort heimisch waren.
+  """Der Begriff „Rewilding“ stammt aus dem Englischen und bedeutet so viel wie „Wiederverwilderung“. (10) ___ Statt Landschaften aufwendig zu pflegen, überlässt man sie wieder sich selbst und siedelt gegebenenfalls Tiere an, die früher dort heimisch waren. Umgestürzte Bäume bleiben liegen, Bäche dürfen sich ihren Weg selbst suchen, und wo gestern noch gemäht wurde, wächst morgen vielleicht ein kleiner Wald.
 
-Ein bekanntes Beispiel ist das Oder-Delta an der deutsch-polnischen Grenze. (11) ___ Dort grasen inzwischen wieder Wisente und Wildpferde, und Biber haben ganze Uferabschnitte umgestaltet.
+Ein bekanntes Beispiel ist das Oder-Delta an der deutsch-polnischen Grenze. (11) ___ Dort grasen inzwischen wieder Wisente und Wildpferde, und Biber haben ganze Uferabschnitte umgestaltet. Für die Region ist das auch wirtschaftlich interessant: Besucher kommen mit Fernglas und Gummistiefeln und übernachten in Pensionen, die vor zehn Jahren noch leer standen.
 
-Befürworter sehen darin eine Möglichkeit, das Artensterben zu bremsen. (12) ___ Wo der Mensch sich zurückzieht, entstehen oft in kurzer Zeit artenreiche Lebensräume.
+Befürworter sehen darin eine Möglichkeit, das Artensterben zu bremsen. (12) ___ Wo der Mensch sich zurückzieht, entstehen oft in kurzer Zeit artenreiche Lebensräume. Totes Holz etwa wird von Käfern besiedelt, die Käfer locken Vögel an, und in verlassenen Baumhöhlen ziehen Fledermäuse ein.
 
-Doch das Konzept ist nicht unumstritten. (13) ___ Sie befürchten, dass ihnen Flächen verloren gehen und große Tiere Schäden an Feldern anrichten.
+Doch das Konzept ist nicht unumstritten. (13) ___ Sie befürchten, dass ihnen Flächen verloren gehen und große Tiere Schäden an Feldern anrichten. Ein Bauer aus der Gegend erzählt, ein Wisent habe eines Morgens in seinem Mais gestanden und sich durch nichts vertreiben lassen. Schön sei das Tier ja gewesen, sagt er. Den Schaden habe er trotzdem gehabt.
 
-Auch Naturschützer sind sich nicht immer einig. (14) ___ Gerade Wiesen und Heiden, die seit Jahrhunderten von Menschen gepflegt werden, beherbergen nämlich viele seltene Arten, die ohne Pflege verschwinden würden.
+Auch Naturschützer sind sich nicht immer einig. (14) ___ Gerade Wiesen und Heiden, die seit Jahrhunderten von Menschen gepflegt werden, beherbergen nämlich viele seltene Arten, die ohne Pflege verschwinden würden. Schmetterlinge zum Beispiel brauchen offene, sonnige Flächen und kommen in dichtem Gebüsch kaum vor.
 
-Fachleute plädieren daher für einen Mittelweg. (15) ___ An anderen Orten könne die traditionelle Landschaftspflege weitergeführt werden.""",
+Fachleute plädieren daher für einen Mittelweg. (15) ___ An anderen Orten könne die traditionelle Landschaftspflege weitergeführt werden. Wichtig sei außerdem, die Menschen vor Ort früh zu fragen und nicht erst dann, wenn die Entscheidung schon gefallen ist. Sonst fühle sich am Ende nur die Natur wohl.""",
   ["Manche halten das Konzept nicht überall für sinnvoll.",
    "Gemeint ist ein Ansatz im Naturschutz, bei dem die Natur möglichst wenig gesteuert wird.",
    "Auf ehemaligen Weideflächen hat sich dort eine erstaunliche Vielfalt entwickelt.",
@@ -814,17 +814,17 @@ B2(11,
    ("Wer vermisst in der Diskussion einen wichtigen Aspekt?","d","Nadie habla de viajes de negocios."),
    ("Wer hat die Themen seiner Arbeit angepasst?","c","Ahora escribe sobre destinos en tren.")]),
  ("Bäume als Klimaretter?",
-  """Bäume pflanzen gegen den Klimawandel – kaum eine Maßnahme ist so populär. (10) ___ Unternehmen werben damit, für jedes verkaufte Produkt einen Baum zu pflanzen, und Prominente rufen zu großen Pflanzaktionen auf.
+  """Bäume pflanzen gegen den Klimawandel – kaum eine Maßnahme ist so populär. (10) ___ Unternehmen werben damit, für jedes verkaufte Produkt einen Baum zu pflanzen, und Prominente rufen zu großen Pflanzaktionen auf. Wer mit dem Spaten in der Hand auf einem Feld steht, hat abends das gute Gefühl, wirklich etwas getan zu haben. Schulklassen machen mit, Vereine und ganze Belegschaften.
 
-Tatsächlich binden Bäume Kohlendioxid aus der Atmosphäre. (11) ___ Eine ausgewachsene Buche nimmt pro Jahr etwa zwölf Kilogramm CO₂ auf.
+Tatsächlich binden Bäume Kohlendioxid aus der Atmosphäre. (11) ___ Eine ausgewachsene Buche nimmt pro Jahr etwa zwölf Kilogramm CO₂ auf. Dazu kommen weitere Vorteile: Wälder kühlen ihre Umgebung, halten den Boden fest und bieten zahllosen Tieren ein Zuhause.
 
-Doch Forscher warnen vor übertriebenen Erwartungen. (12) ___ Bis ein junger Baum nennenswerte Mengen speichert, vergehen Jahrzehnte – Zeit, die wir angesichts der Klimakrise kaum haben.
+Doch Forscher warnen vor übertriebenen Erwartungen. (12) ___ Bis ein junger Baum nennenswerte Mengen speichert, vergehen Jahrzehnte – Zeit, die wir angesichts der Klimakrise kaum haben. Umgekehrt ist es wichtig, alte Wälder zu erhalten, denn was dort in zweihundert Jahren gewachsen ist, lässt sich nicht einfach ersetzen.
 
-Hinzu kommt, dass viele Pflanzaktionen schlecht geplant sind. (13) ___ In manchen Regionen sterben mehr als die Hälfte der gepflanzten Setzlinge in den ersten Jahren ab.
+Hinzu kommt, dass viele Pflanzaktionen schlecht geplant sind. (13) ___ In manchen Regionen sterben mehr als die Hälfte der gepflanzten Setzlinge in den ersten Jahren ab. Ein Förster aus Thüringen spricht von „Fotobäumen“: Am ersten Tag seien viele Kameras da, im nächsten trockenen Sommer aber niemand mehr mit einer Gießkanne.
 
-Auch der Ort spielt eine große Rolle. (14) ___ Werden etwa Moore oder artenreiche Wiesen aufgeforstet, kann das der Natur sogar schaden.
+Auch der Ort spielt eine große Rolle. (14) ___ Werden etwa Moore oder artenreiche Wiesen aufgeforstet, kann das der Natur sogar schaden. Fachleute untersuchen deshalb vorher den Boden und befragen Menschen, die die Gegend seit Langem kennen. Das kostet Zeit und ergibt keine schönen Bilder, zahlt sich aber aus.
 
-Experten betonen daher, dass Bäume pflanzen kein Ersatz für die Reduzierung von Emissionen sein kann. (15) ___ Wer jedoch gleichzeitig weiter viel fliegt und Auto fährt, dürfe sich nicht einreden, mit ein paar Bäumen alles wieder gutzumachen.""",
+Experten betonen daher, dass Bäume pflanzen kein Ersatz für die Reduzierung von Emissionen sein kann. (15) ___ Wer jedoch gleichzeitig weiter viel fliegt und Auto fährt, dürfe sich nicht einreden, mit ein paar Bäumen alles wieder gutzumachen. Der Förster drückt es einfacher aus: Man solle beides machen, weniger verbrauchen und mehr pflanzen. Und danach bitte wiederkommen und nachsehen, wie es dem Bäumchen geht.""",
   ["Sie wandeln es bei der Fotosynthese um und speichern den Kohlenstoff im Holz.",
    "Es werden Baumarten gesetzt, die nicht zum Standort passen, oder niemand kümmert sich um die jungen Pflanzen.",
    "Als sinnvolle Ergänzung sei es aber durchaus zu begrüßen.",
@@ -899,17 +899,17 @@ B2(12,
    ("Wer sorgt für zusätzlichen Unterricht außerhalb der regulären Schule?","b","Escuela turca los sábados."),
    ("Wer kann bei einer Sprache zu Hause nicht helfen?","d","No hablan francés en casa.")]),
  ("Die Stille der Kirchen",
-  """Jedes Jahr treten in Deutschland Hunderttausende Menschen aus der Kirche aus. (10) ___ Inzwischen gehört weniger als die Hälfte der Bevölkerung einer der beiden großen christlichen Kirchen an.
+  """Jedes Jahr treten in Deutschland Hunderttausende Menschen aus der Kirche aus. (10) ___ Inzwischen gehört weniger als die Hälfte der Bevölkerung einer der beiden großen christlichen Kirchen an. Die Gründe dafür reichen von Enttäuschung über Skandale bis zu dem Gefühl, dass das Ganze mit dem eigenen Leben nichts mehr zu tun hat.
 
-Die Folgen sind vielerorts sichtbar. (11) ___ Gleichzeitig wird das Geld knapp, weil mit den Mitgliedern auch die Kirchensteuer wegfällt.
+Die Folgen sind vielerorts sichtbar. (11) ___ Gleichzeitig wird das Geld knapp, weil mit den Mitgliedern auch die Kirchensteuer wegfällt. Ein Pfarrer in Brandenburg betreut inzwischen elf Dörfer und fährt am Wochenende mit dem Talar auf dem Rücksitz von einem zum nächsten.
 
-Was soll mit den leeren Gebäuden geschehen? (12) ___ In Mönchengladbach klettern Sportler in einer ehemaligen Kirche, in Bielefeld wird in einer anderen gegessen und getrunken.
+Was soll mit den leeren Gebäuden geschehen? (12) ___ In Mönchengladbach klettern Sportler in einer ehemaligen Kirche, in Bielefeld wird in einer anderen gegessen und getrunken. Woanders sind Wohnungen, eine Bibliothek oder eine Kindertagesstätte entstanden. Die bunten Fenster sind meist geblieben und werfen nun ihr Licht auf Matten, Regale oder Speisekarten.
 
-Nicht alle sind mit solchen Lösungen einverstanden. (13) ___ Für sie ist eine Kirche mehr als ein Gebäude, nämlich ein Ort, an dem sie getauft wurden, geheiratet haben oder Abschied von Angehörigen genommen haben.
+Nicht alle sind mit solchen Lösungen einverstanden. (13) ___ Für sie ist eine Kirche mehr als ein Gebäude, nämlich ein Ort, an dem sie getauft wurden, geheiratet haben oder Abschied von Angehörigen genommen haben. Eine Frau aus der Nachbarschaft erzählt, sie sei nach dem Umbau nur ein einziges Mal hineingegangen. Der Kaffee sei gut gewesen. Trotzdem habe sie die ganze Zeit zu der Stelle geschaut, an der früher der Altar stand.
 
-Deshalb setzen viele Gemeinden auf eine gemeinsame Nutzung. (14) ___ So bleibt der Raum ein Ort der Begegnung, auch wenn nur noch selten Gottesdienste stattfinden.
+Deshalb setzen viele Gemeinden auf eine gemeinsame Nutzung. (14) ___ So bleibt der Raum ein Ort der Begegnung, auch wenn nur noch selten Gottesdienste stattfinden. Davon profitieren auch Menschen, die mit Religion wenig anfangen können. Manche von ihnen helfen sogar beim Kochen oder kümmern sich um den Garten.
 
-Der Denkmalschutz stellt dabei eine zusätzliche Herausforderung dar. (15) ___ Ein Umbau ist deshalb oft aufwendig und teuer.""",
+Der Denkmalschutz stellt dabei eine zusätzliche Herausforderung dar. (15) ___ Ein Umbau ist deshalb oft aufwendig und teuer. Selbst eine neue Heizung muss mitunter von drei Ämtern genehmigt werden. Einfach abreißen lässt sich ein solches Gebäude aber ebenso wenig, und so stehen manche seit Jahren leer und warten auf eine Idee.""",
   ["Manche Gemeinden verkaufen ihre Kirchen und lassen sie umbauen.",
    "Gerade ältere Gemeindemitglieder empfinden es als schmerzhaft, wenn ihre Kirche zur Kneipe wird.",
    "Viele Kirchen stehen unter Schutz und dürfen kaum verändert werden.",
@@ -984,17 +984,17 @@ B2(13,
    ("Wer muss im Moment auf manche Freizeitaktivitäten verzichten?","a","Nada de grandes viajes."),
    ("Wer denkt über einen Umzug nach, weil sich die Lebensumstände verändert haben?","c","La casa es grande desde que se fueron los hijos.")]),
  ("Die neue Lust am Handwerk",
-  """Jahrzehntelang galt ein Studium als der Königsweg in eine sichere berufliche Zukunft. (10) ___ Wer Abitur hatte, ging an die Universität, eine Ausbildung im Handwerk war für viele keine ernsthafte Option.
+  """Jahrzehntelang galt ein Studium als der Königsweg in eine sichere berufliche Zukunft. (10) ___ Wer Abitur hatte, ging an die Universität, eine Ausbildung im Handwerk war für viele keine ernsthafte Option. In manchen Familien wurde es fast als Niederlage empfunden, wenn die Tochter lieber Dächer decken als Vorlesungen besuchen wollte.
 
-Doch das Bild beginnt sich zu wandeln. (11) ___ Darunter sind zunehmend auch junge Menschen mit Abitur oder sogar abgebrochenem Studium.
+Doch das Bild beginnt sich zu wandeln. (11) ___ Darunter sind zunehmend auch junge Menschen mit Abitur oder sogar abgebrochenem Studium. In einer Berufsschulklasse in Augsburg sitzt eine frühere Philosophiestudentin neben einem Sechzehnjährigen, der ihr die Mathematikaufgaben erklärt. Sie hilft ihm dafür bei den Texten.
 
-Die Gründe sind vielfältig. (12) ___ Zudem sind die Aufstiegschancen gut: Wer einen Meisterbrief erwirbt, kann einen eigenen Betrieb gründen oder übernehmen.
+Die Gründe sind vielfältig. (12) ___ Zudem sind die Aufstiegschancen gut: Wer einen Meisterbrief erwirbt, kann einen eigenen Betrieb gründen oder übernehmen. Gesucht werden Nachfolger fast überall, denn viele Inhaber stehen kurz vor dem Ruhestand und haben keine Kinder, die weitermachen möchten.
 
-Auch finanziell muss sich das Handwerk nicht verstecken. (13) ___ Ein erfahrener Elektromeister verdient in vielen Regionen mehr als ein Akademiker in den ersten Berufsjahren.
+Auch finanziell muss sich das Handwerk nicht verstecken. (13) ___ Ein erfahrener Elektromeister verdient in vielen Regionen mehr als ein Akademiker in den ersten Berufsjahren. Wer sich außerdem auf Wärmepumpen oder alte Gebäude spezialisiert hat, kann sich seine Aufträge zurzeit praktisch aussuchen.
 
-Trotzdem fehlen dem Handwerk nach wie vor Hunderttausende Fachkräfte. (14) ___ Viele Eltern raten ihren Kindern noch immer zu einem Studium, weil sie es für angesehener halten.
+Trotzdem fehlen dem Handwerk nach wie vor Hunderttausende Fachkräfte. (14) ___ Viele Eltern raten ihren Kindern noch immer zu einem Studium, weil sie es für angesehener halten. Hinzu kommen alte Vorurteile über schmutzige Kleidung und einen rauen Ton, die mit dem Alltag in modernen Werkstätten oft nicht mehr viel gemeinsam haben.
 
-Die Handwerkskammern versuchen deshalb, mit Kampagnen das Image zu verbessern. (15) ___ Ob das reicht, um den Fachkräftemangel zu beheben, bleibt allerdings fraglich.""",
+Die Handwerkskammern versuchen deshalb, mit Kampagnen das Image zu verbessern. (15) ___ Ob das reicht, um den Fachkräftemangel zu beheben, bleibt allerdings fraglich. Wirksamer als jedes Plakat seien allerdings Praktika, sagt eine Tischlermeisterin. Wer einmal selbst einen Hocker gebaut und mit nach Hause genommen habe, vergesse das nicht. Bei ihr hätten auf diese Weise schon drei Lehrlinge angefangen.""",
   ["Viele schätzen es, am Ende des Tages ein sichtbares Ergebnis ihrer Arbeit zu haben.",
    "Die Zahl der neuen Ausbildungsverträge im Handwerk ist im letzten Jahr gestiegen.",
    "Das Ansehen des Handwerks hängt dem tatsächlichen Wandel hinterher.",
@@ -1069,17 +1069,17 @@ B2(14,
    ("Wer schätzt besonders das Zusammensein nach dem Training?","c","El café después."),
    ("Wer folgt nicht dem Rat seiner Eltern?","d","Le dicen que aguante, pero piensa dejarlo.")]),
  ("Die Macht der Gewohnheit",
-  """Jeden Morgen derselbe Weg zur Arbeit, derselbe Kaffee, dieselbe Reihenfolge beim Zähneputzen: Ein großer Teil unseres Alltags läuft automatisch ab. (10) ___ Forscher schätzen, dass rund 40 Prozent unserer täglichen Handlungen auf Gewohnheiten beruhen.
+  """Jeden Morgen derselbe Weg zur Arbeit, derselbe Kaffee, dieselbe Reihenfolge beim Zähneputzen: Ein großer Teil unseres Alltags läuft automatisch ab. (10) ___ Forscher schätzen, dass rund 40 Prozent unserer täglichen Handlungen auf Gewohnheiten beruhen. Mancher ist schon auf dem Parkplatz seiner Firma angekommen und hat dort erst bemerkt, dass eigentlich Samstag war.
 
-Das hat durchaus Vorteile. (11) ___ Müsste man jeden Morgen neu überlegen, wie man sich die Schuhe bindet, wäre man schon vor dem Frühstück erschöpft.
+Das hat durchaus Vorteile. (11) ___ Müsste man jeden Morgen neu überlegen, wie man sich die Schuhe bindet, wäre man schon vor dem Frühstück erschöpft. Auch Musiker und Sportler nutzen das: Sie wiederholen eine Bewegung so oft, bis sie ihnen ohne Anstrengung gelingt und sie an anderes denken können.
 
-Problematisch wird es, wenn sich ungesunde Gewohnheiten einschleichen. (12) ___ Und wer einmal angefangen hat, abends vor dem Fernseher Chips zu essen, tut das bald, ohne darüber nachzudenken.
+Problematisch wird es, wenn sich ungesunde Gewohnheiten einschleichen. (12) ___ Und wer einmal angefangen hat, abends vor dem Fernseher Chips zu essen, tut das bald, ohne darüber nachzudenken. Ist der Weg im Kopf erst einmal angelegt, genügt schon ein kleines Signal, etwa das Geräusch der Titelmusik, und die Hand greift zur Tüte.
 
-Wie aber lassen sich schlechte Gewohnheiten ändern? (13) ___ Vielmehr empfehlen Psychologen, die Auslöser zu erkennen, die eine Gewohnheit in Gang setzen.
+Wie aber lassen sich schlechte Gewohnheiten ändern? (13) ___ Vielmehr empfehlen Psychologen, die Auslöser zu erkennen, die eine Gewohnheit in Gang setzen. Das kann eine bestimmte Uhrzeit sein, ein Ort, eine Stimmung oder eine Person. Am besten notiert man ein paar Tage lang, was unmittelbar vorher passiert ist.
 
-Wer etwa immer zur Zigarette greift, wenn er Kaffee trinkt, sollte eine Zeit lang auf Tee umsteigen. (14) ___ So entsteht mit der Zeit eine neue Routine.
+Wer etwa immer zur Zigarette greift, wenn er Kaffee trinkt, sollte eine Zeit lang auf Tee umsteigen. (14) ___ So entsteht mit der Zeit eine neue Routine. Eine Kollegin von mir geht seitdem in jeder Pause einmal um das Gebäude. Am Anfang kam sie sich dabei albern vor, inzwischen begleiten sie drei andere.
 
-Geduld ist dabei unverzichtbar. (15) ___ Wer zwischendurch einen Rückfall erlebt, sollte sich davon nicht entmutigen lassen.""",
+Geduld ist dabei unverzichtbar. (15) ___ Wer zwischendurch einen Rückfall erlebt, sollte sich davon nicht entmutigen lassen. Leichter wird es übrigens, wenn man sich nur eine einzige Sache vornimmt. Wer am ersten Januar gleichzeitig joggen, sparen und Spanisch lernen will, sitzt im Februar meist wieder auf dem Sofa.""",
   ["Laut einer britischen Studie dauert es im Durchschnitt zwei Monate, bis ein neues Verhalten automatisch abläuft.",
    "Sie entlasten unser Gehirn und sparen Energie für wichtigere Entscheidungen.",
    "Hilfreich ist außerdem, das alte Verhalten durch ein neues zu ersetzen.",
@@ -1154,17 +1154,17 @@ B2(15,
    ("Wer erkennt trotz Bedenken auch Vorteile?","d","Necesitará esas competencias."),
    ("Wer berichtet von einer Unterrichtsmethode, die ihm gefällt?","b","Rodar vídeos explicativos.")]),
  ("Wenn Algorithmen Musik machen",
-  """Ein Popsong, komponiert von einer Software, gesungen von einer künstlichen Stimme: Was vor wenigen Jahren noch nach Science-Fiction klang, ist heute Realität. (10) ___ Manche dieser Lieder werden auf Streamingplattformen millionenfach abgespielt, ohne dass die Hörer wissen, dass kein Mensch dahintersteckt.
+  """Ein Popsong, komponiert von einer Software, gesungen von einer künstlichen Stimme: Was vor wenigen Jahren noch nach Science-Fiction klang, ist heute Realität. (10) ___ Manche dieser Lieder werden auf Streamingplattformen millionenfach abgespielt, ohne dass die Hörer wissen, dass kein Mensch dahintersteckt. Man gibt ein paar Stichworte ein, etwa „traurig, Klavier, Regen“, und bekommt noch vor dem nächsten Schluck Kaffee ein fertiges Stück.
 
-Für die Musikindustrie eröffnen sich damit neue Möglichkeiten. (11) ___ Werbeagenturen, Videospielfirmen und Filmproduzenten greifen bereits gern darauf zurück.
+Für die Musikindustrie eröffnen sich damit neue Möglichkeiten. (11) ___ Werbeagenturen, Videospielfirmen und Filmproduzenten greifen bereits gern darauf zurück. Gerade dort, wo niemand genau hinhört, im Fahrstuhl, im Wartezimmer oder unter einem Erklärfilm, spielt es für die Auftraggeber kaum eine Rolle, wer dahintersteht.
 
-Viele Musikerinnen und Musiker sehen die Entwicklung jedoch mit Sorge. (12) ___ Hinzu kommt ein rechtliches Problem: Die Programme werden mit Millionen bestehender Songs trainiert, oft ohne dass die Urheber gefragt oder bezahlt werden.
+Viele Musikerinnen und Musiker sehen die Entwicklung jedoch mit Sorge. (12) ___ Hinzu kommt ein rechtliches Problem: Die Programme werden mit Millionen bestehender Songs trainiert, oft ohne dass die Urheber gefragt oder bezahlt werden. Eine Sängerin aus Köln entdeckte im Netz sogar ein Lied, das genau nach ihr klang. Aufgenommen hatte sie es nie.
 
-Mehrere Künstlerverbände haben deshalb Klagen eingereicht. (13) ___ Wie die Gerichte entscheiden werden, ist noch völlig offen.
+Mehrere Künstlerverbände haben deshalb Klagen eingereicht. (13) ___ Wie die Gerichte entscheiden werden, ist noch völlig offen. Die Betreiber der Programme argumentieren dagegen, auch Menschen lernten schließlich, indem sie die Lieder anderer hörten.
 
-Doch es gibt auch Musiker, die die Technik nutzen. (14) ___ Die Software liefert ihnen Ideen für Melodien oder Rhythmen, die sie dann selbst weiterentwickeln.
+Doch es gibt auch Musiker, die die Technik nutzen. (14) ___ Die Software liefert ihnen Ideen für Melodien oder Rhythmen, die sie dann selbst weiterentwickeln. Der Produzent Tarek Simon lässt sich zum Beispiel zwanzig Vorschläge machen, wirft neunzehn weg und arbeitet mit dem letzten zwei Wochen lang weiter. Am Ende sei davon oft nur noch ein einziger Takt übrig.
 
-Und was sagen die Hörer? (15) ___ Ob ein Lied von einem Menschen stammt, ist für sie offenbar weniger wichtig, als ob es ihnen gefällt.""",
+Und was sagen die Hörer? (15) ___ Ob ein Lied von einem Menschen stammt, ist für sie offenbar weniger wichtig, als ob es ihnen gefällt. Nur bei Konzerten sieht es anders aus. Wer eine Karte kauft, möchte jemanden sehen, der schwitzt, sich verspielt und zwischen zwei Liedern eine Geschichte erzählt. Das kann bislang keine Software bieten.""",
   ["Sie sehen in ihr ein Werkzeug, ähnlich wie früher den Synthesizer.",
    "Künstliche Intelligenz kann inzwischen in wenigen Sekunden ganze Lieder erzeugen.",
    "Sie fürchten, dass ihre Arbeit an Wert verliert und Aufträge wegfallen.",
@@ -1239,17 +1239,17 @@ B2(16,
    ("Wer erlebt Druck durch den Freundeskreis?","c","Todas sus amigas tienen bebés."),
    ("Wer arbeitet freiwillig mit Kindern?","a","Proyecto de lectura voluntario.")]),
  ("Die Wiederentdeckung der Mehrwegflasche",
-  """Ob Wasser, Saft oder Bier – in Deutschland werden Getränke in einer Vielzahl von Flaschen verkauft. (10) ___ Lange Zeit lag die Mehrwegquote bei über 70 Prozent, heute ist es weniger als die Hälfte.
+  """Ob Wasser, Saft oder Bier – in Deutschland werden Getränke in einer Vielzahl von Flaschen verkauft. (10) ___ Lange Zeit lag die Mehrwegquote bei über 70 Prozent, heute ist es weniger als die Hälfte. Auf den ersten Blick sind die beiden Arten kaum auseinanderzuhalten, denn Pfand bezahlt man in vielen Fällen für die eine wie für die andere.
 
-Der Unterschied ist erheblich. (11) ___ Eine Einwegflasche aus Plastik dagegen wird nach einmaligem Gebrauch zerkleinert und im besten Fall recycelt.
+Der Unterschied ist erheblich. (11) ___ Eine Einwegflasche aus Plastik dagegen wird nach einmaligem Gebrauch zerkleinert und im besten Fall recycelt. Am besten schneidet das Glas allerdings ab, wenn es nicht durch das halbe Land gefahren wird, sondern aus einer Abfüllanlage in der Nähe kommt.
 
-Warum also greifen so viele Verbraucher zur Einwegflasche? (12) ___ Außerdem sind Mehrwegflaschen schwerer, was vor allem ältere Menschen beim Tragen merken.
+Warum also greifen so viele Verbraucher zur Einwegflasche? (12) ___ Außerdem sind Mehrwegflaschen schwerer, was vor allem ältere Menschen beim Tragen merken. Wer im vierten Stock ohne Aufzug wohnt, denkt an der Kasse eben nicht nur an die Umwelt, sondern auch an die Treppe.
 
-Für die Discounter ist Einweg zudem wirtschaftlich attraktiv. (13) ___ Mehrwegflaschen müssen dagegen sortiert, zurücktransportiert und gereinigt werden.
+Für die Discounter ist Einweg zudem wirtschaftlich attraktiv. (13) ___ Mehrwegflaschen müssen dagegen sortiert, zurücktransportiert und gereinigt werden. Dafür braucht man Personal, Lastwagen und Hallen, in denen Tausende leere Kästen auf ihre Abholung warten.
 
-Seit 2023 sind Supermärkte verpflichtet, Getränke auch in Mehrwegverpackungen anzubieten. (14) ___ Umweltverbände halten die Regelung deshalb für zu schwach.
+Seit 2023 sind Supermärkte verpflichtet, Getränke auch in Mehrwegverpackungen anzubieten. (14) ___ Umweltverbände halten die Regelung deshalb für zu schwach. Tatsächlich stehen die entsprechenden Produkte häufig ganz unten im Regal oder in einer Ecke, in der man sie erst suchen muss.
 
-Einige Hersteller gehen inzwischen eigene Wege. (15) ___ Ein Teil der Kunden scheint diese Initiativen zu schätzen und kauft gezielt bei ihnen ein.""",
+Einige Hersteller gehen inzwischen eigene Wege. (15) ___ Ein Teil der Kunden scheint diese Initiativen zu schätzen und kauft gezielt bei ihnen ein. Eine kleine Molkerei im Allgäu etwa füllt ihren Joghurt wieder in Gläser und freut sich über die vielen Zuschriften. Eine ältere Dame schrieb, so habe die Küche ihrer Mutter ausgesehen, und bestellte gleich zwanzig Stück.""",
   ["Eine Glasflasche kann bis zu fünfzigmal wieder befüllt werden.",
    "Sie sind leichter zu transportieren und benötigen weniger Platz im Lager.",
    "Viele achten beim Kauf vor allem auf den Preis, und Einweggetränke sind oft billiger.",
@@ -1324,17 +1324,17 @@ B2(17,
    ("Wer hat durch die Erfahrung mit Kindern ihren Berufswunsch gefunden?","a","Quiere ser profesora."),
    ("Wer ist mit einem handwerklichen Beruf glücklicher?","b","Formación de carpintero.")]),
  ("Leben im Takt der Gezeiten",
-  """Die Halligen im nordfriesischen Wattenmeer gehören zu den ungewöhnlichsten Orten Deutschlands. (10) ___ Bei Sturmflut stehen sie fast vollständig unter Wasser; nur die Häuser auf den künstlich aufgeschütteten Hügeln, den Warften, ragen dann noch heraus.
+  """Die Halligen im nordfriesischen Wattenmeer gehören zu den ungewöhnlichsten Orten Deutschlands. (10) ___ Bei Sturmflut stehen sie fast vollständig unter Wasser; nur die Häuser auf den künstlich aufgeschütteten Hügeln, den Warften, ragen dann noch heraus. „Landunter“ nennen die Bewohner diesen Zustand, der im Winter mehrmals vorkommt. Dann holen sie die Tiere in den Stall, schließen die Fenster und warten ab.
 
-Auf den zehn Halligen leben insgesamt nur rund 250 Menschen. (11) ___ Die meisten arbeiten in der Landwirtschaft, im Tourismus oder im Küstenschutz.
+Auf den zehn Halligen leben insgesamt nur rund 250 Menschen. (11) ___ Die meisten arbeiten in der Landwirtschaft, im Tourismus oder im Küstenschutz. In der kleinsten Schule wird manchmal ein einziges Kind unterrichtet. Fällt es wegen einer Erkältung aus, hat auch die Lehrerin frei.
 
-Das Leben auf der Hallig verlangt Anpassungsfähigkeit. (12) ___ Wer zum Arzt muss oder größere Einkäufe erledigen will, ist oft einen ganzen Tag unterwegs.
+Das Leben auf der Hallig verlangt Anpassungsfähigkeit. (12) ___ Wer zum Arzt muss oder größere Einkäufe erledigen will, ist oft einen ganzen Tag unterwegs. Deshalb steht in jedem Haus eine große Gefriertruhe, und wer etwas vergessen hat, fragt eben nebenan, ob noch Mehl da ist.
 
-Trotzdem wollen viele Halligbewohner nirgendwo anders leben. (13) ___ Im Winter, wenn keine Touristen kommen, rückt die Gemeinschaft eng zusammen.
+Trotzdem wollen viele Halligbewohner nirgendwo anders leben. (13) ___ Im Winter, wenn keine Touristen kommen, rückt die Gemeinschaft eng zusammen. Man trifft sich zum Kartenspielen, repariert Zäune und Netze oder bereitet das Fest im Februar vor, bei dem große Feuer angezündet werden.
 
-Der Klimawandel bedroht diese Lebensweise jedoch zunehmend. (14) ___ Deshalb werden die Warften seit einigen Jahren erhöht und verstärkt.
+Der Klimawandel bedroht diese Lebensweise jedoch zunehmend. (14) ___ Deshalb werden die Warften seit einigen Jahren erhöht und verstärkt. Einige der alten Häuser wurden dafür abgerissen und auf höherem Boden neu gebaut, mit einem besonders festen Raum unter dem Dach, in den sich im Notfall alle retten können.
 
-Ob die Halligen langfristig bewohnbar bleiben, weiß niemand genau. (15) ___ Doch die Bewohner sind entschlossen, ihre Heimat so lange wie möglich zu verteidigen.""",
+Ob die Halligen langfristig bewohnbar bleiben, weiß niemand genau. (15) ___ Doch die Bewohner sind entschlossen, ihre Heimat so lange wie möglich zu verteidigen. „Mein Großvater hat auch schon gehört, dass hier bald Schluss ist“, sagt ein Landwirt, dessen Familie seit neun Generationen hier lebt. Er habe trotzdem gerade einen neuen Stall gebaut.""",
   ["Mit steigendem Meeresspiegel werden Sturmfluten häufiger und heftiger.",
    "Es sind winzige Inseln ohne Deich, die nur wenig über dem Meeresspiegel liegen.",
    "Fähren fahren nur zu bestimmten Zeiten und bei schlechtem Wetter manchmal gar nicht.",
@@ -1409,17 +1409,17 @@ B2(18,
    ("Wer findet, dass bestimmte Kontakte oberflächlich bleiben?","b","Más trueque que vecindad."),
    ("Wer war mit der Resonanz nur teilweise zufrieden?","a","Solo vino la mitad.")]),
  ("Wandern als Trend",
-  """Lange Zeit galt Wandern als Hobby für Rentner mit Kniebundhosen. (10) ___ Nach Angaben des Deutschen Wanderverbands wandern heute mehr als 40 Millionen Deutsche zumindest gelegentlich.
+  """Lange Zeit galt Wandern als Hobby für Rentner mit Kniebundhosen. (10) ___ Nach Angaben des Deutschen Wanderverbands wandern heute mehr als 40 Millionen Deutsche zumindest gelegentlich. Wer heute an einem Sonntag im Oktober unterwegs ist, begegnet Familien mit Tragetuch, Studentengruppen und Paaren, die unterwegs per Kopfhörer Podcasts hören.
 
-Besonders auffällig ist, dass immer mehr junge Menschen die Wanderschuhe schnüren. (11) ___ Für viele ist eine Tour am Wochenende ein bewusster Ausgleich zum Alltag vor dem Bildschirm.
+Besonders auffällig ist, dass immer mehr junge Menschen die Wanderschuhe schnüren. (11) ___ Für viele ist eine Tour am Wochenende ein bewusster Ausgleich zum Alltag vor dem Bildschirm. Ausrüster haben sich darauf eingestellt und verkaufen Jacken in leuchtenden Farben, die man genauso gut im Café tragen kann.
 
-Davon profitieren vor allem die Mittelgebirge. (12) ___ Hotels und Gasthöfe in diesen Regionen verzeichnen steigende Übernachtungszahlen.
+Davon profitieren vor allem die Mittelgebirge. (12) ___ Hotels und Gasthöfe in diesen Regionen verzeichnen steigende Übernachtungszahlen. Mancher Wirt, der schon ans Aufhören gedacht hatte, stellt wieder Personal ein und schreibt vegane Knödel auf die Karte.
 
-Doch der Boom bringt auch Probleme mit sich. (13) ___ An schönen Wochenenden sind die Parkplätze in der Sächsischen Schweiz oder im Harz oft schon morgens um neun belegt.
+Doch der Boom bringt auch Probleme mit sich. (13) ___ An schönen Wochenenden sind die Parkplätze in der Sächsischen Schweiz oder im Harz oft schon morgens um neun belegt. Anwohner beschweren sich über zugeparkte Einfahrten, und auf schmalen Pfaden muss man warten, bis alle vor einem ihr Bild gemacht haben.
 
-Naturschützer warnen außerdem vor Schäden. (14) ___ Seltene Pflanzen werden zertrampelt, und Tiere werden in ihren Ruhezonen gestört.
+Naturschützer warnen außerdem vor Schäden. (14) ___ Seltene Pflanzen werden zertrampelt, und Tiere werden in ihren Ruhezonen gestört. Oft geschieht das aus reiner Unkenntnis. Eine Rangerin im Harz erzählt, die meisten seien sofort einsichtig, wenn man ihnen freundlich erkläre, wer da gerade im Gras brütet.
 
-Einige Regionen versuchen deshalb, die Besucherströme zu lenken. (15) ___ Andere setzen auf Busse, die Wanderer von den Bahnhöfen direkt zu den Startpunkten bringen.""",
+Einige Regionen versuchen deshalb, die Besucherströme zu lenken. (15) ___ Andere setzen auf Busse, die Wanderer von den Bahnhöfen direkt zu den Startpunkten bringen. Auch der Zeitpunkt macht einen Unterschied: Wer an einem Mittwoch im November losgeht, hat den Wald oft für sich allein. Man braucht nur eine Thermoskanne und etwas Freude an schlechtem Wetter.""",
   ["Wer die ausgeschilderten Wege verlässt, richtet oft unbemerkt großen Schaden an.",
    "Doch dieses Bild hat sich gründlich gewandelt.",
    "Beliebte Ziele sind zeitweise völlig überlaufen.",
@@ -1494,17 +1494,17 @@ B2(19,
    ("Wer setzt heute auf kleine, dauerhafte Veränderungen?","b","Comer más consciente y moverse."),
    ("Wer hat messbare Erfolge erzielt?","a","Valores normales y doce kilos menos.")]),
  ("Ein Museum für alle",
-  """Museen gelten vielen als Orte für Bildungsbürger. (10) ___ Laut einer Studie besucht fast die Hälfte der Deutschen nie ein Museum.
+  """Museen gelten vielen als Orte für Bildungsbürger. (10) ___ Laut einer Studie besucht fast die Hälfte der Deutschen nie ein Museum. Viele erinnern sich nur an einen Schulausflug, bei dem man nichts anfassen und nicht laut sprechen durfte.
 
-Das will das Stadtmuseum in Dresden ändern. (11) ___ Seitdem ist die Zahl der Besucher um ein Drittel gestiegen.
+Das will das Stadtmuseum in Dresden ändern. (11) ___ Seitdem ist die Zahl der Besucher um ein Drittel gestiegen. An manchen Wochenenden stehen jetzt Kinderwagen vor dem Eingang, und in der Halle hört man es lachen. Das Aufsichtspersonal musste sich daran erst gewöhnen.
 
-Ein wichtiger Baustein ist die Sprache. (12) ___ Zusätzlich gibt es Audioguides in zwölf Sprachen und in Gebärdensprache.
+Ein wichtiger Baustein ist die Sprache. (12) ___ Zusätzlich gibt es Audioguides in zwölf Sprachen und in Gebärdensprache. Davon haben nicht nur Menschen etwas, die gerade erst Deutsch lernen. Auch viele andere lesen lieber fünf klare Sätze als eine ganze Tafel voller Fremdwörter.
 
-Auch inhaltlich hat sich das Museum geöffnet. (13) ___ So erzählen in einer Ausstellung über die Stadtgeschichte auch Zugewanderte von ihrem Leben in Dresden.
+Auch inhaltlich hat sich das Museum geöffnet. (13) ___ So erzählen in einer Ausstellung über die Stadtgeschichte auch Zugewanderte von ihrem Leben in Dresden. Neben alten Stadtplänen und Uniformen steht nun auch der Kochtopf, mit dem eine Familie in den Achtzigerjahren aus Vietnam angekommen ist.
 
-Nicht alle sind von dem neuen Kurs begeistert. (14) ___ Sie befürchten, dass die wissenschaftliche Qualität unter der Vereinfachung leidet.
+Nicht alle sind von dem neuen Kurs begeistert. (14) ___ Sie befürchten, dass die wissenschaftliche Qualität unter der Vereinfachung leidet. Einer von ihnen schrieb in einer Lokalzeitung, man dürfe Besuchern durchaus etwas zumuten. Wer alles vorgekaut bekomme, habe am Ende nichts gelernt.
 
-Die Museumsleitung hält dagegen. (15) ___ Ein Museum, das niemand besuche, erfülle seinen Zweck nicht.""",
+Die Museumsleitung hält dagegen. (15) ___ Ein Museum, das niemand besuche, erfülle seinen Zweck nicht. Im Übrigen habe niemand die ausführlichen Kataloge abgeschafft. Wer mehr wissen wolle, könne sie nach wie vor im Lesesaal nachschlagen. Der ist seit der Öffnung ebenfalls voller geworden.""",
   ["Seit zwei Jahren ist der Eintritt dort frei, und sonntags gibt es Führungen für Familien.",
    "Alle Ausstellungstexte werden inzwischen auch in einfacher Sprache angeboten.",
    "Manche Historiker sehen die Entwicklung kritisch.",
@@ -1579,17 +1579,17 @@ B2(20,
    ("Wer erklärt die frühere Abneigung mit äußeren Erwartungen?","a","El problema era la presión."),
    ("Wer beobachtet, dass viele Kinder kaum Zugang zu Musik haben?","d","Nunca han tocado un instrumento en casa.")]),
  ("Die Zukunft des Bargeldautomaten",
-  """In vielen kleinen Gemeinden ist der Geldautomat inzwischen verschwunden. (10) ___ Allein in den letzten fünf Jahren wurden in Deutschland mehrere Tausend Geräte abgebaut.
+  """In vielen kleinen Gemeinden ist der Geldautomat inzwischen verschwunden. (10) ___ Allein in den letzten fünf Jahren wurden in Deutschland mehrere Tausend Geräte abgebaut. Zurück bleibt oft nur ein heller Fleck an der Wand und ein Zettel, auf dem steht, wo sich der nächste befindet, manchmal zwölf Kilometer weiter.
 
-Für die Banken ist die Rechnung einfach. (11) ___ Hinzu kommt, dass Automaten immer häufiger gesprengt werden, was hohe Schäden verursacht.
+Für die Banken ist die Rechnung einfach. (11) ___ Hinzu kommt, dass Automaten immer häufiger gesprengt werden, was hohe Schäden verursacht. Einige Häuser haben ihre Geräte deshalb nachts abgeschaltet oder mit Farbpatronen ausgestattet, die die Scheine unbrauchbar machen.
 
-Besonders ältere Menschen sind von der Entwicklung betroffen. (12) ___ Wer kein Auto hat, muss für ein paar Scheine oft eine lange Busfahrt in Kauf nehmen.
+Besonders ältere Menschen sind von der Entwicklung betroffen. (12) ___ Wer kein Auto hat, muss für ein paar Scheine oft eine lange Busfahrt in Kauf nehmen. Eine Rentnerin aus der Eifel erzählt, sie lasse sich inzwischen von ihrem Enkel Geld mitbringen. Angenehm sei ihr das nicht, denn damit wisse er auch immer, wie viel sie ausgebe.
 
-Einige Gemeinden haben reagiert. (13) ___ In anderen Orten kommt einmal pro Woche ein „rollender Bankschalter“, ein Bus mit Geldautomat und Beratung.
+Einige Gemeinden haben reagiert. (13) ___ In anderen Orten kommt einmal pro Woche ein „rollender Bankschalter“, ein Bus mit Geldautomat und Beratung. Mittwochs um zehn bildet sich auf dem Marktplatz dann eine kleine Schlange. Viele kommen auch, um ein wenig zu reden.
 
-Auch der Einzelhandel springt ein. (14) ___ Das ist für die Kunden bequem und für die Geschäfte ein Weg, Bargeld aus der Kasse loszuwerden.
+Auch der Einzelhandel springt ein. (14) ___ Das ist für die Kunden bequem und für die Geschäfte ein Weg, Bargeld aus der Kasse loszuwerden. Meist muss man allerdings zuerst für einen bestimmten Betrag Waren kaufen, und wenn abends die Kasse leer ist, hat man Pech gehabt.
 
-Verbraucherschützer fordern dennoch, dass der Zugang zu Bargeld gesetzlich garantiert wird. (15) ___ Solange viele Menschen auf Münzen und Scheine angewiesen sind, dürfe es nicht vom Wohnort abhängen, ob man an sein Geld kommt.""",
+Verbraucherschützer fordern dennoch, dass der Zugang zu Bargeld gesetzlich garantiert wird. (15) ___ Solange viele Menschen auf Münzen und Scheine angewiesen sind, dürfe es nicht vom Wohnort abhängen, ob man an sein Geld kommt. Dabei geht es nicht nur um Bequemlichkeit. Auch bei einem längeren Stromausfall oder einer technischen Störung, so argumentieren sie, sei es beruhigend, wenn noch etwas im Portemonnaie stecke.""",
   ["Sie zahlen selbst für einen Automaten im Rathaus oder in der Apotheke.",
    "Sie zahlen häufiger bar und sind weniger mit Onlinebanking vertraut.",
    "Ein Automat kostet in Wartung und Betrieb mehrere Tausend Euro im Jahr, wird aber kaum noch genutzt.",
