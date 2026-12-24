@@ -745,7 +745,7 @@ public class ExamenActivity extends Activity {
             if (hecho[ti]) continue;
             // Mismo texto que la última vez: vale la corrección guardada, sin gastar otra petición.
             org.json.JSONObject g = Corrector.guardada(this, mo.id, ti);
-            if (g != null && textos[ti].equals(g.optString("texto"))) { corregido[ti] = g; hecho[ti] = true; }
+            if (Corrector.vale(g, textos[ti])) { corregido[ti] = g; hecho[ti] = true; }
         }
         pintaSinSaltar();
         final android.content.Context app = getApplicationContext();
@@ -779,21 +779,18 @@ public class ExamenActivity extends Activity {
         } }, "memo-corrector").start();
     }
 
-    /** Media de los Teile: los escritos con la nota de Gemini y los formularios con sus aciertos. */
+    /** Porcentaje de los puntos del módulo: los textos según su baremo y los formularios a punto por hueco. */
     int notaCorregida() {
-        float suma = 0;
-        int n = 0;
+        double tiene = 0, max = 0;
         for (int ti = 0; ti < m.teile.size(); ti++) {
             Examen.Teil t = m.teile.get(ti);
-            if (t.escribir != null) { n++; if (corregido[ti] != null) suma += Corrector.nota(corregido[ti]); }
-            if (!t.items.isEmpty()) {
-                int a = 0;
-                for (int k = 0; k < t.items.size(); k++) if (bien(ti, k)) a++;
-                n++;
-                suma += 100f * a / t.items.size();
+            if (t.escribir != null) {
+                if (corregido[ti] != null) { double[] p = Corrector.puntos(corregido[ti]); tiene += p[0]; max += p[1]; }
+                else max += Baremo.de(m, m.practica && m.teil > 0 ? m.teil : ti + 1, t.escribir).maximo();   // en blanco
             }
+            for (int k = 0; k < t.items.size(); k++) { max++; if (bien(ti, k)) tiene++; }
         }
-        return Math.round(suma / Math.max(1, n));
+        return (int) Math.round(100 * tiene / Math.max(1, max));
     }
 
     void apunta(int pct) {
