@@ -127407,19 +127407,27 @@
        ],
        [
         "F2",
-        "Die Luft in der Innenstadt ist schlecht, und es ist sehr laut. Außerdem gibt es kaum Platz für Fußgänger und Radfahrer. Wir wollen, dass die Menschen gern in die Stadt kommen und sich dort aufhalten."
+        "Die Luft in der Innenstadt ist schlecht, und es ist sehr laut. Außerdem gibt es kaum Platz für Fußgänger und Radfahrer. Wir wollen, dass die Menschen gern in die Stadt kommen und sich dort aufhalten. Vor dreißig Jahren war der alte Marktplatz ein Treffpunkt, heute ist er ein großer Parkplatz mit einer Kirche in der Mitte. Letzte Woche habe ich dort einen Vater gesehen, der seinen Kinderwagen zwischen den Autos hindurch heben musste."
        ],
        [
         "M1",
-        "Das wollen wir Händler auch. Aber viele meiner Kunden kommen mit dem Auto, vor allem ältere Menschen und Leute aus den Dörfern. Wenn sie nicht mehr parken können, kaufen sie im Internet."
+        "Das wollen wir Händler auch. Aber viele meiner Kunden kommen mit dem Auto, vor allem ältere Menschen und Leute aus den Dörfern. Von den Bussen aus den Dörfern fährt der letzte schon um kurz nach sechs. Wenn sie nicht mehr parken können, kaufen sie im Internet. Dabei kann man Schuhe im Internet gar nicht richtig anprobieren! Die Hälfte schicken die Leute dann wieder zurück."
+       ],
+       [
+        "F1",
+        "Haben Sie denn auch einen eigenen Onlineshop?"
+       ],
+       [
+        "M1",
+        "Mein Sohn hat einen eingerichtet. Aber was meine Kunden suchen, ist die Beratung. Ich habe Familien, die schon in der dritten Generation zu mir kommen."
        ],
        [
         "F2",
-        "Wir bauen am Stadtrand drei neue Parkhäuser. Von dort fahren kleine Elektrobusse alle fünf Minuten ins Zentrum, kostenlos."
+        "Wir bauen am Stadtrand drei neue Parkhäuser. Von dort fahren kleine Elektrobusse alle fünf Minuten ins Zentrum, kostenlos. Die Busse fahren von sechs Uhr früh bis Mitternacht, und Kinderwagen und Rollstühle passen auch hinein. Das erste Parkhaus ist schon fast fertig, es öffnet im März."
        ],
        [
         "M1",
-        "Das klingt gut, aber wer trägt die schweren Einkaufstüten?"
+        "Bei uns kaufen manche Kunden vor dem Winter Stiefel für die ganze Familie. Das klingt gut, aber wer trägt die schweren Einkaufstüten?"
        ],
        [
         "F2",
@@ -127427,27 +127435,55 @@
        ],
        [
         "F1",
-        "Gibt es Erfahrungen aus anderen Städten?"
+        "Ich habe gelesen, dass wir nicht die Ersten sind. Gibt es Erfahrungen aus anderen Städten?"
        ],
        [
         "F2",
-        "Ja, sehr gute. In vielen Städten sind nach einiger Zeit sogar mehr Menschen in die Innenstadt gekommen."
+        "Ja, sehr gute. In vielen Städten sind nach einiger Zeit sogar mehr Menschen in die Innenstadt gekommen. Ich war im Frühling mit einer Gruppe in Belgien und habe mir so ein Zentrum angesehen. Dort sitzen die Leute mitten auf der Straße und spielen Schach. Ein Café neben dem anderen, und überall hört man Kinder statt Motoren."
        ],
        [
         "M1",
-        "Nach einiger Zeit, ja. Aber die ersten zwei Jahre sind für kleine Geschäfte schwer. Manche überleben das nicht."
-       ],
-       [
-        "F2",
-        "Deshalb gibt es in dieser Zeit eine finanzielle Hilfe für Geschäfte."
-       ],
-       [
-        "M1",
-        "Davon habe ich noch nichts gehört. Das muss man uns besser erklären."
+        "Nach einiger Zeit, ja. Aber die ersten zwei Jahre sind für kleine Geschäfte schwer. Manche überleben das nicht. Bei meinem Kollegen in der Nachbarstadt war es genau so: Zuerst kam die Baustelle, dann blieben die Leute weg, und im zweiten Winter hat er zugemacht."
        ],
        [
         "F1",
-        "Vielen Dank."
+        "Haben Sie Angst, dass Ihnen das auch passiert?"
+       ],
+       [
+        "M1",
+        "Natürlich habe ich Angst. Ich habe sechs Angestellte, und zwei davon sind seit über zwanzig Jahren bei mir."
+       ],
+       [
+        "F2",
+        "Diese Sorge nehmen wir im Stadtrat sehr ernst. Deshalb gibt es in dieser Zeit eine finanzielle Hilfe für Geschäfte. Wer in dieser Zeit weniger verkauft als vorher, kann einen Antrag stellen und bekommt einen Teil der Miete zurück."
+       ],
+       [
+        "M1",
+        "Davon habe ich noch nichts gehört. Das muss man uns besser erklären. Ich lese jeden Tag die Zeitung und bin im Verein der Händler, und trotzdem höre ich das hier zum ersten Mal."
+       ],
+       [
+        "F2",
+        "Dann haben wir da wohl einen Fehler gemacht, das nehme ich mit. Ich könnte in Ihren Verein kommen und den Plan dort vorstellen."
+       ],
+       [
+        "M1",
+        "Das wäre gut. Aber bringen Sie Zeit mit, da sitzen vierzig Leute mit sehr vielen Fragen!"
+       ],
+       [
+        "F2",
+        "Dann bringe ich am besten auch etwas zu essen mit."
+       ],
+       [
+        "F1",
+        "Und was wünschen Sie sich für die Stadt in zehn Jahren, Herr Engel?"
+       ],
+       [
+        "M1",
+        "Dass man immer noch meinen Laden findet. Und wenn davor ein schöner Baum steht, habe ich auch nichts dagegen."
+       ],
+       [
+        "F1",
+        "Das wünschen wir Ihnen auch. Vielen Dank Ihnen beiden für das Gespräch."
        ]
       ],
       "titulo": "Diskussion"
@@ -127963,47 +127999,87 @@
        ],
        [
         "M2",
-        "Wir haben kaum noch Fachkräfte gefunden. Mit der Vier-Tage-Woche sind wir als Arbeitgeber viel attraktiver geworden. Jetzt bekommen wir viel mehr Bewerbungen."
+        "Wir haben kaum noch Fachkräfte gefunden. Mit der Vier-Tage-Woche sind wir als Arbeitgeber viel attraktiver geworden. Jetzt bekommen wir viel mehr Bewerbungen. Vorher hatten wir auf eine Anzeige manchmal nur zwei Antworten, und einer davon ist dann nicht einmal zum Gespräch gekommen. Wir bauen Fenster und Türen, und gute Handwerker können sich ihre Stelle heute aussuchen."
        ],
        [
         "M1",
-        "Arbeiten Ihre Mitarbeiter dann weniger?"
+        "War das Ihre eigene Idee?"
        ],
        [
         "M2",
-        "Nein, nicht weniger Stunden. Sie arbeiten an vier Tagen etwas länger, dafür ist der Freitag frei. Die meisten finden das toll."
-       ],
-       [
-        "F1",
-        "In der Pflege ist das leider nicht so einfach. Die Patienten brauchen uns jeden Tag, rund um die Uhr. Und es gibt schon jetzt zu wenig Personal."
+        "Nein, die kam von meiner Tochter. Ich habe zuerst gesagt: Das ist doch verrückt, wer nimmt denn dann am Freitag das Telefon ab?"
        ],
        [
         "M1",
-        "Würden Sie sich die Vier-Tage-Woche wünschen?"
-       ],
-       [
-        "F1",
-        "Natürlich. Aber nicht mit längeren Arbeitstagen. Unsere Schichten sind schon jetzt sehr anstrengend. Zehn Stunden am Tag schafft man in der Pflege nicht."
+        "Das klingt erst einmal nach einem Traum für jeden Angestellten. Arbeiten Ihre Mitarbeiter dann weniger?"
        ],
        [
         "M2",
-        "Das verstehe ich. Nicht jeder Beruf ist gleich. Bei uns gibt es auch Mitarbeiter, die lieber fünf Tage arbeiten. Die dürfen das auch."
+        "Nein, nicht weniger Stunden. Sie arbeiten an vier Tagen etwas länger, dafür ist der Freitag frei. Die meisten finden das toll. Einer unserer Schreiner hat in dieser Zeit seinen Garten komplett neu gemacht, ein anderer kümmert sich um seinen Vater. Und die Kunden haben sich nach ein paar Wochen daran gewöhnt."
        ],
        [
         "F1",
-        "Was wir in der Pflege brauchen, sind vor allem mehr Kolleginnen und Kollegen. Dann wären auch kürzere Wochen möglich."
+        "In der Pflege ist das leider nicht so einfach. Die Patienten brauchen uns jeden Tag, rund um die Uhr. Und es gibt schon jetzt zu wenig Personal. Wenn eine Kollegin krank wird, klingelt bei mir oft schon um fünf Uhr morgens das Telefon. Im letzten Monat habe ich an drei freien Tagen gearbeitet, weil sonst niemand da war."
        ],
        [
         "M1",
-        "Und was ist mit der Produktivität?"
+        "Können Sie da nicht einfach Nein sagen?"
+       ],
+       [
+        "F1",
+        "Theoretisch ja. Aber dann denke ich an die Kollegin, die allein mit sechsundzwanzig Patienten auf der Station steht."
+       ],
+       [
+        "M1",
+        "Man hört, wie sehr Sie das beschäftigt. Würden Sie sich die Vier-Tage-Woche wünschen?"
+       ],
+       [
+        "F1",
+        "Natürlich. Aber nicht mit längeren Arbeitstagen. Unsere Schichten sind schon jetzt sehr anstrengend. Zehn Stunden am Tag schafft man in der Pflege nicht. Nach acht Stunden tut mir alles weh, und ich darf mir trotzdem keinen Fehler erlauben. Wenn ich müde bin und die falsche Tablette gebe, dann ist das etwas anderes als ein schiefes Fenster."
        ],
        [
         "M2",
-        "Die ist sogar gestiegen. Die Leute sind ausgeruhter und seltener krank."
+        "Da gebe ich Ihnen vollkommen recht. Ein schiefes Fenster kann ich am nächsten Tag reparieren. Das verstehe ich. Nicht jeder Beruf ist gleich. Bei uns gibt es auch Mitarbeiter, die lieber fünf Tage arbeiten. Und auch im selben Betrieb sind die Menschen verschieden. Die dürfen das auch. Eine Mitarbeiterin holt zum Beispiel jeden Tag um drei ihre Kinder ab, für die wäre ein langer Tag unmöglich."
+       ],
+       [
+        "F1",
+        "Was wir in der Pflege brauchen, sind vor allem mehr Kolleginnen und Kollegen. Dann wären auch kürzere Wochen möglich. Viele haben in den letzten Jahren aufgehört und sitzen jetzt an der Kasse oder im Büro. Einige würden sogar zurückkommen, wenn die Pläne besser wären und man sich auf sein freies Wochenende verlassen könnte."
        ],
        [
         "M1",
-        "Vielen Dank."
+        "Wären Sie dafür auch bereit, auf einen Teil des Gehalts zu verzichten?"
+       ],
+       [
+        "F1",
+        "Auf einen kleinen Teil, ja. Zeit ist mir im Moment wichtiger als ein neues Auto."
+       ],
+       [
+        "M1",
+        "Viele Chefs haben ja Angst, dass am Ende weniger geschafft wird, Herr Fuchs. Und was ist mit der Produktivität?"
+       ],
+       [
+        "M2",
+        "Die ist sogar gestiegen. Das hat mich selbst am meisten überrascht. Die Leute sind ausgeruhter und seltener krank. Und sie überlegen sich genauer, was wirklich nötig ist. Unsere Besprechungen haben früher zwei Stunden gedauert, heute reden wir zwanzig Minuten im Stehen."
+       ],
+       [
+        "F1",
+        "Das würde ich mir auf meiner Station auch wünschen!"
+       ],
+       [
+        "M2",
+        "Dann schicken Sie doch einmal Ihren Chef zu uns, ich zeige ihm gern alles."
+       ],
+       [
+        "M1",
+        "Und was machen Sie selbst am Freitag, Herr Fuchs?"
+       ],
+       [
+        "M2",
+        "Offiziell habe ich frei. Meistens sitze ich dann allein im Büro, weil es da so schön ruhig ist. Meine Frau findet das gar nicht lustig."
+       ],
+       [
+        "M1",
+        "Dann wünsche ich Ihnen, dass Sie es auch noch lernen. Vielen Dank Ihnen beiden."
        ]
       ],
       "titulo": "Diskussion"
@@ -128511,47 +128587,87 @@
        ],
        [
         "F2",
-        "Wir haben gemerkt, dass Hausaufgaben vor allem die Kinder benachteiligen, deren Eltern nicht helfen können. Manche Eltern arbeiten lange oder sprechen nicht gut Deutsch. Jetzt üben die Kinder in der Schule, in speziellen Lernzeiten, und wir Lehrer können helfen."
-       ],
-       [
-        "M1",
-        "Das klingt gut. Bei uns zu Hause gab es jeden Abend Streit wegen der Hausaufgaben. Mein Sohn wollte lieber spielen, und ich war nach der Arbeit müde."
+        "Wir haben gemerkt, dass Hausaufgaben vor allem die Kinder benachteiligen, deren Eltern nicht helfen können. Manche Eltern arbeiten lange oder sprechen nicht gut Deutsch. Jetzt üben die Kinder in der Schule, in speziellen Lernzeiten, und wir Lehrer können helfen. Wir haben dafür die Nachmittage ganz anders geplant. In jedem Raum gibt es eine ruhige Ecke, Kopfhörer gegen den Lärm und eine Kiste mit Spielen für alle, die schon fertig sind."
        ],
        [
         "F1",
-        "Dann sind Sie also auch dafür, sie abzuschaffen?"
-       ],
-       [
-        "M1",
-        "Nicht ganz. Ich möchte schon wissen, was mein Kind in der Schule lernt. Durch die Hausaufgaben habe ich das gesehen."
+        "Und das ging von heute auf morgen?"
        ],
        [
         "F2",
-        "Das verstehe ich. Deshalb schicken wir den Eltern jede Woche einen kurzen Bericht. Und einmal im Monat gibt es einen Elternabend."
+        "Nein, wir haben ein ganzes Jahr daran gearbeitet, und am Anfang war es oft noch sehr laut."
        ],
        [
         "M1",
-        "Und was ist mit dem Lesen? Das muss man doch auch zu Hause üben."
-       ],
-       [
-        "F2",
-        "Da haben Sie recht. Lesen ist die Ausnahme. Wir empfehlen, jeden Tag zwanzig Minuten mit dem Kind zu lesen. Aber das soll Spaß machen und keine Pflicht sein."
-       ],
-       [
-        "M1",
-        "Das machen wir sowieso, am liebsten vor dem Schlafengehen."
+        "Das klingt gut. Bei uns zu Hause gab es jeden Abend Streit wegen der Hausaufgaben. Ich kenne beide Seiten, denn meine Tochter ist schon in der siebten Klasse. Mein Sohn wollte lieber spielen, und ich war nach der Arbeit müde. Einmal hat er sein Heft im Garten versteckt und behauptet, die Katze war es. Dabei haben wir gar keine Katze!"
        ],
        [
         "F1",
-        "Haben sich die Noten verändert?"
+        "Das ist ja eine schöne Geschichte. Dann sind Sie also auch dafür, sie abzuschaffen?"
+       ],
+       [
+        "M1",
+        "Nicht ganz. Ich möchte schon wissen, was mein Kind in der Schule lernt. Durch die Hausaufgaben habe ich das gesehen. Wenn er bei den Aufgaben lange gebraucht hat, wusste ich, dass er etwas nicht verstanden hat. Wenn ich ihn heute frage, wie es war, sagt er immer nur: gut."
        ],
        [
         "F2",
-        "Nein, die Leistungen sind gleich geblieben. Aber die Kinder sind entspannter."
+        "Das sagen alle! Fragen Sie lieber: Worüber hast du heute gelacht? Dann erzählen sie plötzlich ganz viel. Das verstehe ich. Deshalb schicken wir den Eltern jede Woche einen kurzen Bericht. Man möchte ja teilnehmen und nicht erst beim Zeugnis erfahren, dass etwas nicht stimmt. Und einmal im Monat gibt es einen Elternabend. Wer da nicht kommen kann, darf mich auch jeden Donnerstag nach dem Unterricht anrufen."
        ],
        [
         "F1",
-        "Vielen Dank."
+        "Ist das nicht sehr viel zusätzliche Arbeit für Sie?"
+       ],
+       [
+        "F2",
+        "Es kostet Zeit, ja. Aber früher habe ich jeden Tag vierundzwanzig Hefte korrigiert, das fällt jetzt weg."
+       ],
+       [
+        "M1",
+        "Und was ist mit dem Lesen? So ein Bericht wäre für mich wirklich eine große Hilfe. Das muss man doch auch zu Hause üben."
+       ],
+       [
+        "F2",
+        "Da haben Sie recht. Lesen ist die Ausnahme. Wir empfehlen, jeden Tag zwanzig Minuten mit dem Kind zu lesen. Aber das soll Spaß machen und keine Pflicht sein. Ob es ein Comic ist oder ein Buch über Bagger, ist völlig egal. Manche Kinder lesen auch ihrem Hund etwas vor, der korrigiert sie wenigstens nicht."
+       ],
+       [
+        "F1",
+        "Und wenn es zu Hause gar keine Bücher gibt?"
+       ],
+       [
+        "F2",
+        "Dann nehmen sie eins aus unserer kleinen Schulbibliothek mit, und wir haben auch viele zweisprachige."
+       ],
+       [
+        "M1",
+        "Das machen wir sowieso, am liebsten vor dem Schlafengehen. Mein Sohn liest eine Seite und ich die nächste. Im Moment ist es eine Geschichte über einen Piraten, der nicht schwimmen kann. Leider schlafe ich dabei oft vor ihm ein."
+       ],
+       [
+        "F1",
+        "Kritiker sagen ja, dass die Kinder ohne diese Übung schlechter werden. Haben sich die Noten verändert?"
+       ],
+       [
+        "F2",
+        "Nein, die Leistungen sind gleich geblieben. Aber die Kinder sind entspannter. Es gibt weniger Bauchschmerzen am Morgen, und die Kinder kommen lieber zu uns. Eine Schülerin hat mir gesagt, dass sie jetzt endlich Zeit für ihre Trompete hat."
+       ],
+       [
+        "M1",
+        "Bei der Trompete bin ich mir nicht sicher, ob sich die Nachbarn auch freuen."
+       ],
+       [
+        "F1",
+        "Und wie ist es später? Auf der nächsten Schule bekommen sie dann doch wieder Aufgaben für zu Hause."
+       ],
+       [
+        "F2",
+        "Ja, darauf bereiten wir sie im letzten Jahr vor. Sie lernen, ihre Zeit selbst zu planen, das ist wichtiger als zehn Rechnungen am Küchentisch."
+       ],
+       [
+        "M1",
+        "Das müsste meine Tochter auch noch lernen, die fängt immer erst um neun Uhr abends an."
+       ],
+       [
+        "F1",
+        "Da ist sie sicher nicht die Einzige. Vielen Dank Ihnen beiden für das Gespräch."
        ]
       ],
       "titulo": "Diskussion"
@@ -129051,43 +129167,95 @@
        ],
        [
         "M2",
-        "Sehr gut. Mein Hund Bruno ist ein kleiner Terrier. Er braucht nicht so viel Platz. Wichtig ist nur, dass er genug Bewegung bekommt. Wir gehen dreimal am Tag raus, morgens eine Stunde im Park."
-       ],
-       [
-        "F1",
-        "Das ist vorbildlich. Leider sehe ich in meiner Praxis oft Hunde, die zu wenig Bewegung haben. Viele Menschen kaufen einen großen Hund und merken dann, dass sie keine Zeit für ihn haben."
+        "Sehr gut. Mein Hund Bruno ist ein kleiner Terrier. Er braucht nicht so viel Platz. Wichtig ist nur, dass er genug Bewegung bekommt. Wir gehen dreimal am Tag raus, morgens eine Stunde im Park. Danach schläft er zufrieden unter meinem Schreibtisch, und ich kann arbeiten."
        ],
        [
         "M1",
-        "Was raten Sie Menschen, die sich ein Tier anschaffen wollen?"
+        "Und was sagen Ihre Nachbarn, wenn er bellt?"
+       ],
+       [
+        "M2",
+        "Er bellt fast nur, wenn der Briefträger kommt. Ich habe mich am Anfang bei allen vorgestellt, das hilft. Die alte Dame von unten hat inzwischen immer einen Keks für ihn."
        ],
        [
         "F1",
-        "Sich vorher gut zu informieren. Ein Hund lebt zwölf bis fünfzehn Jahre. Man muss auch an die Kosten denken, zum Beispiel für den Tierarzt."
-       ],
-       [
-        "M2",
-        "Das stimmt. Bruno hatte letztes Jahr eine Operation, das hat fast tausend Euro gekostet. Zum Glück hatte ich eine Versicherung."
+        "Das ist vorbildlich. Leider sehe ich in meiner Praxis oft Hunde, die zu wenig Bewegung haben. Viele Menschen kaufen einen großen Hund und merken dann, dass sie keine Zeit für ihn haben. Neulich kam ein junges Paar mit einem riesigen Hund, der eigentlich Schafe bewachen soll. Die beiden wohnen im vierten Stock und arbeiten den ganzen Tag. Der Hund hatte aus Langeweile das halbe Sofa gefressen."
        ],
        [
         "M1",
-        "Gibt es in der Stadt genug Platz für Hunde?"
-       ],
-       [
-        "M2",
-        "Zu wenig. Es gibt nur eine Hundewiese, wo Hunde ohne Leine laufen dürfen. Und die ist am Wochenende total voll."
+        "Und was wurde aus ihm?"
        ],
        [
         "F1",
-        "Ich finde, die Stadt sollte mehr Flächen schaffen. Aber auch die Hundebesitzer müssen sich an Regeln halten, zum Beispiel den Hundekot wegräumen."
-       ],
-       [
-        "M2",
-        "Da haben Sie völlig recht. Leider machen das nicht alle."
+        "Zum Glück haben wir einen Hof auf dem Land gefunden, dort geht es ihm jetzt wunderbar."
        ],
        [
         "M1",
-        "Vielen Dank."
+        "Solche Geschichten hört man leider immer wieder. Was raten Sie Menschen, die sich ein Tier anschaffen wollen?"
+       ],
+       [
+        "F1",
+        "Sich vorher gut zu informieren. Ein Hund lebt zwölf bis fünfzehn Jahre. Man muss auch an die Kosten denken, zum Beispiel für den Tierarzt. Vor jedem Kauf empfehle ich, mindestens ein paar Wochen lang mit einem Hund aus dem Tierheim spazieren zu gehen. Dann merkt man schnell, ob man das auch bei Regen und Schnee möchte. Und für manche ist eine Katze oder ein Aquarium einfach die bessere Lösung."
+       ],
+       [
+        "M2",
+        "Das stimmt. Bruno hatte letztes Jahr eine Operation, das hat fast tausend Euro gekostet. Zum Glück hatte ich eine Versicherung. Er hatte beim Spielen ein Stück Plastik verschluckt. Vier Tage lang durfte er nichts Richtiges fressen und hat mich angesehen, als wäre ich daran schuld."
+       ],
+       [
+        "F1",
+        "Das kenne ich, dieser Blick ist wirklich schwer auszuhalten!"
+       ],
+       [
+        "M2",
+        "Meine Freundin hat ihm dann heimlich Suppe gekocht."
+       ],
+       [
+        "M1",
+        "Wir haben über die Wohnung gesprochen, jetzt gehen wir einmal nach draußen. Gibt es in der Stadt genug Platz für Hunde?"
+       ],
+       [
+        "M2",
+        "Zu wenig. Es gibt nur eine Hundewiese, wo Hunde ohne Leine laufen dürfen. Und die ist am Wochenende total voll. Manchmal stehen dort dreißig Tiere und ebenso viele Besitzer mit Kaffeebechern. Bruno findet das herrlich, aber die ängstlichen Hunde verstecken sich unter der Bank."
+       ],
+       [
+        "F1",
+        "Ich finde, die Stadt sollte mehr Flächen schaffen. Aber auch die Hundebesitzer müssen sich an Regeln halten, zum Beispiel den Hundekot wegräumen. Für Menschen, die Angst vor Hunden haben, ist es auch wichtig, dass die Leine wirklich dran bleibt. Ich habe selbst eine Schwester, die als Kind gebissen wurde und bis heute die Straßenseite wechselt."
+       ],
+       [
+        "M2",
+        "Da haben Sie völlig recht. Leider machen das nicht alle. Letzte Woche bin ich selbst hineingetreten, mit ganz neuen Schuhen! Dabei hängen an jeder Ecke kostenlose Tüten."
+       ],
+       [
+        "M1",
+        "Haben Sie den Besitzer angesprochen?"
+       ],
+       [
+        "M2",
+        "Ja, und er hat so getan, als wäre es nicht sein Hund. Dabei hatte er die Leine noch in der Hand."
+       ],
+       [
+        "M1",
+        "Frau Wolf, haben Sie eigentlich selbst Tiere zu Hause?"
+       ],
+       [
+        "F1",
+        "Zwei alte Katzen, die niemand mehr haben wollte. Die eine sieht nichts und die andere hört nichts, zusammen kommen sie gut zurecht."
+       ],
+       [
+        "M2",
+        "Das wäre eine schöne Geschichte für ein Kinderbuch!"
+       ],
+       [
+        "M1",
+        "Und Ihr Rat zum Schluss?"
+       ],
+       [
+        "F1",
+        "Holen Sie sich ein Tier nicht, weil es niedlich ist, sondern weil Sie Ihr Leben wirklich mit ihm teilen möchten."
+       ],
+       [
+        "M1",
+        "Ein schönes Schlusswort. Vielen Dank Ihnen beiden, und viele Grüße an Bruno."
        ]
       ],
       "titulo": "Diskussion"
@@ -129591,47 +129759,79 @@
        ],
        [
         "F2",
-        "Schwierig. Ich habe schon über fünfzig Wohnungen angefragt. In meinem Haus sind von zehn Wohnungen inzwischen vier Ferienwohnungen. Die Besitzer verdienen damit viel mehr als mit normalen Mietern."
-       ],
-       [
-        "M1",
-        "Das ist auch für uns Hotels ein Problem. Ferienwohnungen müssen nicht die gleichen Regeln beachten wie wir, zum Beispiel beim Brandschutz. Das ist unfair."
+        "Schwierig. Ich habe schon über fünfzig Wohnungen angefragt. In meinem Haus sind von zehn Wohnungen inzwischen vier Ferienwohnungen. Die Besitzer verdienen damit viel mehr als mit normalen Mietern. Im Sommer rollen dort die ganze Nacht Koffer über den Flur, und jede Woche klingelt jemand bei mir und fragt nach dem Schlüssel. Ich wohne da übrigens nur noch bis Ende des Monats, dann kommt mein Vermieter selbst zurück."
        ],
        [
         "F1",
-        "Was müsste sich ändern?"
-       ],
-       [
-        "M1",
-        "Für alle sollten die gleichen Regeln gelten. Und die Stadt müsste genau kontrollieren, wer eine Wohnung an Touristen vermietet."
+        "Und was machen Sie dann?"
        ],
        [
         "F2",
-        "Ich finde, man sollte das nur erlauben, wenn man selbst in der Wohnung wohnt und sie nur für ein paar Wochen im Jahr vermietet, zum Beispiel im Urlaub."
+        "Wenn ich nichts finde, muss ich wieder zu meinen Eltern ziehen, das sind zwei Stunden Zugfahrt bis zur Universität."
        ],
        [
         "M1",
-        "Das wäre ein guter Kompromiss."
+        "Das ist auch für uns Hotels ein Problem. Ferienwohnungen müssen nicht die gleichen Regeln beachten wie wir, zum Beispiel beim Brandschutz. Ich finde es gut, dass wir hier beide sitzen, denn wir ärgern uns über dieselbe Sache. Das ist unfair. Ich musste letztes Jahr für viel Geld neue Türen einbauen, sonst hätte man mein Haus geschlossen. Nebenan schlafen acht Leute in einer Wohnung, und niemand fragt, ob es dort überhaupt einen Feuerlöscher gibt."
        ],
        [
         "F1",
-        "Gibt es auch Vorteile für die Stadt?"
+        "Von der Politik hört man bisher vor allem schöne Worte. Was müsste sich ändern?"
        ],
        [
         "M1",
-        "Natürlich, die Touristen bringen Geld in die Stadt, für Restaurants und Geschäfte."
+        "Für alle sollten die gleichen Regeln gelten. Und die Stadt müsste genau kontrollieren, wer eine Wohnung an Touristen vermietet. Im Moment gibt es dafür im Rathaus genau zwei Angestellte, für die ganze Stadt! Die können ja nicht an jeder Tür klingeln."
+       ],
+       [
+        "F1",
+        "Wie könnte das denn einfacher gehen?"
+       ],
+       [
+        "M1",
+        "Jede Wohnung bekommt eine Nummer, und ohne diese Nummer darf man sie im Internet nicht anbieten. In einigen anderen Ländern funktioniert das schon."
        ],
        [
         "F2",
-        "Aber in manchen Vierteln wohnen fast nur noch Touristen. Die Bäcker und kleinen Läden verschwinden, weil die Nachbarn fehlen."
+        "Ich finde, man sollte das nur erlauben, wenn man selbst in der Wohnung wohnt und sie nur für ein paar Wochen im Jahr vermietet, zum Beispiel im Urlaub. So habe ich es selbst einmal in Lissabon erlebt. Die Besitzerin war bei ihrer Schwester, und ich habe zwei Wochen lang ihre Blumen gegossen. Dagegen hat bestimmt niemand etwas."
        ],
        [
         "M1",
-        "Das sehe ich auch so. Ein Viertel braucht Menschen, die dort leben."
+        "Das wäre ein guter Kompromiss. Damit könnten wir Hotels gut leben, und Sie hätten vielleicht bald wieder richtige Nachbarn."
        ],
        [
         "F1",
-        "Vielen Dank."
+        "Wir wollen aber nicht vergessen, dass viele Menschen vom Tourismus leben. Gibt es auch Vorteile für die Stadt?"
+       ],
+       [
+        "M1",
+        "Natürlich, die Touristen bringen Geld in die Stadt, für Restaurants und Geschäfte. In meinem Hotel arbeiten elf Menschen, und mein Bäcker bekommt jeden Morgen eine Bestellung über neunzig Brötchen. Wir brauchen die Gäste, das möchte ich ganz klar sagen."
+       ],
+       [
+        "F2",
+        "Gegen Touristen habe ich auch gar nichts, ich reise ja selbst gern. Aber in manchen Vierteln wohnen fast nur noch Touristen. Die Bäcker und kleinen Läden verschwinden, weil die Nachbarn fehlen. In meiner Straße gab es früher einen Schuhmacher und eine kleine Buchhandlung. Jetzt stehen da drei Automaten für Schlüssel und ein Laden mit Kühlschrankmagneten."
+       ],
+       [
+        "M1",
+        "Das sehe ich auch so. Ein Viertel braucht Menschen, die dort leben. Meine Gäste fragen mich sogar danach! Sie wollen dort essen, wo auch die Leute aus der Stadt essen, und nicht nur neben anderen Reisenden sitzen."
+       ],
+       [
+        "F1",
+        "Frau Kaiser, wie geht Ihre Suche jetzt weiter?"
+       ],
+       [
+        "F2",
+        "Morgen schaue ich mir ein Zimmer an, zusammen mit ungefähr vierzig anderen. Ich bringe diesmal einen selbst gebackenen Kuchen mit."
+       ],
+       [
+        "M1",
+        "Falls es nicht klappt, rufen Sie mich an. Im Winter stehen bei mir oben zwei kleine Zimmer leer, da finden wir bestimmt eine Lösung."
+       ],
+       [
+        "F2",
+        "Wirklich? Das wäre ja fantastisch!"
+       ],
+       [
+        "F1",
+        "So etwas erleben wir hier im Studio auch nicht jeden Tag. Vielen Dank Ihnen beiden, und viel Glück morgen!"
        ]
       ],
       "titulo": "Diskussion"
@@ -130147,51 +130347,99 @@
        ],
        [
         "M2",
-        "Ehrlich gesagt weiß ich das nicht mehr. Ich bezahle alles mit dem Handy, sogar den Kaffee beim Bäcker. Das geht schnell und ist bequem."
-       ],
-       [
-        "F1",
-        "Ich bezahle fast immer bar. Dann sehe ich genau, wie viel Geld ich noch im Portemonnaie habe. Mit der Karte gibt man leicht zu viel aus."
-       ],
-       [
-        "M2",
-        "Dafür gibt es Apps. Da sieht man jede Ausgabe sofort."
-       ],
-       [
-        "F1",
-        "Für junge Leute vielleicht. Aber viele ältere Menschen kommen mit diesen Apps nicht zurecht."
+        "Ehrlich gesagt weiß ich das nicht mehr. Ich bezahle alles mit dem Handy, sogar den Kaffee beim Bäcker. Das geht schnell und ist bequem. In meiner Jackentasche habe ich neulich noch eine Münze gefunden, die lag da bestimmt seit zwei Jahren."
        ],
        [
         "M1",
-        "Gibt es auch Sicherheitsprobleme?"
+        "Und was ist, wenn ein Laden keine Karten nimmt?"
        ],
        [
         "M2",
-        "Kartenzahlung ist eigentlich sehr sicher. Wenn man das Handy verliert, kann man es sperren. Bargeld dagegen ist einfach weg."
+        "Dann gehe ich ehrlich gesagt in den nächsten."
        ],
        [
         "F1",
-        "Aber was passiert, wenn das System nicht funktioniert? Letztes Jahr hatte unser Supermarkt einen Tag lang Probleme mit den Kartengeräten. Da war ich froh über mein Bargeld."
+        "Ich bezahle fast immer bar. Dann sehe ich genau, wie viel Geld ich noch im Portemonnaie habe. Mit der Karte gibt man leicht zu viel aus. Am Monatsanfang hole ich vierhundert Euro von der Bank und lege sie in verschiedene Umschläge, einen für Lebensmittel, einen für die Enkel und einen für schöne Dinge. Wenn der letzte leer ist, dann gibt es eben kein neues Buch mehr."
        ],
        [
         "M2",
-        "Das kommt zum Glück selten vor."
+        "Dafür gibt es Apps. Dieses System mit den Umschlägen gefällt mir, das kann man aber auch digital machen. Da sieht man jede Ausgabe sofort. Meine meldet sich sogar, wenn ich in einer Woche zu oft Pizza bestellt habe."
        ],
        [
         "F1",
-        "Außerdem möchte ich nicht, dass jemand weiß, was ich kaufe. Bargeld ist privat."
+        "Das würde mich furchtbar ärgern!"
        ],
        [
         "M2",
-        "Das ist ein Argument, das verstehe ich. Ich finde, beide Möglichkeiten sollten bleiben. Jeder soll selbst entscheiden können."
+        "Mich auch, deshalb habe ich diese Funktion wieder ausgeschaltet."
        ],
        [
         "F1",
-        "Da bin ich ganz Ihrer Meinung."
+        "Für junge Leute vielleicht. Aber viele ältere Menschen kommen mit diesen Apps nicht zurecht. Meine Freundin Gerda hat letzte Woche an der Kasse dreimal die falsche Nummer eingegeben. Hinter ihr haben die Leute schon gestöhnt, und am Ende ist sie ohne ihre Einkäufe nach Hause gegangen. So etwas ist einfach unwürdig."
+       ],
+       [
+        "M2",
+        "Das tut mir leid für Ihre Freundin. Die Geräte müssten wirklich viel einfacher sein."
        ],
        [
         "M1",
-        "Vielen Dank."
+        "Das Thema Vertrauen spielt hier ja eine große Rolle. Gibt es auch Sicherheitsprobleme?"
+       ],
+       [
+        "M2",
+        "Kartenzahlung ist eigentlich sehr sicher. Wenn man das Handy verliert, kann man es sperren. Bargeld dagegen ist einfach weg. Meinem Vater wurden im Urlaub sechshundert Euro aus dem Hotelzimmer gestohlen. Die hat er natürlich nie wieder gesehen."
+       ],
+       [
+        "F1",
+        "Aber was passiert, wenn das System nicht funktioniert? Letztes Jahr hatte unser Supermarkt einen Tag lang Probleme mit den Kartengeräten. Da war ich froh über mein Bargeld. Vor mir stand ein junger Mann mit einem vollen Wagen und konnte nichts mitnehmen. Ich habe ihm dann zehn Euro geliehen, damit er wenigstens die Milch für sein Baby bekommt."
+       ],
+       [
+        "M1",
+        "Und haben Sie das Geld wiedergesehen?"
+       ],
+       [
+        "F1",
+        "Ja, zwei Tage später, mit einem großen Blumenstrauß."
+       ],
+       [
+        "M2",
+        "Das war wirklich nett von Ihnen! Das kommt zum Glück selten vor. Ich arbeite seit neun Jahren mit solchen Systemen, und meistens sind sie nach ein paar Minuten wieder da."
+       ],
+       [
+        "F1",
+        "Außerdem möchte ich nicht, dass jemand weiß, was ich kaufe. Bargeld ist privat. Ob ich mir eine Creme gegen Falten kaufe oder drei Tafeln Schokolade, das geht keinen Computer etwas an. Nachher bekomme ich dann ständig Werbung dafür."
+       ],
+       [
+        "M2",
+        "Das passiert leider wirklich. Ich habe einmal ein Geschenk für meine Nichte gekauft und danach monatelang nur noch Anzeigen für Puppen gesehen. Das ist ein Argument, das verstehe ich. Ich finde, beide Möglichkeiten sollten bleiben. In Schweden sieht man übrigens kaum noch Scheine und Münzen, und dort merkt man schon, dass einige Menschen Schwierigkeiten bekommen. Jeder soll selbst entscheiden können."
+       ],
+       [
+        "F1",
+        "Da bin ich ganz Ihrer Meinung. Und auf dem Flohmarkt oder für den Musiker auf der Straße braucht man sowieso ein paar Münzen."
+       ],
+       [
+        "M1",
+        "Dann noch eine letzte Frage: Was könnten Sie beide voneinander lernen?"
+       ],
+       [
+        "F1",
+        "Vielleicht zeigt mir Herr Schröder nachher, wie das mit dem Handy geht, nur für den Notfall."
+       ],
+       [
+        "M2",
+        "Gern! Und ich stecke mir ab heute wieder einen Zwanziger ins Portemonnaie."
+       ],
+       [
+        "F1",
+        "Haben Sie denn überhaupt noch eins?"
+       ],
+       [
+        "M2",
+        "Ich glaube schon, irgendwo in einer Schublade."
+       ],
+       [
+        "M1",
+        "Dann viel Erfolg beim Suchen! Vielen Dank Ihnen beiden."
        ]
       ],
       "titulo": "Diskussion"
@@ -130707,43 +130955,87 @@
        ],
        [
         "F2",
-        "Für mich hat das mehrere Gründe. Erstens ist die Massentierhaltung für die Tiere schlimm. Zweitens schadet zu viel Fleisch dem Klima. Und drittens kann man auch ohne Fleisch wunderbar essen. Viele meiner Gäste sind gar keine Vegetarier, sie kommen einfach, weil es ihnen schmeckt."
-       ],
-       [
-        "M1",
-        "Ich verstehe die Kritik an der Massentierhaltung. Aber auf meinem Hof leben die Rinder den ganzen Sommer draußen auf der Weide. So sollte es überall sein."
+        "Für mich hat das mehrere Gründe. Erstens ist die Massentierhaltung für die Tiere schlimm. Zweitens schadet zu viel Fleisch dem Klima. Und drittens kann man auch ohne Fleisch wunderbar essen. Bei uns gibt es zum Beispiel eine Lasagne mit Linsen, die ist jeden Abend zuerst ausverkauft. Viele meiner Gäste sind gar keine Vegetarier, sie kommen einfach, weil es ihnen schmeckt. Letzte Woche hatte ich einen Metzger zu Besuch, der hat danach nach dem Rezept gefragt."
        ],
        [
         "F1",
-        "Ist das nicht viel teurer?"
-       ],
-       [
-        "M1",
-        "Natürlich. Mein Fleisch kostet doppelt so viel wie im Supermarkt. Aber ich finde, man sollte lieber weniger Fleisch essen, dafür besseres."
+        "Haben Sie es ihm gegeben?"
        ],
        [
         "F2",
-        "Da sind wir uns einig. Das Problem ist, dass viele Menschen jeden Tag Fleisch essen und es so billig wie möglich kaufen wollen."
+        "Natürlich! Ich hoffe nur, dass er jetzt nicht sein Geschäft zumacht."
        ],
        [
         "M1",
-        "Die Kunden, die zu mir kommen, essen meistens nur einmal oder zweimal pro Woche Fleisch."
-       ],
-       [
-        "F1",
-        "Was würden Sie sich von der Politik wünschen?"
+        "Ich verstehe die Kritik an der Massentierhaltung. Aber auf meinem Hof leben die Rinder den ganzen Sommer draußen auf der Weide. So sollte es überall sein. Jedes hat bei mir einen Namen. Die Älteste heißt Berta, sie ist vierzehn und gibt schon lange keine Milch mehr. Aber sie bleibt trotzdem, meine Kinder würden sonst nie wieder mit mir sprechen."
        ],
        [
         "F2",
-        "Mehr Informationen auf der Verpackung. Man sollte sehen können, wie die Tiere gelebt haben."
-       ],
-       [
-        "M1",
-        "Und mehr Unterstützung für kleine Bauernhöfe. Viele müssen aufgeben, weil sie mit den großen Firmen nicht konkurrieren können."
+        "Das ist sehr sympathisch. Leider leben die meisten Tiere in diesem Land ganz anders."
        ],
        [
         "F1",
-        "Vielen Dank."
+        "So viel Platz und so viel Zeit, das hört sich nach einer Menge Arbeit an. Ist das nicht viel teurer?"
+       ],
+       [
+        "M1",
+        "Natürlich. Mein Fleisch kostet doppelt so viel wie im Supermarkt. Dafür schreiben mir manche, dass es schmeckt wie früher bei der Oma. Aber ich finde, man sollte lieber weniger Fleisch essen, dafür besseres."
+       ],
+       [
+        "F2",
+        "Da sind wir uns einig. Das Problem ist, dass viele Menschen jeden Tag Fleisch essen und es so billig wie möglich kaufen wollen. Im Supermarkt ist ein Kilo manchmal günstiger als ein gutes Brot, da kann doch etwas nicht stimmen. Ich komme selbst aus einer Familie, bei der jeden Mittag ein Schnitzel auf dem Tisch lag. Mein Großvater hat Gemüse immer nur Dekoration genannt."
+       ],
+       [
+        "M1",
+        "Die Kunden, die zu mir kommen, essen meistens nur einmal oder zweimal pro Woche Fleisch. Sie kommen dann mit der ganzen Familie auf den Hof, schauen sich die Tiere an und nehmen für den Sonntag etwas mit. Dabei stellen besonders die Kinder sehr gute Fragen."
+       ],
+       [
+        "F1",
+        "Welche denn zum Beispiel?"
+       ],
+       [
+        "M1",
+        "Ein Mädchen wollte wissen, ob die Kuh weiß, dass sie gegessen wird. Darauf habe ich bis heute keine gute Antwort."
+       ],
+       [
+        "F1",
+        "Das ist eine schwierige Frage, da müssten wir auch lange nachdenken. Was würden Sie sich von der Politik wünschen?"
+       ],
+       [
+        "F2",
+        "Mehr Informationen auf der Verpackung. Man sollte sehen können, wie die Tiere gelebt haben. Ein kleines Bild vom Stall würde ja schon genügen, aber bitte ein echtes! Auf den Packungen sieht man immer nur grüne Wiesen und blauen Himmel, und das hat mit der Wirklichkeit oft nichts zu tun. Und in den Schulen sollte man wieder kochen lernen, dann hat man auch mehr Ideen."
+       ],
+       [
+        "M1",
+        "Und mehr Unterstützung für kleine Bauernhöfe. Viele müssen aufgeben, weil sie mit den großen Firmen nicht konkurrieren können. Im letzten Jahr haben allein in meinem Dorf zwei Familien aufgehört. Mein Sohn überlegt noch, ob er den Hof einmal übernehmen möchte. Er sieht ja, dass ich seit elf Jahren keinen richtigen Urlaub mehr gemacht habe."
+       ],
+       [
+        "F2",
+        "Könnten Sie nicht auch direkt an Restaurants verkaufen?"
+       ],
+       [
+        "M1",
+        "An Sie wohl kaum!"
+       ],
+       [
+        "F2",
+        "Kein Fleisch, aber vielleicht Kartoffeln und Kräuter. Ich suche gerade jemanden aus der Region."
+       ],
+       [
+        "M1",
+        "Kartoffeln habe ich, und zwar sehr gute. Kommen Sie doch am Samstag vorbei, dann lernen Sie auch Berta kennen."
+       ],
+       [
+        "F1",
+        "Und was gibt es heute Abend bei Ihnen zu Hause, Herr Lang?"
+       ],
+       [
+        "M1",
+        "Pfannkuchen, die macht meine Frau jeden Mittwoch."
+       ],
+       [
+        "F1",
+        "Da bekomme ich gleich Hunger. Vielen Dank Ihnen beiden."
        ]
       ],
       "titulo": "Diskussion"
@@ -131259,43 +131551,87 @@
        ],
        [
         "F1",
-        "Mein ältester Enkel ist vierzehn. Wenn er bei mir ist, will er nur spielen. Früher sind wir zusammen spazieren gegangen oder haben Karten gespielt. Jetzt sitzt er die ganze Zeit vor dem Bildschirm."
-       ],
-       [
-        "M2",
-        "Das verstehe ich. Aber Spielen ist nicht immer schlecht. Bei vielen Spielen muss man nachdenken, Probleme lösen und mit anderen zusammenarbeiten. Manche Jugendliche lernen dabei sogar Englisch."
-       ],
-       [
-        "F1",
-        "Das mag sein. Aber er schläft schlecht und ist oft gereizt, wenn er aufhören muss."
-       ],
-       [
-        "M2",
-        "Das ist ein Zeichen, dass er zu viel spielt. Eltern sollten feste Zeiten vereinbaren. Und am besten nicht direkt vor dem Schlafengehen."
+        "Mein ältester Enkel ist vierzehn. Wenn er bei mir ist, will er nur spielen. Früher sind wir zusammen spazieren gegangen oder haben Karten gespielt. Jetzt sitzt er die ganze Zeit vor dem Bildschirm. Wenn ich ihn etwas frage, hebt er nur die Hand und sagt: Gleich, Oma! Und dieses Gleich dauert manchmal zwei Stunden."
        ],
        [
         "M1",
-        "Sie als Entwickler, tragen Sie auch Verantwortung?"
-       ],
-       [
-        "M2",
-        "Ja, natürlich. Manche Spiele sind so gemacht, dass man nicht aufhören will. Das kritisiere ich. Unsere Spiele erinnern die Spieler nach einer Stunde daran, eine Pause zu machen."
+        "Und die beiden anderen?"
        ],
        [
         "F1",
-        "Das finde ich gut. Vielleicht sollte ich auch einmal mitspielen, um zu verstehen, was ihn so begeistert."
+        "Die sind acht und zehn und machen ihm natürlich alles nach. Am letzten Sonntag war es bei mir so still wie in einer Kirche, obwohl drei Kinder da waren."
        ],
        [
         "M2",
-        "Das ist eine tolle Idee. Es gibt viele Spiele, die man zusammen spielen kann, auch mit Großeltern."
+        "Das verstehe ich. Aber Spielen ist nicht immer schlecht. Bei vielen Spielen muss man nachdenken, Probleme lösen und mit anderen zusammenarbeiten. Ich selbst war ein sehr schüchterner Junge und habe auf diese Weise meine besten Freunde gefunden. Mit einem von ihnen habe ich später sogar meine Firma gegründet. Manche Jugendliche lernen dabei sogar Englisch."
        ],
        [
         "F1",
-        "Ich werde ihn fragen. Vielleicht bringt er mir dann etwas bei, und ich ihm danach das Kartenspielen."
+        "Das mag sein. Aber er schläft schlecht und ist oft gereizt, wenn er aufhören muss. Neulich hat er die Tür so laut zugeschlagen, dass ein Bild von der Wand gefallen ist. Danach hat es ihm leidgetan, aber ich habe mir große Sorgen gemacht."
+       ],
+       [
+        "M2",
+        "Das ist ein Zeichen, dass er zu viel spielt. Eltern sollten feste Zeiten vereinbaren. Viele unterschätzen, wie aufgeregt man nach so einem Spiel noch ist. Und am besten nicht direkt vor dem Schlafengehen. Ich würde ihm auch zehn Minuten vorher Bescheid sagen. Wer mitten im Spiel plötzlich ausschalten muss, verliert oft alles, was er gerade erreicht hat, und das macht wütend."
        ],
        [
         "M1",
-        "Vielen Dank."
+        "Das ist ja fast so, als würde ein Bäcker vor Brot warnen. Sie als Entwickler, tragen Sie auch Verantwortung?"
+       ],
+       [
+        "M2",
+        "Ja, natürlich. Manche Spiele sind so gemacht, dass man nicht aufhören will. Das kritisiere ich. Unsere Spiele erinnern die Spieler nach einer Stunde daran, eine Pause zu machen. Dann erscheint eine kleine Schildkröte auf dem Bildschirm, die gähnt und sich hinlegt."
+       ],
+       [
+        "F1",
+        "Und hören die Kinder auf eine Schildkröte?"
+       ],
+       [
+        "M2",
+        "Nicht alle, aber etwa ein Drittel macht dann wirklich eine Pause. Einige haben uns sogar Bilder von ihr geschickt."
+       ],
+       [
+        "F1",
+        "Das finde ich gut. Eine Schildkröte könnte ich zu Hause auch gut gebrauchen. Vielleicht sollte ich auch einmal mitspielen, um zu verstehen, was ihn so begeistert. Er spricht immer von Burgen und Königreichen, die er gebaut hat, und ich nicke nur und verstehe kein Wort."
+       ],
+       [
+        "M2",
+        "Das ist eine tolle Idee. Es gibt viele Spiele, die man zusammen spielen kann, auch mit Großeltern. Letztes Jahr hat eine Dame von einundachtzig Jahren bei uns einen kleinen Wettbewerb gewonnen. Sie hat mir verraten, dass sie jeden Morgen vor dem Frühstück übt."
+       ],
+       [
+        "F1",
+        "Einundachtzig? Dann habe ich ja noch zehn Jahre Zeit!"
+       ],
+       [
+        "M1",
+        "Herr Hartmann, spielen Sie eigentlich mit Ihren eigenen Kindern?"
+       ],
+       [
+        "M2",
+        "Mein Sohn ist erst vier, der spielt mit Holzklötzen. Ein Bildschirm kommt bei uns noch lange nicht ins Kinderzimmer."
+       ],
+       [
+        "F1",
+        "Ich werde ihn fragen. Zuerst wird er mich wahrscheinlich auslachen, wenn ich nicht einmal die richtige Taste finde. Vielleicht bringt er mir dann etwas bei, und ich ihm danach das Kartenspielen. Beim Kartenspielen gewinne ich nämlich immer, und das wäre dann nur gerecht."
+       ],
+       [
+        "M2",
+        "Machen Sie doch einen Vertrag mit ihm: eine Stunde Computer, eine Stunde Karten."
+       ],
+       [
+        "F1",
+        "Und danach gehen wir zusammen mit dem Hund raus, das schreibe ich auch hinein!"
+       ],
+       [
+        "M1",
+        "Rufen Sie uns an und erzählen Sie, wie es gelaufen ist?"
+       ],
+       [
+        "F1",
+        "Sehr gern, wenn ich dann noch Zeit dafür habe und nicht gerade ein Königreich baue."
+       ],
+       [
+        "M1",
+        "Da sind wir gespannt. Vielen Dank Ihnen beiden, und viel Spaß am Wochenende."
        ]
       ],
       "titulo": "Diskussion"
@@ -131811,43 +132147,95 @@
        ],
        [
         "M1",
-        "An unserer Schule gibt es viel Druck wegen der Kleidung. Wer keine teuren Marken trägt, wird manchmal ausgelacht. Mit einheitlicher Kleidung wäre das vorbei. Außerdem fühlen sich die Schüler dann mehr als Gemeinschaft."
-       ],
-       [
-        "F2",
-        "Das Problem mit dem Druck kenne ich. Aber ich glaube nicht, dass Uniformen es lösen. Dann geht es eben um teure Handys oder Schuhe."
-       ],
-       [
-        "M1",
-        "Das mag sein. Aber es wäre zumindest ein Anfang."
-       ],
-       [
-        "F2",
-        "Für mich ist Kleidung auch ein Teil meiner Persönlichkeit. Ich möchte selbst entscheiden, was ich anziehe."
+        "An unserer Schule gibt es viel Druck wegen der Kleidung. Wer keine teuren Marken trägt, wird manchmal ausgelacht. Mit einheitlicher Kleidung wäre das vorbei. Eine Mutter hat mir erzählt, dass ihre Tochter morgens lieber zu Hause bleiben wollte, weil ihre Jacke aus dem Supermarkt war. Außerdem fühlen sich die Schüler dann mehr als Gemeinschaft. In England habe ich ein halbes Jahr an einer Schule unterrichtet, dort war das ganz normal."
        ],
        [
         "F1",
-        "Was würde eine Uniform kosten?"
+        "Und die Jugendlichen dort waren glücklich damit?"
        ],
        [
         "M1",
-        "Wir denken nicht an eine richtige Uniform, sondern an T-Shirts und Pullover mit dem Logo der Schule. Das kostet etwa hundert Euro im Jahr. Für Familien mit wenig Geld würde der Förderverein bezahlen."
+        "Sie haben sich beschwert, wie überall. Aber morgens stand niemand eine halbe Stunde vor dem Schrank."
        ],
        [
         "F2",
-        "T-Shirts mit Logo finde ich eigentlich okay, zum Beispiel für Ausflüge oder Sportfeste. Aber nicht jeden Tag."
-       ],
-       [
-        "M1",
-        "Wir wollen das auf keinen Fall gegen den Willen der Schüler machen. Die Schülervertretung soll mitentscheiden."
-       ],
-       [
-        "F2",
-        "Das finde ich gut. Dann machen wir eine Umfrage."
+        "Das Problem mit dem Druck kenne ich. Aber ich glaube nicht, dass Uniformen es lösen. Dann geht es eben um teure Handys oder Schuhe. In meiner Klasse vergleichen manche sogar, wer am weitesten in den Urlaub fliegt. Man kann ja nicht alles gleich machen."
        ],
        [
         "F1",
-        "Vielen Dank."
+        "Wurden Sie selbst auch schon einmal ausgelacht?"
+       ],
+       [
+        "F2",
+        "Ja, in der sechsten Klasse, wegen einer Mütze von meiner Oma. Die trage ich heute wieder, und jetzt fragen mich alle, wo man so eine kaufen kann."
+       ],
+       [
+        "M1",
+        "Das mag sein. Diese Geschichte gefällt mir, dazu gehört Mut. Aber es wäre zumindest ein Anfang. Nicht jeder in diesem Alter hat so viel Selbstvertrauen wie Sie. Ich denke vor allem an die Stillen, die nichts sagen und abends weinen."
+       ],
+       [
+        "F2",
+        "Für mich ist Kleidung auch ein Teil meiner Persönlichkeit. Ich möchte selbst entscheiden, was ich anziehe. Ich nähe viele Sachen selbst oder kaufe sie gebraucht. Wenn ich schlecht gelaunt bin, ziehe ich etwas Schwarzes an, und an guten Tagen etwas Gelbes. Meine Freundinnen wissen dann sofort Bescheid."
+       ],
+       [
+        "F1",
+        "Viele Eltern werden jetzt sicher wissen wollen, was da auf sie zukommt. Was würde eine Uniform kosten?"
+       ],
+       [
+        "M1",
+        "Wir denken nicht an eine richtige Uniform, sondern an T-Shirts und Pullover mit dem Logo der Schule. Das kostet etwa hundert Euro im Jahr. Dafür braucht man dann ja weniger andere Kleidung. Für Familien mit wenig Geld würde der Förderverein bezahlen. Und es gäbe verschiedene Farben, niemand muss aussehen wie auf einem alten Schulfoto."
+       ],
+       [
+        "F2",
+        "Auch Gelb?"
+       ],
+       [
+        "M1",
+        "Über Gelb können wir reden!"
+       ],
+       [
+        "F2",
+        "T-Shirts mit Logo finde ich eigentlich okay, zum Beispiel für Ausflüge oder Sportfeste. Aber nicht jeden Tag. Bei der letzten Klassenfahrt nach Dresden haben wir uns ständig verloren, da wären gleiche Pullover wirklich praktisch gewesen. Unsere Handballmannschaft hat auch welche, und die trägt sie mit viel Stolz."
+       ],
+       [
+        "M1",
+        "Wir wollen das auf keinen Fall gegen den Willen der Schüler machen. Ich weiß noch, wie wir vor drei Jahren eine neue Hausordnung geschrieben haben, ohne jemanden zu fragen. Das war ein großer Fehler, und daraus haben wir gelernt. Die Schülervertretung soll mitentscheiden."
+       ],
+       [
+        "F2",
+        "Das finde ich gut. Dann machen wir eine Umfrage. Aber mit ehrlichen Fragen bitte, nicht nur mit Ja oder Nein."
+       ],
+       [
+        "M1",
+        "Einverstanden. Wer soll die Fragen schreiben?"
+       ],
+       [
+        "F2",
+        "Am besten eine kleine Gruppe mit Leuten, die dafür sind, und Leuten, die dagegen sind."
+       ],
+       [
+        "F1",
+        "Und wie wird es wohl ausgehen, was glauben Sie?"
+       ],
+       [
+        "F2",
+        "Die Kleinen in der fünften Klasse sind bestimmt begeistert. Bei uns Älteren wird es schwieriger."
+       ],
+       [
+        "F1",
+        "Herr Koch, würden Sie so einen Pullover denn auch selbst tragen?"
+       ],
+       [
+        "M1",
+        "Selbstverständlich! Meine Frau sagt sowieso seit Jahren, dass sie meine Krawatten nicht mehr sehen kann."
+       ],
+       [
+        "F2",
+        "Das Foto kommt dann aber auf die erste Seite der Schülerzeitung!"
+       ],
+       [
+        "F1",
+        "Darauf freuen wir uns. Vielen Dank Ihnen beiden für das Gespräch."
        ]
       ],
       "titulo": "Diskussion"
@@ -132347,47 +132735,87 @@
        ],
        [
         "F1",
-        "Ich lese zweimal pro Woche Kindern in einer Grundschule vor. Viele Kinder haben zu Hause keine Bücher. Ich war früher Lehrerin und wollte nach der Rente nicht einfach zu Hause sitzen."
-       ],
-       [
-        "M2",
-        "Ich helfe in einer Organisation, die Geflüchteten beim Deutschlernen hilft. Ich bin selbst vor acht Jahren nach Deutschland gekommen. Damals haben mir Ehrenamtliche sehr geholfen. Jetzt möchte ich etwas zurückgeben."
+        "Ich lese zweimal pro Woche Kindern in einer Grundschule vor. Viele Kinder haben zu Hause keine Bücher. Ich war früher Lehrerin und wollte nach der Rente nicht einfach zu Hause sitzen. Schon nach drei Wochen kannte ich alle Kochsendungen im Fernsehen, da wusste ich, dass sich etwas ändern muss."
        ],
        [
         "M1",
-        "Wie viel Zeit kostet das?"
-       ],
-       [
-        "M2",
-        "Etwa vier Stunden pro Woche. Neben dem Studium ist das manchmal schwierig, besonders vor Prüfungen. Dann mache ich eine Pause, das ist kein Problem."
+        "Und wie sind Sie auf das Vorlesen gekommen?"
        ],
        [
         "F1",
-        "Ich habe natürlich mehr Zeit. Aber auch ich brauche Flexibilität. Im Winter fahre ich oft zu meiner Schwester nach Spanien."
+        "Durch einen Zettel in der Apotheke. Heute sitze ich dort in einem alten Sessel, und acht Kinder liegen vor mir auf dem Teppich."
+       ],
+       [
+        "M2",
+        "Ich helfe in einer Organisation, die Geflüchteten beim Deutschlernen hilft. Ich bin selbst vor acht Jahren nach Deutschland gekommen. Damals haben mir Ehrenamtliche sehr geholfen. Eine Frau aus der Nachbarschaft ist mit mir zu jedem Amt gegangen und hat mir sogar erklärt, wie man hier den Müll trennt. Jetzt möchte ich etwas zurückgeben. Das sagt sich so leicht, aber mir ist es wirklich wichtig. In meiner Gruppe sind im Moment zwölf Leute aus sechs verschiedenen Ländern."
        ],
        [
         "M1",
-        "Bekommen Sie etwas zurück?"
-       ],
-       [
-        "F1",
-        "Sehr viel. Wenn ein Kind plötzlich selbst lesen will, ist das ein wunderbares Gefühl."
+        "Viele haben ja das Gefühl, dass der Tag sowieso schon zu kurz ist. Wie viel Zeit kostet das?"
        ],
        [
         "M2",
-        "Ich habe viele neue Freunde gefunden. Und ich habe gelernt, vor Gruppen zu sprechen. Das hilft mir auch im Studium."
+        "Etwa vier Stunden pro Woche. Neben dem Studium ist das manchmal schwierig, besonders vor Prüfungen. Dann mache ich eine Pause, das ist kein Problem. Ein anderer aus dem Team übernimmt dann meine Gruppe. Am Anfang hatte ich deshalb ein schlechtes Gewissen, aber die Leiterin hat gesagt: Lieber ein paar Wochen weniger als für immer weg."
        ],
        [
         "F1",
-        "Ich wünsche mir, dass mehr junge Leute mitmachen."
-       ],
-       [
-        "M2",
-        "Viele würden gern, aber sie wissen nicht wie. Die Organisationen sollten mehr Werbung an den Unis machen."
+        "Ich habe natürlich mehr Zeit. Aber auch ich brauche Flexibilität. Im Winter fahre ich oft zu meiner Schwester nach Spanien. Dort sitze ich dann auf der Terrasse und suche schon neue Bücher für den Frühling aus. Die Kinder schicken mir in der Zeit gemalte Postkarten, meine Küche hängt voll damit."
        ],
        [
         "M1",
-        "Vielen Dank."
+        "Manche fragen sich bestimmt, warum man sich das alles antut. Bekommen Sie etwas zurück?"
+       ],
+       [
+        "F1",
+        "Sehr viel. Wenn ein Kind plötzlich selbst lesen will, ist das ein wunderbares Gefühl. Ein Junge hat das ganze erste Jahr kein einziges Wort gesagt und nur aus dem Fenster geschaut. Und dann stand er eines Tages vor mir, nahm mir das Buch aus der Hand und sagte: Heute bin ich dran. Da musste ich kurz hinausgehen."
+       ],
+       [
+        "M1",
+        "Das kann ich gut verstehen. Und Sie, Herr Saleh?"
+       ],
+       [
+        "M2",
+        "Ich habe viele neue Freunde gefunden. Und ich habe gelernt, vor Gruppen zu sprechen. Früher ist mir schon bei fünf Leuten die Stimme weggeblieben. Das hilft mir auch im Studium. Letzten Monat musste ich an der Uni einen Vortrag halten, und danach hat mich der Professor gefragt, ob ich Schauspieler bin."
+       ],
+       [
+        "M1",
+        "Gibt es denn auch schwierige Momente?"
+       ],
+       [
+        "M2",
+        "Ja, manche erzählen von ihrer Flucht, und das nehme ich dann mit nach Hause. Wir treffen uns deshalb regelmäßig im Team und sprechen darüber."
+       ],
+       [
+        "F1",
+        "In unserer Gruppe bin ich mit achtundsechzig fast noch die Kleine. Ich wünsche mir, dass mehr junge Leute mitmachen."
+       ],
+       [
+        "M2",
+        "Viele würden gern, aber sie wissen nicht wie. Meine Freunde fragen mich manchmal, wo ich mich da angemeldet habe. Die Organisationen sollten mehr Werbung an den Unis machen. Ein Stand am ersten Tag des Semesters, mit Kaffee und ein paar netten Leuten, das würde schon reichen."
+       ],
+       [
+        "F1",
+        "Dann komme ich mit und backe Waffeln!"
+       ],
+       [
+        "M2",
+        "Abgemacht, dann haben wir auf jeden Fall die längste Schlange."
+       ],
+       [
+        "M1",
+        "Und was würden Sie jemandem sagen, der noch zögert?"
+       ],
+       [
+        "F1",
+        "Man muss sich nicht gleich für zehn Jahre entscheiden. Ein einziger Nachmittag genügt, um zu merken, ob es einem gefällt."
+       ],
+       [
+        "M2",
+        "Und man braucht keine besonderen Talente. Zuhören können ist oft schon genug."
+       ],
+       [
+        "M1",
+        "Das war ein sehr schönes Gespräch. Vielen Dank, dass Sie heute hier waren."
        ]
       ],
       "titulo": "Diskussion"
