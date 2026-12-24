@@ -35,18 +35,18 @@ Eure Paula""",
 
 Seit einigen Jahren arbeiten in Deutschland deutlich mehr Menschen ganz oder teilweise von zu Hause aus. Nach einer neuen Studie der Universität Mannheim ist es inzwischen fast ein Viertel aller Beschäftigten. Vor zehn Jahren waren es nur etwa fünf Prozent.
 
-Die meisten Befragten sind mit dieser Lösung zufrieden. Sie sparen den Weg zur Arbeit und können ihren Tag flexibler planen. Besonders Eltern mit kleinen Kindern schätzen diese Freiheit. Allerdings berichten viele auch von Problemen: Fast die Hälfte gibt an, dass sie zu Hause länger arbeitet als im Büro, weil es schwer ist, nach Feierabend wirklich abzuschalten. Außerdem fehlt vielen der Kontakt zu den Kollegen.
+Die meisten Befragten sind mit dieser Lösung zufrieden. Sie sparen den Weg zur Arbeit und können ihren Tag flexibler planen. Besonders Eltern mit kleinen Kindern schätzen diese Freiheit. Allerdings berichten viele auch von Problemen: Fast die Hälfte gibt an, dass sie zu Hause länger arbeitet als im Büro, weil es schwer ist, nach Feierabend wirklich abzuschalten. Außerdem fehlt vielen der Kontakt zu den Kollegen. „Mein Laptop steht auf dem Küchentisch, da schaue ich eben auch abends noch einmal hinein“, sagt eine Teilnehmerin der Studie. In der Kaffeepause mit dem eigenen Kühlschrank zu sprechen, sei auf Dauer langweilig.
 
-Die Forscher empfehlen deshalb eine Mischung: zwei bis drei Tage im Büro, den Rest zu Hause. Viele Firmen haben ihre Regeln bereits entsprechend geändert. Einige große Unternehmen verkleinern sogar ihre Büros, weil nie alle Mitarbeiter gleichzeitig da sind.
+Die Forscher empfehlen deshalb eine Mischung: zwei bis drei Tage im Büro, den Rest zu Hause. Viele Firmen haben ihre Regeln bereits entsprechend geändert. Einige große Unternehmen verkleinern sogar ihre Büros, weil nie alle Mitarbeiter gleichzeitig da sind. Wer an einem bestimmten Tag einen Schreibtisch braucht, meldet sich dort vorher über eine App an. Das spart Miete, gefällt aber nicht allen: Manche vermissen ihren festen Platz mit den Familienfotos.
 
 
 Text 2 · Bohrmaschine statt Roman
 
 Bohrmaschine, Leiter oder Nähmaschine: Seit diesem Monat kann man in der Stadtbibliothek Freiburg nicht nur Bücher, sondern auch Werkzeuge und Haushaltsgeräte ausleihen. Die Idee kam von einer Gruppe Studierender, die im letzten Jahr eine Umfrage gemacht hatte. Das Ergebnis: Eine Bohrmaschine wird im Durchschnitt nur dreizehn Minuten in ihrem ganzen Leben benutzt.
 
-„Viele Dinge kauft man für eine einzige Reparatur, danach liegen sie jahrelang im Keller“, erklärt Bibliotheksleiterin Sabine Roth. Das Angebot ist für alle Bibliothekskunden kostenlos, man muss die Geräte nur nach einer Woche zurückbringen. Wer möchte, kann sich vorher von einem Mitarbeiter zeigen lassen, wie das Gerät funktioniert.
+„Viele Dinge kauft man für eine einzige Reparatur, danach liegen sie jahrelang im Keller“, erklärt Bibliotheksleiterin Sabine Roth. Das Angebot ist für alle Bibliothekskunden kostenlos, man muss die Geräte nur nach einer Woche zurückbringen. Wer möchte, kann sich vorher von einem Mitarbeiter zeigen lassen, wie das Gerät funktioniert. Eine Anleitung mit Bildern liegt jedem Gerät bei. Geht etwas kaputt, soll man es einfach sagen: Ein Rentner, der früher Elektriker war, repariert die Sachen einmal im Monat.
 
-Die Nachfrage ist groß: In den ersten zwei Wochen wurden alle Bohrmaschinen mehrmals ausgeliehen. Die Bibliothek will das Angebot deshalb erweitern. Ab dem Sommer sollen auch Spiele und Campingausrüstung dazukommen.""",
+Die Nachfrage ist groß: In den ersten zwei Wochen wurden alle Bohrmaschinen mehrmals ausgeliehen. Die Bibliothek will das Angebot deshalb erweitern. Ab dem Sommer sollen auch Spiele und Campingausrüstung dazukommen. Eine junge Frau hat sich gerade die Nähmaschine geholt, um Vorhänge für ihre erste Wohnung zu machen. Einen Roman hat sie bei dieser Gelegenheit übrigens auch gleich mitgenommen.""",
  "items":[
  it("In Text 1 geht es darum, …",["wie man ein Büro zu Hause einrichtet.","welche Vor- und Nachteile die Arbeit zu Hause hat.","warum Firmen kein Homeoffice erlauben."],1,"Habla de lo bueno (ahorrar el camino, flexibilidad) y de lo malo (trabajar más, falta de contacto)."),
  it("Heute arbeitet …",["etwa ein Viertel der Beschäftigten mindestens teilweise zu Hause.","nur noch jeder Zwanzigste im Büro.","die Hälfte aller Eltern mit kleinen Kindern an fünf Tagen pro Woche im Homeoffice."],0,"«fast ein Viertel aller Beschäftigten». El 5 % es de hace diez años; «die Hälfte» es otro dato."),
