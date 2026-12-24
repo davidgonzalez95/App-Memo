@@ -59,9 +59,9 @@ Nicht alle Teilnehmer wollen das Modell behalten. Eine Bäckerei-Kette aus Hesse
 Die Kleidung ist aus Bio-Baumwolle und wird nach jeder Rückgabe professionell gereinigt und kontrolliert. Kleine Flecken sind kein Problem, nur stark beschädigte Stücke müssen bezahlt werden. Nach durchschnittlich vier Familien wird ein Teil aussortiert und zu Putzlappen verarbeitet.
 
 Billig ist das Modell nicht: Das kleinste Paket kostet 29 Euro im Monat. Gründerin Svenja Lohr rechnet aber vor, dass Familien am Ende trotzdem sparen, weil sie viel weniger neu kaufen. Bisher haben 3.000 Familien ein Abo abgeschlossen. Als Nächstes will die Firma auch Spielzeug verleihen.""",
-  [("Die Firma …",["verleiht Kleidung, bis das Kind eine andere Größe braucht.","verkauft gebrauchte Kinderkleidung.","näht Kinderkleidung nach Maß."],"Suscripción: cuando ya no vale la talla, se devuelve y llega la siguiente."),
+  [("Die Firma …",["verleiht Kleidung, bis das Kind eine andere Größe braucht.","verkauft gebrauchte Kinderkleidung in eigenen Läden in ganz Deutschland.","näht Kinderkleidung nach Maß."],"Suscripción: cuando ya no vale la talla, se devuelve y llega la siguiente."),
    ("Wenn ein Kleidungsstück einen kleinen Fleck hat, …",["müssen die Eltern nichts bezahlen.","wird es sofort aussortiert.","müssen die Eltern es selbst waschen."],"Las manchas pequeñas no son problema; solo se pagan las piezas muy dañadas."),
-   ("Nach Meinung von Frau Lohr …",["geben Familien mit dem Abo insgesamt weniger Geld aus.","ist das Abo für die meisten Familien zu teuer.","sollten Familien lieber Spielzeug leihen."],"«dass Familien am Ende trotzdem sparen». Que es caro lo admite el texto, pero no es su conclusión.")])),
+   ("Nach Meinung von Frau Lohr …",["geben Familien mit dem Abo insgesamt weniger Geld aus.","ist das Abo für die meisten Familien mit mehreren Kindern viel zu teuer.","sollten Familien lieber Spielzeug leihen."],"«dass Familien am Ende trotzdem sparen». Que es caro lo admite el texto, pero no es su conclusión.")])),
  ("""a  Volkshochschule Mitte
 Bewerbungstraining: Lebenslauf, Anschreiben, Vorstellungsgespräch. Drei Samstage, 9–13 Uhr.
 
@@ -162,7 +162,7 @@ Die Idee stammt von einem Geschichtslehrer, der feststellte, dass seine Schüler
 
 Die Schüler sind begeistert, berichtet die Schulleitung. Besonders beliebt seien die Fragestunden, in denen die Jugendlichen alles fragen dürfen. Auch für die Älteren lohne sich das Projekt: Viele hätten erzählt, dass sie sich wieder gebraucht fühlen. Andere Schulen in der Region haben bereits Interesse angemeldet.""",
   [("Die Senioren kommen in die Schule, um …",["über ihre eigenen Erfahrungen zu sprechen.","als Lehrer zu arbeiten.","selbst etwas über Geschichte zu lernen."],"Son testigos que cuentan su vida."),
-   ("Der Geschichtslehrer hatte die Idee, weil …",["die Schüler sich das Leben früher schlecht vorstellen konnten.","die Schüler keine Jahreszahlen kannten.","es zu wenige Lehrer gab."],"Sabían fechas pero no imaginaban cómo era la vida."),
+   ("Der Geschichtslehrer hatte die Idee, weil …",["die Schüler sich das Leben früher schlecht vorstellen konnten.","die Schüler bei einem Test fast keine wichtigen Jahreszahlen kannten.","es zu wenige Lehrer gab."],"Sabían fechas pero no imaginaban cómo era la vida."),
    ("Für die Senioren ist das Projekt wichtig, weil …",["sie das Gefühl haben, nützlich zu sein.","sie dafür bezahlt werden.","sie dadurch neue Freunde in anderen Schulen finden."],"«dass sie sich wieder gebraucht fühlen».")])),
  ("""a  Stadtbibliothek
 Lesepaten gesucht: Lesen Sie einmal pro Woche mit Grundschulkindern. Keine Vorkenntnisse nötig.
@@ -224,10 +224,10 @@ Fahrräder dürfen nicht in den Zimmern oder Fluren abgestellt werden. Im Hof gi
 
 § 5 Auszug
 Der Auszug muss mindestens zwei Monate vorher schriftlich mitgeteilt werden. Das Zimmer ist gereinigt und mit allen Möbeln zu übergeben. Die Kaution wird innerhalb von vier Wochen nach dem Auszug zurückgezahlt.""","Sie ziehen in ein Studentenwohnheim."),
-  [("Ihr Bruder möchte Sie eine Woche besuchen und bei Ihnen schlafen. Das …",["geht nicht, weil Gäste maximal drei Nächte bleiben dürfen.","geht, wenn Sie ihn beim Hausmeister anmelden.","ist ohne Anmeldung erlaubt."],"Máximo tres noches seguidas."),
+  [("Ihr Bruder möchte Sie eine Woche besuchen und bei Ihnen schlafen. Das …",["geht nicht, weil Gäste maximal drei Nächte bleiben dürfen.","geht, wenn Sie ihn vorher beim Hausmeister anmelden und eine Gebühr bezahlen.","ist ohne Anmeldung erlaubt."],"Máximo tres noches seguidas."),
    ("Lebensmittel im Kühlschrank ohne Namen …",["werden am Montag weggeworfen.","darf jeder essen.","müssen am Montag aus dem Kühlschrank genommen werden."],"«werden jeden Montag entsorgt»."),
    ("Ihr Fahrrad können Sie …",["im Hof abstellen.","in Ihrem Zimmer abstellen.","im Flur abstellen."],"Bicicleteros cubiertos en el patio."),
-   ("Sie möchten Ende Juli ausziehen. Sie müssen …",["spätestens Ende Mai Bescheid geben.","bis Ende Juni Bescheid geben.","die Möbel mitnehmen."],"Dos meses antes, por escrito. Los muebles se quedan.")])),
+   ("Sie möchten Ende Juli ausziehen. Sie müssen …",["spätestens Ende Mai Bescheid geben.","bis spätestens Ende Juni Bescheid geben.","die Möbel mitnehmen."],"Dos meses antes, por escrito. Los muebles se quedan.")])),
 ]
 B1_LESEN+=[
 B1(4,("""Hallo ihr Lieben,
@@ -264,8 +264,8 @@ Für die Bewohner hat die Reform eine unangenehme Folge: Weil die Heime höhere 
 Jede Klasse hat ein eigenes Beet, um das sie sich kümmert. Im Unterricht wird der Garten ganz selbstverständlich genutzt: In Mathe werden Beete vermessen, in Sachkunde lernen die Kinder, welche Insekten für die Pflanzen wichtig sind. Was geerntet wird, kocht die Schulküche einmal pro Woche zu einem gemeinsamen Mittagessen.
 
 Schwierig ist nur die Zeit der Sommerferien. Sechs Wochen lang müsste jemand gießen. Bisher haben das Familien übernommen, die sich in einen Plan eingetragen haben. Weil es im letzten Sommer aber zu wenige Freiwillige gab, ist ein Teil der Ernte vertrocknet. Die Schule sucht jetzt nach einer automatischen Bewässerung.""",
-  [("Den Garten …",["haben Eltern, Lehrer und Schüler zusammen angelegt.","hat eine Stiftung gebaut.","gibt es schon seit vielen Jahren."],"Todos juntos hace dos años; la fundación solo aportó dinero."),
-   ("Im Unterricht …",["wird der Garten in verschiedenen Fächern benutzt.","dürfen die Kinder nicht in den Garten.","lernen die Kinder kochen."],"Matemáticas, ciencias naturales…"),
+  [("Den Garten …",["haben Eltern, Lehrer und Schüler zusammen angelegt.","hat eine Stiftung gebaut.","gibt es schon seit vielen Jahren, aber niemand hat ihn benutzt."],"Todos juntos hace dos años; la fundación solo aportó dinero."),
+   ("Im Unterricht …",["wird der Garten in verschiedenen Fächern benutzt.","dürfen die Kinder wegen der Unfallgefahr nicht in den Garten.","lernen die Kinder kochen."],"Matemáticas, ciencias naturales…"),
    ("Im letzten Sommer …",["haben nicht genug Familien geholfen.","gab es eine automatische Bewässerung.","war die Ernte besonders gut."],"Pocos voluntarios: parte de la cosecha se secó.")])),
  ("""a  Mitfahrzentrale Rhein
 Fahrgemeinschaften für Pendler in der Region – kostenlos registrieren und mitfahren.
@@ -328,7 +328,7 @@ Die Kündigung muss schriftlich erfolgen. Nach Ablauf der Mindestlaufzeit beträ
 5. Kurse und Sauna
 Alle Kurse sind im Beitrag enthalten. Für die Nutzung der Sauna wird ein Zuschlag von 5 € pro Monat erhoben.""","Sie möchten sich in einem Fitnessstudio anmelden."),
   [("Sie sind Student. Im ersten Monat bezahlen Sie …",["43,90 €.","24,90 €.","34,90 €."],"24,90 € de cuota reducida + 19 € de alta = 43,90 €."),
-   ("Sie fahren für drei Wochen in Urlaub. Sie …",["können die Mitgliedschaft nicht unterbrechen.","können die Mitgliedschaft unterbrechen.","bekommen einen Monat geschenkt."],"La pausa por estancia en el extranjero exige al menos cuatro semanas."),
+   ("Sie fahren für drei Wochen in Urlaub. Sie …",["können die Mitgliedschaft nicht unterbrechen.","können die Mitgliedschaft für diese Zeit unterbrechen.","bekommen einen Monat geschenkt."],"La pausa por estancia en el extranjero exige al menos cuatro semanas."),
    ("Nach den ersten zwölf Monaten …",["können Sie mit einer Frist von einem Monat kündigen.","endet die Mitgliedschaft automatisch.","verlängert sich die Mitgliedschaft um ein Jahr."],"Se prorroga mes a mes; preaviso de un mes."),
    ("Wenn Sie in die Sauna gehen möchten, …",["zahlen Sie im Monat etwas mehr.","ist das im Beitrag enthalten.","müssen Sie einen Kurs buchen."],"Recargo de 5 € al mes.")])),
 ]
@@ -360,7 +360,7 @@ Als Hauptgrund nannten die Ärzte den zusätzlichen Aufwand: Die Termine müsste
 Gute Erfahrungen machen dagegen Psychotherapeuten und Hautärzte. Bei ihnen reiche es oft, mit dem Patienten zu sprechen oder sich ein Foto der Haut anzusehen. Gerade für Menschen auf dem Land, die sonst lange Wege zum Facharzt hätten, sei die Videosprechstunde eine große Erleichterung.""",
   [("Die Umfrage zeigt, dass …",["die Videosprechstunde noch selten genutzt wird.","die Technik noch nicht funktioniert.","die meisten Ärzte gern per Video behandeln."],"Pocos consultorios la usan con regularidad."),
    ("Viele Hausärzte finden die Videosprechstunde schwierig, weil …",["sie manche Untersuchungen nicht machen können.","sie zu wenig Geld dafür bekommen.","sie keine Kamera haben."],"No se puede tomar la tensión ni auscultar."),
-   ("Für Menschen auf dem Land …",["ist das Angebot besonders hilfreich.","gibt es keine Videosprechstunde.","ist die Technik zu kompliziert."],"Evita largos viajes al especialista.")]),
+   ("Für Menschen auf dem Land …",["ist das Angebot besonders hilfreich.","gibt es keine Videosprechstunde.","ist die Technik in den meisten Fällen zu kompliziert."],"Evita largos viajes al especialista.")]),
  ("Ein Dorf kauft seine Kneipe","""Als die letzte Gaststätte im Dorf Hallerbach schließen sollte, wollten die 400 Einwohner das nicht einfach hinnehmen. „Ohne Kneipe stirbt ein Dorf“, sagt Bürgermeister Klaus Wendt. Innerhalb von drei Monaten gründeten die Bewohner eine Genossenschaft und sammelten 180.000 Euro, um das Gebäude zu kaufen.
 
 Heute gehört der „Goldene Hirsch“ 230 Mitgliedern. Jeder hat mindestens einen Anteil von 500 Euro gekauft, manche auch mehrere. Bewirtschaftet wird die Gaststätte von einem jungen Paar aus der Stadt, das die Räume von der Genossenschaft pachtet. Die Mitglieder helfen ehrenamtlich bei Festen und kleinen Reparaturen.
@@ -368,7 +368,7 @@ Heute gehört der „Goldene Hirsch“ 230 Mitgliedern. Jeder hat mindestens ein
 Gewinn macht die Kneipe bisher kaum. Doch darum gehe es auch nicht, betont Wendt. Wichtiger sei, dass die Menschen wieder einen Ort hätten, an dem sie sich treffen. Inzwischen finden hier auch Chorproben, Vereinssitzungen und einmal im Monat ein Kinoabend statt.""",
   [("Die Einwohner haben die Kneipe gekauft, weil …",["sie ihnen als Treffpunkt wichtig ist.","sie damit Geld verdienen wollten.","der Bürgermeister es verlangt hat."],"«Ohne Kneipe stirbt ein Dorf»."),
    ("Die Gaststätte wird geführt …",["von einem Paar, das nicht aus dem Dorf kommt.","von den Mitgliedern der Genossenschaft.","vom Bürgermeister."],"Una pareja joven de la ciudad, que la arrienda."),
-   ("Heute …",["wird die Kneipe auch für andere Veranstaltungen genutzt.","verdient die Genossenschaft viel Geld.","gibt es jeden Abend Kino."],"Coro, reuniones, cine una vez al mes.")])),
+   ("Heute …",["wird die Kneipe auch für andere Veranstaltungen genutzt.","verdient die Genossenschaft mit der Kneipe jedes Jahr viel Geld.","gibt es jeden Abend Kino."],"Coro, reuniones, cine una vez al mes.")])),
  ("""a  Seniorenresidenz Abendrot
 Tag der offenen Tür: Besichtigung der Wohnungen und Beratung, Samstag 10–16 Uhr.
 
@@ -461,7 +461,7 @@ Die Stadt will nun gegensteuern. Künftig dürfen Reisebusse nicht mehr direkt i
 Die Geschäfte in der Altstadt sehen die Pläne mit gemischten Gefühlen. Einerseits verstehen sie die Sorgen der Anwohner, andererseits leben viele von ihnen von den Tagesgästen. Die Stadt betont, man wolle keine Touristen vertreiben, sondern den Besuch für alle angenehmer machen.""",
   [("Viele Touristen in Heidelberg …",["bleiben nur kurz in der Stadt.","übernachten in der Altstadt.","kommen mit dem eigenen Auto."],"Muchos vienen solo unas horas en autobús."),
    ("In Zukunft …",["müssen Reisebusse außerhalb der Altstadt parken.","dürfen keine Touristen mehr in die Altstadt.","gibt es keine Ferienwohnungen mehr."],"Aparcamiento a las afueras y lanzadera."),
-   ("Die Geschäftsleute …",["haben Verständnis, fürchten aber weniger Kunden.","sind ganz gegen die Pläne.","haben die Pläne vorgeschlagen."],"Sentimientos encontrados: entienden a los vecinos, pero viven de los turistas.")]),
+   ("Die Geschäftsleute …",["haben Verständnis, fürchten aber weniger Kunden.","sind ganz gegen die Pläne.","haben die Pläne selbst vorgeschlagen und bezahlen sie auch."],"Sentimientos encontrados: entienden a los vecinos, pero viven de los turistas.")]),
  ("Unterricht im Wald","""Kein Klassenzimmer, keine Tafel, kein Pausengong: Im Waldkindergarten „Eichhörnchen“ in Lüneburg verbringen 20 Kinder zwischen drei und sechs Jahren den ganzen Vormittag draußen – bei Sonne, Regen und Schnee. Nur bei Sturm oder großer Kälte ziehen sie sich in einen beheizten Bauwagen zurück.
 
 Spielzeug gibt es kaum. Stattdessen bauen die Kinder Hütten aus Ästen, beobachten Käfer oder balancieren auf Baumstämmen. Die Erzieherinnen sind überzeugt, dass die Kinder dabei viel lernen: Sie werden geschickter, kreativer und sind seltener krank als Kinder in normalen Kindergärten.
@@ -530,10 +530,10 @@ Die Sitzplätze werden in der Reihenfolge der Buchung vergeben. Wünsche nach ei
 
 5. Änderungen
 Muss das Programm wegen schlechten Wetters oder aus anderen Gründen geändert werden, bemühen wir uns um einen gleichwertigen Ersatz.""","Sie möchten eine Busreise buchen."),
-  [("Wann müssen Sie den ganzen Preis bezahlt haben?",["einen Monat vor der Reise","bei der Buchung","am ersten Reisetag"],"El resto, a más tardar cuatro semanas antes."),
+  [("Wann müssen Sie den ganzen Preis bezahlt haben?",["einen Monat vor der Reise","bei der Buchung","am ersten Reisetag im Bus"],"El resto, a más tardar cuatro semanas antes."),
    ("Sie sagen die Reise zehn Tage vor Abreise ab. Sie zahlen …",["die Hälfte des Preises.","10 % des Preises.","80 % des Preises."],"Entre 30 y 7 días antes: 50 %."),
    ("Ihr Fahrrad …",["müssen Sie vorher anmelden und extra bezahlen.","können Sie kostenlos mitnehmen.","darf nicht mit."],"Aviso previo y 25 €."),
-   ("Einen Platz ganz vorne im Bus …",["können Sie sich wünschen, aber nicht sicher bekommen.","bekommen Sie, wenn Sie extra bezahlen.","bekommen alle, die früh buchen."],"Se intenta, pero no se garantiza.")])),
+   ("Einen Platz ganz vorne im Bus …",["können Sie sich wünschen, aber nicht sicher bekommen.","bekommen Sie immer, wenn Sie dafür extra bezahlen.","bekommen alle, die früh buchen."],"Se intenta, pero no se garantiza.")])),
 ]
 B1_LESEN+=[
 B1(7,("""Liebe Freundinnen und Freunde dieses Blogs,
@@ -564,14 +564,14 @@ Die Gründe sind unterschiedlich. Etwa ein Drittel der Befragten gab an, das Gel
 Arbeitgeber schätzen die Erfahrung der Älteren, zumal in vielen Branchen Fachkräfte fehlen. Die Regierung will das Weiterarbeiten nun noch attraktiver machen: Ab dem nächsten Jahr sollen Rentner unbegrenzt hinzuverdienen dürfen, ohne dass ihre Rente gekürzt wird.""",
   [("Heute arbeiten …",["mehr Rentner als vor zwanzig Jahren.","alle Rentner weiter.","weniger Rentner als früher."],"Uno de cada cinco frente a uno de cada diez."),
    ("Die meisten Rentner arbeiten weiter, weil …",["ihnen die Arbeit Spaß macht.","ihre Rente zu niedrig ist.","ihr Arbeitgeber es verlangt."],"Un tercio por dinero; la mayoría por gusto y contacto social."),
-   ("Ab dem nächsten Jahr …",["dürfen Rentner so viel verdienen, wie sie wollen.","wird die Rente erhöht.","müssen Rentner länger arbeiten."],"Ingresos adicionales ilimitados sin recorte.")]),
+   ("Ab dem nächsten Jahr …",["dürfen Rentner so viel verdienen, wie sie wollen.","wird die Rente erhöht.","müssen alle Rentner mindestens zwei Jahre länger arbeiten."],"Ingresos adicionales ilimitados sin recorte.")]),
  ("Die Brücke der Bücher","""In der kleinen Stadt Wolfhagen gibt es seit Kurzem eine ungewöhnliche Brücke: Auf beiden Seiten des Geländers hängen wetterfeste Holzkästen mit Büchern. Wer vorbeikommt, darf sich ein Buch nehmen und ein anderes hineinlegen. Die Idee hatten zwei Schülerinnen der Realschule, die das Projekt im Rahmen eines Wettbewerbs entwickelt haben.
 
 Die Stadt war zunächst zurückhaltend: Man befürchtete, dass die Kästen beschädigt oder mit Müll gefüllt werden könnten. Erst als die Schülerinnen versprachen, sich jede Woche um die Kästen zu kümmern, gab der Bürgermeister seine Zustimmung.
 
 Ein halbes Jahr später ist die Bilanz positiv. Die Kästen sind fast immer gut gefüllt, es gab nur einmal einen kleinen Schaden. Besonders gefragt sind Kinderbücher und Krimis. Inzwischen haben die beiden Schülerinnen für ihr Projekt einen Preis des Landes Hessen gewonnen. Mit dem Preisgeld wollen sie zwei weitere Kästen am Bahnhof aufstellen.""",
   [("Die Idee zu den Bücherkästen …",["kam von zwei Jugendlichen.","hatte der Bürgermeister.","stammt aus einem anderen Land."],"Dos alumnas de la Realschule."),
-   ("Die Stadt hat das Projekt erlaubt, nachdem …",["die Schülerinnen versprochen hatten, die Kästen zu pflegen.","die Schülerinnen einen Preis gewonnen hatten.","andere Städte gute Erfahrungen gemacht hatten."],"Prometieron cuidarlas cada semana."),
+   ("Die Stadt hat das Projekt erlaubt, nachdem …",["die Schülerinnen versprochen hatten, die Kästen zu pflegen.","die Schülerinnen mit ihrer Idee einen Preis bei einem Wettbewerb gewonnen hatten.","andere Städte gute Erfahrungen gemacht hatten."],"Prometieron cuidarlas cada semana."),
    ("Mit dem Preisgeld …",["sollen neue Bücherkästen gebaut werden.","wird die Brücke repariert.","kaufen die Schülerinnen Kinderbücher."],"Dos cajas más en la estación.")])),
  ("""a  Kletterwald Hochseil
 Klettern zwischen Bäumen für Familien mit Kindern ab 6 Jahren. April bis Oktober.
@@ -636,7 +636,7 @@ Die Reinigung des Treppenhauses erfolgt im wöchentlichen Wechsel durch die Miet
   [("Sie möchten einen Hund halten. Sie …",["brauchen die schriftliche Erlaubnis des Vermieters.","dürfen das ohne Erlaubnis.","dürfen keinen Hund halten."],"Para perros y gatos hace falta permiso por escrito."),
    ("Während Ihres Urlaubs möchten Sie die Wohnung an Touristen vermieten. Das …",["ist nicht erlaubt.","ist mit Erlaubnis möglich.","ist ohne Erlaubnis möglich."],"Alquiler turístico prohibido por principio."),
    ("Der Wasserhahn in der Küche ist kaputt. Die Reparatur kostet 80 €. Wer bezahlt?",["Sie selbst.","der Vermieter.","Sie und der Vermieter zusammen."],"Reparaciones pequeñas hasta 100 € las paga el inquilino."),
-   ("Das Treppenhaus …",["putzen die Mieter abwechselnd.","putzt eine Firma.","putzt der Vermieter."],"Por turnos semanales.")])),
+   ("Das Treppenhaus …",["putzen die Mieter abwechselnd.","putzt eine Firma einmal pro Woche.","putzt der Vermieter."],"Por turnos semanales.")])),
 
 B1(8,("""Hallo ihr alle,
 
@@ -675,7 +675,7 @@ Der Staat zahlt den Tierhaltern zwar eine Entschädigung, wenn nachgewiesen ist,
 
 Die Politik diskutiert deshalb, ob einzelne Wölfe, die immer wieder Herden angreifen, leichter geschossen werden dürfen. Naturschutzverbände lehnen das nicht grundsätzlich ab, fordern aber, dass jeder Fall genau geprüft wird.""",
   [("Heute gibt es in Deutschland …",["wieder viele Wölfe.","keine Wölfe mehr.","nur im Süden Wölfe."],"Más de 1.500, sobre todo en el este y el norte."),
-   ("Viele Schäfer finden die Schutzmaßnahmen …",["schwer umzusetzen.","sehr wirksam.","zu billig."],"Vallas difíciles en terreno montañoso y perros caros."),
+   ("Viele Schäfer finden die Schutzmaßnahmen …",["schwer umzusetzen.","sehr einfach und wirksam.","zu billig."],"Vallas difíciles en terreno montañoso y perros caros."),
    ("Die Naturschutzverbände …",["sind unter bestimmten Bedingungen bereit, das Schießen zu akzeptieren.","sind gegen jedes Schießen von Wölfen.","wollen alle Wölfe schießen lassen."],"No lo rechazan por principio, piden revisión de cada caso.")])),
  ("""a  Kinderchor der Musikschule
 Für Kinder von 6 bis 10 Jahren, Probe freitags 15 Uhr. Kostenlos.
@@ -739,8 +739,8 @@ Eine Rückerstattung der Gebühr ist nicht möglich. Der Startplatz kann aber bi
 Muss der Lauf wegen Unwetters abgesagt werden, wird die Gebühr nicht zurückgezahlt. Die Teilnehmenden erhalten jedoch einen Gutschein für den Lauf im nächsten Jahr.""","Sie möchten am Stadtlauf teilnehmen."),
   [("Sie melden sich erst am Tag des Laufs an. Sie bezahlen als Erwachsener …",["35 €.","25 €.","10 €."],"25 € + 10 € de recargo."),
    ("Ihr Sohn ist 15. Er …",["braucht eine Erlaubnis von Ihnen.","darf nicht teilnehmen.","bezahlt 25 €."],"Menores de 16 con permiso escrito; paga 12 €."),
-   ("Sie sind krank und können nicht laufen. Sie …",["können Ihren Platz einer anderen Person geben.","bekommen das Geld zurück.","bekommen einen Gutschein."],"Se puede transferir gratis hasta el 10 de mayo."),
-   ("Wenn der Lauf wegen eines Sturms ausfällt, …",["können Sie im nächsten Jahr ohne neue Gebühr laufen.","bekommen Sie das Geld zurück.","findet er eine Woche später statt."],"Vale para el año siguiente.")])),
+   ("Sie sind krank und können nicht laufen. Sie …",["können Ihren Platz einer anderen Person geben.","bekommen das ganze Geld von uns zurück.","bekommen einen Gutschein."],"Se puede transferir gratis hasta el 10 de mayo."),
+   ("Wenn der Lauf wegen eines Sturms ausfällt, …",["können Sie im nächsten Jahr ohne neue Gebühr laufen.","bekommen Sie das Geld zurück.","findet er genau eine Woche später auf derselben Strecke statt."],"Vale para el año siguiente.")])),
 ]
 B1_LESEN+=[
 B1(9,("""Liebe Leute,
@@ -769,9 +769,9 @@ Vanessa""",
 Befürworter argumentieren, dass Kinder heute oft zu früh unter Leistungsdruck geraten. Ein zusätzliches Jahr im Kindergarten gebe ihnen Zeit, sich in Ruhe zu entwickeln. Kritiker halten dagegen, dass es dafür gar nicht genug Kita-Plätze gebe. Außerdem profitierten gerade Kinder aus sozial schwachen Familien davon, möglichst früh in die Schule zu kommen.
 
 Schon heute können Eltern ihre Kinder ein Jahr zurückstellen lassen, wenn ein Arzt bestätigt, dass das Kind noch nicht schulreif ist. Diese Möglichkeit wird nach Angaben des Kultusministeriums immer häufiger genutzt.""",
-  [("Laut der Studie …",["haben ältere Schulanfänger am Anfang bessere Noten.","sollten alle Kinder mit sechs in die Schule.","wiederholen ältere Kinder öfter eine Klasse."],"Mejores notas y menos repeticiones."),
-   ("Die Kritiker meinen, dass …",["Kinder aus ärmeren Familien eher früh in die Schule sollten.","Kinder zu viel Druck haben.","es zu viele Kita-Plätze gibt."],"Beneficia a niños de familias desfavorecidas entrar pronto; y faltan plazas."),
-   ("Schon jetzt …",["können Kinder unter bestimmten Bedingungen später eingeschult werden.","werden alle Kinder mit sieben eingeschult.","entscheiden Ärzte, wann ein Kind in die Schule kommt."],"Con certificado médico se puede retrasar un año; deciden los padres.")]),
+  [("Laut der Studie …",["haben ältere Schulanfänger am Anfang bessere Noten.","sollten alle Kinder mit sechs in die Schule.","wiederholen ältere Kinder viel öfter eine Klasse als jüngere."],"Mejores notas y menos repeticiones."),
+   ("Die Kritiker meinen, dass …",["Kinder aus ärmeren Familien eher früh in die Schule sollten.","Kinder zu viel Druck haben.","es in den Städten inzwischen viel zu viele Plätze in den Kitas gibt."],"Beneficia a niños de familias desfavorecidas entrar pronto; y faltan plazas."),
+   ("Schon jetzt …",["können Kinder unter bestimmten Bedingungen später eingeschult werden.","werden alle Kinder mit sieben eingeschult.","entscheiden allein die Ärzte, wann ein Kind zum ersten Mal in die Schule kommt."],"Con certificado médico se puede retrasar un año; deciden los padres.")]),
  ("Ein Hotel für Insekten","""Auf dem Dach des Rathauses in Bad Kreuznach summt es: Seit dem Frühjahr stehen dort sechs Bienenvölker, und am Rand der Dachterrasse hängen mehrere Insektenhotels aus Holz und Bambus. Das Projekt gehört zu einem Programm der Stadt, mit dem mehr Lebensraum für Insekten geschaffen werden soll.
 
 Betreut werden die Bienen von einem Imker aus dem Ort, der ehrenamtlich zweimal pro Woche nach dem Rechten sieht. Der Honig wird auf dem Wochenmarkt verkauft, das Geld fließt in neue Blühwiesen am Stadtrand. Dort hat die Stadt im letzten Jahr über zwei Hektar Rasen in bunte Blumenwiesen umgewandelt, die nur noch zweimal im Jahr gemäht werden.
@@ -779,7 +779,7 @@ Betreut werden die Bienen von einem Imker aus dem Ort, der ehrenamtlich zweimal 
 Nicht alle Bürger sind begeistert. Einige beschweren sich, die Wiesen sähen unordentlich aus. Die Stadt will deshalb Schilder aufstellen, die erklären, warum die Wiesen so wild aussehen dürfen.""",
   [("Auf dem Rathausdach …",["leben Bienen.","wächst eine Blumenwiese.","wird Honig verkauft."],"Seis colmenas y hoteles de insectos."),
    ("Der Imker …",["arbeitet ohne Bezahlung.","ist bei der Stadt angestellt.","verkauft den Honig für sich selbst."],"Ehrenamtlich; el dinero va a nuevas praderas."),
-   ("Die Stadt will Schilder aufstellen, weil …",["manche Bürger die Wiesen nicht schön finden.","die Wiesen öfter gemäht werden sollen.","Bienen gefährlich sind."],"Algunos dicen que parecen desordenadas.")])),
+   ("Die Stadt will Schilder aufstellen, weil …",["manche Bürger die Wiesen nicht schön finden.","die Wiesen in Zukunft viel öfter gemäht werden sollen.","Bienen gefährlich sind."],"Algunos dicen que parecen desordenadas.")])),
  ("""a  Kochkurs „Orientalische Küche“
 Vier Abende, mit Einkauf auf dem Markt. Vegetarische Gerichte.
 
@@ -871,7 +871,7 @@ Eure Clara""",
 Für die Banken hat das Folgen: Sie schließen immer mehr Geldautomaten, weil deren Betrieb teuer ist. Besonders auf dem Land müssen Menschen deshalb teilweise lange Wege zurücklegen, um Bargeld abzuheben. Einige Supermärkte bieten deshalb an, an der Kasse Geld auszuzahlen.
 
 Verbraucherschützer warnen davor, das Bargeld ganz abzuschaffen. Ältere Menschen kämen mit digitalen Zahlungen oft nicht zurecht, und Bargeld schütze die Privatsphäre: Wer bar bezahlt, hinterlässt keine Daten. Die Bundesbank betont, dass es Bargeld auch in Zukunft geben werde.""",
-  [("Im letzten Jahr …",["wurde weniger als die Hälfte der Einkäufe bar bezahlt.","haben alle mit Karte bezahlt.","wurde mehr bar bezahlt als früher."],"Por primera vez menos de la mitad."),
+  [("Im letzten Jahr …",["wurde weniger als die Hälfte der Einkäufe bar bezahlt.","haben alle mit Karte bezahlt.","wurde zum ersten Mal wieder mehr bar bezahlt als in den Jahren davor."],"Por primera vez menos de la mitad."),
    ("Weil es weniger Geldautomaten gibt, …",["kann man in manchen Supermärkten an der Kasse Geld bekommen.","werden neue Banken eröffnet.","bezahlen auf dem Land alle mit Karte."],"Algunos supermercados entregan efectivo en caja."),
    ("Verbraucherschützer finden Bargeld wichtig, weil …",["man damit keine Spuren hinterlässt.","es billiger ist.","Karten oft nicht funktionieren."],"Protege la privacidad.")]),
  ("Mit dem Rollstuhl in die Berge","""Wandern in den Alpen – für Menschen im Rollstuhl schien das lange unmöglich. Ein Verein aus Garmisch-Partenkirchen will das ändern. Er hat spezielle Geländerollstühle angeschafft, die von zwei Helfern gezogen und geschoben werden und auch über steinige Wege fahren können.
@@ -879,7 +879,7 @@ Verbraucherschützer warnen davor, das Bargeld ganz abzuschaffen. Ältere Mensch
 Seit zwei Jahren bietet der Verein jeden Sommer Touren an. Die Teilnehmer melden sich vorher an, die Helfer sind Freiwillige, viele davon Studierende aus München. Die Rollstühle werden kostenlos verliehen, nur für die Bergbahn muss man selbst bezahlen.
 
 Die Nachfrage ist größer als das Angebot. Im letzten Sommer mussten viele Interessierte abgelehnt werden, weil es nicht genug Helfer gab. Der Verein sucht deshalb weitere Freiwillige. Besondere Kenntnisse braucht man nicht, nur eine gute Kondition: Eine Tour dauert bis zu sechs Stunden.""",
-  [("Mit den speziellen Rollstühlen …",["können Menschen mit Behinderung in den Bergen wandern.","kann man allein in die Berge fahren.","kann man mit der Bergbahn fahren."],"Dos ayudantes tiran y empujan por caminos pedregosos."),
+  [("Mit den speziellen Rollstühlen …",["können Menschen mit Behinderung in den Bergen wandern.","kann man allein in die Berge fahren.","kann man ohne fremde Hilfe mit jeder Bergbahn auf den Gipfel fahren."],"Dos ayudantes tiran y empujan por caminos pedregosos."),
    ("Die Teilnehmer …",["müssen die Fahrt mit der Bergbahn bezahlen.","müssen die Rollstühle mieten.","bezahlen die Helfer."],"Las sillas son gratis; el teleférico, no."),
    ("Der Verein sucht Helfer, die …",["körperlich fit sind.","Medizin studieren.","Erfahrung mit Rollstühlen haben."],"No hacen falta conocimientos, solo buena forma física.")])),
  ("""a  Theater im Hof
@@ -973,7 +973,7 @@ Hauptgrund sind die hohen Mieten in den Städten. Viele junge Familien finden do
 
 Nicht alle Regionen profitieren jedoch. Beliebt sind vor allem Dörfer und Kleinstädte, die nicht mehr als eine Stunde von einer Großstadt entfernt sind und einen Bahnanschluss haben. Abgelegene Regionen verlieren dagegen weiter Einwohner.""",
   [("Im letzten Jahr …",["sind mehr junge Leute aus der Stadt aufs Land gezogen als in die Stadt.","sind alle jungen Leute in die Städte gezogen.","sind die Mieten in den Städten gefallen."],"El saldo fue favorable al campo."),
-   ("Der Umzug aufs Land ist oft möglich, weil …",["man teilweise von zu Hause arbeiten kann.","es auf dem Land mehr Arbeit gibt.","die Firmen aufs Land ziehen."],"Teletrabajo parcial."),
+   ("Der Umzug aufs Land ist oft möglich, weil …",["man teilweise von zu Hause arbeiten kann.","es auf dem Land inzwischen mehr und bessere Arbeit gibt.","die Firmen aufs Land ziehen."],"Teletrabajo parcial."),
    ("Besonders beliebt sind Orte, die …",["nicht weit von einer Großstadt liegen.","ganz abgelegen sind.","keinen Bahnhof haben."],"A menos de una hora y con tren.")]),
  ("Lernen mit dem Großvater","""Am Gymnasium Rosenhöhe in Bielefeld gibt es ein ungewöhnliches Fach: „Generationen“. Einmal pro Woche besuchen Schülerinnen und Schüler der zehnten Klasse ein Seniorenheim in der Nachbarschaft. Dort spielen sie mit den Bewohnern, helfen ihnen mit dem Smartphone oder hören sich ihre Lebensgeschichten an.
 
@@ -981,7 +981,7 @@ Die Idee entstand, als eine Lehrerin bemerkte, dass viele Jugendliche kaum Konta
 
 Am Ende des Schuljahres schreiben die Jugendlichen einen Bericht über eine Person, die sie im Heim kennengelernt haben. Einige dieser Texte wurden letztes Jahr in einem kleinen Buch veröffentlicht. Viele Schüler besuchen „ihre“ Senioren auch nach dem Ende des Projekts weiter.""",
   [("Im Fach „Generationen“ …",["verbringen Jugendliche Zeit mit älteren Menschen.","lernen Jugendliche, wie man Senioren pflegt.","besuchen Senioren die Schule."],"Visitan una residencia."),
-   ("Die Lehrerin hatte die Idee, weil …",["viele Jugendliche wenig Kontakt zu Älteren hatten.","die Senioren das gewünscht hatten.","die Schüler das Heim kannten."],"Muchos no tenían contacto con mayores."),
+   ("Die Lehrerin hatte die Idee, weil …",["viele Jugendliche wenig Kontakt zu Älteren hatten.","die Senioren aus dem Heim sich das gewünscht hatten.","die Schüler das Heim kannten."],"Muchos no tenían contacto con mayores."),
    ("Nach dem Projekt …",["bleiben viele Jugendliche mit den Senioren in Kontakt.","schreiben alle Schüler ein Buch.","arbeiten viele Schüler im Seniorenheim."],"Siguen visitándolos.")])),
  ("""a  Stadtbibliothek
 Vorlesestunde für Kinder von 3 bis 6 Jahren, jeden Mittwoch 16 Uhr.
@@ -1045,8 +1045,8 @@ Vor Kursbeginn ist online ein Einstufungstest zu machen. Wer den Test nicht mach
 Am Ende des Kurses erhalten alle Teilnehmenden, die mindestens 80 % des Unterrichts besucht haben, ein Zertifikat.""","Sie möchten eine Sprachreise buchen."),
   [("Was müssen Sie selbst organisieren?",["den Flug","den Weg vom Flughafen","das Abendessen"],"El vuelo no está incluido."),
    ("Sie möchten allein in einem Zimmer schlafen. Sie …",["müssen mehr bezahlen.","bekommen das automatisch.","können das nicht."],"80 € más por semana."),
-   ("Ihre Tochter ist 16. Sie …",["kann an einem anderen Programm teilnehmen.","kann mit Ihnen den Kurs machen.","darf nicht nach Malta."],"Programa propio para 14–17."),
-   ("Ein Zertifikat bekommen Sie, wenn Sie …",["regelmäßig am Unterricht teilgenommen haben.","den Einstufungstest gemacht haben.","eine Prüfung bestanden haben."],"Al menos 80 % de asistencia.")])),
+   ("Ihre Tochter ist 16. Sie …",["kann an einem anderen Programm teilnehmen.","kann mit Ihnen den Kurs machen.","darf in diesem Alter noch nicht nach Malta reisen."],"Programa propio para 14–17."),
+   ("Ein Zertifikat bekommen Sie, wenn Sie …",["regelmäßig am Unterricht teilgenommen haben.","den Einstufungstest gemacht haben.","am Ende des Kurses eine schriftliche Prüfung bestanden haben."],"Al menos 80 % de asistencia.")])),
 ]
 B1_LESEN+=[
 B1(12,("""Hallo ihr Lieben,
@@ -1074,9 +1074,9 @@ Eure Tanja""",
 Ihr Ergebnis: Pflanzen auf Balkonen und an Fassaden können die Temperatur in der Wohnung um bis zu drei Grad senken. Am wirksamsten seien Kletterpflanzen wie wilder Wein oder Efeu, die die Hauswand vor direkter Sonne schützen. Aber auch große Blumenkästen und Kübelpflanzen helfen.
 
 Einige Städte unterstützen die Bürger bereits. In Hamburg gibt es zum Beispiel Zuschüsse von bis zu 1.000 Euro für begrünte Fassaden. Voraussetzung ist allerdings, dass der Hauseigentümer zustimmt – und das ist nicht immer leicht, weil manche befürchten, die Pflanzen könnten die Wand beschädigen.""",
-  [("Die Forscher haben untersucht, …",["wie Menschen ihre Wohnungen kühler machen können.","warum Städte heißer werden.","welche Pflanzen am schönsten sind."],"Qué pueden hacer los vecinos contra el calor."),
+  [("Die Forscher haben untersucht, …",["wie Menschen ihre Wohnungen kühler machen können.","warum Städte heißer werden.","welche Pflanzen in der Wohnung am schönsten aussehen und wenig Wasser brauchen."],"Qué pueden hacer los vecinos contra el calor."),
    ("Am besten helfen …",["Pflanzen, die an der Wand hochwachsen.","kleine Blumen auf dem Fensterbrett.","Bäume vor dem Haus."],"Trepadoras como hiedra o parra virgen."),
-   ("Um in Hamburg Geld zu bekommen, …",["muss der Besitzer des Hauses einverstanden sein.","muss man den Balkon renovieren.","muss man in einem neuen Haus wohnen."],"Se necesita el permiso del propietario.")]),
+   ("Um in Hamburg Geld zu bekommen, …",["muss der Besitzer des Hauses einverstanden sein.","muss man den Balkon renovieren.","muss man seit mindestens zwei Jahren in einem neuen Haus wohnen."],"Se necesita el permiso del propietario.")]),
  ("Ein Kaufhaus für Gebrauchtes","""In Tübingen hat das erste Kaufhaus Deutschlands eröffnet, in dem es ausschließlich gebrauchte Waren gibt. Auf drei Etagen werden Möbel, Kleidung, Bücher, Elektrogeräte und Spielsachen verkauft – alles Dinge, die Bürger abgegeben haben.
 
 Betrieben wird das Kaufhaus von der Stadt gemeinsam mit einem sozialen Verein. Dort arbeiten auch Menschen, die lange arbeitslos waren und hier eine neue Chance bekommen. Elektrogeräte werden vor dem Verkauf in einer eigenen Werkstatt geprüft und, wenn nötig, repariert. Dafür gibt es ein Jahr Garantie.
@@ -1084,7 +1084,7 @@ Betrieben wird das Kaufhaus von der Stadt gemeinsam mit einem sozialen Verein. D
 Das Angebot kommt gut an: In den ersten drei Monaten kamen über 40.000 Kunden. Nicht nur Menschen mit wenig Geld kaufen hier ein, sondern auch viele, die bewusst nachhaltig leben wollen. Die Stadt hofft, dass so auch weniger Sperrmüll anfällt.""",
   [("Im Kaufhaus …",["gibt es nur Sachen, die schon jemand benutzt hat.","kann man Sachen tauschen.","gibt es neue Möbel zu günstigen Preisen."],"Exclusivamente artículos usados."),
    ("Die Elektrogeräte …",["werden vorher kontrolliert.","sind alle neu.","haben keine Garantie."],"Revisados en un taller propio, con garantía de un año."),
-   ("Die Kunden …",["kommen aus verschiedenen Gründen.","haben alle wenig Geld.","sind vor allem Studierende."],"Tanto gente con poco dinero como gente que quiere consumir sostenible.")])),
+   ("Die Kunden …",["kommen aus verschiedenen Gründen.","haben alle wenig Geld.","sind vor allem Studierende aus der Stadt."],"Tanto gente con poco dinero como gente que quiere consumir sostenible.")])),
  ("""a  Ferienwohnung Seeblick
 Für 2–4 Personen, Haustiere erlaubt, Mindestaufenthalt eine Woche.
 
@@ -1176,17 +1176,17 @@ Eure Stefanie""",
 Um das zu ändern, haben mehrere Bundesländer eine sogenannte Landarztquote eingeführt. Ein Teil der Medizinstudienplätze wird an Bewerber vergeben, die sich verpflichten, nach dem Studium mindestens zehn Jahre auf dem Land zu arbeiten. Dafür brauchen sie keine Spitzennoten im Abitur.
 
 Einige Gemeinden versuchen es mit eigenen Ideen: Sie bauen Praxen und vermieten sie günstig, oder sie helfen den Partnern der Ärzte bei der Jobsuche. Ob das reicht, ist unklar. Experten fordern außerdem mehr Telemedizin, damit Patienten nicht für jede Kleinigkeit weit fahren müssen.""",
-  [("Viele Praxen auf dem Land sind leer, weil …",["junge Ärzte lieber in der Stadt arbeiten.","es zu viele Ärzte gibt.","die Patienten in die Stadt fahren."],"Los jóvenes prefieren la ciudad y muchos se jubilan."),
+  [("Viele Praxen auf dem Land sind leer, weil …",["junge Ärzte lieber in der Stadt arbeiten.","es zu viele Ärzte gibt.","die Patienten lieber zu Ärzten in die Stadt fahren."],"Los jóvenes prefieren la ciudad y muchos se jubilan."),
    ("Bei der Landarztquote …",["müssen Studierende später auf dem Land arbeiten.","bekommen Landärzte mehr Geld.","müssen Bewerber sehr gute Noten haben."],"Se comprometen a 10 años en zona rural; no necesitan notas altas."),
-   ("Manche Gemeinden …",["unterstützen auch die Familien der Ärzte.","bezahlen das Studium.","haben schon genug Ärzte."],"Ayudan a la pareja a encontrar trabajo.")]),
+   ("Manche Gemeinden …",["unterstützen auch die Familien der Ärzte.","bezahlen jungen Menschen das ganze Studium.","haben schon genug Ärzte."],"Ayudan a la pareja a encontrar trabajo.")]),
  ("Kino im Altersheim","""Einmal im Monat verwandelt sich der Speisesaal des Seniorenheims „Haus Abendsonne“ in Freiburg in einen Kinosaal. Dann werden die Tische zur Seite geschoben, eine große Leinwand aufgebaut und Popcorn verteilt. Gezeigt werden meistens alte Filme aus den 1950er- und 1960er-Jahren, die die Bewohner aus ihrer Jugend kennen.
 
 Organisiert wird das Kino von einer Gruppe Studierender der Universität Freiburg. Die Idee entstand, als einer von ihnen seine Großmutter im Heim besuchte und merkte, wie wenig Abwechslung es dort gab.
 
 Für viele Bewohner ist der Kinoabend der Höhepunkt des Monats. Manche singen bei bekannten Liedern mit, andere erzählen nach dem Film, wo sie ihn zum ersten Mal gesehen haben. Die Studierenden wollen das Projekt jetzt auf weitere Heime ausweiten, suchen dafür aber noch Unterstützer, die Technik spenden.""",
-  [("Im Seniorenheim werden …",["vor allem Filme gezeigt, die die Bewohner von früher kennen.","nur neue Filme gezeigt.","jede Woche Filme gezeigt."],"Películas de los 50 y 60, una vez al mes."),
-   ("Die Idee hatte …",["ein Student, dessen Großmutter dort wohnt.","die Leiterin des Heims.","eine Bewohnerin."],"Visitaba a su abuela."),
-   ("Die Studierenden brauchen …",["Hilfe, um mehr Heime zu besuchen.","mehr Popcorn.","neue Filme."],"Buscan quien done equipos técnicos.")])),
+  [("Im Seniorenheim werden …",["vor allem Filme gezeigt, die die Bewohner von früher kennen.","nur neue Filme gezeigt, die gerade auch im Kino in der Stadt laufen.","jede Woche Filme gezeigt."],"Películas de los 50 y 60, una vez al mes."),
+   ("Die Idee hatte …",["ein Student, dessen Großmutter dort wohnt.","die Leiterin des Heims nach einer Reise.","eine Bewohnerin."],"Visitaba a su abuela."),
+   ("Die Studierenden brauchen …",["Hilfe, um mehr Heime zu besuchen.","mehr Popcorn.","neue Filme, die für Senioren passen."],"Buscan quien done equipos técnicos.")])),
  ("""a  Ferienkurs Programmieren
 Für Kinder von 9 bis 13 Jahren: eigene Spiele programmieren, eine Woche in den Sommerferien.
 
@@ -1249,8 +1249,8 @@ Im Garantiefall bringen Sie das Fahrrad mit dem Kassenbon in unser Geschäft. Di
 Gegen eine Gebühr von 20 € holen wir Ihr Fahrrad im Stadtgebiet bei Ihnen zu Hause ab.""","Sie haben ein neues E-Bike gekauft."),
   [("Der Akku Ihres E-Bikes geht nach 18 Monaten kaputt. Die Garantie …",["gilt nicht mehr.","gilt noch.","gilt nur mit Inspektion."],"Batería: un año."),
    ("Damit Sie Garantie haben, müssen Sie …",["das Fahrrad nach einiger Zeit kontrollieren lassen.","das Fahrrad jedes Jahr zur Inspektion bringen.","für die Inspektion bezahlen."],"Primera revisión gratuita a los 300 km o tres meses."),
-   ("Ihre Bremsbeläge sind nach einem Jahr abgefahren. Sie …",["müssen die Reparatur selbst bezahlen.","bekommen neue Bremsbeläge gratis.","bekommen ein neues Fahrrad."],"Piezas de desgaste excluidas."),
-   ("Während der Reparatur …",["können Sie ein anderes Fahrrad bekommen.","müssen Sie zu Fuß gehen.","müssen Sie 20 € bezahlen."],"Bici de préstamo si se pide. Los 20 € son la recogida.")])),
+   ("Ihre Bremsbeläge sind nach einem Jahr abgefahren. Sie …",["müssen die Reparatur selbst bezahlen.","bekommen bei uns immer neue Bremsbeläge gratis.","bekommen ein neues Fahrrad."],"Piezas de desgaste excluidas."),
+   ("Während der Reparatur …",["können Sie ein anderes Fahrrad bekommen.","müssen Sie zu Fuß gehen.","müssen Sie jeden Tag 20 € für ein Taxi bezahlen."],"Bici de préstamo si se pide. Los 20 € son la recogida.")])),
 ]
 B1_LESEN+=[
 B1(14,("""Hallo zusammen,
@@ -1280,7 +1280,7 @@ Eure Nadine""",
 Eltern reagieren unterschiedlich. Viele schätzen die genauen Rückmeldungen. Andere klagen, sie wüssten nicht, wo ihr Kind im Vergleich zu anderen steht. Spätestens beim Wechsel aufs Gymnasium spielen Noten nämlich wieder eine Rolle.
 
 Erziehungswissenschaftler sind sich nicht einig. Studien zeigen zwar, dass Kinder ohne Notendruck motivierter sind. Es gibt aber keine Hinweise darauf, dass sie am Ende mehr lernen. Wichtiger als die Frage nach Noten sei die Qualität des Unterrichts.""",
-  [("Statt Noten bekommen die Kinder …",["einen Text über ihre Stärken und Schwächen.","Punkte von 1 bis 100.","nur mündliche Rückmeldungen."],"Valoraciones escritas detalladas."),
+  [("Statt Noten bekommen die Kinder …",["einen Text über ihre Stärken und Schwächen.","in jedem Fach Punkte von 1 bis 100 und einen Platz in der Klasse.","nur mündliche Rückmeldungen."],"Valoraciones escritas detalladas."),
    ("Manche Eltern kritisieren, dass …",["sie ihr Kind nicht mit anderen vergleichen können.","die Beurteilungen zu kurz sind.","ihre Kinder zu viel Angst haben."],"No saben dónde está su hijo respecto a otros."),
    ("Die Forschung zeigt, dass Kinder ohne Noten …",["mehr Lust am Lernen haben.","bessere Ergebnisse erreichen.","öfter aufs Gymnasium wechseln."],"Más motivados; no hay pruebas de que aprendan más.")]),
  ("Ein Bahnhof wird zum Kulturzentrum","""Jahrelang stand das Bahnhofsgebäude von Seehausen leer. Die Züge hielten zwar weiter, aber Fahrkarten gab es nur noch am Automaten, und die Fenster waren mit Brettern vernagelt. Dann kaufte ein Verein junger Leute das Gebäude für einen symbolischen Euro von der Bahn.
@@ -1289,7 +1289,7 @@ Heute ist der „Kulturbahnhof“ einer der beliebtesten Treffpunkte der Region.
 
 Finanziert wird der Betrieb durch die Einnahmen aus Café und Veranstaltungen sowie durch Spenden. Bezahlt werden nur zwei Teilzeitkräfte. Der Verein plant nun, im ehemaligen Güterschuppen eine Fahrradwerkstatt einzurichten, in der Jugendliche eine Ausbildung machen können.""",
   [("Bevor der Verein kam, …",["wurde das Gebäude nicht mehr genutzt.","hielten keine Züge mehr in Seehausen.","war im Bahnhof ein Café."],"Estaba vacío; los trenes seguían parando."),
-   ("Die Renovierung …",["haben vor allem Freiwillige gemacht.","hat die Bahn bezahlt.","hat ein Jahr gedauert."],"Tres años, sobre todo voluntarios."),
+   ("Die Renovierung …",["haben vor allem Freiwillige gemacht.","hat am Ende die Bahn vollständig bezahlt.","hat ein Jahr gedauert."],"Tres años, sobre todo voluntarios."),
    ("Im Güterschuppen soll …",["eine Werkstatt für Jugendliche entstehen.","ein zweites Café eröffnen.","eine Bühne gebaut werden."],"Taller de bicis con formación.")])),
  ("""a  Pflegeberatung der Stadt
 Kostenlose Beratung für Angehörige: Wie organisiere ich Pflege zu Hause?
@@ -1383,7 +1383,7 @@ Die Supermarktketten haben sich bereits darauf vorbereitet. Viele testen wiederv
 
 Kritik kommt auch von den Landwirten. Sie befürchten, dass unverpacktes Gemüse schneller verdirbt und mehr Lebensmittel weggeworfen werden. Studien dazu gibt es bisher kaum.""",
   [("Das neue Gesetz betrifft …",["Obst und Gemüse in kleineren Mengen.","alle Lebensmittel.","nur Beeren und Pilze."],"Menos de 1,5 kg; bayas y setas son excepción."),
-   ("Papiertüten sind laut Umweltschützern …",["nicht automatisch umweltfreundlicher.","die beste Lösung.","verboten."],"Su fabricación consume mucha energía y agua."),
+   ("Papiertüten sind laut Umweltschützern …",["nicht automatisch umweltfreundlicher.","in jedem Fall die beste Lösung für die Umwelt.","verboten."],"Su fabricación consume mucha energía y agua."),
    ("Die Landwirte haben Angst, dass …",["mehr Gemüse kaputtgeht.","sie weniger verkaufen.","die Netze zu teuer sind."],"Que se estropee antes y se tire más.")]),
  ("Lesen lernen mit Hund","""In der Stadtbibliothek Augsburg gibt es jeden Dienstagnachmittag besondere Zuhörer: Drei speziell ausgebildete Hunde liegen auf Decken, und Kinder lesen ihnen Geschichten vor. Das Projekt richtet sich an Grundschüler, die Schwierigkeiten mit dem Lesen haben.
 
@@ -1493,8 +1493,8 @@ Die Idee kam von Anwohnern, die sich über die Hitze im Sommer beschwert hatten.
 
 Nicht alle waren mit dem Projekt einverstanden. Geschäftsleute befürchteten, dass weniger Kunden kommen, wenn sie nicht mehr parken können. Die Stadt hat deshalb in einem nahe gelegenen Parkhaus günstigere Tarife eingeführt. Nach einem halben Jahr berichten die meisten Geschäfte, dass sie keine Kunden verloren haben.""",
   [("Der Park ist entstanden, weil …",["Bewohner sich über die Hitze beklagt hatten.","der Parkplatz nicht mehr benutzt wurde.","die Stadt einen Spielplatz brauchte."],"Quejas por el calor."),
-   ("Die Geschäftsleute …",["hatten Angst, Kunden zu verlieren.","haben den Park bezahlt.","wollten mehr Bäume."],"Temían perder clientes por falta de aparcamiento."),
-   ("Nach sechs Monaten …",["haben die meisten Geschäfte nicht weniger Kunden.","sind viele Geschäfte geschlossen.","gibt es wieder einen Parkplatz."],"No han perdido clientes.")])),
+   ("Die Geschäftsleute …",["hatten Angst, Kunden zu verlieren.","haben den Park zum großen Teil bezahlt.","wollten mehr Bäume."],"Temían perder clientes por falta de aparcamiento."),
+   ("Nach sechs Monaten …",["haben die meisten Geschäfte nicht weniger Kunden.","sind viele Geschäfte in der Straße für immer geschlossen.","gibt es wieder einen Parkplatz."],"No han perdido clientes.")])),
  ("""a  Hausaufgabenhilfe im Jugendzentrum
 Kostenlos, Mo–Do 14–17 Uhr, für alle Schulformen.
 
@@ -1589,14 +1589,14 @@ Entscheidend sei dabei nicht nur der kurze Abstand zum Bildschirm, sondern vor a
 
 Die Ärzte empfehlen deshalb, dass Kinder mehr Zeit im Freien verbringen. Einige Schulen haben bereits reagiert und verlegen den Unterricht an sonnigen Tagen teilweise nach draußen.""",
   [("Heute sind …",["mehr Kinder kurzsichtig als früher.","weniger Kinder kurzsichtig als früher.","alle Kinder kurzsichtig."],"Uno de cada tres frente a uno de cada cinco."),
-   ("Laut den Forschern ist besonders wichtig, …",["wie viel Zeit Kinder im Tageslicht verbringen.","wie nah Kinder am Bildschirm sitzen.","wie viel Kinder lesen."],"Sobre todo la falta de luz natural."),
-   ("Manche Schulen …",["machen den Unterricht manchmal draußen.","haben Handys verboten.","geben den Kindern Brillen."],"Clases al aire libre en días soleados.")]),
+   ("Laut den Forschern ist besonders wichtig, …",["wie viel Zeit Kinder im Tageslicht verbringen.","wie nah Kinder beim Spielen am Bildschirm von Computer und Handy sitzen.","wie viel Kinder lesen."],"Sobre todo la falta de luz natural."),
+   ("Manche Schulen …",["machen den Unterricht manchmal draußen.","haben Handys verboten.","geben den Kindern im Unterricht besondere Brillen."],"Clases al aire libre en días soleados.")]),
  ("Eine Stadt teilt ihre Werkzeuge","""Bohrmaschine, Leiter, Rasenmäher: Viele Dinge braucht man nur ein paarmal im Jahr. In Göttingen gibt es deshalb seit einem Jahr eine „Leihbar“. In einem ehemaligen Laden in der Innenstadt können Bürger über 400 Gegenstände ausleihen – vom Zelt über die Nähmaschine bis zum Fondue-Set.
 
 Wer etwas ausleihen möchte, muss Mitglied werden. Der Beitrag beträgt zehn Euro im Jahr. Die Gegenstände können dann eine Woche lang kostenlos ausgeliehen werden. Viele der Dinge wurden von Bürgern gespendet, andere hat der Verein mit Geld der Stadt gekauft.
 
 Die Leihbar wird von Freiwilligen betrieben und hat dreimal pro Woche geöffnet. Am beliebtesten sind Werkzeuge und Campingausrüstung. Neu ist eine kleine Werkstatt, in der Mitglieder mit Hilfe von Fachleuten Möbel bauen oder reparieren können.""",
-  [("In der Leihbar …",["kann man Dinge ausleihen, die man selten braucht.","kann man gebrauchte Werkzeuge kaufen.","kann man Werkzeuge reparieren lassen."],"Objetos de uso poco frecuente."),
+  [("In der Leihbar …",["kann man Dinge ausleihen, die man selten braucht.","kann man gebrauchte Werkzeuge kaufen.","kann man kaputte Werkzeuge von Fachleuten reparieren lassen."],"Objetos de uso poco frecuente."),
    ("Um etwas auszuleihen, …",["muss man einen kleinen Jahresbeitrag bezahlen.","muss man selbst etwas spenden.","muss man pro Woche bezahlen."],"10 € al año; el préstamo es gratis."),
    ("In der neuen Werkstatt …",["können Mitglieder selbst Möbel bauen.","werden Werkzeuge verkauft.","arbeiten nur Fachleute."],"Con ayuda de expertos.")])),
  ("""a  Tanzschule Swing
@@ -1661,8 +1661,8 @@ Der Sprungturm ist nur zu bestimmten Zeiten geöffnet, die an der Kasse aushäng
 Mitgebrachte Speisen dürfen nur auf der Liegewiese verzehrt werden. Glasflaschen sind im gesamten Bad verboten.""","Sie möchten ins Freibad gehen."),
   [("Sie gehen mit Ihrem Sohn (8) um 15 Uhr ins Bad. Sie zahlen zusammen …",["7,50 €.","5 €.","6 €."],"5 € + 2,50 € = 7,50 €."),
    ("Ihre Tochter (9) möchte mit einer Freundin (9) allein ins Bad. Das …",["geht nicht.","geht, wenn sie bis 18 Uhr bleiben.","kostet weniger."],"Menores de 10 solo con adulto."),
-   ("Ab 18 Uhr …",["ist der Eintritt für Erwachsene billiger.","ist das Bad geschlossen.","können Kinder umsonst rein."],"Tarifa de tarde 3 €."),
-   ("Ihr mitgebrachtes Essen …",["dürfen Sie auf der Wiese essen.","dürfen Sie überall essen.","ist verboten."],"Solo en el césped.")])),
+   ("Ab 18 Uhr …",["ist der Eintritt für Erwachsene billiger.","ist das Bad geschlossen.","können Kinder und Jugendliche umsonst ins Bad."],"Tarifa de tarde 3 €."),
+   ("Ihr mitgebrachtes Essen …",["dürfen Sie auf der Wiese essen.","dürfen Sie überall essen.","ist im ganzen Bad verboten."],"Solo en el césped.")])),
 ]
 B1_LESEN+=[
 B1(18,("""Hallo ihr Lieben,
@@ -1700,9 +1700,9 @@ Kritik gibt es vor allem an den Preisen. Ein Platz im Schlafwagen ist oft teurer
 Ein Jahr später gründeten 180 Bewohner eine Genossenschaft und kauften das Geschäft. Jeder zahlte mindestens 100 Euro. Heute arbeiten dort zwei Angestellte und mehrere Ehrenamtliche. Viele Produkte kommen von Bauernhöfen aus der Umgebung.
 
 Der Laden ist inzwischen mehr als nur ein Geschäft: In einer kleinen Ecke gibt es Kaffee und Kuchen, und einmal pro Woche kommt eine Mitarbeiterin der Sparkasse, bei der man Geld abheben kann.""",
-  [("Der alte Laden wurde geschlossen, …",["und viele ältere Menschen hatten danach Probleme beim Einkaufen.","weil ein neuer Supermarkt eröffnet hat.","weil es zu wenige Kunden mit Auto gab."],"Sobre todo los mayores sin coche no sabían cómo comprar. El supermercado está a 12 km, no es nuevo."),
+  [("Der alte Laden wurde geschlossen, …",["und viele ältere Menschen hatten danach Probleme beim Einkaufen.","weil ein neuer Supermarkt mit einem großen Parkplatz direkt daneben eröffnet hat.","weil es zu wenige Kunden mit Auto gab."],"Sobre todo los mayores sin coche no sabían cómo comprar. El supermercado está a 12 km, no es nuevo."),
    ("Die Bewohner …",["haben den Laden gemeinsam gekauft.","arbeiten alle ohne Bezahlung im Laden.","bekommen 100 Euro, wenn sie dort einkaufen."],"Fundaron una cooperativa; hay dos empleados pagados además de voluntarios."),
-   ("Im Laden kann man heute auch …",["einmal pro Woche Geld bekommen.","jeden Tag zur Bank gehen.","Bauernhöfe besichtigen."],"Una empleada de la Sparkasse viene una vez por semana.")])),
+   ("Im Laden kann man heute auch …",["einmal pro Woche Geld bekommen.","jeden Tag in einer kleinen Bank Geld bekommen.","Bauernhöfe besichtigen."],"Una empleada de la Sparkasse viene una vez por semana.")])),
  ("""a  Fahrradwerkstatt Speiche
 Wir reparieren Ihr Rad – auch am Samstag. Keine Termine nötig.
 
@@ -1763,7 +1763,7 @@ Fahrräder dürfen nur im Keller oder in den Fahrradständern vor dem Haus abges
 
 5. Auszug
 Das Zimmer muss beim Auszug gereinigt und leer übergeben werden. Ein Termin für die Übergabe ist mindestens zwei Wochen vorher mit dem Hausmeister zu vereinbaren.""","Sie wohnen seit Kurzem in einem Studentenwohnheim."),
-  [("Sie möchten am Samstag im Gemeinschaftsraum Ihren Geburtstag feiern. Sie müssen …",["die Party vorher beim Hausmeister anmelden.","die Party um 22 Uhr beenden.","die Verwaltung um Erlaubnis bitten."],"Hasta las 24 h y avisando al conserje una semana antes; la administración es para visitas largas."),
+  [("Sie möchten am Samstag im Gemeinschaftsraum Ihren Geburtstag feiern. Sie müssen …",["die Party vorher beim Hausmeister anmelden.","die Party um 22 Uhr beenden.","die Verwaltung mindestens einen Monat vorher um Erlaubnis bitten."],"Hasta las 24 h y avisando al conserje una semana antes; la administración es para visitas largas."),
    ("Ihr Joghurt im Kühlschrank ist verschwunden. Wahrscheinlich …",["stand kein Name darauf.","war er abgelaufen.","haben Sie ihn nicht gespült."],"Lo no etiquetado se tira los viernes."),
    ("Ihre Schwester möchte Sie eine Woche lang besuchen und bei Ihnen schlafen. Sie …",["brauchen dafür eine Erlaubnis.","dürfen das nicht.","müssen dem Hausmeister Bescheid sagen."],"Más de tres noches requiere permiso de la administración."),
    ("Bevor Sie ausziehen, …",["müssen Sie einen Termin mit dem Hausmeister machen.","müssen Sie die Küche putzen.","dürfen Sie Ihr Fahrrad in den Flur stellen."],"Cita para la entrega con dos semanas de antelación.")])),
@@ -1799,14 +1799,14 @@ Gasthörer müssen keine Prüfungen ablegen und bekommen keinen Abschluss. Dafü
 
 Bei den jüngeren Studierenden sind die Senioren meistens willkommen. Nur wenn Seminare sehr voll sind, gibt es manchmal Ärger. Einige Universitäten haben deshalb eingeführt, dass reguläre Studierende bei der Platzvergabe Vorrang haben.""",
   [("Heute studieren …",["mehr ältere Menschen als früher.","vor allem Senioren mit Abitur.","weniger junge Leute als vor zehn Jahren."],"El doble que hace diez años. No se necesita bachillerato."),
-   ("Gasthörer …",["bezahlen eine Gebühr, machen aber keine Prüfungen.","können einen Abschluss machen.","studieren kostenlos."],"Pagan 50–200 € por semestre y no hacen exámenes."),
-   ("Probleme gibt es, wenn …",["zu viele Leute an einem Seminar teilnehmen wollen.","die Senioren zu viele Fragen stellen.","die Gasthörer nicht bezahlen."],"Cuando los seminarios están llenos; por eso los estudiantes regulares tienen prioridad.")]),
+   ("Gasthörer …",["bezahlen eine Gebühr, machen aber keine Prüfungen.","können nach drei Jahren einen richtigen Abschluss machen.","studieren kostenlos."],"Pagan 50–200 € por semestre y no hacen exámenes."),
+   ("Probleme gibt es, wenn …",["zu viele Leute an einem Seminar teilnehmen wollen.","die Senioren im Seminar den Professoren zu viele Fragen stellen.","die Gasthörer nicht bezahlen."],"Cuando los seminarios están llenos; por eso los estudiantes regulares tienen prioridad.")]),
  ("Mit dem Hund ins Büro","""Immer mehr Firmen erlauben ihren Mitarbeitern, den Hund mit zur Arbeit zu bringen. Eine Umfrage unter 500 Unternehmen ergab, dass inzwischen jedes fünfte Büro „hundefreundlich“ ist.
 
 Die Vorteile liegen laut Experten auf der Hand: Hundebesitzer müssen keinen Hundesitter bezahlen und können länger im Büro bleiben. Außerdem machen die Tiere gute Laune, und die Mitarbeiter gehen in der Mittagspause öfter an die frische Luft.
 
 Damit es keinen Streit gibt, sollten allerdings klare Regeln gelten. Alle Kollegen müssen einverstanden sein, und es dürfen nur ruhige, gut erzogene Hunde mitkommen. Manche Firmen erlauben höchstens zwei Hunde gleichzeitig im Büro.""",
-  [("In jedem fünften Büro …",["dürfen Hunde mitgebracht werden.","gibt es einen eigenen Hund.","arbeiten Hundesitter."],"Uno de cada cinco es «hundefreundlich»."),
+  [("In jedem fünften Büro …",["dürfen Hunde mitgebracht werden.","gibt es einen eigenen Hund.","arbeiten Hundesitter in der Mittagspause."],"Uno de cada cinco es «hundefreundlich»."),
    ("Ein Vorteil ist, dass …",["die Mitarbeiter mittags mehr nach draußen gehen.","die Mitarbeiter weniger Pausen machen.","die Firma Geld spart."],"Salen más al aire libre; el ahorro del Hundesitter es del empleado, no de la empresa."),
    ("Hunde sollten nur ins Büro kommen, wenn …",["die Kollegen nichts dagegen haben.","sie nicht größer als ein bestimmtes Maß sind.","der Chef selbst einen Hund hat."],"Todos los compañeros deben estar de acuerdo.")])),
  ("""a  Reisebüro Fernweh
@@ -1903,7 +1903,7 @@ Auch der Lärm hat abgenommen, berichten Anwohner. Viele hatten erwartet, dass e
 
 Nicht alle sind zufrieden. Der Einzelhandel befürchtet, dass weniger Kunden aus dem Umland in die Stadt kommen. Busunternehmen beschweren sich, dass ihre Fahrpläne nicht mehr stimmen. Die Stadt will die Regelung trotzdem beibehalten.""",
   [("Seit Tempo 30 gilt, …",["gibt es weniger schwere Unfälle.","gibt es keine Unfälle mehr.","fahren weniger Autos in die Stadt."],"Un tercio menos de heridos graves; los accidentes siguen existiendo."),
-   ("Die Autofahrer …",["brauchen nur wenig länger als früher.","stehen öfter im Stau.","fahren lieber um die Stadt herum."],"Solo un minuto más de media; los atascos no llegaron."),
+   ("Die Autofahrer …",["brauchen nur wenig länger als früher.","stehen öfter im Stau.","fahren jetzt lieber um die ganze Stadt herum."],"Solo un minuto más de media; los atascos no llegaron."),
    ("Die Busunternehmen …",["haben Probleme mit ihren Fahrplänen.","haben mehr Fahrgäste.","fordern eigene Busspuren."],"Sus horarios ya no cuadran.")]),
  ("Ein Café, in dem man Reparieren lernt","""Ein kaputter Toaster, eine Hose mit Loch, ein Fahrrad mit platten Reifen: Statt solche Dinge wegzuwerfen, bringen die Menschen in Bremen sie jeden ersten Samstag im Monat ins „Reparatur-Café“. Dort helfen ehrenamtliche Experten – Elektriker, Schneiderinnen, Fahrradmechaniker – kostenlos bei der Reparatur.
 

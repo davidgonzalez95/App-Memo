@@ -3,7 +3,7 @@
 F1: Guten Abend. Auf dem Land ohne Auto, geht das? Ich begrüße Sabrina Kolb, die mit drei Kindern in einem 600-Seelen-Dorf lebt und ihren Wagen verkauft hat, und den Verkehrsplaner Ansgar Wolters. Frau Kolb, wie kam es dazu?
 F2: Es war kein ökologisches Heldentum. Der Motor war hinüber, und eine Reparatur hätte 4000 Euro gekostet. Wir wollten einen Monat überbrücken. Daraus sind drei Jahre geworden.
 M1: So höre ich das oft. Kaum jemand verzichtet aus Überzeugung. Es braucht einen Anlass, der die Routine unterbricht.
-? Frau Kolb verkaufte ihr Auto … | aus einem praktischen Grund. | der Umwelt zuliebe. | nach langer Planung. # El motor estaba roto.
+? Frau Kolb verkaufte ihr Auto … | aus einem praktischen Grund. | vor allem der Umwelt zuliebe. | nach langer Planung. # El motor estaba roto.
 ? Herr Wolters meint, dass Menschen ihre Gewohnheiten ändern, wenn … | etwas Unerwartetes geschieht. | sie gut informiert werden. | es finanzielle Vorteile gibt. # «Es braucht einen Anlass».
 @
 F1: Wie organisieren Sie den Alltag?
@@ -49,7 +49,7 @@ F1: Weniger Prüfungen. Unsere Studierenden schreiben inzwischen bis zu acht Kla
 M2: Dem schließe ich mich an. Und ich fände es ehrlicher, die Programme offen zu benutzen und dann zu bewerten, was man daraus macht. Verbieten lässt sich das ohnehin nicht mehr.
 M1: Ich danke Ihnen, ganz ohne Note.
 ? Frau Reinhold kritisiert, dass die vielen Klausuren … | keinen dauerhaften Lernerfolg bringen. | den Lehrenden zu viel Arbeit machen. | zu leicht sind. # «nach den Ferien verdampft».
-? Jannis Weber schlägt vor, Computerprogramme … | zu erlauben und ihre Nutzung zu beurteilen. | in Prüfungen strikt zu verbieten. | nur in höheren Semestern zuzulassen. # «offen zu benutzen».
+? Jannis Weber schlägt vor, Computerprogramme … | zu erlauben und ihre Nutzung zu beurteilen. | in Prüfungen strikt zu verbieten. | für Hausarbeiten nur in den höheren Semestern zuzulassen. # «offen zu benutzen».
 ## 3 | die Zukunft der öffentlichen Bibliotheken
 @
 F1: Guten Tag. Bücher gibt es digital, Informationen überall. Wozu brauchen wir noch Bibliotheken? Darüber spreche ich mit Dorothea Lind, sie leitet die Stadtbücherei in Bielefeld, und mit dem Architekten Yusuf Kaya, der Bibliotheken baut. Frau Lind, stehen Ihre Räume leer?
@@ -61,8 +61,8 @@ M1: Es ist der letzte Raum in der Stadt, in dem man sein darf, ohne etwas zu kau
 F1: Wie baut man so etwas?
 M1: Früher plante man vom Regal aus. Die Bücher bekamen den Platz am Fenster und die Menschen den Rest. Wir machen es umgekehrt. Man braucht laute Zonen und sehr leise. Der häufigste Fehler ist ein großer, schöner, halliger Saal, in dem am Ende alle flüstern und keiner sich wohlfühlt.
 F2: Und vergessen Sie die Steckdosen nicht! Darüber beschweren sich die Leute mehr als über fehlende Bücher.
-? Herr Kaya geht bei der Planung aus von … | den Bedürfnissen der Besucher. | der Zahl der Bücher. | der Schönheit der Räume. # «Wir machen es umgekehrt».
-? Die Besucher von Frau Lind beklagen sich vor allem über … | zu wenige Stromanschlüsse. | den Lärm. | die geringe Auswahl. # «die Steckdosen».
+? Herr Kaya geht bei der Planung aus von … | den Bedürfnissen der Besucher. | der Zahl der Bücher. | der Schönheit der großen Räume. # «Wir machen es umgekehrt».
+? Die Besucher von Frau Lind beklagen sich vor allem über … | zu wenige Stromanschlüsse. | den Lärm. | die geringe Auswahl an Büchern. # «die Steckdosen».
 @
 F1: In Skandinavien sind manche Bibliotheken ohne Personal geöffnet.
 F2: Bei uns inzwischen auch, sonntags. Man kommt mit der Karte hinein. Ich hatte schlimme Befürchtungen, gestohlene Computer, Partys. Passiert ist in zwei Jahren so gut wie nichts, einmal war das Waschbecken verstopft. Das Vertrauen scheint die Leute zu erziehen.
@@ -75,7 +75,7 @@ F2: Nähmaschinen, Gitarren, Angeln, eine Popcornmaschine. Ein Kollege nannte da
 M1: In einem unserer Häuser gibt es eine Küche. Freitags kocht dort jemand aus der Nachbarschaft ein Gericht aus seiner Heimat, und das Kochbuch dazu liegt daneben. So stelle ich mir die Zukunft vor: Das Wissen sitzt am Tisch.
 F1: Vielen Dank für das Gespräch.
 ? Die Ausleihe von Gegenständen … | führt auch zu mehr ausgeliehenen Büchern. | wurde von allen Kollegen begrüßt. | bringt der Bücherei Geld ein. # Vienen por la máquina, se van con tres libros.
-? Herr Kaya sieht die Bibliothek der Zukunft als Ort, … | an dem Menschen Wissen miteinander teilen. | an dem man günstig essen kann. | an dem nur noch digital gelesen wird. # «Das Wissen sitzt am Tisch».
+? Herr Kaya sieht die Bibliothek der Zukunft als Ort, … | an dem Menschen Wissen miteinander teilen. | an dem man günstig essen kann. | an dem in wenigen Jahren nur noch digital gelesen wird. # «Das Wissen sitzt am Tisch».
 ## 4 | Kunst im öffentlichen Raum
 @
 M1: Guten Abend. Sie stehen auf Plätzen und Kreisverkehren, und nicht selten spaltet ein Kunstwerk eine ganze Stadt. Zu Gast sind die Bildhauerin Fenja Brodersen und der Oberbürgermeister a. D. Winfried Kast. Frau Brodersen, eines Ihrer Werke wurde mit Farbe beschmiert.
@@ -114,19 +114,19 @@ F1: Raten Sie allen dazu, Frau Stich?
 F2: Keineswegs. Bei etwa der Hälfte meiner Klienten stellt sich heraus, dass nicht der Beruf falsch ist, sondern der Chef oder die Arbeitszeit. Dann reicht eine andere Abteilung. Wer vor etwas davonläuft, statt auf etwas zuzugehen, nimmt seine Probleme mit.
 M1: Ich habe deshalb vorher Urlaub genommen und drei Wochen hospitiert. Am ersten Tag hat mir ein Dreijähriger auf den Anzug gespuckt. Da wusste ich zumindest, was mich erwartet.
 ? Frau Stich hat festgestellt, dass oft … | kleinere Veränderungen genügen. | nur ein ganz neuer Beruf hilft. | die Klienten zu viel verlangen. # «Dann reicht eine andere Abteilung».
-? Herr Prinz hat die Arbeit im Kindergarten … | vor seiner Entscheidung kennengelernt. | sich einfacher vorgestellt. | nach drei Wochen aufgegeben. # Hizo prácticas en vacaciones.
+? Herr Prinz hat die Arbeit im Kindergarten … | vor seiner Entscheidung kennengelernt. | sich vor dem Wechsel sehr viel einfacher vorgestellt. | nach drei Wochen aufgegeben. # Hizo prácticas en vacaciones.
 @
 F1: Wie war die Ausbildung unter lauter Zwanzigjährigen?
 M1: Ungewohnt. Ich, der früher Leute eingestellt hat, fiel durch die erste Musikprüfung. Die Jüngeren haben mir das Gitarrespielen beigebracht, und ich habe ihnen bei der Steuererklärung geholfen. Am schwersten war es, sich von einer 25-Jährigen sagen zu lassen, wie man einen Morgenkreis leitet. Sie hatte aber recht.
 F2: Darin liegt die eigentliche Hürde. Ältere lernen nicht schlechter. Ihnen fällt es schwerer, wieder Anfänger zu sein.
-? In der Ausbildung … | unterstützten sich Jung und Alt gegenseitig. | wurde Herr Prinz bevorzugt. | hatte Herr Prinz keine Schwierigkeiten. # Guitarra a cambio de impuestos.
-? Frau Stich hält es für das größte Problem, dass Ältere … | ihre frühere Rolle aufgeben müssen. | sich weniger merken können. | von Jüngeren abgelehnt werden. # «wieder Anfänger zu sein».
+? In der Ausbildung … | unterstützten sich Jung und Alt gegenseitig. | wurde Herr Prinz wegen seines Alters bevorzugt. | hatte Herr Prinz keine Schwierigkeiten. # Guitarra a cambio de impuestos.
+? Frau Stich hält es für das größte Problem, dass Ältere … | ihre frühere Rolle aufgeben müssen. | sich neue Wörter viel schlechter merken können. | von Jüngeren abgelehnt werden. # «wieder Anfänger zu sein».
 @
 F1: Und das Geld?
 M1: Ich verdiene weniger als die Hälfte. Das Haus war abbezahlt, die Kinder waren aus dem Studium. Ohne das hätte ich es nicht gemacht, und ich ärgere mich über Leute, die behaupten, man müsse nur seinem Herzen folgen.
 F2: Danke, dass Sie das so offen aussprechen. Ich lasse meine Klienten zuerst ein halbes Jahr lang von dem künftigen Gehalt leben, während sie das alte noch bekommen. Danach ist die Entscheidung meistens klar, in die eine oder die andere Richtung.
 F1: Herzlichen Dank fürs Kommen.
-? Herr Prinz findet, dass ein solcher Wechsel … | finanziell abgesichert sein muss. | nur eine Frage des Mutes ist. | sich am Ende immer lohnt. # Casa pagada, hijos independientes.
+? Herr Prinz findet, dass ein solcher Wechsel … | finanziell abgesichert sein muss. | nur eine Frage des Mutes und des richtigen Alters ist. | sich am Ende immer lohnt. # Casa pagada, hijos independientes.
 ? Frau Stich empfiehlt, … | das Leben mit weniger Geld zu testen. | sofort zu kündigen. | einen Kredit aufzunehmen. # Medio año con el sueldo futuro.
 ## 6 | Lieferdienste und ihre Folgen
 @
@@ -140,19 +140,19 @@ M1: Die Firmen betonen die Freiheit, zu arbeiten, wann man will.
 F1: Für Studierende stimmt das sogar. Ich möchte das gar nicht schlechtreden. Aber viele meiner Kollegen waren gerade erst nach Deutschland gekommen. Die arbeiteten sechzig Stunden, weil sie Geld nach Hause schicken mussten. Für die war das keine Freiheit.
 M2: Deshalb hat die Europäische Union Regeln beschlossen, die solchen Beschäftigten mehr Rechte geben. Wie viel sie wert sind, wird sich erst zeigen, wenn jemand sie kontrolliert.
 ? Die flexible Arbeitszeit … | nützt laut Frau Vogel nur bestimmten Personen. | gibt es laut Frau Vogel gar nicht. | wünschen sich laut Frau Vogel alle Fahrer. # «Für Studierende stimmt das».
-? Die neuen europäischen Regeln … | müssen laut Herrn Ansorge auch durchgesetzt werden. | findet Herr Ansorge zu streng. | kommen laut Herrn Ansorge zu spät. # «wenn jemand sie kontrolliert».
+? Die neuen europäischen Regeln … | müssen laut Herrn Ansorge auch durchgesetzt werden. | findet Herr Ansorge für die Unternehmen viel zu streng. | kommen laut Herrn Ansorge zu spät. # «wenn jemand sie kontrolliert».
 @
 M1: Was bedeutet das für die Städte?
 M2: Man sieht es an den Erdgeschossen. Wo früher ein Laden war, ist jetzt eine Küche ohne Gäste oder ein Lager mit zugeklebten Fenstern. Eine Straße ohne Schaufenster wird abends unheimlich. Einige Städte schreiben deshalb vor, dass in bestimmten Lagen unten etwas Öffentliches sein muss.
 F1: Andererseits hat meine frühere Nachbarin, die im Rollstuhl sitzt, zum ersten Mal selbst bestellt, statt ihren Sohn zu bitten. Das sollte man auch sagen.
-? Herr Ansorge befürchtet, dass … | Straßen an Leben verlieren. | der Verkehr zunimmt. | die Mieten sinken. # «wird abends unheimlich».
-? Frau Vogel weist auf den Nutzen hin für … | Menschen mit eingeschränkter Beweglichkeit. | kleine Geschäfte in den Stadtteilen. | berufstätige Eltern. # La vecina en silla de ruedas.
+? Herr Ansorge befürchtet, dass … | Straßen an Leben verlieren. | in den Städten der Verkehr zunimmt. | die Mieten sinken. # «wird abends unheimlich».
+? Frau Vogel weist auf den Nutzen hin für … | Menschen mit eingeschränkter Beweglichkeit. | kleine Geschäfte, die in den Stadtteilen noch übrig sind. | berufstätige Eltern. # La vecina en silla de ruedas.
 @
 M1: Bestellen Sie selbst noch?
 F1: Selten, und wenn, dann gebe ich Trinkgeld in bar und gehe dem Fahrer im Treppenhaus entgegen. Vierter Stock ohne Aufzug, das vergisst man nicht. Ich finde nicht, dass man ein schlechtes Gewissen haben muss. Man sollte nur daran denken, dass da ein Mensch kommt.
 M2: Ich hole lieber ab. Der Weg zum Restaurant dauert zehn Minuten, und unterwegs treffe ich Leute. Meine Studierenden finden das rührend altmodisch.
 M1: Vielen Dank, ich habe jetzt Hunger.
-? Frau Vogel ist der Ansicht, dass Kunden … | den Fahrern Respekt zeigen sollten. | nichts mehr bestellen sollten. | mehr bezahlen müssten. # «dass da ein Mensch kommt».
+? Frau Vogel ist der Ansicht, dass Kunden … | den Fahrern Respekt zeigen sollten. | nichts mehr bestellen sollten. | für jede Lieferung mehr bezahlen müssten. # «dass da ein Mensch kommt».
 ? Herr Ansorge geht selbst zum Restaurant, weil er … | dabei Kontakte hat. | Geld sparen möchte. | den Lieferdiensten schaden will. # «unterwegs treffe ich Leute».
 ## 7 | Dialekte im heutigen Deutschland
 @
@@ -171,7 +171,7 @@ F2: Bewerber mit starkem Akzent werden in Studien als weniger kompetent eingesch
 F1: Sollten Eltern mit ihren Kindern Dialekt sprechen?
 F2: Wenn es ihre natürliche Sprache ist, unbedingt. Kinder, die Dialekt und Standardsprache beherrschen, trainieren das Umschalten, ähnlich wie Zweisprachige. In der Rechtschreibung machen sie auf Dauer nicht mehr Fehler als andere.
 M1: Was gar nicht geht, sind Eltern, die Dialekt nur zu Weihnachten vorführen wie eine Lederhose. Das merken Kinder sofort. Eine Sprache lernt man, wenn man darin geschimpft und getröstet wird.
-? Kinder, die Dialekt sprechen, … | haben keine langfristigen Nachteile in der Schule. | machen auf Dauer mehr Fehler beim Schreiben. | lernen später Fremdsprachen. # Ortografía igual.
+? Kinder, die Dialekt sprechen, … | haben keine langfristigen Nachteile in der Schule. | machen auch auf Dauer deutlich mehr Fehler beim Schreiben. | lernen später Fremdsprachen. # Ortografía igual.
 ? Herr Rieder lehnt es ab, wenn Dialekt … | künstlich gepflegt wird. | im Alltag benutzt wird. | im Fernsehen vorkommt. # «vorführen wie eine Lederhose».
 @
 F1: Was kann man tun, um Mundarten zu bewahren?
@@ -179,7 +179,7 @@ F2: Ich nehme alte Sprecher auf, 900 Stunden sind es bisher. Aber ein Archiv ist
 M1: Das rührt mich jetzt. Mein Rezept ist einfacher: Lachen. Zu mir kommen Sechzehnjährige, die nach der Vorstellung ihren Opa fragen, was ein Wort bedeutet. Mehr will ich gar nicht erreichen.
 F1: Pfiat Eana und tschüss!
 ? Die Kurse von Frau Janssen sollen … | den Umgang mit alten Menschen erleichtern. | junge Leute für Platt begeistern. | das Archiv ergänzen. # Personal cuidador y demencia.
-? Herr Rieder freut sich, wenn … | junge Leute mit ihren Großeltern über Wörter sprechen. | viele Menschen seine Vorstellungen besuchen. | seine Zuschauer Bairisch lernen. # «ihren Opa fragen».
+? Herr Rieder freut sich, wenn … | junge Leute mit ihren Großeltern über Wörter sprechen. | möglichst viele Menschen aus der Stadt seine Vorstellungen besuchen. | seine Zuschauer Bairisch lernen. # «ihren Opa fragen».
 ## 8 | Schwimmbäder in Not
 @
 M1: Willkommen. Jedes Jahr schließen in Deutschland Schwimmbäder, und immer mehr Kinder können nicht schwimmen. Es diskutieren Imke Sievers, die mit Freiwilligen ein Freibad gerettet hat, und Gernot Hauff, Kämmerer, also Finanzchef, einer Kleinstadt. Herr Hauff, warum machen Sie ein Bad zu, das alle lieben?
@@ -237,7 +237,7 @@ F1: Und dieses Gespräch war auch eines. Vielen Dank.
 M1: Schönen guten Tag. Wir schenken zu Geburtstagen, zu Weihnachten, zur Einweihung, und oft genug liegen wir daneben. Es sprechen die Ethnologin Professorin Ulla Benning und Karl-Heinz Rosner, der seit vierzig Jahren einen Geschenkeladen führt. Frau Benning, warum schenken Menschen überhaupt?
 F1: Weil es Beziehungen schafft. Kein Volk der Welt kommt ohne aus. Ein Geschenk ist nur scheinbar gratis, es verpflichtet. Man muss es annehmen, und man muss irgendwann etwas zurückgeben, aber bitte nicht am selben Tag und nicht genau dasselbe. Dann wäre es ein Tausch.
 M2: Im Laden merke ich das im Dezember. „Wir bekommen was, also brauchen wir was.“
-? Frau Benning betont, dass Geschenke … | eine Gegenleistung erwarten lassen. | völlig uneigennützig sind. | nur in Europa üblich sind. # «es verpflichtet».
+? Frau Benning betont, dass Geschenke … | eine Gegenleistung erwarten lassen. | völlig uneigennützig sind. | in dieser Form nur in Europa üblich sind. # «es verpflichtet».
 ? Herr Rosner beobachtet, dass viele Kunden … | aus Pflichtgefühl einkaufen. | im Dezember kein Geld mehr haben. | Geschenke umtauschen. # «Wir bekommen was, also brauchen wir was».
 @
 M1: Was macht ein gutes Geschenk aus?
@@ -282,8 +282,8 @@ F1: Werden Ihre Kinder den Lift übernehmen?
 M1: Meine Tochter möchte. Ich rate ihr ab, und gleichzeitig bin ich stolz, das ist verrückt, ich weiß. Wir haben vereinbart, dass sie erst etwas anderes lernt. Den Schlepplift am Kinderhang behalten wir auf jeden Fall, notfalls läuft er eben nur zehn Tage im Jahr.
 F2: Das finde ich einen schönen Gedanken. Skifahren könnte wieder werden, was es früher war: etwas Besonderes, das man macht, wenn es geschneit hat, und nicht etwas, worauf man ein Anrecht hat.
 F1: Vielen Dank Ihnen beiden, und Ski Heil, falls es schneit.
-? Herr Gruber … | hat widersprüchliche Gefühle, was seine Tochter betrifft. | möchte den Lift sofort verkaufen. | drängt seine Tochter, den Lift bald zu übernehmen. # Se lo desaconseja y está orgulloso.
-? Frau Thöne stellt sich vor, dass Skifahren künftig … | nur gelegentlich möglich ist. | ganz verschwindet. | billiger wird als heute. # «wenn es geschneit hat».
+? Herr Gruber … | hat widersprüchliche Gefühle, was seine Tochter betrifft. | möchte den Lift sofort verkaufen. | drängt seine Tochter schon lange, den Lift möglichst bald zu übernehmen. # Se lo desaconseja y está orgulloso.
+? Frau Thöne stellt sich vor, dass Skifahren künftig … | nur gelegentlich möglich ist. | in den Alpen ganz verschwindet. | billiger wird als heute. # «wenn es geschneit hat».
 ## 12 | die Faszination wahrer Verbrechen
 @
 M1: Guten Abend. Podcasts über echte Mordfälle gehören zu den meistgehörten im Land. Woher kommt die Lust am Grauen? Zu Gast sind Lara Quast, die selbst einen solchen Podcast macht, und der ehemalige Richter Eckhard Domberg. Frau Quast, wer hört Ihnen zu?
@@ -301,7 +301,7 @@ F1: Den Vorwurf nehme ich an. In meinen ersten Folgen habe ich diesen Fehler gem
 M1: Und die Angehörigen? Werden sie gefragt?
 F1: Rechtlich müsste ich das meist nicht. Ich tue es trotzdem, seit mir eine Mutter geschrieben hat. Sie hatte im Fitnessstudio zufällig gehört, wie jemand über den Tod ihres Sohnes scherzte. Seitdem gilt bei mir: Wenn die Familie Nein sagt, gibt es keine Folge.
 M2: Das ehrt Sie, ist aber leider die Ausnahme. Ich fände eine freiwillige Vereinbarung der ganzen Branche gut. Ein Gesetz halte ich für schwierig, denn die Berichterstattung über Prozesse muss frei bleiben.
-? Frau Quast fragt die Familien, weil … | sie aus einer Beschwerde gelernt hat. | das Gesetz es vorschreibt. | sie Informationen braucht. # La carta de una madre.
+? Frau Quast fragt die Familien, weil … | sie aus einer Beschwerde gelernt hat. | das Gesetz es vorschreibt. | sie für ihre Rede Informationen braucht. # La carta de una madre.
 ? Herr Domberg spricht sich aus für … | gemeinsame Regeln ohne gesetzlichen Zwang. | ein strenges Gesetz zum Schutz der Opfer. | ein Verbot solcher Sendungen. # «eine freiwillige Vereinbarung».
 @
 M1: Hat das Genre auch etwas Gutes?
@@ -322,13 +322,13 @@ F1: Welche Nachteile haben sie im Beruf?
 F2: Man hält Redezeit für Kompetenz. In Experimenten wird derjenige als Anführer wahrgenommen, der am meisten spricht, egal, was er sagt. Der Klügste im Raum merkt derweil an, dass die Zahl nicht stimmt, aber leise.
 M1: Ich habe zwei Jahre lang beobachtet, wie ein Kollege meine Vorschläge fünf Minuten später lauter wiederholte. Irgendwann habe ich angefangen, sie vorher per Mail zu verschicken. Danach wusste jeder, von wem sie kamen.
 ? In Besprechungen … | überzeugt oft die Menge des Gesagten. | setzt sich meist der Klügste durch. | sprechen Führungskräfte zu wenig. # «Man hält Redezeit für Kompetenz».
-? Herr Overbeck löste sein Problem, indem er … | seine Ideen schriftlich ankündigte. | den Kollegen zur Rede stellte. | lauter sprach. # «vorher per Mail».
+? Herr Overbeck löste sein Problem, indem er … | seine Ideen schriftlich ankündigte. | den Kollegen vor allen anderen zur Rede stellte. | lauter sprach. # «vorher per Mail».
 @
 F1: Was können Firmen tun?
 F2: Einfache Dinge. Vor einer Diskussion schreiben alle fünf Minuten lang ihre Ideen auf. Das klassische laute Brainstorming ist nämlich gut für die Stimmung, liefert aber nachweislich weniger Ideen, als wenn jeder erst für sich nachdenkt.
 M1: Und bitte keine Überraschungen! „Tilman, stell dich doch mal eben vor!“ ist für mich ein Albtraum. Gib mir eine Tagesordnung, und ich komme mit drei brauchbaren Gedanken.
 ? Frau Adler empfiehlt, … | zunächst einzeln Ideen zu entwickeln. | häufiger Brainstormings durchzuführen. | Besprechungen zu verkürzen. # Cinco minutos escribiendo.
-? Herrn Overbeck ist wichtig, dass er … | sich vorbereiten kann. | nie sprechen muss. | gelobt wird. # «Gib mir eine Tagesordnung».
+? Herrn Overbeck ist wichtig, dass er … | sich vorbereiten kann. | vor der Gruppe nie sprechen muss. | gelobt wird. # «Gib mir eine Tagesordnung».
 @
 F1: Können Stille gute Chefs sein?
 F2: Bei einem selbstständigen, engagierten Team schneiden sie sogar besser ab, weil sie zuhören und Vorschläge übernehmen. Ist die Gruppe dagegen passiv, hilft eher jemand, der mitreißt. Es gibt also nicht den einen idealen Typ.
@@ -341,19 +341,19 @@ F1: So hat jeder seinen Platz. Vielen Dank.
 M1: Guten Tag. Die Stühle stehen auf den Tischen, im Fenster hängt ein Schild: zu verpachten. Tausende Gasthäuser auf dem Land haben in den letzten Jahren geschlossen. Darüber rede ich mit Rosemarie Hintermaier, deren Familie den „Goldenen Hirsch“ in Franken seit 1782 führte, und mit dem Soziologen Doktor Kai Brüggemann. Frau Hintermaier, warum haben Sie aufgehört?
 F1: Alle vermuten, die Gäste seien ausgeblieben. Der Saal war voll! Aber ich stand jeden Tag sechzehn Stunden da, und meine Kinder haben gesehen, was das mit mir macht. Die sind heute Lehrerin und Physiotherapeut. Ich kann es ihnen nicht verdenken.
 M2: Das ist der häufigste Grund, die fehlende Nachfolge, nicht die fehlende Kundschaft.
-? Frau Hintermaier schloss das Gasthaus, weil … | niemand es weiterführen wollte. | keine Gäste mehr kamen. | die Pacht zu hoch war. # Los hijos eligieron otra vida.
+? Frau Hintermaier schloss das Gasthaus, weil … | niemand es weiterführen wollte. | keine Gäste mehr kamen. | die Pacht für das Haus zu hoch war. # Los hijos eligieron otra vida.
 ? Über die Entscheidung ihrer Kinder … | hat Frau Hintermaier Verständnis. | ist Frau Hintermaier enttäuscht. | wurde Frau Hintermaier nicht informiert. # «nicht verdenken».
 @
 M1: Was verliert ein Dorf, wenn der Wirt geht?
 M2: Den einzigen Ort, an dem sich Leute begegnen, die sich nicht verabredet haben. Im Verein trifft man Gleichgesinnte. Am Stammtisch sitzt der Bauer neben dem zugezogenen Informatiker. Es gibt sogar Untersuchungen, nach denen in Orten ohne Gasthaus populistische Parteien etwas mehr Zuspruch finden.
 F1: Bei uns fanden die Beerdigungskaffees statt. Heute gehen die Leute vom Friedhof direkt nach Hause. Das ist das Traurigste, finde ich, dass nach einer Beerdigung niemand mehr zusammen lacht.
 ? Der Stammtisch ist laut Herrn Brüggemann wichtig, weil dort … | unterschiedliche Menschen zusammenkommen. | Vereine gegründet werden. | über die Politik der Gemeinde abgestimmt wird. # El campesino y el informático.
-? Frau Hintermaier bedauert, dass … | es keine gemeinsame Trauerfeier mehr gibt. | weniger Hochzeiten gefeiert werden. | der Friedhof verlegt wurde. # Los cafés de entierro.
+? Frau Hintermaier bedauert, dass … | es keine gemeinsame Trauerfeier mehr gibt. | in der Kirche immer weniger Hochzeiten gefeiert werden. | der Friedhof verlegt wurde. # Los cafés de entierro.
 @
 M1: Es gibt Dörfer, die ihr Gasthaus gemeinsam retten.
 M2: Als Genossenschaft, ja. Zweihundert Bürger kaufen Anteile und stellen einen Koch an. Das klappt erstaunlich oft, sofern man es nicht als Denkmal betreibt, sondern rechnet. Gescheitert sind meist die, bei denen vierzig Ehrenamtliche mitreden wollten, wie man die Soße macht.
 F1: Im Nachbarort läuft das prima, dreimal die Woche ist geöffnet. Am Anfang war ich neidisch, dann haben sie mich gefragt, ob ich dem jungen Koch meine Klöße zeige. Seitdem gehe ich dienstags hin.
-? Gemeinsam geführte Gasthäuser scheitern häufig, wenn … | zu viele mitbestimmen wollen. | zu wenig Geld da ist. | der Koch zu jung ist. # Cuarenta voluntarios opinando sobre la salsa.
+? Gemeinsam geführte Gasthäuser scheitern häufig, wenn … | zu viele mitbestimmen wollen. | zu wenig Geld da ist. | der Koch für diese Aufgabe zu jung ist. # Cuarenta voluntarios opinando sobre la salsa.
 ? Frau Hintermaier … | unterstützt das Gasthaus im Nachbarort. | meidet das Gasthaus im Nachbarort. | hat das Gasthaus im Nachbarort gekauft. # Enseña a hacer los Klöße.
 @
 M1: Was müsste die Politik tun?
@@ -361,14 +361,14 @@ F1: Mir hat die Bürokratie den Rest gegeben. Ich habe morgens die Temperatur vo
 M2: Dort könnte man ansetzen, mit einfacheren Regeln für Kleine. Gleichzeitig warne ich vor Nostalgie. Früher ging man ins Wirtshaus, weil es zu Hause eng und kalt war. Das kehrt nicht zurück. Der Ort der Zukunft ist vielleicht morgens Bäcker, mittags Postamt und abends Kneipe.
 M1: Darauf trinken wir einen. Vielen Dank!
 ? Frau Hintermaier kritisiert, dass … | kleine Betriebe wie große behandelt werden. | es überhaupt Vorschriften gibt. | die Kontrollen in der Gastronomie zu selten sind. # Mismas normas para 3 que para 3.000.
-? Herr Brüggemann hält es für sinnvoll, … | mehrere Funktionen an einem Ort zu verbinden. | alles so zu erhalten, wie es war. | Gasthäuser nur abends zu öffnen. # Panadería, correos y bar.
+? Herr Brüggemann hält es für sinnvoll, … | mehrere Funktionen an einem Ort zu verbinden. | die alten Gasthäuser alle genau so zu erhalten, wie sie waren. | Gasthäuser nur abends zu öffnen. # Panadería, correos y bar.
 ## 15 | Bürgerräte als neue Form der Beteiligung
 @
 F1: Guten Abend. Per Los ausgewählte Bürger beraten über große politische Fragen: Kann das die Demokratie beleben? Bei mir sind Malte Sieveking, Elektriker, der an einem solchen Bürgerrat teilgenommen hat, und die Politikwissenschaftlerin Professorin Inge Rautenberg. Herr Sieveking, wie wurden Sie ausgesucht?
 M1: Ich bekam einen Brief und hielt ihn für Werbung. Er lag schon im Altpapier. Meine Freundin hat ihn herausgefischt.
 F2: So geht es vielen. Von hundert Angeschriebenen sagen meist nur fünf zu. Deshalb wird aus denen ein zweites Mal gelost, damit Alter, Bildung und Herkunft ungefähr stimmen.
 ? Herr Sieveking nahm teil, … | obwohl er den Brief zuerst nicht ernst nahm. | weil er sich beworben hatte. | weil seine Freundin keine Zeit dafür hatte. # «hielt ihn für Werbung».
-? Es wird ein zweites Mal gelost, damit … | die Gruppe der Bevölkerung ähnelt. | genügend Personen teilnehmen. | niemand bevorzugt wird. # Edad, formación y origen.
+? Es wird ein zweites Mal gelost, damit … | die Gruppe der Bevölkerung ähnelt. | genügend Personen teilnehmen. | bei der Auswahl niemand bevorzugt wird. # Edad, formación y origen.
 @
 F1: Wie muss man sich so eine Sitzung vorstellen?
 M1: Neun Wochenenden, immer an kleinen Tischen. Neben mir saß eine pensionierte Richterin, gegenüber ein Student mit blauen Haaren. Am Vormittag erklärten Fachleute etwas, dann durften wir sie löchern. Ich habe in der Schule nie so viel gelernt.
@@ -386,7 +386,7 @@ F1: Was wird aus den Empfehlungen?
 M1: Wir haben sie feierlich übergeben, es gab Häppchen. Danach haben wir lange nichts gehört. Einer aus unserer Gruppe sagt seitdem, er mache so etwas nie wieder. Ich schon.
 F2: Man muss vorher festlegen, was mit den Ergebnissen geschieht. In Irland folgte auf den Bürgerrat eine Volksabstimmung, und die Gesellschaft hat eine sehr heikle Frage friedlich entschieden. Dient der Rat nur als Feigenblatt, dann schadet er mehr, als er nützt, weil er Hoffnungen enttäuscht.
 F1: Ich danke Ihnen herzlich.
-? Nach der Übergabe der Empfehlungen … | erhielten die Teilnehmer kaum Rückmeldung. | wurden alle Vorschläge umgesetzt. | trafen sich die Teilnehmer weiter. # «lange nichts gehört».
+? Nach der Übergabe der Empfehlungen … | erhielten die Teilnehmer kaum Rückmeldung. | wurden alle Vorschläge umgesetzt. | trafen sich die Teilnehmer noch regelmäßig weiter. # «lange nichts gehört».
 ? Bürgerräte sind laut Frau Rautenberg nur sinnvoll, wenn … | ihre Ergebnisse Folgen haben. | sie über einfache Fragen beraten. | sie den Parlamenten widersprechen. # El «Feigenblatt» perjudica.
 ## 16 | Geschwister und ihre Bedeutung
 @
@@ -400,12 +400,12 @@ M1: Stimmt es, dass die Reihenfolge der Geburt den Charakter prägt?
 M2: Das wird seit über hundert Jahren behauptet, und die Leute lieben es. Große Studien mit Zehntausenden Teilnehmern finden aber so gut wie keinen Einfluss auf die Persönlichkeit. Erstgeborene haben im Schnitt einen minimal höheren Intelligenzquotienten, das ist alles.
 F1: Erzählen Sie das meiner ältesten Schwester! Sie organisiert bis heute uns alle. Allerdings, wenn ich es recht bedenke, tut sie das auch im Büro und im Tennisclub. Vielleicht ist sie einfach so.
 ? Die Bedeutung der Geburtsreihenfolge … | wird im Allgemeinen überschätzt. | wurde durch Studien bestätigt. | gilt nur für Erstgeborene. # «so gut wie keinen Einfluss».
-? Frau Sommerfeld überlegt, dass ihre Schwester … | unabhängig von der Familie so handelt. | unter ihrer Rolle leidet. | intelligenter ist als sie. # También en la oficina y el tenis.
+? Frau Sommerfeld überlegt, dass ihre Schwester … | unabhängig von der Familie so handelt. | unter ihrer Rolle leidet. | viel intelligenter ist als sie und das auch weiß. # También en la oficina y el tenis.
 @
 M1: Warum brechen manche Geschwister den Kontakt ab?
 M2: Der Auslöser ist oft das Erbe oder die Pflege der Eltern. Es geht dabei selten um die Kommode, sondern um die alte Frage, wer mehr geliebt wurde. Die Tochter, die in der Nähe wohnt, pflegt, und der Bruder aus Übersee schickt gute Ratschläge.
 F1: Bei uns war es das Klavier. Keiner von uns spielt! Trotzdem hat mein Bruder vier Jahre nicht mit mir gesprochen. Er hat dann angerufen, als meine Tochter geboren wurde, und so getan, als wäre nichts gewesen. Ich habe mitgespielt.
-? Beim Streit um das Erbe geht es laut Herrn Leitner eigentlich um … | die Zuneigung der Eltern. | wertvolle Möbel. | die Kosten der Pflege. # «wer mehr geliebt wurde».
+? Beim Streit um das Erbe geht es laut Herrn Leitner eigentlich um … | die Zuneigung der Eltern. | wertvolle Möbel. | die hohen Kosten der Pflege. # «wer mehr geliebt wurde».
 ? Der Streit in Frau Sommerfelds Familie endete … | ohne eine Aussprache. | mit dem Verkauf des Klaviers. | nach einem langen Gespräch. # «so getan, als wäre nichts gewesen».
 @
 M1: Haben es Einzelkinder schlechter?
@@ -431,15 +431,15 @@ M1: Und aus manch böser Mutter machten sie eine Stiefmutter, nicht wahr? Darunt
 F1: Viele stört, dass Prinzessinnen immer nur auf den Prinzen warten.
 F2: Bei den bekannten zehn Märchen stimmt das. Es gibt aber über zweihundert, und darin wimmelt es von klugen Mädchen, die den Teufel überlisten. Dass wir ausgerechnet die passiven kennen, liegt an der Auswahl, die später getroffen wurde, nicht zuletzt im Kino.
 M1: Ich habe zwei Töchter und habe die Rollen beim Vorlesen einfach vertauscht. Der Prinz lag dann eben hundert Jahre im Bett. Den Kindern war das völlig egal, nur meine Mutter war empört.
-? Dass wir vor allem passive Prinzessinnen kennen, … | ist das Ergebnis einer späteren Auswahl. | entspricht den meisten Märchen. | war die Absicht der Brüder Grimm. # Hay más de 200 cuentos.
-? Die Töchter von Herrn Naseri … | störten sich nicht an den veränderten Rollen. | wollten nur das Original hören. | beschwerten sich bei der Großmutter. # «völlig egal».
+? Dass wir vor allem passive Prinzessinnen kennen, … | ist das Ergebnis einer späteren Auswahl. | entspricht den meisten Märchen. | war von Anfang an die Absicht der Brüder Grimm. # Hay más de 200 cuentos.
+? Die Töchter von Herrn Naseri … | störten sich nicht an den veränderten Rollen. | wollten nur das Original hören. | beschwerten sich deswegen später bei ihrer Großmutter. # «völlig egal».
 @
 F1: Was gibt ein Märchen einem Kind, das ein modernes Buch nicht geben kann?
 F2: Eine Gewissheit: Der Kleinste, den alle für dumm halten, gewinnt am Ende. Moderne Kinderbücher sind oft sehr pädagogisch, man merkt, was man lernen soll. Das Märchen erklärt nichts. Es vertraut darauf, dass das Kind selbst dahinterkommt.
 M1: Ich erlebe es bei schwer kranken Kindern. Mit denen über ihre Angst zu reden, ist manchmal unmöglich. Aber über den Wolf reden sie. Dann sagt ein Fünfjähriger: „Der Wolf kommt nur, wenn es dunkel ist.“ Und wir lassen nachts das Licht an.
 F1: Vielen Dank, und wenn sie nicht gestorben sind …
 ? An modernen Kinderbüchern stört Frau Anders … | die deutliche Absicht zu belehren. | die übertrieben einfache Sprache. | das traurige Ende. # «man merkt, was man lernen soll».
-? Kranken Kindern helfen Märchen, … | ihre Gefühle indirekt auszudrücken. | ihre Krankheit zu vergessen. | schneller gesund zu werden. # Hablan del lobo, no del miedo.
+? Kranken Kindern helfen Märchen, … | ihre Gefühle indirekt auszudrücken. | ihre Krankheit für eine Weile zu vergessen. | schneller gesund zu werden. # Hablan del lobo, no del miedo.
 ## 18 | Verspätungen und das Bahnfahren
 @
 M1: Guten Abend. „Verzögerungen im Betriebsablauf“, kaum ein Satz ist so bekannt. Mein Gast Regula Zbinden plant seit zwanzig Jahren Fahrpläne in der Schweiz, und Jonathan Pohl pendelt täglich zwischen Kassel und Göttingen. Herr Pohl, wie oft sind Sie zu spät?
@@ -483,14 +483,14 @@ F2: Vor dem Stadtrat komme ich mit diesem Satz nicht weit. Dort spreche ich von 
 F1: Muss es denn immer Klassik sein?
 F2: Um Himmels willen, nein. Wir spielen Beethoven, türkische Lieder und Filmmusik. Die Kinder unterscheiden da gar nicht, das tun nur Erwachsene. Neulich hat ein Mädchen gefragt, von welcher Band die Fünfte sei.
 M1: Herrlich. Ich bestehe allerdings darauf, dass man irgendwann etwas Schweres spielt. Nicht, um Kinder zu quälen, sondern weil der Moment, in dem es nach Wochen plötzlich klingt, durch nichts zu ersetzen ist. Wer Kindern nur Leichtes gibt, traut ihnen zu wenig zu.
-? Die Kinder im Orchester … | machen keinen Unterschied zwischen den Musikrichtungen. | spielen am liebsten Filmmusik. | kennen die meisten Stücke schon aus dem Radio. # «unterscheiden da gar nicht».
-? Herr Steinbach ist überzeugt, dass Kinder … | durch Herausforderungen wachsen. | mit Klassik beginnen müssen. | zu viel üben. # «durch nichts zu ersetzen».
+? Die Kinder im Orchester … | machen keinen Unterschied zwischen den Musikrichtungen. | spielen am liebsten Filmmusik. | kennen die meisten Stücke schon aus dem Radio oder aus dem Internet. # «unterscheiden da gar nicht».
+? Herr Steinbach ist überzeugt, dass Kinder … | durch Herausforderungen wachsen. | immer mit klassischer Musik beginnen müssen. | zu viel üben. # «durch nichts zu ersetzen».
 @
 F1: Woran fehlt es am meisten?
 M1: An Lehrkräften. Wer Musik studiert, steht danach vor der Wahl zwischen dem unsicheren Leben als Künstler und einem oft schlecht bezahlten Vertrag an einer Musikschule. Ich kenne hervorragende Pädagogen, die jetzt Immobilien verkaufen.
 F2: Bei uns unterrichten inzwischen die ersten Kinder von damals die Kleinen. Eine studiert Geige, einer ist Mechatroniker und kommt donnerstags in Arbeitskleidung zur Probe. Auf den bin ich fast stolzer. Es ging nie darum, Profis hervorzubringen.
 F1: Mit diesem Satz schließen wir. Vielen Dank.
-? Laut Herrn Steinbach verlassen viele den Beruf wegen … | der schlechten Arbeitsbedingungen. | der langen Ausbildung. | der schwierigen Schüler. # Contratos mal pagados.
+? Laut Herrn Steinbach verlassen viele den Beruf wegen … | der schlechten Arbeitsbedingungen. | der viel zu langen Ausbildung. | der schwierigen Schüler. # Contratos mal pagados.
 ? Der Mechatroniker ist für Frau Osei ein Beispiel dafür, dass … | Musik zum Leben aller gehören kann. | man früh mit der Musik beginnen muss. | man als Musiker nichts verdient. # «nie darum, Profis hervorzubringen».
 ## 20 | Kleidung im Beruf
 @
@@ -498,12 +498,12 @@ M1: Guten Tag. Die Krawatte verschwindet, Turnschuhe erobern die Chefetage. Ist 
 M2: Weniger, aber bessere. Früher kaufte ein Banker fünf Stück, weil er musste. Heute kommt einer und kauft einen, weil er möchte. Der Zwang ist weg, das Vergnügen ist geblieben. Für mein Geschäft ist das härter, für den Beruf schöner.
 F1: Der Zwang ist keineswegs weg, er ist nur unsichtbar geworden. Gehen Sie mal im Anzug in ein Start-up, da werden Sie angeschaut wie ein Außerirdischer.
 ? Herr Ferro berichtet, dass seine Kunden heute … | freiwillig einen Anzug tragen. | mehr Anzüge kaufen. | billigere Anzüge wollen. # «weil er möchte».
-? Frau Marx ist der Meinung, dass … | es weiterhin ungeschriebene Regeln gibt. | jeder tragen kann, was er will. | Anzüge wieder modern werden. # «nur unsichtbar geworden».
+? Frau Marx ist der Meinung, dass … | es weiterhin ungeschriebene Regeln gibt. | heute wirklich jeder tragen kann, was er will. | Anzüge wieder modern werden. # «nur unsichtbar geworden».
 @
 M1: Welche Wirkung hat Kleidung auf andere?
 F1: Eine enorme, und wir merken es kaum. In einem Versuch ging ein Mann bei Rot über die Straße, einmal im Anzug, einmal in Arbeitskleidung. Dem Mann im Anzug folgten dreieinhalb Mal so viele Fußgänger. Das ist beunruhigend, wenn man darüber nachdenkt.
 M2: Kleidung wirkt aber auch nach innen. Ein junger Mann war arbeitslos und hat sich bei mir einen gebrauchten Anzug ändern lassen. Als er in den Spiegel sah, stand er anders da. Die Stelle hat er bekommen. Ob es am Anzug lag? An den Schultern bestimmt.
-? Der Versuch an der Ampel zeigt, dass gute Kleidung … | Menschen unkritisch macht. | vor Unfällen schützt. | niemandem auffällt. # Le siguieron cruzando en rojo.
+? Der Versuch an der Ampel zeigt, dass gute Kleidung … | Menschen unkritisch macht. | Fußgänger vor Unfällen schützt. | niemandem auffällt. # Le siguieron cruzando en rojo.
 ? Mit der Geschichte des jungen Mannes will Herr Ferro sagen, dass Kleidung … | das Selbstbewusstsein stärkt. | neu sein sollte. | bei der Arbeitssuche unwichtig ist. # «stand er anders da».
 @
 M1: Haben es Frauen schwerer?
@@ -511,7 +511,7 @@ F1: Eindeutig. Für Männer gibt es eine neutrale Lösung, den dunklen Anzug, ü
 M1: Wie denn?
 F1: Ihr männlicher Kollege trug ein Jahr lang jeden Tag denselben blauen Anzug. Kein einziger Zuschauer hat es bemerkt, während bei ihr jede Bluse kommentiert wurde.
 M2: Bei mir bestellen inzwischen viele Kundinnen Jacketts mit richtigen Innentaschen. Es ist erstaunlich, wie lange die Mode Frauen diese verweigert hat.
-? Das Experiment im australischen Fernsehen bewies, dass … | Frauen stärker nach dem Aussehen beurteilt werden. | Männer sich nicht für Mode interessieren. | Zuschauer unaufmerksam sind. # El mismo traje un año y nadie lo notó.
+? Das Experiment im australischen Fernsehen bewies, dass … | Frauen stärker nach dem Aussehen beurteilt werden. | Männer sich grundsätzlich viel weniger für Mode interessieren. | Zuschauer unaufmerksam sind. # El mismo traje un año y nadie lo notó.
 ? Herr Ferro wundert sich darüber, dass … | Damenkleidung lange unpraktisch war. | Frauen Anzüge tragen möchten. | Taschen so teuer sind. # Los bolsillos interiores.
 @
 M1: Uniformen, etwa in Krankenhäusern oder bei der Bahn, sind die noch sinnvoll?

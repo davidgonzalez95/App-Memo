@@ -49,9 +49,9 @@ Bohrmaschine, Leiter oder Nähmaschine: Seit diesem Monat kann man in der Stadtb
 Die Nachfrage ist groß: In den ersten zwei Wochen wurden alle Bohrmaschinen mehrmals ausgeliehen. Die Bibliothek will das Angebot deshalb erweitern. Ab dem Sommer sollen auch Spiele und Campingausrüstung dazukommen.""",
  "items":[
  it("In Text 1 geht es darum, …",["wie man ein Büro zu Hause einrichtet.","welche Vor- und Nachteile die Arbeit zu Hause hat.","warum Firmen kein Homeoffice erlauben."],1,"Habla de lo bueno (ahorrar el camino, flexibilidad) y de lo malo (trabajar más, falta de contacto)."),
- it("Heute arbeitet …",["etwa ein Viertel der Beschäftigten mindestens teilweise zu Hause.","nur noch jeder Zwanzigste im Büro.","die Hälfte aller Eltern im Homeoffice."],0,"«fast ein Viertel aller Beschäftigten». El 5 % es de hace diez años; «die Hälfte» es otro dato."),
+ it("Heute arbeitet …",["etwa ein Viertel der Beschäftigten mindestens teilweise zu Hause.","nur noch jeder Zwanzigste im Büro.","die Hälfte aller Eltern mit kleinen Kindern an fünf Tagen pro Woche im Homeoffice."],0,"«fast ein Viertel aller Beschäftigten». El 5 % es de hace diez años; «die Hälfte» es otro dato."),
  it("Ein Problem im Homeoffice ist, dass …",["viele Menschen weniger arbeiten.","die Arbeitszeit oft länger wird.","der Weg zur Arbeit länger dauert."],1,"«dass sie zu Hause länger arbeitet als im Büro»."),
- it("Die Idee für das neue Angebot hatten …",["Mitarbeiter der Bibliothek.","junge Leute von der Universität.","Handwerker aus der Stadt."],1,"«eine Gruppe Studierender». La directora solo lo explica."),
+ it("Die Idee für das neue Angebot hatten …",["ältere Mitarbeiter der Bibliothek.","junge Leute von der Universität.","Handwerker aus der Stadt."],1,"«eine Gruppe Studierender». La directora solo lo explica."),
  it("Wer ein Gerät ausleihen will, …",["muss eine Gebühr bezahlen.","muss vorher einen Kurs besuchen.","kann es eine Woche behalten."],2,"«nach einer Woche zurückbringen». La explicación es opcional («Wer möchte») y es gratis."),
  it("Was plant die Bibliothek?",["Sie will mehr verschiedene Dinge anbieten.","Sie will keine Bohrmaschinen mehr verleihen.","Sie will ab dem Sommer Geld verlangen."],0,"«Ab dem Sommer sollen auch Spiele und Campingausrüstung dazukommen».")]},
 {"titulo":"Teil 3","consigna":"Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.","texto":"""a  Sprachschule Lingua
@@ -147,9 +147,9 @@ Die Waschmaschinen im Keller können von 7 bis 20 Uhr benutzt werden. Bitte trag
 Schäden in der Wohnung oder im Haus melden Sie bitte sofort der Hausverwaltung (Tel. 0761 / 23 45 67).""",
  "items":[
  it("Wo dürfen Kinderwagen stehen?",["im Treppenhaus","im Fahrradraum","in einem Raum neben dem Eingang"],2,"Punto 2: «Kinderwagen können im Raum neben dem Eingang abgestellt werden». El cuarto de bicis es la trampa."),
- it("Alte Möbel …",["darf man neben die Mülltonnen stellen.","werden abgeholt, wenn man das bei der Stadt anmeldet.","muss man selbst wegbringen."],1,"«nach Anmeldung bei der Stadt kostenlos abgeholt»."),
+ it("Alte Möbel …",["darf man am Abend vorher neben die Mülltonnen stellen.","werden abgeholt, wenn man das bei der Stadt anmeldet.","muss man selbst wegbringen."],1,"«nach Anmeldung bei der Stadt kostenlos abgeholt»."),
  it("Mit Holzkohle grillen darf man …",["auf dem Balkon.","im Sommer im Garten.","gar nicht."],1,"De mayo a septiembre en el jardín. En el balcón solo eléctrica."),
- it("Wer die Waschmaschine benutzen möchte, …",["muss sich vorher in einen Plan eintragen.","kann das auch spät am Abend tun.","muss die Hausverwaltung anrufen."],0,"«Bitte tragen Sie sich vorher in den Plan an der Tür ein». Solo hasta las 20 h.")]}]}
+ it("Wer die Waschmaschine benutzen möchte, …",["muss sich vorher in einen Plan eintragen.","kann das auch spät am Abend tun.","muss vorher bei der Hausverwaltung anrufen."],0,"«Bitte tragen Sie sich vorher in den Plan an der Tür ein». Solo hasta las 20 h.")]}]}
 
 b1_hoeren={"id":"goethe-b1-hoeren-1","examen":"goethe","nivel":"B1","modulo":"hoeren","titulo":"Modellsatz 1","minutos":40,"teile":[
 {"titulo":"Teil 1","consigna":"Sie hören nun fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.",

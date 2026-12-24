@@ -537,9 +537,9 @@ Für ihre Arbeit hat sie im letzten Jahr einen Preis bekommen. Das Preisgeld hat
 """,[("Was hat sich für Frau Weiler in den letzten Jahren verändert?",["Ihr Thema findet viel mehr öffentliches Interesse.","Sie arbeitet in einem anderen Wald.","Sie hat eine neue Forschungsmethode entwickelt."],"Ahora la llama la prensa."),
  ("Warum sind viele Fichten abgestorben?",["Wegen Trockenheit und Schädlingen.","Weil sie zu alt waren.","Weil sie gefällt wurden."],"Sequía y escarabajo."),
  ("Was sagt Frau Weiler über die Fichte im Harz?",["Sie ist dort ursprünglich nicht heimisch.","Sie ist der wichtigste Baum der Region.","Sie wächst dort besonders langsam."],"Plantada hace 200 años."),
- ("Was zeigt Frau Weilers Forschung?",["Der Wald kann sich teilweise selbst erneuern.","Ohne Pflanzungen wächst kein neuer Wald.","Buchen wachsen schneller als Fichten."],"Se recupera solo en muchos sitios."),
- ("Wie steht Frau Weiler zu den Waldbesitzern?",["Sie hat Verständnis, wünscht sich aber mehr Überlegung.","Sie lehnt jede neue Pflanzung ab.","Sie arbeitet eng mit ihnen zusammen."],"Entiende, pide mirar más."),
- ("Was hat Frau Weiler mit dem Preisgeld gemacht?",["Sie finanziert ein Projekt mit Schülern.","Sie hat neue Messgeräte gekauft.","Sie hat ein Stück Wald gekauft."],"Proyecto escolar.")]),
+ ("Was zeigt Frau Weilers Forschung?",["Der Wald kann sich teilweise selbst erneuern.","Ohne neue Pflanzungen wächst dort kein Wald mehr.","Buchen wachsen schneller als Fichten."],"Se recupera solo en muchos sitios."),
+ ("Wie steht Frau Weiler zu den Waldbesitzern?",["Sie hat Verständnis, wünscht sich aber mehr Überlegung.","Sie lehnt jede neue Pflanzung ab.","Sie arbeitet seit vielen Jahren eng mit ihnen zusammen."],"Entiende, pide mirar más."),
+ ("Was hat Frau Weiler mit dem Preisgeld gemacht?",["Sie finanziert ein Projekt mit Schülern.","Sie hat für ihre Forschung neue Messgeräte gekauft.","Sie hat ein Stück Wald gekauft."],"Proyecto escolar.")]),
 T3(2,"Eine Bäckerei gegen den Trend","""
 Um drei Uhr morgens brennt in der Backstube von Thomas Engel schon Licht. Der 41-Jährige knetet Teig, formt Brote und schiebt die ersten Bleche in den Ofen. Seine Bäckerei in einem Stadtteil von Kassel ist eine der letzten unabhängigen Bäckereien der Stadt. „Vor zwanzig Jahren gab es hier im Viertel noch fünf Bäcker“, erzählt er. „Heute gibt es nur noch mich und zwei Filialen großer Ketten.“
 Engel hat den Betrieb vor acht Jahren von seinem Vater übernommen. Eigentlich wollte er nie Bäcker werden. Nach dem Abitur studierte er Betriebswirtschaft und arbeitete einige Jahre in einer Unternehmensberatung. „Ich habe gut verdient, aber ich war unglücklich. Ich habe Zahlen hin und her geschoben, ohne etwas Echtes herzustellen.“ Als sein Vater krank wurde, kehrte er zurück und machte mit 33 die Ausbildung.
@@ -562,7 +562,7 @@ Nach dem Monat zieht sie eine gemischte Bilanz. Ganz ohne Plastik zu leben, häl
  ("Welche Folge hatte der Versuch für den Einkauf?",["Er dauerte länger.","Er war günstiger.","Er war nur im Supermarkt möglich."],"Tres lugares."),
  ("Wie reagierten die meisten Verkäufer?",["Sie unterstützten sie.","Sie lehnten ihre Behälter ab.","Sie verlangten mehr Geld."],"La ayudaron."),
  ("Warum wurde sie an der Fleischtheke abgewiesen?",["Wegen der Hygienevorschriften.","Weil ihr Behälter zu klein war.","Weil das Fleisch schon verpackt war."],"Higiene."),
- ("Wann musste Hansen eine Ausnahme machen?",["Als sie Medikamente brauchte.","Beim Kauf von Brot.","Beim Kauf von Seife."],"Dolor de cabeza."),
+ ("Wann musste Hansen eine Ausnahme machen?",["Als sie Medikamente brauchte.","Beim Kauf von Brot.","Beim Kauf von Seife und Shampoo."],"Dolor de cabeza."),
  ("Was meint Hansen nach dem Monat?",["Die Industrie trägt die Hauptverantwortung.","Jeder kann leicht ganz ohne Plastik leben.","Der Versuch war sinnlos."],"Crítica a la industria.")]),
 ]
 PRACTICAS+=[
@@ -585,9 +585,9 @@ Einige Bewohner haben sich sogar mit dem Roboter angefreundet. Eine 89-jährige 
 Koch kennt diese Kritik. „Der Roboter ist kein Ersatz für menschliche Zuwendung, und das soll er auch nicht sein. Aber wenn er jemandem ein Lächeln entlockt, ist das doch etwas Gutes.“
 Technisch gibt es noch Grenzen. Der Roboter versteht nicht alle Dialekte, und Treppen kann er nicht steigen. Außerdem ist er teuer: Ein Gerät kostet so viel wie das Jahresgehalt einer Pflegekraft. Ob er nach dem Ende des Projekts bleibt, ist daher noch offen. Die Forscher wollen zunächst auswerten, ob sich die Lebensqualität der Bewohner tatsächlich verbessert hat.
 """,[("Welche Aufgaben übernimmt der Roboter?",["Kleinere Hilfsaufgaben im Alltag.","Die Körperpflege der Bewohner.","Die Verwaltung des Heims."],"Medicinas, juegos, bebidas."),
- ("Wovor hatten viele Bewohner am Anfang Angst?",["Dass Menschen durch Maschinen ersetzt werden.","Dass der Roboter gefährlich ist.","Dass sie die Technik nicht verstehen."],"Sustituir al personal."),
- ("Welchen Vorteil sieht Frau Koch?",["Die Pflegekräfte gewinnen Zeit für wichtige Dinge.","Das Heim spart Personal.","Die Bewohner nehmen weniger Medikamente."],"Más tiempo para hablar."),
- ("Was kritisieren manche Menschen?",["Alte Menschen könnten Bindungen zu Maschinen aufbauen.","Der Roboter ist zu langsam.","Die Bewohner wurden nicht gefragt."],"Relaciones con máquinas."),
+ ("Wovor hatten viele Bewohner am Anfang Angst?",["Dass Menschen durch Maschinen ersetzt werden.","Dass der Roboter gefährlich ist.","Dass sie die neue Technik nicht verstehen würden."],"Sustituir al personal."),
+ ("Welchen Vorteil sieht Frau Koch?",["Die Pflegekräfte gewinnen Zeit für wichtige Dinge.","Das Heim spart Personal.","Die Bewohner nehmen seitdem viel weniger Medikamente."],"Más tiempo para hablar."),
+ ("Was kritisieren manche Menschen?",["Alte Menschen könnten Bindungen zu Maschinen aufbauen.","Der Roboter ist zu langsam.","Die Bewohner wurden vor dem Kauf nicht nach ihrer Meinung gefragt."],"Relaciones con máquinas."),
  ("Welches technische Problem wird genannt?",["Der Roboter versteht nicht jede Aussprache.","Der Roboter fällt oft aus.","Der Roboter kann nicht sprechen."],"Dialectos."),
  ("Was steht noch nicht fest?",["Ob der Roboter im Heim bleibt.","Wer das Projekt leitet.","Wie viel der Roboter kostet."],"Depende de la evaluación.")]),
 T3(6,"Die zweite Karriere","""
@@ -611,7 +611,7 @@ Leider ist Musiktherapie in Deutschland keine Leistung der Krankenkassen. Das He
 """,[("Was passiert, wenn Lea Brandt ein altes Lied spielt?",["Viele Bewohner singen mit.","Die Bewohner schlafen ein.","Die Bewohner erkennen ihre Kinder wieder."],"Cantan de memoria."),
  ("Warum erinnern sich Menschen mit Demenz an Musik?",["Musik wird im Gehirn anders gespeichert.","Sie hören jeden Tag Musik.","Sie haben früher selbst Musik gemacht."],"Otra zona del cerebro."),
  ("An welche Musik erinnern sie sich am besten?",["An Lieder aus ihrer Jugend.","An Lieder aus der Kindheit vor dem zehnten Jahr.","An neue Lieder."],"Entre los 10 y 25."),
- ("Was erzählt die Pflegerin?",["Ein stummer Mann hat beim Singen mitgemacht.","Ein Mann hat seine Tochter erkannt.","Ein Mann hat ein Instrument gespielt."],"Cantó la segunda voz."),
+ ("Was erzählt die Pflegerin?",["Ein stummer Mann hat beim Singen mitgemacht.","Ein Mann hat nach langer Zeit seine Tochter erkannt.","Ein Mann hat ein Instrument gespielt."],"Cantó la segunda voz."),
  ("Wie bezieht Brandt die Familien ein?",["Sie sollen Musiklisten erstellen.","Sie nehmen an der Therapie teil.","Sie bezahlen die Therapie."],"Playlists."),
  ("Wie wird Brandts Arbeit finanziert?",["Durch Spenden.","Durch die Krankenkasse.","Durch die Angehörigen."],"Donaciones.")]),
 ]
@@ -623,10 +623,10 @@ Lisa Nowak hat in einem der Läden ihre Keramikwerkstatt eröffnet. Kunden könn
 Nicht alle Projekte sind so erfolgreich. Etwa die Hälfte der Gründer hat nach dem Jahr wieder aufgegeben. Die Stadt sieht das gelassen. „Auch das ist ein Ergebnis“, sagt die Wirtschaftsförderin. „Lieber scheitert jemand mit wenig Risiko, als dass er sich verschuldet.“
 Experten halten solche Programme für sinnvoll, aber nicht für ausreichend. Innenstädte müssten sich grundsätzlich verändern: mehr Wohnungen, mehr Grün, mehr Orte zum Verweilen ohne Konsumzwang. „Die Zeiten, in denen man nur zum Einkaufen in die Stadt kam, sind vorbei“, sagt ein Stadtplaner.
 """,[("Warum stehen in Gießen viele Läden leer?",["Wegen Online-Handel und hoher Mieten.","Weil die Stadt die Läden verkauft hat.","Weil es zu wenig Parkplätze gibt."],"Causas conocidas."),
- ("Was macht die Stadt mit leeren Läden?",["Sie vermietet sie günstig an Gründer.","Sie baut sie in Wohnungen um.","Sie verkauft sie an große Ketten."],"Alquiler barato un año."),
- ("Was ist das Besondere an Lisa Nowaks Laden?",["Man kann zusehen und selbst lernen.","Sie verkauft nur online.","Sie bietet Fahrräder an."],"Ver y hacer cursos."),
- ("Was plant Lisa Nowak?",["Den Laden auch ohne Förderung weiter zu mieten.","Den Laden zu schließen.","In einen größeren Laden umzuziehen."],"Condiciones normales."),
- ("Wie bewertet die Stadt die Gründer, die aufgegeben haben?",["Sie sieht es als akzeptables Ergebnis.","Sie ist enttäuscht.","Sie verlangt Geld zurück."],"También es un resultado."),
+ ("Was macht die Stadt mit leeren Läden?",["Sie vermietet sie günstig an Gründer.","Sie baut sie für junge Familien in Wohnungen um.","Sie verkauft sie an große Ketten."],"Alquiler barato un año."),
+ ("Was ist das Besondere an Lisa Nowaks Laden?",["Man kann zusehen und selbst lernen.","Sie verkauft nur online.","Sie bietet nur sehr teure Fahrräder an."],"Ver y hacer cursos."),
+ ("Was plant Lisa Nowak?",["Den Laden auch ohne Förderung weiter zu mieten.","Den Laden zu schließen.","Im nächsten Jahr in einen größeren Laden umzuziehen."],"Condiciones normales."),
+ ("Wie bewertet die Stadt die Gründer, die aufgegeben haben?",["Sie sieht es als akzeptables Ergebnis.","Sie ist enttäuscht.","Sie verlangt einen Teil des Geldes zurück."],"También es un resultado."),
  ("Was fordern Experten?",["Einen grundlegenden Wandel der Innenstädte.","Mehr Einkaufszentren.","Weniger Förderprogramme."],"Viviendas, verde.")]),
 T3(9,"Zwei Generationen unter einem Dach","""
 Als die Studentin Amira in Freiburg eine Wohnung suchte, fand sie nichts, was sie bezahlen konnte. Dann stieß sie auf das Projekt „Wohnen für Hilfe“. Das Prinzip: Ältere Menschen, die allein in großen Wohnungen leben, vermieten ein Zimmer an Studierende. Statt Miete zu zahlen, helfen die jungen Leute im Alltag – pro Quadratmeter Wohnraum etwa eine Stunde im Monat.
@@ -636,8 +636,8 @@ Nicht jede Partnerschaft funktioniert. Manchmal passen die Gewohnheiten nicht zu
 Das Modell gibt es inzwischen in über dreißig deutschen Städten. Es hilft gleich zwei Gruppen: Studierende finden bezahlbaren Wohnraum, und ältere Menschen können länger in ihrer Wohnung bleiben und sind weniger einsam.
 """,[("Wie funktioniert das Projekt „Wohnen für Hilfe“?",["Junge Leute helfen statt Miete zu zahlen.","Studierende pflegen ältere Menschen.","Ältere Menschen ziehen in Studentenwohnheime."],"Ayuda por alquiler."),
  ("Was muss Amira selbst bezahlen?",["Die Nebenkosten.","Die halbe Miete.","Nichts."],"Gastos adicionales."),
- ("Wie hat sich das Zusammenleben entwickelt?",["Die beiden verbringen gern Zeit miteinander.","Sie sehen sich kaum.","Es gibt oft Streit."],"Cocinan juntas."),
- ("Warum waren Gertrud Maiers Kinder zunächst dagegen?",["Sie fürchteten, ihre Mutter könnte ausgenutzt werden.","Sie wollten selbst einziehen.","Sie fanden die Wohnung zu klein."],"Miedo al abuso."),
+ ("Wie hat sich das Zusammenleben entwickelt?",["Die beiden verbringen gern Zeit miteinander.","Sie sehen sich trotz der gemeinsamen Wohnung kaum.","Es gibt oft Streit."],"Cocinan juntas."),
+ ("Warum waren Gertrud Maiers Kinder zunächst dagegen?",["Sie fürchteten, ihre Mutter könnte ausgenutzt werden.","Sie wollten selbst einziehen.","Sie fanden die Wohnung für zwei Personen viel zu klein."],"Miedo al abuso."),
  ("Was gehört nicht zu den Aufgaben der Studierenden?",["Die Pflege.","Der Einkauf.","Die Gartenarbeit."],"Explícitamente excluida."),
  ("Was macht die Organisation bei Problemen?",["Sie vermittelt zwischen beiden Seiten.","Sie beendet sofort den Vertrag.","Sie verlangt eine Strafe."],"Media.")]),
 T3(10,"Das Geheimnis der langen Ehe","""
@@ -647,11 +647,11 @@ Was hat sie zusammengehalten? Darauf haben beide eine ähnliche Antwort: Sie hä
 Ihre Enkelin, die selbst gerade geheiratet hat, staunt über die beiden. „Heute gibt man viel schneller auf“, meint sie. Werner sieht das etwas anders. „Früher hatten die Frauen oft keine andere Wahl. Viele sind in unglücklichen Ehen geblieben, weil sie kein eigenes Geld hatten. Dass das heute anders ist, ist gut.“
 Zum Hochzeitstag hat die Familie ein Fest im selben Gasthaus organisiert, in dem sich die beiden kennengelernt haben. Und natürlich wurde getanzt – diesmal ohne Unfall.
 """,[("Wie haben sich Hilde und Werner kennengelernt?",["Beim Tanzen.","Bei der Arbeit.","In der Schule."],"En una posada."),
- ("Was war in den ersten Ehejahren schwierig?",["Das Zusammenleben mit den Schwiegereltern.","Die große Entfernung zueinander.","Die Krankheit eines Kindes."],"Con los padres de él."),
+ ("Was war in den ersten Ehejahren schwierig?",["Das Zusammenleben mit den Schwiegereltern.","Die große Entfernung zwischen ihren Arbeitsorten.","Die Krankheit eines Kindes."],"Con los padres de él."),
  ("Was passierte, als Werner arbeitslos wurde?",["Hilde verdiente das Geld.","Die Familie zog in die Stadt.","Werner machte eine Ausbildung."],"Ella limpiaba."),
- ("Was ist laut dem Paar das Geheimnis ihrer Ehe?",["Sie haben immer miteinander gesprochen.","Sie haben nie gestritten.","Sie haben alles gemeinsam gemacht."],"Hablar siempre."),
- ("Was meint Werner zu den Ehen früher?",["Viele Frauen blieben aus finanzieller Abhängigkeit.","Früher waren alle Ehen glücklicher.","Früher hat man schneller geheiratet."],"Sin dinero propio."),
- ("Wo wurde der Hochzeitstag gefeiert?",["Am Ort ihres Kennenlernens.","Im Haus der Enkelin.","Im Gesangverein."],"La misma posada.")]),
+ ("Was ist laut dem Paar das Geheimnis ihrer Ehe?",["Sie haben immer miteinander gesprochen.","Sie haben nie gestritten.","Sie haben ihr Leben lang alles gemeinsam gemacht."],"Hablar siempre."),
+ ("Was meint Werner zu den Ehen früher?",["Viele Frauen blieben aus finanzieller Abhängigkeit.","Früher waren fast alle Ehen glücklicher als heute.","Früher hat man schneller geheiratet."],"Sin dinero propio."),
+ ("Wo wurde der Hochzeitstag gefeiert?",["Am Ort ihres Kennenlernens.","Im Haus der Enkelin.","Im Haus des Gesangvereins."],"La misma posada.")]),
 ]
 PRACTICAS+=[
 T3(11,"Die Insel ohne Autos","""
@@ -661,11 +661,11 @@ Auch im Notfall wird es kompliziert. Einen Krankenwagen gibt es zwar, aber für 
 Ein weiteres Problem sind die Wohnungen. Weil viele Häuser an Feriengäste vermietet werden, finden Einheimische kaum noch bezahlbaren Wohnraum. Selbst Lehrer und Pflegekräfte müssen jeden Tag vom Festland pendeln, was wegen der Gezeiten nicht immer zur gleichen Zeit möglich ist.
 Die Gemeinde versucht gegenzusteuern. Sie hat Wohnungen gebaut, die nur an Menschen vermietet werden, die auf der Insel arbeiten. Außerdem dürfen keine neuen Ferienwohnungen mehr entstehen. Trotzdem befürchten manche, dass Juist irgendwann nur noch eine Kulisse für Touristen sein könnte. „Eine Insel braucht Menschen, die hier leben, nicht nur Menschen, die hier Urlaub machen“, sagt der Bürgermeister.
 """,[("Wie werden Waren auf der Insel transportiert?",["Mit Pferden.","Mit kleinen Elektroautos.","Mit Fahrradanhängern."],"Carruajes de caballos."),
- ("Was passiert manchmal bei schlechtem Wetter?",["Es fehlen Waren im Supermarkt.","Die Insel wird evakuiert.","Die Kutschen fahren nicht."],"Estanterías vacías."),
+ ("Was passiert manchmal bei schlechtem Wetter?",["Es fehlen Waren im Supermarkt.","Die Insel wird sofort evakuiert.","Die Kutschen fahren nicht."],"Estanterías vacías."),
  ("Warum ziehen ältere Menschen manchmal weg?",["Weil die medizinische Versorgung schwierig ist.","Weil es zu viele Touristen gibt.","Weil sie kein Fahrrad fahren wollen."],"Helicóptero en emergencias."),
- ("Welches Problem gibt es mit Wohnungen?",["Einheimische finden kaum bezahlbaren Wohnraum.","Es gibt zu viele leere Wohnungen.","Die Häuser sind sehr alt."],"Alquiler a turistas."),
+ ("Welches Problem gibt es mit Wohnungen?",["Einheimische finden kaum bezahlbaren Wohnraum.","Es gibt auf der Insel zu viele leere Wohnungen.","Die Häuser sind sehr alt."],"Alquiler a turistas."),
  ("Was erschwert das Pendeln?",["Die Gezeiten.","Die hohen Preise der Fähre.","Die fehlenden Parkplätze."],"Mareas."),
- ("Was befürchten manche Menschen?",["Dass auf der Insel bald niemand mehr dauerhaft lebt.","Dass Autos erlaubt werden.","Dass keine Touristen mehr kommen."],"Solo decorado turístico.")]),
+ ("Was befürchten manche Menschen?",["Dass auf der Insel bald niemand mehr dauerhaft lebt.","Dass Autos erlaubt werden.","Dass wegen der hohen Preise keine Touristen mehr kommen."],"Solo decorado turístico.")]),
 T3(12,"Spielen lernen mit 70","""
 Jeden Mittwochnachmittag ist der Gemeindesaal in Würzburg voll. An zwanzig Tischen sitzen Menschen zwischen 65 und 90 Jahren und spielen Schach. Organisiert wird der Treff von Karl Bauer, einem pensionierten Mathematiklehrer. „Als ich vor fünf Jahren angefangen habe, kamen drei Leute“, erzählt er. „Heute sind es über sechzig.“
 Viele der Teilnehmer hatten vorher noch nie Schach gespielt. Für sie bietet Bauer einen Anfängerkurs an, in dem er die Regeln langsam und mit viel Geduld erklärt. „Niemand muss sich schämen, wenn er etwas nicht weiß. Das ist mir wichtig.“
@@ -674,9 +674,9 @@ Für viele ist der soziale Aspekt mindestens genauso wichtig wie das Spiel. Nach
 Inzwischen kommen auch Schüler aus einem benachbarten Gymnasium. Sie spielen gegen die Senioren und verlieren nicht selten. Bauer freut sich darüber besonders. „Die Jungen lernen, dass alte Menschen nicht langsam im Kopf sind, und die Alten merken, dass die Jugend nicht nur auf das Handy schaut.“
 """,[("Wie hat sich der Schachtreff entwickelt?",["Er ist stark gewachsen.","Er ist kleiner geworden.","Er findet jetzt jeden Tag statt."],"De 3 a más de 60."),
  ("Was ist Karl Bauer bei Anfängern wichtig?",["Dass sich niemand für Unwissen schämt.","Dass sie schnell gewinnen.","Dass sie Bücher über Schach lesen."],"Nadie debe avergonzarse."),
- ("Was sagt Bauer über die Wirkung auf die Gesundheit?",["Er macht keine medizinischen Versprechen.","Schach verhindert Demenz sicher.","Schach ist schlecht für das Herz."],"No es médico."),
+ ("Was sagt Bauer über die Wirkung auf die Gesundheit?",["Er macht keine medizinischen Versprechen.","Schach verhindert Demenz bei den meisten Menschen.","Schach ist schlecht für das Herz."],"No es médico."),
  ("Was ist für viele Teilnehmer besonders wichtig?",["Der Kontakt zu anderen.","Der Wettbewerb.","Die Preise bei Turnieren."],"Aspecto social."),
- ("Was erzählt eine Teilnehmerin?",["Der Treff hat ihr nach einem Verlust geholfen.","Sie spielt seit ihrer Kindheit.","Sie hat ein Turnier gewonnen."],"Tras la muerte de su marido."),
+ ("Was erzählt eine Teilnehmerin?",["Der Treff hat ihr nach einem Verlust geholfen.","Sie spielt seit ihrer Kindheit.","Sie hat schon mehrere Turniere im Park gewonnen."],"Tras la muerte de su marido."),
  ("Was gefällt Bauer an den Besuchen der Schüler?",["Beide Generationen bauen Vorurteile ab.","Die Schüler verlieren immer.","Die Schüler helfen beim Aufräumen."],"Aprenden unos de otros.")]),
 T3(13,"Unterwegs als Reiseleiterin","""
 Seit zwanzig Jahren begleitet Katrin Seidel Reisegruppen durch Europa, Asien und Südamerika. Was nach einem Traumjob klingt, ist harte Arbeit. „Ich bin nie wirklich im Urlaub“, sagt sie. „Ich bin die Erste, die aufsteht, und die Letzte, die ins Bett geht.“
@@ -688,7 +688,7 @@ Für die Zukunft plant sie, weniger zu reisen und stattdessen junge Reiseleiter 
  ("Was gehört auch zu ihren Aufgaben?",["Sich um kranke Reisende zu kümmern.","Flugtickets zu verkaufen.","Busse zu fahren."],"Farmacia, hospital."),
  ("Was ist in Peru passiert?",["Sie blieb bei einem kranken Gast.","Die Gruppe hat sich verlaufen.","Das Hotel war überbucht."],"Hospital."),
  ("Wie haben sich die Reisenden verändert?",["Sie sind oft schon gut informiert.","Sie sind ungeduldiger beim Warten.","Sie reisen lieber allein."],"Lo han leído en internet."),
- ("Wie hat Seidel darauf reagiert?",["Sie erzählt mehr persönliche Geschichten.","Sie benutzt selbst mehr das Handy.","Sie macht kürzere Führungen."],"Historias, lugares ocultos."),
+ ("Wie hat Seidel darauf reagiert?",["Sie erzählt mehr persönliche Geschichten.","Sie benutzt selbst mehr das Handy.","Sie macht für junge Leute kürzere Führungen."],"Historias, lugares ocultos."),
  ("Was plant sie für die Zukunft?",["Andere auszubilden.","In Rente zu gehen.","Ein eigenes Reisebüro zu eröffnen."],"Formar a jóvenes guías.")]),
 ]
 PRACTICAS+=[
@@ -698,12 +698,12 @@ Die ersten Wochen waren schwer. Vor allem abends, wenn sie müde war, ertappte s
 Statt zu kaufen, begann sie, Dinge zu reparieren oder zu tauschen. Sie lernte nähen, besuchte Kleidertauschpartys und lieh sich Werkzeug in einer Leihbücherei für Gegenstände. Als ihr Laptop kaputtging, ließ sie ihn reparieren, statt einen neuen zu kaufen – eine Ausnahme, die sie vorher festgelegt hatte.
 Am Ende des Jahres hatte sie über 3000 Euro gespart. Wichtiger als das Geld war ihr aber die Erkenntnis, wie wenig sie eigentlich brauchte. „Ich habe mehr Zeit, weil ich nicht ständig durch Geschäfte laufe, und ich schätze die Dinge, die ich habe, viel mehr.“
 Nicht alle Gewohnheiten hat sie beibehalten. Inzwischen kauft sie wieder Kleidung, allerdings selten und gezielt, oft aus zweiter Hand. Ihre Erfahrungen hat sie in einem Blog beschrieben, der so erfolgreich war, dass ein Verlag ihr angeboten hat, ein Buch daraus zu machen.
-""",[("Wie reagierten Noras Freunde auf ihren Plan?",["Sie nahmen ihn nicht ernst.","Sie wollten mitmachen.","Sie waren dagegen."],"Lo creían una broma."),
- ("Was war Noras Problem vor dem Experiment?",["Sie kaufte viel, was sie nicht benutzte.","Sie hatte zu wenig Geld.","Sie hatte keine Zeit zum Einkaufen."],"Ropa que no usaba."),
+""",[("Wie reagierten Noras Freunde auf ihren Plan?",["Sie nahmen ihn nicht ernst.","Sie wollten sofort dabei mitmachen.","Sie waren dagegen."],"Lo creían una broma."),
+ ("Was war Noras Problem vor dem Experiment?",["Sie kaufte viel, was sie nicht benutzte.","Sie hatte zu wenig Geld.","Sie hatte im Alltag keine Zeit zum Einkaufen."],"Ropa que no usaba."),
  ("Was tat Nora gegen die Versuchung?",["Sie entfernte Einkaufs-Apps.","Sie gab ihr Handy weg.","Sie ging nicht mehr aus dem Haus."],"Borró las apps."),
  ("Was machte Nora, als ihr Laptop kaputtging?",["Sie ließ ihn reparieren.","Sie kaufte einen gebrauchten.","Sie lieh sich einen von Freunden."],"Excepción prevista."),
  ("Was war für Nora die wichtigste Erkenntnis?",["Dass sie mit wenig auskommt.","Dass sie viel Geld gespart hat.","Dass Nähen leicht ist."],"Lo poco que necesita."),
- ("Wie kauft Nora heute ein?",["Bewusst und oft gebraucht.","Genau wie früher.","Gar nicht mehr."],"Poco y de segunda mano.")]),
+ ("Wie kauft Nora heute ein?",["Bewusst und oft gebraucht.","Genau so viel wie früher.","Gar nicht mehr."],"Poco y de segunda mano.")]),
 T3(15,"Wenn die Feuerwehr Frauen sucht","""
 Bei der Freiwilligen Feuerwehr in vielen deutschen Gemeinden fehlt Nachwuchs. Gleichzeitig ist der Anteil der Frauen noch immer gering: Nur etwa jedes zehnte Mitglied ist weiblich. Die Feuerwehr in Bad Hersfeld will das ändern und hat eine Kampagne gestartet.
 Carina Vogt ist eine der Frauen, die dort mitmachen. Die 28-jährige Krankenschwester kam vor vier Jahren eher zufällig dazu, als eine Freundin sie zu einem Tag der offenen Tür mitnahm. „Ich dachte immer, man muss besonders stark sein. Aber es kommt viel mehr auf Technik und Teamarbeit an.“ Heute ist sie Gruppenführerin und leitet selbst Einsätze.
@@ -712,9 +712,9 @@ Die Kampagne setzt auf persönliche Geschichten. In kurzen Videos erzählen Feue
 Der erste Abend war ein Erfolg. Zwölf Frauen kamen, fünf haben sich inzwischen angemeldet. Der Kommandant ist zufrieden, betont aber, dass es um mehr geht als um Zahlen. „Teams, in denen Männer und Frauen zusammenarbeiten, sind oft besser. Sie gehen Probleme unterschiedlich an.“
 """,[("Was ist das Ziel der Kampagne?",["Mehr Frauen für die Feuerwehr zu gewinnen.","Mehr Geld für die Feuerwehr zu sammeln.","Mehr Einsätze zu verhindern."],"Atraer mujeres."),
  ("Wie kam Carina Vogt zur Feuerwehr?",["Durch eine Freundin.","Durch ihren Beruf im Krankenhaus.","Durch ihren Vater."],"Una amiga la llevó."),
- ("Was hat Carina an der Arbeit überrascht?",["Körperkraft ist weniger wichtig als gedacht.","Die Einsätze sind sehr selten.","Die Ausbildung dauert sehr lange."],"Técnica y equipo."),
+ ("Was hat Carina an der Arbeit überrascht?",["Körperkraft ist weniger wichtig als gedacht.","Die Einsätze sind sehr selten.","Die Ausbildung dauert viel länger als gedacht."],"Técnica y equipo."),
  ("Welche Schwierigkeit hatte Carina am Anfang?",["Es fehlte passende Ausrüstung.","Sie hatte keine Zeit für die Übungen.","Sie bekam keine Einsätze."],"Ropa de talla de hombre."),
- ("Warum gibt es einen Abend nur für Frauen?",["Damit Frauen sich trauen, Fragen zu stellen.","Weil Männer keine Zeit haben.","Weil der Raum zu klein ist."],"Más confianza."),
+ ("Warum gibt es einen Abend nur für Frauen?",["Damit Frauen sich trauen, Fragen zu stellen.","Weil die Männer an diesem Tag keine Zeit haben.","Weil der Raum zu klein ist."],"Más confianza."),
  ("Was sagt der Kommandant über gemischte Teams?",["Sie arbeiten oft besser.","Sie sind schwieriger zu führen.","Sie brauchen mehr Training."],"Distintos enfoques.")]),
 T3(16,"Die Rückkehr des Wolfs","""
 Vor gut zwanzig Jahren wurde in Sachsen zum ersten Mal seit über hundert Jahren wieder ein Wolfsrudel in Deutschland nachgewiesen. Heute leben Schätzungen zufolge mehrere hundert Wölfe im Land, vor allem im Nordosten. Für Naturschützer ist das ein großer Erfolg. Für viele Schäfer dagegen ein Albtraum.
@@ -723,7 +723,7 @@ Diese Maßnahmen kosten viel Geld und Arbeit. Ein ausgebildeter Herdenschutzhund
 Biologen weisen darauf hin, dass Wölfe Menschen in der Regel meiden. Seit ihrer Rückkehr ist in Deutschland kein Mensch von einem Wolf verletzt worden. Gleichzeitig spielen sie eine wichtige Rolle im Ökosystem, weil sie kranke und schwache Rehe und Wildschweine jagen.
 Die Politik sucht nach einem Kompromiss. Einzelne Wölfe, die immer wieder geschützte Herden angreifen, dürfen inzwischen unter bestimmten Bedingungen geschossen werden. Naturschützer kritisieren das, Schäfer halten es für unzureichend. Eine Lösung, mit der alle zufrieden sind, ist nicht in Sicht.
 """,[("Wie sehen Naturschützer die Rückkehr des Wolfs?",["Als Erfolg.","Als Gefahr.","Als Problem für den Tourismus."],"Gran éxito."),
- ("Wann bekommen Schäfer eine Entschädigung?",["Wenn sie ihre Tiere vorher geschützt haben.","Immer bei jedem Angriff.","Nur bei mehr als 40 toten Tieren."],"Protección previa."),
+ ("Wann bekommen Schäfer eine Entschädigung?",["Wenn sie ihre Tiere vorher geschützt haben.","Immer bei jedem Angriff.","Nur dann, wenn mehr als 40 Tiere getötet wurden."],"Protección previa."),
  ("Was kritisiert Jörg Hansen?",["Der Schutz der Herde kostet viel Zeit und Geld.","Die Wölfe greifen Menschen an.","Die Hunde sind zu gefährlich."],"Vallas y perros."),
  ("Was sagen Biologen über Wölfe und Menschen?",["Wölfe gehen Menschen normalerweise aus dem Weg.","Wölfe greifen oft Menschen an.","Wölfe leben gern in Städten."],"Evitan a las personas."),
  ("Welche Rolle spielen Wölfe in der Natur?",["Sie jagen kranke und schwache Tiere.","Sie schützen Schafe vor anderen Tieren.","Sie verbreiten Krankheiten."],"Ecosistema."),
@@ -737,7 +737,7 @@ Inzwischen denkt sie über ein eigenes Restaurant nach. Doch sie zögert. „Dan
 """,[("Wie finden die Gäste zu Elena Costa?",["Über eine Internetseite.","Über Freunde von Freunden.","Über eine Zeitungsanzeige."],"Plataforma."),
  ("Warum hat Costa angefangen, portugiesisch zu kochen?",["Sie vermisste das Essen ihrer Familie.","Sie wollte Geld verdienen.","Sie studierte Kochkunst."],"Echaba de menos a su madre."),
  ("Was ist Costa an den Abenden am wichtigsten?",["Dass sich Menschen kennenlernen.","Dass sie viel verdient.","Dass sie neue Rezepte testet."],"Reunir a la gente."),
- ("Was gilt rechtlich für privates Kochen gegen Geld?",["Es ist nicht eindeutig geregelt.","Es ist streng verboten.","Es ist ohne Regeln erlaubt."],"Zona gris."),
+ ("Was gilt rechtlich für privates Kochen gegen Geld?",["Es ist nicht eindeutig geregelt.","Es ist streng verboten.","Es ist in jeder Wohnung ohne Regeln erlaubt."],"Zona gris."),
  ("Was hat Costa unternommen?",["Sie hat ihr Angebot angemeldet.","Sie hat aufgehört zu kochen.","Sie hat eine größere Wohnung gemietet."],"Registro oficial."),
  ("Warum zögert Costa, ein Restaurant zu eröffnen?",["Sie fürchtet, die besondere Atmosphäre zu verlieren.","Sie hat nicht genug Geld.","Sie möchte nach Portugal zurück."],"No se puede copiar.")]),
 ]
@@ -774,8 +774,8 @@ Nicht alle im Museum waren von der Idee begeistert. Einige Kollegen fürchteten,
 Die ersten Zahlen geben ihr recht. Der Lastwagen hatte im ersten Jahr über 20.000 Besucher, und die Zahl der Museumsbesucher aus ländlichen Regionen ist deutlich gestiegen. Das Projekt soll nun um zwei Jahre verlängert werden.
 """,[("Warum wurde das Projekt gestartet?",["Weil viele Menschen nicht ins Museum gehen.","Weil das Museum renoviert wird.","Weil das Museum zu viele Kunstwerke hat."],"Llegar a quien no va."),
  ("Was zeigt die Ausstellung im Lastwagen?",["Nachbildungen von Kunstwerken.","Die wertvollsten Originale.","Nur moderne Kunst."],"Réplicas."),
- ("Wo hält der Lastwagen?",["An Orten, wo viele Menschen sind.","Nur vor Museen.","Auf Autobahnraststätten."],"Plazas, escuelas, supermercados."),
+ ("Wo hält der Lastwagen?",["An Orten, wo viele Menschen sind.","Nur vor Museen.","Auf Raststätten an der Autobahn."],"Plazas, escuelas, supermercados."),
  ("Was können Besucher an einer Station machen?",["Eigene alte Fotos digitalisieren lassen.","Bilder kaufen.","Selbst malen."],"Escanear fotos."),
  ("Was kritisierten einige Kollegen?",["Die Kunst werde zu sehr vereinfacht.","Das Projekt sei zu teuer.","Der Lastwagen sei zu klein."],"Simplificación."),
- ("Was zeigen die ersten Ergebnisse?",["Mehr Menschen vom Land besuchen das Museum.","Das Projekt hatte kaum Besucher.","Der Lastwagen wird verkauft."],"Aumento de visitantes rurales.")]),
+ ("Was zeigen die ersten Ergebnisse?",["Mehr Menschen vom Land besuchen das Museum.","Das Projekt hatte bisher kaum Besucher auf dem Land.","Der Lastwagen wird verkauft."],"Aumento de visitantes rurales.")]),
 ]

@@ -1,0 +1,127 @@
+? A nightly job usually takes 20 minutes and took 55 last night, with no errors. What is the best first step?
+= Compare the task durations of that run with earlier runs
+- Double the size of the cluster and wait for the next run
+- Delete the job and create it again with the same tasks
+- Turn off retries, because they always slow a job down
+! El historial muestra qué tarea se ha alargado; sin eso se cambia a ciegas.
+@ 2026-12-25
+
+? In the matrix view of a job, one task has been red for three days while the tasks before it are green. What does this tell the engineer?
+= The problem starts in that task
+- The cluster of the first task is too small for the job
+- The schedule of the job was paused three days ago
+- All the tasks before it wrote wrong data
+! La vista de matriz cruza ejecuciones y tareas: se ve cuál falla y desde cuándo.
+@ 2026-12-25
+
+? The duration of a job has grown a little every week for three months. The code did not change. What is the most likely cause to check first?
+= The volume of input data has grown
+- The job name is too long for the run history
+- The workspace has too many users with read access
+- The job runs in a Git folder with several branches
+! Una subida lenta y constante sin cambios de código suele venir de más datos, no de un fallo puntual.
+@ 2026-12-25
+
+? A job with six tasks failed in task five because of a wrong table name. The name is now fixed. What is the fastest correct way to finish the run?
+= Use Repair run, which reruns only the failed and dependent tasks
+- Start a new run, because a failed run can never be completed
+- Clone the job, remove the first four tasks and run the clone
+- Set the first four tasks to Disabled in the production schedule
+! Repair run aprovecha las tareas que ya acabaron bien y repite la que falló y las que dependen de ella.
+@ 2026-12-28
+
+? A task shows the status Upstream failed. Where should the engineer look for the error?
+= In the task it depends on
+- In the code of the task that shows this status
+- In the billing page of the account console
+- In the Git history of the last pull request
+! Esa tarea ni siquiera empezó: falló una anterior.
+@ 2026-12-28
+
+? An API that a task calls is down for a minute from time to time. How should the job handle this?
+= Configure retries on that task, with a wait between them
+- Set the timeout of the whole job to one minute
+- Run the task on a much larger cluster with more cores
+- Remove the task dependency, so that the error is ignored
+! Los reintentos son para fallos pasajeros. No sirven para errores de código, que fallan siempre igual.
+@ 2026-12-28
+
+? In the Spark UI, a stage has 200 tasks. 199 finish in 5 seconds and one needs 12 minutes. What does this point to?
+= Data skew: one partition has far more data than the others
+- Too few columns in the table that is written at the end
+- A cluster that cannot start because of a cloud quota
+- A syntax error in the last line of the notebook
+! Una tarea mucho más lenta que la mediana indica una partición muy cargada, normalmente por una clave muy repetida.
+@ 2026-12-29
+
+? In which place does an engineer compare the minimum, median and maximum task duration of one stage?
+= Summary metrics in the stage page of the Spark UI
+- The Permissions tab of the job in the Jobs UI
+- The table history shown by DESCRIBE HISTORY
+- The Lineage tab of the table in Catalog Explorer
+! El resumen por etapa enseña cuartiles de duración, lectura, shuffle y spill.
+@ 2026-12-29
+
+? A stage has 8,000 very short tasks, each reading a few KB. What is the likely problem?
+= Too many small files in the source
+- Too much memory in the driver for the number of columns
+- A broadcast join that sends the small table to each executor
+- A partition that is much bigger than all the others
+! Muchos ficheros pequeños crean muchas tareas diminutas. Ayuda OPTIMIZE.
+@ 2026-12-29
+
+? The Spark UI shows high values in Spill (Memory) and Spill (Disk) for a stage with a big shuffle. What does this mean?
+= The partitions did not fit in the executor memory and data was written to disk
+- The driver deleted temporary tables to save storage costs
+- The results were cached on disk to make the next query faster
+- The source files are corrupted and were read a second time
+! El spill ocurre cuando la memoria no basta para ordenar o agrupar una partición; el disco es más lento.
+@ 2026-12-30
+
+? A stage spills to disk because each of its 200 shuffle partitions holds several GB. AQE is off. Which change helps most directly?
+= Raise spark.sql.shuffle.partitions
+- Lower spark.sql.shuffle.partitions to 20, to move less data
+- Raise spark.sql.autoBroadcastJoinThreshold to several TB
+- Lower spark.executor.memory, so that tasks start sooner
+! Más particiones significa que cada una es más pequeña y cabe en memoria.
+@ 2026-12-30
+
+? A notebook fails with an out-of-memory error on the driver when it runs df.collect() on 80 million rows. What is the best fix?
+= Avoid collect(); write the result to a table or show a small sample
+- Add ten more workers, because collect() runs on the workers
+- Raise the number of shuffle partitions before collect() is called
+- Run collect() twice, so that the second call uses the cache
+! collect() lleva todas las filas al driver. Más workers no le dan más memoria al driver.
+@ 2026-12-30
+
+? Executors fail with out-of-memory errors in a wide aggregation, while the driver is fine. Which setting is related to the problem?
+= spark.executor.memory
+- spark.driver.memory, because the driver groups the rows
+- spark.sql.session.timeZone, because dates need more memory
+- spark.databricks.delta.retentionDurationCheck.enabled
+! Las agregaciones se hacen en los executors, así que cuenta su memoria. La del driver importa con collect() o broadcasts grandes.
+@ 2026-12-30
+
+? A cluster does not start and the event log says that the cloud provider has no more capacity for the chosen instance type. What can the engineer do?
+= Choose another instance type or use serverless compute
+- Raise spark.sql.shuffle.partitions in the notebook
+- Run VACUUM on the tables that the job will read
+- Give the user the SELECT privilege on the catalog
+! El fallo es de la nube al dar máquinas, no de Spark ni de permisos.
+@ 2026-12-31
+
+? A cluster fails at startup after a new library was added. Where is the first place to look?
+= The cluster event log, including init script and library errors
+- The query history of the SQL warehouse used by analysts
+- The Lineage tab of the last table written by the cluster
+- The pull request list of the Git provider of the team
+! El event log cuenta por qué no arranca: scripts de inicio, librerías, permisos o cuota.
+@ 2026-12-31
+
+? A job fails with a conflict between the pandas version of a notebook and the one in a cluster library. Which solution isolates the job best?
+= Install the version it needs with %pip in the notebook or in the job environment
+- Remove pandas from the runtime with a cluster init script
+- Ask all other teams to move to the version of this notebook
+- Run the job at night, when no other notebook is attached
+! Las librerías de notebook o del entorno del job solo afectan a esa ejecución.
+@ 2026-12-31

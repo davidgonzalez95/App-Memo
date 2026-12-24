@@ -432,7 +432,7 @@ Nicht alle Eltern sind überzeugt. Einige befürchten, dass sich ihre Kinder iso
 
 Ein Experte der Universität begrüßt das Projekt grundsätzlich, warnt aber davor, es als Lösung für alle Probleme zu sehen. „Wichtiger wäre es, die Klassen zu verkleinern“, sagt er.""",
  [("Die Kopfhörer sollen …",["den Schülern beim Konzentrieren helfen.","den Schülern Musik vorspielen.","nur im Sportunterricht benutzt werden."],"Sin música, para concentrarse."),
-  ("Die Kopfhörer für die fünften und sechsten Klassen …",["hat der Förderverein bezahlt.","müssen die Eltern kaufen.","hat die Stadt geschenkt."],"Los compró la asociación."),
+  ("Die Kopfhörer für die fünften und sechsten Klassen …",["hat der Förderverein bezahlt.","müssen die Eltern kaufen.","hat die Stadt den Schülern geschenkt."],"Los compró la asociación."),
   ("Der Experte meint, dass …",["kleinere Klassen wichtiger wären.","die Kopfhörer allen Problemen helfen.","man das Projekt beenden sollte."],"Reducir el tamaño de las clases.")]),
 T2(2,"Leihen statt kaufen: Die Bibliothek der Dinge","""In der Stadtbibliothek von Marburg kann man seit einem Jahr nicht nur Bücher ausleihen, sondern auch Nähmaschinen, Bohrmaschinen, Zelte und sogar Musikinstrumente. Die sogenannte „Bibliothek der Dinge“ umfasst inzwischen mehr als 200 Gegenstände.
 
@@ -443,8 +443,8 @@ Die Ausleihe funktioniert wie bei Büchern: Mit dem Bibliotheksausweis kann man 
 Besonders gefragt sind laut Bibliotheksleiterin Petra Schuster Gartengeräte im Frühling und Raclette-Geräte vor Silvester. Viele der Gegenstände wurden von Bürgern gespendet. Kaputte Sachen werden einmal im Monat von Freiwilligen eines Repair-Cafés repariert.
 
 Wegen des großen Erfolgs plant die Bibliothek nun, das Angebot zu erweitern – allerdings fehlt es an Platz.""",
- [("Die „Bibliothek der Dinge“ möchte …",["dass Menschen weniger Geräte kaufen müssen.","alte Bücher verkaufen.","neue Geräte testen."],"Ahorrar y cuidar el medio ambiente."),
-  ("Für teure Geräte …",["muss man Geld als Sicherheit hinterlegen.","braucht man keinen Ausweis.","gibt es eine kürzere Leihfrist."],"Fianza (Kaution)."),
+ [("Die „Bibliothek der Dinge“ möchte …",["dass Menschen weniger Geräte kaufen müssen.","alte Bücher verkaufen.","neue Geräte für die Hersteller testen und verkaufen."],"Ahorrar y cuidar el medio ambiente."),
+  ("Für teure Geräte …",["muss man Geld als Sicherheit hinterlegen.","braucht man keinen Ausweis.","gibt es nur eine sehr kurze Leihfrist von zwei Tagen."],"Fianza (Kaution)."),
   ("Viele Gegenstände …",["stammen von Bürgern.","hat die Bibliothek neu gekauft.","sind kaputt."],"Fueron donados.")]),
 T2(3,"Ein Dorf kämpft um seinen Bahnhof","""Seit über hundert Jahren hält der Zug in Kleinwalden. Doch nach den Plänen der Bahngesellschaft soll damit im nächsten Jahr Schluss sein. Zu wenige Fahrgäste, heißt es zur Begründung. Tatsächlich steigen täglich im Durchschnitt nur etwa 60 Menschen ein und aus.
 
@@ -454,7 +454,7 @@ Bürgermeister Klaus Arendt hat inzwischen einen Vorschlag gemacht: Die Gemeinde
 
 Die Bahngesellschaft hat angekündigt, die Entscheidung noch einmal zu prüfen. Eine Antwort wird im Herbst erwartet.""",
  [("Die Bahngesellschaft möchte den Halt schließen, weil …",["ihn zu wenige Menschen nutzen.","das Gebäude zu alt ist.","die Strecke repariert werden muss."],"Pocos pasajeros."),
-  ("Die Unterschriften kamen …",["auch aus anderen Orten.","nur von Schülern.","nur aus Kleinwalden."],"Más firmas que habitantes."),
+  ("Die Unterschriften kamen …",["auch aus anderen Orten.","nur von Schülern.","nur aus dem Dorf Kleinwalden."],"Más firmas que habitantes."),
   ("Der Bürgermeister möchte …",["den Bahnhof für Touristen interessanter machen.","einen neuen Bus einrichten.","den Bahnhof verkaufen."],"Café y alquiler de bicis.")]),
 T2(4,"Wenn der Chef zum Kollegen wird","""Immer mehr Unternehmen in Deutschland verzichten auf klassische Hierarchien. Statt eines Chefs, der alles entscheidet, organisieren sich die Mitarbeiter in Teams selbst. Ein Beispiel ist eine Softwarefirma in Leipzig mit 80 Beschäftigten: Dort gibt es keine Abteilungsleiter mehr. Wichtige Entscheidungen, etwa über neue Projekte oder sogar über Gehälter, werden gemeinsam getroffen.
 
@@ -473,9 +473,9 @@ Gründerin Lisa Möller ist Ernährungsberaterin. „Kinder probieren viel eher 
 Die Kurse finden nachmittags und in den Ferien statt. Für Familien mit wenig Geld gibt es vergünstigte Plätze, die von einer Stiftung finanziert werden.
 
 Viele Eltern berichten, dass ihre Kinder auch zu Hause mehr helfen wollen. Eine Mutter erzählt, dass ihr Sohn seit dem Kurs jeden Sonntag das Frühstück vorbereitet. Möller plant nun, auch Kurse für Eltern und Kinder gemeinsam anzubieten.""",
- [("Laut Frau Möller probieren Kinder Neues eher, wenn …",["sie es selbst zubereitet haben.","es süß ist.","es ihre Eltern kochen."],"Lo dice."),
+ [("Laut Frau Möller probieren Kinder Neues eher, wenn …",["sie es selbst zubereitet haben.","es süß ist.","es ihre Eltern jeden Tag zu Hause kochen."],"Lo dice."),
   ("Scharfe Messer dürfen die Kinder …",["nach einer Erklärung benutzen.","gar nicht benutzen.","nur zu Hause benutzen."],"Tras una introducción."),
-  ("Frau Möller möchte in Zukunft …",["gemeinsame Kurse für Familien anbieten.","nur noch Ferienkurse machen.","die Preise erhöhen."],"Padres e hijos juntos.")]),
+  ("Frau Möller möchte in Zukunft …",["gemeinsame Kurse für Familien anbieten.","nur noch Kurse in den Sommerferien machen.","die Preise erhöhen."],"Padres e hijos juntos.")]),
 T2(6,"Zu Fuß über die Alpen","""Immer mehr Menschen entdecken das Weitwandern für sich: Statt einzelner Tagestouren laufen sie mehrere Tage oder sogar Wochen am Stück. Besonders beliebt ist die Alpenüberquerung von Oberstdorf nach Meran, für die man etwa sechs Tage braucht.
 
 Die Bergsportverbände beobachten diesen Trend mit gemischten Gefühlen. Einerseits freut man sich, dass mehr Menschen die Natur genießen. Andererseits sind die Hütten auf den beliebten Routen im Sommer oft komplett ausgebucht. Wer spontan kommt, findet häufig keinen Schlafplatz.
@@ -484,7 +484,7 @@ Zudem unterschätzen viele Wanderer die Anforderungen. „Manche kommen in Turns
 
 Die Verbände raten deshalb, sich gut vorzubereiten: Kondition aufbauen, die Hütten früh reservieren und das Wetter im Blick behalten. Außerdem empfehlen sie, die Tour lieber im September als im Juli oder August zu machen. Dann ist es ruhiger und die Temperaturen sind angenehmer.""",
  [("Die Bergsportverbände finden den Trend …",["teils positiv, teils problematisch.","nur positiv.","völlig falsch."],"Sentimientos encontrados."),
-  ("Ein Problem ist, dass …",["manche Wanderer schlecht ausgerüstet sind.","es zu wenige Wanderwege gibt.","die Hütten zu teuer sind."],"Zapatillas y sin chubasquero."),
+  ("Ein Problem ist, dass …",["manche Wanderer schlecht ausgerüstet sind.","es in den Bergen zu wenige Wanderwege gibt.","die Hütten zu teuer sind."],"Zapatillas y sin chubasquero."),
   ("Die Verbände empfehlen …",["im September zu wandern.","ohne Reservierung zu kommen.","nur im Juli zu wandern."],"Más tranquilo."),]),
 T2(7,"Neues Leben für alte Handys","""In deutschen Schubladen liegen nach Schätzungen über 200 Millionen alte Handys. Viele davon funktionieren noch. Ein Start-up aus Köln will das ändern: Es kauft gebrauchte Smartphones an, repariert sie und verkauft sie mit einem Jahr Garantie weiter.
 
@@ -495,7 +495,7 @@ Geräte, die nicht mehr repariert werden können, werden fachgerecht recycelt. D
 Das Unternehmen hat inzwischen 40 Mitarbeiter, darunter viele Menschen, die vorher lange arbeitslos waren. Sie werden im Betrieb zu Technikern ausgebildet.
 
 Eine Herausforderung bleibt der Datenschutz. Viele Menschen haben Angst, dass ihre persönlichen Daten auf dem alten Handy gelesen werden. Das Unternehmen garantiert deshalb, alle Daten vollständig zu löschen, und gibt dafür ein Zertifikat.""",
- [("Das Start-up …",["verkauft reparierte Handys weiter.","produziert neue Handys.","verschenkt alte Handys."],"Compra, repara y revende."),
+ [("Das Start-up …",["verkauft reparierte Handys weiter.","produziert eigene neue Handys.","verschenkt alte Handys."],"Compra, repara y revende."),
   ("Handys, die man nicht mehr reparieren kann, …",["werden recycelt.","landen im Müll.","werden zurückgeschickt."],"Reciclaje."),
   ("Viele Menschen sorgen sich um …",["ihre persönlichen Daten.","die Garantie.","den Preis."],"Protección de datos.")]),
 T2(8,"Senioren gehen online","""Fast jeder dritte Mensch über 70 nutzt in Deutschland kein Internet. Das hat Folgen: Termine beim Amt, Bankgeschäfte oder Zugtickets lassen sich immer häufiger nur noch online erledigen. Wer nicht digital ist, wird schnell abgehängt.
@@ -508,8 +508,8 @@ Das Angebot ist kostenlos. Finanziert wird es von der Stadt und einer örtlichen
 
 Besonders wichtig ist den Organisatoren das Thema Sicherheit. Immer wieder versuchen Betrüger, älteren Menschen im Internet Geld abzunehmen. Deshalb gibt es jeden Monat einen Vortrag zu diesem Thema in der Stadtbücherei.""",
  [("Viele ältere Menschen haben Nachteile, weil …",["vieles nur noch online geht.","sie kein Telefon haben.","die Ämter geschlossen sind."],"Trámites online."),
-  ("Die Digital-Paten sind …",["meist selbst ältere Menschen.","Studenten.","Bankmitarbeiter."],"Jubilados en su mayoría."),
-  ("Jeden Monat gibt es …",["einen Vortrag über Betrug im Internet.","einen Kurs für Paten.","ein Fest in der Bücherei."],"Sobre estafas.")]),
+  ("Die Digital-Paten sind …",["meist selbst ältere Menschen.","Studenten von der Universität.","Bankmitarbeiter."],"Jubilados en su mayoría."),
+  ("Jeden Monat gibt es …",["einen Vortrag über Betrug im Internet.","einen Kurs für alle neuen Digital-Paten.","ein Fest in der Bücherei."],"Sobre estafas.")]),
 T2(9,"Ein Museum zum Anfassen","""„Bitte nicht berühren“ – dieses Schild sucht man im neuen Technikmuseum in Bremen vergeblich. Hier sollen die Besucher alles ausprobieren: Sie können an einem alten Flugzeug-Cockpit sitzen, Roboter steuern oder eine Brücke aus Holzklötzen bauen.
 
 Das Konzept richtet sich vor allem an Familien und Schulklassen. „Kinder lernen am besten, wenn sie selbst etwas tun“, erklärt Museumsdirektor Jan Holt. Für jede Station gibt es Erklärungen in vier Sprachen und für Kinder in besonders einfacher Sprache.
@@ -518,7 +518,7 @@ Seit der Eröffnung im März kamen bereits 80.000 Besucher – doppelt so viele 
 
 Kritik gibt es vor allem an den Preisen: Eine Familienkarte kostet 38 Euro. Das Museum verweist darauf, dass Schulklassen kostenlos kommen dürfen. Außerdem ist der Eintritt am ersten Mittwoch im Monat für alle frei.""",
  [("Im Museum dürfen die Besucher …",["die Ausstellungsstücke benutzen.","nichts anfassen.","nur fotografieren."],"Todo se puede tocar."),
-  ("Seit März …",["kamen mehr Besucher als geplant.","ist das Museum fast leer.","gibt es keine Schulklassen."],"El doble de lo esperado."),
+  ("Seit März …",["kamen mehr Besucher als geplant.","ist das Museum fast leer.","gibt es keine Führungen mehr für Schulklassen."],"El doble de lo esperado."),
   ("Schulklassen …",["zahlen keinen Eintritt.","müssen 38 Euro zahlen.","dürfen nur mittwochs kommen."],"Gratis.")]),
 T2(10,"Hitze in der Stadt","""Die Sommer in Deutschland werden heißer. Besonders in den Städten steigen die Temperaturen stark, weil Beton und Asphalt die Wärme speichern. In Frankfurt wurden im vergangenen Juli an mehreren Tagen über 38 Grad gemessen.
 
@@ -527,9 +527,9 @@ Die Stadt reagiert mit verschiedenen Maßnahmen. Auf Spielplätzen werden Sonnen
 Besonders gefährdet sind ältere Menschen, die allein leben. Ein Pilotprojekt setzt deshalb auf Nachbarschaftshilfe: Freiwillige rufen an heißen Tagen bei Senioren an und fragen, ob sie genug trinken und ob sie etwas brauchen.
 
 Experten fordern noch mehr. „Wir müssen die Städte grundsätzlich anders planen“, sagt eine Stadtplanerin. „Mehr Grünflächen, helle Dächer und Wasser in der Stadt.“ Das koste viel Geld, aber nichts zu tun, werde langfristig teurer.""",
- [("In Städten ist es besonders heiß, weil …",["Beton und Asphalt Wärme speichern.","es weniger Wind gibt.","die Sonne stärker scheint."],"Almacenan calor."),
+ [("In Städten ist es besonders heiß, weil …",["Beton und Asphalt Wärme speichern.","es weniger Wind gibt.","die Sonne dort viel stärker scheint."],"Almacenan calor."),
   ("Die Karte im Internet zeigt …",["Orte, an denen es kühl ist.","die Temperatur jeder Straße.","neue Bäume."],"Lugares frescos."),
-  ("Die Stadtplanerin meint, dass …",["Nichtstun auf Dauer mehr kostet.","die Maßnahmen ausreichen.","Bäume nicht helfen."],"Lo dice.")]),
+  ("Die Stadtplanerin meint, dass …",["Nichtstun auf Dauer mehr kostet.","die Maßnahmen bis heute völlig ausreichen.","Bäume nicht helfen."],"Lo dice.")]),
 ]
 PRACTICAS+=[
 T2(11,"Weniger Fleisch in der Kantine","""Die Kantine eines großen Versicherungsunternehmens in Hannover hat ihr Angebot umgestellt: An drei Tagen pro Woche gibt es nur noch vegetarische Gerichte. Fleisch und Fisch werden nur noch montags und donnerstags angeboten.
@@ -579,7 +579,7 @@ Vor allem jüngere Menschen schätzen das kontaktlose Bezahlen. Es geht schnell,
 Doch es gibt auch Bedenken. Datenschützer warnen, dass beim digitalen Bezahlen Informationen über das Kaufverhalten gesammelt werden können. Ältere Menschen fühlen sich oft unsicher mit der neuen Technik. Und was passiert, wenn das Netz ausfällt oder der Akku leer ist?
 
 Eine Umfrage zeigt: Die Mehrheit der Deutschen möchte auch in Zukunft die Wahl haben. Verbraucherschützer fordern deshalb, dass Geschäfte weiterhin Bargeld annehmen müssen.""",
- [("Heute bezahlen die Deutschen …",["seltener bar als früher.","fast nur bar.","nur mit dem Handy."],"Menos de la mitad en efectivo."),
+ [("Heute bezahlen die Deutschen …",["seltener bar als früher.","fast immer nur mit Bargeld.","nur mit dem Handy."],"Menos de la mitad en efectivo."),
   ("Geschäfte finden digitales Bezahlen gut, weil …",["sie weniger mit Bargeld arbeiten müssen.","es billiger für die Kunden ist.","sie mehr verkaufen."],"Menos dinero que contar."),
   ("Verbraucherschützer möchten, dass …",["man weiterhin bar bezahlen kann.","Bargeld abgeschafft wird.","nur noch mit Karte gezahlt wird."],"Que se siga aceptando.")]),
 T2(16,"Ein Bauernhof mitten in der Stadt","""Kühe, Ziegen und Hühner – mitten in einem Wohngebiet von Stuttgart. Der Stadtbauernhof „Grünes Herz“ existiert seit über 30 Jahren und ist ein beliebtes Ziel für Familien und Schulklassen.
@@ -591,7 +591,7 @@ Der Hof wird von einem Verein betrieben und finanziert sich durch Spenden, Mitgl
 Doch die Zukunft des Hofes ist unsicher. Das Grundstück gehört der Stadt, die dort eigentlich Wohnungen bauen möchte. Eltern und Lehrer haben eine Petition gestartet, um den Hof zu retten. Bisher haben über 15.000 Menschen unterschrieben. Der Gemeinderat will im Dezember entscheiden.""",
  [("Auf dem Hof lernen Kinder, …",["woher Lebensmittel kommen.","wie man Fabriken baut.","wie man reitet."],"Leche y huevos."),
   ("Der Hof finanziert sich unter anderem durch …",["einen eigenen Laden.","die Stadt.","Eintrittsgeld."],"Tienda de la granja."),
-  ("Die Zukunft des Hofes ist unsicher, weil …",["die Stadt dort Wohnungen bauen will.","es zu wenige Besucher gibt.","die Tiere krank sind."],"Quiere construir viviendas.")]),
+  ("Die Zukunft des Hofes ist unsicher, weil …",["die Stadt dort Wohnungen bauen will.","es seit zwei Jahren zu wenige Besucher gibt.","die Tiere krank sind."],"Quiere construir viviendas.")]),
 T2(17,"Lesen gegen Langeweile im Wartezimmer","""In vielen Arztpraxen liegen alte Zeitschriften, die niemand mehr lesen möchte. Eine Kinderärztin aus Münster hatte deshalb eine andere Idee: Sie hat in ihrem Wartezimmer ein Regal mit Kinderbüchern aufgestellt, die die Familien mit nach Hause nehmen dürfen.
 
 Die Bücher stammen aus Spenden. Eltern bringen Bücher, die ihre Kinder nicht mehr lesen, und andere nehmen sie mit. „Das Regal ist nie leer“, freut sich die Ärztin. Besonders wichtig ist ihr, dass auch Bücher in anderen Sprachen dabei sind, zum Beispiel auf Türkisch, Arabisch und Russisch.
@@ -610,7 +610,7 @@ Denn nicht immer läuft alles glatt. Reisende beklagen sich über Verspätungen,
 
 Die Bahnunternehmen versprechen Besserung. Bis 2028 sollen neue, modernere Züge eingesetzt werden. Experten fordern zudem, dass die Politik Zugreisen günstiger macht, etwa durch niedrigere Gebühren für die Nutzung der Schienen.""",
  [("Früher wurden viele Nachtzüge eingestellt, weil …",["Fliegen billiger war.","sie zu langsam waren.","niemand nachts reisen wollte."],"Vuelos baratos."),
-  ("Viele Menschen nehmen den Nachtzug, weil …",["er umweltfreundlicher ist.","er immer pünktlich ist.","er sehr billig ist."],"Menos CO2."),
+  ("Viele Menschen nehmen den Nachtzug, weil …",["er umweltfreundlicher ist.","er fast immer pünktlich ankommt.","er sehr billig ist."],"Menos CO2."),
   ("Reisende kritisieren unter anderem …",["alte Wagen.","zu wenig Platz für Fahrräder.","das Essen."],"Vagones viejos.")]),
 T2(19,"Sport im Büro","""Rückenschmerzen gehören zu den häufigsten Gründen, warum Arbeitnehmer krank zu Hause bleiben. Viele Unternehmen versuchen deshalb, ihre Mitarbeiter in Bewegung zu bringen.
 
@@ -621,7 +621,7 @@ Anfangs machten nur wenige mit, weil es ihnen peinlich war, vor den Kollegen Spo
 Zusätzlich hat das Unternehmen höhenverstellbare Schreibtische angeschafft, an denen man auch im Stehen arbeiten kann. „Die beste Haltung ist immer die nächste“, sagt die Physiotherapeutin. Wichtig sei vor allem, nicht stundenlang in derselben Position zu bleiben.""",
  [("Die „bewegte Pause“ …",["gilt als Arbeitszeit.","müssen alle machen.","dauert eine Stunde."],"Voluntaria y cuenta como trabajo."),
   ("Am Anfang machten wenige mit, weil …",["es ihnen unangenehm war.","sie keine Zeit hatten.","sie Rückenschmerzen hatten."],"Les daba vergüenza."),
-  ("Die Physiotherapeutin rät, …",["oft die Position zu wechseln.","immer zu stehen.","nur zu sitzen."],"La mejor postura es la siguiente.")]),
+  ("Die Physiotherapeutin rät, …",["oft die Position zu wechseln.","den ganzen Tag im Stehen zu arbeiten.","nur zu sitzen."],"La mejor postura es la siguiente.")]),
 T2(20,"Ein Festival ohne Müll","""Nach großen Musikfestivals sehen die Wiesen oft aus wie eine Müllhalde: Zelte, Flaschen, Plastikbecher. Ein Festival in Schleswig-Holstein will zeigen, dass es auch anders geht.
 
 Die Veranstalter haben ein Pfandsystem eingeführt: Für jedes Zelt zahlen die Besucher zehn Euro Pfand, die sie zurückbekommen, wenn sie ihr Zelt wieder mitnehmen. Getränke gibt es nur in Mehrwegbechern, und an den Essensständen werden Teller und Besteck gespült statt weggeworfen.
@@ -631,9 +631,9 @@ Das Ergebnis kann sich sehen lassen: Die Müllmenge ist um 70 Prozent gesunken. 
 Nicht alles funktioniert perfekt. Manche Besucher lassen ihr Zelt trotzdem zurück und verzichten lieber auf das Pfand. Die Zelte werden dann gesammelt und an Obdachlosenprojekte gespendet.
 
 Die Organisatoren hoffen, dass andere Festivals dem Beispiel folgen. Mehrere Veranstalter haben bereits Interesse gezeigt.""",
- [("Das Pfand für die Zelte bekommt man zurück, wenn …",["man das Zelt wieder mitnimmt.","man das Zelt spendet.","man früh abreist."],"Lo dice."),
+ [("Das Pfand für die Zelte bekommt man zurück, wenn …",["man das Zelt wieder mitnimmt.","man das Zelt am Ende für andere spendet.","man früh abreist."],"Lo dice."),
   ("Teller und Besteck …",["werden gewaschen und wiederverwendet.","sind aus Papier.","bringen die Besucher mit."],"Se lavan."),
-  ("Zurückgelassene Zelte …",["bekommen Projekte für Obdachlose.","werden verbrannt.","verkauft das Festival."],"Donadas.")]),
+  ("Zurückgelassene Zelte …",["bekommen Projekte für Obdachlose.","werden noch auf dem Gelände verbrannt.","verkauft das Festival."],"Donadas.")]),
 ]
 
 # Teil 3: diez anuncios a–j, siete situaciones (una sin anuncio = 0).
@@ -966,7 +966,7 @@ T5(1,"Benutzungsordnung der Stadtbibliothek","""
 5. Arbeitsplätze: Die Computerarbeitsplätze im ersten Stock können Sie für zwei Stunden pro Tag reservieren. Essen ist in den Räumen nicht erlaubt; Getränke in verschlossenen Flaschen sind erlaubt.
 ""","Sie sind neu in der Stadt und möchten die Stadtbibliothek benutzen.",
  [("Wer bekommt den Leseausweis kostenlos?",["Leser unter 18 Jahren.","Alle neuen Leser im ersten Jahr.","Leser, die mehr als 20 Medien ausleihen."],"Niños y jóvenes hasta 18 no pagan."),
-  ("Eine DVD …",["dürfen Sie sieben Tage behalten.","können Sie nicht verlängern.","müssen Sie vorbestellen."],"DVDs: una semana."),
+  ("Eine DVD …",["dürfen Sie sieben Tage behalten.","können Sie leider nicht verlängern.","müssen Sie vorbestellen."],"DVDs: una semana."),
   ("Was passiert, wenn Sie 12 Euro Gebühren nicht bezahlt haben?",["Sie können nichts mehr ausleihen.","Ihr Ausweis wird gesperrt und kostet neu 15 Euro.","Sie dürfen nur noch Bücher ausleihen."],"A partir de 10 € no se presta más."),
   ("Ein Buch ist beim Lesen kaputtgegangen. Was sollen Sie tun?",["Es an der Theke melden.","Es selbst kleben.","Ein neues Buch kaufen und abgeben."],"No repararlo; avisar en el mostrador.")]),
 T5(2,"Hausordnung – Wohnanlage Lindenhof","""
@@ -1044,7 +1044,7 @@ Kleiderbeutel: Taschen können am Start abgegeben werden und stehen im Ziel zur 
 Abbruch: Läufer, die nach zwei Stunden das Ziel noch nicht erreicht haben, werden von der Strecke genommen.
 ""","Sie möchten beim Stadtlauf mitlaufen.",
  [("Sie entscheiden sich erst am Lauftag. Was ist möglich?",["Die kurze Strecke laufen und mehr bezahlen.","Online noch für 10 km anmelden.","Ohne Startnummer mitlaufen."],"Solo 5 km y 5 € más."),
-  ("Wann holen Sie die Startnummer ab?",["Am Tag vor dem Lauf.","Am Start.","Am 30. April."],"La víspera."),
+  ("Wann holen Sie die Startnummer ab?",["Am Tag vor dem Lauf.","Am Start, eine Stunde vorher.","Am 30. April."],"La víspera."),
   ("Ihre Tochter ist 15 und möchte 10 km laufen. Was braucht sie?",["Eine Erlaubnis der Eltern.","Nichts, sie ist alt genug.","Eine Begleitung durch einen Erwachsenen."],"Menores de 18: autorización."),
   ("Was passiert mit Ihrer Tasche?",["Sie bekommen sie am Ende der Strecke zurück.","Sie müssen sie zum Start zurückholen.","Sie bleibt im Rathaus."],"Se recoge en la meta.")]),
 T5(9,"Nutzungsbedingungen – Carsharing","""
@@ -1054,7 +1054,7 @@ Tanken: Ist der Tank weniger als ein Viertel voll, tanken Sie bitte mit der Tank
 Rückgabe: Das Fahrzeug ist am gleichen Standort zurückzugeben, an dem die Fahrt begonnen hat. Bei verspäteter Rückgabe werden 10 Euro pro angefangene halbe Stunde berechnet.
 Sauberkeit: Rauchen und der Transport von Tieren ohne Transportbox sind nicht gestattet.
 ""","Sie möchten in Ihrer Stadt Carsharing nutzen.",
- [("Was müssen Sie für die Anmeldung tun?",["Einmal mit dem Führerschein zu einer Station gehen.","Eine Gebühr bezahlen.","Eine Probefahrt machen."],"Se revisa el carné una vez."),
+ [("Was müssen Sie für die Anmeldung tun?",["Einmal mit dem Führerschein zu einer Station gehen.","Im Internet eine einmalige Gebühr von 30 Euro bezahlen.","Eine Probefahrt machen."],"Se revisa el carné una vez."),
   ("Sie brauchen das Auto doch nicht. Wann können Sie ohne Kosten absagen?",["Bis eine Stunde vor der Fahrt.","Bis 30 Tage vorher.","Gar nicht."],"Hasta una hora antes."),
   ("Wenn Sie tanken, …",["bekommen Sie Zeit geschenkt.","müssen Sie das Benzin selbst bezahlen.","müssen Sie den Tank ganz füllen."],"15 minutos gratis."),
   ("Wo stellen Sie das Auto nach der Fahrt ab?",["Dort, wo Sie es geholt haben.","An jeder Station in der Stadt.","Vor Ihrer Wohnung."],"Mismo lugar.")]),
@@ -1079,14 +1079,14 @@ Mitgliedschaft: Übernachten können nur Mitglieder des Jugendherbergswerks. Ein
  [("Sie kommen um 11 Uhr an. Was können Sie machen?",["Ihre Taschen abgeben.","In Ihr Zimmer gehen.","Nichts, die Herberge ist geschlossen."],"Equipaje desde las 9."),
   ("Ihr Zug kommt erst um 23 Uhr an. Was sollen Sie tun?",["Vorher Bescheid sagen.","An der Rezeption klingeln.","In einem Hotel schlafen."],"Avisar antes."),
   ("Sie möchten morgen ein Lunchpaket mitnehmen. Wann bestellen Sie es?",["Heute bis zum frühen Abend.","Morgen beim Frühstück.","Bei der Ankunft."],"Hasta las 18 h del día anterior."),
-  ("Sie sind kein Mitglied. Was gilt?",["Sie können bei der Ankunft Mitglied werden.","Sie dürfen nicht übernachten.","Sie zahlen einen höheren Preis."],"Se hace socio al llegar.")]),
+  ("Sie sind kein Mitglied. Was gilt?",["Sie können bei der Ankunft Mitglied werden.","Sie dürfen nicht übernachten.","Sie zahlen pro Nacht einen höheren Preis."],"Se hace socio al llegar.")]),
 T5(12,"Bedingungen für den Online-Einkauf – Möbelhaus","""
 Lieferung: Kleine Artikel werden mit der Post geliefert, kostenlos ab einem Bestellwert von 50 Euro. Große Möbel liefert unsere Spedition für 49 Euro bis in die Wohnung. Den Liefertermin vereinbart die Spedition telefonisch mit Ihnen.
 Aufbau: Auf Wunsch bauen wir Ihre Möbel gegen eine Gebühr von 10 % des Warenwerts auf, mindestens aber für 30 Euro.
 Rückgabe: Sie können Artikel innerhalb von 30 Tagen ohne Angabe von Gründen zurückgeben, wenn sie unbenutzt und nicht aufgebaut sind. Die Rücksendung kleiner Artikel ist kostenlos; große Möbel holen wir für 49 Euro ab.
 Mängel: Beschädigungen müssen Sie innerhalb von drei Tagen nach der Lieferung melden, am besten mit Fotos.
 ""","Sie bestellen Möbel im Internet.",
- [("Sie bestellen Kissen für 35 Euro. Was zahlen Sie für die Lieferung?",["Versandkosten, weil Sie unter 50 Euro bleiben.","Nichts.","49 Euro."],"Gratis solo desde 50 €."),
+ [("Sie bestellen Kissen für 35 Euro. Was zahlen Sie für die Lieferung?",["Versandkosten, weil Sie unter 50 Euro bleiben.","Nichts, denn die Lieferung ist bei uns immer gratis.","49 Euro."],"Gratis solo desde 50 €."),
   ("Ein Regal kostet 200 Euro. Was kostet der Aufbau?",["30 Euro.","20 Euro.","Nichts."],"10 % son 20 €, pero el mínimo es 30 €."),
   ("Sie haben einen Schrank aufgebaut und er gefällt Ihnen nicht. Was gilt?",["Sie können ihn nicht mehr zurückgeben.","Sie können ihn innerhalb von 30 Tagen zurückgeben.","Die Rückgabe kostet 49 Euro."],"Montado ya no se devuelve."),
   ("Der Tisch ist bei der Lieferung zerkratzt. Was tun Sie?",["Es schnell mit Fotos melden.","Ihn innerhalb von 30 Tagen zurückschicken.","Die Spedition anrufen."],"Avisar en tres días con fotos.")]),
@@ -1099,8 +1099,8 @@ Kündigung: Die Kündigung ist zum Ende eines Semesters möglich, mit einer Fris
 ""","Sie ziehen in ein Studentenwohnheim.",
  [("Was müssen Sie neben der Miete extra bezahlen?",["Nichts, alles ist inklusive.","Den Strom.","Das Internet."],"Todo incluido."),
   ("Was passiert mit Ihrem Joghurt ohne Namen?",["Er wird am Freitag weggeworfen.","Jeder darf ihn essen.","Der Hausmeister schreibt Ihnen."],"Se tira el viernes."),
-  ("Ihre Schwester besucht Sie eine Woche. Was müssen Sie tun?",["Den Besuch beim Hausmeister melden.","Nichts.","Eine Gebühr bezahlen."],"Más de tres noches: avisar."),
-  ("Sie gehen für ein Semester nach Spanien. Was ist erlaubt?",["Das Zimmer an einen Studenten zu vermieten, wenn die Verwaltung zustimmt.","Das Zimmer an Freunde zu geben.","Das Zimmer sofort zu kündigen."],"Subalquiler a estudiantes con permiso.")]),
+  ("Ihre Schwester besucht Sie eine Woche. Was müssen Sie tun?",["Den Besuch beim Hausmeister melden.","Nichts.","Für jeden Tag eine Gebühr bezahlen."],"Más de tres noches: avisar."),
+  ("Sie gehen für ein Semester nach Spanien. Was ist erlaubt?",["Das Zimmer an einen Studenten zu vermieten, wenn die Verwaltung zustimmt.","Das Zimmer ohne Erlaubnis für einige Monate an Freunde oder Verwandte zu geben.","Das Zimmer sofort zu kündigen."],"Subalquiler a estudiantes con permiso.")]),
 T5(14,"Bedingungen für die Kinderbetreuung im Ferienprogramm","""
 Anmeldung: Das Ferienprogramm richtet sich an Kinder von 6 bis 12 Jahren. Die Anmeldung ist wochenweise möglich und muss bis spätestens zwei Wochen vor Beginn erfolgen.
 Betreuungszeiten: Die Kinder werden von 8 bis 16 Uhr betreut. Eine Frühbetreuung ab 7 Uhr kann gegen einen Aufpreis von 10 Euro pro Woche gebucht werden.
@@ -1111,7 +1111,7 @@ Krankheit: Bei Krankheit wird der Beitrag nur mit ärztlichem Attest zurückerst
  [("Ihr Sohn soll schon um 7:30 Uhr kommen. Was gilt?",["Sie bezahlen etwas mehr.","Das ist nicht möglich.","Das ist ohne Kosten möglich."],"Desde las 7 con suplemento."),
   ("Was muss Ihr Sohn mitbringen?",["Etwas zum Frühstücken und Trinken.","Ein Mittagessen.","Nichts."],"Desayuno y bebida."),
   ("Die Nachbarin möchte Ihren Sohn abholen. Was gilt?",["Sie muss auf dem Formular stehen.","Sie muss einen Ausweis zeigen.","Das ist nicht erlaubt."],"Solo personas del formulario."),
-  ("Ihr Sohn ist eine Woche krank. Wann bekommen Sie das Geld zurück?",["Wenn Sie eine Bescheinigung vom Arzt bringen.","Nie.","Immer."],"Con certificado médico.")]),
+  ("Ihr Sohn ist eine Woche krank. Wann bekommen Sie das Geld zurück?",["Wenn Sie eine Bescheinigung vom Arzt bringen.","Nie.","Immer, wenn Sie uns am selben Tag anrufen."],"Con certificado médico.")]),
 T5(15,"Benutzungsordnung der Gemeinschaftswerkstatt","""
 Zugang: Die Werkstatt steht allen Mitgliedern offen. Für die Benutzung der Maschinen ist eine Einweisung Pflicht; sie findet jeden ersten Samstag im Monat statt und kostet 20 Euro.
 Öffnungszeiten: Dienstag bis Freitag 16 bis 21 Uhr, Samstag 10 bis 18 Uhr. An Feiertagen bleibt die Werkstatt geschlossen.
@@ -1121,7 +1121,7 @@ Aufräumen: Jeder räumt seinen Arbeitsplatz auf und fegt ihn, bevor er geht. We
 ""","Sie möchten in einer offenen Werkstatt ein Regal bauen.",
  [("Was müssen Sie tun, bevor Sie die Säge benutzen?",["An einem Termin zur Einführung teilnehmen.","Ein Formular unterschreiben.","Einen Mitarbeiter fragen."],"Formación obligatoria."),
   ("Wann können Sie in der Werkstatt arbeiten?",["Am Mittwochabend.","Am Montagnachmittag.","Am Sonntagvormittag."],"Martes a viernes 16–21."),
-  ("Woher bekommen Sie das Holz?",["Sie können es mitbringen oder dort kaufen.","Es ist kostenlos.","Nur aus der Restekiste."],"Traerlo o comprarlo."),
+  ("Woher bekommen Sie das Holz?",["Sie können es mitbringen oder dort kaufen.","Es ist kostenlos.","Nur aus der Restekiste neben dem Eingang."],"Traerlo o comprarlo."),
   ("Ihr Sohn (12) möchte mitkommen. Was darf er?",["Mit Ihnen kommen, aber keine Maschinen benutzen.","Allein kommen.","Mit Ihnen an der Säge arbeiten."],"Sin máquinas.")]),
 T5(16,"Teilnahmebedingungen – Kochkurse","""
 Anmeldung und Zahlung: Melden Sie sich bitte online an. Die Kursgebühr ist innerhalb einer Woche nach der Anmeldung zu bezahlen, sonst wird der Platz wieder freigegeben.
@@ -1142,7 +1142,7 @@ Ende: Feiern müssen um 23 Uhr beendet sein. Danach ist der Raum bis 24 Uhr aufz
 Schlüssel: Den Schlüssel erhalten Sie am Tag der Feier ab 10 Uhr beim Hausmeister und geben ihn am nächsten Tag bis 12 Uhr zurück.
 ""","Sie möchten den Gemeinschaftsraum in Ihrem Haus für eine Feier nutzen.",
  [("Wie reservieren Sie den Raum?",["Sie tragen sich beim Hausmeister ein.","Sie rufen die Hausverwaltung an.","Sie reservieren online."],"Lista del conserje."),
-  ("Wann bekommen Sie die 100 Euro zurück?",["Wenn Sie den Raum sauber übergeben.","Sofort nach der Feier.","Nie, sie gehören zur Miete."],"Tras entregar limpio."),
+  ("Wann bekommen Sie die 100 Euro zurück?",["Wenn Sie den Raum sauber übergeben.","Sofort nach der Feier.","Nie, denn sie gehören zur Miete für den Raum."],"Tras entregar limpio."),
   ("Sie erwarten 50 Gäste. Was müssen Sie beachten?",["Es gibt nicht für alle Geschirr und Stühle.","Sie müssen den Raum zwei Tage mieten.","Der Raum ist zu klein und darf nicht benutzt werden."],"Material para 40."),
   ("Bis wann dürfen Sie feiern?",["Bis 23 Uhr.","Bis Mitternacht.","Bis 12 Uhr am nächsten Tag."],"Fin a las 23 h.")]),
 T5(18,"Informationen zum Wochenmarkt für Verkäufer","""
@@ -1153,7 +1153,7 @@ Sauberkeit: Jeder Händler nimmt seinen Müll selbst mit. Wer seinen Platz nicht
 ""","Sie möchten auf dem Wochenmarkt selbst gemachte Marmelade verkaufen.",
  [("Sie möchten nur einmal ausprobieren, ob sich der Verkauf lohnt. Was tun Sie?",["Am Markttag früh zum Marktmeister gehen.","Bis Oktober eine Bewerbung schicken.","Das Ordnungsamt anrufen."],"Puesto de un día."),
   ("Ihr Stand ist 3 Meter breit und Sie brauchen Strom. Was zahlen Sie pro Tag?",["9 Euro.","6 Euro.","5 Euro."],"3×2 + 3 = 9 €."),
-  ("Wann muss Ihr Auto weg sein?",["Ab 7:30 Uhr.","Ab 6 Uhr.","Ab 13 Uhr."],"Montaje terminado a las 7:30."),
+  ("Wann muss Ihr Auto weg sein?",["Ab 7:30 Uhr.","Schon ab 6 Uhr.","Ab 13 Uhr."],"Montaje terminado a las 7:30."),
   ("Was machen Sie mit Ihrem Müll?",["Sie nehmen ihn mit nach Hause.","Sie lassen ihn am Stand.","Sie geben ihn dem Marktmeister."],"Cada uno se lo lleva.")]),
 T5(19,"Teilnahmebedingungen – Stadtführungen","""
 Öffentliche Führungen: Die Altstadtführung findet von April bis Oktober täglich um 11 Uhr statt, im Winter nur samstags. Treffpunkt ist der Brunnen vor dem Rathaus. Eine Anmeldung ist nicht nötig; Tickets kaufen Sie direkt bei der Stadtführerin.

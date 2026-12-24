@@ -11,7 +11,7 @@ ej=[
 ("Obwohl es stark regnete → trotz des starken ___", ["Regnens", "Regens", "Regen"], 1, "Regen, genitivo masculino: des Regens."),
 ("Wenn man die Daten analysiert → bei der ___ der Daten", ["Analysierung", "Analyse", "Analysieren"], 1, "El sustantivo de analysieren es die Analyse."),
 ("Bevor die Prüfung beginnt → ___ Beginn der Prüfung", ["vor", "nach", "seit"], 0, "bevor → vor + dativo."),
-("Damit die Kinder gefördert werden → ___ Förderung der Kinder", ["zur", "zum", "für die"], 0, "Finalidad con zu: die Förderung → zur."),
+("Damit die Kinder gefördert werden → ___ Förderung der Kinder", ["zur", "zum", "um"], 0, "Finalidad con zu: die Förderung → zur."),
 ("Nachdem er zurückgekehrt war → nach seiner ___", ["Rückkehr", "Zurückkehrung", "Rückkehren"], 0, "El sustantivo de zurückkehren es die Rückkehr."),
 ]),
 dict(id="c1_funktionsverbgefuege", titulo="Funktionsverbgefüge", resumen="zur Verfügung stellen · in Frage kommen",
@@ -24,7 +24,7 @@ teoria=[
 ej=[
 ("Wir müssen bis Freitag eine Entscheidung ___.", ["treffen", "machen", "nehmen"], 0, "eine Entscheidung treffen."),
 ("Die Firma ___ den Mitarbeitern Laptops zur Verfügung.", ["gibt", "stellt", "bringt"], 1, "zur Verfügung stellen."),
-("Diese Lösung kommt leider nicht in ___.", ["Frage", "Betracht", "Gang"], 0, "in Frage kommen = ser una opción."),
+("Diese Lösung kommt leider nicht in ___.", ["Frage", "Rede", "Gang"], 0, "in Frage kommen = ser una opción. También se dice in Betracht kommen."),
 ("Er brachte seine Enttäuschung deutlich zum ___.", ["Ausdruck", "Sprechen", "Wort"], 0, "zum Ausdruck bringen = expresar."),
 ("Die Opposition ___ scharfe Kritik an der Regierung.", ["macht", "übt", "stellt"], 1, "Kritik üben an."),
 ("Wir sollten auch andere Möglichkeiten in Betracht ___.", ["nehmen", "ziehen", "bringen"], 1, "in Betracht ziehen."),

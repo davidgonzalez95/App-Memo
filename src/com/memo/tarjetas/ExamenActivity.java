@@ -862,7 +862,9 @@ public class ExamenActivity extends Activity {
         int pct = resultados.isEmpty() ? 0 : resultados.get(resultados.size() - 1)[0];
         boolean ok = tipo == null || pct >= tipo.aprobado;
         String detalle = m.escribir() ? (todoCorregido() ? "Nota orientativa: " : "Autoevaluación: ") + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
-        TextView r = UI.negrita(this, detalle + (ok ? " · aprobado" : " · no aprobado"), 15, ok ? UI.VERDE : UI.ROJO);
+        // Solo Goethe B1, B2 y C1 aprueban módulo a módulo; en los demás decide el examen entero.
+        String fallo = Examen.modular(m.examen, m.nivel) ? (ok ? " · aprobado" : " · no aprobado") : "";
+        TextView r = UI.negrita(this, detalle + fallo, 15, ok ? UI.VERDE : UI.ROJO);
         r.setGravity(Gravity.CENTER);
         abajo.addView(r);
         UI.margen(r, this, 0, 0, 0, 10);
@@ -907,6 +909,16 @@ public class ExamenActivity extends Activity {
         return a;
     }
 
+    /** Porcentaje de los puntos: en telc cada Teil vale lo que en el examen oficial. */
+    int notaTest() {
+        float tiene = 0, max = 0;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            float v = Examen.valor(m, ti);
+            for (int k = 0; k < m.teile.get(ti).items.size(); k++) { max += v; if (bien(ti, k)) tiene += v; }
+        }
+        return Math.round(100f * tiene / Math.max(1, max));
+    }
+
     void confirmaEntrega() {
         int total = m.numItems(), hechas = 0;
         for (int ti = 0; ti < resp.length; ti++) for (int k = 0; k < resp[ti].length; k++) if (contestada(ti, k)) hechas++;
@@ -925,7 +937,7 @@ public class ExamenActivity extends Activity {
         long usado = Math.max(0, m.minutos * 60L - Math.max(0, fin - System.currentTimeMillis()) / 1000);
         tReloj.setText(usado / 60 + " min");
         tReloj.setTextColor(UI.GRIS);
-        if (!m.escribir()) apunta(Math.round(100f * correctas() / Math.max(1, m.numItems())));
+        if (!m.escribir()) apunta(notaTest());
         if (hayTexto() && !Corrector.clave(this).isEmpty()) { corrige(); return; }
         pinta();
         scroll.post(new Runnable() { @Override public void run() { scroll.smoothScrollTo(0, 0); } });
@@ -1098,7 +1110,19 @@ public class ExamenActivity extends Activity {
         }
         if (!resultados.isEmpty()) {
             int media = Math.round(suma / (float) resultados.size());
-            TextView r = UI.texto(this, "Media: " + media + " %. Para aprobar hace falta al menos un " + (tipo == null ? 60 : tipo.aprobado) + " %.", 14, UI.GRIS);
+            Examen.Modelo s = Examen.modelo(ids.get(0));
+            String fin;
+            if (Examen.modular(s.examen, s.nivel)) fin = "Media: " + media + " %. Cada módulo se aprueba por separado, con un " + (tipo == null ? 60 : tipo.aprobado) + " %.";
+            else {
+                List<String> mods = new ArrayList<>();
+                List<Integer> pcts = new ArrayList<>();
+                for (int i = 0; i < ids.size() && i < resultados.size(); i++) { mods.add(Examen.modelo(ids.get(i)).modulo); pcts.add(resultados.get(i)[0]); }
+                Examen.Conjunto c = Examen.conjunto(s.examen, s.nivel, mods, pcts);
+                boolean todos = Examen.nivelCompleto(s.examen, s.nivel, mods);
+                if (todos) contenido.addView(UI.negrita(this, c.ok ? "Escrito aprobado" : "Escrito no aprobado", 16, c.ok ? UI.VERDE : UI.ROJO));
+                fin = todos ? c.texto : "Media: " + media + " %. Este examen se aprueba por el conjunto de todas las partes.";
+            }
+            TextView r = UI.texto(this, fin, 14, UI.GRIS);
             contenido.addView(r);
             UI.margen(r, this, 0, 14, 0, 0);
         }
