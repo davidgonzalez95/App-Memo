@@ -9,13 +9,11 @@ public final class Ventana extends JComponent {
     public static int anchoHoja() { return Math.min(Math.round(HOJA * METRICAS.density), METRICAS.widthPixels); }
     static Activity arriba() { return pila.isEmpty() ? null : pila.get(pila.size() - 1); } public static Activity actual() { return arriba(); }
     public static void repinta() { if (V != null) V.repaint(); }
-    static void mide(int w, int h, float s) { W = Math.max(1, w); H = Math.max(1, h); escala = s; METRICAS.density = METRICAS.scaledDensity = s; int lado = W >= (COLUMNA * .8f + LATERAL) * s ? Math.round(LATERAL * s) : 0; METRICAS.widthPixels = W - lado; METRICAS.heightPixels = H; }
-    public static final int LATERAL = 196;
+    static void mide(int w, int h, float s) { W = Math.max(1, w); H = Math.max(1, h); escala = s; METRICAS.density = METRICAS.scaledDensity = s; METRICAS.widthPixels = W; METRICAS.heightPixels = H; }
     public static int ancho() { return W; }
-    /** Lo que queda para la pantalla, quitando la barra lateral. */
     public static int anchoUtil() { return METRICAS.widthPixels; }
-    /** Ancho de la barra lateral ahora mismo (0 si la ventana es estrecha y las pestañas van abajo). */
-    public static int lateral() { return W >= (COLUMNA * .8f + LATERAL) * escala ? Math.round(LATERAL * escala) : 0; }
+    /** Las pestañas van arriba si hay sitio; en una ventana estrecha, abajo como en el móvil. */
+    public static boolean pestanasArriba() { return W >= COLUMNA * escala; }
     // --- pantallas
     public static void abre(final Intent i, final Activity de, final int req) {
         if (i.clase != null) { SwingUtilities.invokeLater(() -> { if (de != null && !de.fin && de == arriba()) de.pausa(); lanza(i, null, pila.size()); }); return; }
@@ -58,11 +56,11 @@ public final class Ventana extends JComponent {
     @Override protected void paintComponent(Graphics g0) {
         Graphics2D g = (Graphics2D) g0.create(); try { double s = g.getTransform().getScaleX(); int w = (int) Math.ceil(getWidth() * s), h = (int) Math.ceil(getHeight() * s); if (w != W || h != H || Math.abs(s - escala) > .001) cambia(w, h, (float) s); g.scale(1 / s, 1 / s); dibuja(g); SwingUtilities.invokeLater(Ventana::raton); } finally { g.dispose(); }
     }
-    static Runnable ajuste; static float escalaAntes = 0; static int anchoAntes, altoAntes, latAntes;
-    static void cambia(int w, int h, float s) { mide(w, h, s); if (ajuste != null) android.os.Handler.quita(ajuste); ajuste = () -> { if (escala != escalaAntes || (latAntes > 0) != (lateral() > 0)) { boolean habia = escalaAntes != 0, otra = escala != escalaAntes; recuerda(); if (habia && arriba() != null) rehaz(otra); } else if (anchoAntes != METRICAS.widthPixels || altoAntes != METRICAS.heightPixels) { recuerda(); if (arriba() != null) Teclado.cambiaTamano(arriba()); } repinta(); }; android.os.Handler.pon(ajuste, 180); }
+    static Runnable ajuste; static float escalaAntes = 0; static int anchoAntes, altoAntes; static boolean arribaAntes;
+    static void cambia(int w, int h, float s) { mide(w, h, s); if (ajuste != null) android.os.Handler.quita(ajuste); ajuste = () -> { if (escala != escalaAntes || arribaAntes != pestanasArriba()) { boolean habia = escalaAntes != 0, otra = escala != escalaAntes; recuerda(); if (habia && arriba() != null) rehaz(otra); } else if (anchoAntes != METRICAS.widthPixels || altoAntes != METRICAS.heightPixels) { recuerda(); if (arriba() != null) Teclado.cambiaTamano(arriba()); } repinta(); }; android.os.Handler.pon(ajuste, 180); }
     /** Un examen o unos ejercicios a medias no se rehacen, para no perder lo contestado: solo se recolocan. */
     static void rehaz(boolean otraEscala) { Activity a = arriba(); if (a instanceof com.memo.tarjetas.MainActivity || otraEscala && a instanceof com.memo.tarjetas.StudyActivity) { recrea(a); return; } for (Activity o : pila) if (o != a) viejas.add(o); Teclado.cambiaTamano(a); }
-    static void recuerda() { escalaAntes = escala; anchoAntes = METRICAS.widthPixels; altoAntes = METRICAS.heightPixels; latAntes = lateral(); }
+    static void recuerda() { escalaAntes = escala; anchoAntes = METRICAS.widthPixels; altoAntes = METRICAS.heightPixels; arribaAntes = pestanasArriba(); }
     // --- ratón
     static View agarrada, encima, sombraDe; static float mx = -1, my = -1; static Object arrastrado; static View sobre;
     static float[] en(View r, float x, float y) { return new float[]{x - r.getLeft() - r.getTranslationX(), y - r.getTop() - r.getTranslationY()}; }

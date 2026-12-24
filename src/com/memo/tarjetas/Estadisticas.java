@@ -24,6 +24,7 @@ public class Estadisticas {
 
 
     final Context c;
+    final float z;   // letra algo mayor cuando las gráficas van a todo el ancho del ordenador
     final Col col;
     final LinearLayout raiz;
     Col.Deck mazo;   // null = coleccion entera
@@ -31,14 +32,13 @@ public class Estadisticas {
     boolean tiempo = false;
     int anio = Calendar.getInstance().get(Calendar.YEAR);
     final Runnable eligeMazo;
-    public boolean resumen;           // solo calendario y pronóstico (al lado de los mazos, en el ordenador)
     public boolean selector = true;   // el desplegable de mazo, si no lo pone la página
 
     static final String[] P3 = {"1 mes", "3 meses", "1 año"};
     static final int[] DIAS = {31, 91, 365};
 
     public Estadisticas(Context c, Col col, LinearLayout raiz, Col.Deck mazo, Runnable eligeMazo) {
-        this.c = c; this.col = col; this.raiz = raiz; this.mazo = mazo; this.eligeMazo = eligeMazo;
+        this.c = c; z = Plataforma.ancho(c) ? 1.2f : 1f; this.col = col; this.raiz = raiz; this.mazo = mazo; this.eligeMazo = eligeMazo;
     }
 
     /** Para Progreso › Gramática: otra base (las tarjetas de teoría, ver Temario.baseStats) y sus mazos. */
@@ -82,7 +82,6 @@ public class Estadisticas {
         UI.margen(sel, c, 0, 0, 0, 6);
         }
 
-        if (resumen) { calendario(); pronostico(); return; }
         // Lo que de verdad sirve para estudiar; el resto, plegado.
         calendario();
         conteo();
@@ -134,7 +133,7 @@ public class Estadisticas {
         s.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, UI.dp(c, 1))));
         UI.margen(raya, c, 0, 10, 0, 0);
         if (explica != null) {
-            TextView e = UI.texto(c, explica, 13.5f, UI.TINTA);
+            TextView e = UI.texto(c, explica, 13.5f * z, UI.TINTA);
             e.setGravity(Gravity.CENTER);
             s.addView(e);
             UI.margen(e, c, 0, 12, 0, 0);
@@ -161,13 +160,13 @@ public class Estadisticas {
             else { d.setColor(0); d.setStroke(Math.max(1, UI.dp(c, 1.5f)), UI.GRIS); }
             circ.setBackground(d);
             op.addView(circ, new LinearLayout.LayoutParams(UI.dp(c, 16), UI.dp(c, 16)));
-            TextView b = UI.texto(c, ops[i], 13.5f, UI.TINTA);
+            TextView b = UI.texto(c, ops[i], 13.5f * z, UI.TINTA);
             b.setMaxLines(1);
             try {   // con letra grande, el texto se encoge para que quepan todas las opciones en la fila
                 TextView.class.getMethod("setAutoSizeTextTypeUniformWithConfiguration", int.class, int.class, int.class, int.class)
                         .invoke(b, 9, Math.round(13.5f * UI.ESCALA), 1, android.util.TypedValue.COMPLEX_UNIT_SP);
             } catch (Exception e) { b.setEllipsize(android.text.TextUtils.TruncateAt.END); }
-            op.addView(b, new LinearLayout.LayoutParams(0, UI.dp(c, 24), 1));
+            op.addView(b, new LinearLayout.LayoutParams(0, Math.round(UI.dp(c, 24) * z), 1));
             UI.margen(b, c, 5, 0, 0, 0);
             b.setGravity(Gravity.CENTER_VERTICAL);
             UI.pulsable(op);
@@ -190,9 +189,9 @@ public class Estadisticas {
     /** Como en AnkiDroid: la etiqueta acaba en el centro y el valor empieza ahí, así todos los números quedan en columna. */
     void dato(LinearLayout s, String k, String v) {
         LinearLayout f = UI.fila(c);
-        TextView a = UI.texto(c, k + ":", 13.5f, UI.GRIS);
+        TextView a = UI.texto(c, k + ":", 13.5f * z, UI.GRIS);
         a.setGravity(Gravity.END);
-        TextView b = UI.texto(c, v, 13.5f, UI.TINTA);
+        TextView b = UI.texto(c, v, 13.5f * z, UI.TINTA);
         b.setGravity(Gravity.START);
         for (TextView x : new TextView[]{a, b}) {
             x.setMaxLines(1);
@@ -201,8 +200,8 @@ public class Estadisticas {
                         .invoke(x, 9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
             } catch (Exception e) { x.setEllipsize(android.text.TextUtils.TruncateAt.END); }
         }
-        f.addView(a, new LinearLayout.LayoutParams(0, UI.dp(c, 22), 1.35f));
-        f.addView(b, new LinearLayout.LayoutParams(0, UI.dp(c, 22), 0.65f));
+        f.addView(a, new LinearLayout.LayoutParams(0, Math.round(UI.dp(c, 22) * z), 1.35f));
+        f.addView(b, new LinearLayout.LayoutParams(0, Math.round(UI.dp(c, 22) * z), 0.65f));
         UI.margen(b, c, 8, 0, 0, 0);
         pon(s, f, 4);
     }
@@ -217,16 +216,16 @@ public class Estadisticas {
             View punto = new View(c);
             if (colores != null && i < colores.length) punto.setBackground(UI.redondo(colores[i], 2, c));
             f.addView(punto, new LinearLayout.LayoutParams(UI.dp(c, 10), UI.dp(c, 10)));
-            TextView n = UI.texto(c, nombres[i], 14, UI.TINTA);
+            TextView n = UI.texto(c, nombres[i], 14 * z, UI.TINTA);
             n.setSingleLine(true);
-            f.addView(n, new LinearLayout.LayoutParams(UI.dp(c, 128), ViewGroup.LayoutParams.WRAP_CONTENT));
+            f.addView(n, new LinearLayout.LayoutParams(UI.dp(c, 128 * z), ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(n, c, 10, 0, 0, 0);
-            TextView v = UI.texto(c, valores == null ? "" : valores[i], 14, UI.TINTA);
+            TextView v = UI.texto(c, valores == null ? "" : valores[i], 14 * z, UI.TINTA);
             v.setGravity(Gravity.END);
-            f.addView(v, new LinearLayout.LayoutParams(UI.dp(c, 70), ViewGroup.LayoutParams.WRAP_CONTENT));
-            TextView pc = UI.texto(c, pcts == null ? "" : pcts[i], 14, UI.TINTA);
+            f.addView(v, new LinearLayout.LayoutParams(UI.dp(c, 70 * z), ViewGroup.LayoutParams.WRAP_CONTENT));
+            TextView pc = UI.texto(c, pcts == null ? "" : pcts[i], 14 * z, UI.TINTA);
             pc.setGravity(Gravity.END);
-            f.addView(pc, new LinearLayout.LayoutParams(UI.dp(c, 70), ViewGroup.LayoutParams.WRAP_CONTENT));
+            f.addView(pc, new LinearLayout.LayoutParams(UI.dp(c, 70 * z), ViewGroup.LayoutParams.WRAP_CONTENT));
             pon(s, f, 7);
         }
     }
@@ -243,7 +242,7 @@ public class Estadisticas {
 
     /** Debajo de la grafica: al tocar una barra se ve que hay en ella. */
     void tocable(LinearLayout s, final Graficos.Barras b, final String[] seg, final Titulo t, final String unidad) {
-        final TextView det = UI.texto(c, "Toca una barra para ver el detalle.", 13, UI.GRIS);
+        final TextView det = UI.texto(c, "Toca una barra para ver el detalle.", 13 * z, UI.GRIS);
         det.setBackground(UI.redondo(UI.PIEDRA, 10, c));
         det.setPadding(UI.dp(c, 11), UI.dp(c, 9), UI.dp(c, 11), UI.dp(c, 9));
         b.oyente = new Graficos.Barras.Oyente() {
@@ -293,7 +292,7 @@ public class Estadisticas {
             k.moveToFirst();
             int n = k.getInt(0);
             if (n == 0) {
-                pon(s, UI.texto(c, "Hoy no has estudiado ninguna tarjeta.", 15, UI.TINTA), 8);
+                pon(s, UI.texto(c, "Hoy no has estudiado ninguna tarjeta.", 15 * z, UI.TINTA), 8);
                 return;
             }
             long seg = k.getLong(1) / 1000;
@@ -357,7 +356,7 @@ public class Estadisticas {
             View p = new View(c);
             p.setBackground(UI.redondo(col[i], 2, c));
             celda.addView(p, new LinearLayout.LayoutParams(UI.dp(c, 10), UI.dp(c, 10)));
-            TextView t = UI.texto(c, n[i], 13, UI.GRIS);
+            TextView t = UI.texto(c, n[i], 13 * z, UI.GRIS);
             t.setSingleLine(true);
             celda.addView(t);
             UI.margen(t, c, 8, 0, 0, 0);
@@ -382,13 +381,13 @@ public class Estadisticas {
         LinearLayout f = UI.fila(c);
         f.setGravity(Gravity.CENTER);
         // Botones cuadrados ◄ ► como en Anki.
-        TextView ant = UI.texto(c, "◄", 12, UI.TINTA), sig = UI.texto(c, "►", 12, UI.TINTA);
+        TextView ant = UI.texto(c, "◄", 12 * z, UI.TINTA), sig = UI.texto(c, "►", 12 * z, UI.TINTA);
         for (TextView x : new TextView[]{ant, sig}) {
             x.setGravity(Gravity.CENTER);
             x.setBackground(UI.borde(UI.azul ? 0xFF3A6BB6 : UI.oscuro ? 0xFF242426 : 0xFFF2F2F2, UI.azul ? 0xFF6189CB : UI.oscuro ? 0xFF55565A : 0xFFCCCCCC, 5, c));
             UI.pulsable(x);
         }
-        TextView a = UI.texto(c, String.valueOf(anio), 14, UI.TINTA);
+        TextView a = UI.texto(c, String.valueOf(anio), 14 * z, UI.TINTA);
         a.setPadding(UI.dp(c, 22), 0, UI.dp(c, 22), 0);
         // Solo los años en los que has estudiado.
         final int min = anioMin(), max = Calendar.getInstance().get(Calendar.YEAR);
@@ -440,7 +439,7 @@ public class Estadisticas {
         d.set(clave / 10000, (clave / 100) % 100 - 1, clave % 100, col.aj.horaCorte(), 0);
         long a = d.getTimeInMillis(), b = a + 86400000L;
         String t = new java.text.SimpleDateFormat("EEEE, d 'de' MMMM", new Locale("es", "ES")).format(d.getTime());
-        TextView tit = UI.negrita(c, t.substring(0, 1).toUpperCase() + t.substring(1), 14.5f, UI.TINTA);
+        TextView tit = UI.negrita(c, t.substring(0, 1).toUpperCase() + t.substring(1), 14.5f * z, UI.TINTA);
         tit.setGravity(Gravity.CENTER);
         pon(det, tit, 0);
         try (Cursor k = db().rawQuery("SELECT count(), coalesce(sum(time),0), sum(ease=1), sum(type=0), sum(type=1 AND lastIvl<21), sum(type=1 AND lastIvl>=21), sum(type=2) FROM revlog WHERE id>=" + a + " AND id<" + b + filtroLog(), null)) {
@@ -594,7 +593,7 @@ public class Estadisticas {
         String[] v = {a, b, d, e, f};
         float[] pesos = {1.5f, 1, 1, 1, 1};
         for (int i = 0; i < v.length; i++) {
-            TextView t = cabecera ? UI.negrita(c, v[i], 12, UI.GRIS) : UI.texto(c, v[i], 13.5f, i == 4 ? UI.GRIS : UI.TINTA);
+            TextView t = cabecera ? UI.negrita(c, v[i], 12 * z, UI.GRIS) : UI.texto(c, v[i], 13.5f * z, i == 4 ? UI.GRIS : UI.TINTA);
             t.setGravity(i == 0 ? Gravity.START : Gravity.END);
             fila.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, pesos[i]));
         }
@@ -626,7 +625,7 @@ public class Estadisticas {
         pon(s, b, 12);
         final int[] bienH = bien, totH = tot;
         tocable(s, b, null, new Titulo() { public String de(int h) { return "De " + h + ":00 a " + h + ":59" + (totH[h] > 0 ? " (" + Math.round(100.0 * bienH[h] / totH[h]) + " % acertadas)" : ""); } }, "repasos");
-        TextView nota = UI.texto(c, "Cuanto más oscura la barra, más aciertos a esa hora.", 12.5f, UI.GRIS);
+        TextView nota = UI.texto(c, "Cuanto más oscura la barra, más aciertos a esa hora.", 12.5f * z, UI.GRIS);
         nota.setGravity(Gravity.CENTER);
         pon(s, nota, 6);
     }
@@ -683,7 +682,7 @@ public class Estadisticas {
             }
         }
         if (total == 0) {
-            TextView t = UI.texto(c, "Sin datos en este periodo", 13, UI.GRIS);
+            TextView t = UI.texto(c, "Sin datos en este periodo", 13 * z, UI.GRIS);
             t.setGravity(Gravity.CENTER);
             t.setPadding(0, UI.dp(c, 24), 0, UI.dp(c, 24));
             pon(s, t, 8);

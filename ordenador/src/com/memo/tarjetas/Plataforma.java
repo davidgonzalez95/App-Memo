@@ -5,7 +5,6 @@ import android.content.Context;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 import java.util.ArrayList;
@@ -15,8 +14,8 @@ import java.util.List;
 final class Plataforma {
     static final boolean ORDENADOR = true;
 
-    /** Ancho de la barra lateral, o 0 si la ventana es estrecha y las pestañas van abajo como en el móvil. */
-    static int lateral(Activity a) { return escritorio.Ventana.lateral(); }
+    /** Las pestañas van arriba; si la ventana es estrecha, abajo como en el móvil. */
+    static boolean pestanasArriba(Activity a) { return escritorio.Ventana.pestanasArriba(); }
 
     /** La pantalla ocupa toda la ventana (las demás van en una columna centrada). */
     static void ventanaEntera(Activity a) { a.getWindow().completo = true; }
@@ -86,8 +85,34 @@ final class Plataforma {
         return f;
     }
 
-    /** Hueco de la foto en el estudio: la foto, lo más grande que quepa. */
-    static FrameLayout foto(Context c) { return ancho(c) ? new Foto(c) : null; }
+    /** Piezas en fila, centradas, que pasan a otra línea si no caben (el resumen de tareas del examen). */
+    static LinearLayout partes(Context c) {
+        LinearLayout l = new LinearLayout(c) {
+            int[] px, py;
+            @Override protected void onMeasure(int we, int he) {
+                int W = MeasureSpec.getSize(we), n = getChildCount(), libre = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), sep = UI.dp(getContext(), 18), y = 0, i = 0;
+                px = new int[n];
+                py = new int[n];
+                for (int k = 0; k < n; k++) getChildAt(k).measure(libre, libre);
+                while (i < n) {
+                    int j = i, w = 0, h = 0;
+                    while (j < n && (j == i || w + sep + getChildAt(j).getMeasuredWidth() <= W)) { w += (j > i ? sep : 0) + getChildAt(j).getMeasuredWidth(); h = Math.max(h, getChildAt(j).getMeasuredHeight()); j++; }
+                    for (int x = Math.max(0, (W - w) / 2); i < j; i++) { px[i] = x; py[i] = y; x += getChildAt(i).getMeasuredWidth() + sep; }
+                    y += h + UI.dp(getContext(), 4);
+                }
+                setMeasuredDimension(W, y);
+            }
+            @Override protected void onLayout(boolean ch, int a, int b, int c, int d) {
+                for (int i = 0; i < getChildCount(); i++) { View v = getChildAt(i); v.layout(px[i], py[i], px[i] + v.getMeasuredWidth(), py[i] + v.getMeasuredHeight()); }
+            }
+        };
+        return l;
+    }
+
+    /** Un documento en hojas, como un PDF (la teoría de Gramática y el Temario). */
+    static LinearLayout hojas(Context c) { return ancho(c) ? new Hojas(c) : UI.columna(c); }
+    /** En un documento: aquí empieza otra parte, en hoja nueva. */
+    static void salto(LinearLayout l) { if (l instanceof Hojas) l.addView(new Hojas.Salto(l.getContext()), new LinearLayout.LayoutParams(0, 0)); }
 
     /** En el ordenador se sincroniza al cerrar la ventana (Teclado.cierra). */
     static void empieza(Activity a) { }

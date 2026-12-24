@@ -92,7 +92,7 @@ public class TemarioActivity extends Activity {
         raiz.addView(fb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
         scroll = new ScrollView(this);
         contenido = UI.columna(this);
-        contenido.setPadding(UI.dp(this, ancha ? 48 : 20), ancha ? getResources().getDisplayMetrics().heightPixels / 10 : UI.dp(this, 14), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 28));
+        contenido.setPadding(UI.dp(this, ancha ? 48 : 20), ancha ? modo.equals("examen") ? UI.dp(this, 32) : getResources().getDisplayMetrics().heightPixels / 10 : UI.dp(this, 14), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 28));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         scroll.setFillViewport(true);
         raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
@@ -657,7 +657,7 @@ public class TemarioActivity extends Activity {
     final Runnable tic = new Runnable() { @Override public void run() {
         if (entregado || practica) return;
         long r = Math.max(0, fin - System.currentTimeMillis());
-        derecha.setText(r / 60000 + ":" + String.format(Locale.ROOT, "%02d", (r % 60000) / 1000));
+        derecha.setText((ancha ? "Tiempo restante  " : "") + r / 60000 + ":" + String.format(Locale.ROOT, "%02d", (r % 60000) / 1000));
         if (r == 0) { corrige(); return; }
         reloj.postDelayed(this, 1000);
     } };
@@ -706,7 +706,112 @@ public class TemarioActivity extends Activity {
         super.onBackPressed();
     }
 
+    /** Simulacro en el ordenador, como el examen oficial: una pregunta por pantalla, marcar para revisar y la lista de todas antes de entregar. */
+    boolean lista;
+
+    void preguntaAncha() {
+        contenido.removeAllViews();
+        final LinearLayout c = Plataforma.tope(this, 1100);
+        contenido.addView(c, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        int hechas = 0;
+        for (int x : resp) if (x >= 0) hechas++;
+        progreso(hechas / (float) qs.size(), UI.AZUL);
+        titulo.setText(titEx + " · " + hechas + " de " + qs.size() + " contestadas");
+        TextView ant = boton("Anterior", false, 0), sig = boton("Siguiente", true, 0), ver = boton("Revisar todas", false, 0), fin = boton("Entregar", true, 0);
+        final TextView marca = boton(rev[pq] ? "Quitar la marca" : "Marcar para revisar", false, 0);
+        ant.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (pq > 0) { pq--; preguntaAncha(); arriba(); } } });
+        sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (pq + 1 < qs.size()) pq++; else lista = true; preguntaAncha(); arriba(); } });
+        marca.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { rev[pq] = !rev[pq]; preguntaAncha(); } });
+        ver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = true; preguntaAncha(); arriba(); } });
+        fin.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { entregar(); } });
+        if (lista) {
+            TextView t = UI.negrita(this, "Revisar antes de entregar", 20, UI.TINTA);
+            c.addView(t);
+            TextView s = UI.texto(this, "Pulsa una pregunta para volver a ella.", 15, UI.GRIS);
+            c.addView(s);
+            UI.margen(s, this, 0, 4, 0, 14);
+            LinearLayout l = Plataforma.seguido(this, 300);
+            c.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            for (int k = 0; k < qs.size(); k++) {
+                final int i = k;
+                LinearLayout f = UI.fila(this);
+                f.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
+                f.addView(UI.texto(this, "Pregunta " + (k + 1), 15.5f, UI.TINTA), UI.lpPeso(1));
+                if (rev[k]) { TextView r = UI.texto(this, "Marcada", 14, UI.NARANJA); f.addView(r); UI.margen(r, this, 0, 0, 14, 0); }
+                f.addView(UI.texto(this, resp[k] < 0 ? "Sin contestar" : "Contestada", 14, resp[k] < 0 ? UI.ROJO : UI.GRIS));
+                UI.pulsable(f);
+                f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = false; pq = i; preguntaAncha(); arriba(); } });
+                l.addView(f);
+                l.addView(UI.linea(this));
+            }
+            ant.setText("Volver a la pregunta " + (pq + 1));
+            ant.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = false; preguntaAncha(); arriba(); } });
+            ponPie(ant, fin);
+            return;
+        }
+        final Temario.Pregunta q = qs.get(pq);
+        final int r = resp[pq];
+        final boolean dice = prueba && r >= 0;
+        LinearLayout cab = UI.fila(this);
+        cab.setGravity(Gravity.CENTER_VERTICAL);
+        cab.addView(UI.negrita(this, "Pregunta " + (pq + 1) + " de " + qs.size(), 17, UI.TINTA));
+        if (rev[pq]) { TextView mk = UI.texto(this, "Marcada para revisar", 14, UI.NARANJA); cab.addView(mk); UI.margen(mk, this, 16, 0, 0, 0); }
+        cab.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        TextView mp = UI.texto(this, "Modo prueba: corrige al momento", 13.5f, UI.GRIS);
+        cab.addView(mp);
+        android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setChecked(prueba);
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean on) { prueba = on; col.aj.pon("dbPrueba", on); preguntaAncha(); }
+        });
+        cab.addView(sw);
+        UI.margen(sw, this, 10, 0, 0, 0);
+        c.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView en = UI.texto(this, q.f, 18, UI.TINTA);
+        en.setLineSpacing(UI.dp(this, 4), 1.1f);
+        c.addView(en);
+        UI.margen(en, this, 0, 18, 0, 12);
+        for (int k = 0; k < q.o.length; k++) {
+            final int op = k;
+            boolean buena = dice && k == q.c, mala = dice && k == r && !buena;
+            int color = buena ? UI.VERDE : mala ? UI.ROJO : k == r ? UI.AZUL : UI.GRIS;
+            LinearLayout f = UI.fila(this);
+            f.setGravity(Gravity.TOP);
+            f.setPadding(UI.dp(this, 8), UI.dp(this, 11), UI.dp(this, 8), UI.dp(this, 11));
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(UI.dp(this, 20), UI.dp(this, 20));
+            lc.topMargin = UI.dp(this, 3);
+            f.addView(UI.circulo(this, color, k == r), lc);
+            TextView o = UI.texto(this, (char) ('A' + k) + ".   " + q.o[k], 17, buena || mala ? color : UI.TINTA);
+            f.addView(o, UI.lpPeso(1));
+            UI.margen(o, this, 12, 0, 0, 0);
+            if (!dice) {
+                UI.pulsable(f);
+                f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { resp[pq] = op; preguntaAncha(); } });
+            }
+            c.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        if (dice) {
+            TextView v = UI.negrita(this, r == q.c ? "Correcta" : "Incorrecta · era la " + (char) ('A' + q.c), 16, r == q.c ? UI.VERDE : UI.ROJO), x = UI.texto(this, q.x, 16, UI.TINTA);
+            c.addView(v);
+            UI.margen(v, this, 0, 18, 0, 4);
+            c.addView(x);
+            View d = seVio(q);
+            c.addView(d);
+            UI.margen(d, this, 0, 8, 0, 0);
+        }
+        if (pq == 0) ponPie(marca, ver, sig); else ponPie(ant, marca, ver, sig);
+    }
+
+    void entregar() {
+        int sin = 0;
+        for (int x : resp) if (x < 0) sin++;
+        if (sin == 0) { corrige(); return; }
+        Hoja.confirma(this, "¿Entregar?", sin + (sin == 1 ? " pregunta sin contestar." : " preguntas sin contestar."), "Entregar", false,
+                new Runnable() { @Override public void run() { corrige(); } });
+    }
+
     void pregunta() {
+        if (ancha && !practica) { preguntaAncha(); return; }
         contenido.removeAllViews();
         final Temario.Pregunta q = qs.get(pq);
         final int r = resp[pq];
@@ -750,7 +855,7 @@ public class TemarioActivity extends Activity {
             contenido.addView(o, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(o, this, 0, 8, 0, 0);
         }
-        LinearLayout der = Plataforma.derecha(contenido, practica ? 0 : 1);
+        LinearLayout der = Plataforma.derecha(contenido, 0);
         if (ver) {
             LinearLayout v = UI.columna(this);
             boolean ok = r == q.c;
@@ -776,11 +881,7 @@ public class TemarioActivity extends Activity {
         marca.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { rev[pq] = !rev[pq]; pregunta(); } });
         sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
             if (pq + 1 < qs.size()) { pq++; pregunta(); arriba(); return; }
-            int sin = 0;
-            for (int x : resp) if (x < 0) sin++;
-            if (sin == 0) { corrige(); return; }
-            Hoja.confirma(TemarioActivity.this, "¿Entregar?", sin + (sin == 1 ? " pregunta sin contestar." : " preguntas sin contestar."), "Entregar", false,
-                    new Runnable() { @Override public void run() { corrige(); } });
+            entregar();
         } });
         ponPie(ant, marca, sig);
     }

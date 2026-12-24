@@ -55,9 +55,8 @@ public class StudyActivity extends Activity {
      *  que falte para que quede exactamente a la misma altura en las dos caras. */
     long fotoYCid;
     int fotoY;
-    /** Pantalla ancha del ordenador, y el hueco de la foto a la izquierda (null en el móvil). */
+    /** Pantalla ancha del ordenador: la misma tarjeta, con la letra y la foto mayores. */
     boolean ancha;
-    FrameLayout panelFoto;
     TextToSpeech tts;
     boolean ttsListo;
     MediaPlayer mp;
@@ -80,7 +79,6 @@ public class StudyActivity extends Activity {
         } else mazo = col.mazos.get(getIntent().getLongExtra("mazo", 0));
         if (mazo == null) { finish(); return; }
 
-        // Ordenador: la foto en grande a la izquierda y la palabra con sus botones a la derecha, con la letra mayor.
         ancha = Plataforma.ancho(this);
         T_TIPO = ancha ? 14f : 13f; T_PALABRA = ancha ? 34f : 22f; T_RESP = ancha ? 30f : 20f; T_SEC = ancha ? 20f : 16f;
         LinearLayout raiz = UI.columna(this);
@@ -121,26 +119,16 @@ public class StudyActivity extends Activity {
             @Override public void onClick(View v) { if (carta != null) { respuesta = !respuesta; pinta(); } }
         });
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout lado = raiz;
-        if (ancha) {
-            Plataforma.ventanaEntera(this);
-            lado = UI.columna(this);
-            panelFoto = Plataforma.foto(this);
-            panelFoto.setPadding(UI.dp(this, 32), UI.dp(this, 32), 0, UI.dp(this, 32));
-            LinearLayout dos = UI.fila(this);
-            dos.addView(panelFoto, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.1f));
-            dos.addView(lado, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-            raiz.addView(dos, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        }
-        lado.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        if (ancha) Plataforma.ventanaEntera(this);
+        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         contenido.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() { boolean a = ajustaFoto(); boolean b = fijaAltura(); return !(a || b); }
         });
 
         abajo = Plataforma.tope(this, 640);
-        abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, ancha ? 32 : 14));
+        abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, ancha ? 24 : 14));
         if (!ancha) raiz.addView(UI.linea(this));
-        lado.addView(abajo);
+        raiz.addView(abajo);
         setContentView(raiz);
 
         tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
@@ -254,28 +242,12 @@ public class StudyActivity extends Activity {
 
     /** Ancho para el texto de la tarjeta. */
     int anchoTexto() {
-        int w = ancha ? Plataforma.anchoVentana(this) * 10 / (panelFoto.getVisibility() == View.VISIBLE ? 21 : 10) : getResources().getDisplayMetrics().widthPixels;
+        int w = getResources().getDisplayMetrics().widthPixels;
         return w - UI.dp(this, ancha ? 64 : 44);
     }
 
-    /** Ordenador: hueco para la foto si la tarjeta lleva foto; si en esta cara no se ve, pinta() lo quita y la palabra va centrada. */
-    void preparaFoto() {
-        if (!ancha) return;
-        boolean hay = false;
-        if (col.aj.mostrarImagenes()) for (String f : campos(carta.nid)) if (f.contains("<img")) hay = true;
-        panelFoto.removeAllViews();
-        panelFoto.setVisibility(hay ? View.VISIBLE : View.GONE);
-        // La palabra, a un cuarto de la altura: queda centrada a la vista y no se mueve al salir la respuesta.
-        contenido.setPadding(UI.dp(this, 32), getResources().getDisplayMetrics().heightPixels / 5, UI.dp(this, 32), UI.dp(this, 26));
-    }
-
     void pinta() {
-        preparaFoto();
-        pintaCara();
-        if (ancha && panelFoto.getChildCount() == 0) panelFoto.setVisibility(View.GONE);
-    }
-
-    void pintaCara() {
+        if (ancha) contenido.setPadding(UI.dp(this, 32), UI.dp(this, 36), UI.dp(this, 32), UI.dp(this, 20));
         contenido.setClipChildren(true);
         contenido.setClipToPadding(true);
         fotoActual = null;
@@ -691,7 +663,7 @@ public class StudyActivity extends Activity {
         Bitmap bm = Imagenes.carga(f, ancho);
         if (bm == null) return null;
         // Ocupa todo el ancho de la tarjeta, como en AnkiDroid; si la foto es muy alta, se limita a casi media pantalla.
-        int maxAlto = Math.round(getResources().getDisplayMetrics().heightPixels * 0.42f);
+        int maxAlto = Math.round(getResources().getDisplayMetrics().heightPixels * (ancha ? 0.56f : 0.42f));
         int w = ancho, h = Math.round(ancho * bm.getHeight() / (float) bm.getWidth());
         if (h > maxAlto) { h = maxAlto; w = Math.round(maxAlto * bm.getWidth() / (float) bm.getHeight()); }
         // La otra cara de esta misma tarjeta ya la encogió: mismo tamaño en las dos caras.
@@ -704,10 +676,6 @@ public class StudyActivity extends Activity {
         im.setScaleType(ImageView.ScaleType.FIT_XY);
         im.setClipToOutline(true);
         im.setBackground(UI.redondo(UI.PAPEL, 14, this));
-        if (ancha && panelFoto.getChildCount() == 0) {
-            panelFoto.addView(im, new FrameLayout.LayoutParams(bm.getWidth(), bm.getHeight()));
-            return null;
-        }
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(w, h);
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         lp.topMargin = UI.dp(this, 14);
@@ -990,7 +958,7 @@ public class StudyActivity extends Activity {
     }
 
     void fin() {
-        if (ancha) { panelFoto.setVisibility(View.GONE); contenido.setPadding(0, UI.dp(this, 26), 0, UI.dp(this, 26)); }
+        if (ancha) contenido.setPadding(0, UI.dp(this, 26), 0, UI.dp(this, 26));
         contenido.removeAllViews();
         contenido.setGravity(Gravity.CENTER);
         abajo.removeAllViews();

@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")/.."
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-VERSION=0.2
+VERSION=0.3
 DEPS=${DEPS:-$PWD/out/deps}
 O=out/ordenador
 LIBS="sqlite slf4j android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract"

@@ -35,7 +35,7 @@ final class Cabecera extends LinearLayout {
             }
             f.measure(MeasureSpec.makeMeasureSpec(dentro, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(linea, MeasureSpec.EXACTLY));
         }
-        int x0 = titulo + UI.dp(c, 32), x = x0, y = 0, tope = dentro - iconos - UI.dp(c, 16);
+        int x0 = titulo == 0 ? 0 : titulo + UI.dp(c, 32), x = x0, y = 0, tope = dentro - iconos - UI.dp(c, 16);
         for (int i = 1; i < n; i++) {
             View v = getChildAt(i);
             int quiere = UI.dp(c, v instanceof EditText ? 260 : v instanceof LinearLayout && ((LinearLayout) v).getChildCount() == 3 ? 330 : n <= 3 ? 400 : 320);

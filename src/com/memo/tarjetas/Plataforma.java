@@ -3,15 +3,14 @@ package com.memo.tarjetas;
 import android.app.Activity;
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
 /** Lo que cambia entre el móvil y el ordenador. Esta es la versión del móvil; la del ordenador está en ordenador/src/. */
 final class Plataforma {
     static final boolean ORDENADOR = false;
 
-    /** Ancho de la barra lateral de pestañas (solo en el ordenador; en el móvil van abajo). */
-    static int lateral(Activity a) { return 0; }
+    /** Las pestañas van arriba solo en el ordenador; en el móvil, abajo. */
+    static boolean pestanasArriba(Activity a) { return false; }
 
     /** Que la pantalla ocupe toda la ventana del ordenador. En el móvil ya la ocupa. */
     static void ventanaEntera(Activity a) { }
@@ -30,7 +29,9 @@ final class Plataforma {
     static LinearLayout tope(Context c, int dp) { return UI.columna(c); }
     static LinearLayout derecha(LinearLayout c, int desde) { return c; }
     static LinearLayout paneles(Context c, View izq, View der, float pesoIzq, float pesoDer) { return null; }
-    static FrameLayout foto(Context c) { return null; }
+    static LinearLayout hojas(Context c) { return UI.columna(c); }
+    static LinearLayout partes(Context c) { return UI.fila(c); }
+    static void salto(LinearLayout l) { }
 
     private static int abiertas = -1;
     /** Pantallas de estudio o de examen que siguen vivas aunque Memo no esté delante: no se les cambia la colección por debajo. */

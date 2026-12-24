@@ -44,10 +44,25 @@ public final class Teclado {
             if (ctrl && k == KeyEvent.VK_F) { m.mazoBusca = null; m.busqueda = ""; m.vaA(MainActivity.TARJETAS); return true; }
             return false;
         }
+        if (a instanceof ExamenActivity) {   // las flechas pasan de Teil
+            ExamenActivity x = (ExamenActivity) a;
+            if (!x.ancha || x.m == null || x.pieEx.getVisibility() != View.VISIBLE) return false;
+            if (k == KeyEvent.VK_RIGHT && x.visto + 1 < x.m.teile.size()) { x.veTeil(x.visto + 1, -1); return true; }
+            if (k == KeyEvent.VK_LEFT && x.visto > 0) { x.veTeil(x.visto - 1, -1); return true; }
+            return false;
+        }
         if (a instanceof TemarioActivity || a instanceof GramaticaActivity) {
             boolean tem = a instanceof TemarioActivity;
             List<View> pie = botones(tem ? ((TemarioActivity) a).pie : ((GramaticaActivity) a).pie);
             int n = k >= KeyEvent.VK_1 && k <= KeyEvent.VK_9 ? k - KeyEvent.VK_0 : k >= KeyEvent.VK_NUMPAD1 && k <= KeyEvent.VK_NUMPAD9 ? k - KeyEvent.VK_NUMPAD0 : 0;
+            if (tem && "examen".equals(((TemarioActivity) a).modo) && !((TemarioActivity) a).entregado) {   // simulacro: 1-4 marca la opción, flechas o Intro pasan de pregunta
+                TemarioActivity t = (TemarioActivity) a;
+                boolean sigue = k == KeyEvent.VK_ENTER || k == KeyEvent.VK_RIGHT;
+                if (t.lista || !t.ancha) { if (t.lista) return false; }
+                else if (n > 0 && n <= t.qs.get(t.pq).o.length && !(t.prueba && t.resp[t.pq] >= 0)) { t.resp[t.pq] = n - 1; t.preguntaAncha(); return true; }
+                else if (sigue || k == KeyEvent.VK_LEFT && t.pq > 0) { if (sigue) { if (t.pq + 1 < t.qs.size()) t.pq++; else t.lista = true; } else t.pq--; t.preguntaAncha(); t.arriba(); return true; }
+                else return false;
+            }
             if (k == KeyEvent.VK_ENTER || k == KeyEvent.VK_SPACE) {
                 if (pie.isEmpty()) return false;
                 // Con los cuatro botones de repaso, «Bien»; si no, el principal, que es el último («Siguiente», «Mostrar respuesta»…).

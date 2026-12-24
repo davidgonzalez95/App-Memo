@@ -91,8 +91,9 @@ public class GramaticaActivity extends Activity {
         raiz.addView(cab);
         raiz.addView(UI.linea(this));
         scroll = new ScrollView(this);
-        contenido = practica || repaso ? UI.columna(this) : Plataforma.seguido(this, 460);
-        contenido.setPadding(UI.dp(this, ancha ? 48 : 20), UI.dp(this, ancha ? 28 : 18), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 32));
+        contenido = practica || repaso ? UI.columna(this) : Plataforma.hojas(this);
+        if (ancha && !practica && !repaso) scroll.setFillViewport(true);   // la teoría, en hojas: el margen lo ponen ellas
+        else contenido.setPadding(UI.dp(this, ancha ? 48 : 20), UI.dp(this, ancha ? 28 : 18), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 32));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         // Botón fijo abajo: «Practicar» en la teoría, «Siguiente» en la práctica.
