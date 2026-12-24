@@ -21,10 +21,11 @@ final class Hojas extends LinearLayout {
 
     int[] px, py;
     Lector lector;
-    int quiere = 2, cols = 1, ventana, fila;   // hojas a la vez que se piden y que caben; alto del lector; por dónde se va
+    int zoom = 125, cols = 1, ventana, fila;   // tamaño de la letra en %; hojas a la vez; alto del lector; por dónde se va
     final List<Integer> filas = new ArrayList<>();   // dónde empieza cada vista (una o dos hojas)
     private View sitio;                        // lo que se estaba leyendo antes de repartir otra vez las hojas
     private final java.util.Map<android.widget.TextView, Float> letra = new java.util.WeakHashMap<>();
+    private final java.util.Map<View, Integer> anchos = new java.util.WeakHashMap<>();
     private long pasada;
     final List<int[]> hojas = new ArrayList<>();   // x, y, ancho, alto de cada hoja; {0} si se queda el hueco vacío
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), t = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -46,9 +47,9 @@ final class Hojas extends LinearLayout {
     @Override protected void onMeasure(int we, int he) {
         Context c = getContext();
         int W = MeasureSpec.getSize(we), n = getChildCount(), aire = UI.dp(c, 14), sep = UI.dp(c, 16);
-        cols = quiere == 2 && caben(W) ? 2 : 1;
-        agranda(this, cols == 1 && W >= UI.dp(c, 900) ? 1.25f : 1f);
-        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : 1200), (W - 2 * aire - sep * (cols - 1)) / cols);
+        cols = zoom <= 100 && caben(W) ? 2 : 1;   // al alejar hasta el 100 % aparecen dos
+        agranda(this, zoom / 100f);
+        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : Math.max(1200, 1200 * zoom / 125)), (W - 2 * aire - sep * (cols - 1)) / cols);
         int borde = Math.min(UI.dp(c, cols == 2 ? 48 : 72), hw / 13), alto = UI.dp(c, 34), cw = hw - 2 * borde;
         int hoja = Math.max(UI.dp(c, 420), (ventana > 0 ? ventana : MeasureSpec.getSize(he)) - 2 * aire), limite = hoja - 2 * alto;
         px = new int[n];
@@ -123,7 +124,7 @@ final class Hojas extends LinearLayout {
     /** ¿Hay ancho para dos hojas? */
     boolean caben(int W) { return W >= UI.dp(getContext(), 800); }
 
-    /** Letra mayor con una sola hoja, para que las líneas no salgan largas y pequeñas. */
+    /** El zoom: cambia la letra y las hojas se vuelven a repartir, así siempre ocupan la ventana. */
     private void agranda(ViewGroup g, float f) {
         for (int i = 0; i < g.getChildCount(); i++) {
             View v = g.getChildAt(i);
@@ -136,14 +137,20 @@ final class Hojas extends LinearLayout {
                 Float de = letra.get(t);
                 if (de == null) letra.put(t, de = t.getTextSize());
                 if (Math.abs(t.getTextSize() - de * f) > .1f) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, de * f);
+                ViewGroup.LayoutParams l = t.getLayoutParams();   // los topos y las letras a), b)… tienen un ancho fijo
+                if (l != null && l.width > 0) {
+                    Integer w = anchos.get(t);
+                    if (w == null) anchos.put(t, w = l.width);
+                    l.width = Math.round(w * f);
+                }
             }
         }
     }
 
-    /** Pasa a 1 o 2 hojas sin perder el sitio. */
+    /** Cambia el zoom sin perder el sitio. */
     void cambia(int n) {
         guardaSitio();
-        quiere = n;
+        zoom = n;
         requestLayout();
     }
 

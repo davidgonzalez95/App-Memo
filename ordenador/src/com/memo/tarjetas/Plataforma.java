@@ -7,9 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /** Lo que cambia entre el móvil y el ordenador. Esta es la versión del ordenador; la del móvil está en src/. */
 final class Plataforma {
     static final boolean ORDENADOR = true;
@@ -54,23 +51,6 @@ final class Plataforma {
         };
         l.setOrientation(LinearLayout.VERTICAL);
         return l;
-    }
-
-    /** Parte en dos una pantalla de ejercicio: lo que ya hay (desde esa pieza) queda a la izquierda y se devuelve el lado derecho. */
-    static LinearLayout derecha(LinearLayout c, int desde) {
-        Context x = c.getContext();
-        if (!ancho(x)) return c;
-        List<View> l = new ArrayList<>();
-        while (c.getChildCount() > desde) { View v = c.getChildAt(desde); l.add(v); c.removeView(v); }
-        LinearLayout izq = UI.columna(x), der = UI.columna(x), f = UI.fila(x);
-        izq.setGravity(c.getGravedad());
-        f.setGravity(Gravity.TOP);
-        for (View v : l) izq.addView(v);
-        f.addView(izq, UI.lpPeso(1));
-        f.addView(der, UI.lpPeso(1));
-        UI.margen(der, x, 56, 14, 0, 0);
-        c.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return der;
     }
 
     /** Dos paneles que se desplazan por separado. {fila, izquierda, derecha}; el izquierdo, de un ancho fijo o con peso. */

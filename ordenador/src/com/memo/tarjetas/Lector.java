@@ -10,19 +10,24 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Lector de un documento en hojas: se ven enteras, de una en una o de dos en dos, y debajo está la barra para pasarlas. */
+/** Lector de un documento en hojas: se ven enteras y debajo está la barra
+ * para pasarlas y para el zoom. Alejando se pasa de una hoja con la letra grande a dos a la vez. */
 final class Lector extends LinearLayout {
     final Hojas hojas;
     final ScrollView sv;
     final LinearLayout barra;
-    final TextView antes, donde, despues, una, dos;
+    final TextView antes, donde, despues, menos, cuanto, mas;
+    static final int[] ZOOM = {80, 90, 100, 125, 150, 175, 200, 250};
+    static final int NORMAL = 125;
+    private float rueda;
+    private long ultimo;
 
     Lector(Context c, Hojas h) {
         super(c);
         setOrientation(VERTICAL);
         hojas = h;
         h.lector = this;
-        h.quiere = Col.get(c).aj.entero("hojasVista", 2) == 1 ? 1 : 2;
+        h.zoom = Math.max(ZOOM[0], Math.min(ZOOM[ZOOM.length - 1], Col.get(c).aj.entero("hojasZoom", NORMAL)));
         sv = new ScrollView(c);
         sv.setFillViewport(true);
         sv.addView(h, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -37,14 +42,21 @@ final class Lector extends LinearLayout {
         donde.setSingleLine(true);
         donde.setGravity(Gravity.CENTER);
         despues = pieza("Siguiente  ›", v -> hojas.pasa(1));
-        una = pieza("1 página", v -> vista(1));
-        dos = pieza("2 páginas", v -> vista(2));
+        menos = pieza("−", v -> acerca(-1));
+        mas = pieza("+", v -> acerca(1));
+        menos.setTextSize(20);
+        mas.setTextSize(20);
+        menos.setContentDescription("Alejar");
+        mas.setContentDescription("Acercar");
+        cuanto = pieza("", v -> pon(NORMAL));   // tocar el número vuelve al tamaño normal
+        cuanto.setGravity(Gravity.CENTER);
         barra.addView(antes);
         barra.addView(donde, new LayoutParams(UI.dp(c, 130), ViewGroup.LayoutParams.WRAP_CONTENT));
         barra.addView(despues);
         barra.addView(new View(c), new LayoutParams(0, 1, 1));
-        barra.addView(una);
-        barra.addView(dos);
+        barra.addView(menos);
+        barra.addView(cuanto, new LayoutParams(UI.dp(c, 72), ViewGroup.LayoutParams.WRAP_CONTENT));
+        barra.addView(mas);
         addView(barra, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(c, 44)));
         marca();
     }
@@ -58,25 +70,39 @@ final class Lector extends LinearLayout {
         return v;
     }
 
-    void vista(int n) {
-        if (n == hojas.quiere) return;
-        Col.get(getContext()).aj.pon("hojasVista", n);
-        hojas.cambia(n);
+    /** Un paso más cerca (1) o más lejos (-1). */
+    void acerca(int d) {
+        int z = hojas.zoom;
+        if (d > 0) { for (int x : ZOOM) if (x > z) { pon(x); return; } }
+        else for (int i = ZOOM.length - 1; i >= 0; i--) if (ZOOM[i] < z) { pon(ZOOM[i]); return; }
+    }
+
+    void pon(int z) {
+        if (z == hojas.zoom) return;
+        Col.get(getContext()).aj.pon("hojasZoom", z);
+        hojas.cambia(z);
         marca();
     }
 
+    /** Ctrl + rueda, o el pellizco del panel táctil (que Windows manda igual). */
+    void rueda(float d) {
+        long t = System.currentTimeMillis();
+        if (t - ultimo > 400 || d * rueda < 0) rueda = 0;
+        ultimo = t;
+        rueda += d;
+        if (Math.abs(rueda) >= .95f) { acerca(rueda < 0 ? 1 : -1); rueda = 0; }
+    }
+
     void marca() {
-        una.setTextColor(hojas.quiere == 1 ? UI.ACENTO : UI.GRIS);
-        dos.setTextColor(hojas.quiere == 2 ? UI.ACENTO : UI.GRIS);
+        cuanto.setText(hojas.zoom + " %");
+        menos.setAlpha(hojas.zoom > ZOOM[0] ? 1f : .3f);
+        mas.setAlpha(hojas.zoom < ZOOM[ZOOM.length - 1] ? 1f : .3f);
     }
 
     /** Las hojas ocupan el alto que queda: hay que saberlo antes de repartirlas. */
     @Override protected void onMeasure(int w, int h) {
         int alto = MeasureSpec.getSize(h) - UI.dp(getContext(), 44) - Math.max(1, UI.dp(getContext(), 1));
         if (alto != hojas.ventana) { hojas.guardaSitio(); hojas.ventana = alto; hojas.requestLayout(); }
-        boolean caben = hojas.caben(MeasureSpec.getSize(w));
-        una.setVisibility(caben ? VISIBLE : GONE);
-        dos.setVisibility(caben ? VISIBLE : GONE);
         super.onMeasure(w, h);
     }
 

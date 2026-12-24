@@ -37,6 +37,11 @@ public final class Teclado {
             return false;
         }
         Lector le = Lector.abierto(a);
+        if (le != null && ctrl) {
+            if (k == KeyEvent.VK_PLUS || k == KeyEvent.VK_ADD || k == KeyEvent.VK_EQUALS) { le.acerca(1); return true; }
+            if (k == KeyEvent.VK_MINUS || k == KeyEvent.VK_SUBTRACT) { le.acerca(-1); return true; }
+            if (k == KeyEvent.VK_0 || k == KeyEvent.VK_NUMPAD0) { le.pon(Lector.NORMAL); return true; }
+        }
         if (le != null && !ctrl) {   // la teoría en hojas: se pasan con las flechas, AvPág y RePág
             if (k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_PAGE_DOWN) { le.hojas.pasa(1); return true; }
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_PAGE_UP) { le.hojas.pasa(-1); return true; }
@@ -91,6 +96,13 @@ public final class Teclado {
             }
         }
         return false;
+    }
+
+    /** Ctrl + rueda: zoom si hay un documento abierto. */
+    public static boolean zoom(Activity a, float d) {
+        Lector l = Lector.abierto(a);
+        if (l != null) l.rueda(d);
+        return l != null;
     }
 
     /** Lo que se puede pulsar dentro de un grupo, en orden. */

@@ -27,7 +27,6 @@ final class Plataforma {
     static LinearLayout rejilla(Context c, int min) { return UI.columna(c); }
     static LinearLayout seguido(Context c, int min) { return UI.columna(c); }
     static LinearLayout tope(Context c, int dp) { return UI.columna(c); }
-    static LinearLayout derecha(LinearLayout c, int desde) { return c; }
     static LinearLayout paneles(Context c, View izq, View der, float pesoIzq, float pesoDer) { return null; }
     static LinearLayout hojas(Context c) { return UI.columna(c); }
     static LinearLayout partes(Context c) { return UI.fila(c); }

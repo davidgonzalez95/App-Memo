@@ -50,7 +50,7 @@ public class TemarioActivity extends Activity {
     View barra;
     float avance;
     String modo;
-    boolean ancha;   // ordenador: la pregunta a la izquierda y las respuestas a la derecha
+    boolean ancha;   // ordenador: letra mayor y una columna centrada
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -99,8 +99,8 @@ public class TemarioActivity extends Activity {
         fb.addView(barra, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UI.dp(this, 2)));
         raiz.addView(fb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
         scroll = new ScrollView(this);
-        contenido = UI.columna(this);
-        contenido.setPadding(UI.dp(this, ancha ? 48 : 20), ancha ? modo.equals("examen") ? UI.dp(this, 32) : getResources().getDisplayMetrics().heightPixels / 10 : UI.dp(this, 14), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 28));
+        contenido = modo.equals("examen") ? UI.columna(this) : Plataforma.tope(this, 760);
+        contenido.setPadding(UI.dp(this, ancha ? 48 : 20), ancha ? modo.equals("examen") || modo.equals("test") ? UI.dp(this, 32) : getResources().getDisplayMetrics().heightPixels / 10 : UI.dp(this, 14), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 28));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         scroll.setFillViewport(true);
         raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
@@ -246,13 +246,11 @@ public class TemarioActivity extends Activity {
         UI.margen(fd, this, 0, 8, 0, 0);
         contenido.addView(cara, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(cara, this, 0, 26, 0, 0);
-        LinearLayout der = Plataforma.derecha(contenido, 0);
+        LinearLayout der = contenido;
         if (vuelta) {
-            if (!ancha) {
-                View l = UI.linea(this);
-                contenido.addView(l);
-                UI.margen(l, this, 0, 20, 0, 0);
-            }
+            View l = UI.linea(this);
+            contenido.addView(l);
+            UI.margen(l, this, 0, ancha ? 32 : 20, 0, ancha ? 10 : 0);
             // Las líneas «| a | b | c» del texto extra forman una tabla, que va debajo de la caja de la respuesta.
             java.util.List<String> textos = new java.util.ArrayList<>();
             org.json.JSONArray filasX = new org.json.JSONArray();
@@ -444,7 +442,7 @@ public class TemarioActivity extends Activity {
             contenido.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(hueco, this, 0, 16, 0, 0);
         }
-        LinearLayout der = Plataforma.derecha(contenido, 0);
+        LinearLayout der = contenido;
         if (hecho) {
             LinearLayout v = UI.columna(this);
             v.setBackground(UI.redondo(ok ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 12, this));
@@ -481,7 +479,7 @@ public class TemarioActivity extends Activity {
         f.setGravity(Gravity.CENTER);
         contenido.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(f, this, 0, 18, 0, 10);
-        LinearLayout der = Plataforma.derecha(contenido, 0);
+        LinearLayout der = contenido;
         java.util.List<String> ops = new ArrayList<>(java.util.Arrays.asList(q.o));
         Collections.shuffle(ops, new java.util.Random(q.clave.hashCode()));
         int g = UI.dp(this, 2);
@@ -884,7 +882,7 @@ public class TemarioActivity extends Activity {
             contenido.addView(o, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(o, this, 0, 8, 0, 0);
         }
-        LinearLayout der = Plataforma.derecha(contenido, 0);
+        LinearLayout der = contenido;
         if (ver) {
             LinearLayout v = UI.columna(this);
             boolean ok = r == q.c;

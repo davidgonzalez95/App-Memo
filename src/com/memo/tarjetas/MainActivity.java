@@ -398,9 +398,15 @@ public class MainActivity extends Activity {
             navegacion.addView(pestanaArriba(ICONOS[i], PESTANAS[i], i == pantalla, new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } }),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
-        if (!Nube.disponible() || !Nube.conectada(this)) return;
-        navegacion.addView(pestanaArriba("sincroniza", nube.ocupada() ? "Sincronizando…" : "Sincronizar", false, new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } }),
+        if (Nube.disponible() && Nube.conectada(this)) navegacion.addView(pestanaArriba("sincroniza", nube.ocupada() ? "Sincronizando…" : "Sincronizar", false, new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } }),
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // Ajustes, al final de la misma fila: así vale para todas las pantallas.
+        android.widget.ImageView g = botonAjustes();
+        if (pantalla == AJUSTES) g.setColorFilter(UI.ACENTO);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44));
+        lp.gravity = Gravity.CENTER_VERTICAL;
+        lp.leftMargin = UI.dp(this, 8);
+        navegacion.addView(g, lp);
     }
 
     View pestanaArriba(String icono, String nombre, boolean activa, View.OnClickListener al) {
@@ -1669,7 +1675,20 @@ public class MainActivity extends Activity {
     // ---------------- Mazos ----------------
 
     /** El engranaje de Ajustes, arriba a la derecha de cada pestaña (Mazos, Gramática, Examen y Progreso). */
+    /** El engranaje de la cabecera; null en el ordenador, donde va arriba con las pestañas. */
     View engranaje() {
+        if (Plataforma.pestanasArriba(this)) return null;
+        View g = botonAjustes();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44));
+        lp.leftMargin = UI.dp(this, 4);
+        lp.rightMargin = UI.dp(this, -10);
+        lp.topMargin = UI.dp(this, -6);
+        lp.bottomMargin = UI.dp(this, -6);
+        g.setLayoutParams(lp);
+        return g;
+    }
+
+    android.widget.ImageView botonAjustes() {
         android.widget.ImageView g = new android.widget.ImageView(this);
         g.setImageResource(getResources().getIdentifier("engranaje", "drawable", getPackageName()));
         g.setColorFilter(UI.TINTA);
@@ -1678,12 +1697,6 @@ public class MainActivity extends Activity {
         g.setContentDescription("Ajustes");
         UI.pulsable(g);
         g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { ajSec = -1; vaA(AJUSTES); } });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44));
-        lp.leftMargin = UI.dp(this, 4);
-        lp.rightMargin = UI.dp(this, -10);
-        lp.topMargin = UI.dp(this, -6);
-        lp.bottomMargin = UI.dp(this, -6);
-        g.setLayoutParams(lp);
         return g;
     }
 
@@ -1703,7 +1716,8 @@ public class MainActivity extends Activity {
         f.addView(tj, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
         UI.margen(tj, this, 0, 0, 2, 0);
         f.addView(botonMas(new View.OnClickListener() { @Override public void onClick(View v) { if (anadir != null) anadir.onClick(v); } }));
-        f.addView(engranaje());
+        View aj = engranaje();
+        if (aj != null) f.addView(aj);
         return f;
     }
 

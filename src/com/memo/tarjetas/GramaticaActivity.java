@@ -39,7 +39,7 @@ public class GramaticaActivity extends Activity {
     LinearLayout contenido, pie;
     ScrollView scroll;
     TextView titulo;
-    boolean practica, ancha;   // ancha: en el ordenador, la teoría en columnas y la frase al lado de sus opciones
+    boolean practica, ancha;   // ancha: en el ordenador, la teoría en hojas y los ejercicios en una columna centrada
     TextToSpeech tts;
     boolean ttsListo;
     final Prueba.Voz voz = new Prueba.Voz() {
@@ -98,7 +98,7 @@ public class GramaticaActivity extends Activity {
         raiz.addView(cab);
         raiz.addView(UI.linea(this));
         scroll = new ScrollView(this);
-        contenido = practica || repaso ? UI.columna(this) : Plataforma.hojas(this);
+        contenido = practica || repaso ? Plataforma.tope(this, 760) : Plataforma.hojas(this);
         View lector = practica || repaso ? null : Plataforma.lector(this, contenido);   // ordenador: la teoría en hojas, de una en una o de dos en dos
         if (lector == null) contenido.setPadding(UI.dp(this, ancha ? 48 : 20), UI.dp(this, ancha ? 28 : 18), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 32));
         if (lector == null) scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -371,7 +371,7 @@ public class GramaticaActivity extends Activity {
         TextView fr = frase(e, hecho, g(21));
         contenido.addView(fr);
         UI.margen(fr, this, 0, 18, 0, 22);
-        LinearLayout der = Plataforma.derecha(contenido, 1);
+        LinearLayout der = contenido;
         int[] ord = ordenDe(c);
         for (final int o : ord) {
             int fondo = UI.BLANCO, borde = UI.BORDE, color = UI.TINTA;
@@ -562,8 +562,7 @@ public class GramaticaActivity extends Activity {
         contenido.addView(fr);
         UI.margen(fr, this, 0, 26, 0, 0);
         if (!vuelta) {
-            // Ordenador: en la mitad izquierda, como saldrá con la respuesta, para que no salte al girarla.
-            LinearLayout lado = ancha ? Plataforma.derecha(contenido, 1) : contenido;
+            LinearLayout lado = contenido;
             TextView q = UI.texto(this, "Piensa qué va en el hueco y luego mira la respuesta.", 14, UI.GRIS);
             lado.addView(q);
             UI.margen(q, this, 0, 24, 0, 0);
@@ -584,16 +583,13 @@ public class GramaticaActivity extends Activity {
             pie.addView(ver, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return;
         }
-        LinearLayout der = Plataforma.derecha(contenido, 1);
-        if (!ancha) {
-            View sep = UI.linea(this);
-            contenido.addView(sep);
-            UI.margen(sep, this, 0, 22, 0, 16);
-        }
+        LinearLayout der = contenido;
+        View sep = UI.linea(this);
+        contenido.addView(sep);
+        UI.margen(sep, this, 0, 22, 0, 16);
         TextView ex = UI.texto(this, e.explicacion, g(15.5f), UI.TINTA);
         ex.setLineSpacing(UI.dp(this, 3), 1f);
         der.addView(ex);
-        if (ancha) UI.margen(ex, this, 0, 26, 0, 0);
         enlaceTeoria(t, der);
         // Otra vez · Bien · Fácil, con cuándo vuelve cada una (como en el estudio de tarjetas).
         LinearLayout fila = UI.fila(this);
