@@ -14,15 +14,15 @@ M1: Gibt es ein Wrack, das Sie nicht loslässt?
 F1: Ja, ein kleines Handelsschiff ohne Namen. An Bord fanden wir einen Kinderschuh. In keiner Passagierliste jener Zeit tauchen Kinder auf. Seitdem frage ich mich, wer das war. Wir werden es vermutlich nie erfahren, und genau das hält mich in diesem Beruf.
 M1: Was raten Sie Hobbytauchern, die etwas entdecken?
 F1: Nichts anfassen, die Position notieren, uns anrufen. Die Hälfte unserer Fundstellen verdanken wir solchen Hinweisen. Ein Gegenstand, der ohne seinen Fundort bei mir auf dem Tisch liegt, ist für die Wissenschaft beinahe wertlos.
-? Für die Forschung besonders wertvoll sind … | Dinge aus dem täglichen Leben. | Gegenstände aus Gold. | große Teile der Ladung. # Un zapato de cuero, una olla con restos.
-? In der Ostsee sind Wracks gut erhalten, weil … | ein schädliches Tier dort kaum lebt. | das Wasser sehr kalt ist. | dort wenig gefischt wird. # El Schiffsbohrwurm, por la poca sal.
-? Ihre Arbeit besteht hauptsächlich aus … | Tätigkeiten an Land. | Tauchgängen. | der Reparatur von Schiffen. # Cien horas de escritorio por una de buceo.
-? Wracks werden heute meist nicht gehoben, weil … | das Material dabei Schaden nimmt. | es verboten ist. | die Technik dafür fehlt. # «zerfällt an der Luft».
-? Die Forscher arbeiten stattdessen mit … | digitalen Nachbildungen. | Nachbauten aus Holz. | alten Zeichnungen. # «dreidimensionale Modelle».
-? Den größten Schaden verursacht … | die Fischerei. | der Diebstahl. | der Schiffsverkehr. # Las redes por el fondo.
-? Der Klimawandel wirkt sich aus, indem … | sich eine Tierart ausbreitet. | der Meeresspiegel sinkt. | die Stürme zunehmen. # El gusano avanza hacia el este.
-? Das Schiff ohne Namen beschäftigt Frau Lassen, weil … | eine Frage dazu offen ist. | es besonders alt ist. | sie es selbst gefunden hat. # El zapato de niño.
-? Hobbytaucher sollen Funde liegen lassen, weil … | nur der Zusammenhang sie aussagekräftig macht. | sie für ungeübte Taucher gefährlich sein können. | sie dem Staat gehören. # Sin el lugar del hallazgo, casi sin valor.
+s Alltagsgegenstände sind für Frau Lassen aufschlussreicher als Gold. # Un zapato de cuero o una olla con restos cuentan cómo se vivía.
+n Im Mittelmeer sind alte Schiffe ebenso gut erhalten wie in der Ostsee. # Allí suele quedar solo la carga.
+n Frau Lassen verbringt den größten Teil ihrer Arbeitszeit unter Wasser. # Cien horas de escritorio por una de buceo.
+k Für das Tauchen in der Ostsee hat Frau Lassen eine besondere Prüfung abgelegt. # No habla de su formación como buceadora.
+s Wracks an Land zu erhalten, ist langwierig und teuer. # «dauert Jahrzehnte und verschlingt Millionen».
+n Die größten Schäden an den Wracks verursachen Diebe. # Las redes de pesca hacen más daño que los saqueadores.
+k Zum Schutz der Wracks wurden in der Ostsee Gebiete für die Fischerei gesperrt. # Solo dice que las redes dañan; no menciona zonas cerradas.
+k Das namenlose Handelsschiff ist in einem Sturm untergegangen. # No se dice cómo se hundió.
+s Viele Fundorte wurden durch Hinweise von Hobbytauchern bekannt. # «Die Hälfte unserer Fundstellen».
 ## 2 | einem Vulkanologen
 @
 F1: Willkommen bei „Forschung hautnah“. Bei mir ist Professor Lorenzo Hauck, er beobachtet seit dreißig Jahren Vulkane. Herr Hauck, lässt sich ein Ausbruch vorhersagen?
@@ -39,15 +39,15 @@ F1: Wie verändert neue Technik Ihre Arbeit?
 M1: Satelliten erkennen Bewegungen des Bodens, für die wir früher Tage gebraucht hätten. In den Krater steige ich nur noch selten. Ein bisschen vermisse ich es schon. Man lernt viel, wenn man den Schwefel in der Nase hat.
 F1: Und wenn Sie einen Wunsch frei hätten?
 M1: Dann bekäme jeder gefährliche Vulkan wenigstens ein paar Messgeräte. Die Mehrzahl hat nämlich keine, besonders in armen Ländern. Das kostet weniger als ein einziger Kampfjet.
-? Vor einem Ausbruch können Forscher … | Veränderungen feststellen, aber keinen Zeitpunkt nennen. | den Zeitpunkt auf wenige Tage genau berechnen. | keinerlei Anzeichen erkennen. # Tres días, tres meses o nunca.
-? Als besonders belastend empfindet Herr Hauck … | die Verantwortung bei Empfehlungen. | die Hitze am Krater. | den Streit mit Kollegen. # Avisar demasiado pronto o demasiado tarde.
-? Eine unnötige Evakuierung hätte zur Folge, dass … | die Bevölkerung das Vertrauen verliert. | der Forscher seine Stelle verliert. | es zu Plünderungen kommt. # «beim nächsten Mal glaubt uns keiner».
-? Am gefährlichsten ist bei einem Ausbruch … | eine Mischung aus Asche und Gas. | der Strom aus flüssiger Lava. | das Erdbeben. # Las nubes que destruyeron Pompeya.
-? Menschen leben an Vulkanen, weil … | die Landwirtschaft dort gute Erträge bringt. | sie die Gefahr nicht kennen. | Grundstücke dort besonders billig zu haben sind. # Suelos fértiles.
-? Der Vulkanismus in der Eifel … | gilt nicht als erloschen. | wurde erst vor Kurzem entdeckt. | bedroht akut die Bevölkerung. # Burbujas de gas en el Laacher See.
-? In der Eifel wird heute … | genauer beobachtet als früher. | mehr gebaut als früher. | weniger geforscht als früher. # «deutlich gründlicher».
-? Durch die Satelliten … | ist Herr Hauck seltener vor Ort. | sind die Kosten gestiegen. | sind Fehler ausgeschlossen. # «In den Krater steige ich nur noch selten».
-? Herr Hauck kritisiert, dass … | viele Vulkane nicht überwacht werden. | zu viel Geld in die Forschung fließt. | Touristen zu nah herangehen. # La mayoría no tiene aparatos.
+n Ob ein Vulkan in den nächsten Tagen ausbricht, lässt sich zuverlässig bestimmen. # Tres días, tres meses o nunca: no se sabe.
+s Eine unnötige Warnung kann dazu führen, dass man späteren Warnungen nicht mehr glaubt. # «beim nächsten Mal glaubt uns keiner».
+k Herr Hauck wurde nach einer falschen Empfehlung öffentlich kritisiert. # Habla de noches sin dormir, no de críticas públicas.
+s Wolken aus Gas und Asche sind gefährlicher als Lava. # De la lava casi siempre se puede escapar.
+k Die Bauern am Ätna erhalten bei Schäden Geld vom Staat. # Solo habla de la tierra fértil y el vino.
+n In der Eifel ist kein Vulkanismus mehr nachweisbar. # Siguen subiendo burbujas en el Laacher See.
+s Die Vulkane in der Eifel werden heute genauer überwacht als früher. # «deutlich gründlicher als früher».
+k Einige arme Länder haben bereits Messgeräte aus Europa bekommen. # Solo dice que la mayoría de los volcanes no tiene aparatos.
+n Herr Hauck ist froh, dass er kaum noch in den Krater steigen muss. # «Ein bisschen vermisse ich es schon».
 ## 3 | einer Orgelbauerin
 @
 M1: Herzlich willkommen bei „Handwerk und Kunst“. Heute spreche ich mit Friederike Noll, Orgelbaumeisterin in der vierten Generation. Frau Noll, war Ihr Weg von Geburt an vorgezeichnet?
@@ -66,15 +66,15 @@ M1: Finden Sie Nachwuchs?
 F1: Erfreulicherweise ja. Auf zwei Ausbildungsplätze kamen zuletzt fünfzehn Bewerbungen, darunter viele von Abiturienten, die keine Lust mehr auf Bildschirme haben. Schwierig wird es danach: Viele gehen nach der Lehre studieren.
 M1: Spielen Sie selbst?
 F1: Nur so weit, dass ich ein Instrument prüfen kann. Meine Kollegen verlassen den Raum, sobald ich mit Bach anfange.
-? In die Werkstatt kehrte Frau Noll zurück, weil … | der Betrieb verkauft werden sollte. | sie im Studium scheiterte. | ihr Vater es verlangte. # Al querer venderlo el padre.
-? Ihre technische Ausbildung … | hält sie für hilfreich. | hat sie nicht beendet. | bereut sie heute. # «Unbedingt».
-? Am meisten Aufwand macht … | die Arbeit am Klang. | das Zusammenbauen der Teile. | der Transport. # Entonar cada tubo.
-? Nachts wird gearbeitet, weil … | absolute Ruhe nötig ist. | tagsüber Gottesdienste stattfinden. | es dann kühler ist. # «Dabei darf niemand auch nur husten».
-? In Deutschland verdient der Betrieb hauptsächlich mit … | der Erneuerung alter Orgeln. | neuen Instrumenten. | Konzerten. # «leben wir von Restaurierungen».
-? Der Abbau einer alten Orgel … | macht Frau Noll traurig. | bringt dem Betrieb viel Geld. | ist gesetzlich geregelt. # «wie eine Beerdigung».
-? Digitale Orgeln findet sie … | für bestimmte Zwecke sinnvoll. | grundsätzlich schlecht. | besser als echte Orgeln. # Para practicar en casa.
-? Ein Problem beim Nachwuchs ist, dass … | viele nach der Ausbildung nicht bleiben. | es zu wenige Bewerbungen gibt. | die Bewerber kein Abitur haben. # Se van a estudiar.
-? Über ihr eigenes Orgelspiel sagt sie, dass … | es nicht besonders gut ist. | sie jeden Tag übt. | es die Kollegen begeistert. # Se marchan cuando toca Bach.
+n Frau Noll wollte schon als Kind Orgelbauerin werden. # Primero se escapó y estudió ingeniería mecánica.
+s Was sie im Studium gelernt hat, hilft ihr heute im Beruf. # «Unbedingt».
+s Den Klang der Pfeifen stellt man oft nachts ein, weil es dann still ist. # «Dabei darf niemand auch nur husten».
+n Der Betrieb baut die meisten neuen Orgeln für deutsche Kirchen. # Van sobre todo a Corea del Sur, Japón y EE. UU.
+k Die Orgeln für Konzertsäle sind teurer als die für Kirchen. # No compara precios.
+s Der Abbau alter Orgeln geht Frau Noll nahe. # «wie eine Beerdigung».
+n Digitale Orgeln lehnt sie grundsätzlich ab. # Para practicar en casa son ideales.
+k In ihrer Werkstatt arbeiten mehr Männer als Frauen. # Solo dice que son once.
+k Die meisten Lehrlinge haben vorher schon Orgel gespielt. # Solo dice que muchos tienen el Abitur.
 ## 4 | einer Verhandlungsforscherin
 @
 F1: Guten Abend bei „Nachgefragt“. Heute zu Gast: Professorin Dilek Aras, sie untersucht, wie Menschen verhandeln. Frau Aras, was ist der verbreitetste Fehler?
@@ -91,15 +91,15 @@ F1: Verhandelt man per Mail anders?
 F2: Härter und oft schlechter. Es fehlt der Tonfall, deshalb liest man Unfreundlichkeit hinein, die gar nicht gemeint war. In einer Studie half schon ein fünfminütiges privates Telefonat vorab, um deutlich öfter zu einer Einigung zu kommen.
 F1: Und woran erkenne ich eine gute Verhandlung?
 F2: Nicht am Triumph. Wenn eine Seite jubelt, wird die andere sich rächen, sobald sie kann. Gut war es, wenn beide ein kleines bisschen unzufrieden nach Hause gehen und trotzdem wiederkommen würden.
-? Mit dem Beispiel der Orange zeigt Frau Aras, dass man … | die Beweggründe des anderen kennen sollte. | am Ende immer möglichst gerecht teilen muss. | schnell entscheiden sollte. # «Man fragt viel zu selten nach dem Warum».
-? Das erste Angebot sollte man machen, wenn man … | den Wert der Sache einschätzen kann. | unter Zeitdruck steht. | den Verhandlungspartner persönlich kennt. # «Vorausgesetzt, Sie kennen den Markt».
-? Frauen fordern für sich selbst weniger, weil sie … | mit negativen Reaktionen rechnen. | weniger Interesse an Geld haben. | schlechter vorbereitet sind. # Se las ve como antipáticas.
-? Wenn Frauen für andere verhandeln, … | sind sie genauso durchsetzungsfähig wie Männer. | wirken sie unsympathisch. | geben sie schneller nach, als wenn es um sie selbst geht. # «genauso hart».
-? Gespielte Wut … | schadet der langfristigen Beziehung. | bringt niemals Vorteile. | ist erfolgreicher als Schweigen. # «zerstört das Vertrauen».
-? Nachdem man eine Zahl genannt hat, soll man … | eine Pause aushalten. | sie gut begründen. | sofort nachfragen. # «sagen Sie nichts mehr».
-? Bei ihrer Tochter … | nützt ihr das Fachwissen kaum. | wendet sie ihre Methoden erfolgreich an. | gibt sie grundsätzlich nach. # La niña tiene tiempo infinito.
-? Bei Verhandlungen per Mail … | entstehen leicht Missverständnisse. | einigt man sich schneller. | bleibt man sachlicher. # «liest man Unfreundlichkeit hinein».
-? Eine Verhandlung ist gelungen, wenn … | beide Seiten Zugeständnisse gemacht haben. | man sein Ziel ganz erreicht hat. | alle vollkommen glücklich sind. # Ambos un poco insatisfechos.
+s Laut Frau Aras fragen Menschen zu selten nach den Gründen des anderen. # El ejemplo de la naranja.
+n Man sollte immer als Erster ein Angebot machen. # Solo si se conoce el mercado.
+n Wenn Frauen für ihr Team verhandeln, geben sie schneller nach als Männer. # «genauso hart».
+k Frauen in Führungspositionen verhandeln besser als andere Frauen. # No distingue por cargos.
+s Schweigen nützt mehr als gespielter Ärger. # «Viel wirksamer ist Schweigen».
+k Frau Aras hat mit ihrer Tochter Experimente für ihre Forschung gemacht. # Solo cuenta que en casa tiene poco éxito.
+s Bei Mails versteht man den anderen leicht falsch. # Falta el tono de voz.
+k Verhandlungen per Video führen häufiger zu einer Einigung als Telefonate. # No habla de vídeo; solo de una llamada previa.
+n Eine Verhandlung ist gelungen, wenn eine Seite jubelt. # Entonces la otra se vengará.
 ## 5 | einer Parfümeurin
 @
 M1: Willkommen bei „Berufe mit allen Sinnen“. Mein Gast ist Claire Winterberg, sie entwickelt Düfte. Frau Winterberg, haben Sie eine angeborene Supernase?
@@ -118,15 +118,15 @@ M1: Worauf müssen Sie im Privatleben verzichten?
 F1: Ich trage bei der Arbeit keinen Duft und esse mittags keinen Knoblauch, aus Rücksicht auf die Kollegen. Schlimm ist nur eine Erkältung. Dann bin ich wie ein Pianist mit gebrochener Hand.
 M1: Haben Sie einen Tipp für die Parfümerie?
 F1: Kaufen Sie nie sofort. Der erste Eindruck verfliegt nach zehn Minuten, der eigentliche Duft zeigt sich erst nach Stunden. Gehen Sie nach Hause, und wenn Sie ihn abends noch mögen, kommen Sie wieder.
-? Frau Winterberg verdankt ihr Können … | ständigem Üben. | einer besonderen Begabung. | ihrer Familie. # «Das lernt man wie Vokabeln».
-? Bei neuen Aufträgen muss sie zunächst … | die Vorstellungen des Kunden deuten. | die Kosten der Rohstoffe berechnen. | einen Namen finden. # «Übersetzungsarbeit».
-? Ob ein Duft verkauft wird, hängt ab von … | der Reaktion von Testpersonen. | ihrem eigenen Urteil. | der Zahl der Versuche. # «ein Test mit Verbrauchern».
-? Künstliche Duftstoffe … | können umweltfreundlicher sein. | verursachen mehr Allergien. | verwendet sie ungern. # «schonen in solchen Fällen die Natur».
-? Das meiste Geld verdient die Branche mit … | Produkten für den Haushalt und die Körperpflege. | teuren Parfüms. | Düften für Geschäfte, Hotels und Restaurants. # Detergente, champú, limpiadores.
-? Düfte für Waschmittel sind schwierig, weil sie … | hohe Temperaturen aushalten müssen. | sehr billig sein müssen. | niemanden stören dürfen. # Sesenta grados.
-? Was wir als sauber empfinden, … | ist kulturell geprägt. | ist angeboren. | hängt vom Alter ab. # Alemania frente a España.
-? Eine Erkältung bedeutet für sie, dass sie … | ihren Beruf nicht ausüben kann. | andere anstecken könnte. | besser riechen lernt. # Como un pianista con la mano rota.
-? Beim Kauf eines Parfüms rät sie, … | sich Zeit zu lassen. | mehrere zu vergleichen. | dem ersten Eindruck zu folgen. # «Kaufen Sie nie sofort».
+n Frau Winterberg wurde mit einem besonders guten Geruchssinn geboren. # «Meine Nase ist durchschnittlich».
+s Die Kunden sagen oft nicht genau, wie ein Duft riechen soll. # «wie der erste Ferientag».
+k Frau Winterberg darf Aufträge ablehnen, die ihr nicht gefallen. # No lo menciona.
+n Ihr persönlich bester Duft wurde ein großer Verkaufserfolg. # Nadie lo quiso.
+s Künstliche Duftstoffe können die Natur schonen. # Para algunos aceites habría que talar árboles raros.
+k Natürliche Öle machen ein Parfüm deutlich teurer. # Habla de alergias y árboles, no del precio.
+n Ein Duft für Waschmittel ist einfacher herzustellen als ein Parfüm. # «technisch sogar anspruchsvoller».
+k Ihre Kollegen verzichten bei der Arbeit ebenfalls auf Parfüm. # Solo habla de lo que hace ella.
+s Welche Gerüche als sauber gelten, ist von Land zu Land verschieden. # Alemania frente a España.
 ## 6 | einem Kriminaltechniker
 @
 F1: Guten Tag bei „Beruf und Wirklichkeit“. Mein Gast heißt Jörg Tessmer und leitet die Spurensicherung in einem Landeskriminalamt. Herr Tessmer, schauen Sie Krimis?
@@ -143,15 +143,15 @@ F1: Können alte Fälle noch gelöst werden?
 M1: Ja, das gehört zu den schönsten Momenten. Wir haben einen Mord von 1987 aufgeklärt, weil eine Kollegin damals einen Zigarettenstummel sorgfältig eingetütet hat, ohne zu wissen, wozu das einmal gut sein würde. Wir bewahren heute Dinge auf in der Hoffnung, dass man in dreißig Jahren mehr daraus lesen kann.
 F1: Wie wird man Kriminaltechniker?
 M1: Es gibt keinen einzelnen Weg. Bei uns arbeiten Chemikerinnen, ein ehemaliger Goldschmied, eine Schriftexpertin. Ich selbst war Fotograf. Entscheidend ist, dass jemand aushält, stundenlang nichts zu finden.
-? An Fernsehkrimis stört Herrn Tessmer, dass … | alles viel zu schnell geht. | die Täter zu sympathisch sind. | zu viel Gewalt gezeigt wird. # En realidad, semanas.
-? Wenn keine DNA gefunden wird, … | wirft man den Ermittlern Nachlässigkeit vor. | wird der Fall eingestellt. | wird der Angeklagte in der Regel freigesprochen. # «gilt das als Schlamperei».
-? Ein DNA-Treffer … | beweist nicht, dass jemand die Tat begangen hat. | ist häufig falsch. | verrät auch den genauen Zeitpunkt der Tat. # No dice cuándo ni por qué.
-? Am Tatort soll man zuerst … | nichts berühren. | Fotos machen. | den Raum sichern. # «Hände in die Hosentaschen».
-? Spuren werden am häufigsten zerstört durch … | Menschen, die helfen wollen. | die Täter selbst. | Regen und schlechtes Wetter. # Los que ordenan o tapan.
-? Besonders nahe gehen ihm … | Zeichen des normalen Lebens. | die Toten. | die Gespräche mit Angehörigen. # Una mesa puesta, una lista de la compra.
-? Die Termine bei der Psychologin … | sind für alle Pflicht. | nutzen nur wenige. | finden nur auf Wunsch statt. # «und zwar alle».
-? Der alte Mordfall wurde gelöst dank … | der Gründlichkeit einer Kollegin. | der Aussage eines neuen Zeugen. | eines Geständnisses. # Guardó una colilla.
-? Wer in dem Beruf arbeiten will, braucht vor allem … | Geduld. | ein Chemiestudium. | künstlerisches Talent. # Aguantar horas sin encontrar nada.
+s In der Wirklichkeit dauern Untersuchungen länger als im Krimi. # Algunas, semanas.
+n Wenn eine DNA-Spur fehlt, haben die Ermittler meistens schlecht gearbeitet. # A menudo el autor llevaba guantes.
+s DNA kann an einen Ort gelangen, an dem die Person nie war. # Por ejemplo, con un billete.
+k Die meisten Gerichte lassen DNA-Spuren von einem zweiten Labor prüfen. # No se menciona.
+n Die meisten Spuren am Tatort zerstören die Täter. # Las personas que quieren ayudar.
+k Herr Tessmer hat wegen der Belastung schon einmal an einen Berufswechsel gedacht. # Habla de la carga, no de dejarlo.
+n Zur Psychologin gehen nur die Mitarbeiter, die das möchten. # «und zwar alle».
+k Der Täter von 1987 lebte zuletzt im Ausland. # No se dice nada de él.
+s Ohne die Sorgfalt einer Kollegin wäre ein alter Mordfall nicht gelöst worden. # Guardó una colilla.
 ## 7 | einer Bevölkerungsforscherin
 @
 M1: Willkommen zu „Zahlen und Menschen“. Ich spreche heute mit Doktor Judith Marwitz, sie ist Demografin, erforscht also, wie sich Bevölkerungen verändern. Frau Marwitz, Deutschland altert. Müssen wir uns fürchten?
@@ -170,15 +170,15 @@ M1: Gibt es ein Land, von dem wir lernen können?
 F1: Japan ist uns etwa fünfzehn Jahre voraus. Dort arbeiten viele weit über siebzig, manche aus Freude, manche allerdings, weil die Rente nicht reicht. Man sollte also genau hinschauen, bevor man das Modell bejubelt.
 M1: Wie alt möchten Sie selbst werden?
 F1: Als Statistikerin sage ich 89. Als Mensch sage ich: so lange, wie ich noch neugierig bin.
-? Dass die Menschen älter werden, … | bewertet Frau Marwitz grundsätzlich positiv. | hält sie für eine Gefahr für die Wirtschaft. | überrascht sie nicht. # «ein riesiger Erfolg».
-? Die niedrige Lebenserwartung um 1880 erklärt sich durch … | die hohe Kindersterblichkeit. | schwere körperliche Arbeit. | fehlende Statistiken. # Baja la media.
-? Schwer vorherzusagen ist … | wie viele Menschen einwandern. | wie viele alte Menschen es gibt. | wie lange die Menschen leben. # Depende de guerras y crisis.
-? An den Medien kritisiert sie, dass sie … | nur extreme Ergebnisse erwähnen. | falsche Zahlen erfinden. | das Thema ignorieren. # «nur die dramatischste».
-? Finanzielle Hilfen führen vor allem dazu, dass Kinder … | zu einem früheren Zeitpunkt geboren werden. | besser betreut werden. | in größeren Wohnungen aufwachsen können. # «bloß früher, nicht mehr davon».
-? Junge Menschen ärgern sich darüber, dass … | nichts unternommen wird. | die Renten zu hoch sind. | ältere Menschen zu lange arbeiten. # Se aplazan las reformas.
-? Das Beispiel des Bordsteins zeigt, dass … | Verbesserungen für Ältere allen nützen. | Umbauten viel Geld kosten. | Rollstuhlfahrer vergessen werden. # Cochecitos y maletas.
-? Japan sieht Frau Marwitz … | mit gemischten Gefühlen. | als perfektes Vorbild. | als abschreckendes Beispiel. # Unos trabajan por gusto, otros por necesidad.
-? Für ihr eigenes Alter ist ihr wichtig, … | sich für Neues zu interessieren. | finanziell abgesichert zu sein. | mindestens 89 zu werden. # «so lange, wie ich noch neugierig bin».
+n Frau Marwitz hält die Alterung der Gesellschaft für ein Unglück. # «ein riesiger Erfolg».
+s Um 1880 konnten Menschen, die ihre Kindheit überlebten, relativ alt werden. # Sesenta o setenta años.
+s Wie viele Menschen einwandern werden, lässt sich kaum voraussagen. # Depende de guerras y crisis.
+k Die Berechnungen von Frau Marwitz werden von der Regierung bezahlt. # No se menciona.
+n Finanzielle Hilfen führen dazu, dass Familien deutlich mehr Kinder bekommen. # Las tienen antes, no más.
+k In kleinen Städten finden Familien leichter einen Betreuungsplatz. # Habla de las viviendas en las ciudades.
+n Junge Menschen möchten, dass die Renten der Älteren gekürzt werden. # No quieren quitar nada a los abuelos.
+s Von Veränderungen für ältere Menschen haben auch Jüngere etwas. # El bordillo rebajado.
+k In Japan bekommen ältere Arbeitnehmer weniger Lohn als jüngere. # Solo dice que algunos trabajan porque la pensión no llega.
 ## 8 | einem Spieleentwickler
 @
 F1: Hallo bei „Kreativ gedacht“. Bei mir sitzt Anselm Prager, er erfindet Brettspiele und lebt davon, was in Deutschland nur wenige schaffen. Herr Prager, spielt man heute überhaupt noch am Tisch?
@@ -197,15 +197,15 @@ F1: Was halten Sie von Spielen, bei denen alle zusammenarbeiten?
 M1: Eine wunderbare Erfindung, gerade für Familien, in denen einer nicht verlieren kann. Sie haben allerdings eine Schwäche: Häufig kommandiert der Erfahrenste alle anderen herum. In meinem neuesten Spiel darf man deshalb nicht sprechen.
 F1: Verlieren Sie selbst gern?
 M1: Bei meinen eigenen Spielen verliere ich ständig, meine Kinder kennen jede Lücke. Bei fremden bin ich unausstehlich. Fragen Sie meine Schwiegermutter.
-? Brettspiele sind beliebt, weil … | sie einen Ausgleich zur digitalen Welt bieten. | sie billiger geworden sind. | die Auswahl an Computerspielen kleiner geworden ist. # Todo el día ante la pantalla.
-? Am Anfang eines Spiels steht für Herrn Prager … | eine gewünschte Emotion. | eine mathematische Idee. | ein historisches Thema. # «Bei mir meistens mit einem Gefühl».
-? Das Thema seines Spiels über Bestatter … | wurde vom Verlag ausgetauscht. | war der Grund für den Erfolg. | hat er selbst verworfen. # Pasó a jardineros.
-? Mit Freunden testet er nicht gern, weil sie … | nicht ehrlich genug sind. | die Regeln schon kennen. | selten Zeit haben. # «viel zu nett».
-? Beim Testen beobachtet er vor allem, … | wann die Spieler das Interesse verlieren. | wer am häufigsten gewinnt. | worüber die Spieler am lautesten lachen. # Cuando cogen el móvil.
-? Mit den meisten Spielen … | verdient man nur wenig. | kann man eine Familie ernähren. | verliert man Geld. # «vielleicht ein Monatsgehalt».
-? Ein vollkommen ausgeglichenes Spiel … | ist seiner Ansicht nach nicht spannend. | ist für ihn das wichtigste Ziel überhaupt. | lässt sich nicht berechnen. # «todlangweilig».
-? Bei kooperativen Spielen stört ihn, dass … | oft eine Person bestimmt. | niemand gewinnen kann. | sie zu lange dauern. # El más experto manda.
-? Beim Spielen ist Herr Prager … | ein schlechter Verlierer. | ein geduldiger Lehrer. | meistens der Sieger. # «Bei fremden bin ich unausstehlich».
+s Nur wenige Spieleerfinder in Deutschland können von ihrem Beruf leben. # Lo dice la presentadora.
+n Seit es so viele Bildschirme gibt, werden weniger Brettspiele verkauft. # Las ventas han crecido.
+n Herr Prager legt als Erstes das Thema eines Spiels fest. # Empieza por un sentimiento; el tema llega al final.
+k Das Spiel über Gärtner hat einen Preis gewonnen. # Se vendió muy bien; de premios no dice nada.
+s Beim Testen achtet er mehr auf das Verhalten als auf die Meinung der Spieler. # Se fija en cuándo cogen el móvil.
+k Als Lehrer hat er seine Spiele auch im Unterricht getestet. # Fue profesor, pero no dice eso.
+s Ein Spiel darf seiner Meinung nach ein wenig ungerecht sein. # «Ein bisschen Ungerechtigkeit gehört dazu».
+k Kooperative Spiele verkaufen sich besser als andere. # Habla de ventajas y defectos, no de ventas.
+n Seine eigenen Spiele gewinnt er meistens. # Pierde siempre contra sus hijos.
 ## 9 | einer Lehrerin im Gefängnis
 @
 M1: Guten Abend bei „Hinter den Türen“. Mein Gast ist Ruth Obermann. Sie unterrichtet seit sechzehn Jahren in einem Männergefängnis. Frau Obermann, haben Sie sich diese Stelle ausgesucht?
@@ -222,15 +222,15 @@ M1: Womit kämpfen Sie im Alltag?
 F1: Mit der Technik des letzten Jahrhunderts. Internet ist aus Sicherheitsgründen weitgehend gesperrt. Ich bereite also Menschen auf eine digitale Welt vor, die sie nur aus Erzählungen kennen. Manche sind seit zehn Jahren drin und haben noch nie ein Ticket mit dem Handy gekauft.
 M1: Erfahren Sie, was aus den Schülern wird?
 F1: Selten. Private Kontakte sind uns untersagt, und das ist richtig so. Aber letzten Winter stand ich an der Kasse eines Baumarkts. Der Mitarbeiter gab mir das Wechselgeld und sagte leise: „Hat geklappt, Frau Obermann.“ Davon zehre ich noch heute.
-? Im Gefängnis blieb Frau Obermann, weil … | die Schüler dort motiviert waren. | sie dort mehr verdiente. | sie keine andere Stelle fand. # Se habían presentado voluntarios.
-? Angst hatte sie am Anfang vor … | der ungewohnten Umgebung. | aggressiven Schülern. | einem Notfall. # Ruidos, puertas, llaves.
-? Viele Gefangene … | haben ihre Leseschwäche verheimlicht. | wollen nicht lesen lernen. | haben bereits einen Schulabschluss. # «ein Leben lang versteckt».
-? Über die Straftaten ihrer Schüler … | informiert sie sich absichtlich nicht. | darf sie nichts erfahren. | spricht sie im Unterricht. # Podría ver los expedientes, pero no lo hace.
-? Dass sie den Männern zuhört, bedeutet für sie nicht, dass … | sie die Taten verzeiht. | sie ihnen glaubt. | sie ihnen helfen kann. # «nicht, dass ich etwas entschuldige».
-? Für den Unterricht spricht laut Frau Obermann, dass … | er weitere Straftaten verhindert. | er die Haft verkürzt. | die Opfer ihn befürworten. # Menos reincidencia.
-? Als Problem nennt sie … | den fehlenden Zugang zum Internet. | die kleinen Klassen. | die unfreundlichen Kollegen. # Bloqueado por seguridad.
-? Private Kontakte zu ehemaligen Schülern … | lehnt sie ab. | vermisst sie sehr. | hat sie regelmäßig. # Prohibidos, «und das ist richtig so».
-? Die Begegnung im Baumarkt war für sie … | ein großer Erfolg. | eine peinliche Situation. | ein Schock. # «Davon zehre ich noch heute».
+n Frau Obermann hatte von Anfang an vor, lange im Gefängnis zu arbeiten. # Iba para medio año, de sustituta.
+s Die Gefangenen hatten sich freiwillig für den Unterricht gemeldet. # «sich um den Platz beworben hatten».
+n Den Alarmknopf musste sie drücken, weil ein Schüler sie bedrohte. # Alguien tuvo un ataque epiléptico.
+k Die meisten Schüler schaffen den Realschulabschluss beim ersten Versuch. # No da resultados.
+s Sie könnte erfahren, welche Taten ihre Schüler begangen haben, will es aber nicht. # «Ich könnte die Akten einsehen, tue es aber nicht».
+k Einige Opfer haben sich über den Unterricht beschwert. # No se menciona.
+n Unterricht im Gefängnis kommt den Staat ihrer Ansicht nach teuer. # «Bildung ist die billigere Lösung».
+k Der ehemalige Schüler im Baumarkt hat dort eine Ausbildung gemacht. # Solo dice que trabaja allí.
+s Die Männer lernen, ohne das Internet richtig nutzen zu können. # Está casi todo bloqueado.
 ## 10 | einem Tunnelbauer
 @
 F1: Willkommen bei „Unter uns“, und das ist diesmal wörtlich gemeint. Mein Gast ist Urs Kaltenbach. Er ist Ingenieur und plant Tunnel in den Alpen. Herr Kaltenbach, was fasziniert Sie daran?
@@ -249,15 +249,15 @@ F1: Gibt es Aberglauben unter den Arbeitern?
 M1: Am 4. Dezember, dem Tag der heiligen Barbara, steht jede Baustelle still. Auch die Kollegen, die mit der Kirche nichts zu tun haben, kommen zur Feier. Wer unter Tage arbeitet, weiß, dass Technik nicht alles ist.
 F1: Und fahren Sie privat gern durch Tunnel?
 M1: Ungern! Ich fahre über den Pass. Im Tunnel schaue ich nur auf die Wände und suche nach Rissen.
-? Am Tunnelbau reizt Herrn Kaltenbach … | das Unvorhersehbare. | die Größe der Maschinen. | die genaue Berechnung. # «Dass man nie genau weiß, was kommt».
-? Am meisten fürchtet er … | eindringendes Wasser. | fallende Steine. | Fehler der Maschinen. # Cientos de litros por segundo.
-? Viele Arbeiter starben früher … | an den Folgen des Staubs. | bei Sprengungen. | wegen der großen Hitze. # «Viele seiner Kollegen starben daran».
-? Sprengungen werden heute … | bei kurzen Tunneln noch eingesetzt. | gar nicht mehr durchgeführt. | aus Tradition beibehalten. # Sale más barato.
-? Die geplanten Kosten sind oft zu niedrig, weil … | man sonst keine Zustimmung bekäme. | die Ingenieure schlecht rechnen. | die Löhne steigen. # «schöngerechnet».
-? Mit dem Gestein vom Gotthard … | wurde unter anderem ein See umgestaltet. | wurden Straßen gebaut. | wurden im ganzen Land neue Straßen gebaut. # Islitas en el Urnersee.
-? Die Wärme aus dem Berg … | wird heute zum Teil genutzt. | ist für die Arbeiter kein Problem. | lässt sich nicht kontrollieren. # Un invernadero tropical.
-? Am 4. Dezember … | ruht auf den Baustellen die Arbeit. | feiern nur gläubige Arbeiter. | werden neue Tunnel eröffnet. # Santa Bárbara.
-? Privat vermeidet er Tunnel, weil er … | dort an seine Arbeit denkt. | unter Angst leidet. | die Aussicht genießen will. # Busca grietas en las paredes.
+s Ein Tunnel lässt sich nicht so genau planen wie eine Brücke. # «Der Berg hält sich nicht immer an dieses Bild».
+n Herabfallende Felsen machen Herrn Kaltenbach die größten Sorgen. # Le preocupa más el agua.
+k Dörfer, deren Quellen versiegen, werden finanziell entschädigt. # Solo dice que las fuentes se secan.
+s Früher starben viele Arbeiter durch das Einatmen von Staub. # «starben daran, nicht an Unfällen».
+n Sprengungen gibt es im Tunnelbau nicht mehr. # En tramos cortos sale más barato.
+s Manchmal nennt man absichtlich zu niedrige Kosten, um ein Projekt durchzusetzen. # «schöngerechnet».
+k Der Bau des Gotthard-Basistunnels dauerte länger als geplant. # No habla de la duración.
+n Die Wärme im Berg ist bisher nur ein Problem und wird nicht genutzt. # Un invernadero con frutas tropicales.
+k An der Barbarafeier nehmen auch die Familien der Arbeiter teil. # Solo menciona a los compañeros no creyentes.
 ## 11 | einer Kartografin
 @
 M1: Willkommen bei „Orientierung“. Mein Gast ist Doktor Liv Andresen, Kartografin bei einem Verlag für Wanderkarten. Frau Andresen, wozu braucht man noch gedruckte Karten?
@@ -276,15 +276,15 @@ M1: Wie steht es mit freien Karten im Internet, an denen jeder mitarbeiten kann?
 F1: Ich bewundere sie. In manchen Städten sind sie besser als alles, was es zu kaufen gibt. In dünn besiedelten Gegenden trägt allerdings oft monatelang niemand etwas ein, da liegen unsere Stärken.
 M1: Haben Sie eine Lieblingskarte?
 F1: Eine, die mein Großvater im Kopf hatte und mir mit dem Finger in den Sand gezeichnet hat. Sie war völlig falsch, und wir haben trotzdem hingefunden.
-? Der Vorteil einer gedruckten Karte ist, dass sie … | einen Überblick bietet. | aktueller ist. | den eigenen Standort anzeigt. # «das große Ganze».
-? Die Nachfrage nach Wanderkarten … | ist seit der Pandemie hoch. | sinkt ständig. | ist so gering wie bei Autokarten. # «hat sich seither gehalten».
-? Karten stellen manches falsch dar, weil … | sie sonst nicht lesbar wären. | die Messungen ungenau sind. | sich die Landschaft verändert. # La carretera sería invisible.
-? Absichtliche Fehler in Karten dienten dazu, … | Kopien zu erkennen. | Wanderer zu testen. | geheime Orte zu verbergen. # «Hier hat jemand abgeschrieben».
-? Der Verlag von Frau Andresen verzichtet darauf, weil … | die Sicherheit der Nutzer wichtiger ist. | es gesetzlich verboten ist. | die Kunden sich beschwert haben. # Niebla en la montaña.
-? Die Ehrenamtlichen sind wichtig, weil sie … | den tatsächlichen Zustand der Wege kennen. | die Vermessung aus dem Flugzeug überflüssig machen. | die Karten verkaufen. # Si un camino está invadido por la maleza.
-? Navigationsgeräte führen möglicherweise dazu, dass man … | sich die Umgebung nicht einprägt. | sich häufiger verirrt. | weniger zu Fuß geht. # «kein Bild der Umgebung im Kopf».
-? Mit ihren Kindern übt sie die Orientierung, wobei … | Fehler zum Erlebnis werden. | es oft Streit gibt. | die Kinder sich langweilen. # La depuradora, lo cuentan con entusiasmo.
-? Freie Karten aus dem Internet sind … | je nach Region unterschiedlich gut. | überall unzuverlässig. | eine Gefahr für den Verlag. # Excelentes en ciudades, flojas en zonas despobladas.
+s Auf einer gedruckten Karte findet man auch Dinge, nach denen man nicht gesucht hat. # «entdeckt Dinge, die man gar nicht gesucht hat».
+n Nach der Pandemie ging der Verkauf von Wanderkarten wieder stark zurück. # «das Niveau hat sich seither gehalten».
+n Eine gute Karte zeigt alles in der richtigen Größe. # La carretera no se vería.
+k Verlage haben wegen kopierter Karten Prozesse geführt. # Explica el truco, no habla de juicios.
+s Der Verlag von Frau Andresen baut keine absichtlichen Fehler ein. # «Wir machen das nicht».
+k Die Ehrenamtlichen bekommen die Karten kostenlos. # No se menciona.
+s Wer nur dem Navigationsgerät folgt, prägt sich die Umgebung schlechter ein. # No se forma una imagen mental.
+k Frau Andresen trägt in ihrer Freizeit selbst Daten in freie Karten ein. # Solo dice que las admira.
+n Die Kinder haben den Ausflug zum Klärwerk in schlechter Erinnerung. # Lo cuentan «mit Begeisterung».
 ## 12 | einem Rhetorikforscher
 @
 F1: Guten Tag bei „Auf den Punkt“. Heute im Studio: Professor Magnus Eilers, der an der Universität Tübingen über die Kunst der Rede forscht. Herr Eilers, wann ist eine Rede gut?
@@ -303,15 +303,15 @@ F1: Sollte man Rhetorik in der Schule unterrichten?
 M1: Unbedingt, aber anders, als viele es sich vorstellen. Es geht nicht darum, dass Kinder glänzend präsentieren. Sie sollen lernen, ein Argument zu prüfen und eine Meinung zu vertreten, die nicht ihre eigene ist. Das schützt eine Demokratie mehr als jeder Wettbewerb.
 F1: Haben Sie jemals eine Rede verpatzt?
 M1: Die Hochzeitsrede für meinen Bruder. Ich hatte sie brillant aufgebaut, mit drei Teilen und einem Zitat von Cicero. Meine Tante stand danach auf, sagte zwei Sätze und weinte. Raten Sie, woran sich alle erinnern.
-? Viele Reden bleiben nicht im Gedächtnis, weil sie … | zu viel enthalten. | zu leise vorgetragen werden. | keine Beispiele haben. # «wollen alles unterbringen».
-? Die Zahl von sieben Prozent … | wird falsch verstanden. | wurde kürzlich bestätigt. | wurde frei erfunden. # Trataba de palabras sueltas y emociones.
-? Gute Redner sind oft Menschen, die … | an Schwächen gearbeitet haben. | schon als Kinder gern sprachen. | wenig Vorbereitung brauchen. # Tímidos o con defectos del habla.
-? Folien mit viel Text … | lenken vom Vortrag ab. | helfen beim Verstehen. | geben dem Redner Sicherheit. # «wer liest, hört nicht zu».
-? Zu Beginn einer Rede sollte man … | etwas erzählen. | das Publikum begrüßen. | das Thema nennen. # «mitten in einer Geschichte».
-? Misstrauisch sollte man werden, wenn … | ein Redner die Auswahl künstlich einschränkt. | ein Redner viele Zahlen nennt. | ein Redner sehr gefühlvoll spricht. # Solo dos opciones.
-? In der Schule sollen Kinder vor allem … | kritisch denken lernen. | sicher auftreten lernen. | an Wettbewerben teilnehmen. # «ein Argument zu prüfen».
-? Seine Hochzeitsrede war … | weniger wirkungsvoll als die seiner Tante. | viel zu lang. | schlechter vorbereitet als seine Vorträge. # Todos recuerdan las dos frases de ella.
-? Damit will Herr Eilers sagen, dass … | echte Gefühle stärker wirken als perfekte Technik. | man auf Hochzeiten nicht reden sollte. | Zitate immer schaden. # La tía lloró; su discurso era «brillant aufgebaut».
+n Eine gute Rede sollte möglichst viele Informationen enthalten. # Entonces no se queda nada.
+s Die Zahl von sieben Prozent beruht auf einer falschen Deutung. # Trataba de palabras sueltas y emociones.
+k Herr Eilers hatte als Kind selbst Angst, vor anderen zu sprechen. # Habla de grandes oradores, no de él.
+n Wer von Natur aus gern redet, bereitet sich besonders gut vor. # Se preparan mal.
+s Text auf Folien hindert das Publikum am Zuhören. # «wer liest, hört nicht zu».
+s Eine Rede sollte nicht mit einer Begrüßung beginnen. # «Die Begrüßung kann warten».
+k Politiker verwenden manipulative Techniken häufiger als Werbefachleute. # No compara a nadie.
+k Die Hochzeitsrede von Herrn Eilers dauerte über eine halbe Stunde. # No dice cuánto duró.
+n In der Schule sollte man vor allem das sichere Präsentieren üben. # Se trata de examinar argumentos.
 ## 13 | einer Palliativärztin
 @
 M1: Guten Abend bei „Lebenszeit“. Bei mir ist Doktor Hanna Reuter, sie betreut Menschen, die nicht mehr geheilt werden können. Frau Reuter, viele stellen sich Ihre Station als einen traurigen Ort vor.
@@ -330,15 +330,15 @@ M1: Wie schützen Sie sich selbst?
 F1: Nicht durch Abstand, das funktioniert nicht. Ich darf berührt sein, aber es ist nicht mein Tod. Wir zünden im Team für jeden Verstorbenen eine Kerze an und erzählen eine Geschichte über ihn. Danach gehe ich in meinen Garten und reiße Unkraut aus.
 M1: Hat der Beruf Sie verändert?
 F1: Ich verschiebe keine Besuche mehr. Und ich ärgere mich nicht über Staus. Meine Kinder behaupten zwar das Gegenteil, aber es ist besser geworden, wirklich.
-? Auf der Station … | geht es oft heiter zu. | herrscht meistens Stille. | dürfen Tiere nicht hinein. # «wie viel dort gelacht wird».
-? Die Palliativmedizin … | sollte nicht erst ganz am Ende einsetzen. | will die Krankheit doch noch heilen. | verkürzt das Leben der Patienten. # Conocerla pronto: viven mejor.
-? Schmerzen werden oft nicht ausreichend behandelt, weil … | die Familie Bedenken gegen Medikamente hat. | die Medikamente zu teuer sind. | es auf den Stationen an Personal fehlt. # Miedo a la morfina.
-? Im Gespräch mit Patienten … | richtet sie sich nach deren Wünschen. | nennt sie immer alle Fakten. | verschweigt sie schlechte Nachrichten. # «Wie viel möchten Sie wissen?».
-? Die letzten Wünsche der Menschen sind meistens … | bescheiden. | nicht erfüllbar. | sehr teuer. # «Erstaunlich Alltägliches».
-? Bücher über das, was Sterbende bereuen, … | betrachtet sie skeptisch. | empfiehlt sie ihren Patienten. | hat sie selbst geschrieben. # «Ich bin da zurückhaltend».
-? Viele Patienten bedauern, dass sie … | sich nicht früher versöhnt haben. | zu wenig gereist sind. | zu viel gearbeitet haben. # «gern früher einen Streit beendet hätte».
-? Mit dem Tod der Patienten geht sie um, indem sie … | gemeinsam mit Kollegen an sie denkt. | zu allen Patienten innerlich Distanz hält. | nicht darüber spricht. # Vela e historia en equipo.
-? Durch ihren Beruf hat sie gelernt, … | Begegnungen nicht aufzuschieben. | sich über nichts mehr zu ärgern. | gesünder zu leben. # «Ich verschiebe keine Besuche mehr».
+s Auf der Palliativstation geht es oft fröhlich zu. # «wie viel dort gelacht wird».
+n Patienten sollten erst in den letzten Tagen auf die Station kommen. # «Der größte Irrtum».
+n Starke Schmerzen am Lebensende lassen sich meistens nicht verhindern. # En la inmensa mayoría de los casos, sí.
+s Manche Angehörige fürchten, dass die Medikamente abhängig machen. # Miedo a la morfina.
+k Frau Reuter wurde schon von Angehörigen verklagt. # No se menciona.
+s Wer nichts Genaues über seine Krankheit wissen will, wird von ihr respektiert. # «das Recht, etwas nicht zu wissen».
+k Viele Patienten möchten noch einmal ans Meer fahren. # Los ejemplos son la hierba y las patatas.
+n Um sich zu schützen, vermeidet Frau Reuter Gefühle gegenüber den Patienten. # «Nicht durch Abstand».
+k Ihre Kinder wollen später ebenfalls Medizin studieren. # Solo opinan sobre su paciencia en los atascos.
 ## 14 | einem Gletscherforscher
 @
 F1: Willkommen bei „Klima konkret“. Mein Gast ist Doktor Reto Ambühl, er vermisst seit 24 Jahren Gletscher in der Schweiz. Herr Ambühl, was tun Sie da oben genau?
@@ -357,15 +357,15 @@ F1: Werden Sie angefeindet?
 M1: Ich bekomme Mails, in denen steht, ich würde für meine Ergebnisse bezahlt. Früher habe ich ausführlich geantwortet. Heute lade ich die Leute ein mitzukommen. Drei haben das angenommen. Einer davon hilft mir inzwischen jedes Jahr beim Bohren.
 F1: Wie halten Sie Ihre Hoffnung aufrecht?
 M1: Ich verwechsle Hoffnung nicht mit Optimismus. Optimismus sagt, es wird schon gut gehen. Hoffnung heißt, dass es sich lohnt, etwas zu tun, auch wenn man den Ausgang nicht kennt.
-? Die Methode der Messung … | hat sich lange nicht verändert. | wurde kürzlich erfunden. | ist sehr kompliziert. # «über hundert Jahre alt».
-? Die Zahlen von 2022 und 2023 … | konnte Herr Ambühl zunächst kaum glauben. | beruhten auf einem Rechenfehler. | hatte er so erwartet. # «dachte ich an einen Rechenfehler».
-? Die kleinen Gletscher … | werden auf jeden Fall verschwinden. | können noch gerettet werden. | wachsen in manchen Jahren. # «Die kleinen nicht».
-? Die Abdeckung mit Tüchern ist … | nur für kleine Flächen sinnvoll. | völlig wirkungslos. | die beste Lösung für alle Gletscher. # Funciona, pero cubrir todo costaría una fortuna.
-? Für Menschen in Norddeutschland hat der Gletscherschwund … | wirtschaftliche Folgen. | keine Bedeutung. | Folgen für das Trinkwasser. # Barcos menos cargados, gasolina más cara.
-? Archäologen müssen sich beeilen, weil … | die Funde schnell kaputtgehen. | Diebe unterwegs sind. | der Winter kurz ist. # «an der Luft zerfällt alles rasch».
-? Eine Familie konnte … | nach langer Zeit von ihren Eltern Abschied nehmen. | rechtzeitig aus dem schmelzenden Eis gerettet werden. | einen wertvollen Fund verkaufen. # Tras 75 años.
-? Auf Kritik reagiert Herr Ambühl heute, indem er … | die Kritiker einlädt. | lange Briefe schreibt. | gar nicht antwortet. # Tres aceptaron.
-? Hoffnung bedeutet für ihn, … | trotz Unsicherheit zu handeln. | an ein gutes Ende zu glauben. | sich keine Sorgen zu machen. # «dass es sich lohnt, etwas zu tun».
+s Die Messmethode wird seit über hundert Jahren verwendet. # Barras clavadas en el hielo.
+n Zwischen 1960 und 1990 ging viel mehr Eis verloren als 2022 und 2023. # Se perdió lo mismo en total.
+n Ohne weitere Abgase könnten auch die kleinen Gletscher gerettet werden. # Seguirían derritiéndose.
+k Die weißen Tücher schaden den Pflanzen in der Umgebung. # Habla de eficacia y coste.
+s Der Verlust der Gletscher kann in Deutschland zu höheren Preisen führen. # Barcos menos cargados, gasolina más cara.
+k Die meisten vermissten Personen im Eis waren Bergsteiger. # No dice quiénes eran.
+s Funde aus dem Eis müssen schnell gesichert werden. # «an der Luft zerfällt alles rasch».
+k Herr Ambühl hat wegen der Mails die Polizei eingeschaltet. # Cuenta que invita a los críticos.
+n Keiner seiner Kritiker wollte ihn auf den Gletscher begleiten. # Tres aceptaron.
 ## 15 | einer Denkmalpflegerin
 @
 M1: Willkommen bei „Stadtgespräch“. Zu Gast ist Marlies Trautwein. Sie entscheidet in einer Landesbehörde darüber, welche Gebäude geschützt werden. Frau Trautwein, sind Sie die Frau, die Hausbesitzern die neuen Fenster verbietet?
@@ -384,15 +384,15 @@ M1: Was wäre Ihr nächster Kandidat?
 F1: Bauten der achtziger Jahre, über die heute alle die Nase rümpfen. Das ist völlig normal. Jede Generation hasst, was ihre Eltern gebaut haben, und verliebt sich in das, was den Großeltern gehörte. Wir müssen die Zeit dazwischen überbrücken.
 M1: Wohnen Sie selbst in einem Denkmal?
 F1: In einem Neubau, dritter Stock, Kunststofffenster. Mein Mann hat eine Allergie gegen alte Balken, behauptet er jedenfalls.
-? Über die Arbeit ihrer Behörde sagt Frau Trautwein, dass … | die meisten Anträge bewilligt werden. | sie bei Hausbesitzern beliebt ist. | neue Fenster verboten sind. # «den allergrößten Teil der Anträge».
-? Ein Gebäude wird geschützt, wenn es … | eine Epoche dokumentiert. | besonders schön ist. | über hundert Jahre alt ist. # «etwas über seine Zeit aussagt».
-? Auf den Schutz der Raststätte … | reagierten manche mit Spott. | hat ein Bürger geklagt. | war sie besonders stolz. # Si estaba borracha.
-? Alte Fenster zu reparieren ist … | häufig die günstigere Lösung. | technisch kaum möglich. | nur mit Steuergeld bezahlbar. # Cuesta menos que uno nuevo.
-? Dem Vorwurf, Denkmalschutz schade dem Klima, … | widerspricht sie. | stimmt sie teilweise zu. | weicht sie aus. # 3–4 % de los edificios.
-? Den Wiederaufbau verschwundener Gebäude … | sieht sie kritisch. | lehnen alle Kollegen ab. | hält sie für notwendig. # «Ich persönlich bin skeptisch».
-? Bei dem Kino … | hat sie die Bedeutung unterschätzt. | hat sie sich gegen den Abriss gewehrt. | wurde sie nicht gefragt. # «weil ich es für gewöhnlich hielt».
-? Gebäude aus den achtziger Jahren … | werden später vermutlich geschätzt. | sind schlecht gebaut. | sollten abgerissen werden. # Cada generación odia lo de sus padres.
-? Sie selbst wohnt … | in einem modernen Haus. | in einem alten Haus mit Balken. | im Haus ihrer Großeltern. # «In einem Neubau».
+n Die Behörde lehnt die meisten Anträge von Hausbesitzern ab. # Aprueba «den allergrößten Teil».
+n Ein Gebäude muss schön sein, um geschützt zu werden. # «Schönheit steht in keinem Gesetz».
+s Die Entscheidung über die Raststätte stieß auf Unverständnis. # Le preguntaron si estaba borracha.
+k Die Autobahnraststätte wird heute als Museum genutzt. # No se dice qué uso tiene.
+s Alte Fenster zu reparieren kann billiger sein, als neue zu kaufen. # «oft für weniger Geld».
+s Solaranlagen auf Denkmälern werden heute meistens erlaubt. # Solo se rechazan en casos excepcionales.
+k Für Gebäude der achtziger Jahre gibt es schon eine Liste mit Vorschlägen. # Solo dice que son los próximos candidatos.
+n Frau Trautwein und ihre Kollegen sind sich beim Wiederaufbau zerstörter Gebäude einig. # «streiten wir im Kollegium heftig».
+k Nach dem Abriss des Kinos entstand dort ein Einkaufszentrum. # No se menciona.
 ## 16 | einem Verhaltensökonomen
 @
 F1: Guten Tag bei „Kopf und Konto“. Heute ist Professor Adrian Feldkamp hier, er erforscht, wie man Menschen zu klügerem Verhalten bewegt, ohne sie zu zwingen. Herr Feldkamp, geben Sie uns ein Beispiel.
@@ -409,15 +409,15 @@ F1: Wird die Wirkung überschätzt?
 M1: Eine Zeit lang, ja, auch von mir. Neuere Auswertungen zeigen, dass die Effekte im Alltag viel kleiner sind als im Labor. Mit ein paar Aufklebern retten wir das Klima nicht. Manche Politiker lieben Nudges sogar gerade deshalb: Sie kosten wenig und ersparen einem unbeliebte Gesetze.
 F1: Nutzen Sie Ihr Wissen für sich selbst?
 M1: Mein Handy lädt nachts in der Küche, und die Schokolade liegt im Keller. Vierzehn Stufen, das hält mich in sieben von zehn Fällen ab. In den anderen drei Fällen bewege ich mich immerhin.
-? Das Bild der Fliege zeigt, dass man Verhalten ändern kann, … | ohne Vorschriften zu machen. | wenn man Strafen androht. | wenn man gut informiert. # «Kein Schild, keine Strafe».
-? Bei der Altersvorsorge bleiben die Menschen dabei, weil … | sie nichts unternehmen müssen. | sie davon überzeugt sind. | ein Austritt nicht möglich ist. # «Bequemlichkeit».
-? Ein erlaubter „Schubs“ muss … | leicht erkennbar sein. | dem Staat nützen. | von allen gewünscht werden. # «sichtbar sein».
-? Zur Kantine sagt Herr Feldkamp, dass … | jede Anordnung das Verhalten beeinflusst. | man dort keine Nudges einsetzen sollte. | Salat billiger werden müsste. # «Neutral ist eine Gestaltung … nie».
-? In Großbritannien zahlten mehr Menschen pünktlich, weil sie … | sich an anderen orientierten. | Angst vor einer Strafe hatten. | weniger Steuern zahlen mussten. # «ungern die Einzigen».
-? Das Schild im Naturpark … | erreichte das Gegenteil. | wurde gestohlen. | half nur kurze Zeit. # Se robó más.
-? Neuere Untersuchungen zeigen, dass Nudges … | in der Praxis weniger bewirken als angenommen. | im Labor nicht funktionieren. | umso stärker wirken, je länger man sie einsetzt. # «viel kleiner … als im Labor».
-? Manchen Politikern wirft er vor, dass sie … | mit Nudges unbequeme Entscheidungen vermeiden. | die Forschung nicht kennen. | die Bürger über die Kosten der Maßnahmen täuschen. # «ersparen einem unbeliebte Gesetze».
-? Die Schokolade im Keller … | hilft ihm meistens. | hat er noch nie vergessen. | ist für ihn kein Hindernis. # Siete de cada diez veces.
+s Das Bild der Fliege wirkt ohne Verbote. # «Kein Schild, keine Strafe».
+n Bei der automatischen Altersvorsorge bleiben die Menschen aus Überzeugung dabei. # Por comodidad.
+s Ein Nudge ist nur in Ordnung, wenn man ihn erkennen kann. # «Ein Schubs muss sichtbar sein».
+k Viele Kantinen haben ihr Angebot auf Rat von Herrn Feldkamp geändert. # La cantina es solo un ejemplo.
+n In Großbritannien drohte man Steuerzahlern mit höheren Strafen. # Se les dijo que los vecinos ya habían pagado.
+k Das Schild im Naturpark wurde nach kurzer Zeit entfernt. # Solo dice que se robó más.
+s Die Wirkung von Nudges ist im Alltag geringer als in Experimenten. # «viel kleiner … als im Labor».
+k In Deutschland gibt es inzwischen mehr Nudges als in Großbritannien. # No hay tal comparación.
+n Der Trick mit der Schokolade hilft Herrn Feldkamp immer. # Siete de cada diez veces.
 ## 17 | einer Logopädin
 @
 M1: Herzlich willkommen bei „Zur Sprache gebracht“. Meine Gesprächspartnerin ist Solveig Hartung, sie leitet eine Praxis für Logopädie in Erfurt. Frau Hartung, die meisten denken bei Ihrem Beruf an lispelnde Kinder.
@@ -436,15 +436,15 @@ M1: Was fehlt Ihrem Beruf?
 F1: Leute und Anerkennung. In vielen Bundesländern musste man lange Zeit sogar Schulgeld zahlen, um ihn zu erlernen. Inzwischen ist das zum Glück meistens abgeschafft. Trotzdem warten Familien bei uns acht Monate auf einen Platz. Für ein dreijähriges Kind ist das ein Viertel seines Lebens.
 M1: Und die Lehrerinnen, die ihre Stimme verlieren?
 F1: Ihnen bringe ich bei, leiser zu werden. Wenn man gegen eine laute Klasse anschreit, wird sie lauter. Senkt man die Stimme, werden alle neugierig. Das klappt sogar bei meinen eigenen Söhnen, jedenfalls sonntags.
-? Weitgehend unbekannt ist, dass Logopäden … | auch Schluckstörungen behandeln. | Kindern helfen. | in Schulen unterrichten. # «weiß kaum jemand».
-? Die gestiegene Zahl der Behandlungen … | erklärt sich auch durch größere Aufmerksamkeit. | beweist, dass Kinder schlechter sprechen. | ist auf mehr Praxen zurückzuführen. # «dass man heute genauer hinschaut».
-? Kritisch sieht Frau Hartung, dass Eltern … | durch ihr Handy abgelenkt sind. | ihren Kindern Handys geben. | zu wenig vorlesen. # «die der Eltern».
-? Bei Fehlern des Kindes soll man … | die korrekte Form beiläufig verwenden. | den Fehler erklären. | das Wort wiederholen lassen. # Sin avergonzarlo.
-? Formen wie „gegeht“ zeigen, dass ein Kind … | grammatische Muster erkennt. | zu wenig Übung hat. | Hilfe braucht. # «hat eine Regel verstanden».
-? Menschen nach einem Schlaganfall … | verstehen meistens alles. | haben ihre Wörter vergessen. | brauchen eine einfache Sprache. # «ihr Verstand meistens intakt ist».
-? Computerprogramme … | eignen sich als Ergänzung. | ersetzen bald die Therapeuten. | überfordern die Patienten. # Para practicar a diario.
-? Im Moment ist das größte Problem in der Praxis … | die lange Wartezeit. | das hohe Schulgeld. | die schlechte Bezahlung. # Ocho meses.
-? Lehrerinnen rät sie, … | die Lautstärke zu verringern. | sich mit Technik zu helfen. | seltener zu sprechen. # «leiser zu werden».
+n In der Praxis werden fast nur Kinder behandelt. # Son la mitad.
+k Männer verlieren ihre Stimme häufiger als Frauen. # No compara.
+n Für Frau Hartung ist klar, dass Kinder immer schlechter sprechen. # Hoy se mira con más atención.
+s Eltern sind durch ihr Handy oft abgelenkt. # «Die Smartphones, und zwar die der Eltern».
+s Fehler wie „gegeht“ sind ein Zeichen für einen Lernfortschritt. # «ein gutes Zeichen».
+n Mit Schlaganfallpatienten sollte man laut und in einfachen Wörtern sprechen. # «Das Schlimmste, was Angehörige tun können».
+k Die Computerprogramme werden von den Krankenkassen bezahlt. # No habla del coste.
+s Familien müssen lange auf eine Behandlung warten. # Ocho meses.
+k Frau Hartung hat früher selbst Schulgeld bezahlt. # Lo comenta en general.
 ## 18 | einem Experten für Weltraummüll
 @
 F1: Guten Abend bei „Nach oben offen“. Mein Gast beschäftigt sich mit Abfall, allerdings in 800 Kilometern Höhe: Doktor Vincent Harnisch vom Zentrum für Luft- und Raumfahrt. Herr Harnisch, wie viel Schrott fliegt über unseren Köpfen?
@@ -463,15 +463,15 @@ F1: Inzwischen schicken private Firmen Tausende Satelliten hinauf.
 M1: Das sehe ich weniger schwarz als andere. Diese Satelliten fliegen niedrig und stürzen nach wenigen Jahren von selbst ab. Vorbildlich ist das sogar im Vergleich zu manchem staatlichen Programm der siebziger Jahre. Mich stört vielmehr, dass es keine verbindlichen Verkehrsregeln gibt. Wenn sich zwei Satelliten annähern, schreiben sich die Betreiber eine Mail.
 F1: Eine Mail?
 M1: Und manchmal antwortet niemand, weil Wochenende ist. Stellen Sie sich das auf der Autobahn vor.
-? Besondere Sorgen macht Herrn Harnisch der Schrott, … | den man nicht beobachten kann. | der größer als zehn Zentimeter ist. | der auf die Erde fällt. # «die sehen wir nicht».
-? Kleine Teile sind gefährlich wegen … | ihrer Geschwindigkeit. | ihres Gewichts. | ihrer Temperatur. # 28.000 km/h.
-? Alte Raketenstufen explodierten, weil … | sie noch Treibstoff enthielten. | sie abgeschossen wurden. | sie zusammenstießen. # «weil noch Treibstoff im Tank war».
-? Die Gefahr für Menschen auf der Erde … | ist äußerst gering. | nimmt stark zu. | lässt sich nicht einschätzen. # Es más probable que te caiga un rayo.
-? Eine Kettenreaktion würde … | sich langsam entwickeln. | in wenigen Stunden ablaufen. | nur im Film vorkommen. # «schleichend über Jahrzehnte».
-? Das Aufräumen scheitert bisher vor allem an … | rechtlichen Fragen. | fehlender Technik. | den hohen Kosten. # «Die eigentliche Hürde ist juristisch».
-? Geräte zum Einsammeln von Schrott … | könnten für militärisch gehalten werden. | wurden bereits verboten. | erzeugen beim Einsatz selbst neuen Müll. # «einer Waffe zum Verwechseln ähnlich».
-? Die Satelliten privater Firmen hält er für … | weniger problematisch, als viele meinen. | die größte Bedrohung für die Raumfahrt. | überflüssig. # Vuelan bajo y caen solos.
-? Er kritisiert, dass … | die Absprachen im All unzureichend sind. | die Betreiber keine Mails schreiben. | der Staat zu viel reguliert. # No hay reglas de tráfico vinculantes.
+n Teile unter zehn Zentimetern werden einzeln verfolgt. # Solo los mayores; los pequeños no se ven.
+s Selbst kleine Teile können großen Schaden anrichten. # Por la velocidad.
+k Beim Abschuss des Satelliten 2007 wurde die Raumstation beschädigt. # No se dice.
+s Vom Blitz getroffen zu werden ist wahrscheinlicher, als von Weltraumschrott. # «um ein Vielfaches».
+k Der Hausbesitzer in Florida hat vor Gericht gewonnen. # Demandó; el resultado no se dice.
+n Eine Kettenreaktion würde innerhalb weniger Stunden ablaufen. # «schleichend über Jahrzehnte».
+n Alte Satelliten darf jeder einsammeln, der die Technik dafür hat. # Pertenecen siempre al Estado que los lanzó.
+k Neue Verkehrsregeln für das All sollen bald beschlossen werden. # Solo critica que no existen.
+s Die Satelliten privater Firmen findet Herr Harnisch weniger schlimm als andere Fachleute. # «weniger schwarz als andere».
 ## 19 | einer Dramaturgin
 @
 M1: Willkommen bei „Vorhang auf“. Bei mir ist Esther Kolbeck, sie ist Dramaturgin an einem Stadttheater. Frau Kolbeck, meine Mutter fragt immer noch, was Sie eigentlich den ganzen Tag tun.
@@ -490,15 +490,15 @@ M1: Wie war das im Supermarkt?
 F1: Großartig und furchtbar. Mitten im Liebesdrama kam eine Durchsage über Hackfleisch. Das Publikum hat Tränen gelacht, die Schauspieler haben einfach mitgespielt. So lebendig ist es bei uns im Saal selten.
 M1: Was wünschen Sie sich vom Publikum?
 F1: Dass es widerspricht. Applaus ist schön, aber wenn sich zwei Fremde an der Garderobe streiten, was der Schluss bedeutet, dann haben wir unsere Arbeit getan.
-? In den Proben versucht Frau Kolbeck, … | wie ein unwissender Zuschauer zu denken. | die Schauspieler zu loben. | den Regisseur bei der Arbeit zu ersetzen. # «mich dumm zu stellen».
-? Der Regisseur des „Hamlet“ … | hat ihre Kritik am Ende berücksichtigt. | hat die Zusammenarbeit beendet. | hat ihr herzlich gedankt. # De cuatro horas a 2:50.
-? Bei der Planung der Stücke … | muss man viele Bedingungen beachten. | entscheidet sie allein. | zählt nur der finanzielle Erfolg. # «Durch Kompromisse».
-? Zuschauer bleiben weg, wenn sie … | sich nicht klug genug fühlen. | moderne Stücke sehen müssen. | zu lange sitzen müssen. # «das Gefühl, geprüft zu werden».
-? Klassiker zu verändern findet sie … | in Ordnung, wenn es einen Sinn hat. | auch dann falsch, wenn es gut gemacht ist. | immer interessant. # «Allerdings verlange ich einen Grund».
-? Ohne staatliche Unterstützung … | könnten sich nur Wohlhabende Theater leisten. | würden bessere Stücke gespielt. | gäbe es keine Schauspieler mehr. # Entradas de más de cien euros.
-? Das Theater soll ihrer Meinung nach … | auf die Menschen zugehen. | weniger Geld verlangen. | sich nicht rechtfertigen müssen. # «die Türen weit öffnen».
-? Die Durchsage im Supermarkt … | sorgte für Heiterkeit. | unterbrach die Vorstellung ganz. | war mit dem Theater abgesprochen. # «Tränen gelacht».
-? Ihr Ziel ist erreicht, wenn das Publikum … | über das Stück diskutiert. | lange klatscht. | den Schluss versteht. # Dos desconocidos discutiendo.
+s Frau Kolbeck prüft in den Proben, ob das Publikum alles verstehen kann. # «mich dumm zu stellen».
+n Nach dem Streit wollte der Regisseur nicht mehr mit ihr arbeiten. # «er arbeitet wieder mit mir».
+n Komödien stehen vor allem wegen der Schulen auf dem Spielplan. # Para las escuelas, el clásico; la comedia llena la caja.
+k Das Theater sucht zurzeit neue Schauspieler. # Solo dice que son dieciocho.
+s Vor den Aufführungen bekommen die Zuschauer eine leicht verständliche Erklärung. # Diez minutos, sin palabras raras.
+n Ein Klassiker sollte so gespielt werden, wie er geschrieben wurde. # Se puede cambiar si hay un motivo.
+k Die Eintrittspreise des Theaters sind zuletzt gestiegen. # Habla de cuánto costarían sin subvención.
+s Die Störung im Supermarkt hat das Publikum amüsiert. # «Tränen gelacht».
+k Nach den Vorstellungen gibt es Gespräche mit den Schauspielern. # Solo desea que el público discuta.
 ## 20 | einem Botaniker
 @
 F1: Willkommen bei „Wurzeln und Wissen“. Ich spreche mit Doktor Paul Ringelnatz, nein, nicht verwandt, er leitet eine Samenbank in Niedersachsen. Herr Ringelnatz, was lagert bei Ihnen?
@@ -517,12 +517,12 @@ F1: Können Privatleute etwas beitragen?
 M1: Sie tun es längst. Ohne Kleingärtner wären Hunderte Gemüsesorten verloren. Eine Dame aus der Lausitz schickte mir eine Bohne, die ihre Familie seit 1890 vererbt, zusammen mit dem Hochzeitsgeschirr. In keinem Archiv der Welt war sie verzeichnet.
 F1: Haben Sie die gegessen?
 M1: Selbstverständlich, nachdem wir sie vermehrt hatten. Nussig, ein bisschen süß. Wissen Sie, Menschen schützen nur, was sie kennen. Wer einmal so eine Bohne gekostet hat, braucht von mir keinen Vortrag mehr.
-? In der Samenbank liegen auch Pflanzen, die … | es in der Natur nicht mehr gibt. | im Supermarkt verkauft werden. | erst gezüchtet werden sollen. # «draußen bereits verschwunden».
-? Gefährlich findet Herr Ringelnatz, dass … | die Ernährung auf wenigen Pflanzen beruht. | zu viele Sorten angebaut werden. | Pflanzen immer weniger Kalorien haben. # Arroz, trigo y maíz.
-? Das Gras aus Indien … | wirkte unbedeutend, war aber entscheidend. | übertrug eine Krankheit. | ersetzte den Reis als Nahrung. # Mickrig, pero salvó la cosecha.
-? Am aufwendigsten ist … | die regelmäßige Erneuerung der Samen. | das Einfrieren der Samen. | die Suche nach neuen Pflanzen. # «Das ist die wahre Arbeit».
-? Der Bunker in Spitzbergen … | dient als Reserve für andere Sammlungen. | steht allen Forschern offen. | ersetzt die übrigen Samenbanken. # «eine Sicherungskopie».
-? Aus dem Bunker wurden Samen geholt, weil … | eine andere Sammlung nicht mehr erreichbar war. | eine Krankheit ausgebrochen war. | der Bunker selbst nicht mehr sicher genug war. # Alepo.
-? Pflanzen auf dem Feld haben den Vorteil, dass sie … | sich weiterentwickeln. | mehr Geld einbringen. | länger haltbar sind. # «passt sich ständig an».
-? Die Bohne aus der Lausitz … | war der Wissenschaft unbekannt. | stammte aus einem Archiv. | wurde auf einer Hochzeit entdeckt. # «In keinem Archiv der Welt».
-? Zum Schluss betont er, dass … | persönliche Erfahrung mehr bewirkt als Worte. | alte Sorten gesünder sind als die modernen. | mehr Vorträge nötig wären. # Quien la prueba no necesita charlas.
+s In der Samenbank gibt es auch Pflanzen, die in der Natur ausgestorben sind. # «draußen bereits verschwunden».
+n Weltweit werden immer mehr Sorten von Reis, Weizen und Mais angebaut. # Cada vez menos.
+s Eine einzige Probe rettete die Reisernte in Asien. # «nur eine einzige half».
+n Das Einfrieren der Samen macht die meiste Arbeit. # Es la parte fácil.
+k Herr Ringelnatz hat den Bunker in Spitzbergen schon besucht. # No lo dice.
+n In Spitzbergen können Forscher Samen aus allen Ländern bestellen. # Solo accede quien los llevó.
+k Alte Tomatensorten sind anfälliger für Krankheiten als neue. # Habla de aspecto e ingresos.
+k Die Bohne aus der Lausitz wird heute im Handel verkauft. # Solo cuenta que la multiplicaron y la probaron.
+s Private Gärtner haben viele Gemüsesorten vor dem Verschwinden bewahrt. # «Ohne Kleingärtner wären Hunderte Gemüsesorten verloren».

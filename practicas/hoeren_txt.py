@@ -2,6 +2,7 @@
 #   ## k [| datos]     empieza la práctica k (datos: moderador e invitados, o tema del audio)
 #   @                  empieza un audio; debajo, el guion («F1: …», una línea sin prefijo sigue el mismo hablante)
 #   r/f frase # exp    Richtig / Falsch          ? frase | correcta | mala | mala # exp
+#   s/n/k frase # exp  Stimmt / Stimmt nicht / Dazu wird nichts gesagt («keine Angabe»)
 #   1/2/3 frase # exp  quién lo dice o de qué libro es          b frase   ejemplo resuelto (opción 1)
 import os, re
 from pbase import *
@@ -18,7 +19,7 @@ def lee(nombre):
             assert int(d[0])==len(out)+1,donde
             out.append([d[1:],None,[]]); continue
         if l=="@": out[-1][2].append([[],[]]); continue
-        m=re.match(r"^([rfb123?]) (.*)$",l)
+        m=re.match(r"^([rfsnkb123?]) (.*)$",l)
         if not m:
             assert not out[-1][2][-1][1],donde   # el guion va antes que las preguntas
             out[-1][2][-1][0].append(l); continue
@@ -36,10 +37,11 @@ def item(q,quienes=None,audio=None):
     t,p,o,exp=q
     if t=="?": return H.Q(p,o,0,exp,audio)
     if t in "rf": return H.rf(p,t,exp,audio)
+    if t in "snk": return H.Q(p,["Stimmt","Stimmt nicht","Dazu wird nichts gesagt"],"snk".index(t),exp,audio)
     return H.Q(p,list(quienes),int(t)-1,exp,audio)
 
 def practicas(nivel,N,minutos,consigna,titulo,veces,tipos,quienes=None,trozos=1):
-    """tipos: letras esperadas en cada audio («r?» = una R/F y una a/b/c; «1» = asociar). titulo: del audio."""
+    """tipos: letras esperadas en cada audio («r?» = una R/F y una a/b/c; «s» = Stimmt/Stimmt nicht/nada; «1» = asociar). titulo: del audio."""
     out=[]
     for k,(datos,bei,seg) in enumerate(lee("%s_t%d"%(nivel.lower(),N)),1):
         base="g%st%dp%d"%(nivel.lower(),N,k); donde=(base,)
@@ -47,7 +49,7 @@ def practicas(nivel,N,minutos,consigna,titulo,veces,tipos,quienes=None,trozos=1)
         op=quienes(datos) if quienes else None
         items=[];extra={}
         for i,(g,qs) in enumerate(seg,1):
-            pat="".join("1" if q[0] in "123" else "r" if q[0] in "rf" else "?" for q in qs)
+            pat="".join("1" if q[0] in "123" else "r" if q[0] in "rf" else "s" if q[0] in "snk" else "?" for q in qs)
             assert pat==tipos,(donde,i,pat)
             au=H.A(base+("-%d"%i if trozos>1 else ""),veces,g,titulo%i if "%" in titulo else titulo)
             if trozos>1: items+=[item(q,op,au if j==0 else None) for j,q in enumerate(qs)]

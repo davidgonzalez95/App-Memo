@@ -259042,94 +259042,94 @@
      },
      "items": [
       {
-       "p": "Für die Forschung besonders wertvoll sind …",
+       "p": "Alltagsgegenstände sind für Frau Lassen aufschlussreicher als Gold.",
        "o": [
-        "Dinge aus dem täglichen Leben.",
-        "große Teile der Ladung.",
-        "Gegenstände aus Gold."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Un zapato de cuero, una olla con restos."
+       "exp": "Un zapato de cuero o una olla con restos cuentan cómo se vivía."
       },
       {
-       "p": "In der Ostsee sind Wracks gut erhalten, weil …",
+       "p": "Im Mittelmeer sind alte Schiffe ebenso gut erhalten wie in der Ostsee.",
        "o": [
-        "ein schädliches Tier dort kaum lebt.",
-        "dort wenig gefischt wird.",
-        "das Wasser sehr kalt ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "El Schiffsbohrwurm, por la poca sal."
+       "c": 1,
+       "exp": "Allí suele quedar solo la carga."
       },
       {
-       "p": "Ihre Arbeit besteht hauptsächlich aus …",
+       "p": "Frau Lassen verbringt den größten Teil ihrer Arbeitszeit unter Wasser.",
        "o": [
-        "Tätigkeiten an Land.",
-        "der Reparatur von Schiffen.",
-        "Tauchgängen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cien horas de escritorio por una de buceo."
       },
       {
-       "p": "Wracks werden heute meist nicht gehoben, weil …",
+       "p": "Für das Tauchen in der Ostsee hat Frau Lassen eine besondere Prüfung abgelegt.",
        "o": [
-        "es verboten ist.",
-        "das Material dabei Schaden nimmt.",
-        "die Technik dafür fehlt."
-       ],
-       "c": 1,
-       "exp": "«zerfällt an der Luft»."
-      },
-      {
-       "p": "Die Forscher arbeiten stattdessen mit …",
-       "o": [
-        "alten Zeichnungen.",
-        "Nachbauten aus Holz.",
-        "digitalen Nachbildungen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«dreidimensionale Modelle»."
+       "exp": "No habla de su formación como buceadora."
       },
       {
-       "p": "Den größten Schaden verursacht …",
+       "p": "Wracks an Land zu erhalten, ist langwierig und teuer.",
        "o": [
-        "der Diebstahl.",
-        "die Fischerei.",
-        "der Schiffsverkehr."
-       ],
-       "c": 1,
-       "exp": "Las redes por el fondo."
-      },
-      {
-       "p": "Der Klimawandel wirkt sich aus, indem …",
-       "o": [
-        "die Stürme zunehmen.",
-        "sich eine Tierart ausbreitet.",
-        "der Meeresspiegel sinkt."
-       ],
-       "c": 1,
-       "exp": "El gusano avanza hacia el este."
-      },
-      {
-       "p": "Das Schiff ohne Namen beschäftigt Frau Lassen, weil …",
-       "o": [
-        "eine Frage dazu offen ist.",
-        "sie es selbst gefunden hat.",
-        "es besonders alt ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "El zapato de niño."
+       "exp": "«dauert Jahrzehnte und verschlingt Millionen»."
       },
       {
-       "p": "Hobbytaucher sollen Funde liegen lassen, weil …",
+       "p": "Die größten Schäden an den Wracks verursachen Diebe.",
        "o": [
-        "sie dem Staat gehören.",
-        "nur der Zusammenhang sie aussagekräftig macht.",
-        "sie für ungeübte Taucher gefährlich sein können."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Sin el lugar del hallazgo, casi sin valor."
+       "exp": "Las redes de pesca hacen más daño que los saqueadores."
+      },
+      {
+       "p": "Zum Schutz der Wracks wurden in der Ostsee Gebiete für die Fischerei gesperrt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que las redes dañan; no menciona zonas cerradas."
+      },
+      {
+       "p": "Das namenlose Handelsschiff ist in einem Sturm untergegangen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se dice cómo se hundió."
+      },
+      {
+       "p": "Viele Fundorte wurden durch Hinweise von Hobbytauchern bekannt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«Die Hälfte unserer Fundstellen»."
       }
      ]
     }
@@ -259213,94 +259213,94 @@
      },
      "items": [
       {
-       "p": "Vor einem Ausbruch können Forscher …",
+       "p": "Ob ein Vulkan in den nächsten Tagen ausbricht, lässt sich zuverlässig bestimmen.",
        "o": [
-        "keinerlei Anzeichen erkennen.",
-        "Veränderungen feststellen, aber keinen Zeitpunkt nennen.",
-        "den Zeitpunkt auf wenige Tage genau berechnen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Tres días, tres meses o nunca."
+       "exp": "Tres días, tres meses o nunca: no se sabe."
       },
       {
-       "p": "Als besonders belastend empfindet Herr Hauck …",
+       "p": "Eine unnötige Warnung kann dazu führen, dass man späteren Warnungen nicht mehr glaubt.",
        "o": [
-        "die Verantwortung bei Empfehlungen.",
-        "den Streit mit Kollegen.",
-        "die Hitze am Krater."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Avisar demasiado pronto o demasiado tarde."
-      },
-      {
-       "p": "Eine unnötige Evakuierung hätte zur Folge, dass …",
-       "o": [
-        "der Forscher seine Stelle verliert.",
-        "die Bevölkerung das Vertrauen verliert.",
-        "es zu Plünderungen kommt."
-       ],
-       "c": 1,
        "exp": "«beim nächsten Mal glaubt uns keiner»."
       },
       {
-       "p": "Am gefährlichsten ist bei einem Ausbruch …",
+       "p": "Herr Hauck wurde nach einer falschen Empfehlung öffentlich kritisiert.",
        "o": [
-        "der Strom aus flüssiger Lava.",
-        "eine Mischung aus Asche und Gas.",
-        "das Erdbeben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Habla de noches sin dormir, no de críticas públicas."
+      },
+      {
+       "p": "Wolken aus Gas und Asche sind gefährlicher als Lava.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "De la lava casi siempre se puede escapar."
+      },
+      {
+       "p": "Die Bauern am Ätna erhalten bei Schäden Geld vom Staat.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo habla de la tierra fértil y el vino."
+      },
+      {
+       "p": "In der Eifel ist kein Vulkanismus mehr nachweisbar.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Las nubes que destruyeron Pompeya."
+       "exp": "Siguen subiendo burbujas en el Laacher See."
       },
       {
-       "p": "Menschen leben an Vulkanen, weil …",
+       "p": "Die Vulkane in der Eifel werden heute genauer überwacht als früher.",
        "o": [
-        "sie die Gefahr nicht kennen.",
-        "Grundstücke dort besonders billig zu haben sind.",
-        "die Landwirtschaft dort gute Erträge bringt."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«deutlich gründlicher als früher»."
+      },
+      {
+       "p": "Einige arme Länder haben bereits Messgeräte aus Europa bekommen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Suelos fértiles."
+       "exp": "Solo dice que la mayoría de los volcanes no tiene aparatos."
       },
       {
-       "p": "Der Vulkanismus in der Eifel …",
+       "p": "Herr Hauck ist froh, dass er kaum noch in den Krater steigen muss.",
        "o": [
-        "gilt nicht als erloschen.",
-        "bedroht akut die Bevölkerung.",
-        "wurde erst vor Kurzem entdeckt."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Burbujas de gas en el Laacher See."
-      },
-      {
-       "p": "In der Eifel wird heute …",
-       "o": [
-        "weniger geforscht als früher.",
-        "mehr gebaut als früher.",
-        "genauer beobachtet als früher."
-       ],
-       "c": 2,
-       "exp": "«deutlich gründlicher»."
-      },
-      {
-       "p": "Durch die Satelliten …",
-       "o": [
-        "ist Herr Hauck seltener vor Ort.",
-        "sind Fehler ausgeschlossen.",
-        "sind die Kosten gestiegen."
-       ],
-       "c": 0,
-       "exp": "«In den Krater steige ich nur noch selten»."
-      },
-      {
-       "p": "Herr Hauck kritisiert, dass …",
-       "o": [
-        "viele Vulkane nicht überwacht werden.",
-        "zu viel Geld in die Forschung fließt.",
-        "Touristen zu nah herangehen."
-       ],
-       "c": 0,
-       "exp": "La mayoría no tiene aparatos."
+       "c": 1,
+       "exp": "«Ein bisschen vermisse ich es schon»."
       }
      ]
     }
@@ -259392,94 +259392,94 @@
      },
      "items": [
       {
-       "p": "In die Werkstatt kehrte Frau Noll zurück, weil …",
+       "p": "Frau Noll wollte schon als Kind Orgelbauerin werden.",
        "o": [
-        "der Betrieb verkauft werden sollte.",
-        "ihr Vater es verlangte.",
-        "sie im Studium scheiterte."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Al querer venderlo el padre."
+       "c": 1,
+       "exp": "Primero se escapó y estudió ingeniería mecánica."
       },
       {
-       "p": "Ihre technische Ausbildung …",
+       "p": "Was sie im Studium gelernt hat, hilft ihr heute im Beruf.",
        "o": [
-        "hat sie nicht beendet.",
-        "bereut sie heute.",
-        "hält sie für hilfreich."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«Unbedingt»."
       },
       {
-       "p": "Am meisten Aufwand macht …",
+       "p": "Den Klang der Pfeifen stellt man oft nachts ein, weil es dann still ist.",
        "o": [
-        "der Transport.",
-        "das Zusammenbauen der Teile.",
-        "die Arbeit am Klang."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
-       "exp": "Entonar cada tubo."
-      },
-      {
-       "p": "Nachts wird gearbeitet, weil …",
-       "o": [
-        "tagsüber Gottesdienste stattfinden.",
-        "absolute Ruhe nötig ist.",
-        "es dann kühler ist."
-       ],
-       "c": 1,
+       "c": 0,
        "exp": "«Dabei darf niemand auch nur husten»."
       },
       {
-       "p": "In Deutschland verdient der Betrieb hauptsächlich mit …",
+       "p": "Der Betrieb baut die meisten neuen Orgeln für deutsche Kirchen.",
        "o": [
-        "der Erneuerung alter Orgeln.",
-        "neuen Instrumenten.",
-        "Konzerten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "«leben wir von Restaurierungen»."
+       "c": 1,
+       "exp": "Van sobre todo a Corea del Sur, Japón y EE. UU."
       },
       {
-       "p": "Der Abbau einer alten Orgel …",
+       "p": "Die Orgeln für Konzertsäle sind teurer als die für Kirchen.",
        "o": [
-        "macht Frau Noll traurig.",
-        "ist gesetzlich geregelt.",
-        "bringt dem Betrieb viel Geld."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No compara precios."
+      },
+      {
+       "p": "Der Abbau alter Orgeln geht Frau Noll nahe.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "«wie eine Beerdigung»."
       },
       {
-       "p": "Digitale Orgeln findet sie …",
+       "p": "Digitale Orgeln lehnt sie grundsätzlich ab.",
        "o": [
-        "für bestimmte Zwecke sinnvoll.",
-        "grundsätzlich schlecht.",
-        "besser als echte Orgeln."
-       ],
-       "c": 0,
-       "exp": "Para practicar en casa."
-      },
-      {
-       "p": "Ein Problem beim Nachwuchs ist, dass …",
-       "o": [
-        "es zu wenige Bewerbungen gibt.",
-        "viele nach der Ausbildung nicht bleiben.",
-        "die Bewerber kein Abitur haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Se van a estudiar."
+       "exp": "Para practicar en casa son ideales."
       },
       {
-       "p": "Über ihr eigenes Orgelspiel sagt sie, dass …",
+       "p": "In ihrer Werkstatt arbeiten mehr Männer als Frauen.",
        "o": [
-        "es die Kollegen begeistert.",
-        "sie jeden Tag übt.",
-        "es nicht besonders gut ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Se marchan cuando toca Bach."
+       "exp": "Solo dice que son once."
+      },
+      {
+       "p": "Die meisten Lehrlinge haben vorher schon Orgel gespielt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que muchos tienen el Abitur."
       }
      ]
     }
@@ -259563,94 +259563,94 @@
      },
      "items": [
       {
-       "p": "Mit dem Beispiel der Orange zeigt Frau Aras, dass man …",
+       "p": "Laut Frau Aras fragen Menschen zu selten nach den Gründen des anderen.",
        "o": [
-        "die Beweggründe des anderen kennen sollte.",
-        "schnell entscheiden sollte.",
-        "am Ende immer möglichst gerecht teilen muss."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«Man fragt viel zu selten nach dem Warum»."
+       "exp": "El ejemplo de la naranja."
       },
       {
-       "p": "Das erste Angebot sollte man machen, wenn man …",
+       "p": "Man sollte immer als Erster ein Angebot machen.",
        "o": [
-        "den Wert der Sache einschätzen kann.",
-        "den Verhandlungspartner persönlich kennt.",
-        "unter Zeitdruck steht."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "«Vorausgesetzt, Sie kennen den Markt»."
+       "c": 1,
+       "exp": "Solo si se conoce el mercado."
       },
       {
-       "p": "Frauen fordern für sich selbst weniger, weil sie …",
+       "p": "Wenn Frauen für ihr Team verhandeln, geben sie schneller nach als Männer.",
        "o": [
-        "mit negativen Reaktionen rechnen.",
-        "schlechter vorbereitet sind.",
-        "weniger Interesse an Geld haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Se las ve como antipáticas."
-      },
-      {
-       "p": "Wenn Frauen für andere verhandeln, …",
-       "o": [
-        "geben sie schneller nach, als wenn es um sie selbst geht.",
-        "wirken sie unsympathisch.",
-        "sind sie genauso durchsetzungsfähig wie Männer."
-       ],
-       "c": 2,
+       "c": 1,
        "exp": "«genauso hart»."
       },
       {
-       "p": "Gespielte Wut …",
+       "p": "Frauen in Führungspositionen verhandeln besser als andere Frauen.",
        "o": [
-        "bringt niemals Vorteile.",
-        "schadet der langfristigen Beziehung.",
-        "ist erfolgreicher als Schweigen."
-       ],
-       "c": 1,
-       "exp": "«zerstört das Vertrauen»."
-      },
-      {
-       "p": "Nachdem man eine Zahl genannt hat, soll man …",
-       "o": [
-        "sie gut begründen.",
-        "eine Pause aushalten.",
-        "sofort nachfragen."
-       ],
-       "c": 1,
-       "exp": "«sagen Sie nichts mehr»."
-      },
-      {
-       "p": "Bei ihrer Tochter …",
-       "o": [
-        "wendet sie ihre Methoden erfolgreich an.",
-        "gibt sie grundsätzlich nach.",
-        "nützt ihr das Fachwissen kaum."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "La niña tiene tiempo infinito."
+       "exp": "No distingue por cargos."
       },
       {
-       "p": "Bei Verhandlungen per Mail …",
+       "p": "Schweigen nützt mehr als gespielter Ärger.",
        "o": [
-        "entstehen leicht Missverständnisse.",
-        "bleibt man sachlicher.",
-        "einigt man sich schneller."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«liest man Unfreundlichkeit hinein»."
+       "exp": "«Viel wirksamer ist Schweigen»."
       },
       {
-       "p": "Eine Verhandlung ist gelungen, wenn …",
+       "p": "Frau Aras hat mit ihrer Tochter Experimente für ihre Forschung gemacht.",
        "o": [
-        "man sein Ziel ganz erreicht hat.",
-        "alle vollkommen glücklich sind.",
-        "beide Seiten Zugeständnisse gemacht haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Ambos un poco insatisfechos."
+       "exp": "Solo cuenta que en casa tiene poco éxito."
+      },
+      {
+       "p": "Bei Mails versteht man den anderen leicht falsch.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Falta el tono de voz."
+      },
+      {
+       "p": "Verhandlungen per Video führen häufiger zu einer Einigung als Telefonate.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No habla de vídeo; solo de una llamada previa."
+      },
+      {
+       "p": "Eine Verhandlung ist gelungen, wenn eine Seite jubelt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Entonces la otra se vengará."
       }
      ]
     }
@@ -259742,94 +259742,94 @@
      },
      "items": [
       {
-       "p": "Frau Winterberg verdankt ihr Können …",
+       "p": "Frau Winterberg wurde mit einem besonders guten Geruchssinn geboren.",
        "o": [
-        "ihrer Familie.",
-        "einer besonderen Begabung.",
-        "ständigem Üben."
-       ],
-       "c": 2,
-       "exp": "«Das lernt man wie Vokabeln»."
-      },
-      {
-       "p": "Bei neuen Aufträgen muss sie zunächst …",
-       "o": [
-        "die Vorstellungen des Kunden deuten.",
-        "einen Namen finden.",
-        "die Kosten der Rohstoffe berechnen."
-       ],
-       "c": 0,
-       "exp": "«Übersetzungsarbeit»."
-      },
-      {
-       "p": "Ob ein Duft verkauft wird, hängt ab von …",
-       "o": [
-        "der Reaktion von Testpersonen.",
-        "ihrem eigenen Urteil.",
-        "der Zahl der Versuche."
-       ],
-       "c": 0,
-       "exp": "«ein Test mit Verbrauchern»."
-      },
-      {
-       "p": "Künstliche Duftstoffe …",
-       "o": [
-        "verursachen mehr Allergien.",
-        "können umweltfreundlicher sein.",
-        "verwendet sie ungern."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«schonen in solchen Fällen die Natur»."
+       "exp": "«Meine Nase ist durchschnittlich»."
       },
       {
-       "p": "Das meiste Geld verdient die Branche mit …",
+       "p": "Die Kunden sagen oft nicht genau, wie ein Duft riechen soll.",
        "o": [
-        "teuren Parfüms.",
-        "Düften für Geschäfte, Hotels und Restaurants.",
-        "Produkten für den Haushalt und die Körperpflege."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«wie der erste Ferientag»."
+      },
+      {
+       "p": "Frau Winterberg darf Aufträge ablehnen, die ihr nicht gefallen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Detergente, champú, limpiadores."
+       "exp": "No lo menciona."
       },
       {
-       "p": "Düfte für Waschmittel sind schwierig, weil sie …",
+       "p": "Ihr persönlich bester Duft wurde ein großer Verkaufserfolg.",
        "o": [
-        "sehr billig sein müssen.",
-        "niemanden stören dürfen.",
-        "hohe Temperaturen aushalten müssen."
-       ],
-       "c": 2,
-       "exp": "Sesenta grados."
-      },
-      {
-       "p": "Was wir als sauber empfinden, …",
-       "o": [
-        "ist angeboren.",
-        "ist kulturell geprägt.",
-        "hängt vom Alter ab."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
+       "exp": "Nadie lo quiso."
+      },
+      {
+       "p": "Künstliche Duftstoffe können die Natur schonen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Para algunos aceites habría que talar árboles raros."
+      },
+      {
+       "p": "Natürliche Öle machen ein Parfüm deutlich teurer.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Habla de alergias y árboles, no del precio."
+      },
+      {
+       "p": "Ein Duft für Waschmittel ist einfacher herzustellen als ein Parfüm.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "«technisch sogar anspruchsvoller»."
+      },
+      {
+       "p": "Ihre Kollegen verzichten bei der Arbeit ebenfalls auf Parfüm.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo habla de lo que hace ella."
+      },
+      {
+       "p": "Welche Gerüche als sauber gelten, ist von Land zu Land verschieden.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
        "exp": "Alemania frente a España."
-      },
-      {
-       "p": "Eine Erkältung bedeutet für sie, dass sie …",
-       "o": [
-        "besser riechen lernt.",
-        "ihren Beruf nicht ausüben kann.",
-        "andere anstecken könnte."
-       ],
-       "c": 1,
-       "exp": "Como un pianista con la mano rota."
-      },
-      {
-       "p": "Beim Kauf eines Parfüms rät sie, …",
-       "o": [
-        "sich Zeit zu lassen.",
-        "mehrere zu vergleichen.",
-        "dem ersten Eindruck zu folgen."
-       ],
-       "c": 0,
-       "exp": "«Kaufen Sie nie sofort»."
       }
      ]
     }
@@ -259913,94 +259913,94 @@
      },
      "items": [
       {
-       "p": "An Fernsehkrimis stört Herrn Tessmer, dass …",
+       "p": "In der Wirklichkeit dauern Untersuchungen länger als im Krimi.",
        "o": [
-        "zu viel Gewalt gezeigt wird.",
-        "alles viel zu schnell geht.",
-        "die Täter zu sympathisch sind."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Algunas, semanas."
+      },
+      {
+       "p": "Wenn eine DNA-Spur fehlt, haben die Ermittler meistens schlecht gearbeitet.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "En realidad, semanas."
+       "exp": "A menudo el autor llevaba guantes."
       },
       {
-       "p": "Wenn keine DNA gefunden wird, …",
+       "p": "DNA kann an einen Ort gelangen, an dem die Person nie war.",
        "o": [
-        "wird der Angeklagte in der Regel freigesprochen.",
-        "wird der Fall eingestellt.",
-        "wirft man den Ermittlern Nachlässigkeit vor."
-       ],
-       "c": 2,
-       "exp": "«gilt das als Schlamperei»."
-      },
-      {
-       "p": "Ein DNA-Treffer …",
-       "o": [
-        "beweist nicht, dass jemand die Tat begangen hat.",
-        "ist häufig falsch.",
-        "verrät auch den genauen Zeitpunkt der Tat."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "No dice cuándo ni por qué."
+       "exp": "Por ejemplo, con un billete."
       },
       {
-       "p": "Am Tatort soll man zuerst …",
+       "p": "Die meisten Gerichte lassen DNA-Spuren von einem zweiten Labor prüfen.",
        "o": [
-        "Fotos machen.",
-        "den Raum sichern.",
-        "nichts berühren."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«Hände in die Hosentaschen»."
+       "exp": "No se menciona."
       },
       {
-       "p": "Spuren werden am häufigsten zerstört durch …",
+       "p": "Die meisten Spuren am Tatort zerstören die Täter.",
        "o": [
-        "die Täter selbst.",
-        "Regen und schlechtes Wetter.",
-        "Menschen, die helfen wollen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Las personas que quieren ayudar."
+      },
+      {
+       "p": "Herr Tessmer hat wegen der Belastung schon einmal an einen Berufswechsel gedacht.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Los que ordenan o tapan."
+       "exp": "Habla de la carga, no de dejarlo."
       },
       {
-       "p": "Besonders nahe gehen ihm …",
+       "p": "Zur Psychologin gehen nur die Mitarbeiter, die das möchten.",
        "o": [
-        "Zeichen des normalen Lebens.",
-        "die Gespräche mit Angehörigen.",
-        "die Toten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Una mesa puesta, una lista de la compra."
-      },
-      {
-       "p": "Die Termine bei der Psychologin …",
-       "o": [
-        "finden nur auf Wunsch statt.",
-        "nutzen nur wenige.",
-        "sind für alle Pflicht."
-       ],
-       "c": 2,
+       "c": 1,
        "exp": "«und zwar alle»."
       },
       {
-       "p": "Der alte Mordfall wurde gelöst dank …",
+       "p": "Der Täter von 1987 lebte zuletzt im Ausland.",
        "o": [
-        "der Gründlichkeit einer Kollegin.",
-        "der Aussage eines neuen Zeugen.",
-        "eines Geständnisses."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se dice nada de él."
+      },
+      {
+       "p": "Ohne die Sorgfalt einer Kollegin wäre ein alter Mordfall nicht gelöst worden.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "Guardó una colilla."
-      },
-      {
-       "p": "Wer in dem Beruf arbeiten will, braucht vor allem …",
-       "o": [
-        "Geduld.",
-        "künstlerisches Talent.",
-        "ein Chemiestudium."
-       ],
-       "c": 0,
-       "exp": "Aguantar horas sin encontrar nada."
       }
      ]
     }
@@ -260092,94 +260092,94 @@
      },
      "items": [
       {
-       "p": "Dass die Menschen älter werden, …",
+       "p": "Frau Marwitz hält die Alterung der Gesellschaft für ein Unglück.",
        "o": [
-        "überrascht sie nicht.",
-        "hält sie für eine Gefahr für die Wirtschaft.",
-        "bewertet Frau Marwitz grundsätzlich positiv."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«ein riesiger Erfolg»."
       },
       {
-       "p": "Die niedrige Lebenserwartung um 1880 erklärt sich durch …",
+       "p": "Um 1880 konnten Menschen, die ihre Kindheit überlebten, relativ alt werden.",
        "o": [
-        "fehlende Statistiken.",
-        "schwere körperliche Arbeit.",
-        "die hohe Kindersterblichkeit."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
-       "exp": "Baja la media."
+       "c": 0,
+       "exp": "Sesenta o setenta años."
       },
       {
-       "p": "Schwer vorherzusagen ist …",
+       "p": "Wie viele Menschen einwandern werden, lässt sich kaum voraussagen.",
        "o": [
-        "wie viele alte Menschen es gibt.",
-        "wie lange die Menschen leben.",
-        "wie viele Menschen einwandern."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Depende de guerras y crisis."
       },
       {
-       "p": "An den Medien kritisiert sie, dass sie …",
+       "p": "Die Berechnungen von Frau Marwitz werden von der Regierung bezahlt.",
        "o": [
-        "nur extreme Ergebnisse erwähnen.",
-        "das Thema ignorieren.",
-        "falsche Zahlen erfinden."
-       ],
-       "c": 0,
-       "exp": "«nur die dramatischste»."
-      },
-      {
-       "p": "Finanzielle Hilfen führen vor allem dazu, dass Kinder …",
-       "o": [
-        "in größeren Wohnungen aufwachsen können.",
-        "besser betreut werden.",
-        "zu einem früheren Zeitpunkt geboren werden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«bloß früher, nicht mehr davon»."
+       "exp": "No se menciona."
       },
       {
-       "p": "Junge Menschen ärgern sich darüber, dass …",
+       "p": "Finanzielle Hilfen führen dazu, dass Familien deutlich mehr Kinder bekommen.",
        "o": [
-        "die Renten zu hoch sind.",
-        "nichts unternommen wird.",
-        "ältere Menschen zu lange arbeiten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Se aplazan las reformas."
+       "exp": "Las tienen antes, no más."
       },
       {
-       "p": "Das Beispiel des Bordsteins zeigt, dass …",
+       "p": "In kleinen Städten finden Familien leichter einen Betreuungsplatz.",
        "o": [
-        "Rollstuhlfahrer vergessen werden.",
-        "Umbauten viel Geld kosten.",
-        "Verbesserungen für Ältere allen nützen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Cochecitos y maletas."
+       "exp": "Habla de las viviendas en las ciudades."
       },
       {
-       "p": "Japan sieht Frau Marwitz …",
+       "p": "Junge Menschen möchten, dass die Renten der Älteren gekürzt werden.",
        "o": [
-        "mit gemischten Gefühlen.",
-        "als abschreckendes Beispiel.",
-        "als perfektes Vorbild."
-       ],
-       "c": 0,
-       "exp": "Unos trabajan por gusto, otros por necesidad."
-      },
-      {
-       "p": "Für ihr eigenes Alter ist ihr wichtig, …",
-       "o": [
-        "finanziell abgesichert zu sein.",
-        "sich für Neues zu interessieren.",
-        "mindestens 89 zu werden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«so lange, wie ich noch neugierig bin»."
+       "exp": "No quieren quitar nada a los abuelos."
+      },
+      {
+       "p": "Von Veränderungen für ältere Menschen haben auch Jüngere etwas.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "El bordillo rebajado."
+      },
+      {
+       "p": "In Japan bekommen ältere Arbeitnehmer weniger Lohn als jüngere.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que algunos trabajan porque la pensión no llega."
       }
      ]
     }
@@ -260271,94 +260271,94 @@
      },
      "items": [
       {
-       "p": "Brettspiele sind beliebt, weil …",
+       "p": "Nur wenige Spieleerfinder in Deutschland können von ihrem Beruf leben.",
        "o": [
-        "sie billiger geworden sind.",
-        "sie einen Ausgleich zur digitalen Welt bieten.",
-        "die Auswahl an Computerspielen kleiner geworden ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Lo dice la presentadora."
+      },
+      {
+       "p": "Seit es so viele Bildschirme gibt, werden weniger Brettspiele verkauft.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Todo el día ante la pantalla."
+       "exp": "Las ventas han crecido."
       },
       {
-       "p": "Am Anfang eines Spiels steht für Herrn Prager …",
+       "p": "Herr Prager legt als Erstes das Thema eines Spiels fest.",
        "o": [
-        "eine gewünschte Emotion.",
-        "eine mathematische Idee.",
-        "ein historisches Thema."
-       ],
-       "c": 0,
-       "exp": "«Bei mir meistens mit einem Gefühl»."
-      },
-      {
-       "p": "Das Thema seines Spiels über Bestatter …",
-       "o": [
-        "hat er selbst verworfen.",
-        "wurde vom Verlag ausgetauscht.",
-        "war der Grund für den Erfolg."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Pasó a jardineros."
+       "exp": "Empieza por un sentimiento; el tema llega al final."
       },
       {
-       "p": "Mit Freunden testet er nicht gern, weil sie …",
+       "p": "Das Spiel über Gärtner hat einen Preis gewonnen.",
        "o": [
-        "nicht ehrlich genug sind.",
-        "die Regeln schon kennen.",
-        "selten Zeit haben."
-       ],
-       "c": 0,
-       "exp": "«viel zu nett»."
-      },
-      {
-       "p": "Beim Testen beobachtet er vor allem, …",
-       "o": [
-        "wer am häufigsten gewinnt.",
-        "worüber die Spieler am lautesten lachen.",
-        "wann die Spieler das Interesse verlieren."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Cuando cogen el móvil."
+       "exp": "Se vendió muy bien; de premios no dice nada."
       },
       {
-       "p": "Mit den meisten Spielen …",
+       "p": "Beim Testen achtet er mehr auf das Verhalten als auf die Meinung der Spieler.",
        "o": [
-        "verdient man nur wenig.",
-        "verliert man Geld.",
-        "kann man eine Familie ernähren."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«vielleicht ein Monatsgehalt»."
+       "exp": "Se fija en cuándo cogen el móvil."
       },
       {
-       "p": "Ein vollkommen ausgeglichenes Spiel …",
+       "p": "Als Lehrer hat er seine Spiele auch im Unterricht getestet.",
        "o": [
-        "ist seiner Ansicht nach nicht spannend.",
-        "ist für ihn das wichtigste Ziel überhaupt.",
-        "lässt sich nicht berechnen."
-       ],
-       "c": 0,
-       "exp": "«todlangweilig»."
-      },
-      {
-       "p": "Bei kooperativen Spielen stört ihn, dass …",
-       "o": [
-        "oft eine Person bestimmt.",
-        "sie zu lange dauern.",
-        "niemand gewinnen kann."
-       ],
-       "c": 0,
-       "exp": "El más experto manda."
-      },
-      {
-       "p": "Beim Spielen ist Herr Prager …",
-       "o": [
-        "ein geduldiger Lehrer.",
-        "meistens der Sieger.",
-        "ein schlechter Verlierer."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«Bei fremden bin ich unausstehlich»."
+       "exp": "Fue profesor, pero no dice eso."
+      },
+      {
+       "p": "Ein Spiel darf seiner Meinung nach ein wenig ungerecht sein.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«Ein bisschen Ungerechtigkeit gehört dazu»."
+      },
+      {
+       "p": "Kooperative Spiele verkaufen sich besser als andere.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Habla de ventajas y defectos, no de ventas."
+      },
+      {
+       "p": "Seine eigenen Spiele gewinnt er meistens.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Pierde siempre contra sus hijos."
       }
      ]
     }
@@ -260442,94 +260442,94 @@
      },
      "items": [
       {
-       "p": "Im Gefängnis blieb Frau Obermann, weil …",
+       "p": "Frau Obermann hatte von Anfang an vor, lange im Gefängnis zu arbeiten.",
        "o": [
-        "sie keine andere Stelle fand.",
-        "die Schüler dort motiviert waren.",
-        "sie dort mehr verdiente."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Se habían presentado voluntarios."
+       "exp": "Iba para medio año, de sustituta."
       },
       {
-       "p": "Angst hatte sie am Anfang vor …",
+       "p": "Die Gefangenen hatten sich freiwillig für den Unterricht gemeldet.",
        "o": [
-        "der ungewohnten Umgebung.",
-        "aggressiven Schülern.",
-        "einem Notfall."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Ruidos, puertas, llaves."
+       "exp": "«sich um den Platz beworben hatten»."
       },
       {
-       "p": "Viele Gefangene …",
+       "p": "Den Alarmknopf musste sie drücken, weil ein Schüler sie bedrohte.",
        "o": [
-        "haben ihre Leseschwäche verheimlicht.",
-        "wollen nicht lesen lernen.",
-        "haben bereits einen Schulabschluss."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "«ein Leben lang versteckt»."
+       "c": 1,
+       "exp": "Alguien tuvo un ataque epiléptico."
       },
       {
-       "p": "Über die Straftaten ihrer Schüler …",
+       "p": "Die meisten Schüler schaffen den Realschulabschluss beim ersten Versuch.",
        "o": [
-        "informiert sie sich absichtlich nicht.",
-        "darf sie nichts erfahren.",
-        "spricht sie im Unterricht."
-       ],
-       "c": 0,
-       "exp": "Podría ver los expedientes, pero no lo hace."
-      },
-      {
-       "p": "Dass sie den Männern zuhört, bedeutet für sie nicht, dass …",
-       "o": [
-        "sie die Taten verzeiht.",
-        "sie ihnen glaubt.",
-        "sie ihnen helfen kann."
-       ],
-       "c": 0,
-       "exp": "«nicht, dass ich etwas entschuldige»."
-      },
-      {
-       "p": "Für den Unterricht spricht laut Frau Obermann, dass …",
-       "o": [
-        "er die Haft verkürzt.",
-        "die Opfer ihn befürworten.",
-        "er weitere Straftaten verhindert."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Menos reincidencia."
+       "exp": "No da resultados."
       },
       {
-       "p": "Als Problem nennt sie …",
+       "p": "Sie könnte erfahren, welche Taten ihre Schüler begangen haben, will es aber nicht.",
        "o": [
-        "die kleinen Klassen.",
-        "den fehlenden Zugang zum Internet.",
-        "die unfreundlichen Kollegen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«Ich könnte die Akten einsehen, tue es aber nicht»."
+      },
+      {
+       "p": "Einige Opfer haben sich über den Unterricht beschwert.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se menciona."
+      },
+      {
+       "p": "Unterricht im Gefängnis kommt den Staat ihrer Ansicht nach teuer.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Bloqueado por seguridad."
+       "exp": "«Bildung ist die billigere Lösung»."
       },
       {
-       "p": "Private Kontakte zu ehemaligen Schülern …",
+       "p": "Der ehemalige Schüler im Baumarkt hat dort eine Ausbildung gemacht.",
        "o": [
-        "lehnt sie ab.",
-        "vermisst sie sehr.",
-        "hat sie regelmäßig."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Prohibidos, «und das ist richtig so»."
+       "c": 2,
+       "exp": "Solo dice que trabaja allí."
       },
       {
-       "p": "Die Begegnung im Baumarkt war für sie …",
+       "p": "Die Männer lernen, ohne das Internet richtig nutzen zu können.",
        "o": [
-        "ein großer Erfolg.",
-        "eine peinliche Situation.",
-        "ein Schock."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«Davon zehre ich noch heute»."
+       "exp": "Está casi todo bloqueado."
       }
      ]
     }
@@ -260621,94 +260621,94 @@
      },
      "items": [
       {
-       "p": "Am Tunnelbau reizt Herrn Kaltenbach …",
+       "p": "Ein Tunnel lässt sich nicht so genau planen wie eine Brücke.",
        "o": [
-        "die genaue Berechnung.",
-        "das Unvorhersehbare.",
-        "die Größe der Maschinen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
-       "exp": "«Dass man nie genau weiß, was kommt»."
+       "c": 0,
+       "exp": "«Der Berg hält sich nicht immer an dieses Bild»."
       },
       {
-       "p": "Am meisten fürchtet er …",
+       "p": "Herabfallende Felsen machen Herrn Kaltenbach die größten Sorgen.",
        "o": [
-        "Fehler der Maschinen.",
-        "eindringendes Wasser.",
-        "fallende Steine."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Cientos de litros por segundo."
+       "exp": "Le preocupa más el agua."
       },
       {
-       "p": "Viele Arbeiter starben früher …",
+       "p": "Dörfer, deren Quellen versiegen, werden finanziell entschädigt.",
        "o": [
-        "wegen der großen Hitze.",
-        "an den Folgen des Staubs.",
-        "bei Sprengungen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que las fuentes se secan."
+      },
+      {
+       "p": "Früher starben viele Arbeiter durch das Einatmen von Staub.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«starben daran, nicht an Unfällen»."
+      },
+      {
+       "p": "Sprengungen gibt es im Tunnelbau nicht mehr.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«Viele seiner Kollegen starben daran»."
+       "exp": "En tramos cortos sale más barato."
       },
       {
-       "p": "Sprengungen werden heute …",
+       "p": "Manchmal nennt man absichtlich zu niedrige Kosten, um ein Projekt durchzusetzen.",
        "o": [
-        "aus Tradition beibehalten.",
-        "bei kurzen Tunneln noch eingesetzt.",
-        "gar nicht mehr durchgeführt."
-       ],
-       "c": 1,
-       "exp": "Sale más barato."
-      },
-      {
-       "p": "Die geplanten Kosten sind oft zu niedrig, weil …",
-       "o": [
-        "man sonst keine Zustimmung bekäme.",
-        "die Löhne steigen.",
-        "die Ingenieure schlecht rechnen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "«schöngerechnet»."
       },
       {
-       "p": "Mit dem Gestein vom Gotthard …",
+       "p": "Der Bau des Gotthard-Basistunnels dauerte länger als geplant.",
        "o": [
-        "wurden im ganzen Land neue Straßen gebaut.",
-        "wurden Straßen gebaut.",
-        "wurde unter anderem ein See umgestaltet."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Islitas en el Urnersee."
+       "exp": "No habla de la duración."
       },
       {
-       "p": "Die Wärme aus dem Berg …",
+       "p": "Die Wärme im Berg ist bisher nur ein Problem und wird nicht genutzt.",
        "o": [
-        "lässt sich nicht kontrollieren.",
-        "wird heute zum Teil genutzt.",
-        "ist für die Arbeiter kein Problem."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Un invernadero tropical."
+       "exp": "Un invernadero con frutas tropicales."
       },
       {
-       "p": "Am 4. Dezember …",
+       "p": "An der Barbarafeier nehmen auch die Familien der Arbeiter teil.",
        "o": [
-        "ruht auf den Baustellen die Arbeit.",
-        "feiern nur gläubige Arbeiter.",
-        "werden neue Tunnel eröffnet."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Santa Bárbara."
-      },
-      {
-       "p": "Privat vermeidet er Tunnel, weil er …",
-       "o": [
-        "unter Angst leidet.",
-        "dort an seine Arbeit denkt.",
-        "die Aussicht genießen will."
-       ],
-       "c": 1,
-       "exp": "Busca grietas en las paredes."
+       "c": 2,
+       "exp": "Solo menciona a los compañeros no creyentes."
       }
      ]
     }
@@ -260800,94 +260800,94 @@
      },
      "items": [
       {
-       "p": "Der Vorteil einer gedruckten Karte ist, dass sie …",
+       "p": "Auf einer gedruckten Karte findet man auch Dinge, nach denen man nicht gesucht hat.",
        "o": [
-        "einen Überblick bietet.",
-        "den eigenen Standort anzeigt.",
-        "aktueller ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«das große Ganze»."
+       "exp": "«entdeckt Dinge, die man gar nicht gesucht hat»."
       },
       {
-       "p": "Die Nachfrage nach Wanderkarten …",
+       "p": "Nach der Pandemie ging der Verkauf von Wanderkarten wieder stark zurück.",
        "o": [
-        "sinkt ständig.",
-        "ist seit der Pandemie hoch.",
-        "ist so gering wie bei Autokarten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«hat sich seither gehalten»."
+       "exp": "«das Niveau hat sich seither gehalten»."
       },
       {
-       "p": "Karten stellen manches falsch dar, weil …",
+       "p": "Eine gute Karte zeigt alles in der richtigen Größe.",
        "o": [
-        "die Messungen ungenau sind.",
-        "sie sonst nicht lesbar wären.",
-        "sich die Landschaft verändert."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "La carretera sería invisible."
+       "exp": "La carretera no se vería."
       },
       {
-       "p": "Absichtliche Fehler in Karten dienten dazu, …",
+       "p": "Verlage haben wegen kopierter Karten Prozesse geführt.",
        "o": [
-        "Kopien zu erkennen.",
-        "geheime Orte zu verbergen.",
-        "Wanderer zu testen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Explica el truco, no habla de juicios."
+      },
+      {
+       "p": "Der Verlag von Frau Andresen baut keine absichtlichen Fehler ein.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«Hier hat jemand abgeschrieben»."
+       "exp": "«Wir machen das nicht»."
       },
       {
-       "p": "Der Verlag von Frau Andresen verzichtet darauf, weil …",
+       "p": "Die Ehrenamtlichen bekommen die Karten kostenlos.",
        "o": [
-        "die Kunden sich beschwert haben.",
-        "die Sicherheit der Nutzer wichtiger ist.",
-        "es gesetzlich verboten ist."
-       ],
-       "c": 1,
-       "exp": "Niebla en la montaña."
-      },
-      {
-       "p": "Die Ehrenamtlichen sind wichtig, weil sie …",
-       "o": [
-        "die Karten verkaufen.",
-        "die Vermessung aus dem Flugzeug überflüssig machen.",
-        "den tatsächlichen Zustand der Wege kennen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Si un camino está invadido por la maleza."
+       "exp": "No se menciona."
       },
       {
-       "p": "Navigationsgeräte führen möglicherweise dazu, dass man …",
+       "p": "Wer nur dem Navigationsgerät folgt, prägt sich die Umgebung schlechter ein.",
        "o": [
-        "weniger zu Fuß geht.",
-        "sich die Umgebung nicht einprägt.",
-        "sich häufiger verirrt."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
-       "exp": "«kein Bild der Umgebung im Kopf»."
+       "c": 0,
+       "exp": "No se forma una imagen mental."
       },
       {
-       "p": "Mit ihren Kindern übt sie die Orientierung, wobei …",
+       "p": "Frau Andresen trägt in ihrer Freizeit selbst Daten in freie Karten ein.",
        "o": [
-        "es oft Streit gibt.",
-        "Fehler zum Erlebnis werden.",
-        "die Kinder sich langweilen."
-       ],
-       "c": 1,
-       "exp": "La depuradora, lo cuentan con entusiasmo."
-      },
-      {
-       "p": "Freie Karten aus dem Internet sind …",
-       "o": [
-        "eine Gefahr für den Verlag.",
-        "überall unzuverlässig.",
-        "je nach Region unterschiedlich gut."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Excelentes en ciudades, flojas en zonas despobladas."
+       "exp": "Solo dice que las admira."
+      },
+      {
+       "p": "Die Kinder haben den Ausflug zum Klärwerk in schlechter Erinnerung.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Lo cuentan «mit Begeisterung»."
       }
      ]
     }
@@ -260979,94 +260979,94 @@
      },
      "items": [
       {
-       "p": "Viele Reden bleiben nicht im Gedächtnis, weil sie …",
+       "p": "Eine gute Rede sollte möglichst viele Informationen enthalten.",
        "o": [
-        "zu viel enthalten.",
-        "zu leise vorgetragen werden.",
-        "keine Beispiele haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "«wollen alles unterbringen»."
+       "c": 1,
+       "exp": "Entonces no se queda nada."
       },
       {
-       "p": "Die Zahl von sieben Prozent …",
+       "p": "Die Zahl von sieben Prozent beruht auf einer falschen Deutung.",
        "o": [
-        "wurde frei erfunden.",
-        "wurde kürzlich bestätigt.",
-        "wird falsch verstanden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Trataba de palabras sueltas y emociones."
       },
       {
-       "p": "Gute Redner sind oft Menschen, die …",
+       "p": "Herr Eilers hatte als Kind selbst Angst, vor anderen zu sprechen.",
        "o": [
-        "schon als Kinder gern sprachen.",
-        "an Schwächen gearbeitet haben.",
-        "wenig Vorbereitung brauchen."
-       ],
-       "c": 1,
-       "exp": "Tímidos o con defectos del habla."
-      },
-      {
-       "p": "Folien mit viel Text …",
-       "o": [
-        "geben dem Redner Sicherheit.",
-        "helfen beim Verstehen.",
-        "lenken vom Vortrag ab."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
+       "exp": "Habla de grandes oradores, no de él."
+      },
+      {
+       "p": "Wer von Natur aus gern redet, bereitet sich besonders gut vor.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Se preparan mal."
+      },
+      {
+       "p": "Text auf Folien hindert das Publikum am Zuhören.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
        "exp": "«wer liest, hört nicht zu»."
       },
       {
-       "p": "Zu Beginn einer Rede sollte man …",
+       "p": "Eine Rede sollte nicht mit einer Begrüßung beginnen.",
        "o": [
-        "etwas erzählen.",
-        "das Thema nennen.",
-        "das Publikum begrüßen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«mitten in einer Geschichte»."
+       "exp": "«Die Begrüßung kann warten»."
       },
       {
-       "p": "Misstrauisch sollte man werden, wenn …",
+       "p": "Politiker verwenden manipulative Techniken häufiger als Werbefachleute.",
        "o": [
-        "ein Redner die Auswahl künstlich einschränkt.",
-        "ein Redner sehr gefühlvoll spricht.",
-        "ein Redner viele Zahlen nennt."
-       ],
-       "c": 0,
-       "exp": "Solo dos opciones."
-      },
-      {
-       "p": "In der Schule sollen Kinder vor allem …",
-       "o": [
-        "kritisch denken lernen.",
-        "an Wettbewerben teilnehmen.",
-        "sicher auftreten lernen."
-       ],
-       "c": 0,
-       "exp": "«ein Argument zu prüfen»."
-      },
-      {
-       "p": "Seine Hochzeitsrede war …",
-       "o": [
-        "schlechter vorbereitet als seine Vorträge.",
-        "weniger wirkungsvoll als die seiner Tante.",
-        "viel zu lang."
-       ],
-       "c": 1,
-       "exp": "Todos recuerdan las dos frases de ella."
-      },
-      {
-       "p": "Damit will Herr Eilers sagen, dass …",
-       "o": [
-        "Zitate immer schaden.",
-        "man auf Hochzeiten nicht reden sollte.",
-        "echte Gefühle stärker wirken als perfekte Technik."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "La tía lloró; su discurso era «brillant aufgebaut»."
+       "exp": "No compara a nadie."
+      },
+      {
+       "p": "Die Hochzeitsrede von Herrn Eilers dauerte über eine halbe Stunde.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No dice cuánto duró."
+      },
+      {
+       "p": "In der Schule sollte man vor allem das sichere Präsentieren üben.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Se trata de examinar argumentos."
       }
      ]
     }
@@ -261158,94 +261158,94 @@
      },
      "items": [
       {
-       "p": "Auf der Station …",
+       "p": "Auf der Palliativstation geht es oft fröhlich zu.",
        "o": [
-        "dürfen Tiere nicht hinein.",
-        "herrscht meistens Stille.",
-        "geht es oft heiter zu."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«wie viel dort gelacht wird»."
       },
       {
-       "p": "Die Palliativmedizin …",
+       "p": "Patienten sollten erst in den letzten Tagen auf die Station kommen.",
        "o": [
-        "verkürzt das Leben der Patienten.",
-        "will die Krankheit doch noch heilen.",
-        "sollte nicht erst ganz am Ende einsetzen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
-       "exp": "Conocerla pronto: viven mejor."
+       "c": 1,
+       "exp": "«Der größte Irrtum»."
       },
       {
-       "p": "Schmerzen werden oft nicht ausreichend behandelt, weil …",
+       "p": "Starke Schmerzen am Lebensende lassen sich meistens nicht verhindern.",
        "o": [
-        "die Familie Bedenken gegen Medikamente hat.",
-        "es auf den Stationen an Personal fehlt.",
-        "die Medikamente zu teuer sind."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "En la inmensa mayoría de los casos, sí."
+      },
+      {
+       "p": "Manche Angehörige fürchten, dass die Medikamente abhängig machen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "Miedo a la morfina."
       },
       {
-       "p": "Im Gespräch mit Patienten …",
+       "p": "Frau Reuter wurde schon von Angehörigen verklagt.",
        "o": [
-        "verschweigt sie schlechte Nachrichten.",
-        "nennt sie immer alle Fakten.",
-        "richtet sie sich nach deren Wünschen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«Wie viel möchten Sie wissen?»."
+       "exp": "No se menciona."
       },
       {
-       "p": "Die letzten Wünsche der Menschen sind meistens …",
+       "p": "Wer nichts Genaues über seine Krankheit wissen will, wird von ihr respektiert.",
        "o": [
-        "sehr teuer.",
-        "bescheiden.",
-        "nicht erfüllbar."
-       ],
-       "c": 1,
-       "exp": "«Erstaunlich Alltägliches»."
-      },
-      {
-       "p": "Bücher über das, was Sterbende bereuen, …",
-       "o": [
-        "betrachtet sie skeptisch.",
-        "empfiehlt sie ihren Patienten.",
-        "hat sie selbst geschrieben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«Ich bin da zurückhaltend»."
+       "exp": "«das Recht, etwas nicht zu wissen»."
       },
       {
-       "p": "Viele Patienten bedauern, dass sie …",
+       "p": "Viele Patienten möchten noch einmal ans Meer fahren.",
        "o": [
-        "zu wenig gereist sind.",
-        "zu viel gearbeitet haben.",
-        "sich nicht früher versöhnt haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«gern früher einen Streit beendet hätte»."
+       "exp": "Los ejemplos son la hierba y las patatas."
       },
       {
-       "p": "Mit dem Tod der Patienten geht sie um, indem sie …",
+       "p": "Um sich zu schützen, vermeidet Frau Reuter Gefühle gegenüber den Patienten.",
        "o": [
-        "nicht darüber spricht.",
-        "gemeinsam mit Kollegen an sie denkt.",
-        "zu allen Patienten innerlich Distanz hält."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Vela e historia en equipo."
+       "exp": "«Nicht durch Abstand»."
       },
       {
-       "p": "Durch ihren Beruf hat sie gelernt, …",
+       "p": "Ihre Kinder wollen später ebenfalls Medizin studieren.",
        "o": [
-        "Begegnungen nicht aufzuschieben.",
-        "sich über nichts mehr zu ärgern.",
-        "gesünder zu leben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "«Ich verschiebe keine Besuche mehr»."
+       "c": 2,
+       "exp": "Solo opinan sobre su paciencia en los atascos."
       }
      ]
     }
@@ -261337,94 +261337,94 @@
      },
      "items": [
       {
-       "p": "Die Methode der Messung …",
+       "p": "Die Messmethode wird seit über hundert Jahren verwendet.",
        "o": [
-        "ist sehr kompliziert.",
-        "hat sich lange nicht verändert.",
-        "wurde kürzlich erfunden."
-       ],
-       "c": 1,
-       "exp": "«über hundert Jahre alt»."
-      },
-      {
-       "p": "Die Zahlen von 2022 und 2023 …",
-       "o": [
-        "beruhten auf einem Rechenfehler.",
-        "konnte Herr Ambühl zunächst kaum glauben.",
-        "hatte er so erwartet."
-       ],
-       "c": 1,
-       "exp": "«dachte ich an einen Rechenfehler»."
-      },
-      {
-       "p": "Die kleinen Gletscher …",
-       "o": [
-        "werden auf jeden Fall verschwinden.",
-        "wachsen in manchen Jahren.",
-        "können noch gerettet werden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«Die kleinen nicht»."
+       "exp": "Barras clavadas en el hielo."
       },
       {
-       "p": "Die Abdeckung mit Tüchern ist …",
+       "p": "Zwischen 1960 und 1990 ging viel mehr Eis verloren als 2022 und 2023.",
        "o": [
-        "die beste Lösung für alle Gletscher.",
-        "völlig wirkungslos.",
-        "nur für kleine Flächen sinnvoll."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Se perdió lo mismo en total."
+      },
+      {
+       "p": "Ohne weitere Abgase könnten auch die kleinen Gletscher gerettet werden.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Seguirían derritiéndose."
+      },
+      {
+       "p": "Die weißen Tücher schaden den Pflanzen in der Umgebung.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Funciona, pero cubrir todo costaría una fortuna."
+       "exp": "Habla de eficacia y coste."
       },
       {
-       "p": "Für Menschen in Norddeutschland hat der Gletscherschwund …",
+       "p": "Der Verlust der Gletscher kann in Deutschland zu höheren Preisen führen.",
        "o": [
-        "wirtschaftliche Folgen.",
-        "Folgen für das Trinkwasser.",
-        "keine Bedeutung."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "Barcos menos cargados, gasolina más cara."
       },
       {
-       "p": "Archäologen müssen sich beeilen, weil …",
+       "p": "Die meisten vermissten Personen im Eis waren Bergsteiger.",
        "o": [
-        "der Winter kurz ist.",
-        "die Funde schnell kaputtgehen.",
-        "Diebe unterwegs sind."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
+       "c": 2,
+       "exp": "No dice quiénes eran."
+      },
+      {
+       "p": "Funde aus dem Eis müssen schnell gesichert werden.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
        "exp": "«an der Luft zerfällt alles rasch»."
       },
       {
-       "p": "Eine Familie konnte …",
+       "p": "Herr Ambühl hat wegen der Mails die Polizei eingeschaltet.",
        "o": [
-        "nach langer Zeit von ihren Eltern Abschied nehmen.",
-        "einen wertvollen Fund verkaufen.",
-        "rechtzeitig aus dem schmelzenden Eis gerettet werden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 0,
-       "exp": "Tras 75 años."
+       "c": 2,
+       "exp": "Cuenta que invita a los críticos."
       },
       {
-       "p": "Auf Kritik reagiert Herr Ambühl heute, indem er …",
+       "p": "Keiner seiner Kritiker wollte ihn auf den Gletscher begleiten.",
        "o": [
-        "die Kritiker einlädt.",
-        "lange Briefe schreibt.",
-        "gar nicht antwortet."
-       ],
-       "c": 0,
-       "exp": "Tres aceptaron."
-      },
-      {
-       "p": "Hoffnung bedeutet für ihn, …",
-       "o": [
-        "an ein gutes Ende zu glauben.",
-        "trotz Unsicherheit zu handeln.",
-        "sich keine Sorgen zu machen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«dass es sich lohnt, etwas zu tun»."
+       "exp": "Tres aceptaron."
       }
      ]
     }
@@ -261516,94 +261516,94 @@
      },
      "items": [
       {
-       "p": "Über die Arbeit ihrer Behörde sagt Frau Trautwein, dass …",
+       "p": "Die Behörde lehnt die meisten Anträge von Hausbesitzern ab.",
        "o": [
-        "die meisten Anträge bewilligt werden.",
-        "neue Fenster verboten sind.",
-        "sie bei Hausbesitzern beliebt ist."
-       ],
-       "c": 0,
-       "exp": "«den allergrößten Teil der Anträge»."
-      },
-      {
-       "p": "Ein Gebäude wird geschützt, wenn es …",
-       "o": [
-        "über hundert Jahre alt ist.",
-        "eine Epoche dokumentiert.",
-        "besonders schön ist."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«etwas über seine Zeit aussagt»."
+       "exp": "Aprueba «den allergrößten Teil»."
       },
       {
-       "p": "Auf den Schutz der Raststätte …",
+       "p": "Ein Gebäude muss schön sein, um geschützt zu werden.",
        "o": [
-        "war sie besonders stolz.",
-        "hat ein Bürger geklagt.",
-        "reagierten manche mit Spott."
-       ],
-       "c": 2,
-       "exp": "Si estaba borracha."
-      },
-      {
-       "p": "Alte Fenster zu reparieren ist …",
-       "o": [
-        "technisch kaum möglich.",
-        "häufig die günstigere Lösung.",
-        "nur mit Steuergeld bezahlbar."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Cuesta menos que uno nuevo."
+       "exp": "«Schönheit steht in keinem Gesetz»."
       },
       {
-       "p": "Dem Vorwurf, Denkmalschutz schade dem Klima, …",
+       "p": "Die Entscheidung über die Raststätte stieß auf Unverständnis.",
        "o": [
-        "stimmt sie teilweise zu.",
-        "weicht sie aus.",
-        "widerspricht sie."
-       ],
-       "c": 2,
-       "exp": "3–4 % de los edificios."
-      },
-      {
-       "p": "Den Wiederaufbau verschwundener Gebäude …",
-       "o": [
-        "lehnen alle Kollegen ab.",
-        "hält sie für notwendig.",
-        "sieht sie kritisch."
-       ],
-       "c": 2,
-       "exp": "«Ich persönlich bin skeptisch»."
-      },
-      {
-       "p": "Bei dem Kino …",
-       "o": [
-        "hat sie sich gegen den Abriss gewehrt.",
-        "wurde sie nicht gefragt.",
-        "hat sie die Bedeutung unterschätzt."
-       ],
-       "c": 2,
-       "exp": "«weil ich es für gewöhnlich hielt»."
-      },
-      {
-       "p": "Gebäude aus den achtziger Jahren …",
-       "o": [
-        "sollten abgerissen werden.",
-        "sind schlecht gebaut.",
-        "werden später vermutlich geschätzt."
-       ],
-       "c": 2,
-       "exp": "Cada generación odia lo de sus padres."
-      },
-      {
-       "p": "Sie selbst wohnt …",
-       "o": [
-        "in einem modernen Haus.",
-        "im Haus ihrer Großeltern.",
-        "in einem alten Haus mit Balken."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«In einem Neubau»."
+       "exp": "Le preguntaron si estaba borracha."
+      },
+      {
+       "p": "Die Autobahnraststätte wird heute als Museum genutzt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se dice qué uso tiene."
+      },
+      {
+       "p": "Alte Fenster zu reparieren kann billiger sein, als neue zu kaufen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«oft für weniger Geld»."
+      },
+      {
+       "p": "Solaranlagen auf Denkmälern werden heute meistens erlaubt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Solo se rechazan en casos excepcionales."
+      },
+      {
+       "p": "Für Gebäude der achtziger Jahre gibt es schon eine Liste mit Vorschlägen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que son los próximos candidatos."
+      },
+      {
+       "p": "Frau Trautwein und ihre Kollegen sind sich beim Wiederaufbau zerstörter Gebäude einig.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "«streiten wir im Kollegium heftig»."
+      },
+      {
+       "p": "Nach dem Abriss des Kinos entstand dort ein Einkaufszentrum.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se menciona."
       }
      ]
     }
@@ -261687,93 +261687,93 @@
      },
      "items": [
       {
-       "p": "Das Bild der Fliege zeigt, dass man Verhalten ändern kann, …",
+       "p": "Das Bild der Fliege wirkt ohne Verbote.",
        "o": [
-        "wenn man gut informiert.",
-        "ohne Vorschriften zu machen.",
-        "wenn man Strafen androht."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Kein Schild, keine Strafe»."
       },
       {
-       "p": "Bei der Altersvorsorge bleiben die Menschen dabei, weil …",
+       "p": "Bei der automatischen Altersvorsorge bleiben die Menschen aus Überzeugung dabei.",
        "o": [
-        "sie davon überzeugt sind.",
-        "ein Austritt nicht möglich ist.",
-        "sie nichts unternehmen müssen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
-       "exp": "«Bequemlichkeit»."
+       "c": 1,
+       "exp": "Por comodidad."
       },
       {
-       "p": "Ein erlaubter „Schubs“ muss …",
+       "p": "Ein Nudge ist nur in Ordnung, wenn man ihn erkennen kann.",
        "o": [
-        "leicht erkennbar sein.",
-        "von allen gewünscht werden.",
-        "dem Staat nützen."
-       ],
-       "c": 0,
-       "exp": "«sichtbar sein»."
-      },
-      {
-       "p": "Zur Kantine sagt Herr Feldkamp, dass …",
-       "o": [
-        "man dort keine Nudges einsetzen sollte.",
-        "Salat billiger werden müsste.",
-        "jede Anordnung das Verhalten beeinflusst."
-       ],
-       "c": 2,
-       "exp": "«Neutral ist eine Gestaltung … nie»."
-      },
-      {
-       "p": "In Großbritannien zahlten mehr Menschen pünktlich, weil sie …",
-       "o": [
-        "sich an anderen orientierten.",
-        "Angst vor einer Strafe hatten.",
-        "weniger Steuern zahlen mussten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«ungern die Einzigen»."
+       "exp": "«Ein Schubs muss sichtbar sein»."
       },
       {
-       "p": "Das Schild im Naturpark …",
+       "p": "Viele Kantinen haben ihr Angebot auf Rat von Herrn Feldkamp geändert.",
        "o": [
-        "wurde gestohlen.",
-        "half nur kurze Zeit.",
-        "erreichte das Gegenteil."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Se robó más."
+       "exp": "La cantina es solo un ejemplo."
       },
       {
-       "p": "Neuere Untersuchungen zeigen, dass Nudges …",
+       "p": "In Großbritannien drohte man Steuerzahlern mit höheren Strafen.",
        "o": [
-        "in der Praxis weniger bewirken als angenommen.",
-        "umso stärker wirken, je länger man sie einsetzt.",
-        "im Labor nicht funktionieren."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Se les dijo que los vecinos ya habían pagado."
+      },
+      {
+       "p": "Das Schild im Naturpark wurde nach kurzer Zeit entfernt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo dice que se robó más."
+      },
+      {
+       "p": "Die Wirkung von Nudges ist im Alltag geringer als in Experimenten.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
        "exp": "«viel kleiner … als im Labor»."
       },
       {
-       "p": "Manchen Politikern wirft er vor, dass sie …",
+       "p": "In Deutschland gibt es inzwischen mehr Nudges als in Großbritannien.",
        "o": [
-        "die Bürger über die Kosten der Maßnahmen täuschen.",
-        "die Forschung nicht kennen.",
-        "mit Nudges unbequeme Entscheidungen vermeiden."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«ersparen einem unbeliebte Gesetze»."
+       "exp": "No hay tal comparación."
       },
       {
-       "p": "Die Schokolade im Keller …",
+       "p": "Der Trick mit der Schokolade hilft Herrn Feldkamp immer.",
        "o": [
-        "hat er noch nie vergessen.",
-        "ist für ihn kein Hindernis.",
-        "hilft ihm meistens."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Siete de cada diez veces."
       }
      ]
@@ -261866,94 +261866,94 @@
      },
      "items": [
       {
-       "p": "Weitgehend unbekannt ist, dass Logopäden …",
+       "p": "In der Praxis werden fast nur Kinder behandelt.",
        "o": [
-        "Kindern helfen.",
-        "auch Schluckstörungen behandeln.",
-        "in Schulen unterrichten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«weiß kaum jemand»."
+       "exp": "Son la mitad."
       },
       {
-       "p": "Die gestiegene Zahl der Behandlungen …",
+       "p": "Männer verlieren ihre Stimme häufiger als Frauen.",
        "o": [
-        "beweist, dass Kinder schlechter sprechen.",
-        "erklärt sich auch durch größere Aufmerksamkeit.",
-        "ist auf mehr Praxen zurückzuführen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No compara."
+      },
+      {
+       "p": "Für Frau Hartung ist klar, dass Kinder immer schlechter sprechen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«dass man heute genauer hinschaut»."
+       "exp": "Hoy se mira con más atención."
       },
       {
-       "p": "Kritisch sieht Frau Hartung, dass Eltern …",
+       "p": "Eltern sind durch ihr Handy oft abgelenkt.",
        "o": [
-        "zu wenig vorlesen.",
-        "durch ihr Handy abgelenkt sind.",
-        "ihren Kindern Handys geben."
-       ],
-       "c": 1,
-       "exp": "«die der Eltern»."
-      },
-      {
-       "p": "Bei Fehlern des Kindes soll man …",
-       "o": [
-        "das Wort wiederholen lassen.",
-        "die korrekte Form beiläufig verwenden.",
-        "den Fehler erklären."
-       ],
-       "c": 1,
-       "exp": "Sin avergonzarlo."
-      },
-      {
-       "p": "Formen wie „gegeht“ zeigen, dass ein Kind …",
-       "o": [
-        "grammatische Muster erkennt.",
-        "zu wenig Übung hat.",
-        "Hilfe braucht."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«hat eine Regel verstanden»."
+       "exp": "«Die Smartphones, und zwar die der Eltern»."
       },
       {
-       "p": "Menschen nach einem Schlaganfall …",
+       "p": "Fehler wie „gegeht“ sind ein Zeichen für einen Lernfortschritt.",
        "o": [
-        "brauchen eine einfache Sprache.",
-        "verstehen meistens alles.",
-        "haben ihre Wörter vergessen."
-       ],
-       "c": 1,
-       "exp": "«ihr Verstand meistens intakt ist»."
-      },
-      {
-       "p": "Computerprogramme …",
-       "o": [
-        "eignen sich als Ergänzung.",
-        "überfordern die Patienten.",
-        "ersetzen bald die Therapeuten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Para practicar a diario."
+       "exp": "«ein gutes Zeichen»."
       },
       {
-       "p": "Im Moment ist das größte Problem in der Praxis …",
+       "p": "Mit Schlaganfallpatienten sollte man laut und in einfachen Wörtern sprechen.",
        "o": [
-        "die schlechte Bezahlung.",
-        "die lange Wartezeit.",
-        "das hohe Schulgeld."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
+       "exp": "«Das Schlimmste, was Angehörige tun können»."
+      },
+      {
+       "p": "Die Computerprogramme werden von den Krankenkassen bezahlt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No habla del coste."
+      },
+      {
+       "p": "Familien müssen lange auf eine Behandlung warten.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
        "exp": "Ocho meses."
       },
       {
-       "p": "Lehrerinnen rät sie, …",
+       "p": "Frau Hartung hat früher selbst Schulgeld bezahlt.",
        "o": [
-        "seltener zu sprechen.",
-        "die Lautstärke zu verringern.",
-        "sich mit Technik zu helfen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
-       "exp": "«leiser zu werden»."
+       "c": 2,
+       "exp": "Lo comenta en general."
       }
      ]
     }
@@ -262045,94 +262045,94 @@
      },
      "items": [
       {
-       "p": "Besondere Sorgen macht Herrn Harnisch der Schrott, …",
+       "p": "Teile unter zehn Zentimetern werden einzeln verfolgt.",
        "o": [
-        "den man nicht beobachten kann.",
-        "der auf die Erde fällt.",
-        "der größer als zehn Zentimeter ist."
-       ],
-       "c": 0,
-       "exp": "«die sehen wir nicht»."
-      },
-      {
-       "p": "Kleine Teile sind gefährlich wegen …",
-       "o": [
-        "ihres Gewichts.",
-        "ihrer Temperatur.",
-        "ihrer Geschwindigkeit."
-       ],
-       "c": 2,
-       "exp": "28.000 km/h."
-      },
-      {
-       "p": "Alte Raketenstufen explodierten, weil …",
-       "o": [
-        "sie abgeschossen wurden.",
-        "sie noch Treibstoff enthielten.",
-        "sie zusammenstießen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«weil noch Treibstoff im Tank war»."
+       "exp": "Solo los mayores; los pequeños no se ven."
       },
       {
-       "p": "Die Gefahr für Menschen auf der Erde …",
+       "p": "Selbst kleine Teile können großen Schaden anrichten.",
        "o": [
-        "ist äußerst gering.",
-        "nimmt stark zu.",
-        "lässt sich nicht einschätzen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Es más probable que te caiga un rayo."
+       "exp": "Por la velocidad."
       },
       {
-       "p": "Eine Kettenreaktion würde …",
+       "p": "Beim Abschuss des Satelliten 2007 wurde die Raumstation beschädigt.",
        "o": [
-        "in wenigen Stunden ablaufen.",
-        "sich langsam entwickeln.",
-        "nur im Film vorkommen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "No se dice."
+      },
+      {
+       "p": "Vom Blitz getroffen zu werden ist wahrscheinlicher, als von Weltraumschrott.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "«um ein Vielfaches»."
+      },
+      {
+       "p": "Der Hausbesitzer in Florida hat vor Gericht gewonnen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Demandó; el resultado no se dice."
+      },
+      {
+       "p": "Eine Kettenreaktion würde innerhalb weniger Stunden ablaufen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
        "exp": "«schleichend über Jahrzehnte»."
       },
       {
-       "p": "Das Aufräumen scheitert bisher vor allem an …",
+       "p": "Alte Satelliten darf jeder einsammeln, der die Technik dafür hat.",
        "o": [
-        "fehlender Technik.",
-        "rechtlichen Fragen.",
-        "den hohen Kosten."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«Die eigentliche Hürde ist juristisch»."
+       "exp": "Pertenecen siempre al Estado que los lanzó."
       },
       {
-       "p": "Geräte zum Einsammeln von Schrott …",
+       "p": "Neue Verkehrsregeln für das All sollen bald beschlossen werden.",
        "o": [
-        "erzeugen beim Einsatz selbst neuen Müll.",
-        "könnten für militärisch gehalten werden.",
-        "wurden bereits verboten."
-       ],
-       "c": 1,
-       "exp": "«einer Waffe zum Verwechseln ähnlich»."
-      },
-      {
-       "p": "Die Satelliten privater Firmen hält er für …",
-       "o": [
-        "die größte Bedrohung für die Raumfahrt.",
-        "überflüssig.",
-        "weniger problematisch, als viele meinen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Vuelan bajo y caen solos."
+       "exp": "Solo critica que no existen."
       },
       {
-       "p": "Er kritisiert, dass …",
+       "p": "Die Satelliten privater Firmen findet Herr Harnisch weniger schlimm als andere Fachleute.",
        "o": [
-        "die Absprachen im All unzureichend sind.",
-        "die Betreiber keine Mails schreiben.",
-        "der Staat zu viel reguliert."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "No hay reglas de tráfico vinculantes."
+       "exp": "«weniger schwarz als andere»."
       }
      ]
     }
@@ -262224,94 +262224,94 @@
      },
      "items": [
       {
-       "p": "In den Proben versucht Frau Kolbeck, …",
+       "p": "Frau Kolbeck prüft in den Proben, ob das Publikum alles verstehen kann.",
        "o": [
-        "den Regisseur bei der Arbeit zu ersetzen.",
-        "wie ein unwissender Zuschauer zu denken.",
-        "die Schauspieler zu loben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«mich dumm zu stellen»."
       },
       {
-       "p": "Der Regisseur des „Hamlet“ …",
+       "p": "Nach dem Streit wollte der Regisseur nicht mehr mit ihr arbeiten.",
        "o": [
-        "hat ihr herzlich gedankt.",
-        "hat ihre Kritik am Ende berücksichtigt.",
-        "hat die Zusammenarbeit beendet."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "De cuatro horas a 2:50."
+       "exp": "«er arbeitet wieder mit mir»."
       },
       {
-       "p": "Bei der Planung der Stücke …",
+       "p": "Komödien stehen vor allem wegen der Schulen auf dem Spielplan.",
        "o": [
-        "entscheidet sie allein.",
-        "muss man viele Bedingungen beachten.",
-        "zählt nur der finanzielle Erfolg."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«Durch Kompromisse»."
+       "exp": "Para las escuelas, el clásico; la comedia llena la caja."
       },
       {
-       "p": "Zuschauer bleiben weg, wenn sie …",
+       "p": "Das Theater sucht zurzeit neue Schauspieler.",
        "o": [
-        "sich nicht klug genug fühlen.",
-        "zu lange sitzen müssen.",
-        "moderne Stücke sehen müssen."
-       ],
-       "c": 0,
-       "exp": "«das Gefühl, geprüft zu werden»."
-      },
-      {
-       "p": "Klassiker zu verändern findet sie …",
-       "o": [
-        "in Ordnung, wenn es einen Sinn hat.",
-        "immer interessant.",
-        "auch dann falsch, wenn es gut gemacht ist."
-       ],
-       "c": 0,
-       "exp": "«Allerdings verlange ich einen Grund»."
-      },
-      {
-       "p": "Ohne staatliche Unterstützung …",
-       "o": [
-        "könnten sich nur Wohlhabende Theater leisten.",
-        "gäbe es keine Schauspieler mehr.",
-        "würden bessere Stücke gespielt."
-       ],
-       "c": 0,
-       "exp": "Entradas de más de cien euros."
-      },
-      {
-       "p": "Das Theater soll ihrer Meinung nach …",
-       "o": [
-        "sich nicht rechtfertigen müssen.",
-        "auf die Menschen zugehen.",
-        "weniger Geld verlangen."
-       ],
-       "c": 1,
-       "exp": "«die Türen weit öffnen»."
-      },
-      {
-       "p": "Die Durchsage im Supermarkt …",
-       "o": [
-        "war mit dem Theater abgesprochen.",
-        "unterbrach die Vorstellung ganz.",
-        "sorgte für Heiterkeit."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
+       "exp": "Solo dice que son dieciocho."
+      },
+      {
+       "p": "Vor den Aufführungen bekommen die Zuschauer eine leicht verständliche Erklärung.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
+       "exp": "Diez minutos, sin palabras raras."
+      },
+      {
+       "p": "Ein Klassiker sollte so gespielt werden, wie er geschrieben wurde.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Se puede cambiar si hay un motivo."
+      },
+      {
+       "p": "Die Eintrittspreise des Theaters sind zuletzt gestiegen.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Habla de cuánto costarían sin subvención."
+      },
+      {
+       "p": "Die Störung im Supermarkt hat das Publikum amüsiert.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 0,
        "exp": "«Tränen gelacht»."
       },
       {
-       "p": "Ihr Ziel ist erreicht, wenn das Publikum …",
+       "p": "Nach den Vorstellungen gibt es Gespräche mit den Schauspielern.",
        "o": [
-        "lange klatscht.",
-        "den Schluss versteht.",
-        "über das Stück diskutiert."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Dos desconocidos discutiendo."
+       "exp": "Solo desea que el público discuta."
       }
      ]
     }
@@ -262403,94 +262403,94 @@
      },
      "items": [
       {
-       "p": "In der Samenbank liegen auch Pflanzen, die …",
+       "p": "In der Samenbank gibt es auch Pflanzen, die in der Natur ausgestorben sind.",
        "o": [
-        "erst gezüchtet werden sollen.",
-        "im Supermarkt verkauft werden.",
-        "es in der Natur nicht mehr gibt."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«draußen bereits verschwunden»."
       },
       {
-       "p": "Gefährlich findet Herr Ringelnatz, dass …",
+       "p": "Weltweit werden immer mehr Sorten von Reis, Weizen und Mais angebaut.",
        "o": [
-        "die Ernährung auf wenigen Pflanzen beruht.",
-        "zu viele Sorten angebaut werden.",
-        "Pflanzen immer weniger Kalorien haben."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Cada vez menos."
+      },
+      {
+       "p": "Eine einzige Probe rettete die Reisernte in Asien.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "Arroz, trigo y maíz."
+       "exp": "«nur eine einzige half»."
       },
       {
-       "p": "Das Gras aus Indien …",
+       "p": "Das Einfrieren der Samen macht die meiste Arbeit.",
        "o": [
-        "übertrug eine Krankheit.",
-        "ersetzte den Reis als Nahrung.",
-        "wirkte unbedeutend, war aber entscheidend."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 1,
+       "exp": "Es la parte fácil."
+      },
+      {
+       "p": "Herr Ringelnatz hat den Bunker in Spitzbergen schon besucht.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "Mickrig, pero salvó la cosecha."
+       "exp": "No lo dice."
       },
       {
-       "p": "Am aufwendigsten ist …",
+       "p": "In Spitzbergen können Forscher Samen aus allen Ländern bestellen.",
        "o": [
-        "das Einfrieren der Samen.",
-        "die regelmäßige Erneuerung der Samen.",
-        "die Suche nach neuen Pflanzen."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "«Das ist die wahre Arbeit»."
+       "exp": "Solo accede quien los llevó."
       },
       {
-       "p": "Der Bunker in Spitzbergen …",
+       "p": "Alte Tomatensorten sind anfälliger für Krankheiten als neue.",
        "o": [
-        "steht allen Forschern offen.",
-        "dient als Reserve für andere Sammlungen.",
-        "ersetzt die übrigen Samenbanken."
-       ],
-       "c": 1,
-       "exp": "«eine Sicherungskopie»."
-      },
-      {
-       "p": "Aus dem Bunker wurden Samen geholt, weil …",
-       "o": [
-        "eine Krankheit ausgebrochen war.",
-        "eine andere Sammlung nicht mehr erreichbar war.",
-        "der Bunker selbst nicht mehr sicher genug war."
-       ],
-       "c": 1,
-       "exp": "Alepo."
-      },
-      {
-       "p": "Pflanzen auf dem Feld haben den Vorteil, dass sie …",
-       "o": [
-        "länger haltbar sind.",
-        "mehr Geld einbringen.",
-        "sich weiterentwickeln."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 2,
-       "exp": "«passt sich ständig an»."
+       "exp": "Habla de aspecto e ingresos."
       },
       {
-       "p": "Die Bohne aus der Lausitz …",
+       "p": "Die Bohne aus der Lausitz wird heute im Handel verkauft.",
        "o": [
-        "war der Wissenschaft unbekannt.",
-        "wurde auf einer Hochzeit entdeckt.",
-        "stammte aus einem Archiv."
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
+       ],
+       "c": 2,
+       "exp": "Solo cuenta que la multiplicaron y la probaron."
+      },
+      {
+       "p": "Private Gärtner haben viele Gemüsesorten vor dem Verschwinden bewahrt.",
+       "o": [
+        "Stimmt",
+        "Stimmt nicht",
+        "Dazu wird nichts gesagt"
        ],
        "c": 0,
-       "exp": "«In keinem Archiv der Welt»."
-      },
-      {
-       "p": "Zum Schluss betont er, dass …",
-       "o": [
-        "mehr Vorträge nötig wären.",
-        "persönliche Erfahrung mehr bewirkt als Worte.",
-        "alte Sorten gesünder sind als die modernen."
-       ],
-       "c": 1,
-       "exp": "Quien la prueba no necesita charlas."
+       "exp": "«Ohne Kleingärtner wären Hunderte Gemüsesorten verloren»."
       }
      ]
     }
@@ -262542,21 +262542,21 @@
       {
        "p": "Herr Wolters meint, dass Menschen ihre Gewohnheiten ändern, wenn …",
        "o": [
-        "sie gut informiert werden.",
         "etwas Unerwartetes geschieht.",
-        "es finanzielle Vorteile gibt."
+        "es finanzielle Vorteile gibt.",
+        "sie gut informiert werden."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Es braucht einen Anlass»."
       },
       {
        "p": "Schwierig war für Frau Kolb anfangs, …",
        "o": [
-        "zu spät zu kommen.",
         "andere um Hilfe zu bitten.",
+        "zu spät zu kommen.",
         "das Lastenrad zu benutzen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«sondern das Fragen».",
        "audio": {
         "id": "gc1t3p1-2",
@@ -262581,9 +262581,9 @@
       {
        "p": "Mitfahr-Apps auf dem Land …",
        "o": [
-        "sind zu kompliziert.",
+        "sind besser als private Gruppen.",
         "haben sich häufig nicht durchgesetzt.",
-        "sind besser als private Gruppen."
+        "sind zu kompliziert."
        ],
        "c": 1,
        "exp": "«drei davon scheitern sehen»."
@@ -262591,11 +262591,11 @@
       {
        "p": "Rufbusse haben laut Herrn Wolters den Vorteil, dass sie …",
        "o": [
+        "auch Schüler befördern.",
         "für die Landkreise billig sind.",
-        "nur bei Bedarf unterwegs sind.",
-        "auch Schüler befördern."
+        "nur bei Bedarf unterwegs sind."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«nicht leer herum».",
        "audio": {
         "id": "gc1t3p1-3",
@@ -262621,20 +262621,20 @@
        "p": "Frau Kolb kritisiert am Rufbus …",
        "o": [
         "die Preise.",
-        "die Unpünktlichkeit.",
-        "die Betriebszeiten."
+        "die Betriebszeiten.",
+        "die Unpünktlichkeit."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Solo hasta las 18 h."
       },
       {
        "p": "Frau Kolb findet, dass ein Leben ohne Auto …",
        "o": [
         "vor allem Pflegenden hilft.",
-        "jeder ausprobieren sollte.",
-        "nicht für alle möglich ist."
+        "nicht für alle möglich ist.",
+        "jeder ausprobieren sollte."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«Nicht jedem».",
        "audio": {
         "id": "gc1t3p1-4",
@@ -262663,11 +262663,11 @@
       {
        "p": "Herr Wolters setzt vor allem auf …",
        "o": [
+        "kleinere Schritte bei vielen Menschen.",
         "strengere Gesetze.",
-        "den völligen Verzicht auf das Auto.",
-        "kleinere Schritte bei vielen Menschen."
+        "den völligen Verzicht auf das Auto."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Un coche menos en cada segundo hogar."
       }
      ]
@@ -262691,11 +262691,11 @@
       {
        "p": "Frau Reinhold sagt, dass Texte vom Computer …",
        "o": [
-        "schwer nachzuweisen sind.",
         "besser als studentische Texte sind.",
+        "schwer nachzuweisen sind.",
         "leicht an Fehlern zu erkennen sind."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«beweisen kann ich es fast nie».",
        "audio": {
         "id": "gc1t3p2-1",
@@ -262721,20 +262721,20 @@
        "p": "Jannis Weber stört, dass …",
        "o": [
         "die Regeln an jeder Universität anders sind.",
-        "viele Studierende betrügen.",
-        "auch ehrliche Studierende verdächtigt werden."
+        "auch ehrliche Studierende verdächtigt werden.",
+        "viele Studierende betrügen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«der Generalverdacht»."
       },
       {
        "p": "Das Gespräch über die Hausarbeit …",
        "o": [
-        "wird von den Kollegen übernommen.",
         "lässt sich nur in kleinen Gruppen durchführen.",
+        "wird von den Kollegen übernommen.",
         "dauert länger als das Lesen der Arbeit selbst."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Con 600 alumnos, imposible.",
        "audio": {
         "id": "gc1t3p2-2",
@@ -262769,9 +262769,9 @@
       {
        "p": "Klausuren mit der Hand …",
        "o": [
-        "möchte Jannis Weber freiwillig machen.",
+        "findet Jannis Weber gerechter als Hausarbeiten am Computer.",
         "sind für Jannis Weber zu weit vom Berufsleben entfernt.",
-        "findet Jannis Weber gerechter als Hausarbeiten am Computer."
+        "möchte Jannis Weber freiwillig machen."
        ],
        "c": 1,
        "exp": "«Im Beruf sitze ich nie…».",
@@ -262798,11 +262798,11 @@
       {
        "p": "Mit dem Beispiel der Ärztin zeigt Frau Reinhold, dass …",
        "o": [
+        "Ärzte schlecht ausgebildet werden.",
         "Prüfungen in der Medizin schwieriger sind.",
-        "auswendig gelerntes Wissen wichtig bleibt.",
-        "Ärzte schlecht ausgebildet werden."
+        "auswendig gelerntes Wissen wichtig bleibt."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«Manches muss man … im Kopf haben»."
       },
       {
@@ -262841,8 +262841,8 @@
       {
        "p": "Jannis Weber schlägt vor, Computerprogramme …",
        "o": [
-        "in Prüfungen strikt zu verbieten.",
         "nur in höheren Semestern zuzulassen.",
+        "in Prüfungen strikt zu verbieten.",
         "zu erlauben und ihre Nutzung zu beurteilen."
        ],
        "c": 2,
@@ -262870,8 +262870,8 @@
        "p": "Die Stadtbücherei wird heute …",
        "o": [
         "anders genutzt als früher.",
-        "seltener besucht als früher.",
-        "vor allem zum Ausleihen genutzt."
+        "vor allem zum Ausleihen genutzt.",
+        "seltener besucht als früher."
        ],
        "c": 0,
        "exp": "Menos préstamos, más visitas.",
@@ -262898,11 +262898,11 @@
       {
        "p": "Herr Kaya betont, dass Bibliotheken …",
        "o": [
-        "in jeder Stadt fehlen.",
+        "kein Geld von den Besuchern erwarten.",
         "oft zu wenig Platz für ihre Bücher haben.",
-        "kein Geld von den Besuchern erwarten."
+        "in jeder Stadt fehlen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«ohne etwas zu kaufen»."
       },
       {
@@ -262976,21 +262976,21 @@
       {
        "p": "Herr Kaya warnt davor, …",
        "o": [
-        "Stellen abzubauen.",
         "die Bibliothek sonntags zu öffnen.",
+        "Stellen abzubauen.",
         "den Besuchern zu vertrauen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«dass man auch montags kein Personal mehr braucht»."
       },
       {
        "p": "Die Ausleihe von Gegenständen …",
        "o": [
-        "wurde von allen Kollegen begrüßt.",
         "führt auch zu mehr ausgeliehenen Büchern.",
+        "wurde von allen Kollegen begrüßt.",
         "bringt der Bücherei Geld ein."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Vienen por la máquina, se van con tres libros.",
        "audio": {
         "id": "gc1t3p3-4",
@@ -263019,11 +263019,11 @@
       {
        "p": "Herr Kaya sieht die Bibliothek der Zukunft als Ort, …",
        "o": [
-        "an dem man günstig essen kann.",
         "an dem Menschen Wissen miteinander teilen.",
-        "an dem nur noch digital gelesen wird."
+        "an dem nur noch digital gelesen wird.",
+        "an dem man günstig essen kann."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Das Wissen sitzt am Tisch»."
       }
      ]
@@ -263047,11 +263047,11 @@
       {
        "p": "Frau Brodersen betrachtet die Beschädigungen heute …",
        "o": [
-        "als Straftat, die man verfolgen muss.",
         "als eine Form der Reaktion.",
+        "als Straftat, die man verfolgen muss.",
         "als Grund, nur noch für Museen zu arbeiten."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Gleichgültigkeit schlimmer wäre».",
        "audio": {
         "id": "gc1t3p4-1",
@@ -263077,10 +263077,10 @@
        "p": "Herr Kast berichtet, dass die Skulptur …",
        "o": [
         "gegen ein Krankenhaus getauscht wurde.",
-        "kaum bemerkt wurde.",
-        "die Bürger besonders stark beschäftigte."
+        "die Bürger besonders stark beschäftigte.",
+        "kaum bemerkt wurde."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Más cartas que por el hospital."
       },
       {
@@ -263115,21 +263115,21 @@
       {
        "p": "Frau Brodersen …",
        "o": [
+        "profitiert vom Austausch mit Anwohnern.",
         "arbeitet am liebsten mit Tieren.",
-        "hält Gespräche mit Bürgern für sinnlos.",
-        "profitiert vom Austausch mit Anwohnern."
+        "hält Gespräche mit Bürgern für sinnlos."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "De ahí salen sus mejores ideas."
       },
       {
        "p": "Herr Kast erklärt, dass das Geld für die Kunst …",
        "o": [
-        "an anderer Stelle, etwa in Kindergärten, fehlt.",
+        "nicht einfach anders verwendet werden kann.",
         "ständig erhöht wird.",
-        "nicht einfach anders verwendet werden kann."
+        "an anderer Stelle, etwa in Kindergärten, fehlt."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«getrennte Töpfe».",
        "audio": {
         "id": "gc1t3p4-3",
@@ -263154,18 +263154,18 @@
       {
        "p": "Frau Brodersen weist darauf hin, dass …",
        "o": [
+        "auch lokale Firmen an der Kunst verdienen.",
         "die Kosten geheim gehalten werden.",
-        "sie mit ihrer Kunst reich geworden ist.",
-        "auch lokale Firmen an der Kunst verdienen."
+        "sie mit ihrer Kunst reich geworden ist."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Cerrajero, estructurista, transporte."
       },
       {
        "p": "Frau Brodersen befürwortet, umstrittene Denkmäler …",
        "o": [
-        "unverändert zu erhalten.",
         "zu zerstören.",
+        "unverändert zu erhalten.",
         "künstlerisch zu verändern."
        ],
        "c": 2,
@@ -263197,11 +263197,11 @@
       {
        "p": "Erklärende Tafeln hält Herr Kast für …",
        "o": [
-        "zu teuer.",
         "unverzichtbar.",
-        "wenig wirksam."
+        "wenig wirksam.",
+        "zu teuer."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«Tafeln liest kein Mensch»."
       }
      ]
@@ -263225,9 +263225,9 @@
       {
        "p": "Herrn Prinz' Frau …",
        "o": [
-        "machte sich Sorgen ums Geld.",
+        "war gegen den Wechsel.",
         "war über die Entscheidung erleichtert.",
-        "war gegen den Wechsel."
+        "machte sich Sorgen ums Geld."
        ],
        "c": 1,
        "exp": "«Endlich».",
@@ -263254,21 +263254,21 @@
       {
        "p": "Laut Frau Stich bemerken viele …",
        "o": [
-        "erst spät, dass sie unglücklich sind.",
+        "die Probleme ihres Partners nicht.",
         "am Sonntag ihre Müdigkeit.",
-        "die Probleme ihres Partners nicht."
+        "erst spät, dass sie unglücklich sind."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«erkennen ihre Unzufriedenheit zuletzt selbst»."
       },
       {
        "p": "Frau Stich hat festgestellt, dass oft …",
        "o": [
-        "nur ein ganz neuer Beruf hilft.",
         "kleinere Veränderungen genügen.",
-        "die Klienten zu viel verlangen."
+        "die Klienten zu viel verlangen.",
+        "nur ein ganz neuer Beruf hilft."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Dann reicht eine andere Abteilung».",
        "audio": {
         "id": "gc1t3p5-2",
@@ -263293,8 +263293,8 @@
       {
        "p": "Herr Prinz hat die Arbeit im Kindergarten …",
        "o": [
-        "nach drei Wochen aufgegeben.",
         "sich einfacher vorgestellt.",
+        "nach drei Wochen aufgegeben.",
         "vor seiner Entscheidung kennengelernt."
        ],
        "c": 2,
@@ -263304,10 +263304,10 @@
        "p": "In der Ausbildung …",
        "o": [
         "hatte Herr Prinz keine Schwierigkeiten.",
-        "unterstützten sich Jung und Alt gegenseitig.",
-        "wurde Herr Prinz bevorzugt."
+        "wurde Herr Prinz bevorzugt.",
+        "unterstützten sich Jung und Alt gegenseitig."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Guitarra a cambio de impuestos.",
        "audio": {
         "id": "gc1t3p5-3",
@@ -263332,21 +263332,21 @@
       {
        "p": "Frau Stich hält es für das größte Problem, dass Ältere …",
        "o": [
+        "ihre frühere Rolle aufgeben müssen.",
         "von Jüngeren abgelehnt werden.",
-        "sich weniger merken können.",
-        "ihre frühere Rolle aufgeben müssen."
+        "sich weniger merken können."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«wieder Anfänger zu sein»."
       },
       {
        "p": "Herr Prinz findet, dass ein solcher Wechsel …",
        "o": [
-        "nur eine Frage des Mutes ist.",
         "finanziell abgesichert sein muss.",
+        "nur eine Frage des Mutes ist.",
         "sich am Ende immer lohnt."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Casa pagada, hijos independientes.",
        "audio": {
         "id": "gc1t3p5-4",
@@ -263375,9 +263375,9 @@
       {
        "p": "Frau Stich empfiehlt, …",
        "o": [
-        "einen Kredit aufzunehmen.",
+        "sofort zu kündigen.",
         "das Leben mit weniger Geld zu testen.",
-        "sofort zu kündigen."
+        "einen Kredit aufzunehmen."
        ],
        "c": 1,
        "exp": "Medio año con el sueldo futuro."
@@ -263404,10 +263404,10 @@
        "p": "Frau Vogel störte an der Arbeit …",
        "o": [
         "das schlechte Wetter.",
-        "die ständige Überwachung.",
-        "der unfreundliche Chef."
+        "der unfreundliche Chef.",
+        "die ständige Überwachung."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«Die App registriert jede Minute».",
        "audio": {
         "id": "gc1t3p6-1",
@@ -263432,21 +263432,21 @@
       {
        "p": "Herr Ansorge sieht das Problem darin, dass …",
        "o": [
+        "die Software bei schlechtem Wetter oft Fehler macht.",
         "niemand kontrolliert wird.",
-        "man sich bei einem Programm nicht beschweren kann.",
-        "die Software bei schlechtem Wetter oft Fehler macht."
+        "man sich bei einem Programm nicht beschweren kann."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«nicht diskutieren»."
       },
       {
        "p": "Die flexible Arbeitszeit …",
        "o": [
-        "wünschen sich laut Frau Vogel alle Fahrer.",
         "gibt es laut Frau Vogel gar nicht.",
-        "nützt laut Frau Vogel nur bestimmten Personen."
+        "nützt laut Frau Vogel nur bestimmten Personen.",
+        "wünschen sich laut Frau Vogel alle Fahrer."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«Für Studierende stimmt das».",
        "audio": {
         "id": "gc1t3p6-2",
@@ -263471,9 +263471,9 @@
       {
        "p": "Die neuen europäischen Regeln …",
        "o": [
-        "findet Herr Ansorge zu streng.",
+        "kommen laut Herrn Ansorge zu spät.",
         "müssen laut Herrn Ansorge auch durchgesetzt werden.",
-        "kommen laut Herrn Ansorge zu spät."
+        "findet Herr Ansorge zu streng."
        ],
        "c": 1,
        "exp": "«wenn jemand sie kontrolliert»."
@@ -263481,11 +263481,11 @@
       {
        "p": "Herr Ansorge befürchtet, dass …",
        "o": [
-        "der Verkehr zunimmt.",
         "Straßen an Leben verlieren.",
+        "der Verkehr zunimmt.",
         "die Mieten sinken."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«wird abends unheimlich».",
        "audio": {
         "id": "gc1t3p6-3",
@@ -263510,21 +263510,21 @@
       {
        "p": "Frau Vogel weist auf den Nutzen hin für …",
        "o": [
+        "berufstätige Eltern.",
         "Menschen mit eingeschränkter Beweglichkeit.",
-        "kleine Geschäfte in den Stadtteilen.",
-        "berufstätige Eltern."
+        "kleine Geschäfte in den Stadtteilen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "La vecina en silla de ruedas."
       },
       {
        "p": "Frau Vogel ist der Ansicht, dass Kunden …",
        "o": [
+        "mehr bezahlen müssten.",
         "nichts mehr bestellen sollten.",
-        "den Fahrern Respekt zeigen sollten.",
-        "mehr bezahlen müssten."
+        "den Fahrern Respekt zeigen sollten."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«dass da ein Mensch kommt».",
        "audio": {
         "id": "gc1t3p6-4",
@@ -263554,8 +263554,8 @@
        "p": "Herr Ansorge geht selbst zum Restaurant, weil er …",
        "o": [
         "dabei Kontakte hat.",
-        "den Lieferdiensten schaden will.",
-        "Geld sparen möchte."
+        "Geld sparen möchte.",
+        "den Lieferdiensten schaden will."
        ],
        "c": 0,
        "exp": "«unterwegs treffe ich Leute»."
@@ -263582,10 +263582,10 @@
        "p": "Frau Janssen beobachtet, dass …",
        "o": [
         "alle Dialekte bald verschwinden.",
-        "sich regionale Unterschiede verringern.",
-        "junge Leute alte Dialekte lernen."
+        "junge Leute alte Dialekte lernen.",
+        "sich regionale Unterschiede verringern."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Formas regionales más amplias.",
        "audio": {
         "id": "gc1t3p7-1",
@@ -263610,8 +263610,8 @@
       {
        "p": "Herr Rieder meint scherzhaft, dass junge Leute …",
        "o": [
-        "gern nach Preußen ziehen.",
         "zu viel fernsehen.",
+        "gern nach Preußen ziehen.",
         "keinen echten Dialekt mehr sprechen."
        ],
        "c": 2,
@@ -263659,11 +263659,11 @@
       {
        "p": "Kinder, die Dialekt sprechen, …",
        "o": [
-        "lernen später Fremdsprachen.",
+        "haben keine langfristigen Nachteile in der Schule.",
         "machen auf Dauer mehr Fehler beim Schreiben.",
-        "haben keine langfristigen Nachteile in der Schule."
+        "lernen später Fremdsprachen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Ortografía igual.",
        "audio": {
         "id": "gc1t3p7-3",
@@ -263689,8 +263689,8 @@
        "p": "Herr Rieder lehnt es ab, wenn Dialekt …",
        "o": [
         "künstlich gepflegt wird.",
-        "im Alltag benutzt wird.",
-        "im Fernsehen vorkommt."
+        "im Fernsehen vorkommt.",
+        "im Alltag benutzt wird."
        ],
        "c": 0,
        "exp": "«vorführen wie eine Lederhose»."
@@ -263731,11 +263731,11 @@
       {
        "p": "Herr Rieder freut sich, wenn …",
        "o": [
-        "junge Leute mit ihren Großeltern über Wörter sprechen.",
         "seine Zuschauer Bairisch lernen.",
-        "viele Menschen seine Vorstellungen besuchen."
+        "viele Menschen seine Vorstellungen besuchen.",
+        "junge Leute mit ihren Großeltern über Wörter sprechen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«ihren Opa fragen»."
       }
      ]
@@ -263759,11 +263759,11 @@
       {
        "p": "Herr Hauff erklärt, dass das Schwimmbad …",
        "o": [
+        "zu wenige Besucher hat.",
         "wegen der hohen Preise von vielen gemieden wird.",
-        "auch bei vielen Gästen kein Geld verdient.",
-        "zu wenige Besucher hat."
+        "auch bei vielen Gästen kein Geld verdient."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Unos diez euros de pérdida por entrada.",
        "audio": {
         "id": "gc1t3p8-1",
@@ -263788,21 +263788,21 @@
       {
        "p": "Mit dem Vergleich zur Schule will Frau Sievers sagen, dass …",
        "o": [
-        "der Schwimmunterricht in die Schule gehört.",
         "manche Einrichtungen keinen Gewinn bringen müssen.",
+        "der Schwimmunterricht in die Schule gehört.",
         "Schulen zu viel kosten."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Servicio público."
       },
       {
        "p": "Schwieriger als erwartet war es für den Verein, …",
        "o": [
         "die Technik zu verstehen.",
-        "genügend Aufsichtspersonal zu finden.",
-        "Spenden zu sammeln."
+        "Spenden zu sammeln.",
+        "genügend Aufsichtspersonal zu finden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Socorristas.",
        "audio": {
         "id": "gc1t3p8-2",
@@ -263827,21 +263827,21 @@
       {
        "p": "Herr Hauff bezweifelt, dass …",
        "o": [
+        "der Verein von Frau Sievers lange bestehen wird.",
         "dieses Modell für jeden Ort geeignet ist.",
-        "Freiwillige gut genug arbeiten.",
-        "der Verein von Frau Sievers lange bestehen wird."
+        "Freiwillige gut genug arbeiten."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«nicht überall wiederholen»."
       },
       {
        "p": "Das Seepferdchen …",
        "o": [
         "sollte abgeschafft werden.",
-        "vermittelt ein falsches Gefühl von Sicherheit.",
-        "ist für die meisten Grundschulkinder zu schwer."
+        "ist für die meisten Grundschulkinder zu schwer.",
+        "vermittelt ein falsches Gefühl von Sicherheit."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«wer 25 Meter schafft, ist … nicht sicher».",
        "audio": {
         "id": "gc1t3p8-3",
@@ -263866,19 +263866,19 @@
       {
        "p": "Herr Hauff räumt ein, dass …",
        "o": [
-        "der Bus zu teuer ist.",
         "zu wenig Zeit zum Schwimmen bleibt.",
-        "die Kinder kein Interesse haben."
+        "die Kinder kein Interesse haben.",
+        "der Bus zu teuer ist."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Veinte minutos en el agua."
       },
       {
        "p": "Eine Zusammenarbeit der Gemeinden scheitert laut Herrn Hauff an …",
        "o": [
-        "den langen Wegen.",
+        "den hohen Kosten des Baus.",
         "der Eitelkeit der Politiker.",
-        "den hohen Kosten des Baus."
+        "den langen Wegen."
        ],
        "c": 1,
        "exp": "Ningún alcalde quiere que esté en el pueblo de al lado.",
@@ -263910,10 +263910,10 @@
        "p": "Frau Sievers schätzt am Freibad besonders, dass …",
        "o": [
         "man dort auch als Anfänger gut Sport treiben kann.",
-        "der Eintritt günstig ist.",
-        "dort soziale Unterschiede keine Rolle spielen."
+        "dort soziale Unterschiede keine Rolle spielen.",
+        "der Eintritt günstig ist."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«der Anwalt und der Arbeitslose»."
       }
      ]
@@ -263937,11 +263937,11 @@
       {
        "p": "Herr Behnke begann zu sammeln, …",
        "o": [
+        "weil er ein Stück vor dem Müll bewahrte.",
         "nachdem er einige Stücke geerbt hatte.",
-        "um Geld zu verdienen.",
-        "weil er ein Stück vor dem Müll bewahrte."
+        "um Geld zu verdienen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«das konnte ich nicht mit ansehen».",
        "audio": {
         "id": "gc1t3p9-1",
@@ -263966,19 +263966,19 @@
       {
        "p": "Frau Freitag sagt, dass Sammlungen …",
        "o": [
+        "mit dem Beruf zu tun haben.",
         "meist ungeplant entstehen.",
-        "immer in der Kindheit beginnen.",
-        "mit dem Beruf zu tun haben."
+        "immer in der Kindheit beginnen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«Kaum einer beschließt, Sammler zu werden»."
       },
       {
        "p": "Laut Frau Freitag ist eine vollständige Sammlung …",
        "o": [
         "für manche eine Enttäuschung.",
-        "nur mit viel Geld möglich.",
-        "das größte Glück."
+        "das größte Glück.",
+        "nur mit viel Geld möglich."
        ],
        "c": 0,
        "exp": "«fallen in ein Loch».",
@@ -264015,11 +264015,11 @@
       {
        "p": "Krankhaft wird das Sammeln laut Frau Freitag, wenn …",
        "o": [
-        "man sehr viele Dinge besitzt.",
         "es jemanden belastet.",
-        "man seine Stücke zeigt."
+        "man seine Stücke zeigt.",
+        "man sehr viele Dinge besitzt."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«ob jemand darunter leidet».",
        "audio": {
         "id": "gc1t3p9-3",
@@ -264045,8 +264045,8 @@
        "p": "In der Familie Behnke …",
        "o": [
         "gibt es klare Absprachen.",
-        "kam es zur Trennung.",
-        "sammeln beide Partner."
+        "sammeln beide Partner.",
+        "kam es zur Trennung."
        ],
        "c": 0,
        "exp": "Un «contrato» con su mujer."
@@ -264055,8 +264055,8 @@
        "p": "Herr Behnke …",
        "o": [
         "findet niemanden, der die Sammlung übernimmt.",
-        "hat die Sammlung einem Museum versprochen.",
-        "will die Sammlung selbst verkaufen."
+        "will die Sammlung selbst verkaufen.",
+        "hat die Sammlung einem Museum versprochen."
        ],
        "c": 0,
        "exp": "La hija y los museos dicen que no.",
@@ -264087,11 +264087,11 @@
       {
        "p": "Frau Freitag empfiehlt Sammlern, …",
        "o": [
-        "ihren Erben die Entscheidung zu überlassen.",
+        "die besten Stücke rechtzeitig selbst zu verkaufen.",
         "die Sammlung zusammenzuhalten.",
-        "die besten Stücke rechtzeitig selbst zu verkaufen."
+        "ihren Erben die Entscheidung zu überlassen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«ausdrücklich zu erlauben, alles zu verkaufen»."
       }
      ]
@@ -264115,11 +264115,11 @@
       {
        "p": "Frau Benning betont, dass Geschenke …",
        "o": [
-        "völlig uneigennützig sind.",
         "nur in Europa üblich sind.",
-        "eine Gegenleistung erwarten lassen."
+        "eine Gegenleistung erwarten lassen.",
+        "völlig uneigennützig sind."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«es verpflichtet».",
        "audio": {
         "id": "gc1t3p10-1",
@@ -264144,21 +264144,21 @@
       {
        "p": "Herr Rosner beobachtet, dass viele Kunden …",
        "o": [
-        "Geschenke umtauschen.",
+        "aus Pflichtgefühl einkaufen.",
         "im Dezember kein Geld mehr haben.",
-        "aus Pflichtgefühl einkaufen."
+        "Geschenke umtauschen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«Wir bekommen was, also brauchen wir was»."
       },
       {
        "p": "Mit der Geschichte vom Eimer zeigt Herr Rosner, dass …",
        "o": [
-        "alte Dinge wieder modern sind.",
+        "Aufmerksamkeit mehr zählt als der Preis.",
         "Männer schwer zu beschenken sind.",
-        "Aufmerksamkeit mehr zählt als der Preis."
+        "alte Dinge wieder modern sind."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«dass jemand zugehört hat».",
        "audio": {
         "id": "gc1t3p10-2",
@@ -264193,11 +264193,11 @@
       {
        "p": "Geld zu verschenken …",
        "o": [
+        "wird kulturell unterschiedlich bewertet.",
         "gilt überall als unhöflich.",
-        "war in Deutschland schon immer üblich.",
-        "wird kulturell unterschiedlich bewertet."
+        "war in Deutschland schon immer üblich."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "China, Turquía frente a Alemania.",
        "audio": {
         "id": "gc1t3p10-3",
@@ -264222,21 +264222,21 @@
       {
        "p": "Gutscheine sieht Herr Rosner kritisch, weil …",
        "o": [
+        "er daran nichts verdient.",
         "sie leicht zu fälschen sind.",
-        "viele nicht benutzt werden.",
-        "er daran nichts verdient."
+        "viele nicht benutzt werden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Uno de cada cuatro."
       },
       {
        "p": "Vereinbarungen, sich nichts zu schenken, …",
        "o": [
-        "schaden seinem Geschäft.",
         "findet Herr Rosner vernünftig.",
-        "werden oft nicht eingehalten."
+        "werden oft nicht eingehalten.",
+        "schaden seinem Geschäft."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "El 23 están en su tienda.",
        "audio": {
         "id": "gc1t3p10-4",
@@ -264293,11 +264293,11 @@
       {
        "p": "Herr Gruber braucht künstlichen Schnee, um …",
        "o": [
-        "mehr Gäste als früher anzulocken.",
         "wirtschaftlich zu überleben.",
+        "mehr Gäste als früher anzulocken.",
         "hundert Tage zu öffnen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Ochenta días para cubrir costes.",
        "audio": {
         "id": "gc1t3p11-1",
@@ -264322,21 +264322,21 @@
       {
        "p": "Frau Thöne weist darauf hin, dass Schneekanonen …",
        "o": [
-        "zu viel Lärm machen.",
         "nur unter 1500 Metern funktionieren.",
-        "bei hohen Temperaturen nutzlos sind."
+        "bei hohen Temperaturen nutzlos sind.",
+        "zu viel Lärm machen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«Auch die Kanone braucht Kälte»."
       },
       {
        "p": "Die Umwelt wird vor allem belastet durch …",
        "o": [
-        "den Weg ins Skigebiet.",
         "den Kunstschnee.",
+        "den Weg ins Skigebiet.",
         "den Betrieb der Lifte."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«bei der Anreise».",
        "audio": {
         "id": "gc1t3p11-2",
@@ -264361,19 +264361,19 @@
       {
        "p": "Herr Gruber ärgert sich über …",
        "o": [
-        "Gäste, die nur einen Tag bleiben.",
         "die Preise der Bahn.",
-        "fehlende öffentliche Verkehrsmittel."
+        "fehlende öffentliche Verkehrsmittel.",
+        "Gäste, die nur einen Tag bleiben."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Suprimieron el último autobús."
       },
       {
        "p": "Das Geschäft im Sommer …",
        "o": [
-        "läuft besser als das Wintergeschäft.",
+        "lehnt Herr Gruber ab.",
         "bringt Herrn Gruber deutlich weniger Geld.",
-        "lehnt Herr Gruber ab."
+        "läuft besser als das Wintergeschäft."
        ],
        "c": 1,
        "exp": "Un día de febrero = dos semanas de verano.",
@@ -264444,10 +264444,10 @@
        "p": "Frau Thöne stellt sich vor, dass Skifahren künftig …",
        "o": [
         "billiger wird als heute.",
-        "ganz verschwindet.",
-        "nur gelegentlich möglich ist."
+        "nur gelegentlich möglich ist.",
+        "ganz verschwindet."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«wenn es geschneit hat»."
       }
      ]
@@ -264471,11 +264471,11 @@
       {
        "p": "Viele Hörerinnen wollen laut Frau Quast …",
        "o": [
-        "beim Zuhören besser einschlafen.",
         "sich auf Gefahren vorbereiten.",
+        "beim Zuhören besser einschlafen.",
         "selbst Fälle lösen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Gefahren zu erkennen».",
        "audio": {
         "id": "gc1t3p12-1",
@@ -264500,21 +264500,21 @@
       {
        "p": "Herr Domberg stellt fest, dass …",
        "o": [
-        "die Angst nicht der Realität entspricht.",
         "Frauen in der Öffentlichkeit zu wenig Angst haben.",
+        "die Angst nicht der Realität entspricht.",
         "die Gewalt zugenommen hat."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«haben wenig miteinander zu tun»."
       },
       {
        "p": "Herr Domberg kritisiert, dass Täter …",
        "o": [
-        "zu milde bestraft werden.",
         "interessanter dargestellt werden, als sie sind.",
-        "in den Sendungen zu wenig selbst zu Wort kommen."
+        "in den Sendungen zu wenig selbst zu Wort kommen.",
+        "zu milde bestraft werden."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«genialen Bösewichten».",
        "audio": {
         "id": "gc1t3p12-2",
@@ -264539,9 +264539,9 @@
       {
        "p": "Frau Quast hat ihre Sendung verändert, …",
        "o": [
-        "weil ein Gericht es verlangte.",
+        "um mehr Hörer zu bekommen.",
         "obwohl sie dadurch Hörer verlor.",
-        "um mehr Hörer zu bekommen."
+        "weil ein Gericht es verlangte."
        ],
        "c": 1,
        "exp": "«Abrufzahlen … gesunken»."
@@ -264549,11 +264549,11 @@
       {
        "p": "Frau Quast fragt die Familien, weil …",
        "o": [
-        "sie Informationen braucht.",
         "das Gesetz es vorschreibt.",
-        "sie aus einer Beschwerde gelernt hat."
+        "sie aus einer Beschwerde gelernt hat.",
+        "sie Informationen braucht."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "La carta de una madre.",
        "audio": {
         "id": "gc1t3p12-3",
@@ -264578,21 +264578,21 @@
       {
        "p": "Herr Domberg spricht sich aus für …",
        "o": [
-        "ein Verbot solcher Sendungen.",
         "gemeinsame Regeln ohne gesetzlichen Zwang.",
+        "ein Verbot solcher Sendungen.",
         "ein strenges Gesetz zum Schutz der Opfer."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«eine freiwillige Vereinbarung»."
       },
       {
        "p": "Durch solche Podcasts …",
        "o": [
+        "misstrauen Bürger laut Herrn Domberg den Gerichten.",
         "verstehen Laien laut Herrn Domberg die Justiz besser.",
-        "werden Prozesse laut Herrn Domberg schneller.",
-        "misstrauen Bürger laut Herrn Domberg den Gerichten."
+        "werden Prozesse laut Herrn Domberg schneller."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«besser, was ein Gericht tut».",
        "audio": {
         "id": "gc1t3p12-4",
@@ -264650,10 +264650,10 @@
        "p": "Herr Overbeck erklärt, dass er …",
        "o": [
         "ungern allein ist.",
-        "Angst vor Fremden hat.",
-        "nach Kontakten Erholung braucht."
+        "nach Kontakten Erholung braucht.",
+        "Angst vor Fremden hat."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«sie leeren nur meinen Akku».",
        "audio": {
         "id": "gc1t3p13-1",
@@ -264717,21 +264717,21 @@
       {
        "p": "Herr Overbeck löste sein Problem, indem er …",
        "o": [
-        "den Kollegen zur Rede stellte.",
         "seine Ideen schriftlich ankündigte.",
+        "den Kollegen zur Rede stellte.",
         "lauter sprach."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«vorher per Mail»."
       },
       {
        "p": "Frau Adler empfiehlt, …",
        "o": [
-        "zunächst einzeln Ideen zu entwickeln.",
+        "Besprechungen zu verkürzen.",
         "häufiger Brainstormings durchzuführen.",
-        "Besprechungen zu verkürzen."
+        "zunächst einzeln Ideen zu entwickeln."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Cinco minutos escribiendo.",
        "audio": {
         "id": "gc1t3p13-3",
@@ -264756,21 +264756,21 @@
       {
        "p": "Herrn Overbeck ist wichtig, dass er …",
        "o": [
+        "nie sprechen muss.",
         "sich vorbereiten kann.",
-        "gelobt wird.",
-        "nie sprechen muss."
+        "gelobt wird."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«Gib mir eine Tagesordnung»."
       },
       {
        "p": "Ob stille Vorgesetzte erfolgreich sind, …",
        "o": [
         "wurde noch nicht erforscht.",
-        "hängt vom Team ab.",
-        "ist reine Glückssache."
+        "ist reine Glückssache.",
+        "hängt vom Team ab."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Equipo activo o pasivo.",
        "audio": {
         "id": "gc1t3p13-4",
@@ -264828,8 +264828,8 @@
        "p": "Frau Hintermaier schloss das Gasthaus, weil …",
        "o": [
         "niemand es weiterführen wollte.",
-        "keine Gäste mehr kamen.",
-        "die Pacht zu hoch war."
+        "die Pacht zu hoch war.",
+        "keine Gäste mehr kamen."
        ],
        "c": 0,
        "exp": "Los hijos eligieron otra vida.",
@@ -264856,19 +264856,19 @@
       {
        "p": "Über die Entscheidung ihrer Kinder …",
        "o": [
-        "ist Frau Hintermaier enttäuscht.",
+        "hat Frau Hintermaier Verständnis.",
         "wurde Frau Hintermaier nicht informiert.",
-        "hat Frau Hintermaier Verständnis."
+        "ist Frau Hintermaier enttäuscht."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«nicht verdenken»."
       },
       {
        "p": "Der Stammtisch ist laut Herrn Brüggemann wichtig, weil dort …",
        "o": [
-        "Vereine gegründet werden.",
+        "über die Politik der Gemeinde abgestimmt wird.",
         "unterschiedliche Menschen zusammenkommen.",
-        "über die Politik der Gemeinde abgestimmt wird."
+        "Vereine gegründet werden."
        ],
        "c": 1,
        "exp": "El campesino y el informático.",
@@ -264896,10 +264896,10 @@
        "p": "Frau Hintermaier bedauert, dass …",
        "o": [
         "der Friedhof verlegt wurde.",
-        "es keine gemeinsame Trauerfeier mehr gibt.",
-        "weniger Hochzeiten gefeiert werden."
+        "weniger Hochzeiten gefeiert werden.",
+        "es keine gemeinsame Trauerfeier mehr gibt."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Los cafés de entierro."
       },
       {
@@ -264977,11 +264977,11 @@
       {
        "p": "Herr Brüggemann hält es für sinnvoll, …",
        "o": [
-        "mehrere Funktionen an einem Ort zu verbinden.",
         "Gasthäuser nur abends zu öffnen.",
-        "alles so zu erhalten, wie es war."
+        "alles so zu erhalten, wie es war.",
+        "mehrere Funktionen an einem Ort zu verbinden."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Panadería, correos y bar."
       }
      ]
@@ -265006,10 +265006,10 @@
        "p": "Herr Sieveking nahm teil, …",
        "o": [
         "weil seine Freundin keine Zeit dafür hatte.",
-        "weil er sich beworben hatte.",
-        "obwohl er den Brief zuerst nicht ernst nahm."
+        "obwohl er den Brief zuerst nicht ernst nahm.",
+        "weil er sich beworben hatte."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«hielt ihn für Werbung».",
        "audio": {
         "id": "gc1t3p15-1",
@@ -265034,21 +265034,21 @@
       {
        "p": "Es wird ein zweites Mal gelost, damit …",
        "o": [
-        "niemand bevorzugt wird.",
+        "die Gruppe der Bevölkerung ähnelt.",
         "genügend Personen teilnehmen.",
-        "die Gruppe der Bevölkerung ähnelt."
+        "niemand bevorzugt wird."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Edad, formación y origen."
       },
       {
        "p": "Herrn Sieveking hat besonders beeindruckt, …",
        "o": [
-        "wie viel er erfahren hat.",
         "dass alle einer Meinung waren.",
-        "wie jung die Teilnehmer waren."
+        "wie jung die Teilnehmer waren.",
+        "wie viel er erfahren hat."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«nie so viel gelernt».",
        "audio": {
         "id": "gc1t3p15-2",
@@ -265074,20 +265074,20 @@
        "p": "Frau Rautenberg hält es für notwendig, dass …",
        "o": [
         "die Fachleute die Diskussion leiten.",
-        "alle Teilnehmer gute Vorkenntnisse mitbringen.",
-        "verschiedene fachliche Positionen vertreten sind."
+        "verschiedene fachliche Positionen vertreten sind.",
+        "alle Teilnehmer gute Vorkenntnisse mitbringen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Que los expertos se contradigan."
       },
       {
        "p": "Für Herrn Sieveking war es schwierig, …",
        "o": [
-        "seine Meinung in der Gruppe zu verteidigen.",
         "seine neue Haltung den Freunden zu vermitteln.",
+        "seine Meinung in der Gruppe zu verteidigen.",
         "den Vorträgen zu folgen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«nicht den Weg dahin».",
        "audio": {
         "id": "gc1t3p15-3",
@@ -265112,21 +265112,21 @@
       {
        "p": "Frau Rautenberg sieht eine Schwäche darin, dass …",
        "o": [
-        "die Öffentlichkeit am Prozess nicht beteiligt ist.",
         "die Gruppen zu groß sind.",
+        "die Öffentlichkeit am Prozess nicht beteiligt ist.",
         "sich die Meinungen am Ende zu sehr ähneln."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Los otros 80 millones no estaban."
       },
       {
        "p": "Nach der Übergabe der Empfehlungen …",
        "o": [
         "wurden alle Vorschläge umgesetzt.",
-        "trafen sich die Teilnehmer weiter.",
-        "erhielten die Teilnehmer kaum Rückmeldung."
+        "erhielten die Teilnehmer kaum Rückmeldung.",
+        "trafen sich die Teilnehmer weiter."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«lange nichts gehört».",
        "audio": {
         "id": "gc1t3p15-4",
@@ -265183,11 +265183,11 @@
       {
        "p": "Als Kind schwänzte Frau Sommerfeld die Schule, …",
        "o": [
+        "um ihren Geschwistern zu helfen.",
         "weil sie überfordert war.",
-        "um beachtet zu werden.",
-        "um ihren Geschwistern zu helfen."
+        "um beachtet zu werden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«ob es jemand merkt».",
        "audio": {
         "id": "gc1t3p16-1",
@@ -265212,21 +265212,21 @@
       {
        "p": "Herr Leitner sagt, dass mittlere Kinder …",
        "o": [
-        "in der Schule schlechter sind.",
+        "sich früh nach außen orientieren.",
         "besonders verwöhnt werden.",
-        "sich früh nach außen orientieren."
+        "in der Schule schlechter sind."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Amigos fuera de casa."
       },
       {
        "p": "Die Bedeutung der Geburtsreihenfolge …",
        "o": [
+        "gilt nur für Erstgeborene.",
         "wird im Allgemeinen überschätzt.",
-        "wurde durch Studien bestätigt.",
-        "gilt nur für Erstgeborene."
+        "wurde durch Studien bestätigt."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«so gut wie keinen Einfluss».",
        "audio": {
         "id": "gc1t3p16-2",
@@ -265252,8 +265252,8 @@
        "p": "Frau Sommerfeld überlegt, dass ihre Schwester …",
        "o": [
         "unabhängig von der Familie so handelt.",
-        "unter ihrer Rolle leidet.",
-        "intelligenter ist als sie."
+        "intelligenter ist als sie.",
+        "unter ihrer Rolle leidet."
        ],
        "c": 0,
        "exp": "También en la oficina y el tenis."
@@ -265261,11 +265261,11 @@
       {
        "p": "Beim Streit um das Erbe geht es laut Herrn Leitner eigentlich um …",
        "o": [
-        "die Kosten der Pflege.",
+        "die Zuneigung der Eltern.",
         "wertvolle Möbel.",
-        "die Zuneigung der Eltern."
+        "die Kosten der Pflege."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«wer mehr geliebt wurde».",
        "audio": {
         "id": "gc1t3p16-3",
@@ -265291,20 +265291,20 @@
        "p": "Der Streit in Frau Sommerfelds Familie endete …",
        "o": [
         "mit dem Verkauf des Klaviers.",
-        "nach einem langen Gespräch.",
-        "ohne eine Aussprache."
+        "ohne eine Aussprache.",
+        "nach einem langen Gespräch."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«so getan, als wäre nichts gewesen»."
       },
       {
        "p": "Einzelkinder …",
        "o": [
-        "leiden vor allem in der Kindheit.",
         "sind nicht egoistischer als andere.",
+        "leiden vor allem in der Kindheit.",
         "teilen ungern mit anderen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "El cliché no se sostiene.",
        "audio": {
         "id": "gc1t3p16-4",
@@ -265333,11 +265333,11 @@
       {
        "p": "Das jährliche Treffen der Geschwister …",
        "o": [
-        "endet meistens im Streit.",
         "findet mit der ganzen Familie statt.",
-        "versetzt sie zurück in die Kindheit."
+        "versetzt sie zurück in die Kindheit.",
+        "endet meistens im Streit."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«wieder zehn»."
       }
      ]
@@ -265361,11 +265361,11 @@
       {
        "p": "Herr Naseri zieht das Vorlesen dem Film vor, weil …",
        "o": [
-        "die Fantasie des Kindes sich selbst Grenzen setzt.",
         "Kinder dabei schneller einschlafen.",
-        "Filme die Handlung der Märchen stark verändern."
+        "Filme die Handlung der Märchen stark verändern.",
+        "die Fantasie des Kindes sich selbst Grenzen setzt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«so schlimm …, wie es sie verträgt».",
        "audio": {
         "id": "gc1t3p17-1",
@@ -265390,9 +265390,9 @@
       {
        "p": "Frau Anders erlebt, dass Kinder …",
        "o": [
-        "moderne Geschichten lieber mögen als Märchen.",
+        "bei Märchen oft weinen.",
         "gruselige Geschichten gern wiederholt hören.",
-        "bei Märchen oft weinen."
+        "moderne Geschichten lieber mögen als Märchen."
        ],
        "c": 1,
        "exp": "«noch einmal hören»."
@@ -265400,11 +265400,11 @@
       {
        "p": "Die Brüder Grimm …",
        "o": [
-        "passten ihre Texte den Lesern an.",
+        "schrieben ursprünglich für Kinder.",
         "ließen Gewalt aus den Texten weg.",
-        "schrieben ursprünglich für Kinder."
+        "passten ihre Texte den Lesern an."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Alisaron los textos para familias.",
        "audio": {
         "id": "gc1t3p17-2",
@@ -265429,21 +265429,21 @@
       {
        "p": "Herr Naseri weist darauf hin, dass Märchen …",
        "o": [
+        "in Patchworkfamilien verboten sein sollten.",
         "von Müttern erfunden wurden.",
-        "Vorurteile gegenüber Stiefmüttern fördern.",
-        "in Patchworkfamilien verboten sein sollten."
+        "Vorurteile gegenüber Stiefmüttern fördern."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "La pregunta del espejo."
       },
       {
        "p": "Dass wir vor allem passive Prinzessinnen kennen, …",
        "o": [
         "entspricht den meisten Märchen.",
-        "ist das Ergebnis einer späteren Auswahl.",
-        "war die Absicht der Brüder Grimm."
+        "war die Absicht der Brüder Grimm.",
+        "ist das Ergebnis einer späteren Auswahl."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Hay más de 200 cuentos.",
        "audio": {
         "id": "gc1t3p17-3",
@@ -265468,21 +265468,21 @@
       {
        "p": "Die Töchter von Herrn Naseri …",
        "o": [
+        "beschwerten sich bei der Großmutter.",
         "wollten nur das Original hören.",
-        "störten sich nicht an den veränderten Rollen.",
-        "beschwerten sich bei der Großmutter."
+        "störten sich nicht an den veränderten Rollen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«völlig egal»."
       },
       {
        "p": "An modernen Kinderbüchern stört Frau Anders …",
        "o": [
-        "die übertrieben einfache Sprache.",
+        "die deutliche Absicht zu belehren.",
         "das traurige Ende.",
-        "die deutliche Absicht zu belehren."
+        "die übertrieben einfache Sprache."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«man merkt, was man lernen soll».",
        "audio": {
         "id": "gc1t3p17-4",
@@ -265511,11 +265511,11 @@
       {
        "p": "Kranken Kindern helfen Märchen, …",
        "o": [
+        "schneller gesund zu werden.",
         "ihre Gefühle indirekt auszudrücken.",
-        "ihre Krankheit zu vergessen.",
-        "schneller gesund zu werden."
+        "ihre Krankheit zu vergessen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Hablan del lobo, no del miedo."
       }
      ]
@@ -265540,10 +265540,10 @@
        "p": "Herrn Pohl ärgert am meisten, dass …",
        "o": [
         "er so viel Arbeitszeit verliert.",
-        "er schlecht informiert wird.",
-        "es am Bahnhof keinen Kaffee gibt."
+        "es am Bahnhof keinen Kaffee gibt.",
+        "er schlecht informiert wird."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Primero 5, luego 10, luego 40.",
        "audio": {
         "id": "gc1t3p18-1",
@@ -265569,8 +265569,8 @@
        "p": "Frau Zbinden bestätigt, dass Menschen …",
        "o": [
         "unsicheres Warten besonders schlecht ertragen.",
-        "sich an lange Wartezeiten gewöhnen.",
-        "Verspätungen meist übertreiben."
+        "Verspätungen meist übertreiben.",
+        "sich an lange Wartezeiten gewöhnen."
        ],
        "c": 0,
        "exp": "«Ungewissheit … belastender»."
@@ -265608,8 +265608,8 @@
        "p": "Mit der Bemerkung über das Foto will Herr Pohl zeigen, dass …",
        "o": [
         "gute Anschlüsse für ihn etwas Besonderes sind.",
-        "seine Frau gern fotografiert.",
-        "Schweizer Bahnhöfe besonders schön gelegen sind."
+        "Schweizer Bahnhöfe besonders schön gelegen sind.",
+        "seine Frau gern fotografiert."
        ],
        "c": 0,
        "exp": "Ironía."
@@ -265617,11 +265617,11 @@
       {
        "p": "Frau Zbinden hält es für entscheidend, dass …",
        "o": [
+        "die Züge zwischen den großen Städten schneller fahren.",
         "die Züge früher ankommen.",
-        "alle Verbindungen aufeinander abgestimmt sind.",
-        "die Züge zwischen den großen Städten schneller fahren."
+        "alle Verbindungen aufeinander abgestimmt sind."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«dass die gesamte Kette passt».",
        "audio": {
         "id": "gc1t3p18-3",
@@ -265689,11 +265689,11 @@
       {
        "p": "Frau Zbinden gibt zu, dass …",
        "o": [
-        "es auch in der Schweiz Verspätungen gibt.",
         "sie privat lieber mit dem Auto als mit der Bahn fährt.",
-        "sie Störungen mag."
+        "sie Störungen mag.",
+        "es auch in der Schweiz Verspätungen gibt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Nueve minutos la semana pasada."
       }
      ]
@@ -265717,11 +265717,11 @@
       {
        "p": "Die Eltern der Kinder …",
        "o": [
-        "fühlten sich von klassischer Musik ausgeschlossen.",
         "waren anfangs gegen den Unterricht ihrer Kinder.",
+        "fühlten sich von klassischer Musik ausgeschlossen.",
         "wollten die Instrumente kaufen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«nichts für Leute wie sie».",
        "audio": {
         "id": "gc1t3p19-1",
@@ -265756,9 +265756,9 @@
       {
        "p": "Herr Steinbach findet, dass Musik …",
        "o": [
-        "die Schulnoten verbessert.",
+        "wissenschaftlich erforscht werden muss.",
         "keinen anderen Zweck braucht.",
-        "wissenschaftlich erforscht werden muss."
+        "die Schulnoten verbessert."
        ],
        "c": 1,
        "exp": "«weil sie Musik ist, Punkt».",
@@ -265785,19 +265785,19 @@
       {
        "p": "Gegenüber Politikern …",
        "o": [
+        "verzichtet Frau Osei auf Argumente.",
         "argumentiert Frau Osei mit dem praktischen Nutzen.",
-        "sagt Frau Osei nicht die Wahrheit.",
-        "verzichtet Frau Osei auf Argumente."
+        "sagt Frau Osei nicht die Wahrheit."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Concentración y puntualidad."
       },
       {
        "p": "Die Kinder im Orchester …",
        "o": [
         "machen keinen Unterschied zwischen den Musikrichtungen.",
-        "kennen die meisten Stücke schon aus dem Radio.",
-        "spielen am liebsten Filmmusik."
+        "spielen am liebsten Filmmusik.",
+        "kennen die meisten Stücke schon aus dem Radio."
        ],
        "c": 0,
        "exp": "«unterscheiden da gar nicht».",
@@ -265834,11 +265834,11 @@
       {
        "p": "Laut Herrn Steinbach verlassen viele den Beruf wegen …",
        "o": [
-        "der langen Ausbildung.",
+        "der schlechten Arbeitsbedingungen.",
         "der schwierigen Schüler.",
-        "der schlechten Arbeitsbedingungen."
+        "der langen Ausbildung."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Contratos mal pagados.",
        "audio": {
         "id": "gc1t3p19-4",
@@ -265868,10 +265868,10 @@
        "p": "Der Mechatroniker ist für Frau Osei ein Beispiel dafür, dass …",
        "o": [
         "man als Musiker nichts verdient.",
-        "man früh mit der Musik beginnen muss.",
-        "Musik zum Leben aller gehören kann."
+        "Musik zum Leben aller gehören kann.",
+        "man früh mit der Musik beginnen muss."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«nie darum, Profis hervorzubringen»."
       }
      ]
@@ -265925,8 +265925,8 @@
        "p": "Frau Marx ist der Meinung, dass …",
        "o": [
         "es weiterhin ungeschriebene Regeln gibt.",
-        "jeder tragen kann, was er will.",
-        "Anzüge wieder modern werden."
+        "Anzüge wieder modern werden.",
+        "jeder tragen kann, was er will."
        ],
        "c": 0,
        "exp": "«nur unsichtbar geworden»."
@@ -265934,11 +265934,11 @@
       {
        "p": "Der Versuch an der Ampel zeigt, dass gute Kleidung …",
        "o": [
-        "Menschen unkritisch macht.",
+        "vor Unfällen schützt.",
         "niemandem auffällt.",
-        "vor Unfällen schützt."
+        "Menschen unkritisch macht."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Le siguieron cruzando en rojo.",
        "audio": {
         "id": "gc1t3p20-2",
@@ -265964,10 +265964,10 @@
        "p": "Mit der Geschichte des jungen Mannes will Herr Ferro sagen, dass Kleidung …",
        "o": [
         "neu sein sollte.",
-        "bei der Arbeitssuche unwichtig ist.",
-        "das Selbstbewusstsein stärkt."
+        "das Selbstbewusstsein stärkt.",
+        "bei der Arbeitssuche unwichtig ist."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«stand er anders da»."
       },
       {
@@ -266011,10 +266011,10 @@
        "p": "Herr Ferro wundert sich darüber, dass …",
        "o": [
         "Frauen Anzüge tragen möchten.",
-        "Taschen so teuer sind.",
-        "Damenkleidung lange unpraktisch war."
+        "Damenkleidung lange unpraktisch war.",
+        "Taschen so teuer sind."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Los bolsillos interiores."
       },
       {
@@ -266053,11 +266053,11 @@
       {
        "p": "Bei der Kleidung für das Pflegeheim …",
        "o": [
-        "entschied Herr Ferro am Ende ganz allein.",
         "wählte man Weiß.",
-        "wurden verschiedene Wünsche berücksichtigt."
+        "wurden verschiedene Wünsche berücksichtigt.",
+        "entschied Herr Ferro am Ende ganz allein."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Cuidadores y residentes."
       }
      ]
@@ -266116,49 +266116,49 @@
       {
        "p": "Früher galt Neugier als …",
        "o": [
-        "moralisch bedenklich.",
+        "typisch kindlich.",
         "Zeichen von Intelligenz.",
-        "typisch kindlich."
+        "moralisch bedenklich."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Agustín, Pandora."
       },
       {
        "p": "Das Ansehen der Neugier veränderte sich, als …",
        "o": [
-        "Kinder in die Schule gingen.",
+        "die Wissenschaft aufkam.",
         "die Kirche ihre Lehre änderte.",
-        "die Wissenschaft aufkam."
+        "Kinder in die Schule gingen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Telescopios, Edad Moderna."
       },
       {
        "p": "Nachrichten auf dem Handy …",
        "o": [
+        "machen uns klüger.",
         "befriedigen nur kurz.",
-        "wecken dauerhaftes Interesse.",
-        "machen uns klüger."
+        "wecken dauerhaftes Interesse."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«kitzeln uns, aber … nicht satt»."
       },
       {
        "p": "Am neugierigsten sind wir, wenn wir über ein Thema …",
        "o": [
-        "überhaupt nichts wissen.",
         "sehr gut Bescheid wissen.",
-        "ein wenig wissen."
+        "ein wenig wissen.",
+        "überhaupt nichts wissen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«in der Mitte»."
       },
       {
        "p": "Gute Lehrer lassen Schüler raten, weil …",
        "o": [
-        "sie so das Vorwissen prüfen.",
+        "der Unterricht dadurch lustiger wird.",
         "Irrtümer das Lernen fördern.",
-        "der Unterricht dadurch lustiger wird."
+        "sie so das Vorwissen prüfen."
        ],
        "c": 1,
        "exp": "Quien falla retiene mejor."
@@ -266166,21 +266166,21 @@
       {
        "p": "In vielen Unternehmen …",
        "o": [
+        "wird Neugier im Alltag gebremst.",
         "gibt es zu viele neugierige Mitarbeiter.",
-        "werden Fragen belohnt.",
-        "wird Neugier im Alltag gebremst."
+        "werden Fragen belohnt."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Solo una minoría puede vivirla."
       },
       {
        "p": "Zum Schluss fordert die Rednerin dazu auf, …",
        "o": [
-        "öfter mit fremden Menschen ins Gespräch zu kommen.",
+        "sich für vertraute Menschen neu zu interessieren.",
         "weniger Fragen zu stellen.",
-        "sich für vertraute Menschen neu zu interessieren."
+        "öfter mit fremden Menschen ins Gespräch zu kommen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Preguntar a alguien que conoces hace años."
       }
      ]
@@ -266239,71 +266239,71 @@
       {
        "p": "Zu Beginn weist der Redner darauf hin, dass Sand …",
        "o": [
-        "heute teurer gehandelt wird als Öl.",
         "in vielen Alltagsgegenständen steckt.",
-        "bald aufgebraucht ist."
+        "bald aufgebraucht ist.",
+        "heute teurer gehandelt wird als Öl."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Hormigón, vidrio, chips."
       },
       {
        "p": "Sand aus der Wüste eignet sich nicht zum Bauen, weil …",
        "o": [
-        "er zu viel Salz enthält.",
         "der Transport zu teuer ist.",
-        "seine Körner zu glatt sind."
+        "seine Körner zu glatt sind.",
+        "er zu viel Salz enthält."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«rund und glatt»."
       },
       {
        "p": "Die Entnahme von Sand aus Flüssen …",
        "o": [
-        "hat Schäden zur Folge, die man erst später bemerkt.",
         "verbessert die Schifffahrt.",
-        "ist in den meisten Ländern schon lange verboten."
+        "ist in den meisten Ländern schon lange verboten.",
+        "hat Schäden zur Folge, die man erst später bemerkt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«nur sieht man sie nicht sofort»."
       },
       {
        "p": "Über Indien berichtet der Redner, dass …",
        "o": [
         "dort Sand aus dem Ausland gekauft wird.",
-        "der Sandabbau dort zum Teil kriminell ist.",
-        "dort weniger gebaut wird."
+        "dort weniger gebaut wird.",
+        "der Sandabbau dort zum Teil kriminell ist."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Bandas ilegales."
       },
       {
        "p": "In Deutschland ist Sand schwer zu bekommen, weil …",
        "o": [
+        "er exportiert wird.",
         "es zu wenig davon gibt.",
-        "er oft nicht zugänglich ist.",
-        "er exportiert wird."
+        "er oft nicht zugänglich ist."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Bajo pueblos, carreteras, zonas protegidas."
       },
       {
        "p": "Alten Beton wiederzuverwenden …",
        "o": [
-        "wurde in der Schweiz verboten.",
         "ist möglich, wird aber hier zu selten getan.",
-        "ist technisch noch immer nicht ausgereift."
+        "ist technisch noch immer nicht ausgereift.",
+        "wurde in der Schweiz verboten."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«bremsen Gewohnheit und Vorschriften»."
       },
       {
        "p": "Mit dem Bild vom Strand möchte der Redner zeigen, …",
        "o": [
-        "wie langsam Sand entsteht und wie schnell wir ihn verbrauchen.",
         "dass Strände schmutzig sind.",
-        "dass Strände durch das Baden der Touristen kleiner werden."
+        "dass Strände durch das Baden der Touristen kleiner werden.",
+        "wie langsam Sand entsteht und wie schnell wir ihn verbrauchen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Milenios frente a una mañana."
       }
      ]
@@ -266362,9 +266362,9 @@
       {
        "p": "Dass Placebos wirken, …",
        "o": [
-        "ist wissenschaftlich umstritten.",
+        "beruht auf reiner Einbildung.",
         "lässt sich körperlich nachweisen.",
-        "beruht auf reiner Einbildung."
+        "ist wissenschaftlich umstritten."
        ],
        "c": 1,
        "exp": "Analgésicos propios del cerebro."
@@ -266372,41 +266372,41 @@
       {
        "p": "Besonders gut wirkt eine Scheinbehandlung, wenn …",
        "o": [
-        "der Patient jung ist.",
         "die Tablette möglichst klein und weiß ist.",
-        "der Arzt sich dem Patienten zuwendet."
+        "der Arzt sich dem Patienten zuwendet.",
+        "der Patient jung ist."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Conversación larga y cálida."
       },
       {
        "p": "Placebos helfen nicht bei …",
        "o": [
-        "Schlafproblemen.",
         "Schmerzen.",
-        "organischen Schäden."
+        "organischen Schäden.",
+        "Schlafproblemen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Tumores, fracturas."
       },
       {
        "p": "Der Nocebo-Effekt bedeutet, dass …",
        "o": [
         "Patienten zu viele Tabletten nehmen.",
-        "negative Erwartungen Beschwerden auslösen.",
-        "ein Medikament nicht mehr wirkt."
+        "ein Medikament nicht mehr wirkt.",
+        "negative Erwartungen Beschwerden auslösen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Quien espera efectos secundarios, los tiene."
       },
       {
        "p": "Über Risiken sollten Ärzte …",
        "o": [
+        "auf günstige Weise informieren.",
         "nur auf Nachfrage sprechen.",
-        "nicht sprechen.",
-        "auf günstige Weise informieren."
+        "nicht sprechen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "95 de cada 100 lo toleran bien."
       },
       {
@@ -266423,8 +266423,8 @@
        "p": "Die Rednerin kritisiert, dass im Gesundheitssystem …",
        "o": [
         "zu wenig Zeit für Gespräche bleibt.",
-        "zu viele Placebos verschrieben werden.",
-        "Medikamente zu teuer sind."
+        "Medikamente zu teuer sind.",
+        "zu viele Placebos verschrieben werden."
        ],
        "c": 0,
        "exp": "Menos de ocho minutos."
@@ -266487,61 +266487,61 @@
       {
        "p": "Prominente Experten …",
        "o": [
-        "gaben schlechtere Prognosen ab.",
         "machten keine Prognosen.",
+        "gaben schlechtere Prognosen ab.",
         "waren zuverlässiger als andere."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Cuanto más conocidos, peor."
       },
       {
        "p": "Im Fernsehen sieht man häufig Experten, die …",
        "o": [
         "ihre Zweifel zeigen.",
-        "besonders gründlich forschen.",
-        "eindeutige Meinungen äußern."
+        "eindeutige Meinungen äußern.",
+        "besonders gründlich forschen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«eine klare, steile These»."
       },
       {
        "p": "Die erfolgreichen Laien zeichneten sich dadurch aus, dass sie …",
        "o": [
-        "ihre Meinung laufend anpassten.",
         "überdurchschnittlich intelligent waren.",
+        "ihre Meinung laufend anpassten.",
         "an ihrer ersten Einschätzung festhielten."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«bereit, sich zu korrigieren»."
       },
       {
        "p": "Menschliches Verhalten ist schwer vorherzusagen, weil …",
        "o": [
         "es darüber noch zu wenige Daten gibt.",
-        "die Vorhersage selbst es beeinflusst.",
-        "Menschen lügen."
+        "Menschen lügen.",
+        "die Vorhersage selbst es beeinflusst."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "El atasco se traslada."
       },
       {
        "p": "Warnungen vor einer Seuche …",
        "o": [
+        "werden selten ernst genommen.",
         "erweisen sich im Nachhinein meistens als übertrieben.",
-        "können dazu führen, dass sie gar nicht erst ausbricht.",
-        "werden selten ernst genommen."
+        "können dazu führen, dass sie gar nicht erst ausbricht."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Éxito si no se cumple."
       },
       {
        "p": "Der Redner notiert jedes Jahr seine Vorhersagen, um …",
        "o": [
-        "die eigenen Grenzen zu erkennen.",
+        "andere zu beeindrucken.",
         "Geld zu gewinnen.",
-        "andere zu beeindrucken."
+        "die eigenen Grenzen zu erkennen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«Lektion in Bescheidenheit»."
       }
      ]
@@ -266600,11 +266600,11 @@
       {
        "p": "Torf entsteht, weil …",
        "o": [
-        "Pflanzen im Moor viel schneller wachsen als im Wald.",
         "Pflanzenreste unter Wasser nicht ganz verrotten.",
-        "der Boden besonders trocken ist."
+        "der Boden besonders trocken ist.",
+        "Pflanzen im Moor viel schneller wachsen als im Wald."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Falta oxígeno."
       },
       {
@@ -266620,41 +266620,41 @@
       {
        "p": "Über die Menschen, die die Moore trockenlegten, …",
        "o": [
-        "urteilt die Rednerin verständnisvoll.",
         "ist wenig bekannt.",
+        "urteilt die Rednerin verständnisvoll.",
         "sagt die Rednerin, dass sie schnell reich wurden."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«nicht aus Bosheit»."
       },
       {
        "p": "Trockengelegte Moore …",
        "o": [
         "erholen sich von selbst.",
-        "sind harmloser als Flugzeuge.",
-        "belasten dauerhaft das Klima."
+        "belasten dauerhaft das Klima.",
+        "sind harmloser als Flugzeuge."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "7 % de los gases."
       },
       {
        "p": "Die größte Schwierigkeit bei der Wiederherstellung ist …",
        "o": [
-        "die komplizierte und teure Technik.",
         "der Mangel an Wasser.",
-        "der Interessenkonflikt mit den Besitzern."
+        "der Interessenkonflikt mit den Besitzern.",
+        "die komplizierte und teure Technik."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«wem das Land gehört und wovon diese Menschen dann leben»."
       },
       {
        "p": "Schilf und Rohrkolben …",
        "o": [
+        "eignen sich gut als Futter für Kühe.",
         "bringen derzeit keinen ausreichenden Gewinn.",
-        "zerstören das Moor.",
-        "eignen sich gut als Futter für Kühe."
+        "zerstören das Moor."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«verdient man damit zu wenig»."
       },
       {
@@ -266743,11 +266743,11 @@
       {
        "p": "Das Beispiel der Störche zeigt, dass …",
        "o": [
+        "Kinder auf dem Land gesünder aufwachsen.",
         "Störche seltener werden.",
-        "zwei Dinge eine gemeinsame Erklärung haben können.",
-        "Kinder auf dem Land gesünder aufwachsen."
+        "zwei Dinge eine gemeinsame Erklärung haben können."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Regiones rurales."
       },
       {
@@ -266763,31 +266763,31 @@
       {
        "p": "Bei Grafiken sollte man darauf achten, …",
        "o": [
+        "welche Farben benutzt werden.",
         "ob sie von Fachleuten stammen.",
-        "wo die Skala anfängt.",
-        "welche Farben benutzt werden."
+        "wo die Skala anfängt."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Si no empieza en cero."
       },
       {
        "p": "Der Redner lehnt die Ansicht ab, dass …",
        "o": [
-        "Statistiken grundsätzlich wertlos sind.",
         "man jede einzelne Zahl überprüfen sollte.",
-        "Rauchen gefährlich ist."
+        "Rauchen gefährlich ist.",
+        "Statistiken grundsätzlich wertlos sind."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«genauso dumm wie blindes Vertrauen»."
       },
       {
        "p": "Laut dem Redner neigen wir dazu, …",
        "o": [
-        "allen Zahlen zu misstrauen.",
         "Zahlen zu glauben, die uns bestätigen.",
+        "allen Zahlen zu misstrauen.",
         "Einzelfälle zu ignorieren."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«winken wir durch»."
       }
      ]
@@ -266842,19 +266842,19 @@
       {
        "p": "In Albanien genoss ein Gast früher …",
        "o": [
+        "nur als Freund ein Bett.",
         "unbedingten Schutz.",
-        "besondere politische Rechte.",
-        "nur als Freund ein Bett."
+        "besondere politische Rechte."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Incluso siendo enemigo."
       },
       {
        "p": "Gastfreundschaft war früher vor allem …",
        "o": [
-        "eine religiöse Strafe.",
+        "ein Zeichen von Reichtum.",
         "auf Gegenseitigkeit angelegt.",
-        "ein Zeichen von Reichtum."
+        "eine religiöse Strafe."
        ],
        "c": 1,
        "exp": "«eine Art Versicherung»."
@@ -266862,18 +266862,18 @@
       {
        "p": "Die Regeln mit den drei Tagen zeigen, dass …",
        "o": [
-        "Gastfreundschaft immer begrenzt war.",
         "Reisen früher kurz waren.",
+        "Gastfreundschaft immer begrenzt war.",
         "Gäste schlecht behandelt wurden."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«Grenzenlos war Gastfreundschaft also nie»."
       },
       {
        "p": "Ein bezahlter Aufenthalt hat den Vorteil, dass der Gast …",
        "o": [
-        "den Wirt kennenlernt.",
         "länger bleiben kann.",
+        "den Wirt kennenlernt.",
         "Ansprüche stellen darf."
        ],
        "c": 2,
@@ -266882,31 +266882,31 @@
       {
        "p": "Die Internetportale haben dazu geführt, dass …",
        "o": [
-        "der persönliche Kontakt oft fehlt.",
+        "Reisen teurer wird.",
         "die alte Gastfreundschaft zurückkehrt.",
-        "Reisen teurer wird."
+        "der persönliche Kontakt oft fehlt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "La llave en una cajita con código."
       },
       {
        "p": "Die Deutschen laden laut der Rednerin seltener ein, weil sie …",
        "o": [
-        "zu hohe Ansprüche an sich selbst haben.",
+        "zu wenig Zeit haben.",
         "Fremden gegenüber besonders misstrauisch sind.",
-        "zu wenig Zeit haben."
+        "zu hohe Ansprüche an sich selbst haben."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Casa limpia y tres platos."
       },
       {
        "p": "Die Rednerin empfiehlt, …",
        "o": [
-        "Besuch ohne große Vorbereitung zu empfangen.",
         "Einladungen mindestens drei Wochen vorher zu planen.",
-        "seltener Gäste zu empfangen."
+        "seltener Gäste zu empfangen.",
+        "Besuch ohne große Vorbereitung zu empfangen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«mit unaufgeräumter Küche und Butterbrot»."
       }
      ]
@@ -266965,11 +266965,11 @@
       {
        "p": "Der Brand von Baltimore macht deutlich, dass …",
        "o": [
-        "fehlende Einheitlichkeit gefährlich sein kann.",
         "Hilfe zu spät kam.",
-        "Feuerwehren schlecht ausgebildet waren."
+        "Feuerwehren schlecht ausgebildet waren.",
+        "fehlende Einheitlichkeit gefährlich sein kann."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Las mangueras no encajaban."
       },
       {
@@ -266986,18 +266986,18 @@
        "p": "Das Besondere am Papierformat DIN A4 ist, dass …",
        "o": [
         "es besonders wenig Papier verbraucht.",
-        "die Proportionen beim Halbieren erhalten bleiben.",
-        "es auf der ganzen Welt benutzt wird."
+        "es auf der ganzen Welt benutzt wird.",
+        "die Proportionen beim Halbieren erhalten bleiben."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«bleibt das Verhältnis der Seiten gleich»."
       },
       {
        "p": "Normen werden festgelegt …",
        "o": [
-        "durch die zuständigen staatlichen Behörden.",
+        "durch eine Abstimmung im Parlament.",
         "durch Einigung verschiedener Interessengruppen.",
-        "durch eine Abstimmung im Parlament."
+        "durch die zuständigen staatlichen Behörden."
        ],
        "c": 1,
        "exp": "«bis alle zustimmen können»."
@@ -267006,8 +267006,8 @@
        "p": "Der Redner bedauert, dass europäische Firmen …",
        "o": [
         "zu wenig an Normen mitarbeiten.",
-        "chinesische Normen übernehmen.",
-        "zu viele Normen vorschlagen."
+        "zu viele Normen vorschlagen.",
+        "chinesische Normen übernehmen."
        ],
        "c": 0,
        "exp": "Casi no tienen personal para ello."
@@ -267016,20 +267016,20 @@
        "p": "An Baunormen hält man sich häufig, weil man …",
        "o": [
         "von ihnen überzeugt ist.",
-        "dafür Geld bekommt.",
-        "rechtliche Folgen fürchtet."
+        "rechtliche Folgen fürchtet.",
+        "dafür Geld bekommt."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«aus Angst vor Prozessen»."
       },
       {
        "p": "Die Regel für Gurken …",
        "o": [
-        "entsprach den Wünschen der Wirtschaft.",
+        "wurde vom Handel bekämpft.",
         "gilt bis heute in Europa.",
-        "wurde vom Handel bekämpft."
+        "entsprach den Wünschen der Wirtschaft."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«der Handel selbst sie gewünscht hatte»."
       }
      ]
@@ -267088,9 +267088,9 @@
       {
        "p": "In der Abteilung der angehenden Ärzte …",
        "o": [
-        "arbeiteten auch Hebammen.",
+        "wurden mehr Kinder geboren.",
         "war die Gefahr für die Mütter größer.",
-        "wurden mehr Kinder geboren."
+        "arbeiteten auch Hebammen."
        ],
        "c": 1,
        "exp": "Tres o cuatro veces más muertes."
@@ -267099,48 +267099,48 @@
        "p": "Auf die Lösung kam Semmelweis durch …",
        "o": [
         "die Untersuchung der Luft.",
-        "den Tod eines Kollegen.",
-        "das Gespräch mit einem Priester."
+        "das Gespräch mit einem Priester.",
+        "den Tod eines Kollegen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Mismos síntomas que las madres."
       },
       {
        "p": "Die Krankheit wurde verursacht durch …",
        "o": [
         "schlechtes Essen.",
-        "die ungünstige Lage der Betten.",
-        "mangelnde Hygiene der Studenten."
+        "mangelnde Hygiene der Studenten.",
+        "die ungünstige Lage der Betten."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Del sótano de cadáveres a las parturientas."
       },
       {
        "p": "Viele Ärzte lehnten seine Entdeckung ab, weil sie …",
        "o": [
-        "das Händewaschen zu teuer fanden.",
         "an Bakterien glaubten.",
-        "ihre eigene Schuld hätten zugeben müssen."
+        "ihre eigene Schuld hätten zugeben müssen.",
+        "das Händewaschen zu teuer fanden."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«dass die Ärzte selbst den Tod gebracht hatten»."
       },
       {
        "p": "Semmelweis schadete seiner Sache, indem er …",
        "o": [
-        "seine Gegner beleidigte.",
         "seine Ergebnisse zu früh veröffentlichte.",
+        "seine Gegner beleidigte.",
         "seine Theorie zurücknahm."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«als Mörder»."
       },
       {
        "p": "Den Begriff „Semmelweis-Reflex“ …",
        "o": [
-        "hat die Rednerin selbst erfunden.",
+        "hält die Rednerin für sehr nützlich.",
         "sieht die Rednerin mit Vorbehalten.",
-        "hält die Rednerin für sehr nützlich."
+        "hat die Rednerin selbst erfunden."
        ],
        "c": 1,
        "exp": "«etwas zu bequem»."
@@ -267148,8 +267148,8 @@
       {
        "p": "Aus der Geschichte zieht die Rednerin den Schluss, dass man …",
        "o": [
-        "sich gegen den Widerstand der Kollegen nicht wehren soll.",
         "seine Ideen geheim halten soll.",
+        "sich gegen den Widerstand der Kollegen nicht wehren soll.",
         "Kritik so äußern muss, dass andere sie annehmen können."
        ],
        "c": 2,
@@ -267212,10 +267212,10 @@
        "p": "Der Redner stellt klar, dass Nostalgie …",
        "o": [
         "im Alter zunimmt.",
-        "heute seltener ist als früher.",
-        "auch bei jungen Menschen vorkommt."
+        "auch bei jungen Menschen vorkommt.",
+        "heute seltener ist als früher."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Veinteañeros que añoran la primaria."
       },
       {
@@ -267231,11 +267231,11 @@
       {
        "p": "Nach neueren Erkenntnissen ist Nostalgie …",
        "o": [
-        "eine Ursache von Einsamkeit.",
+        "hilfreich in schwierigen Phasen.",
         "eine seelische Störung.",
-        "hilfreich in schwierigen Phasen."
+        "eine Ursache von Einsamkeit."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«dass nostalgische Gefühle uns stabilisieren»."
       },
       {
@@ -267251,28 +267251,28 @@
       {
        "p": "Politiker nutzen Nostalgie, weil sie …",
        "o": [
+        "dann keine konkreten Pläne vorlegen müssen.",
         "vor allem ältere Wähler gewinnen wollen.",
-        "selbst nostalgisch sind.",
-        "dann keine konkreten Pläne vorlegen müssen."
+        "selbst nostalgisch sind."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«muss nicht erklären, wie die Zukunft aussehen soll»."
       },
       {
        "p": "Nostalgische Käufer …",
        "o": [
+        "kaufen vor allem gebrauchte Waren.",
         "geben leichter Geld aus.",
-        "vergleichen genau die Preise.",
-        "kaufen vor allem gebrauchte Waren."
+        "vergleichen genau die Preise."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Miran menos el precio."
       },
       {
        "p": "Das Bild vom Gast bedeutet, dass man die Vergangenheit …",
        "o": [
-        "vergessen sollte.",
         "so genau wie möglich erforschen sollte.",
+        "vergessen sollte.",
         "genießen, sich aber nicht nach ihr richten sollte."
        ],
        "c": 2,
@@ -267335,8 +267335,8 @@
        "p": "Malcom McLean kam auf seine Idee, weil …",
        "o": [
         "ihn die Wartezeiten störten.",
-        "er ein Schiff geerbt hatte.",
-        "Hafenarbeiter ihn darum baten."
+        "Hafenarbeiter ihn darum baten.",
+        "er ein Schiff geerbt hatte."
        ],
        "c": 0,
        "exp": "«das stundenlange Warten»."
@@ -267344,11 +267344,11 @@
       {
        "p": "Der Container setzte sich durch, nachdem …",
        "o": [
-        "man gemeinsame Größen festgelegt hatte.",
         "die Schiffe schneller geworden waren.",
-        "die Löhne gestiegen waren."
+        "die Löhne gestiegen waren.",
+        "man gemeinsame Größen festgelegt hatte."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«einheitliche Maße»."
       },
       {
@@ -267364,39 +267364,39 @@
       {
        "p": "Alte Häfen im Zentrum wurden unwichtig, weil …",
        "o": [
-        "die Bewohner protestierten.",
         "dort zu wenig Raum war.",
-        "sie zu laut waren."
+        "sie zu laut waren.",
+        "die Bewohner protestierten."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Platz und tiefes Wasser»."
       },
       {
        "p": "Die niedrigen Transportkosten hatten zur Folge, dass …",
        "o": [
-        "der Produktionsort kaum noch eine Rolle spielt.",
+        "weniger Waren nach Übersee exportiert werden.",
         "Kleidung besser wurde.",
-        "weniger Waren nach Übersee exportiert werden."
+        "der Produktionsort kaum noch eine Rolle spielt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«gleichgültig, wo etwas hergestellt wird»."
       },
       {
        "p": "Zu den Lehren aus der Blockade des Suezkanals äußert sich die Rednerin …",
        "o": [
+        "zurückhaltend.",
         "gar nicht.",
-        "begeistert.",
-        "zurückhaltend."
+        "begeistert."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«bleibt abzuwarten»."
       },
       {
        "p": "Über McLeans späteres Leben sagt sie, dass er …",
        "o": [
-        "völlig vergessen wurde.",
+        "sein ganzes Vermögen den Hafenarbeitern schenkte.",
         "geschäftlich scheiterte, aber geehrt wurde.",
-        "sein ganzes Vermögen den Hafenarbeitern schenkte."
+        "völlig vergessen wurde."
        ],
        "c": 1,
        "exp": "Fehlspekulation; las bocinas en 2001."
@@ -267457,19 +267457,19 @@
       {
        "p": "Zu Beginn macht der Redner eine Bemerkung über das Wetter, um …",
        "o": [
+        "sich zu beschweren.",
         "sein Thema zu veranschaulichen.",
-        "das Publikum zu begrüßen.",
-        "sich zu beschweren."
+        "das Publikum zu begrüßen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Llueve: es ironía."
       },
       {
        "p": "Ironie unterscheidet sich von der Lüge dadurch, dass …",
        "o": [
-        "man damit am Ende die Wahrheit sagt.",
+        "niemand verletzt wird.",
         "der andere die Unwahrheit erkennen soll.",
-        "niemand verletzt wird."
+        "man damit am Ende die Wahrheit sagt."
        ],
        "c": 1,
        "exp": "«dass Sie es durchschauen»."
@@ -267477,29 +267477,29 @@
       {
        "p": "Kleine Kinder …",
        "o": [
+        "nehmen ironisches Lob wörtlich.",
         "reagieren traurig auf Ironie.",
-        "benutzen selbst oft Ironie.",
-        "nehmen ironisches Lob wörtlich."
+        "benutzen selbst oft Ironie."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "El de cuatro años sonríe."
       },
       {
        "p": "Am Arbeitsplatz ist Ironie problematisch, wenn …",
        "o": [
-        "die Beteiligten nicht gleichgestellt sind.",
         "sie zu oft vorkommt.",
+        "die Beteiligten nicht gleichgestellt sind.",
         "sich die Beteiligten schon zu gut kennen."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Jefe y empleado."
       },
       {
        "p": "Nach einem ironischen Gespräch …",
        "o": [
-        "ist man geistig erschöpft.",
+        "vertraut man einander weniger.",
         "hat man oft bessere Einfälle.",
-        "vertraut man einander weniger."
+        "ist man geistig erschöpft."
        ],
        "c": 1,
        "exp": "«kreativer denken»."
@@ -267507,11 +267507,11 @@
       {
        "p": "Wer eine ironische Mail schreibt, …",
        "o": [
+        "sollte Witze erklären.",
         "überschätzt meist, wie gut er verstanden wird.",
-        "wird von den Empfängern fast immer verstanden.",
-        "sollte Witze erklären."
+        "wird von den Empfängern fast immer verstanden."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "80 % esperado, poco más de la mitad real."
       },
       {
@@ -267580,41 +267580,41 @@
       {
        "p": "Dass wir überall Muster erkennen, …",
        "o": [
+        "haben wir in der Schule gelernt.",
         "ist eine moderne Entwicklung.",
-        "war für unsere Vorfahren von Vorteil.",
-        "haben wir in der Schule gelernt."
+        "war für unsere Vorfahren von Vorteil."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "El león en la hierba."
       },
       {
        "p": "Eine erfundene Zufallsfolge erkennt man daran, dass …",
        "o": [
-        "sie zu viele Wiederholungen enthält.",
+        "lange Wiederholungen fehlen.",
         "sie zu kurz ist.",
-        "lange Wiederholungen fehlen."
+        "sie zu viele Wiederholungen enthält."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "Nadie anota seis caras seguidas."
       },
       {
        "p": "Der Musikdienst hat sein Programm verändert, weil …",
        "o": [
-        "sich manche Künstler benachteiligt fühlten.",
         "die Nutzer den Zufall nicht als solchen empfanden.",
+        "sich manche Künstler benachteiligt fühlten.",
         "es einen technischen Fehler gab."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Menos aleatorio para que lo pareciera."
       },
       {
        "p": "In Monte Carlo verloren viele Geld, weil sie …",
        "o": [
-        "einen Ausgleich erwarteten.",
+        "betrogen wurden.",
         "zu lange auf Schwarz setzten.",
-        "betrogen wurden."
+        "einen Ausgleich erwarteten."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«dass Rot jetzt an der Reihe sei»."
       },
       {
@@ -267700,8 +267700,8 @@
        "p": "Der Redner ist der Meinung, dass Abschiede heute …",
        "o": [
         "zu flüchtig sind.",
-        "trauriger sind als früher.",
-        "zu viel Zeit kosten."
+        "zu viel Zeit kosten.",
+        "trauriger sind als früher."
        ],
        "c": 0,
        "exp": "«Wir verlernen ihn»."
@@ -267709,31 +267709,31 @@
       {
        "p": "Rituale sind sinnvoll, weil sie …",
        "o": [
+        "Reisen sicherer machen.",
         "logisch begründet sind.",
-        "in unsicheren Momenten Halt geben.",
-        "Reisen sicherer machen."
+        "in unsicheren Momenten Halt geben."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«Sie sagen uns, was zu tun ist»."
       },
       {
        "p": "Ständiger Kontakt mit der Heimat …",
        "o": [
         "ist zu teuer.",
-        "erschwert das Einleben im Ausland.",
-        "hilft jungen Leuten gegen das Heimweh."
+        "hilft jungen Leuten gegen das Heimweh.",
+        "erschwert das Einleben im Ausland."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«Wer nie ganz weggeht, kommt nirgends ganz an»."
       },
       {
        "p": "An Unternehmen kritisiert der Redner, dass sie …",
        "o": [
         "zu viele Mitarbeiter ohne Grund entlassen.",
-        "ausscheidende Mitarbeiter schlecht verabschieden.",
-        "neue Mitarbeiter schlecht betreuen."
+        "neue Mitarbeiter schlecht betreuen.",
+        "ausscheidende Mitarbeiter schlecht verabschieden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Una tarjeta y acceso bloqueado."
       },
       {
@@ -267750,20 +267750,20 @@
        "p": "Moderne Formen der Beerdigung …",
        "o": [
         "hält der Redner für geschmacklos.",
-        "begrüßt der Redner.",
-        "findet der Redner zu teuer."
+        "findet der Redner zu teuer.",
+        "begrüßt der Redner."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«etwas Erfreuliches»."
       },
       {
        "p": "Am Ende empfiehlt der Redner, …",
        "o": [
+        "alte Wohnungen zu behalten.",
         "Veränderungen bewusst zu begehen.",
-        "länger auf Partys zu bleiben.",
-        "alte Wohnungen zu behalten."
+        "länger auf Partys zu bleiben."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«auch für die kleinen Abschiede»."
       }
      ]
@@ -267822,41 +267822,41 @@
       {
        "p": "Die Studie von Roger Ulrich ergab, dass Patienten …",
        "o": [
+        "gern neben einer Mauer lagen.",
         "mehr Medikamente brauchten, wenn sie Bäume sahen.",
-        "mit Blick ins Grüne schneller gesund wurden.",
-        "gern neben einer Mauer lagen."
+        "mit Blick ins Grüne schneller gesund wurden."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Alta más temprana, menos analgésicos."
       },
       {
        "p": "Moderne Krankenhäuser wurden vor allem …",
        "o": [
+        "nach organisatorischen Gesichtspunkten gebaut.",
         "nach den Ideen von Florence Nightingale gebaut.",
-        "für ängstliche Menschen gebaut.",
-        "nach organisatorischen Gesichtspunkten gebaut."
+        "für ängstliche Menschen gebaut."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«für Abläufe entworfen»."
       },
       {
        "p": "Beim Thema Lärm …",
        "o": [
         "werden die Empfehlungen eingehalten.",
-        "sind die Patienten selbst schuld.",
-        "hat sich kaum etwas verbessert."
+        "hat sich kaum etwas verbessert.",
+        "sind die Patienten selbst schuld."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "El doble de decibelios."
       },
       {
        "p": "In Dänemark hat man …",
        "o": [
+        "die Einzelzimmer wieder abgeschafft.",
         "größere Krankenzimmer gebaut.",
-        "Einzelzimmer mit Treffpunkten kombiniert.",
-        "die Einzelzimmer wieder abgeschafft."
+        "Einzelzimmer mit Treffpunkten kombiniert."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«um kleine Gemeinschaftsräume gruppiert»."
       },
       {
@@ -267872,21 +267872,21 @@
       {
        "p": "Die Tiere an den Wänden …",
        "o": [
+        "sollten Kinder beruhigen.",
         "verschönerten den Umbau.",
-        "entlasteten das Personal.",
-        "sollten Kinder beruhigen."
+        "entlasteten das Personal."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Orientación sin explicar el camino."
       },
       {
        "p": "Durch die Bemerkung der Patientin lernte die Rednerin, …",
        "o": [
-        "schneller zu planen.",
         "in Krankenhäusern auf weiße Farbe zu verzichten.",
-        "die Perspektive der Kranken einzunehmen."
+        "die Perspektive der Kranken einzunehmen.",
+        "schneller zu planen."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "Se tumba una hora en la cama."
       }
      ]
@@ -267951,39 +267951,39 @@
       {
        "p": "Freiwillig auf einen Vorteil zu verzichten, …",
        "o": [
-        "wird durch die Umgebung vermittelt.",
+        "kommt in allen Kulturen gleich häufig vor.",
         "ist von Geburt an möglich.",
-        "kommt in allen Kulturen gleich häufig vor."
+        "wird durch die Umgebung vermittelt."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«der Verzicht wird erzogen»."
       },
       {
        "p": "Das Beispiel der Flöte soll zeigen, dass …",
        "o": [
+        "Kinder nicht teilen können.",
         "am Ende immer die Leistung zählen muss.",
-        "mehrere Ansprüche berechtigt sein können.",
-        "Kinder nicht teilen können."
+        "mehrere Ansprüche berechtigt sein können."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Capacidad, necesidad, trabajo."
       },
       {
        "p": "Menschen ärgern sich besonders über …",
        "o": [
+        "ein schlechtes Ergebnis.",
         "ein unfaires Verfahren.",
-        "strenge Richter.",
-        "ein schlechtes Ergebnis."
+        "strenge Richter."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«der Weg dorthin»."
       },
       {
        "p": "In der Fabrik mit der kurzen Mitteilung …",
        "o": [
         "wurde mehr gestohlen.",
-        "senkte auch der Chef sein Gehalt.",
-        "akzeptierten die Leute die Kürzung."
+        "akzeptierten die Leute die Kürzung.",
+        "senkte auch der Chef sein Gehalt."
        ],
        "c": 0,
        "exp": "Aumentaron los robos."
@@ -267991,9 +267991,9 @@
       {
        "p": "Als Gefahr sieht der Redner, dass …",
        "o": [
-        "Chefs zu viel erklären.",
+        "fairer Umgang die Firmen zu viel Geld kostet.",
         "freundliches Auftreten Unrecht verdecken kann.",
-        "fairer Umgang die Firmen zu viel Geld kostet."
+        "Chefs zu viel erklären."
        ],
        "c": 1,
        "exp": "«Ungerechtigkeit hübsch verpacken»."
@@ -268002,10 +268002,10 @@
        "p": "Zum Versuch mit den Affen ergänzt er am Ende, dass …",
        "o": [
         "er mehrfach bestätigt wurde.",
-        "er frei erfunden war.",
-        "seine Deutung nicht gesichert ist."
+        "seine Deutung nicht gesichert ist.",
+        "er frei erfunden war."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«die Fachwelt streitet darüber»."
       }
      ]
@@ -268064,21 +268064,21 @@
       {
        "p": "Bezahlte Klatscher …",
        "o": [
-        "gab es schon in der Antike.",
+        "waren immer verboten.",
         "sind eine Erfindung der Pariser Oper.",
-        "waren immer verboten."
+        "gab es schon in der Antike."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Nerón."
       },
       {
        "p": "Wenn alle im gleichen Rhythmus klatschen, …",
        "o": [
-        "klatscht jeder schneller.",
         "braucht es jemanden, der führt.",
-        "nimmt die Lautstärke ab."
+        "nimmt die Lautstärke ab.",
+        "klatscht jeder schneller."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«insgesamt leiser»."
       },
       {
@@ -268094,8 +268094,8 @@
       {
        "p": "In der Sowjetunion hörte niemand gern als Erster auf, weil …",
        "o": [
-        "die Reden so gut waren.",
         "es als unhöflich galt.",
+        "die Reden so gut waren.",
         "man Folgen befürchtete."
        ],
        "c": 2,
@@ -268104,11 +268104,11 @@
       {
        "p": "Zu Mozarts Zeiten …",
        "o": [
-        "durfte man während der Musik klatschen.",
         "klatschte man nur am Schluss.",
-        "war das Publikum besonders still."
+        "war das Publikum besonders still.",
+        "durfte man während der Musik klatschen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Le alegraba el júbilo en mitad de la obra."
       },
       {
@@ -268125,10 +268125,10 @@
        "p": "Bei Vorträgen am Bildschirm …",
        "o": [
         "wird häufiger geklopft.",
-        "vermisst man die Reaktion des Publikums.",
-        "sind die Zuhörer aufmerksamer als im Saal."
+        "sind die Zuhörer aufmerksamer als im Saal.",
+        "vermisst man die Reaktion des Publikums."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "«schwarzen Kacheln»."
       }
      ]
@@ -268187,19 +268187,19 @@
       {
        "p": "Für Archäologen ist Abfall wertvoll, weil er …",
        "o": [
-        "ein ehrliches Bild vermittelt.",
         "gut erhalten ist.",
+        "ein ehrliches Bild vermittelt.",
         "teure Gegenstände enthält."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«wie sie waren»."
       },
       {
        "p": "Die Untersuchung in Arizona zeigte, dass die Menschen …",
        "o": [
         "bei Befragungen nicht die Wahrheit sagten.",
-        "kein Interesse an dem Projekt hatten.",
-        "zu viel Käse aßen."
+        "zu viel Käse aßen.",
+        "kein Interesse an dem Projekt hatten."
        ],
        "c": 0,
        "exp": "Más cerveza de la admitida."
@@ -268207,29 +268207,29 @@
       {
        "p": "Während Rindfleisch knapp war, …",
        "o": [
-        "aßen die Menschen weniger davon.",
         "wurde mehr davon weggeworfen.",
-        "wurde es heimlich verkauft."
+        "wurde es heimlich verkauft.",
+        "aßen die Menschen weniger davon."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "Acapararon por miedo."
       },
       {
        "p": "Auf Deponien …",
        "o": [
-        "bleiben viele Dinge lange erhalten.",
         "fand man gefährliche Stoffe.",
+        "bleiben viele Dinge lange erhalten.",
         "verwandelt sich der Müll in Erde."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "Periódicos legibles de los cincuenta."
       },
       {
        "p": "Für die Schwierigkeiten beim Recycling macht der Redner vor allem … verantwortlich.",
        "o": [
         "die Produzenten",
-        "die Verbraucher",
-        "den Staat"
+        "den Staat",
+        "die Verbraucher"
        ],
        "c": 0,
        "exp": "Plásticos pegados entre sí."
@@ -268237,11 +268237,11 @@
       {
        "p": "Um 1900 wurde wenig weggeworfen, weil …",
        "o": [
-        "die Menschen umweltbewusst waren.",
         "die Menschen nicht viel besaßen.",
-        "es strenge Gesetze gab."
+        "es strenge Gesetze gab.",
+        "die Menschen umweltbewusst waren."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«war einst schlicht Armut»."
       },
       {
@@ -268324,18 +268324,18 @@
       {
        "p": "Im römischen Recht bedeutete das Wort …",
        "o": [
-        "eine Vereinbarung auf Gegenseitigkeit.",
         "ein Urteil des Kaisers.",
+        "eine Vereinbarung auf Gegenseitigkeit.",
         "die Niederlage einer Seite."
        ],
-       "c": 0,
+       "c": 1,
        "exp": "«ein gegenseitiges Versprechen»."
       },
       {
        "p": "Nach einem Kompromiss haben beide Seiten häufig das Gefühl, …",
        "o": [
-        "gewonnen zu haben.",
         "von der anderen Seite betrogen worden zu sein.",
+        "gewonnen zu haben.",
         "mehr geopfert zu haben als die andere."
        ],
        "c": 2,
@@ -268354,19 +268354,19 @@
       {
        "p": "Laut Margalit darf man niemals zustimmen, wenn …",
        "o": [
+        "Menschen dadurch entwürdigt werden.",
         "die andere Seite stärker ist.",
-        "man selbst Nachteile hat.",
-        "Menschen dadurch entwürdigt werden."
+        "man selbst Nachteile hat."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "«Grausamkeit und Demütigung»."
       },
       {
        "p": "In der Diplomatie bewährt es sich, …",
        "o": [
         "gemeinsam an einem Text zu arbeiten.",
-        "zuerst hohe Forderungen zu stellen.",
-        "die eigenen Siege zu betonen."
+        "die eigenen Siege zu betonen.",
+        "zuerst hohe Forderungen zu stellen."
        ],
        "c": 0,
        "exp": "Egipto e Israel, 23 versiones."
@@ -268374,11 +268374,11 @@
       {
        "p": "Das Beispiel aus ihrer Ehe zeigt, dass …",
        "o": [
-        "Abwechslung besser sein kann als ein Mittelweg.",
         "ein See allen gefällt.",
-        "Paare lieber getrennt in den Urlaub fahren sollten."
+        "Paare lieber getrennt in den Urlaub fahren sollten.",
+        "Abwechslung besser sein kann als ein Mittelweg."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "Un año montaña, otro mar."
       }
      ]
@@ -268437,49 +268437,49 @@
       {
        "p": "Bis ins späte Mittelalter …",
        "o": [
+        "waren Spiegel billig, aber trüb.",
         "gab es in Europa noch überhaupt keine Spiegel.",
-        "wussten die meisten Menschen kaum, wie sie aussehen.",
-        "waren Spiegel billig, aber trüb."
+        "wussten die meisten Menschen kaum, wie sie aussehen."
        ],
-       "c": 1,
+       "c": 2,
        "exp": "Solo por el agua o lo que otros decían."
       },
       {
        "p": "Die Glasmacher von Murano …",
        "o": [
-        "arbeiteten unter schlechten Bedingungen.",
+        "waren wohlhabend, aber nicht frei.",
         "verkauften ihr Wissen an andere Länder.",
-        "waren wohlhabend, aber nicht frei."
+        "arbeiteten unter schlechten Bedingungen."
        ],
-       "c": 2,
+       "c": 0,
        "exp": "No podían salir de la isla."
       },
       {
        "p": "Der Spiegelsaal von Versailles sollte …",
        "o": [
-        "Überlegenheit zeigen.",
+        "an Venedig erinnern.",
         "den Raum heller machen.",
-        "an Venedig erinnern."
+        "Überlegenheit zeigen."
        ],
-       "c": 0,
+       "c": 2,
        "exp": "«eine Machtdemonstration»."
       },
       {
        "p": "Dass der Spiegel zur Entstehung der Autobiografie führte, …",
        "o": [
-        "hält der Redner für Unsinn.",
         "gilt als bewiesen.",
-        "ist eine interessante Vermutung."
+        "ist eine interessante Vermutung.",
+        "hält der Redner für Unsinn."
        ],
-       "c": 2,
+       "c": 1,
        "exp": "«Beweisen lässt sich … nicht, reizvoll ist er allemal»."
       },
       {
        "p": "Durch das Verfahren von Justus von Liebig …",
        "o": [
         "konnten sich viele einen Spiegel leisten.",
-        "wurden Spiegel gefährlicher.",
-        "verlor das Glas deutlich an Qualität."
+        "verlor das Glas deutlich an Qualität.",
+        "wurden Spiegel gefährlicher."
        ],
        "c": 0,
        "exp": "«für jedermann erschwinglich»."
@@ -268487,8 +268487,8 @@
       {
        "p": "Wenn Menschen ihr eigenes Foto auswählen sollen, …",
        "o": [
-        "wählen sie genau das Bild aus dem Spiegel.",
         "erkennen sie sich nicht.",
+        "wählen sie genau das Bild aus dem Spiegel.",
         "halten sie sich für attraktiver, als sie sind."
        ],
        "c": 2,
@@ -268497,11 +268497,11 @@
       {
        "p": "Der Redner rät am Ende, …",
        "o": [
-        "sich häufiger zu fotografieren.",
         "sich mehr für andere zu interessieren.",
+        "sich häufiger zu fotografieren.",
         "keine Spiegel mehr zu benutzen."
        ],
-       "c": 1,
+       "c": 0,
        "exp": "«Die interessanteren Gesichter sind dort»."
       }
      ]
