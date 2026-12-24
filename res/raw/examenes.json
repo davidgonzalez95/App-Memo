@@ -7481,7 +7481,7 @@
        ],
        [
         "F1",
-        "Hallo Markus! Eigentlich wollten wir nach Italien, aber das Hotel war plötzlich ausgebucht. Wir waren dann in Kroatien."
+        "Hallo Markus! Eigentlich wollten wir nach Italien, aber das Hotel war plötzlich ausgebucht. Wir waren dann in Kroatien. Und das nur drei Tage vor der Reise! Ein Freund hat uns dann den Tipp gegeben."
        ],
        [
         "M1",
@@ -7489,7 +7489,7 @@
        ],
        [
         "F1",
-        "Nein, wir sind mit dem Auto gefahren. Das war billiger und wir konnten unterwegs viel sehen. Die Fahrt hat zwölf Stunden gedauert."
+        "Nein, wir sind mit dem Auto gefahren. Das war billiger und wir konnten unterwegs viel sehen. Die Fahrt hat zwölf Stunden gedauert. Aber mit den Kindern ging es ganz gut. Wir haben oft Pause gemacht und eine Nacht in Slowenien geschlafen."
        ],
        [
         "M1",
@@ -7497,7 +7497,7 @@
        ],
        [
         "F1",
-        "Die erste Woche war super heiß, über dreißig Grad. In der zweiten Woche hat es dann leider oft geregnet."
+        "Die erste Woche war super heiß, über dreißig Grad. In der zweiten Woche hat es dann leider oft geregnet. Zum Glück hatten wir für alle Jacken dabei."
        ],
        [
         "M1",
@@ -7505,7 +7505,7 @@
        ],
        [
         "F1",
-        "Wir waren viel in Museen und haben Ausflüge in kleine Städte gemacht. Das Essen war fantastisch, vor allem der Fisch."
+        "Wir waren viel in Museen und haben Ausflüge in kleine Städte gemacht. Das Essen war fantastisch, vor allem der Fisch. Eine Stadt war über tausend Jahre alt, mit ganz engen Straßen. Den haben die Leute morgens selbst gefangen, und abends lag er schon auf unserem Teller."
        ],
        [
         "M1",
@@ -7513,7 +7513,23 @@
        ],
        [
         "F1",
-        "Vielleicht. Mein Mann möchte lieber in die Berge, nach Österreich. Mal sehen."
+        "Vielleicht. Mein Mann möchte lieber in die Berge, nach Österreich. Mal sehen. Die Kinder wollen natürlich wieder baden. Wir haben ja noch ein paar Monate Zeit. Und du, Markus? Was hast du im Sommer gemacht?"
+       ],
+       [
+        "M1",
+        "Ich war nur zu Hause, wir haben die Küche neu gebaut."
+       ],
+       [
+        "F1",
+        "Oh, das klingt nicht nach Urlaub!"
+       ],
+       [
+        "M1",
+        "Nein, wirklich nicht. Aber jetzt ist sie fertig. Kommt doch am Samstag zum Essen, dann kannst du mir die Fotos zeigen."
+       ],
+       [
+        "F1",
+        "Sehr gern, wir bringen eine Flasche Wein mit."
        ]
       ],
       "titulo": "Gespräch"
@@ -7607,7 +7623,7 @@
         "lineas": [
          [
           "M2",
-          "Jeden Morgen um sechs gehe ich mit Bello raus, eine Stunde im Park. Danach frühstücke ich."
+          "Jeden Morgen um sechs gehe ich mit Bello raus, eine Stunde im Park. Danach frühstücke ich. Im Winter ist es noch ganz dunkel, aber das ist ihm egal. Er wartet schon an der Tür, wenn mein Wecker klingelt. Meine Frau schläft dann natürlich noch."
          ]
         ],
         "titulo": null
@@ -7634,7 +7650,7 @@
         "lineas": [
          [
           "F2",
-          "Mein Sohn hat morgen Geburtstag. Ich backe gerade einen Schokoladenkuchen, den mag er am liebsten."
+          "Mein Sohn hat morgen Geburtstag. Ich backe gerade einen Schokoladenkuchen, den mag er am liebsten. Er wird acht, und zehn Kinder kommen. Hoffentlich reicht einer für alle! Jetzt muss er noch zwanzig Minuten in den Ofen, es riecht schon wunderbar."
          ]
         ],
         "titulo": null
@@ -7661,7 +7677,7 @@
         "lineas": [
          [
           "M1",
-          "Ich übe jeden Tag eine halbe Stunde Klavier. Am Samstag habe ich ein kleines Konzert in der Musikschule."
+          "Ich übe jeden Tag eine halbe Stunde Klavier. Am Samstag habe ich ein kleines Konzert in der Musikschule. Da spiele ich zwei kurze Stücke. Meine Finger sind manchmal noch zu langsam, aber meine Lehrerin sagt, es wird schön. Oma und Opa kommen auch."
          ]
         ],
         "titulo": null
@@ -7688,7 +7704,7 @@
         "lineas": [
          [
           "F1",
-          "Heute Abend kommen Gäste. Ich muss noch die ganze Wohnung putzen, die Küche ist noch ganz schmutzig."
+          "Heute Abend kommen Gäste. Ich muss noch die ganze Wohnung putzen, die Küche ist noch ganz schmutzig. Ich habe nur noch zwei Stunden, und mein Mann kommt erst um sechs. Das Bad ist schon fertig, aber der Boden sieht furchtbar aus. Also, los geht es!"
          ]
         ],
         "titulo": null
@@ -7715,7 +7731,7 @@
         "lineas": [
          [
           "M3",
-          "Am Montag schreibe ich eine Prüfung. Ich lerne den ganzen Tag. Computerspiele gibt es erst danach."
+          "Am Montag schreibe ich eine Prüfung. Ich lerne den ganzen Tag. Computerspiele gibt es erst danach. Mathe ist für mich das schwerste Fach, ich habe schon das ganze Heft voll geschrieben. Mein Freund hat angerufen, aber ich habe keine Zeit für ihn."
          ]
         ],
         "titulo": null
@@ -160851,7 +160867,7 @@
        ],
        [
         "F2",
-        "Ganz gut, danke. Die Kollegen sind sehr nett. Ich arbeite in einem Büro mit drei anderen Leuten."
+        "Ganz gut, danke. Die Kollegen sind sehr nett. Ich arbeite in einem Büro mit drei anderen Leuten. Eine Kollegin hat mir das ganze Haus gezeigt, und auf meinem Tisch standen sogar Blumen."
        ],
        [
         "M1",
@@ -160859,7 +160875,7 @@
        ],
        [
         "F2",
-        "Ich bin in der Buchhaltung. Am Anfang muss ich viel lernen, das Computerprogramm ist neu für mich."
+        "Ich bin in der Buchhaltung. Am Anfang muss ich viel lernen, das Computerprogramm ist neu für mich. Heute habe ich dreimal auf den falschen Knopf gedrückt, und alles war weg! Aber die anderen haben nur gelacht und mir geholfen."
        ],
        [
         "M1",
@@ -160867,7 +160883,7 @@
        ],
        [
         "F2",
-        "Nein, die Firma ist nicht weit. Ich fahre mit dem Fahrrad, das dauert nur fünfzehn Minuten. Wenn es regnet, nehme ich die Straßenbahn."
+        "Nein, die Firma ist nicht weit. Ich fahre mit dem Fahrrad, das dauert nur fünfzehn Minuten. Wenn es regnet, nehme ich die Straßenbahn. Einen Parkplatz gibt es dort sowieso nicht. Und so bin ich morgens schon richtig wach, wenn ich ankomme."
        ],
        [
         "M1",
@@ -160875,7 +160891,7 @@
        ],
        [
         "F2",
-        "Ich fange um halb acht an und bin um vier fertig. Freitags schon um eins."
+        "Ich fange um halb acht an und bin um vier fertig. Freitags schon um eins. Dann kann ich endlich in Ruhe einkaufen, bevor das Wochenende beginnt. In meiner alten Firma war ich oft erst um sieben zu Hause."
        ],
        [
         "M1",
@@ -160883,7 +160899,23 @@
        ],
        [
         "F2",
-        "Nein, leider nicht. Aber es gibt eine kleine Küche, und gegenüber ist eine Bäckerei. Mittags gehen wir oft zusammen dahin."
+        "Nein, leider nicht. Aber es gibt eine kleine Küche, und gegenüber ist eine Bäckerei. Mittags gehen wir oft zusammen dahin. Die haben leckere Suppen und belegte Brote."
+       ],
+       [
+        "M1",
+        "Und wie ist dein Chef?"
+       ],
+       [
+        "F2",
+        "Ich habe eine Chefin. Sie ist ziemlich jung und sehr freundlich, aber sie spricht furchtbar schnell."
+       ],
+       [
+        "M1",
+        "Dann musst du eben genau zuhören!"
+       ],
+       [
+        "F2",
+        "Ja, heute Abend bin ich wirklich müde. So viele neue Namen! Ich gehe früh ins Bett."
        ]
       ],
       "titulo": "Gespräch"
@@ -160977,7 +161009,7 @@
         "lineas": [
          [
           "F1",
-          "Endlich ist es warm! Ich bin heute den ganzen Tag im Garten und pflanze Tomaten und Blumen."
+          "Endlich ist es warm! Ich bin heute den ganzen Tag im Garten und pflanze Tomaten und Blumen. Im Winter war hier alles grau, das war traurig. Meine Hände sind ganz schmutzig, aber das macht nichts. In zwei Monaten wird es überall bunt sein."
          ]
         ],
         "titulo": null
@@ -161004,7 +161036,7 @@
         "lineas": [
          [
           "M2",
-          "Morgen fliege ich nach Teheran zu meiner Familie. Jetzt packe ich meinen Koffer, und er ist schon zu voll."
+          "Morgen fliege ich nach Teheran zu meiner Familie. Jetzt packe ich meinen Koffer, und er ist schon zu voll. Drei Kilo Schokolade für die Kinder, und dann noch die warmen Sachen! Meine Frau sagt, ich soll die Hälfte wieder herausnehmen. Aber was denn nur?"
          ]
         ],
         "titulo": null
@@ -161031,7 +161063,7 @@
         "lineas": [
          [
           "F2",
-          "Ich liege auf dem Sofa und lese ein spannendes Buch. Ich kann nicht aufhören!"
+          "Ich liege auf dem Sofa und lese ein spannendes Buch. Ich kann nicht aufhören! Es ist ein Krimi, und ich glaube, der Mörder ist der Arzt. Noch fünfzig Seiten, dann weiß ich es. Das Telefon habe ich ausgemacht."
          ]
         ],
         "titulo": null
@@ -161058,7 +161090,7 @@
         "lineas": [
          [
           "M1",
-          "Jeden Abend laufe ich fünf Kilometer im Park. Im Mai mache ich einen Lauf mit."
+          "Jeden Abend laufe ich fünf Kilometer im Park. Im Mai mache ich einen Lauf mit. Am Anfang war ich nach zehn Minuten schon müde. Jetzt habe ich neue Schuhe und werde immer schneller. Meine Kollegen machen auch mit, wir sind eine kleine Gruppe."
          ]
         ],
         "titulo": null
@@ -161085,7 +161117,7 @@
         "lineas": [
          [
           "M3",
-          "Heute koche ich für meine Freundin. Es gibt Nudeln mit Tomatensoße, das kann ich gut."
+          "Heute koche ich für meine Freundin. Es gibt Nudeln mit Tomatensoße, das kann ich gut. Das Rezept ist von meiner Mutter, da kommt viel Knoblauch hinein. In einer halben Stunde ist sie hier. Nur das Salz finde ich gerade nicht!"
          ]
         ],
         "titulo": null
@@ -161191,7 +161223,7 @@
        ],
        [
         "M2",
-        "Ja, seit Samstag. Es ist noch ein bisschen chaotisch, überall stehen Kisten."
+        "Ja, seit Samstag. Es ist noch ein bisschen chaotisch, überall stehen Kisten. Gestern habe ich eine Stunde lang meine Zahnbürste gesucht. Am Freitag habe ich noch in der alten Wohnung gepackt, bis zwei Uhr nachts."
        ],
        [
         "F1",
@@ -161199,7 +161231,7 @@
        ],
        [
         "M2",
-        "Sie hat zwei Zimmer und einen Balkon. Die Küche ist klein, aber das Wohnzimmer ist schön hell."
+        "Sie hat zwei Zimmer und einen Balkon. Die Küche ist klein, aber das Wohnzimmer ist schön hell. Es hat zwei große Fenster nach Süden. Im Bad ist leider gar kein Fenster, aber das stört mich nicht so."
        ],
        [
         "F1",
@@ -161207,7 +161239,7 @@
        ],
        [
         "M2",
-        "Etwas teurer als vorher, 720 Euro warm. Aber ich habe jetzt nur zehn Minuten zur Arbeit, mit dem Bus. Früher war es fast eine Stunde."
+        "Etwas teurer als vorher, 720 Euro warm. Aber ich habe jetzt nur zehn Minuten zur Arbeit, mit dem Bus. Früher war es fast eine Stunde. Jetzt kann ich morgens viel länger schlafen und bin am Abend früher zu Hause. Das ist mir das Geld wert."
        ],
        [
         "F1",
@@ -161215,7 +161247,7 @@
        ],
        [
         "M2",
-        "Ich kenne erst eine Nachbarin, eine ältere Frau. Sie hat mir gleich einen Kuchen gebracht."
+        "Ich kenne erst eine Nachbarin, eine ältere Frau. Sie hat mir gleich einen Kuchen gebracht. Er war noch warm, mit Äpfeln! Von den anderen habe ich bis jetzt nur die Namen an der Tür gelesen."
        ],
        [
         "F1",
@@ -161223,7 +161255,23 @@
        ],
        [
         "M2",
-        "Ja, aber erst im nächsten Monat. Ich muss noch Möbel kaufen, ich habe noch keinen Tisch."
+        "Ja, aber erst im nächsten Monat. Ich muss noch Möbel kaufen, ich habe noch keinen Tisch. Im Moment esse ich auf einem Karton! Das Bett und der Schrank sind zum Glück schon da."
+       ],
+       [
+        "F1",
+        "Meine Eltern haben noch einen im Keller, aus Holz. Den brauchen sie nicht mehr."
+       ],
+       [
+        "M2",
+        "Wirklich? Das wäre toll! Was soll er kosten?"
+       ],
+       [
+        "F1",
+        "Nichts. Aber du musst ihn selbst abholen, er ist ziemlich schwer."
+       ],
+       [
+        "M2",
+        "Kein Problem, ich frage meinen Bruder, der hat ein großes Auto."
        ]
       ],
       "titulo": "Gespräch"
@@ -161317,7 +161365,7 @@
         "lineas": [
          [
           "M1",
-          "Ich bin im Supermarkt. Ich brauche noch Eier, Mehl und Zucker für den Kuchen."
+          "Ich bin im Supermarkt. Ich brauche noch Eier, Mehl und Zucker für den Kuchen. Wo stehen hier nur die Eier? Es ist so voll, am Samstag gehen einfach alle hierher. Und an der Kasse muss ich sicher wieder lange warten."
          ]
         ],
         "titulo": null
@@ -161344,7 +161392,7 @@
         "lineas": [
          [
           "F1",
-          "Ich male gerade ein Bild von meinem Garten. Die Farben sind wunderschön."
+          "Ich male gerade ein Bild von meinem Garten. Die Farben sind wunderschön. Das Rot ist mir besonders gut gelungen. Ich sitze schon drei Stunden hier und habe es gar nicht gemerkt. Wenn es trocken ist, hänge ich es ins Wohnzimmer."
          ]
         ],
         "titulo": null
@@ -161371,7 +161419,7 @@
         "lineas": [
          [
           "M3",
-          "Mein Fahrrad ist kaputt. Ich repariere es selbst, das ist nicht schwer."
+          "Mein Fahrrad ist kaputt. Ich repariere es selbst, das ist nicht schwer. Vorne ist ein Loch im Reifen. Mein Vater hat mir gezeigt, wie man das macht. In zwanzig Minuten ist es fertig, dann brauche ich nur noch Luft."
          ]
         ],
         "titulo": null
@@ -161398,7 +161446,7 @@
         "lineas": [
          [
           "F2",
-          "Ich telefoniere jeden Sonntag mit meiner Schwester in Istanbul. Wir sprechen immer eine Stunde."
+          "Ich telefoniere jeden Sonntag mit meiner Schwester in Istanbul. Wir sprechen immer eine Stunde. Sie erzählt mir alles von der Familie, und ich erzähle vom Büro. Mein Mann sagt immer: So lange kann man doch gar nicht reden! Doch, wir schon."
          ]
         ],
         "titulo": null
@@ -161425,7 +161473,7 @@
         "lineas": [
          [
           "M2",
-          "Meine Katze hat Hunger. Ich gebe ihr jetzt ihr Futter, dann ist sie zufrieden."
+          "Meine Katze hat Hunger. Ich gebe ihr jetzt ihr Futter, dann ist sie zufrieden. Sie sitzt schon vor dem Schrank und wird immer lauter. Am liebsten hat sie Fisch, aber den gibt es nur am Sonntag. So, bitte, guten Appetit!"
          ]
         ],
         "titulo": null
@@ -161535,7 +161583,7 @@
        ],
        [
         "F1",
-        "Ja, zehn Tage an der Nordsee, auf einer Insel. Es war herrlich."
+        "Ja, zehn Tage an der Nordsee, auf einer Insel. Es war herrlich. Ich habe mich schon lange nicht mehr so gut erholt."
        ],
        [
         "M2",
@@ -161543,7 +161591,7 @@
        ],
        [
         "F1",
-        "Nein, mit meiner Schwester. Mein Mann musste arbeiten."
+        "Nein, mit meiner Schwester. Mein Mann musste arbeiten. Er hatte ein wichtiges Projekt. Und um ehrlich zu sein, meine Schwester und ich reisen auch gern einmal zu zweit."
        ],
        [
         "M2",
@@ -161551,7 +161599,7 @@
        ],
        [
         "F1",
-        "In einer Ferienwohnung, direkt hinter dem Deich. Ein Hotel war uns zu teuer."
+        "In einer Ferienwohnung, direkt hinter dem Deich. Ein Hotel war uns zu teuer. Morgens haben wir uns Brötchen geholt und auf der kleinen Terrasse gefrühstückt. Dort sind auch immer ein paar Schafe vorbeigelaufen."
        ],
        [
         "M2",
@@ -161559,7 +161607,7 @@
        ],
        [
         "F1",
-        "Meistens. Es war nicht sehr warm, aber es hat kaum geregnet. Nur sehr windig war es."
+        "Meistens. Es war nicht sehr warm, aber es hat kaum geregnet. Nur sehr windig war es. Einmal ist mir der Hut ins Wasser geflogen! Den habe ich nie wieder gesehen."
        ],
        [
         "M2",
@@ -161567,7 +161615,7 @@
        ],
        [
         "F1",
-        "Wir sind viel Fahrrad gefahren, die Insel hat keine Autos. Und wir haben Wattwanderungen gemacht. Im Meer schwimmen war zu kalt."
+        "Wir sind viel Fahrrad gefahren, die Insel hat keine Autos. Und wir haben Wattwanderungen gemacht. Im Meer schwimmen war zu kalt. Nur die Kinder sind kurz hineingelaufen und haben laut geschrien. Aber abends waren wir oft in der Sauna, danach hat man gut geschlafen."
        ],
        [
         "M2",
@@ -161575,7 +161623,23 @@
        ],
        [
         "F1",
-        "Bestimmt, aber nächstes Mal im Sommer."
+        "Bestimmt, aber nächstes Mal im Sommer. Dann nehme ich auch meinen Mann mit, das habe ich ihm versprochen."
+       ],
+       [
+        "M2",
+        "Und wie kommt man auf die Insel?"
+       ],
+       [
+        "F1",
+        "Mit dem Schiff, das dauert ungefähr eine Stunde. Meiner Schwester ist dabei leider schlecht geworden."
+       ],
+       [
+        "M2",
+        "Das kenne ich! Vielen Dank, das ist ein guter Tipp. Meine Frau und ich suchen nämlich noch etwas für den Herbst."
+       ],
+       [
+        "F1",
+        "Dann schicke ich Ihnen die Adresse von der Wohnung."
        ]
       ],
       "titulo": "Gespräch"
@@ -161669,7 +161733,7 @@
         "lineas": [
          [
           "M1",
-          "Ich schreibe gerade eine wichtige E-Mail an meinen Chef. Danach muss ich noch eine Tabelle machen."
+          "Ich schreibe gerade eine wichtige E-Mail an meinen Chef. Danach muss ich noch eine Tabelle machen. Er braucht die Zahlen noch heute Vormittag. Leider ist mein Computer im Moment so langsam, dass ich fast einschlafe. Hoffentlich bin ich bis zum Mittag fertig."
          ]
         ],
         "titulo": null
@@ -161696,7 +161760,7 @@
         "lineas": [
          [
           "F2",
-          "Jeden Morgen mache ich zwanzig Minuten Yoga. Dann bin ich ruhig für den Tag."
+          "Jeden Morgen mache ich zwanzig Minuten Yoga. Dann bin ich ruhig für den Tag. Früher hatte ich oft Schmerzen im Rücken, die sind jetzt weg. Meine Kinder finden es lustig, wenn ich auf einem Bein stehe. Manchmal machen sie sogar mit."
          ]
         ],
         "titulo": null
@@ -161723,7 +161787,7 @@
         "lineas": [
          [
           "M3",
-          "Ich übe ein neues Lied auf der Gitarre. Am Freitag spiele ich es meiner Freundin vor."
+          "Ich übe ein neues Lied auf der Gitarre. Am Freitag spiele ich es meiner Freundin vor. Den Text habe ich selbst geschrieben, sie weiß noch nichts davon. Nur der Anfang klappt noch nicht so gut, und meine Finger tun auch schon weh."
          ]
         ],
         "titulo": null
@@ -161750,7 +161814,7 @@
         "lineas": [
          [
           "F1",
-          "Nach dem Essen spüle ich immer gleich das Geschirr. Ich mag keine schmutzige Küche."
+          "Nach dem Essen spüle ich immer gleich das Geschirr. Ich mag keine schmutzige Küche. Heute waren wir zu sechst, da gibt es viele Teller und Töpfe. Eine Maschine haben wir nicht. Aber mit warmem Wasser und Musik geht es ganz schnell."
          ]
         ],
         "titulo": null
@@ -161777,7 +161841,7 @@
         "lineas": [
          [
           "M2",
-          "Ich stehe an der Haltestelle. Der Bus hat wieder Verspätung, ich warte schon zehn Minuten."
+          "Ich stehe an der Haltestelle. Der Bus hat wieder Verspätung, ich warte schon zehn Minuten. Mir ist kalt, und ich habe um neun einen Termin im Büro. Das passiert jetzt schon zum dritten Mal in dieser Woche! Ah, da hinten kommt er endlich."
          ]
         ],
         "titulo": null
@@ -161887,7 +161951,7 @@
        ],
        [
         "M1",
-        "Hallo Nina! Ich suche einen Schreibtisch für meinen Sohn. Er kommt im Herbst in die Schule."
+        "Hallo Nina! Ich suche einen Schreibtisch für meinen Sohn. Er kommt im Herbst in die Schule. Er freut sich schon sehr und übt jeden Tag, seinen Namen zu schreiben. Einen Stuhl haben wir schon, den hat er von seiner Oma bekommen."
        ],
        [
         "F2",
@@ -161895,7 +161959,7 @@
        ],
        [
         "M1",
-        "Ja, einen weißen, aber der ist mit 300 Euro zu teuer. Ich schaue noch weiter."
+        "Ja, einen weißen, aber der ist mit 300 Euro zu teuer. Ich schaue noch weiter. In zwei Jahren ist er ja wieder zu klein, und dann brauche ich den nächsten."
        ],
        [
         "F2",
@@ -161903,19 +161967,39 @@
        ],
        [
         "M1",
-        "Das stimmt. Aber ich möchte ihn vorher sehen. Und du, was suchst du?"
+        "Das stimmt. Aber ich möchte ihn vorher sehen. Und du, was suchst du? Letztes Jahr habe ich so einen Schrank gekauft, und dann war eine Tür kaputt. Auf dem Foto hat man das nicht gesehen. Das passiert mir nicht noch einmal!"
        ],
        [
         "F2",
-        "Ich brauche ein neues Regal für meine Bücher. Ich habe so viele, sie liegen schon auf dem Boden."
+        "Ich brauche ein neues Regal für meine Bücher. Ich habe so viele, sie liegen schon auf dem Boden. Mein Mann ist schon zweimal darüber gefallen. Hier gibt es ein schönes aus Holz, aber ich weiß nicht, ob es durch unsere Tür passt."
        ],
        [
         "M1",
-        "Ha, das kenne ich. Wollen wir nachher zusammen einen Kaffee trinken? Hier im Restaurant gibt es auch Kuchen."
+        "Ha, das kenne ich. Wollen wir nachher zusammen einen Kaffee trinken? Hier im Restaurant gibt es auch Kuchen. Hast du es denn gemessen?"
        ],
        [
         "F2",
-        "Gern, aber ich habe nur eine halbe Stunde Zeit. Um vier muss ich meine Tochter vom Ballett abholen."
+        "Nein, das habe ich natürlich vergessen."
+       ],
+       [
+        "M1",
+        "Dann ruf deinen Mann an, er kann das schnell machen."
+       ],
+       [
+        "F2",
+        "Gern, aber ich habe nur eine halbe Stunde Zeit. Um vier muss ich meine Tochter vom Ballett abholen. Sie tanzt dort seit September und findet es ganz toll."
+       ],
+       [
+        "M1",
+        "Eine halbe Stunde reicht für einen Kaffee. Komm, ich lade dich ein."
+       ],
+       [
+        "F2",
+        "Danke, das ist nett. Und danach nehme ich vielleicht noch das Regal mit."
+       ],
+       [
+        "M1",
+        "Ich helfe dir dann beim Tragen."
        ]
       ],
       "titulo": "Gespräch"
@@ -162009,7 +162093,7 @@
         "lineas": [
          [
           "F1",
-          "Am Wochenende backe ich immer mein eigenes Brot. Heute mit Nüssen."
+          "Am Wochenende backe ich immer mein eigenes Brot. Heute mit Nüssen. Der Teig hat die ganze Nacht geruht, jetzt ist er schön groß. Es schmeckt viel besser als das aus dem Supermarkt. Meine Nachbarin bekommt auch immer ein Stück."
          ]
         ],
         "titulo": null
@@ -162036,7 +162120,7 @@
         "lineas": [
          [
           "M2",
-          "Der Wasserhahn in der Küche tropft. Ich repariere ihn jetzt, ich habe schon das Werkzeug."
+          "Der Wasserhahn in der Küche tropft. Ich repariere ihn jetzt, ich habe schon das Werkzeug. Die ganze Nacht habe ich dieses Geräusch gehört, tropf, tropf, tropf! Ein Handwerker kommt erst in zwei Wochen und ist teuer. So schwer kann das doch nicht sein."
          ]
         ],
         "titulo": null
@@ -162063,7 +162147,7 @@
         "lineas": [
          [
           "F2",
-          "Ich spiele mit meinem Teddy. Er heißt Bruno und trinkt jetzt Tee mit mir."
+          "Ich spiele mit meinem Teddy. Er heißt Bruno und trinkt jetzt Tee mit mir. Er hat nur noch ein Auge, aber er ist mein bester Freund. Danach muss er ins Bett, er ist nämlich noch klein. Pst, bitte leise sein!"
          ]
         ],
         "titulo": null
@@ -162090,7 +162174,7 @@
         "lineas": [
          [
           "M1",
-          "Ich schwimme jeden Mittwoch tausend Meter. Danach fühle ich mich super."
+          "Ich schwimme jeden Mittwoch tausend Meter. Danach fühle ich mich super. Früh am Morgen ist das Becken noch fast leer, das mag ich. Letztes Jahr habe ich nur die Hälfte geschafft. Nur das Wasser könnte ein bisschen wärmer sein."
          ]
         ],
         "titulo": null
@@ -162117,7 +162201,7 @@
         "lineas": [
          [
           "F1",
-          "Ich bin Friseurin. Jetzt schneide ich gerade einer Kundin die Haare."
+          "Ich bin Friseurin. Jetzt schneide ich gerade einer Kundin die Haare. Sie möchte sie ganz kurz haben, für den Sommer. Ich habe sie zweimal gefragt, ob sie sicher ist! Aber ich glaube, das wird ihr sehr gut stehen."
          ]
         ],
         "titulo": null
@@ -162227,7 +162311,7 @@
        ],
        [
         "F2",
-        "Ja, ich habe schlecht geschlafen. Unsere Nachbarn hatten gestern eine Party bis drei Uhr."
+        "Ja, ich habe schlecht geschlafen. Unsere Nachbarn hatten gestern eine Party bis drei Uhr. Und um sechs hat mein Wecker geklingelt, ich musste ja zur Arbeit. Jetzt trinke ich schon den vierten Kaffee."
        ],
        [
         "M1",
@@ -162235,23 +162319,39 @@
        ],
        [
         "F2",
-        "Um Mitternacht habe ich geklingelt. Sie waren sehr freundlich und haben die Musik leiser gemacht. Aber dann haben sie auf dem Balkon laut gesprochen."
+        "Um Mitternacht habe ich geklingelt. Sie waren sehr freundlich und haben die Musik leiser gemacht. Aber dann haben sie auf dem Balkon laut gesprochen. Ich konnte jedes Wort verstehen! Es ging um Fußball und um eine Reise nach Portugal. Erst um drei war es still."
        ],
        [
         "M1",
-        "Ist das oft so?"
+        "Das ist ja schrecklich. Ist das oft so?"
        ],
        [
         "F2",
-        "Nein, eigentlich sind sie ruhig. Es war ein Geburtstag. Heute Morgen hat die Frau mir eine Schachtel Pralinen gebracht und sich entschuldigt."
+        "Nein, eigentlich sind sie ruhig. Es war ein Geburtstag. Heute Morgen hat die Frau mir eine Schachtel Pralinen gebracht und sich entschuldigt. Er ist vierzig geworden, und da waren mindestens dreißig Leute in der kleinen Wohnung. Es tat ihr wirklich leid. Beim nächsten Mal sagen sie uns vorher Bescheid."
        ],
        [
         "M1",
-        "Na, das ist doch nett."
+        "Na, das ist doch nett. Bei uns im Haus ist es anders. Mein Nachbar übt jeden Sonntagmorgen Trompete, und er kann es überhaupt nicht!"
        ],
        [
         "F2",
-        "Ja, stimmt. Ich bin auch nicht mehr böse. Heute Abend gehe ich einfach früh ins Bett."
+        "Ja, stimmt. Ich bin auch nicht mehr böse. Heute Abend gehe ich einfach früh ins Bett. Um acht mache ich das Licht aus."
+       ],
+       [
+        "M1",
+        "Dann kommst du heute also nicht mit ins Kino?"
+       ],
+       [
+        "F2",
+        "Nein, da schlafe ich sofort ein. Geht ohne mich! Vielleicht am Freitag, wenn ihr dann noch einmal geht."
+       ],
+       [
+        "M1",
+        "Gut, dann erzähle ich dir morgen, wie der Film war. Erhol dich gut!"
+       ],
+       [
+        "F2",
+        "Danke. Möchtest du übrigens eine Praline? Allein kann ich die nicht alle essen."
        ]
       ],
       "titulo": "Gespräch"
@@ -162345,7 +162445,7 @@
         "lineas": [
          [
           "F1",
-          "Ich stricke einen Pullover für meinen Enkel. Er ist bald fertig."
+          "Ich stricke einen Pullover für meinen Enkel. Er ist bald fertig. Er ist grün, das ist seine Lieblingsfarbe. Nur ein Ärmel fehlt noch. Ich mache das immer abends auf dem Sofa, und meine Hände sind dabei schön warm."
          ]
         ],
         "titulo": null
@@ -162372,7 +162472,7 @@
         "lineas": [
          [
           "M2",
-          "Wir ziehen am Montag um. Ich packe gerade die Bücher in Kartons."
+          "Wir ziehen am Montag um. Ich packe gerade die Bücher in Kartons. Zwanzig Stück sind schon voll, und es ist kein Ende in Sicht. Warum haben wir nur so viele? In die neue Wohnung passen die gar nicht alle hinein."
          ]
         ],
         "titulo": null
@@ -162399,7 +162499,7 @@
         "lineas": [
          [
           "F2",
-          "Ich mache Fotos von den Vögeln im Park. Mit meiner neuen Kamera geht das super."
+          "Ich mache Fotos von den Vögeln im Park. Mit meiner neuen Kamera geht das super. Man muss ganz still stehen und viel Geduld haben. Gerade sitzt ein kleiner blauer auf dem Baum. Bitte nicht wegfliegen! Ja, das wird ein schönes Bild."
          ]
         ],
         "titulo": null
@@ -162426,7 +162526,7 @@
         "lineas": [
          [
           "M1",
-          "Ich gehe mit Rex spazieren. Er läuft so gern im Wald."
+          "Ich gehe mit Rex spazieren. Er läuft so gern im Wald. Heute hat er schon dreimal einen Stock gebracht, einer war größer als er selbst. Nach einer Stunde sind wir beide müde. Dann schläft er bis zum Abend."
          ]
         ],
         "titulo": null
@@ -162453,7 +162553,7 @@
         "lineas": [
          [
           "M3",
-          "Ich bin in der Kletterhalle. Heute will ich ganz nach oben klettern."
+          "Ich bin in der Kletterhalle. Heute will ich ganz nach oben klettern. Letzte Woche habe ich nur die Hälfte geschafft, dann hatte ich keine Kraft mehr in den Armen. Mein Freund hält unten das Seil. Nur nicht nach unten schauen!"
          ]
         ],
         "titulo": null
@@ -162559,7 +162659,7 @@
        ],
        [
         "M2",
-        "Gut, danke. Ich mache jetzt den B1-Kurs, jeden Vormittag von neun bis zwölf."
+        "Gut, danke. Ich mache jetzt den B1-Kurs, jeden Vormittag von neun bis zwölf. Wir sind sechzehn Leute aus elf Ländern. In der Pause sprechen wir auch Deutsch, denn anders verstehen wir uns gar nicht."
        ],
        [
         "F1",
@@ -162567,7 +162667,7 @@
        ],
        [
         "M2",
-        "Ja, aber ich will im Sommer die Prüfung machen. Dann kann ich eine Ausbildung als Elektriker anfangen."
+        "Ja, aber ich will im Sommer die Prüfung machen. Dann kann ich eine Ausbildung als Elektriker anfangen. Eine Firma hat schon gesagt, dass sie mich nimmt, wenn ich das Zertifikat habe. In meiner Heimat habe ich auch schon mit Strom gearbeitet, das macht mir Spaß."
        ],
        [
         "F1",
@@ -162575,7 +162675,7 @@
        ],
        [
         "M2",
-        "Das Hören. Die Leute sprechen so schnell. Lesen geht besser."
+        "Das Hören. Die Leute sprechen so schnell. Lesen geht besser. Und dann noch die Dialekte! Wenn mein Nachbar etwas sagt, verstehe ich nur das Wort Guten Morgen."
        ],
        [
         "F1",
@@ -162583,11 +162683,31 @@
        ],
        [
         "M2",
-        "Ich höre jeden Abend Radio und sehe Nachrichten mit Untertiteln. Und am Wochenende arbeite ich in einem Café, da muss ich viel sprechen."
+        "Ich höre jeden Abend Radio und sehe Nachrichten mit Untertiteln. Und am Wochenende arbeite ich in einem Café, da muss ich viel sprechen. Am Anfang habe ich oft die falschen Getränke gebracht. Heute passiert mir das fast nie mehr, und die Gäste sind sehr geduldig."
        ],
        [
         "F1",
-        "Das hilft sicher. Ich drücke dir die Daumen für die Prüfung!"
+        "Und wann hast du einmal frei?"
+       ],
+       [
+        "M2",
+        "Nur am Nachmittag. Dann mache ich meine Hausaufgaben, danach spiele ich ein bisschen Basketball."
+       ],
+       [
+        "F1",
+        "Das hilft sicher. Meine Schwester ist übrigens Lehrerin. Sie kann mit dir üben, wenn du möchtest."
+       ],
+       [
+        "M2",
+        "Das wäre wunderbar! Vor allem das Schreiben, da mache ich noch viele Fehler."
+       ],
+       [
+        "F1",
+        "Ich gebe dir ihre Nummer. Und ich drücke dir die Daumen für die Prüfung!"
+       ],
+       [
+        "M2",
+        "Danke! Wenn ich sie schaffe, lade ich euch beide zum Essen ein."
        ]
       ],
       "titulo": "Gespräch"
@@ -162681,7 +162801,7 @@
         "lineas": [
          [
           "F1",
-          "Ich sitze am Schreibtisch und kontrolliere die Rechnungen vom letzten Monat. Das Telefon war sehr teuer."
+          "Ich sitze am Schreibtisch und kontrolliere die Rechnungen vom letzten Monat. Das Telefon war sehr teuer. Ich glaube, da stimmt etwas nicht. Und hier fehlt noch das Papier vom Strom. Ich mache das immer am ersten Montag, dann ist alles in Ordnung."
          ]
         ],
         "titulo": null
@@ -162708,7 +162828,7 @@
         "lineas": [
          [
           "M2",
-          "Ich baue ein Regal aus Holz für das Kinderzimmer. Jetzt säge ich die Bretter."
+          "Ich baue ein Regal aus Holz für das Kinderzimmer. Jetzt säge ich die Bretter. Meine Tochter hat so viele Bücher und Spiele, die liegen überall herum. Im Geschäft war alles zu klein oder zu teuer. Morgen kommt noch blaue Farbe darauf."
          ]
         ],
         "titulo": null
@@ -162735,7 +162855,7 @@
         "lineas": [
          [
           "F2",
-          "Ich singe im Schulchor. Heute Abend ist das Konzert und ich bin ein bisschen nervös."
+          "Ich singe im Schulchor. Heute Abend ist das Konzert und ich bin ein bisschen nervös. Wir haben zwölf Lieder gelernt, eins sogar auf Englisch. Bei einem stehe ich ganz allein vorne. Meine Eltern sitzen in der ersten Reihe. Hoffentlich ist meine Stimme in Ordnung!"
          ]
         ],
         "titulo": null
@@ -162762,7 +162882,7 @@
         "lineas": [
          [
           "M1",
-          "Ich habe Grippe und liege seit gestern im Bett. Ich trinke viel Tee."
+          "Ich habe Grippe und liege seit gestern im Bett. Ich trinke viel Tee. Alles tut mir weh, der Kopf, die Arme, die Beine. Der Arzt sagt, ich darf erst nächste Woche wieder aufstehen. Meine Frau bringt mir alles, was ich brauche."
          ]
         ],
         "titulo": null
@@ -162789,7 +162909,7 @@
         "lineas": [
          [
           "F1",
-          "Ich gehe dreimal pro Woche ins Fitnessstudio. Heute trainiere ich die Arme."
+          "Ich gehe dreimal pro Woche ins Fitnessstudio. Heute trainiere ich die Arme. Mein Trainer hat mir einen neuen Plan gemacht, mit mehr Gewicht. Das ist ziemlich schwer! Morgen kann ich sicher nicht einmal eine Tasse halten. Aber es tut mir gut."
          ]
         ],
         "titulo": null
@@ -162896,7 +163016,7 @@
        ],
        [
         "F1",
-        "Guten Morgen, Herr Ludwig. Ja, ich gehe zum Markt. Samstags gibt es dort das beste Gemüse."
+        "Guten Morgen, Herr Ludwig. Ja, ich gehe zum Markt. Samstags gibt es dort das beste Gemüse. Man muss nur rechtzeitig da sein, denn die guten Sachen sind schnell weg."
        ],
        [
         "M1",
@@ -162904,7 +163024,7 @@
        ],
        [
         "F1",
-        "Doch, für Milch und Brot. Aber Obst und Gemüse kaufe ich lieber auf dem Markt. Es ist frischer, und die Bauern kommen aus der Region."
+        "Doch, für Milch und Brot. Aber Obst und Gemüse kaufe ich lieber auf dem Markt. Es ist frischer, und die Bauern kommen aus der Region. Einen Bauern kenne ich schon seit zwanzig Jahren. Er legt mir immer die schönsten Tomaten zur Seite. Und manchmal schenkt er mir noch ein paar Kräuter."
        ],
        [
         "M1",
@@ -162912,15 +163032,31 @@
        ],
        [
         "F1",
-        "Manchmal ein bisschen. Aber am Ende vom Markt, so um eins, wird vieles billiger."
+        "Manchmal ein bisschen. Aber am Ende vom Markt, so um eins, wird vieles billiger. Dann wollen die Händler nach Hause und möchten nichts mehr mitnehmen. Letzte Woche habe ich zwei Kilo Erdbeeren für drei Euro bekommen!"
        ],
        [
         "M1",
-        "Gute Idee. Ich brauche eigentlich auch Kartoffeln. Ich komme mit, wenn Sie nichts dagegen haben."
+        "Gute Idee. Ich brauche eigentlich auch Kartoffeln. Ich komme mit, wenn Sie nichts dagegen haben. Meine Frau möchte heute eine Suppe machen, und wir haben keine einzige mehr zu Hause. Warten Sie, ich hole nur schnell meine Tasche."
        ],
        [
         "F1",
-        "Gern. Danach können wir im Café am Markt frühstücken."
+        "Gern. Danach können wir im Café am Markt frühstücken. Dort gibt es die besten Eier mit Schinken in der ganzen Stadt."
+       ],
+       [
+        "M1",
+        "Das klingt gut, ich habe heute nur einen Kaffee getrunken. Gehen wir zu Fuß?"
+       ],
+       [
+        "F1",
+        "Ja, es sind ja nur zehn Minuten. Zurück nehme ich aber den Bus, sonst wird mir die Tasche zu schwer."
+       ],
+       [
+        "M1",
+        "Ach was, die trage ich Ihnen nach Hause."
+       ],
+       [
+        "F1",
+        "Das ist aber sehr freundlich von Ihnen, Herr Ludwig!"
        ]
       ],
       "titulo": "Gespräch"
@@ -163014,7 +163150,7 @@
         "lineas": [
          [
           "M2",
-          "Es ist so schönes Wetter. Ich wasche heute mein Auto, es ist sehr schmutzig."
+          "Es ist so schönes Wetter. Ich wasche heute mein Auto, es ist sehr schmutzig. Nach dem Winter war es ganz grau, man konnte die Farbe nicht mehr sehen. Ich mache das lieber selbst, mit viel Wasser und einem Schwamm. Jetzt glänzt es wieder!"
          ]
         ],
         "titulo": null
@@ -163041,7 +163177,7 @@
         "lineas": [
          [
           "F1",
-          "Meine Mutter hat Geburtstag. Ich kaufe ihr rote Rosen, die liebt sie."
+          "Meine Mutter hat Geburtstag. Ich kaufe ihr rote Rosen, die liebt sie. Zwanzig Stück, bitte, und machen Sie noch etwas Grünes dazu. Können Sie sie schön einpacken? Letztes Jahr hatte sie sich so gefreut, sie standen zwei Wochen auf ihrem Tisch."
          ]
         ],
         "titulo": null
@@ -163068,7 +163204,7 @@
         "lineas": [
          [
           "M3",
-          "Heute ist es windig. Ich lasse mit Papa meinen Drachen steigen."
+          "Heute ist es windig. Ich lasse mit Papa meinen Drachen steigen. Er ist rot und hat einen ganz langen Schwanz. Ich muss schnell laufen und die Schnur gut festhalten. Schau mal, er ist schon höher als die Bäume!"
          ]
         ],
         "titulo": null
@@ -163095,7 +163231,7 @@
         "lineas": [
          [
           "F2",
-          "Ich bin Lehrerin. Heute erkläre ich meiner Klasse die Uhrzeit."
+          "Ich bin Lehrerin. Heute erkläre ich meiner Klasse die Uhrzeit. Halb neun, das ist für viele schwer. Sie denken dann an neun Uhr dreißig. Ich habe eine große Uhr aus Papier mitgebracht, und jeder darf einmal nach vorne kommen."
          ]
         ],
         "titulo": null
@@ -163122,7 +163258,7 @@
         "lineas": [
          [
           "M1",
-          "Ich mache ein Puzzle mit tausend Teilen. Es fehlt nur noch der Himmel."
+          "Ich mache ein Puzzle mit tausend Teilen. Es fehlt nur noch der Himmel. Der ist leider das Schwerste, denn alle Teile sind blau. Seit drei Wochen darf niemand unseren großen Tisch benutzen. Meine Frau freut sich, wenn ich endlich fertig bin!"
          ]
         ],
         "titulo": null
@@ -163222,15 +163358,15 @@
       "lineas": [
        [
         "F2",
-        "Hallo Marco, hast du am Wochenende Zeit? Ich ziehe um und brauche Hilfe."
+        "Hallo Marco, hast du am Wochenende Zeit? Ich ziehe um und brauche Hilfe. Die ganze Woche packe ich schon."
        ],
        [
         "M2",
-        "Hallo Svenja. Am Samstag muss ich arbeiten, aber am Sonntag kann ich."
+        "Hallo Svenja. Am Samstag muss ich arbeiten, aber am Sonntag kann ich. Ich hoffe, das ist nicht zu spät für dich."
        ],
        [
         "F2",
-        "Super, Sonntag passt. Wir fangen um zehn an."
+        "Super, Sonntag passt. Wir fangen um zehn an. Den Samstag brauche ich noch, um die alte Wohnung zu putzen. Und bitte sei pünktlich, wir haben viel zu tun!"
        ],
        [
         "M2",
@@ -163238,7 +163374,15 @@
        ],
        [
         "F2",
-        "Ja, mein Bruder leiht mir seinen. Ich habe nicht so viele Möbel, nur das Bett, ein Sofa und einen Schrank. Der Rest sind Kisten."
+        "Ja, mein Bruder leiht mir seinen. Ich habe nicht so viele Möbel, nur das Bett, ein Sofa und einen Schrank. Der Rest sind Kisten. Er fährt ihn auch selbst, ich habe ja keinen Führerschein. Den Tisch und die Stühle verkaufe ich, die sind schon sehr alt."
+       ],
+       [
+        "M2",
+        "Und wie viele Kisten sind es?"
+       ],
+       [
+        "F2",
+        "Ungefähr dreißig. In den meisten sind Bücher, die sind also leider ziemlich schwer."
        ],
        [
         "M2",
@@ -163246,15 +163390,31 @@
        ],
        [
         "F2",
-        "In den vierten. Aber zum Glück gibt es einen Aufzug."
+        "In den vierten. Aber zum Glück gibt es einen Aufzug. Er ist klein, aber das Sofa passt hinein. Das habe ich schon gemessen."
        ],
        [
         "M2",
-        "Gott sei Dank! Soll ich etwas mitbringen?"
+        "Gott sei Dank! Soll ich etwas mitbringen? In meiner letzten Wohnung mussten wir alles zu Fuß hochtragen. Danach konnte ich eine Woche lang nicht richtig gehen."
        ],
        [
         "F2",
-        "Nein, ich mache Mittagessen für alle. Es gibt Lasagne."
+        "Nein, ich mache Mittagessen für alle. Es gibt Lasagne. Und zum Trinken habe ich Wasser und Saft gekauft. Zieh dir nur alte Sachen an."
+       ],
+       [
+        "M2",
+        "Lecker, dann komme ich natürlich gern! Wer hilft denn noch?"
+       ],
+       [
+        "F2",
+        "Zwei Kolleginnen und mein Bruder. Wir sind also zu fünft."
+       ],
+       [
+        "M2",
+        "Dann schaffen wir das bis zum Nachmittag. Schickst du mir noch die Adresse?"
+       ],
+       [
+        "F2",
+        "Ja, sofort. Vielen Dank, Marco, du bist ein echter Freund!"
        ]
       ],
       "titulo": "Gespräch"
@@ -163348,7 +163508,7 @@
         "lineas": [
          [
           "F1",
-          "Ich sitze im Wartezimmer beim Arzt. Mein Rücken tut seit Tagen weh."
+          "Ich sitze im Wartezimmer beim Arzt. Mein Rücken tut seit Tagen weh. Vor mir sind noch vier Leute, das dauert sicher eine Stunde. Hier ist es so voll, einige müssen sogar stehen. Hoffentlich bekomme ich gute Tabletten."
          ]
         ],
         "titulo": null
@@ -163375,7 +163535,7 @@
         "lineas": [
          [
           "M2",
-          "Ich sitze im Flugzeug nach Lissabon. Wir starten gleich."
+          "Ich sitze im Flugzeug nach Lissabon. Wir starten gleich. Ich habe einen Platz am Fenster, zum Glück. Neben mir sitzt ein kleiner Junge, er ist ganz aufgeregt. In drei Stunden bin ich da, und dort sind es achtundzwanzig Grad!"
          ]
         ],
         "titulo": null
@@ -163402,7 +163562,7 @@
         "lineas": [
          [
           "F2",
-          "Ich backe Muffins mit Schokolade für die Schule. Morgen ist unser Schulfest."
+          "Ich backe Muffins mit Schokolade für die Schule. Morgen ist unser Schulfest. Dreißig Stück sollen es werden. Die ersten sind leider ein bisschen schwarz geworden, die esse ich selbst. Mama hilft mir mit dem Ofen, der ist sehr heiß."
          ]
         ],
         "titulo": null
@@ -163429,7 +163589,7 @@
         "lineas": [
          [
           "M1",
-          "Am Freitagabend spielen wir immer Brettspiele mit Freunden. Heute gewinne ich bestimmt."
+          "Am Freitagabend spielen wir immer Brettspiele mit Freunden. Heute gewinne ich bestimmt. Letzte Woche war ich nämlich immer der Letzte, das war nicht so lustig. Wer verliert, muss beim nächsten Mal das Essen bezahlen. Also, wer hat die Würfel?"
          ]
         ],
         "titulo": null
@@ -163456,7 +163616,7 @@
         "lineas": [
          [
           "F1",
-          "Ich spiele seit zwanzig Jahren Geige. Heute übe ich für ein Konzert."
+          "Ich spiele seit zwanzig Jahren Geige. Heute übe ich für ein Konzert. Es ist am Sonntag in der alten Kirche. Ein Stück ist wirklich schwer, da muss ich immer wieder von vorne anfangen. Meine Nachbarn kennen es jetzt auch schon auswendig!"
          ]
         ],
         "titulo": null
@@ -163565,11 +163725,11 @@
        ],
        [
         "F2",
-        "Ja, bitte. Fahren Sie auch nach Hamburg?"
+        "Ja, bitte. Fahren Sie auch nach Hamburg? Warten Sie, ich nehme meine Tasche weg."
        ],
        [
         "M2",
-        "Ja, ich besuche meine Tochter. Sie hat gerade ein Baby bekommen."
+        "Ja, ich besuche meine Tochter. Sie hat gerade ein Baby bekommen. Am Montag, ein bisschen früher als geplant. Ich habe es noch gar nicht gesehen, nur auf Fotos."
        ],
        [
         "F2",
@@ -163577,19 +163737,35 @@
        ],
        [
         "M2",
-        "Nein, schon das dritte. Aber das erste Mädchen. Und Sie?"
+        "Nein, schon das dritte. Aber das erste Mädchen. Und Sie? Meine Frau ist schon seit letzter Woche dort und hilft ihnen. Schauen Sie, hier ist sie. Sie heißt Marie, wie meine Mutter."
        ],
        [
         "F2",
-        "Ich fahre beruflich. Ich habe morgen eine Konferenz. Normalerweise fliege ich, aber der Zug ist bequemer, ich kann arbeiten."
+        "Oh, wie süß! Sie hat ja schon ganz viele Haare. Ich fahre beruflich. Ich habe morgen eine Konferenz. Normalerweise fliege ich, aber der Zug ist bequemer, ich kann arbeiten. Heute muss ich noch meinen Vortrag fertig schreiben."
        ],
        [
         "M2",
-        "Das stimmt. Ich lese immer im Zug. Leider haben wir heute schon zwanzig Minuten Verspätung."
+        "Das stimmt. Ich lese immer im Zug. Leider haben wir heute schon zwanzig Minuten Verspätung. Heute habe ich einen dicken Krimi dabei. Meine Tochter wartet am Bahnhof auf mich, ich muss ihr gleich eine Nachricht schreiben."
        ],
        [
         "F2",
-        "Das ist kein Problem für mich. Die Konferenz ist erst morgen."
+        "Das ist kein Problem für mich. Die Konferenz ist erst morgen. Heute Abend muss ich nur noch ins Hotel."
+       ],
+       [
+        "M2",
+        "Dann haben Sie ja Zeit. Ich gehe jetzt in den Speisewagen. Soll ich Ihnen etwas mitbringen?"
+       ],
+       [
+        "F2",
+        "Oh, das ist nett. Einen Kaffee mit Milch, bitte. Warten Sie, ich gebe Ihnen Geld."
+       ],
+       [
+        "M2",
+        "Nein, nein, heute lade ich alle ein! Man bekommt ja nicht jeden Tag eine Enkelin."
+       ],
+       [
+        "F2",
+        "Vielen Dank! Dann passe ich so lange auf Ihren Koffer auf."
        ]
       ],
       "titulo": "Gespräch"
@@ -163683,7 +163859,7 @@
         "lineas": [
          [
           "M1",
-          "Ich sitze am See und angle. Heute habe ich schon zwei Fische."
+          "Ich sitze am See und angle. Heute habe ich schon zwei Fische. Man muss warten können und darf nicht laut sein. Meine Frau findet das langweilig, aber für mich ist es die beste Erholung. Heute Abend gibt es also etwas Gutes vom Grill!"
          ]
         ],
         "titulo": null
@@ -163710,7 +163886,7 @@
         "lineas": [
          [
           "F2",
-          "Die Fenster sind so schmutzig. Heute putze ich alle Fenster in der Wohnung."
+          "Die Fenster sind so schmutzig. Heute putze ich alle Fenster in der Wohnung. Es sind acht Stück, das dauert den ganzen Vormittag. Wenn die Sonne scheint, sieht man jeden Fleck. So, das erste ist fertig. Jetzt kann ich endlich wieder die Straße sehen!"
          ]
         ],
         "titulo": null
@@ -163737,7 +163913,7 @@
         "lineas": [
          [
           "F1",
-          "Ich male ein Bild mit meinen Stiften. Es ist ein Pferd auf einer Wiese."
+          "Ich male ein Bild mit meinen Stiften. Es ist ein Pferd auf einer Wiese. Es ist braun und hat einen weißen Fleck auf der Nase. Die Beine sind am schwersten, die habe ich schon dreimal neu gemacht. Das Papier schenke ich dann meinem Papa."
          ]
         ],
         "titulo": null
@@ -163764,7 +163940,7 @@
         "lineas": [
          [
           "M2",
-          "Nach dem Essen gehe ich immer eine halbe Stunde spazieren. Das tut gut."
+          "Nach dem Essen gehe ich immer eine halbe Stunde spazieren. Das tut gut. Immer den gleichen Weg, am Fluss entlang und zurück. Dabei treffe ich oft Nachbarn, und wir reden kurz. Danach bin ich wieder wach und kann weiterarbeiten."
          ]
         ],
         "titulo": null
@@ -163791,7 +163967,7 @@
         "lineas": [
          [
           "M3",
-          "Ich spiele Badminton mit meinem Freund in der Sporthalle."
+          "Ich spiele Badminton mit meinem Freund in der Sporthalle. Draußen geht das heute nicht, es ist zu windig. Er gewinnt meistens, denn er spielt schon viel länger als ich. Aber heute führe ich, zwölf zu neun!"
          ]
         ],
         "titulo": null
@@ -163897,7 +164073,7 @@
        ],
        [
         "F1",
-        "Hallo Uwe! Ich arbeite nicht mehr in der Bank. Ich habe vor einem Jahr ein kleines Café aufgemacht."
+        "Hallo Uwe! Ich arbeite nicht mehr in der Bank. Ich habe vor einem Jahr ein kleines Café aufgemacht. Es war immer mein Traum, und mit vierzig habe ich gedacht: jetzt oder nie!"
        ],
        [
         "M1",
@@ -163905,7 +164081,7 @@
        ],
        [
         "F1",
-        "In der Altstadt, neben der Kirche. Es heißt Kaffeetasse."
+        "In der Altstadt, neben der Kirche. Es heißt Kaffeetasse. Es hat nur acht Tische, aber im Sommer können die Gäste auch draußen sitzen. Vorher war dort ein Schuhgeschäft, wir mussten also alles umbauen."
        ],
        [
         "M1",
@@ -163913,7 +164089,7 @@
        ],
        [
         "F1",
-        "Am Anfang war es schwer, aber jetzt kommen viele Stammgäste. Am Wochenende ist es immer voll."
+        "Am Anfang war es schwer, aber jetzt kommen viele Stammgäste. Am Wochenende ist es immer voll. Dann muss man manchmal sogar auf einen Tisch warten. Viele kommen auch nur, um ein Stück Torte für zu Hause zu holen."
        ],
        [
         "M1",
@@ -163921,7 +164097,7 @@
        ],
        [
         "F1",
-        "Nein, ich habe zwei Mitarbeiterinnen. Den Kuchen backe ich aber selbst, jeden Morgen um sechs."
+        "Nein, ich habe zwei Mitarbeiterinnen. Den Kuchen backe ich aber selbst, jeden Morgen um sechs. Sie bedienen die Gäste und machen den Kaffee. Das ist die beste Zeit am Tag, dann ist es ganz ruhig, und ich höre dabei Musik."
        ],
        [
         "M1",
@@ -163929,7 +164105,23 @@
        ],
        [
         "F1",
-        "Gerne. Montags ist geschlossen, sonst immer."
+        "Gerne. Montags ist geschlossen, sonst immer. Und was machst du? Bist du noch bei der Zeitung?"
+       ],
+       [
+        "M1",
+        "Ja, seit fünfzehn Jahren. Vielleicht kann ich einmal einen Artikel über dein Café schreiben!"
+       ],
+       [
+        "F1",
+        "Das wäre toll! Dann backe ich dir extra einen Käsekuchen, den hast du doch immer so gern gegessen."
+       ],
+       [
+        "M1",
+        "Dass du das noch weißt! Ich komme am Mittwochnachmittag, passt das?"
+       ],
+       [
+        "F1",
+        "Ja, da habe ich auch ein bisschen Zeit zum Reden. Bring gern deine Frau mit!"
        ]
       ],
       "titulo": "Gespräch"
@@ -164023,7 +164215,7 @@
         "lineas": [
          [
           "M1",
-          "Ich bin Taxifahrer. Gerade fahre ich eine Frau zum Bahnhof."
+          "Ich bin Taxifahrer. Gerade fahre ich eine Frau zum Bahnhof. Sie hat es sehr eilig, ihr Zug fährt in zehn Minuten. Und natürlich sind heute alle Ampeln rot! Keine Sorge, sage ich zu ihr, das schaffen wir schon."
          ]
         ],
         "titulo": null
@@ -164050,7 +164242,7 @@
         "lineas": [
          [
           "F2",
-          "Ich koche eine Gemüsesuppe. Mein Mann ist erkältet."
+          "Ich koche eine Gemüsesuppe. Mein Mann ist erkältet. Er sagt, danach geht es ihm immer gleich besser. Karotten und Kartoffeln sind schon im Topf, jetzt fehlt noch etwas Salz. Und viel Ingwer, der ist gut für den Hals."
          ]
         ],
         "titulo": null
@@ -164077,7 +164269,7 @@
         "lineas": [
          [
           "M3",
-          "Ich fahre mit meinem Skateboard im Park. Ich lerne einen neuen Trick."
+          "Ich fahre mit meinem Skateboard im Park. Ich lerne einen neuen Trick. Man muss springen und dabei das Brett drehen. Heute bin ich schon fünfmal gefallen, aber ich habe ja einen Helm. Einmal hat es fast geklappt! Noch ein Versuch."
          ]
         ],
         "titulo": null
@@ -164104,7 +164296,7 @@
         "lineas": [
          [
           "F1",
-          "Ich schreibe einen Brief an meine Freundin in Kanada. Wir schreiben uns seit dreißig Jahren."
+          "Ich schreibe einen Brief an meine Freundin in Kanada. Wir schreiben uns seit dreißig Jahren. Wir haben uns damals im Urlaub kennengelernt. Natürlich geht es am Computer schneller. Aber ich finde es schöner mit Papier und Stift, und sie sammelt auch noch die Briefmarken."
          ]
         ],
         "titulo": null
@@ -164131,7 +164323,7 @@
         "lineas": [
          [
           "M2",
-          "Ich spiele Tischtennis im Verein. Morgen haben wir ein Turnier."
+          "Ich spiele Tischtennis im Verein. Morgen haben wir ein Turnier. Es kommen acht Mannschaften, und wir wollen unbedingt gewinnen. Ich übe heute noch einmal den Anfang, da mache ich oft Fehler. Der Ball ist ja so klein und so schnell!"
          ]
         ],
         "titulo": null
@@ -164236,7 +164428,7 @@
        ],
        [
         "M2",
-        "Ja, am Samstagabend mit meiner Freundin. Es war richtig voll."
+        "Ja, am Samstagabend mit meiner Freundin. Es war richtig voll. Wir haben zuerst gar keinen Parkplatz gefunden und mussten zwanzig Minuten laufen."
        ],
        [
         "F2",
@@ -164244,7 +164436,7 @@
        ],
        [
         "M2",
-        "Die Musik war toll. Es hat eine Band aus unserer Stadt gespielt. Aber das Essen war sehr teuer. Eine Bratwurst hat fünf Euro gekostet!"
+        "Die Musik war toll. Es hat eine Band aus unserer Stadt gespielt. Aber das Essen war sehr teuer. Eine Bratwurst hat fünf Euro gekostet! Sie heißt Die Nachteulen, der Sänger war früher in meiner Klasse! Letztes Jahr waren es noch drei fünfzig."
        ],
        [
         "F2",
@@ -164252,15 +164444,31 @@
        ],
        [
         "M2",
-        "Ja. Wir haben dann nur Pommes gegessen. Und um elf hat es angefangen zu regnen. Dann sind wir nach Hause gegangen."
+        "Ja. Wir haben dann nur Pommes gegessen. Und um elf hat es angefangen zu regnen. Dann sind wir nach Hause gegangen. Wir hatten natürlich keinen Schirm dabei und waren ganz nass. Meine Freundin hat gelacht, aber heute ist sie erkältet."
        ],
        [
         "F2",
-        "Schade. Ich war am Sonntag mit den Kindern da. Da war es ruhiger. Die Kinder sind Karussell gefahren."
+        "Schade. Ich war am Sonntag mit den Kindern da. Da war es ruhiger. Die Kinder sind Karussell gefahren. Mein Sohn wollte gar nicht mehr aufhören, er ist sechsmal gefahren. Am Ende war ihm richtig schlecht. Und meine Tochter hat bei einem Spiel einen großen rosa Hasen gewonnen."
        ],
        [
         "M2",
-        "Nächstes Jahr gehe ich auch lieber am Sonntag."
+        "Nächstes Jahr gehe ich auch lieber am Sonntag. Dann muss man bestimmt auch nicht so lange warten."
+       ],
+       [
+        "F2",
+        "Genau. Und am Sonntagabend gab es noch ein großes Feuerwerk. Hast du das nicht gesehen?"
+       ],
+       [
+        "M2",
+        "Nein, aber gehört! Unser Hund hatte furchtbare Angst und hat sich unter dem Bett versteckt."
+       ],
+       [
+        "F2",
+        "Oh, der Arme! Dann geht doch nächstes Jahr mit uns zusammen."
+       ],
+       [
+        "M2",
+        "Gern. Aber den Hund lassen wir bei meinen Eltern auf dem Land."
        ]
       ],
       "titulo": "Gespräch"
@@ -164354,7 +164562,7 @@
         "lineas": [
          [
           "F1",
-          "Mein Baby hat Hunger. Ich gebe ihm gerade die Flasche."
+          "Mein Baby hat Hunger. Ich gebe ihm gerade die Flasche. Es ist drei Uhr nachts, und ich kann kaum die Augen offen halten. Aber wenn sie mich dann so ansieht, ist alles gut. Gleich schläft sie hoffentlich wieder ein."
          ]
         ],
         "titulo": null
@@ -164381,7 +164589,7 @@
         "lineas": [
          [
           "M2",
-          "Wir wandern heute zwanzig Kilometer in den Bergen. Ich habe meine neuen Wanderschuhe an."
+          "Wir wandern heute zwanzig Kilometer in den Bergen. Ich habe meine neuen Wanderschuhe an. Das war vielleicht keine gute Idee, denn sie tun ein bisschen weh. Aber die Aussicht von hier oben ist herrlich! Noch zwei Stunden bis zur Hütte, dort machen wir Pause."
          ]
         ],
         "titulo": null
@@ -164408,7 +164616,7 @@
         "lineas": [
          [
           "F2",
-          "Ich lerne für meine Prüfung morgen. Ich habe noch drei Kapitel."
+          "Ich lerne für meine Prüfung morgen. Ich habe noch drei Kapitel. Es geht um Geschichte, und ich kann mir die vielen Jahre einfach nicht merken. Überall auf meinem Schreibtisch liegen kleine Zettel. Heute gehe ich sicher nicht vor Mitternacht ins Bett."
          ]
         ],
         "titulo": null
@@ -164435,7 +164643,7 @@
         "lineas": [
          [
           "M1",
-          "Ich bin Mechaniker. Ich repariere gerade den Motor von einem Auto."
+          "Ich bin Mechaniker. Ich repariere gerade den Motor von einem Auto. Er macht seit gestern so komische Geräusche. Ah, hier ist das Problem, dieses Teil ist ganz alt. Die Kundin braucht den Wagen heute noch, also muss ich mich beeilen."
          ]
         ],
         "titulo": null
@@ -164462,7 +164670,7 @@
         "lineas": [
          [
           "F1",
-          "Gleich kommen die Gäste. Ich decke noch schnell den Tisch."
+          "Gleich kommen die Gäste. Ich decke noch schnell den Tisch. Sechs Teller, sechs Gläser, und wo sind nur die großen Löffel? In die Mitte stelle ich noch eine Kerze, das sieht schön aus. Oh, es klingelt schon!"
          ]
         ],
         "titulo": null
@@ -164562,35 +164770,55 @@
       "lineas": [
        [
         "M2",
-        "Guten Tag, ich möchte gern ein Konto eröffnen."
+        "Guten Tag, ich möchte gern ein Konto eröffnen. Ist das ohne Termin möglich?"
        ],
        [
         "F2",
-        "Gern. Möchten Sie ein Girokonto?"
+        "Ja, das geht. Bitte setzen Sie sich. Möchten Sie ein Girokonto?"
        ],
        [
         "M2",
-        "Ja. Ich habe gerade eine neue Arbeit angefangen und brauche ein Konto für mein Gehalt."
+        "Ja. Ich habe gerade eine neue Arbeit angefangen und brauche ein Konto für mein Gehalt. Mein Chef hat gesagt, er braucht die Nummer bis zum Ende der Woche."
        ],
        [
         "F2",
-        "Das Konto kostet vier Euro im Monat. Für Studenten ist es kostenlos."
+        "Das Konto kostet vier Euro im Monat. Für Studenten ist es kostenlos. Sie bekommen auch jeden Monat eine Übersicht, die können Sie sich an unserem Automaten holen."
        ],
        [
         "M2",
-        "Ich bin kein Student mehr. Gibt es auch eine Karte?"
+        "Ich bin kein Student mehr. Gibt es auch eine Karte? Damit möchte ich im Supermarkt bezahlen."
        ],
        [
         "F2",
-        "Ja, Sie bekommen eine Bankkarte. Die kommt in einer Woche mit der Post. Die Geheimzahl kommt separat."
+        "Ja, Sie bekommen eine Bankkarte. Die kommt in einer Woche mit der Post. Die Geheimzahl kommt separat. Bitte schreiben Sie die Zahl nie auf die Karte! Und Geld holen können Sie an allen unseren Automaten kostenlos."
        ],
        [
         "M2",
-        "Und kann ich das Konto auch im Internet benutzen?"
+        "Und kann ich das Konto auch im Internet benutzen? Ich arbeite nämlich bis achtzehn Uhr, da sind Sie schon geschlossen."
        ],
        [
         "F2",
-        "Natürlich, mit unserer App. Ich brauche jetzt Ihren Pass und Ihre Meldebescheinigung."
+        "Natürlich, mit unserer App. Ich brauche jetzt Ihren Pass und Ihre Meldebescheinigung. Dann mache ich schnell eine Kopie."
+       ],
+       [
+        "M2",
+        "Hier, bitte. Den Pass habe ich dabei, aber die andere Bescheinigung liegt zu Hause."
+       ],
+       [
+        "F2",
+        "Das macht nichts. Sie können mir auch heute Abend ein Bild davon schicken."
+       ],
+       [
+        "M2",
+        "Wunderbar. Und ab wann kann ich das Konto benutzen?"
+       ],
+       [
+        "F2",
+        "Schon ab morgen. Die Nummer gebe ich Ihnen gleich mit. Unterschreiben Sie bitte hier und hier."
+       ],
+       [
+        "M2",
+        "Vielen Dank, das ging ja schnell."
        ]
       ],
       "titulo": "Gespräch"
@@ -164684,7 +164912,7 @@
         "lineas": [
          [
           "M1",
-          "Ich fahre mit meinem Roller zur Arbeit. Das ist schneller als mit dem Bus."
+          "Ich fahre mit meinem Roller zur Arbeit. Das ist schneller als mit dem Bus. Der steht um diese Zeit immer im Stau. Außerdem finde ich überall einen Platz zum Parken. Nur bei Regen macht es keinen Spaß, dann komme ich ganz nass an."
          ]
         ],
         "titulo": null
@@ -164711,7 +164939,7 @@
         "lineas": [
          [
           "F2",
-          "Die Sonne scheint, ich hänge die Wäsche im Garten auf."
+          "Die Sonne scheint, ich hänge die Wäsche im Garten auf. Bei diesem Wind ist alles in zwei Stunden trocken. Die Hemden zuerst, dann die Hosen und die Handtücher. Im Haus dauert das immer zwei Tage. Und es riecht so gut!"
          ]
         ],
         "titulo": null
@@ -164738,7 +164966,7 @@
         "lineas": [
          [
           "M3",
-          "Ich höre Musik mit meinen Kopfhörern. Das neue Album ist super."
+          "Ich höre Musik mit meinen Kopfhörern. Das neue Album ist super. Ich habe es heute bestimmt schon viermal von Anfang bis Ende gehört. Meine Schwester ruft mich, aber das merke ich gar nicht. Besonders das letzte Lied finde ich stark."
          ]
         ],
         "titulo": null
@@ -164765,7 +164993,7 @@
         "lineas": [
          [
           "F1",
-          "Wir zelten am See. Die Kinder finden das toll."
+          "Wir zelten am See. Die Kinder finden das toll. Heute Nacht hat es ein bisschen geregnet, aber drinnen war alles trocken. Es ist eng zu viert, und der Boden ist hart. Dafür hören wir morgens als Erstes die Vögel."
          ]
         ],
         "titulo": null
@@ -164792,7 +165020,7 @@
         "lineas": [
          [
           "M2",
-          "Ich gieße meine Sonnenblumen. Sie sind schon zwei Meter hoch."
+          "Ich gieße meine Sonnenblumen. Sie sind schon zwei Meter hoch. Bei dieser Hitze brauchen sie jeden Tag vier große Kannen Wasser. Meine Enkelin war auch schon hier, sie wollte sehen, ob sie größer sind als sie. Ja, das sind sie!"
          ]
         ],
         "titulo": null
@@ -164897,7 +165125,7 @@
        ],
        [
         "M1",
-        "Ja, das ist Bella. Sie ist seit drei Wochen bei uns."
+        "Ja, das ist Bella. Sie ist seit drei Wochen bei uns. Meine Kinder haben zwei Jahre lang jeden Tag gefragt. Jetzt haben sie gewonnen!"
        ],
        [
         "F1",
@@ -164905,7 +165133,7 @@
        ],
        [
         "M1",
-        "Aus dem Tierheim. Sie ist schon fünf Jahre alt. Junge Hunde machen zu viel Arbeit."
+        "Aus dem Tierheim. Sie ist schon fünf Jahre alt. Junge Hunde machen zu viel Arbeit. Sie müssen noch alles lernen und machen die Schuhe kaputt. Bella kann schon alles, sie setzt sich sogar hin, bevor wir über die Straße gehen."
        ],
        [
         "F1",
@@ -164913,15 +165141,15 @@
        ],
        [
         "M1",
-        "Sehr. Nur Katzen mag sie nicht. Und sie hat Angst vor dem Staubsauger."
+        "Sehr. Nur Katzen mag sie nicht. Und sie hat Angst vor dem Staubsauger. Wenn ich den hole, sitzt sie schon unter dem Tisch. Jetzt putze ich nur noch, wenn sie draußen ist."
        ],
        [
         "F1",
-        "Was machst du mit ihr, wenn du arbeitest?"
+        "Das ist ja eine gute Ausrede! Was machst du mit ihr, wenn du arbeitest?"
        ],
        [
         "M1",
-        "Meine Mutter wohnt nebenan. Sie passt auf Bella auf. Und mittags gehe ich mit ihr eine Runde."
+        "Meine Mutter wohnt nebenan. Sie passt auf Bella auf. Und mittags gehe ich mit ihr eine Runde. Am Anfang wollte sie nicht, jetzt gibt sie Bella heimlich Wurst. Der Hund ist schon ein bisschen dick geworden!"
        ],
        [
         "F1",
@@ -164929,7 +165157,31 @@
        ],
        [
         "M1",
-        "Klar, sie freut sich."
+        "Klar, sie freut sich. Aber langsam, sie muss zuerst an deiner Hand riechen."
+       ],
+       [
+        "F1",
+        "Oh, ist die weich! Ich hätte auch so gern einen Hund, aber mein Vermieter erlaubt es nicht."
+       ],
+       [
+        "M1",
+        "Dann komm doch einmal mit uns spazieren. Am Sonntag gehen wir an den See."
+       ],
+       [
+        "F1",
+        "Gern! Wann geht ihr los?"
+       ],
+       [
+        "M1",
+        "Um zehn, wenn das Wetter gut ist."
+       ],
+       [
+        "F1",
+        "Ich bin dabei. Dann bringe ich ihr auch etwas Leckeres mit."
+       ],
+       [
+        "M1",
+        "Aber bitte nicht zu viel!"
        ]
       ],
       "titulo": "Gespräch"
@@ -165023,7 +165275,7 @@
         "lineas": [
          [
           "F1",
-          "Ich schreibe eine Karte an meine Oma. Sie wird morgen neunzig."
+          "Ich schreibe eine Karte an meine Oma. Sie wird morgen neunzig. Neunzig, das muss man sich einmal vorstellen! Vorne sind Rosen drauf, die mag sie so gern. Ich schreibe ganz groß, denn sie sieht nicht mehr so gut."
          ]
         ],
         "titulo": null
@@ -165050,7 +165302,7 @@
         "lineas": [
          [
           "M2",
-          "Wir fahren mit dem Kanu über den Fluss. Das ist anstrengend, aber schön."
+          "Wir fahren mit dem Kanu über den Fluss. Das ist anstrengend, aber schön. Meine Frau sitzt vorne, ich sitze hinten. Einmal sind wir schon fast ins Wasser gefallen. Es ist ganz still hier, man hört nur den Fluss. Aber morgen tun uns sicher die Arme weh!"
          ]
         ],
         "titulo": null
@@ -165077,7 +165329,7 @@
         "lineas": [
          [
           "F2",
-          "Ich bin auf dem Jahrmarkt und fahre Riesenrad. Von oben sieht man die ganze Stadt."
+          "Ich bin auf dem Jahrmarkt und fahre Riesenrad. Von oben sieht man die ganze Stadt. Unsere Schule sieht ganz klein aus! Meine Freundin hat ein bisschen Angst und macht die Augen zu. Wir haben gerade ganz oben angehalten. Das ist einfach toll!"
          ]
         ],
         "titulo": null
@@ -165104,7 +165356,7 @@
         "lineas": [
          [
           "M1",
-          "Ich liege auf dem Sofa und mache nichts. Endlich Wochenende!"
+          "Ich liege auf dem Sofa und mache nichts. Endlich Wochenende! Die Woche war so lang, jeden Tag bis acht im Büro. Heute möchte ich niemanden sehen und nichts hören. Vielleicht stehe ich zum Abendessen auf. Vielleicht auch nicht."
          ]
         ],
         "titulo": null
@@ -165131,7 +165383,7 @@
         "lineas": [
          [
           "F1",
-          "Ich topfe meine Pflanzen um. Sie brauchen größere Töpfe."
+          "Ich topfe meine Pflanzen um. Sie brauchen größere Töpfe. Die alten sind viel zu klein, unten kommt schon alles heraus. Ich habe extra gute Erde gekauft. Jetzt liegt die Hälfte davon auf dem Balkon, aber das macht nichts."
          ]
         ],
         "titulo": null
@@ -165239,7 +165491,7 @@
        ],
        [
         "F2",
-        "Ein Kochbuch. Ich möchte gesünder essen."
+        "Ein Kochbuch. Ich möchte gesünder essen. Es ist von einem bekannten Fernsehkoch, und die Bilder sehen fantastisch aus."
        ],
        [
         "M1",
@@ -165247,11 +165499,11 @@
        ],
        [
         "F2",
-        "Nein, aber ich esse zu oft Fertiggerichte. Ich arbeite so viel und habe abends keine Lust zu kochen."
+        "Nein, aber ich esse zu oft Fertiggerichte. Ich arbeite so viel und habe abends keine Lust zu kochen. Dann schiebe ich eben eine Pizza in den Ofen. Dabei kann ich eigentlich ganz gut kochen, das habe ich von meiner Mutter gelernt."
        ],
        [
         "M1",
-        "Das kenne ich. Ich koche am Sonntag immer für die ganze Woche. Dann muss ich nur noch warm machen."
+        "Das kenne ich. Ich koche am Sonntag immer für die ganze Woche. Dann muss ich nur noch warm machen. Das dauert ungefähr drei Stunden, und dabei höre ich ein Hörbuch. Und es ist auch viel billiger, als jeden Tag etwas zu kaufen."
        ],
        [
         "F2",
@@ -165259,15 +165511,27 @@
        ],
        [
         "M1",
-        "Meistens Suppe oder Eintopf. Das kann man gut einfrieren."
+        "Meistens Suppe oder Eintopf. Das kann man gut einfrieren. Ich habe im Keller einen großen Eisschrank, da stehen jetzt bestimmt zwanzig Portionen. Auf jeder steht, was drin ist, sonst gibt es Überraschungen!"
        ],
        [
         "F2",
-        "Ich mag keine Suppe. Aber ich könnte Gemüse und Reis vorbereiten."
+        "Ich mag keine Suppe. Aber ich könnte Gemüse und Reis vorbereiten. Und dazu jeden Tag eine andere Soße, dann wird es nicht langweilig."
        ],
        [
         "M1",
-        "Genau. Und Obst als Snack für die Arbeit."
+        "Genau. Und Obst als Snack für die Arbeit. Ich schneide mir morgens immer einen Apfel. Früher habe ich um vier Uhr Schokolade gegessen, jeden Tag eine halbe Tafel."
+       ],
+       [
+        "F2",
+        "Das mache ich auch, leider! Weißt du was, wir könnten doch einmal zusammen kochen. Dann lerne ich, wie du das machst."
+       ],
+       [
+        "M1",
+        "Gute Idee! Diesen Sonntag um elf bei mir?"
+       ],
+       [
+        "F2",
+        "Ja, und ich kaufe vorher ein. Schreib mir einfach eine Liste."
        ]
       ],
       "titulo": "Gespräch"
@@ -165361,7 +165625,7 @@
         "lineas": [
          [
           "M1",
-          "Jeden Morgen lese ich beim Frühstück die Zeitung. Heute gibt es viel Sport."
+          "Jeden Morgen lese ich beim Frühstück die Zeitung. Heute gibt es viel Sport. Meine Mannschaft hat gewonnen, das ist ein guter Start in den Tag! Meine Kinder lesen alles am Handy. Ich brauche aber das Papier in der Hand, das ist einfach schöner."
          ]
         ],
         "titulo": null
@@ -165388,7 +165652,7 @@
         "lineas": [
          [
           "M3",
-          "Ich spiele ein Computerspiel mit meinem Bruder. Ich bin gerade im letzten Level."
+          "Ich spiele ein Computerspiel mit meinem Bruder. Ich bin gerade im letzten Level. Er sagt mir immer, wohin ich laufen muss, und das macht mich ganz nervös. Noch ein Leben, dann ist es vorbei. Nein, nicht jetzt, Mama! Gleich habe ich es geschafft!"
          ]
         ],
         "titulo": null
@@ -165415,7 +165679,7 @@
         "lineas": [
          [
           "F2",
-          "Ich sitze im Zug nach Salzburg. Die Landschaft ist wunderschön."
+          "Ich sitze im Zug nach Salzburg. Die Landschaft ist wunderschön. Überall Berge, und oben liegt noch Schnee. Eigentlich wollte ich ein bisschen schlafen, aber ich muss immer aus dem Fenster sehen. In einer Stunde sind wir da. Meine Freundin holt mich ab."
          ]
         ],
         "titulo": null
@@ -165442,7 +165706,7 @@
         "lineas": [
          [
           "F1",
-          "Die Küche ist voller Krümel. Ich fege jetzt den Boden."
+          "Die Küche ist voller Krümel. Ich fege jetzt den Boden. Wir hatten heute vier Kinder zum Frühstück hier, das sieht man! Sogar hinter der Tür liegt noch etwas. Wo ist denn nur der Besen? Ach, hier steht er ja."
          ]
         ],
         "titulo": null
@@ -165469,7 +165733,7 @@
         "lineas": [
          [
           "M2",
-          "Ich bin im Schwimmbad. Ich schwimme jeden Samstag eine Stunde."
+          "Ich bin im Schwimmbad. Ich schwimme jeden Samstag eine Stunde. Der Arzt hat gesagt, das ist gut für mein Knie. Zuerst hatte ich keine Lust, aber jetzt möchte ich es nicht mehr missen. Heute ist das Wasser herrlich warm."
          ]
         ],
         "titulo": null
@@ -165576,7 +165840,7 @@
        ],
        [
         "M2",
-        "Danke, schon besser. Den Gips habe ich seit letzter Woche nicht mehr."
+        "Danke, schon besser. Den Gips habe ich seit letzter Woche nicht mehr. Er war schwer, und beim Duschen musste ich immer eine Plastiktüte nehmen. Ich bin so froh, dass er weg ist!"
        ],
        [
         "F2",
@@ -165584,7 +165848,7 @@
        ],
        [
         "M2",
-        "Ich bin im Winter auf dem Eis gefallen, direkt vor meiner Haustür."
+        "Ich bin im Winter auf dem Eis gefallen, direkt vor meiner Haustür. Ich wollte nur schnell die Zeitung holen, noch in Hausschuhen. Das war wirklich dumm von mir. Zum Glück hat mich ein Nachbar gehört und sofort den Krankenwagen gerufen."
        ],
        [
         "F2",
@@ -165592,7 +165856,7 @@
        ],
        [
         "M2",
-        "Sechs Wochen nicht. Jetzt arbeite ich wieder, aber nur vormittags. Und zweimal pro Woche habe ich Physiotherapie."
+        "Sechs Wochen nicht. Jetzt arbeite ich wieder, aber nur vormittags. Und zweimal pro Woche habe ich Physiotherapie. Dort muss ich Übungen machen, die ziemlich wehtun. Aber die junge Frau, die mir hilft, ist sehr nett und macht immer Witze."
        ],
        [
         "F2",
@@ -165600,7 +165864,23 @@
        ],
        [
         "M2",
-        "Nein, noch nicht. Meine Frau fährt mich. Aber ich gehe jeden Tag ein bisschen spazieren, das ist gut für das Bein."
+        "Nein, noch nicht. Meine Frau fährt mich. Aber ich gehe jeden Tag ein bisschen spazieren, das ist gut für das Bein. Zuerst waren es nur fünf Minuten, gestern schon eine halbe Stunde. Und jeden Morgen, wenn sie mich zur Arbeit bringt, sagt meine Frau: Du kannst mir einmal ein schönes Essen bezahlen!"
+       ],
+       [
+        "F2",
+        "Da hat sie recht! Wann sind Sie denn wieder ganz gesund?"
+       ],
+       [
+        "M2",
+        "Der Arzt sagt, im Mai. Dann möchte ich endlich wieder in meinem Garten arbeiten."
+       ],
+       [
+        "F2",
+        "Wenn Sie bis dahin Hilfe brauchen, sagen Sie mir Bescheid. Mein Sohn kann gern den Rasen für Sie schneiden."
+       ],
+       [
+        "M2",
+        "Das ist sehr lieb, Frau Nachbarin. Vielen Dank!"
        ]
       ],
       "titulo": "Gespräch"
@@ -165694,7 +165974,7 @@
         "lineas": [
          [
           "M1",
-          "Ich bin Bauer. Heute fahre ich mit dem Traktor aufs Feld."
+          "Ich bin Bauer. Heute fahre ich mit dem Traktor aufs Feld. Er ist schon dreißig Jahre alt und ziemlich laut, aber er fährt noch. Es soll morgen regnen, deshalb muss ich mich beeilen. Mein Sohn sitzt neben mir und passt gut auf."
          ]
         ],
         "titulo": null
@@ -165721,7 +166001,7 @@
         "lineas": [
          [
           "F2",
-          "Ich mache einen Salat mit Tomaten und Gurken. Das ist mein Mittagessen."
+          "Ich mache einen Salat mit Tomaten und Gurken. Das ist mein Mittagessen. Dazu kommt noch ein bisschen Öl und Zitrone. Bei dieser Hitze möchte ich nichts Warmes essen. Es dauert nur fünf Minuten, und gesund ist es auch noch. Fertig!"
          ]
         ],
         "titulo": null
@@ -165748,7 +166028,7 @@
         "lineas": [
          [
           "M2",
-          "Ich stehe im Bad und rasiere mich. Gleich muss ich los."
+          "Ich stehe im Bad und rasiere mich. Gleich muss ich los. Oh nein, jetzt habe ich mich am Kinn geschnitten! Das passiert immer, wenn ich keine Zeit habe. Vielleicht lasse ich mir doch einen Bart stehen, das wäre einfacher."
          ]
         ],
         "titulo": null
@@ -165775,7 +166055,7 @@
         "lineas": [
          [
           "F1",
-          "Ich füttere meine Fische im Aquarium. Sie sind rot und gelb."
+          "Ich füttere meine Fische im Aquarium. Sie sind rot und gelb. Aber nur ganz wenig, sonst werden sie krank. Der kleine gelbe kommt immer als Erster nach oben. Er heißt Blubb. Ich könnte ihnen stundenlang zusehen."
          ]
         ],
         "titulo": null
@@ -165802,7 +166082,7 @@
         "lineas": [
          [
           "M3",
-          "Ich bin im Zirkus! Gerade kommen die Clowns."
+          "Ich bin im Zirkus! Gerade kommen die Clowns. Einer hat eine riesige rote Nase und fällt immer über seine eigenen Schuhe. Das ganze Zelt lacht! Ich sitze in der zweiten Reihe, von hier sehe ich alles ganz genau."
          ]
         ],
         "titulo": null
@@ -165904,11 +166184,11 @@
       "lineas": [
        [
         "M1",
-        "Hallo Sabine, du hast ja ein neues Fahrrad!"
+        "Hallo Sabine, du hast ja ein neues Fahrrad! Das sieht ja toll aus. So ein schönes Blau!"
        ],
        [
         "F1",
-        "Ja, ein E-Bike. Ich fahre jetzt jeden Tag damit zur Arbeit."
+        "Ja, ein E-Bike. Ich fahre jetzt jeden Tag damit zur Arbeit. Auch wenn es kalt ist, dann ziehe ich eben Handschuhe an."
        ],
        [
         "M1",
@@ -165916,7 +166196,7 @@
        ],
        [
         "F1",
-        "Zwölf Kilometer. Mit dem normalen Fahrrad war mir das zu anstrengend. Jetzt brauche ich nur eine halbe Stunde."
+        "Zwölf Kilometer. Mit dem normalen Fahrrad war mir das zu anstrengend. Jetzt brauche ich nur eine halbe Stunde. Vor allem der Berg bei der alten Mühle, da musste ich früher immer absteigen. Heute fahre ich einfach an den anderen vorbei!"
        ],
        [
         "M1",
@@ -165924,7 +166204,7 @@
        ],
        [
         "F1",
-        "Das haben wir verkauft. Mein Mann fährt mit der Bahn. Wir sparen viel Geld für Benzin."
+        "Das haben wir verkauft. Mein Mann fährt mit der Bahn. Wir sparen viel Geld für Benzin. Und wir müssen keinen Parkplatz mehr suchen. Nur wenn wir große Sachen kaufen, ist es ein bisschen schwierig. Dann hilft uns meine Schwester mit ihrem Wagen."
        ],
        [
         "M1",
@@ -165932,11 +166212,31 @@
        ],
        [
         "F1",
-        "Doch, 2.500 Euro. Aber meine Firma hat einen Teil bezahlt."
+        "Doch, 2.500 Euro. Aber meine Firma hat einen Teil bezahlt. Fast die Hälfte! Der Chef möchte, dass alle etwas für die Gesundheit tun."
        ],
        [
         "M1",
-        "Interessant. Vielleicht frage ich bei meiner Firma auch mal."
+        "So einen Chef hätte ich auch gern. Und hast du keine Angst, dass es jemand stiehlt?"
+       ],
+       [
+        "F1",
+        "Doch, ein bisschen. Nachts steht es bei uns im Keller, und ich habe zwei gute Schlösser gekauft."
+       ],
+       [
+        "M1",
+        "Interessant. Vielleicht frage ich bei meiner Firma auch mal. Ich wohne ja noch weiter weg als du."
+       ],
+       [
+        "F1",
+        "Möchtest du es einmal probieren? Hier, setz den Helm auf."
+       ],
+       [
+        "M1",
+        "Jetzt gleich? Gern! Wie macht man es an?"
+       ],
+       [
+        "F1",
+        "Da links ist der Knopf. Aber fahr vorsichtig, es ist wirklich schnell!"
        ]
       ],
       "titulo": "Gespräch"
@@ -166030,7 +166330,7 @@
         "lineas": [
          [
           "F1",
-          "Ich sitze am Fenster und trinke einen Tee. Draußen regnet es."
+          "Ich sitze am Fenster und trinke einen Tee. Draußen regnet es. Mit Honig, so mag ich ihn am liebsten. Die Leute laufen schnell mit ihren Schirmen vorbei. Und ich sitze hier im Warmen und habe Zeit. Das ist doch schön, oder?"
          ]
         ],
         "titulo": null
@@ -166057,7 +166357,7 @@
         "lineas": [
          [
           "M2",
-          "Ich bin im Urlaub in den Alpen und fahre jeden Tag Ski."
+          "Ich bin im Urlaub in den Alpen und fahre jeden Tag Ski. Heute sind es minus acht Grad, aber die Sonne scheint. Der Schnee ist einfach perfekt! Am ersten Tag bin ich noch oft gefallen, jetzt klappt es schon richtig gut."
          ]
         ],
         "titulo": null
@@ -166084,7 +166384,7 @@
         "lineas": [
          [
           "F2",
-          "Ich reite jeden Samstag. Mein Lieblingspferd heißt Luna."
+          "Ich reite jeden Samstag. Mein Lieblingspferd heißt Luna. Sie ist braun und ein bisschen frech. Am Anfang hatte ich Angst, weil sie so groß ist. Heute dürfen wir zum ersten Mal mit den anderen in den Wald. Ich freue mich so!"
          ]
         ],
         "titulo": null
@@ -166111,7 +166411,7 @@
         "lineas": [
          [
           "M1",
-          "Ich bin Koch in einem Restaurant. Gerade brate ich zehn Steaks."
+          "Ich bin Koch in einem Restaurant. Gerade brate ich zehn Steaks. Einige Gäste möchten sie fast roh, andere ganz durch, das muss ich mir alles merken. In der Küche ist es sehr heiß und sehr laut. Achtung, Tisch fünf ist fertig!"
          ]
         ],
         "titulo": null
@@ -166138,7 +166438,7 @@
         "lineas": [
          [
           "M3",
-          "Morgen ist meine Geburtstagsparty. Ich blase gerade Luftballons auf."
+          "Morgen ist meine Geburtstagsparty. Ich blase gerade Luftballons auf. Dreißig Stück müssen es sein, und ich bin erst bei zwölf. Mir ist schon ganz schwindelig! Gerade ist wieder einer geplatzt, und die Katze ist vor Schreck weggelaufen."
          ]
         ],
         "titulo": null
@@ -166250,7 +166550,7 @@
        ],
        [
         "M2",
-        "Sehr schön, danke. Wir waren drei Wochen bei meiner Familie in Izmir."
+        "Sehr schön, danke. Wir waren drei Wochen bei meiner Familie in Izmir. Meine Eltern haben die Kinder seit zwei Jahren nicht gesehen. Es gab jeden Abend ein großes Essen mit allen Onkeln und Tanten."
        ],
        [
         "F2",
@@ -166258,7 +166558,7 @@
        ],
        [
         "M2",
-        "Ja, mit dem Flugzeug. Mit dem Auto ist es zu weit, das sind über dreitausend Kilometer."
+        "Ja, mit dem Flugzeug. Mit dem Auto ist es zu weit, das sind über dreitausend Kilometer. Das haben wir einmal gemacht, als ich klein war. Vier Personen, drei Tage in einem alten Auto ohne Klimaanlage. Nie wieder!"
        ],
        [
         "F2",
@@ -166266,7 +166566,7 @@
        ],
        [
         "M2",
-        "Ja, fast vierzig Grad. Wir waren jeden Tag am Strand. Meine Kinder wollten gar nicht mehr nach Hause."
+        "Ja, fast vierzig Grad. Wir waren jeden Tag am Strand. Meine Kinder wollten gar nicht mehr nach Hause. Sie haben neue Freunde gefunden und sprechen jetzt auch viel besser Türkisch. Meine Mutter hat am letzten Tag geweint, das war schwer."
        ],
        [
         "F2",
@@ -166274,7 +166574,27 @@
        ],
        [
         "M2",
-        "Ja, für die Kollegen Süßigkeiten. Sie stehen in der Küche. Bedien dich!"
+        "Ja, für die Kollegen Süßigkeiten. Sie stehen in der Küche. Bedien dich! Die sind mit Nüssen und Honig, meine Tante hat sie selbst gemacht."
+       ],
+       [
+        "F2",
+        "Oh, danke! Dann nehme ich gleich zwei. Und wie war es hier im Büro ohne dich?"
+       ],
+       [
+        "M2",
+        "Das wollte ich gerade dich fragen!"
+       ],
+       [
+        "F2",
+        "Sehr viel Arbeit. Der Drucker war eine Woche kaputt, und zwei Kollegen waren krank. Und du hast bestimmt dreihundert neue E-Mails."
+       ],
+       [
+        "M2",
+        "Vierhundert! Ich habe schon geschaut. Eigentlich brauche ich gleich wieder Urlaub."
+       ],
+       [
+        "F2",
+        "Komm, wir trinken erst einmal einen Tee, und du zeigst mir deine Fotos."
        ]
       ],
       "titulo": "Gespräch"
@@ -166368,7 +166688,7 @@
         "lineas": [
          [
           "M1",
-          "Ich hacke Holz für den Winter. Wir heizen mit einem Ofen."
+          "Ich hacke Holz für den Winter. Wir heizen mit einem Ofen. Das ist harte Arbeit, danach brauche ich keinen Sport mehr. Der ganze Baum lag seit dem Sturm hinter dem Haus. Wenn es dann schneit, haben wir es drinnen schön warm."
          ]
         ],
         "titulo": null
@@ -166395,7 +166715,7 @@
         "lineas": [
          [
           "F2",
-          "Ich spiele Theater in einer Gruppe. Heute ist die erste Vorstellung."
+          "Ich spiele Theater in einer Gruppe. Heute ist die erste Vorstellung. Ich bin eine böse Königin und trage ein langes schwarzes Kleid. Meinen Text kann ich, aber mein Herz klopft trotzdem. Gleich geht der Vorhang auf. Alle Plätze sind besetzt!"
          ]
         ],
         "titulo": null
@@ -166422,7 +166742,7 @@
         "lineas": [
          [
           "F1",
-          "Ich fahre Rollschuh auf dem Platz vor der Schule. Ich falle nicht mehr hin!"
+          "Ich fahre Rollschuh auf dem Platz vor der Schule. Ich falle nicht mehr hin! Am Anfang musste Papa mich immer festhalten. Jetzt kann ich schon rückwärts und Kurven. An den Knien habe ich aber noch einen Schutz. Achtung, ich komme, macht bitte Platz!"
          ]
         ],
         "titulo": null
@@ -166449,7 +166769,7 @@
         "lineas": [
          [
           "M2",
-          "Ich bin beim Zahnarzt. Mein Zahn tut seit gestern weh."
+          "Ich bin beim Zahnarzt. Mein Zahn tut seit gestern weh. Heute Nacht habe ich fast nicht geschlafen, und essen kann ich auch nur auf einer Seite. Ich habe immer ein bisschen Angst hier. So, jetzt muss ich den Mund weit aufmachen."
          ]
         ],
         "titulo": null
@@ -166476,7 +166796,7 @@
         "lineas": [
          [
           "F1",
-          "Ich bin auf der Post und schicke ein Paket an meinen Sohn in Spanien."
+          "Ich bin auf der Post und schicke ein Paket an meinen Sohn in Spanien. Er studiert dort und vermisst das deutsche Brot. Ich habe auch noch warme Socken hineingelegt. Es wiegt fast sechs Kilo, das wird nicht billig! In fünf Tagen soll es ankommen."
          ]
         ],
         "titulo": null
@@ -166582,7 +166902,7 @@
        ],
        [
         "F1",
-        "Ja, ich habe gerade meine Deutschprüfung bestanden! B1!"
+        "Ja, ich habe gerade meine Deutschprüfung bestanden! B1! Heute Morgen ist der Brief gekommen. Ich habe ihn dreimal gelesen, weil ich es nicht glauben konnte!"
        ],
        [
         "M2",
@@ -166590,7 +166910,7 @@
        ],
        [
         "F1",
-        "Das Schreiben war schwer, ich hatte nicht genug Zeit. Aber im Sprechen hatte ich sehr viele Punkte."
+        "Das Schreiben war schwer, ich hatte nicht genug Zeit. Aber im Sprechen hatte ich sehr viele Punkte. Ich musste einen Brief an eine Freundin schreiben und bin mit dem letzten Satz nicht fertig geworden. Das Hören war ganz normal. Und beim Sprechen war meine Partnerin sehr nett, wir haben viel gelacht."
        ],
        [
         "M2",
@@ -166598,7 +166918,7 @@
        ],
        [
         "F1",
-        "Zwei Jahre. Erst im Kurs, dann allein mit Büchern und Filmen."
+        "Zwei Jahre. Erst im Kurs, dann allein mit Büchern und Filmen. Mein kleiner Sohn hat mir auch geholfen. Er korrigiert mich immer, wenn ich einen falschen Artikel sage. Das ist manchmal ein bisschen anstrengend!"
        ],
        [
         "M2",
@@ -166606,11 +166926,27 @@
        ],
        [
         "F1",
-        "Ich bewerbe mich als Krankenschwester. In meinem Land habe ich zehn Jahre in einem Krankenhaus gearbeitet."
+        "Ich bewerbe mich als Krankenschwester. In meinem Land habe ich zehn Jahre in einem Krankenhaus gearbeitet. Die Arbeit mit den Patienten fehlt mir sehr. Aber zuerst muss ich noch einige Papiere übersetzen lassen, das dauert leider."
        ],
        [
         "M2",
-        "Ich wünsche Ihnen viel Glück!"
+        "Haben Sie denn schon eine Klinik gefunden?"
+       ],
+       [
+        "F1",
+        "Ich habe an drei geschrieben. Eine hat schon geantwortet, da darf ich nächste Woche einen Tag lang mitarbeiten."
+       ],
+       [
+        "M2",
+        "Das ist doch fantastisch! Ich wünsche Ihnen viel Glück! Feiern Sie heute noch?"
+       ],
+       [
+        "F1",
+        "Ja, mein Mann kocht, und meine Freundinnen aus dem Kurs kommen. Sie sind auch herzlich eingeladen, um sieben Uhr."
+       ],
+       [
+        "M2",
+        "Oh, sehr gern! Dann bringe ich Blumen mit."
        ]
       ],
       "titulo": "Gespräch"
@@ -166704,7 +167040,7 @@
         "lineas": [
          [
           "F1",
-          "Ich packe ein Geschenk für meine Nichte ein. Sie wird morgen sechs."
+          "Ich packe ein Geschenk für meine Nichte ein. Sie wird morgen sechs. Das Papier ist bunt, mit kleinen Elefanten. Jetzt noch eine rote Schleife, dann ist es perfekt. Was drin ist, darf ich nicht sagen, sie steht nämlich gerade vor der Tür!"
          ]
         ],
         "titulo": null
@@ -166731,7 +167067,7 @@
         "lineas": [
          [
           "M2",
-          "Mein Stuhl wackelt. Ich nehme mein Werkzeug und repariere ihn."
+          "Mein Stuhl wackelt. Ich nehme mein Werkzeug und repariere ihn. Ein Bein ist locker, gestern wäre mein Bruder fast damit umgefallen. Meine Frau möchte einen neuen kaufen, aber der hier ist noch von meinem Opa. Zwei Schrauben, und er steht wieder fest."
          ]
         ],
         "titulo": null
@@ -166758,7 +167094,7 @@
         "lineas": [
          [
           "F2",
-          "Ich spiele Klavier. Mein Lehrer sagt, ich bin schon sehr gut."
+          "Ich spiele Klavier. Mein Lehrer sagt, ich bin schon sehr gut. Seit einem Jahr habe ich jeden Dienstag Unterricht. Mit beiden Händen zusammen ist es nicht so leicht. Heute übe ich ein Lied für Omas Geburtstag, aber das ist ein Geheimnis."
          ]
         ],
         "titulo": null
@@ -166785,7 +167121,7 @@
         "lineas": [
          [
           "M1",
-          "Ich liege am Strand in der Sonne. Das Meer ist ganz ruhig."
+          "Ich liege am Strand in der Sonne. Das Meer ist ganz ruhig. Dreißig Grad, kein Handy, keine Termine. Meine Frau sagt, ich bin schon ganz rot im Gesicht. Aber ich bleibe noch hier, der Sand ist so schön warm. So muss Urlaub sein!"
          ]
         ],
         "titulo": null
@@ -166812,7 +167148,7 @@
         "lineas": [
          [
           "F1",
-          "Ich komme vom Sport und gehe erst mal unter die Dusche."
+          "Ich komme vom Sport und gehe erst mal unter die Dusche. Mir ist so heiß, ich habe eine Stunde lang trainiert. Hoffentlich hat mein Sohn mir noch warmes Wasser gelassen. Ah, das tut gut! Jetzt fühle ich mich wie neu."
          ]
         ],
         "titulo": null
@@ -166918,7 +167254,7 @@
        ],
        [
         "M1",
-        "Ja, ich arbeite jetzt seit acht Jahren in derselben Firma. Ich möchte etwas Neues."
+        "Ja, ich arbeite jetzt seit acht Jahren in derselben Firma. Ich möchte etwas Neues. Mit den Kollegen verstehe ich mich wirklich gut, das ist es nicht. Aber jeden Tag das Gleiche, das wird langsam langweilig."
        ],
        [
         "F1",
@@ -166926,7 +167262,7 @@
        ],
        [
         "M1",
-        "Etwas mit weniger Fahrzeit. Jetzt fahre ich jeden Tag eine Stunde hin und eine zurück."
+        "Etwas mit weniger Fahrzeit. Jetzt fahre ich jeden Tag eine Stunde hin und eine zurück. Und wenn es einen Stau gibt, dauert es noch länger. Wenn ich nach Hause komme, liegen meine Kinder oft schon im Bett."
        ],
        [
         "F1",
@@ -166934,7 +167270,15 @@
        ],
        [
         "M1",
-        "Ja, drei. Nächste Woche habe ich ein Vorstellungsgespräch bei einer Firma hier in der Stadt."
+        "Ja, drei. Nächste Woche habe ich ein Vorstellungsgespräch bei einer Firma hier in der Stadt. Dort könnte ich sogar zu Fuß hingehen! Die beiden anderen haben noch nicht geantwortet."
+       ],
+       [
+        "F1",
+        "Bist du aufgeregt?"
+       ],
+       [
+        "M1",
+        "Und wie! Mein letztes Gespräch ist ja acht Jahre her. Meine Frau übt jeden Abend mit mir, sie spielt die Chefin und ist sehr streng."
        ],
        [
         "F1",
@@ -166942,7 +167286,23 @@
        ],
        [
         "M1",
-        "Es ist ein bisschen weniger. Aber ich spare die Kosten für das Benzin und habe mehr Zeit für meine Kinder."
+        "Es ist ein bisschen weniger. Aber ich spare die Kosten für das Benzin und habe mehr Zeit für meine Kinder. Das ist mir wichtiger. Meine Tochter spielt Handball, und ich habe noch kein einziges Spiel von ihr gesehen."
+       ],
+       [
+        "F1",
+        "Das verstehe ich gut. Weiß dein Chef schon davon?"
+       ],
+       [
+        "M1",
+        "Nein, bitte sag es niemandem! Ich möchte zuerst wissen, ob es klappt."
+       ],
+       [
+        "F1",
+        "Natürlich nicht. Zieh das blaue Hemd an, das steht dir am besten. Und ruf mich danach gleich an!"
+       ],
+       [
+        "M1",
+        "Das mache ich. Danke dir!"
        ]
       ],
       "titulo": "Gespräch"
@@ -167036,7 +167396,7 @@
         "lineas": [
          [
           "F1",
-          "Ich pflanze Tulpen in meinen Garten. Im Frühling blühen sie dann."
+          "Ich pflanze Tulpen in meinen Garten. Im Frühling blühen sie dann. Hundert Stück, rote und gelbe. Man macht ein kleines Loch, und dann kommt Erde darüber. Es ist schon ziemlich kalt, aber jetzt im Oktober ist die richtige Zeit dafür."
          ]
         ],
         "titulo": null
@@ -167063,7 +167423,7 @@
         "lineas": [
          [
           "M2",
-          "Ich drucke die Unterlagen für die Besprechung. Der Drucker ist so langsam."
+          "Ich drucke die Unterlagen für die Besprechung. Der Drucker ist so langsam. Um zehn geht es los, und ich brauche alles zwölfmal. Und jetzt ist auch noch das Papier leer! Dieses Gerät mag mich einfach nicht. So, noch fünf Seiten, dann bin ich fertig."
          ]
         ],
         "titulo": null
@@ -167090,7 +167450,7 @@
         "lineas": [
          [
           "F2",
-          "Ich laufe jeden Morgen eine Runde um den See. Heute war ich besonders schnell."
+          "Ich laufe jeden Morgen eine Runde um den See. Heute war ich besonders schnell. Achtundzwanzig Minuten, das ist mein Rekord! Um sechs Uhr ist dort noch niemand, nur ein paar Enten. Danach bin ich den ganzen Tag gut gelaunt. Ohne das geht es bei mir nicht mehr."
          ]
         ],
         "titulo": null
@@ -167117,7 +167477,7 @@
         "lineas": [
          [
           "M1",
-          "Ich rudere mit meinem Verein auf dem Fluss. Wir trainieren für ein Rennen."
+          "Ich rudere mit meinem Verein auf dem Fluss. Wir trainieren für ein Rennen. Wir sitzen zu acht im Boot, und alle müssen genau das Gleiche machen. Eins und zwei, eins und zwei! Wenn einer nicht aufpasst, wird das ganze Boot langsam."
          ]
         ],
         "titulo": null
@@ -167144,7 +167504,7 @@
         "lineas": [
          [
           "F1",
-          "Ich mache Rühreier zum Frühstück. Mit Schnittlauch schmecken sie am besten."
+          "Ich mache Rühreier zum Frühstück. Mit Schnittlauch schmecken sie am besten. Den habe ich selbst auf dem Balkon. Man darf die Pfanne nicht zu heiß machen, das ist mein Trick. Mein Mann schläft noch, aber wenn er das riecht, steht er sofort auf!"
          ]
         ],
         "titulo": null
