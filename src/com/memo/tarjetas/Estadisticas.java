@@ -407,9 +407,9 @@ public class Estadisticas {
         Map<Integer, Integer> m = new HashMap<>();
         int dias = 0, total = 0;
         try (Cursor k = db().rawQuery("SELECT id FROM revlog WHERE id>=" + (i0.getTimeInMillis() + corte) + " AND id<" + (i1.getTimeInMillis() + corte) + filtroLog(), null)) {
-            Calendar d = Calendar.getInstance();
+            Calendar d = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
             while (k.moveToNext()) {
-                d.setTimeInMillis(k.getLong(0) - corte);
+                d.setTimeInMillis(col.diaEstudio(k.getLong(0)) * 86400000L);
                 int clave = d.get(Calendar.YEAR) * 10000 + (d.get(Calendar.MONTH) + 1) * 100 + d.get(Calendar.DAY_OF_MONTH);
                 Integer v = m.get(clave);
                 if (v == null) dias++;
@@ -437,7 +437,10 @@ public class Estadisticas {
         Calendar d = Calendar.getInstance();
         d.clear();
         d.set(clave / 10000, (clave / 100) % 100 - 1, clave % 100, col.aj.horaCorte(), 0);
-        long a = d.getTimeInMillis(), b = a + 86400000L;
+        long a = d.getTimeInMillis();
+        Calendar sig = (Calendar) d.clone();
+        sig.add(Calendar.DAY_OF_MONTH, 1);
+        long b = sig.getTimeInMillis();
         String t = new java.text.SimpleDateFormat("EEEE, d 'de' MMMM", new Locale("es", "ES")).format(d.getTime());
         TextView tit = UI.negrita(c, t.substring(0, 1).toUpperCase() + t.substring(1), 14.5f * z, UI.TINTA);
         tit.setGravity(Gravity.CENTER);
@@ -464,13 +467,13 @@ public class Estadisticas {
         int nb = (dias + grupo - 1) / grupo;
         float[][] d = new float[nb][4];
         long ini = col.inicioDia();
-        long desde = ini - (dias - 1) * 86400000L;
+        long desde = col.inicioDia(dias - 1);
+        int hoy = col.diaEstudio(ini);
         boolean[] estudiado = new boolean[dias];
         float total = 0;
         try (Cursor k = db().rawQuery("SELECT id, type, lastIvl, time FROM revlog WHERE id>=" + desde + filtroLog(), null)) {
             while (k.moveToNext()) {
-                int hace = (int) ((ini - k.getLong(0)) / 86400000L + (k.getLong(0) < ini ? 1 : 0));
-                if (k.getLong(0) >= ini) hace = 0;
+                int hace = Math.max(0, hoy - col.diaEstudio(k.getLong(0)));
                 if (hace < 0 || hace >= dias) continue;
                 estudiado[hace] = true;
                 int tipo = k.getInt(1), parte;
@@ -574,7 +577,7 @@ public class Estadisticas {
         LinearLayout s = seccion("Retención actual", "Tasa de tarjetas acertadas que tengan un intervalo de 1 día o más.");
         long ini = col.inicioDia();
         String[] filas = {"Hoy", "Ayer", "La semana pasada", "El mes pasado", "El año pasado"};
-        long[][] rango = {{ini, Long.MAX_VALUE}, {ini - 86400000L, ini}, {ini - 7 * 86400000L, ini}, {ini - 30 * 86400000L, ini}, {ini - 365 * 86400000L, ini}};
+        long[][] rango = {{ini, Long.MAX_VALUE}, {col.inicioDia(1), ini}, {col.inicioDia(7), ini}, {col.inicioDia(30), ini}, {col.inicioDia(365), ini}};
         LinearLayout cab = filaTabla("", "Jóvenes", "Maduras", "Total", "Recuento", true);
         pon(s, cab, 10);
         for (int i = 0; i < filas.length; i++) {
@@ -603,7 +606,7 @@ public class Estadisticas {
     void horas() {
         LinearLayout s = seccion("Distribución horaria", "Repasos según la hora del día.");
         pon(s, segmentos(P3, pHora, new Elige() { public void k(int i) { pHora = i; } }), 12);
-        long desde = col.inicioDia() - DIAS[pHora] * 86400000L;
+        long desde = col.inicioDia(DIAS[pHora]);
         float[][] d = new float[24][1];
         int[] cols = new int[24];
         int[] bien = new int[24], tot = new int[24];
@@ -633,7 +636,7 @@ public class Estadisticas {
     void botones() {
         LinearLayout s = seccion("Botones de respuesta", "El número de veces que has presionado cada botón.");
         pon(s, segmentos(P3, pBot, new Elige() { public void k(int i) { pBot = i; } }), 12);
-        long desde = col.inicioDia() - DIAS[pBot] * 86400000L;
+        long desde = col.inicioDia(DIAS[pBot]);
         float[][] d = new float[12][1];
         try (Cursor k = db().rawQuery("SELECT CASE WHEN type IN (0,2,3) THEN 0 WHEN lastIvl<21 THEN 1 ELSE 2 END, ease, count() FROM revlog WHERE id>=" + desde + filtroLog() + " GROUP BY 1,2", null)) {
             while (k.moveToNext()) {
@@ -670,12 +673,12 @@ public class Estadisticas {
         int grupo = pAna == 2 ? 7 : 1;
         int nb = (dias + grupo - 1) / grupo;
         float[][] d = new float[nb][1];
-        long ini = col.inicioDia();
+        int hoy = col.diaEstudio(col.inicioDia());
         int total = 0;
-        try (Cursor k = db().rawQuery("SELECT id FROM cards WHERE id>=" + (ini - (dias - 1) * 86400000L) + filtroCartas(), null)) {
+        try (Cursor k = db().rawQuery("SELECT id FROM cards WHERE id>=" + col.inicioDia(dias - 1) + filtroCartas(), null)) {
             while (k.moveToNext()) {
                 long id = k.getLong(0);
-                int hace = id >= ini ? 0 : (int) ((ini - id) / 86400000L) + 1;
+                int hace = Math.max(0, hoy - col.diaEstudio(id));
                 if (hace >= dias) continue;
                 d[nb - 1 - hace / grupo][0]++;
                 total++;
