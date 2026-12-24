@@ -47,6 +47,7 @@ def main():
         rnd = random.Random(aid + DUD)
         for n in range(4 if "ronda" in DUD else 3 if aid in forzar else 2):
             if mejor is not None and not mejor: break
+            if h.dialogo(aid): break  # la voz se cambia a mano para la conversación entera (azure_cambios.json)
             nueva = dict(asig)
             if not (aid in forzar and n == 0):
                 for s, v in asig.items():
