@@ -901,6 +901,23 @@ public class Temario {
     // Repetición espaciada en el ajuste «temarioSRS» (formato en `tipo`), con el planificador de los mazos de vocabulario.
     public static final int NUEVAS_DIA = 20;
 
+    /** Los días de los que ya se ha empezado alguna tarjeta de teoría en Mazos: su id y, en Databricks, su fecha (la de las preguntas). */
+    public static Set<String> repasando(Context c, Ajustes aj, String tid) {
+        Set<String> r = new HashSet<>();
+        JSONObject s = srs(aj);
+        for (Carta k : cartas(c, tid)) if (s.has(k.cid)) r.add(tid.equals("db") ? k.d.f : k.d.id);
+        return r;
+    }
+
+    /** Las preguntas de una sección (todas si es -1) que son de los días dados; con null, todas. */
+    public static List<Pregunta> preguntasTema(Context c, int sec, Set<String> dias) {
+        List<Pregunta> l = preguntasTema(c, sec);
+        if (dias == null) return l;
+        List<Pregunta> r = new ArrayList<>();
+        for (Pregunta p : l) if (dias.contains(p.d)) r.add(p);
+        return r;
+    }
+
     public static JSONObject srs(Ajustes aj) {
         try { return new JSONObject(aj.texto("temarioSRS", "{}")); } catch (Exception e) { return new JSONObject(); }
     }

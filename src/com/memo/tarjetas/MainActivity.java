@@ -1277,6 +1277,7 @@ public class MainActivity extends Activity {
         final boolean de = !col.aj.texto("temarioEjT", "de").equals("db");
         final int max = col.aj.entero("temarioEjMax", 20);
         final String cosas = de ? "frases" : "preguntas";
+        final boolean corto = anchoDp() < 1000;   // ventana pequeña: los filtros, con una palabra
         LinearLayout dos = UI.fila(this);
         dos.addView(desplegable(Temario.NOMBRES[de ? 0 : 1], new View.OnClickListener() { @Override public void onClick(View v) {
             Hoja h = new Hoja(MainActivity.this, "Ejercicios");
@@ -1284,7 +1285,19 @@ public class MainActivity extends Activity {
             h.opcion(Temario.NOMBRES[1], de ? "preguntas tipo examen" : "✓", new Runnable() { @Override public void run() { col.aj.pon("temarioEjT", "db"); pinta(); } });
             h.muestra();
         } }), UI.lpPeso(1));
-        TextView fm = desplegable("Máximo " + max + " " + cosas, new View.OnClickListener() { @Override public void onClick(View v) {
+        // Con «Solo lo que repaso» quedan los días (o las preguntas de los días) cuyas tarjetas de teoría ya se han empezado en Mazos.
+        final boolean solo = col.aj.si("temarioEjSolo", false);
+        final java.util.Set<String> rep = Temario.repasando(this, col.aj, de ? "de" : "db");
+        TextView fs = desplegable(corto ? (solo ? "Repaso" : "Todo") : solo ? "Solo lo que repaso" : "Todo el temario", new View.OnClickListener() { @Override public void onClick(View v) {
+            Hoja h = new Hoja(MainActivity.this, "De qué hacer ejercicios");
+            h.opcion("Todo el temario", solo ? "también lo que aún no has empezado" : "✓", new Runnable() { @Override public void run() { col.aj.pon("temarioEjSolo", false); pinta(); } });
+            h.opcion("Solo lo que repaso", solo ? "✓" : rep.isEmpty() ? "aún no has empezado ninguna tarjeta en Mazos" : rep.size() + (rep.size() == 1 ? " día con tarjetas empezadas en Mazos" : " días con tarjetas empezadas en Mazos"),
+                    new Runnable() { @Override public void run() { col.aj.pon("temarioEjSolo", true); pinta(); } });
+            h.muestra();
+        } });
+        dos.addView(fs, UI.lpPeso(1));
+        UI.margen(fs, this, 10, 0, 0, 0);
+        TextView fm = desplegable(corto ? "Máx. " + max : "Máximo " + max + " " + cosas, new View.OnClickListener() { @Override public void onClick(View v) {
             Hoja h = new Hoja(MainActivity.this, "Cuántas " + cosas + " cada vez");
             for (final int k : new int[]{10, 20, 50, 100})
                 h.opcion("Máximo " + k, k == max ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("temarioEjMax", k); pinta(); } });
@@ -1297,45 +1310,54 @@ public class MainActivity extends Activity {
         int m = UI.dp(this, margenTabla());
         c.setPadding(m, UI.dp(this, 10), m, UI.dp(this, 28));
 
+        if (solo && rep.isEmpty()) {
+            c.addView(rotuloTabla("Lo que estás repasando", ""));
+            filaEmpezar(c, "Aún no has empezado ninguna tarjeta de " + (de ? "alemán" : "Databricks"), "Estudia alguna en Gramática › Mazos y aquí saldrán los ejercicios de ese tema.", "Ir a Mazos", new Runnable() {
+                @Override public void run() { col.aj.pon("gramVista", "mazos"); pinta(); }
+            });
+            return;
+        }
+        final String deDias = rep.size() == 1 ? "del día que estás repasando" : "de los " + rep.size() + " días que estás repasando";
+        c.addView(rotuloTabla("Para empezar", ""));
         if (!de) {
-            int n = Temario.preguntasTema(this, -1).size();
-            filaEjercicio(c, "Al azar", Math.min(max, n) + " preguntas de los 7 temas", "Empezar", true, new Runnable() { @Override public void run() {
-                startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", -1).putExtra("max", max));
+            int n = Temario.preguntasTema(this, -1, solo ? rep : null).size();
+            if (n > 0) filaEmpezar(c, "Preguntas al azar", Math.min(max, n) + (solo ? " preguntas " + deDias : " preguntas mezcladas de los 7 temas") + ".", "Empezar", new Runnable() { @Override public void run() {
+                startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", -1).putExtra("max", max).putExtra("repasando", solo));
             } });
             c.addView(rotuloTabla("Por temas", "Preguntas"));
             for (int i = 0; i < 7; i++) {
                 final int sec = i;
-                int k = Temario.preguntasTema(this, i).size();
-                filaEjercicio(c, "Tema " + (i + 1), Temario.SECCIONES[i], k == 0 ? "pronto" : "" + k, false, k == 0 ? null : new Runnable() { @Override public void run() {
-                    startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", sec).putExtra("max", max));
+                int k = Temario.preguntasTema(this, i, solo ? rep : null).size();
+                if (solo && k == 0) continue;
+                filaEjercicio(c, "Tema " + (i + 1), Temario.SECCIONES[i], k == 0 ? "pronto" : "" + k, k == 0 ? null : new Runnable() { @Override public void run() {
+                    startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "test").putExtra("sec", sec).putExtra("max", max).putExtra("repasando", solo));
                 } });
             }
             return;
         }
-        java.util.List<Temario.Dia> dias = Temario.dias(this, "de");
+        java.util.List<Temario.Dia> dias = new java.util.ArrayList<>();
+        for (Temario.Dia d : Temario.dias(this, "de")) if (!Temario.futuro(d) && (!solo || rep.contains(d.id))) dias.add(d);
         Temario.Dia sig = null;
         int total = 0;
         for (Temario.Dia d : dias) {
-            if (Temario.futuro(d)) continue;
             int n = Temario.frases(this, d).size();
             total += n;
             if (sig == null && n > 0 && Temario.progreso(col.aj, d)[0] == 0) sig = d;
         }
-        if (sig != null) filaEjercicio(c, "Siguiente", Temario.corta(sig) + " · " + sig.t, "Empezar", true, escribeDia(sig, max));
-        if (total > 0) filaEjercicio(c, "Al azar", Math.min(max, total) + " frases de todos los días", "Empezar", true, new Runnable() { @Override public void run() {
-            startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "escribe").putExtra("mezcla", true).putExtra("max", max));
+        if (total > 0) filaEmpezar(c, "Frases al azar", Math.min(max, total) + " frases " + (solo ? deDias : "mezcladas de todos los días") + ". Primero, las que fallaste.", "Empezar", new Runnable() { @Override public void run() {
+            startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "escribe").putExtra("mezcla", true).putExtra("max", max).putExtra("repasando", solo));
         } });
-        filaEjercicio(c, "Repaso", "En tarjetas, los temas A1–C1", "Empezar", true, new Runnable() { @Override public void run() {
+        if (sig != null) filaEmpezar(c, "El siguiente día sin hacer", Temario.corta(sig) + " · " + sig.t, "Empezar", escribeDia(sig, max));
+        if (!solo) filaEmpezar(c, "Gramática general, de A1 a C1", "Tarjetas con una frase para completar. No son de tu temario por días.", "Empezar", new Runnable() { @Override public void run() {
             startActivity(new Intent(MainActivity.this, GramaticaActivity.class).putExtra("repaso", true).putExtra("nivel", "Todos"));
         } });
         String semana = null;
         for (Temario.Dia d : dias) {
-            if (Temario.futuro(d)) continue;
             String sem = Temario.semana(d);
             if (!sem.equals(semana)) { c.addView(rotuloTabla(sem, semana == null ? "Mejor nota" : "")); semana = sem; }
             boolean hay = !Temario.frases(this, d).isEmpty();
             int nota = col.aj.entero("gramNota_" + Temario.idEj(d, -1), -1);
-            filaEjercicio(c, Temario.corta(d), d.t, !hay ? "pronto" : nota >= 0 ? nota + " %" : "", false, hay ? escribeDia(d, max) : null);
+            filaEjercicio(c, Temario.corta(d), d.t, !hay ? "pronto" : nota >= 0 ? nota + " %" : "", hay ? escribeDia(d, max) : null);
         }
     }
 
@@ -1358,11 +1380,9 @@ public class MainActivity extends Activity {
         return todo;
     }
 
-    /** Fila de la tabla de ejercicios: fecha o tipo en su columna, el tema y, a la derecha, la nota o «Empezar»; sin acción, apagada. */
-    void filaEjercicio(LinearLayout c, String izq, String texto, String der, boolean empezar, final Runnable accion) {
+    /** Fila de la tabla de ejercicios: la fecha o el número en su columna, el tema y, a la derecha, la nota; sin acción, apagada. */
+    void filaEjercicio(LinearLayout c, String izq, String texto, String der, Runnable accion) {
         LinearLayout f = UI.fila(this);
-        f.setGravity(Gravity.CENTER_VERTICAL);
-        f.setPadding(UI.dp(this, 8), UI.dp(this, 12), UI.dp(this, 8), UI.dp(this, 12));
         TextView a = UI.texto(this, izq, 14, UI.GRIS);
         a.setSingleLine(true);
         f.addView(a, new LinearLayout.LayoutParams(UI.dp(this, 96), ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1370,11 +1390,30 @@ public class MainActivity extends Activity {
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         f.addView(t, UI.lpPeso(1));
-        TextView d = UI.texto(this, der, empezar ? 15 : 14, empezar ? UI.VERDE : UI.GRIS);
-        if (empezar) d.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        d.setSingleLine(true);
-        f.addView(d);
-        UI.margen(d, this, 16, 0, 0, 0);
+        ponFilaTabla(c, f, UI.texto(this, der, 14, UI.GRIS), accion);
+    }
+
+    /** Fila para empezar algo ya: qué es, explicado debajo, y la acción en verde a la derecha. */
+    void filaEmpezar(LinearLayout c, String titulo, String explica, String boton, Runnable accion) {
+        LinearLayout f = UI.fila(this), txt = UI.columna(this);
+        TextView t = UI.texto(this, titulo, 16, UI.TINTA);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        txt.addView(t);
+        TextView e = UI.texto(this, explica, 14, UI.GRIS);
+        txt.addView(e);
+        UI.margen(e, this, 0, 3, 0, 0);
+        f.addView(txt, UI.lpPeso(1));
+        TextView d = UI.texto(this, boton, 15, UI.VERDE);
+        d.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        ponFilaTabla(c, f, d, accion);
+    }
+
+    private void ponFilaTabla(LinearLayout c, LinearLayout f, TextView der, final Runnable accion) {
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setPadding(UI.dp(this, 8), UI.dp(this, 12), UI.dp(this, 8), UI.dp(this, 12));
+        der.setSingleLine(true);
+        f.addView(der);
+        UI.margen(der, this, 16, 0, 0, 0);
         if (accion == null) f.setAlpha(0.45f);
         else {
             UI.pulsable(f);

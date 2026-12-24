@@ -361,7 +361,8 @@ public class TemarioActivity extends Activity {
             colorEj = Temario.color(d);
             titulo.setText(Temario.corta(d) + " · " + d.t);
         } else {
-            for (Temario.Dia d : Temario.dias(this, "de")) if (!Temario.futuro(d)) todas.addAll(Temario.frases(this, d));
+            Set<String> solo = getIntent().getBooleanExtra("repasando", false) ? Temario.repasando(this, col.aj, "de") : null;
+            for (Temario.Dia d : Temario.dias(this, "de")) if (!Temario.futuro(d) && (solo == null || solo.contains(d.id))) todas.addAll(Temario.frases(this, d));
             Collections.shuffle(todas);
             // Primero las que fallaste la última vez.
             final Set<String> f = Temario.fallos(col.aj);
@@ -369,7 +370,7 @@ public class TemarioActivity extends Activity {
                 @Override public int compare(Temario.Frase a, Temario.Frase b) { return (f.contains(b.clave) ? 1 : 0) - (f.contains(a.clave) ? 1 : 0); }
             });
             colorEj = UI.VERDE;
-            titulo.setText("Alemán · al azar");
+            titulo.setText(solo == null ? "Alemán · al azar" : "Alemán · lo que estás repasando");
         }
         frases = new ArrayList<>(todas.subList(0, Math.min(max, todas.size())));
         if (frases.isEmpty()) { finish(); return; }
@@ -691,13 +692,14 @@ public class TemarioActivity extends Activity {
 
     void empiezaTest() {
         int sec = getIntent().getIntExtra("sec", -1), max = getIntent().getIntExtra("max", 100);
-        List<Temario.Pregunta> l = Temario.preguntasTema(this, sec);
+        Set<String> solo = getIntent().getBooleanExtra("repasando", false) ? Temario.repasando(this, col.aj, "db") : null;
+        List<Temario.Pregunta> l = Temario.preguntasTema(this, sec, solo);
         Collections.shuffle(l);
         qs = new ArrayList<>(l.subList(0, Math.min(max, l.size())));
         if (qs.isEmpty()) { finish(); return; }
         practica = true;
         prueba = true;
-        titEx = sec < 0 ? "Databricks · al azar" : "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec];
+        titEx = sec < 0 ? (solo == null ? "Databricks · al azar" : "Databricks · lo que estás repasando") : "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec];
         resp = new int[qs.size()];
         java.util.Arrays.fill(resp, -1);
         rev = new boolean[qs.size()];
