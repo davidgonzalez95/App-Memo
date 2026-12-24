@@ -13,7 +13,8 @@ from xml.sax.saxutils import escape
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.argv, _args = [sys.argv[0], "/tmp", "/tmp"], sys.argv[1:]
 sys.path.insert(0, RAIZ)
-from hoeren import limpia, audios
+from hoeren import limpia as _limpia, audios
+def limpia(t): return _limpia(t).replace("Gäit", "Gate")  # «Gäit» era un truco para Piper: Azure ya dice bien «Gate»
 SALIDA = _args[0]
 def opt(n, d=None):
     return _args[_args.index(n) + 1] if n in _args else d
@@ -29,6 +30,9 @@ M = ["de-AT-JonasNeural", "de-CH-JanNeural"] + ["de-DE-%sNeural" % v for v in "B
 ALTA_F = ["de-DE-Harper:MAI-Voice-2.1-Flash", "de-DE-Mia:MAI-Voice-2.1-Flash", "de-DE-Seraphina:DragonLatestNeural"]
 ALTA_M = ["de-DE-Grant:MAI-Voice-2.1-Flash"]
 HILOS = 6
+# Cambios de voz en audios sueltos donde la primera decía mal alguna palabra: {id: {hablante: voz}} (arregla_azure.py)
+_C = os.path.join(RAIZ, ".github", "azure_cambios.json")
+CAMBIOS_VOZ = json.load(open(_C, encoding="utf-8")) if os.path.exists(_C) else {}
 
 def ssml(lineas, asig, rate, pausa):
     # líneas seguidas del mismo hablante van en un solo <voice> (Azure admite como mucho 50 por petición)
@@ -61,6 +65,14 @@ def pide(x, out):
         time.sleep(5 * 2 ** intento)
     return False
 
+def a_ogg(wav, ogg):
+    # dynaudnorm iguala el volumen entre voces (de una a otra había hasta 8 dB)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "dynaudnorm=f=300:g=9:m=6:p=0.85,adelay=400,apad=pad_dur=0.6",
+                    "-ac", "1", "-ar", "16000", "-c:a", "libopus", "-b:a", "12k", "-application", "voip", ogg], check=True)
+    os.remove(wav)
+
+def velocidad(nivel): return {"A1": "-12%", "A2": "-6%"}.get(nivel, "0%")
+
 def reparto(d):
     """[(id, nivel, asignación, ssml)] de todos los audios. Siempre sale igual: no depende de lo ya grabado."""
     usos = {g: collections.Counter() for g in ("A", "B")}  # A1/A2 y B1+ aparte: en cada grupo todas salen lo mismo
@@ -76,7 +88,8 @@ def reparto(d):
             pool = fs if s.startswith("F") else ms if s.startswith("M") else [v for v in fs + ms if v.startswith("de-DE") and ":" not in v]
             pool = [v for v in pool if v not in asig.values()]
             asig[s] = min(pool, key=lambda v: uso[v]); uso[asig[s]] += 1
-        rate = "-12%" if nivel == "A1" else "-6%" if nivel == "A2" else "0%"
+        asig = {**asig, **CAMBIOS_VOZ.get(a["id"], {})}
+        rate = velocidad(nivel)
         lista.append((a["id"], nivel, asig, ssml(a["lineas"], asig, rate, 900 if len(quien) > 1 else 600)))
     return lista
 
@@ -84,11 +97,12 @@ def cobrado(x):
     """Caracteres que puede cobrar Azure: todo menos las etiquetas <speak> y <voice>."""
     return len(re.sub(r"</?(speak|voice)\b[^>]*>", "", x))
 
+huella = lambda x: hashlib.md5(x.encode()).hexdigest()[:12]
+
 def main():
     lista = reparto(json.load(open(os.path.join(RAIZ, "res/raw/examenes.json"), encoding="utf-8")))
     hechos = dict(l.split() for l in open(HECHOS) if l.strip()) if os.path.exists(HECHOS) else {}
     os.makedirs(SALIDA, exist_ok=True)
-    huella = lambda x: hashlib.md5(x.encode()).hexdigest()[:12]
     faltan = [t for t in lista if hechos.get(t[0]) != huella(t[3])]
     if "--piloto" in _args:  # unos pocos de cada nivel, con todas las voces de gama alta
         elegidos = []; cuenta = collections.Counter()
@@ -109,10 +123,7 @@ def main():
         nombre = os.path.join(SALIDA, "hoeren_" + aid.replace("-", "_")); wav = nombre + ".wav"
         if not pide(x, wav):
             fallos.append(aid); print("FALLO", aid, flush=True); return
-        # dynaudnorm iguala el volumen entre voces (de una a otra había hasta 8 dB)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "dynaudnorm=f=300:g=9:m=6:p=0.85,adelay=400,apad=pad_dur=0.6",
-                        "-ac", "1", "-ar", "16000", "-c:a", "libopus", "-b:a", "12k", "-application", "voip", nombre + ".ogg"], check=True)
-        os.remove(wav)
+        a_ogg(wav, nombre + ".ogg")
         with candado:
             hechos[aid] = huella(x)
             with open(HECHOS, "w") as f:

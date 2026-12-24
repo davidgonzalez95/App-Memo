@@ -13,7 +13,7 @@ from num2words import num2words
 n2 = lambda n, **k: num2words(int(n), lang="de", **k)
 ORD = {n2(i, to="ordinal").replace("ß", "ss") for i in range(1, 100)}
 def norm(t):
-    t = t.lower().replace("ß", "ss").replace("€", " euro ").replace("%", " prozent ").replace("°c", " grad ").replace("°", " grad ").replace("&", " und ")
+    t = t.lower().replace("é", "e").replace("ı", "i").replace("ß", "ss").replace("€", " euro ").replace("%", " prozent ").replace("°c", " grad ").replace("°", " grad ").replace("&", " und ")
     t = re.sub(r"(\d)\.(\d{3})\b", r"\1\2", t)
     t = re.sub(r"\b(\d{1,2})[:.](\d\d) uhr", lambda m: n2(m[1]) + " uhr " + (n2(m[2]) if int(m[2]) else ""), t)
     t = re.sub(r"\b(\d{1,2}) uhr (\d\d)\b", lambda m: n2(m[1]) + " uhr " + n2(m[2]), t)
