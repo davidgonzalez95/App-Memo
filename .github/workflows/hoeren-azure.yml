@@ -1,0 +1,55 @@
+name: Grabar Hören (voces Azure)
+
+# Se lanza al subir a la rama hoeren-azure. .github/azure_modo.txt dice qué hacer:
+#   piloto -> unos pocos audios de cada nivel, para comprobarlos
+#   comprobar -> solo la comprobación con Whisper, sin grabar
+#   todo   -> graba los que falten (.github/azure_hechos.txt lleva la cuenta)
+on:
+  push:
+    branches: [hoeren-azure]
+    paths: ['.github/azure_lanza.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hoeren-azure
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy piper-tts
+      - name: Grabar
+        run: |
+          mkdir -p salida .github/logs
+          if [ -z "$AZURE_SPEECH_KEY" ]; then echo "Falta el secreto AZURE_SPEECH_KEY: no se graba nada ($(date -u))" | tee .github/logs/azure-log.txt; exit 0; fi
+          grep -q comprobar .github/azure_modo.txt && exit 0
+          [ "$(tr -d ' \n' < .github/azure_modo.txt)" = piloto ] && P=--piloto || P=
+          timeout 150m python3 hoeren_azure.py salida $P 2>&1 | tee .github/logs/azure-log.txt || true
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          cat > guarda.sh <<'F'
+          for f in salida/*.ogg; do [ -e "$f" ] && cp "$f" hoeren/; done
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for f in hoeren .github/logs .github/azure_hechos.txt; do [ -e "$f" ] && git add -A "$f"; done
+          git commit -qm "$1" || exit 0
+          git pull -q --rebase origin hoeren-azure
+          git push -q origin HEAD:hoeren-azure
+          F
+          bash guarda.sh "Hören: audios grabados con Azure"
+      - name: Comprobar con Whisper
+        run: |
+          pip install -q faster-whisper
+          timeout 120m python3 .github/scripts/prueba_azure.py hoeren 500 2>&1 | tail -60 | tee .github/logs/azure-prueba-log.txt
+          bash guarda.sh "Hören: comprobación con Whisper"

@@ -30,12 +30,13 @@ App Android de tarjetas tipo Anki (`com.memo.tarjetas`). Java 8 puro, sin Gradle
 
 ## Recursos
 - `libs/mlkit/` (jars, .so ARM y `res/` de las librerías que usan su R) y `assets/mlkit-google-ocr-models/`: ML Kit text-recognition 16.0.1. Desde la nube dl.google.com está bloqueado: los baja el workflow de la rama `ocr-dependencias` (GitHub Actions, `.github/scripts/bajar.py`) y se copian a mano. `build.sh` los mete en el APK (multidex, modelos sin comprimir) y el manifiesto lleva a mano lo que Gradle fusionaría.
-- `res/raw/`: `examenes.json`, `gramatica.json`, `espanol.txt`, `traducciones.txt`, `imagenes.txt`. Los 2.300 `hoeren_*.ogg` están en `hoeren/` (fuera del APK).
+- `res/raw/`: `examenes.json`, `gramatica.json`, `espanol.txt`, `traducciones.txt`, `imagenes.txt`. Los 2.700 `hoeren_*.ogg` están en `hoeren/` (fuera del APK).
 - `res/drawable/`: iconos de ajustes en XML, dibujos `dib_*.png`. `res/values-v31/` + `sdk/recursos-android12.jar`: arranque de Android 12+ sin icono (aapt compila contra ese jar; javac contra android-23).
 
 ## Scripts (se ejecutan en la nube, no en la app)
 - `contenido2.py` regenera `res/raw/examenes.json` a partir de `goethe_a1/a2/b1/b2/c1.py`, `telc_b1.py`, `telc_resto.py`. `contenido.py` y `examenes-contenido.py` son versiones antiguas.
 - `hoeren.py`: graba los Hören con voces Piper (thorsten-high, kerstin-medium, pavoque-low, eva_k-x-low; karlsson-low desde B1). Necesita red a HuggingFace.
+- `hoeren_azure.py`: los 2.700 Hören actuales (24-dic-2026), con 22 voces de Azure elegidas por David; el reparto es fijo por id y los cambios sueltos de voz están en `.github/azure_cambios.json`. Se graba, comprueba (Whisper) y arregla con los workflows `hoeren-azure`, `hoeren-comprobar` y `hoeren-arreglar` desde la rama `hoeren-azure` (secretos `AZURE_SPEECH_KEY`/`AZURE_SPEECH_REGION`; plan S0, cuesta dinero). `hoeren.py` queda solo para las funciones comunes.
 - `mazos_limpios.py`: convierte su `.colpkg` en mazos limpios. `fotos_mazo.py`, `fotos_de.py`: bajan fotos de Wikipedia/Commons.
 - `herramientas/niveles/niveles_de.py`: genera `res/raw/niveles_de.txt` (listas oficiales Goethe A1–B1; por encima, nivel aproximado por frecuencia de ph98/german-cefr-wordlist).
 - `dibujos/` (JS), `dibujos_vocab/` (Python): dibujos. `herramientas/sonidos/`: generadores del sonido de entrada.
