@@ -677,7 +677,7 @@ M(18,[
   [("Als junges Mädchen konnte Frau Meier nicht studieren, weil …",["sie schlechte Noten hatte.","ihr Vater dagegen war.","sie früh heiratete."],1,"«für ein Mädchen lohnt sich das … nicht»."),
    ("Den Anstoß, das Abitur nachzuholen, gab …",["ihr Mann.","ihre Enkelin.","eine Freundin."],1,"«Oma, mach es doch jetzt»."),
    ("In der Abendschule …",["hatte sie keine Probleme.","fand sie Mathematik schwer.","war sie die einzige Schülerin."],1,"«Mathematik war schrecklich»."),
-   ("Die jüngeren Mitschüler …",["haben sich gegenseitig mit ihr geholfen.","haben sie ausgelacht.","haben sich nicht für sie interessiert."],0,"Intercambio: mates por redacciones."),
+   ("Frau Meier und die jüngeren Mitschüler …",["haben sich gegenseitig geholfen.","hatten wenig gemeinsame Themen.","hatten oft Streit."],0,"Intercambio: mates por redacciones."),
    ("Im Seminar …",["kann sie manchmal von eigenen Erlebnissen berichten.","hält sie lange Vorlesungen über die Arktis.","spricht sie selten."],0,"Historia del siglo XX vivida."),
    ("Über das Studium sagt sie, dass …",["es zu anstrengend ist.","es sie geistig sehr anregt.","sie bald aufhört."],1,"«mein Kopf ist so wach»." )]),
  ("Frank Gebhardt, Sprecher eines Automobilclubs, und Lena Hartwig, Verkehrsplanerin",["Moderator","Frank Gebhardt","Lena Hartwig"],
