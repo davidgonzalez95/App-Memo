@@ -668,6 +668,7 @@ public class MainActivity extends Activity {
         if (!ancha) pg[0].addView(abajo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (sel == 2) {
             LinearLayout ej = UI.columna(this);
+            if (ancha) { int m = UI.dp(this, Math.max(32, (anchoDp() - 1080) / 2)); c.setPadding(m, 0, m, UI.dp(this, 28)); }
             c.addView(ej, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(ej, this, 0, 14, 0, 0);
             llenaEjercicios(ej, null);
@@ -700,7 +701,8 @@ public class MainActivity extends Activity {
         UI.margen(dos, this, 0, 12, 0, 0);
         if (!porTemas && ancha) return temarioAncho(pg, sv, c, id);
         if (!porTemas) { temarioPorDias(sv, c, id); return pg[0]; }
-        final LinearLayout temas = Plataforma.seguido(this, 420);
+        final LinearLayout temas = UI.columna(this);
+        if (ancha) { int m = UI.dp(this, margenTabla()); c.setPadding(m, UI.dp(this, 4), m, UI.dp(this, 28)); }   // una sola columna, centrada
         c.addView(temas, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (id.equals("db")) { temasDb(temas); return pg[0]; }
         // Alemán por temas: los temas de siempre con buscador, tema y nivel, y en qué días salen.
@@ -1195,8 +1197,8 @@ public class MainActivity extends Activity {
         c.addView(fm, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(fm, this, 0, 8, 0, 6);
         if (Plataforma.ancho(this) && h == null) {
-            // Ordenador: las opciones a la izquierda y la lista, en columnas, a la derecha.
-            LinearLayout ops = UI.columna(this), l = Plataforma.seguido(this, 380), dos = UI.fila(this);
+            // Ordenador: las opciones a la izquierda y la lista, a la derecha.
+            LinearLayout ops = UI.columna(this), l = UI.columna(this), dos = UI.fila(this);
             while (c.getChildCount() > 0) { View v = c.getChildAt(0); c.removeView(v); ops.addView(v); }
             dos.setGravity(Gravity.TOP);
             dos.addView(ops, new LinearLayout.LayoutParams(UI.dp(this, 320), ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -2093,8 +2095,7 @@ public class MainActivity extends Activity {
             }
             if (k != null) marcaDia(k);
         } });
-        float indice = UI.dp(this, 290), total = getResources().getDisplayMetrics().widthPixels;
-        pg[0].addView(Plataforma.paneles(this, sv, lector, indice, total - indice), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        pg[0].addView(Plataforma.conIndice(this, "Días", sv, lector), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         java.util.Set<String> leidos = Temario.leidos(col.aj);
         Temario.Dia ver = null, hoy = null, ultimo = null;
         for (Temario.Dia d : Temario.dias(this, id)) {

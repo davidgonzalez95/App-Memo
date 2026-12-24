@@ -28,6 +28,7 @@ final class Plataforma {
     static LinearLayout seguido(Context c, int min) { return UI.columna(c); }
     static LinearLayout tope(Context c, int dp) { return UI.columna(c); }
     static LinearLayout paneles(Context c, View izq, View der, float pesoIzq, float pesoDer) { return null; }
+    static LinearLayout conIndice(Context c, String titulo, View indice, View doc) { return null; }
     static LinearLayout hojas(Context c) { return UI.columna(c); }
     static LinearLayout partes(Context c) { return UI.fila(c); }
     static void salto(LinearLayout l) { }

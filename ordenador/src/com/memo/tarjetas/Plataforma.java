@@ -53,7 +53,7 @@ final class Plataforma {
         return l;
     }
 
-    /** Dos paneles que se desplazan por separado. {fila, izquierda, derecha}; el izquierdo, de un ancho fijo o con peso. */
+    /** Dos paneles que se desplazan por separado. Cada uno, con su peso. */
     static LinearLayout paneles(Context c, View izq, View der, float pesoIzq, float pesoDer) {
         LinearLayout f = UI.fila(c);
         f.setGravity(Gravity.TOP);
@@ -64,6 +64,9 @@ final class Plataforma {
         f.addView(der, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, pesoDer));
         return f;
     }
+
+    /** Un documento con su índice, que se ensancha, se estrecha y se quita. */
+    static LinearLayout conIndice(Context c, String titulo, View indice, View doc) { return new Indice(c, titulo, indice, doc); }
 
     /** Piezas en fila, centradas, que pasan a otra línea si no caben (el resumen de tareas del examen). */
     static LinearLayout partes(Context c) {
@@ -94,7 +97,7 @@ final class Plataforma {
     /** El documento en su lector: hojas enteras, de una en una o de dos en dos. */
     static View lector(Context c, LinearLayout hojas) { return hojas instanceof Hojas ? new Lector(c, (Hojas) hojas) : null; }
     /** Hasta dónde hay que desplazarse para ver la hoja donde está esa pieza. */
-    static int hojaDe(LinearLayout hojas, View v) { return hojas instanceof Hojas ? ((Hojas) hojas).inicio(v) : v.getTop(); }
+    static int hojaDe(LinearLayout hojas, View v) { return hojas instanceof Hojas ? ((Hojas) hojas).ve(v) : v.getTop(); }
     /** En un documento: aquí empieza otra parte, en hoja nueva. */
     static void salto(LinearLayout l) { if (l instanceof Hojas) l.addView(new Hojas.Salto(l.getContext()), new LinearLayout.LayoutParams(0, 0)); }
 

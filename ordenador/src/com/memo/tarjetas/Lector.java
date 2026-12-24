@@ -19,6 +19,7 @@ final class Lector extends LinearLayout {
     final TextView antes, donde, despues, menos, cuanto, mas;
     static final int[] ZOOM = {80, 90, 100, 125, 150, 175, 200, 250};
     static final int NORMAL = 125;
+    private int medido;
     private float rueda;
     private long ultimo;
 
@@ -102,13 +103,16 @@ final class Lector extends LinearLayout {
     /** Las hojas ocupan el alto que queda: hay que saberlo antes de repartirlas. */
     @Override protected void onMeasure(int w, int h) {
         int alto = MeasureSpec.getSize(h) - UI.dp(getContext(), 44) - Math.max(1, UI.dp(getContext(), 1));
-        if (alto != hojas.ventana) { hojas.guardaSitio(); hojas.ventana = alto; hojas.requestLayout(); }
+        int ancho = MeasureSpec.getSize(w);
+        if (ancho <= 0 || alto <= 0 || MeasureSpec.getMode(w) != MeasureSpec.EXACTLY || MeasureSpec.getMode(h) != MeasureSpec.EXACTLY) { super.onMeasure(w, h); return; }   // tanteo del panel, no la medida buena
+        if (alto != hojas.ventana || ancho != medido) { hojas.guardaSitio(); hojas.ventana = alto; medido = ancho; hojas.requestLayout(); }
         super.onMeasure(w, h);
     }
 
     void actualiza() {
         int a = hojas.fila, n = hojas.filas.size();
-        donde.setText(hojas.rotulo());
+        String t = hojas.rotulo();
+        if (!t.contentEquals(donde.getText())) donde.setText(t);   // cambiar el texto pide otra colocación: solo si hace falta
         antes.setAlpha(a > 0 ? 1f : .3f);
         despues.setAlpha(a < n - 1 ? 1f : .3f);
     }

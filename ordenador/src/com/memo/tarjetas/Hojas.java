@@ -49,7 +49,7 @@ final class Hojas extends LinearLayout {
         int W = MeasureSpec.getSize(we), n = getChildCount(), aire = UI.dp(c, 14), sep = UI.dp(c, 16);
         cols = zoom <= 100 && caben(W) ? 2 : 1;   // al alejar hasta el 100 % aparecen dos
         agranda(this, zoom / 100f);
-        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : Math.max(1200, 1200 * zoom / 125)), (W - 2 * aire - sep * (cols - 1)) / cols);
+        int hw = Math.min(UI.dp(c, cols == 2 ? 1000 : Math.max(1500, 1500 * zoom / 125)), (W - 2 * aire - sep * (cols - 1)) / cols);
         int borde = Math.min(UI.dp(c, cols == 2 ? 48 : 72), hw / 13), alto = UI.dp(c, 34), cw = hw - 2 * borde;
         int hoja = Math.max(UI.dp(c, 420), (ventana > 0 ? ventana : MeasureSpec.getSize(he)) - 2 * aire), limite = hoja - 2 * alto;
         px = new int[n];
@@ -165,6 +165,8 @@ final class Hojas extends LinearLayout {
     }
 
     /** Dónde empieza la vista en la que está esa pieza. */
+    int ve(View v) { sitio = null; return inicio(v); }   // se va a otra parte: lo de antes ya no cuenta
+
     int inicio(View v) {
         int r = 0;
         for (int f : filas) if (f <= v.getTop()) r = f;
@@ -182,6 +184,7 @@ final class Hojas extends LinearLayout {
     }
 
     void pasa(int d) {
+        sitio = null;
         cuenta();
         int f = Math.max(0, Math.min(filas.size() - 1, fila + d));
         ((android.widget.ScrollView) getParent()).ve(filas.get(f));
