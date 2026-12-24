@@ -109,7 +109,7 @@ public class MainActivity extends Activity {
         navegacion = UI.fila(this);
         if (Plataforma.pestanasArriba(this)) {   // ordenador: las pestañas arriba y la pantalla a todo el ancho
             Plataforma.ventanaEntera(this);
-            raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 52)));
+            raiz.addView(navegacion, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 58)));
             raiz.addView(UI.linea(this));
             raiz.addView(hueco, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         } else {
@@ -392,6 +392,7 @@ public class MainActivity extends Activity {
     /** Pestañas arriba (ordenador): icono y nombre en la misma línea, con una raya debajo de la abierta. */
     void pintaArriba() {
         navegacion.setPadding(UI.dp(this, 20), 0, UI.dp(this, 20), 0);
+        navegacion.setBackgroundColor(UI.PAPEL);   // un tono distinto del de la pantalla, para que se lea como cabecera
         // Las cuatro se reparten todo el ancho de la ventana.
         for (int i = 0; i < PESTANAS.length; i++) {
             final int cual = i;
@@ -402,7 +403,13 @@ public class MainActivity extends Activity {
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
         // Ajustes, al final de la misma fila: así vale para todas las pantallas.
         android.widget.ImageView g = botonAjustes();
-        if (pantalla == AJUSTES) g.setColorFilter(UI.ACENTO);
+        g.setColorFilter(pantalla == AJUSTES ? UI.ACENTO : UI.GRIS);
+        View sep = new View(this);
+        sep.setBackgroundColor(UI.BORDE);
+        LinearLayout.LayoutParams lpS = new LinearLayout.LayoutParams(Math.max(1, UI.dp(this, 1)), UI.dp(this, 24));
+        lpS.gravity = Gravity.CENTER_VERTICAL;
+        lpS.leftMargin = UI.dp(this, 12);
+        navegacion.addView(sep, lpS);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44));
         lp.gravity = Gravity.CENTER_VERTICAL;
         lp.leftMargin = UI.dp(this, 8);
@@ -410,24 +417,26 @@ public class MainActivity extends Activity {
     }
 
     View pestanaArriba(String icono, String nombre, boolean activa, View.OnClickListener al) {
-        LinearLayout b = UI.columna(this), f = UI.fila(this);
+        LinearLayout b = UI.columna(this), dentro = UI.columna(this), f = UI.fila(this);
         f.setGravity(Gravity.CENTER_VERTICAL);
-        f.setPadding(UI.dp(this, 14), UI.dp(this, 3), UI.dp(this, 16), 0);
+        f.setPadding(UI.dp(this, 6), UI.dp(this, 3), UI.dp(this, 6), 0);
         android.widget.ImageView ic = new android.widget.ImageView(this);
         ic.setImageResource(getResources().getIdentifier(icono, "drawable", getPackageName()));
         ic.setColorFilter(activa ? UI.ACENTO : UI.GRIS);
-        f.addView(ic, new LinearLayout.LayoutParams(UI.dp(this, 21), UI.dp(this, 21)));
-        TextView t = UI.texto(this, nombre, 15, activa ? UI.ACENTO : UI.TINTA);
-        if (activa) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        f.addView(ic, new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22)));
+        TextView t = UI.texto(this, nombre, 16, activa ? UI.ACENTO : UI.GRIS);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         t.setSingleLine(true);
         f.addView(t);
-        UI.margen(t, this, 9, 0, 0, 0);
-        LinearLayout.LayoutParams lpF = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 0, 1f);
-        lpF.gravity = Gravity.CENTER_HORIZONTAL;
-        b.addView(f, lpF);
+        UI.margen(t, this, 10, 0, 0, 0);
+        dentro.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 0, 1f));
+        // La raya mide lo que el icono y el nombre, no toda la pestaña.
         View raya = new View(this);
-        raya.setBackgroundColor(activa ? UI.ACENTO : 0);
-        b.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
+        if (activa) raya.setBackground(UI.redondo(UI.ACENTO, 2, this));
+        dentro.addView(raya, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
+        LinearLayout.LayoutParams lpD = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        lpD.gravity = Gravity.CENTER_HORIZONTAL;
+        b.addView(dentro, lpD);
         b.setContentDescription(nombre);
         UI.pulsable(b);
         b.setOnClickListener(al);
