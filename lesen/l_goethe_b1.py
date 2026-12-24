@@ -63,34 +63,34 @@ Billig ist das Modell nicht: Das kleinste Paket kostet 29 Euro im Monat. Gründe
    ("Wenn ein Kleidungsstück einen kleinen Fleck hat, …",["müssen die Eltern nichts bezahlen.","wird es sofort aussortiert.","müssen die Eltern es selbst waschen."],"Las manchas pequeñas no son problema; solo se pagan las piezas muy dañadas."),
    ("Nach Meinung von Frau Lohr …",["geben Familien mit dem Abo insgesamt weniger Geld aus.","ist das Abo für die meisten Familien mit mehreren Kindern viel zu teuer.","sollten Familien lieber Spielzeug leihen."],"«dass Familien am Ende trotzdem sparen». Que es caro lo admite el texto, pero no es su conclusión.")])),
  ("""a  Volkshochschule Mitte
-Bewerbungstraining: Lebenslauf, Anschreiben, Vorstellungsgespräch. Drei Samstage, 9–13 Uhr.
+Bewerbungstraining: Lebenslauf, Anschreiben, Vorstellungsgespräch. Drei Samstage, 9–13 Uhr. Am letzten Termin üben wir mit einer Personalchefin aus einem großen Betrieb. Bitte bringen Sie Ihre Unterlagen mit.
 
 b  Gitarrenschule Saitenwind
-Einzelunterricht für Erwachsene, auch für Wiedereinsteiger. Termine nach Absprache, auch abends.
+Einzelunterricht für Erwachsene, auch für Wiedereinsteiger. Termine nach Absprache, auch abends. Ob Pop, Rock oder Klassik, das bestimmen Sie. Unser Studio liegt direkt an der Haltestelle Rathaus.
 
 c  Familienbildungsstätte
-Geburtsvorbereitung für Paare, sechs Abende, Kosten übernimmt die Krankenkasse.
+Geburtsvorbereitung für Paare, sechs Abende, Kosten übernimmt die Krankenkasse. Eine erfahrene Hebamme beantwortet Ihre Fragen und zeigt Übungen zum Atmen. Bequeme Kleidung und warme Socken mitbringen.
 
 d  Sprachtandem.de
-Kostenlose Plattform: Finden Sie Muttersprachler, mit denen Sie sich zum Sprechen treffen.
+Kostenlose Plattform: Finden Sie Muttersprachler, mit denen Sie sich zum Sprechen treffen. Sie helfen einer Person bei Ihrer Sprache, und sie hilft Ihnen bei ihrer. Über vierzig Sprachen sind möglich.
 
 e  Seniorenbüro
-Wir suchen Ehrenamtliche, die älteren Menschen vorlesen oder mit ihnen spazieren gehen.
+Wir suchen Ehrenamtliche, die älteren Menschen vorlesen oder mit ihnen spazieren gehen. Zwei Stunden pro Woche genügen. Vor dem ersten Besuch laden wir Sie zu einem Gespräch bei Kaffee ein.
 
 f  Schwimmschule Delfin
-Kraulkurs für Erwachsene, die schon schwimmen können und ihre Technik verbessern wollen. Sonntags 8 Uhr.
+Kraulkurs für Erwachsene, die schon schwimmen können und ihre Technik verbessern wollen. Sonntags 8 Uhr. Eine Trainerin filmt Sie unter Wasser und zeigt Ihnen, was Sie besser machen können. Bitte eine Schwimmbrille mitbringen.
 
 g  Stadtwerke
-Energieberatung zu Hause: Wir zeigen Ihnen, wie Sie Strom und Heizkosten sparen. 20 €.
+Energieberatung zu Hause: Wir zeigen Ihnen, wie Sie Strom und Heizkosten sparen. 20 €. Unser Berater schaut sich Fenster, Heizung und Geräte an. Sie bekommen danach einen kurzen Bericht mit Tipps.
 
 h  Repair-Café Ost
-Jeden 1. Samstag: Wir reparieren mit Ihnen kaputte Elektrogeräte, Fahrräder und Kleidung – kostenlos.
+Jeden 1. Samstag: Wir reparieren mit Ihnen kaputte Elektrogeräte, Fahrräder und Kleidung – kostenlos. Dazu gibt es Kaffee und Kuchen gegen eine Spende. Wer selbst gut reparieren kann, darf gern mitmachen.
 
 i  Fotostudio Blende
-Professionelle Bewerbungsfotos, auch kurzfristig, Mo–Sa.
+Professionelle Bewerbungsfotos, auch kurzfristig, Mo–Sa. Wir beraten Sie auch bei Kleidung und Frisur. Die Bilder können Sie nach einer Stunde mitnehmen.
 
 j  Fahrradschule Kettenblatt
-Radfahren lernen für Erwachsene, die es als Kind nie gelernt haben. Kleine Gruppen.""",
+Radfahren lernen für Erwachsene, die es als Kind nie gelernt haben. Kleine Gruppen. Wir üben auf einem ruhigen Platz ohne Verkehr. Räder und Helme bekommen Sie von uns.""",
   ("Ihre Kollegin möchte endlich Fahrrad fahren lernen.","j"),
   [("Ein Freund hat lange keine Bewerbung mehr geschrieben und möchte sich gut vorbereiten.","a","Entrenamiento para solicitudes: CV, carta y entrevista. La i solo hace fotos."),
    ("Ihre Schwester ist schwanger und möchte sich mit ihrem Partner auf die Geburt vorbereiten.","c","Preparación al parto para parejas."),
@@ -109,19 +109,19 @@ Radfahren lernen für Erwachsene, die es als Kind nie gelernt haben. Kleine Grup
    ("Tobias, 22","Mieter mit Tieren sollten einfach eine höhere Kaution zahlen. Dann sind mögliche Schäden abgedeckt, und ein generelles Verbot ist nicht nötig. Wer nichts kaputt macht, bekommt beim Auszug sein Geld zurück. Meine Freundin hat genau so einen Vertrag, und in fünf Jahren gab es nicht ein einziges Problem.",False,"Propone una fianza mayor en lugar de prohibir: Nein."),
    ("Heike, 50","Ich wohne in einem Haus mit zwölf Parteien. Seit nebenan ein Hund wohnt, der den ganzen Tag bellt, kann ich im Homeoffice kaum arbeiten. Der Vermieter muss die anderen Mieter schützen können. Ich habe schon dreimal freundlich mit den Besitzern gesprochen. Sie sind tagsüber bei der Arbeit und merken gar nicht, wie laut es ist. Irgendwann hilft eben nur noch ein Nein.",True,"Ja: el arrendador debe poder proteger al resto.")]),
  (("Teilnahmebedingungen · Sommerkurse Musikschule Klangraum","""1. Anmeldung
-Die Anmeldung erfolgt schriftlich über das Formular auf unserer Internetseite. Sie ist erst gültig, wenn die Kursgebühr auf unserem Konto eingegangen ist.
+Die Anmeldung erfolgt schriftlich über das Formular auf unserer Internetseite. Sie ist erst gültig, wenn die Kursgebühr auf unserem Konto eingegangen ist. Danach erhalten Sie innerhalb von drei Tagen eine Bestätigung per E-Mail. Für Teilnehmende unter 18 Jahren meldet sich bitte ein Elternteil an.
 
 2. Kursgebühren und Ermäßigung
-Ein einwöchiger Kurs kostet 180 €. Schüler, Studierende und Inhaber des Stadtpasses erhalten 20 % Ermäßigung. Ein entsprechender Nachweis ist bei der Anmeldung beizufügen. Geschwister, die gleichzeitig teilnehmen, zahlen zusammen nur einmal den vollen Preis, für jedes weitere Kind 50 %.
+Ein einwöchiger Kurs kostet 180 €. Schüler, Studierende und Inhaber des Stadtpasses erhalten 20 % Ermäßigung. Ein entsprechender Nachweis ist bei der Anmeldung beizufügen. Geschwister, die gleichzeitig teilnehmen, zahlen zusammen nur einmal den vollen Preis, für jedes weitere Kind 50 %. Das Mittagessen ist nicht im Preis enthalten, kann aber in unserer Cafeteria gekauft werden.
 
 3. Rücktritt
-Bei Abmeldung bis vier Wochen vor Kursbeginn erstatten wir die Gebühr abzüglich 20 € Bearbeitungsgebühr. Danach ist keine Erstattung mehr möglich, es sei denn, Sie finden selbst eine Ersatzperson.
+Bei Abmeldung bis vier Wochen vor Kursbeginn erstatten wir die Gebühr abzüglich 20 € Bearbeitungsgebühr. Danach ist keine Erstattung mehr möglich, es sei denn, Sie finden selbst eine Ersatzperson. Die Abmeldung muss schriftlich bei uns eingehen; ein Anruf genügt nicht. Bei Krankheit gelten dieselben Regeln.
 
 4. Instrumente
-Eigene Instrumente sind mitzubringen. Klaviere und Schlagzeuge stehen in den Übungsräumen zur Verfügung. Für die übrigen Instrumente ist eine Leihe gegen Gebühr möglich, solange der Vorrat reicht.
+Eigene Instrumente sind mitzubringen. Klaviere und Schlagzeuge stehen in den Übungsräumen zur Verfügung. Für die übrigen Instrumente ist eine Leihe gegen Gebühr möglich, solange der Vorrat reicht. Bitte geben Sie deshalb schon im Formular an, wenn Sie ein Instrument leihen möchten. Für Schäden, die während der Woche entstehen, sind die Teilnehmenden selbst verantwortlich.
 
 5. Ausfall von Kursen
-Findet ein Kurs wegen zu geringer Teilnehmerzahl nicht statt, wird die volle Gebühr zurückgezahlt.""","Sie möchten Ihre Kinder für einen Sommerkurs anmelden."),
+Findet ein Kurs wegen zu geringer Teilnehmerzahl nicht statt, wird die volle Gebühr zurückgezahlt. Wir informieren Sie darüber spätestens zehn Tage vor dem geplanten Beginn. Auf Wunsch können Sie auch in einen anderen Kurs wechseln, wenn dort noch Plätze frei sind.""","Sie möchten Ihre Kinder für einen Sommerkurs anmelden."),
   [("Wann ist die Anmeldung gültig?",["wenn das Geld bezahlt ist","wenn man das Formular abgeschickt hat","wenn man einen Nachweis geschickt hat"],"«erst gültig, wenn die Kursgebühr … eingegangen ist»."),
    ("Zwei Geschwister machen gleichzeitig einen Kurs. Sie bezahlen …",["270 €.","360 €.","288 €."],"Uno paga el precio completo (180 €) y el segundo el 50 % (90 €): 270 €."),
    ("Drei Wochen vor Kursbeginn wird Ihr Kind krank. Sie …",["bekommen kein Geld zurück, außer jemand anderes nimmt den Platz.","bekommen 160 € zurück.","bekommen die ganze Gebühr zurück."],"Pasadas las cuatro semanas no hay devolución, salvo si encuentra sustituto. Los 160 € serían antes de ese plazo."),
@@ -165,34 +165,34 @@ Die Schüler sind begeistert, berichtet die Schulleitung. Besonders beliebt seie
    ("Der Geschichtslehrer hatte die Idee, weil …",["die Schüler sich das Leben früher schlecht vorstellen konnten.","die Schüler bei einem Test fast keine wichtigen Jahreszahlen kannten.","es zu wenige Lehrer gab."],"Sabían fechas pero no imaginaban cómo era la vida."),
    ("Für die Senioren ist das Projekt wichtig, weil …",["sie das Gefühl haben, nützlich zu sein.","sie dafür bezahlt werden.","sie dadurch neue Freunde in anderen Schulen finden."],"«dass sie sich wieder gebraucht fühlen».")])),
  ("""a  Stadtbibliothek
-Lesepaten gesucht: Lesen Sie einmal pro Woche mit Grundschulkindern. Keine Vorkenntnisse nötig.
+Lesepaten gesucht: Lesen Sie einmal pro Woche mit Grundschulkindern. Keine Vorkenntnisse nötig. Sie sollten nur gern vorlesen und etwas Geduld haben. Die Treffen dauern eine Stunde und finden am Vormittag statt.
 
 b  Theater am Markt
-Statisten für das Sommerstück gesucht. Proben abends, Aufführungen im Juli. Keine Bezahlung, aber Freikarten.
+Statisten für das Sommerstück gesucht. Proben abends, Aufführungen im Juli. Keine Bezahlung, aber Freikarten. Erfahrung brauchen Sie nicht, nur Spaß am Spielen. Kostüme bekommen Sie von uns. Erstes Treffen am 3. März.
 
 c  Laufclub Grün-Weiß
-Lauftreff für Einsteiger: In 10 Wochen von 0 auf 5 Kilometer. Dienstags und donnerstags 18 Uhr.
+Lauftreff für Einsteiger: In 10 Wochen von 0 auf 5 Kilometer. Dienstags und donnerstags 18 Uhr. Unsere Trainer laufen mit und achten darauf, dass niemand zu schnell beginnt. Treffpunkt ist der Parkplatz am Stadtwald.
 
 d  Pflegedienst Sonne
-Aushilfen für Wochenenddienste gesucht, auch ohne Ausbildung. Führerschein erforderlich.
+Aushilfen für Wochenenddienste gesucht, auch ohne Ausbildung. Führerschein erforderlich. Sie besuchen ältere Menschen, bringen das Essen und helfen im Haushalt. Wir bieten faire Bezahlung und ein nettes Team.
 
 e  Möbelbörse
-Wir holen gut erhaltene Möbel kostenlos bei Ihnen ab und geben sie an Familien mit wenig Geld weiter.
+Wir holen gut erhaltene Möbel kostenlos bei Ihnen ab und geben sie an Familien mit wenig Geld weiter. Schicken Sie uns einfach ein paar Fotos. Kaputte Stücke können wir leider nicht annehmen.
 
 f  Kochschule Würze
-Kurs „Gesund essen mit Diabetes“: vier Abende mit Ernährungsberaterin.
+Kurs „Gesund essen mit Diabetes“: vier Abende mit Ernährungsberaterin. Sie lernen, wie man richtig einkauft und Zucker ersetzt. Alle Rezepte bekommen Sie zum Mitnehmen.
 
 g  Nachhilfebörse
-Studierende geben günstig Nachhilfe in allen Fächern, auch Prüfungsvorbereitung Abitur.
+Studierende geben günstig Nachhilfe in allen Fächern, auch Prüfungsvorbereitung Abitur. Der Unterricht findet bei Ihnen zu Hause oder online statt. Den ersten Termin können Sie unverbindlich ausprobieren.
 
 h  Kinderturnen TSV
-Bewegung und Spiel für Kinder von 2 bis 4 Jahren mit einem Elternteil. Samstagvormittag.
+Bewegung und Spiel für Kinder von 2 bis 4 Jahren mit einem Elternteil. Samstagvormittag. Wir klettern, rollen und singen zusammen. Turnschuhe sind nicht nötig, rutschfeste Socken reichen aus.
 
 i  Hausmeisterservice Ernst
-Kleinreparaturen, Gartenpflege, Winterdienst – auch für Privathaushalte.
+Kleinreparaturen, Gartenpflege, Winterdienst – auch für Privathaushalte. Wir kommen einmalig oder regelmäßig, ganz wie Sie wünschen. Den Preis nennen wir Ihnen vor der Arbeit.
 
 j  Sprachschule Babel
-Prüfungsvorbereitung Goethe-Zertifikat B2, Intensivkurs in den Sommerferien.""",
+Prüfungsvorbereitung Goethe-Zertifikat B2, Intensivkurs in den Sommerferien. Vier Wochen lang üben Sie täglich Lesen, Hören, Schreiben und Sprechen. Am Ende machen Sie einen Probetest.""",
   ("Ein Freund ist gerade umgezogen und hat einen alten Schrank, den er nicht mehr braucht.","e"),
   [("Ihr Vater hat Zucker und möchte lernen, was er essen darf.","f","Cocina saludable con diabetes."),
    ("Ihre Freundin möchte gern einmal auf der Bühne stehen, ohne Schauspielerin zu sein.","b","Figurantes para la obra de verano."),
@@ -211,19 +211,19 @@ Prüfungsvorbereitung Goethe-Zertifikat B2, Intensivkurs in den Sommerferien."""
    ("Werner, 70","Früher haben die Geschäfte am Samstag um 14 Uhr geschlossen, und wir sind trotzdem satt geworden. Man muss nicht alles jederzeit haben können. Meine Frau hat am Freitag einen Zettel geschrieben, und damit kamen wir gut durch das Wochenende. Wenn etwas gefehlt hat, haben wir eben bei den Nachbarn geklingelt.",False,"No hace falta tenerlo todo siempre: Nein."),
    ("Sabine, 52","Als Krankenschwester im Nachtdienst würde ich mich freuen, nach der Schicht noch frisches Brot kaufen zu können. Aber ich fürchte, dann müssen noch mehr Menschen nachts arbeiten – und das wünsche ich keinem. Ich weiß nämlich genau, wie sich das anfühlt: Man schläft schlecht, sieht seine Freunde kaum und feiert Geburtstage immer erst eine Woche später. Dann kaufe ich mein Brot lieber am Nachmittag.",False,"Le vendría bien, pero no lo quiere por los trabajadores: Nein.")]),
  (("Hausordnung · Studentenwohnheim Am Campus","""§ 1 Besuch
-Besuch ist jederzeit willkommen. Übernachtungsgäste dürfen höchstens drei Nächte hintereinander bleiben und müssen vorher beim Hausmeister angemeldet werden.
+Besuch ist jederzeit willkommen. Übernachtungsgäste dürfen höchstens drei Nächte hintereinander bleiben und müssen vorher beim Hausmeister angemeldet werden. Bitte achten Sie darauf, dass Ihre Gäste die Regeln des Hauses kennen und ab 22 Uhr leise sind.
 
 § 2 Gemeinschaftsküche
-Jede Etage hat eine gemeinsame Küche. Benutztes Geschirr ist sofort zu spülen. Lebensmittel im Kühlschrank müssen mit Namen und Datum beschriftet sein; nicht beschriftete Lebensmittel werden jeden Montag entsorgt.
+Jede Etage hat eine gemeinsame Küche. Benutztes Geschirr ist sofort zu spülen. Lebensmittel im Kühlschrank müssen mit Namen und Datum beschriftet sein; nicht beschriftete Lebensmittel werden jeden Montag entsorgt. Am Wochenende putzt jeweils eine andere Wohngruppe den Raum gründlich. Der Plan dafür hängt an der Küchentür. Die Fenster sind nach dem Kochen kurz zu öffnen.
 
 § 3 Waschraum
-Die Waschmaschinen im Erdgeschoss können täglich von 7 bis 22 Uhr benutzt werden. Bezahlt wird mit der Wohnheimkarte.
+Die Waschmaschinen im Erdgeschoss können täglich von 7 bis 22 Uhr benutzt werden. Bezahlt wird mit der Wohnheimkarte. Ein Waschgang kostet zwei Euro. Wäsche, die länger als einen Tag im Raum liegen bleibt, kommt in einen Korb beim Hausmeister und kann dort abgeholt werden.
 
 § 4 Fahrräder
-Fahrräder dürfen nicht in den Zimmern oder Fluren abgestellt werden. Im Hof gibt es überdachte Fahrradständer. Abgemeldete oder nicht mehr genutzte Fahrräder werden einmal im Semester entfernt.
+Fahrräder dürfen nicht in den Zimmern oder Fluren abgestellt werden. Im Hof gibt es überdachte Fahrradständer. Abgemeldete oder nicht mehr genutzte Fahrräder werden einmal im Semester entfernt. Vorher hängt der Hausmeister einen Zettel an die Räder, damit die Besitzer noch zwei Wochen Zeit haben, sich zu melden.
 
 § 5 Auszug
-Der Auszug muss mindestens zwei Monate vorher schriftlich mitgeteilt werden. Das Zimmer ist gereinigt und mit allen Möbeln zu übergeben. Die Kaution wird innerhalb von vier Wochen nach dem Auszug zurückgezahlt.""","Sie ziehen in ein Studentenwohnheim."),
+Der Auszug muss mindestens zwei Monate vorher schriftlich mitgeteilt werden. Das Zimmer ist gereinigt und mit allen Möbeln zu übergeben. Die Kaution wird innerhalb von vier Wochen nach dem Auszug zurückgezahlt. Vor der Übergabe kontrolliert der Hausmeister mit Ihnen gemeinsam, ob etwas beschädigt ist. Kosten für Reparaturen werden von der Kaution abgezogen. Alle Schlüssel sind an diesem Tag zurückzugeben.""","Sie ziehen in ein Studentenwohnheim."),
   [("Ihr Bruder möchte Sie eine Woche besuchen und bei Ihnen schlafen. Das …",["geht nicht, weil Gäste maximal drei Nächte bleiben dürfen.","geht, wenn Sie ihn vorher beim Hausmeister anmelden und eine Gebühr bezahlen.","ist ohne Anmeldung erlaubt."],"Máximo tres noches seguidas."),
    ("Lebensmittel im Kühlschrank ohne Namen …",["werden am Montag weggeworfen.","darf jeder essen.","müssen am Montag aus dem Kühlschrank genommen werden."],"«werden jeden Montag entsorgt»."),
    ("Ihr Fahrrad können Sie …",["im Hof abstellen.","in Ihrem Zimmer abstellen.","im Flur abstellen."],"Bicicleteros cubiertos en el patio."),
@@ -268,34 +268,34 @@ Schwierig ist nur die Zeit der Sommerferien. Sechs Wochen lang müsste jemand gi
    ("Im Unterricht …",["wird der Garten in verschiedenen Fächern benutzt.","dürfen die Kinder wegen der Unfallgefahr nicht in den Garten.","lernen die Kinder kochen."],"Matemáticas, ciencias naturales…"),
    ("Im letzten Sommer …",["haben nicht genug Familien geholfen.","gab es eine automatische Bewässerung.","war die Ernte besonders gut."],"Pocos voluntarios: parte de la cosecha se secó.")])),
  ("""a  Mitfahrzentrale Rhein
-Fahrgemeinschaften für Pendler in der Region – kostenlos registrieren und mitfahren.
+Fahrgemeinschaften für Pendler in der Region – kostenlos registrieren und mitfahren. Geben Sie Start, Ziel und Uhrzeit ein, und Sie sehen sofort, wer dieselbe Strecke fährt. So teilen Sie sich das Benzin.
 
 b  Bürgerbüro
-Neu: Termine für Personalausweis und Reisepass jetzt auch samstags von 9 bis 12 Uhr.
+Neu: Termine für Personalausweis und Reisepass jetzt auch samstags von 9 bis 12 Uhr. Bitte buchen Sie online einen Termin und bringen Sie ein aktuelles Foto mit. Ohne Termin müssen Sie lange warten.
 
 c  Weinhaus Rebstock
-Weinproben für Gruppen ab 8 Personen, mit kleinem Essen. Reservierung nötig.
+Weinproben für Gruppen ab 8 Personen, mit kleinem Essen. Reservierung nötig. Unser Winzer erklärt Ihnen, wie aus Trauben ein guter Tropfen wird. Danach zeigen wir Ihnen gern den alten Keller.
 
 d  Fahrradverleih Speiche
-E-Bikes und Tandems tageweise mieten. Auch Kindersitze und Anhänger.
+E-Bikes und Tandems tageweise mieten. Auch Kindersitze und Anhänger. Einen Helm bekommen Sie kostenlos dazu. Am Wochenende sollten Sie rechtzeitig reservieren, denn dann ist viel los.
 
 e  Hundeschule Pfotenglück
-Welpenkurse und Einzeltraining für Hunde mit Problemen.
+Welpenkurse und Einzeltraining für Hunde mit Problemen. Wir kommen auf Wunsch auch nach Hause und sehen uns an, warum Ihr Tier sich so verhält. Erstes Gespräch gratis.
 
 f  Gesundheitszentrum
-Raucherentwöhnung in der Gruppe: sechs Abende, wird von vielen Krankenkassen bezuschusst.
+Raucherentwöhnung in der Gruppe: sechs Abende, wird von vielen Krankenkassen bezuschusst. Sie lernen, was Sie statt der Zigarette tun können, und unterstützen sich gegenseitig. Der nächste Kurs startet im April.
 
 g  Tanzschule Balance
-Hochzeitstanz-Crashkurs: In zwei Stunden fit für den ersten Tanz.
+Hochzeitstanz-Crashkurs: In zwei Stunden fit für den ersten Tanz. Auch Eltern und Trauzeugen dürfen mitkommen. Bringen Sie am besten Ihre Musik und die Schuhe mit, die Sie tragen wollen.
 
 h  Nähwerkstatt Faden
-Offene Werkstatt: Nähmaschinen nutzen und Hilfe von Profis bekommen, Do 17–21 Uhr.
+Offene Werkstatt: Nähmaschinen nutzen und Hilfe von Profis bekommen, Do 17–21 Uhr. Stoffe können Sie mitbringen oder bei uns kaufen. Eine Stunde kostet acht Euro, Tee und Kekse sind inklusive.
 
 i  Musikverein Harmonie
-Blasorchester sucht Trompeter und Posaunisten. Proben mittwochs.
+Blasorchester sucht Trompeter und Posaunisten. Proben mittwochs. Noten lesen sollten Sie können. Nach der Probe sitzen wir oft noch zusammen, und im Sommer fahren wir auf Konzertreise.
 
 j  Sprachcafé Babel
-Englisch sprechen in lockerer Runde, jeden Montag, ohne Anmeldung.""",
+Englisch sprechen in lockerer Runde, jeden Montag, ohne Anmeldung. Jede Woche gibt es ein anderes Thema, von Reisen bis Kochen. Sie bezahlen nur, was Sie trinken.""",
   ("Ihre Freunde heiraten in drei Wochen und können nicht tanzen.","g"),
   [("Ihr Kollege möchte endlich mit dem Rauchen aufhören.","f","Deshabituación tabáquica en grupo."),
    ("Sie fahren jeden Tag 40 Kilometer zur Arbeit und möchten Kosten sparen.","a","Coche compartido para trayectos diarios."),
@@ -314,19 +314,19 @@ Englisch sprechen in lockerer Runde, jeden Montag, ohne Anmeldung.""",
    ("Anna Weber, 44, Polizistin","Bei Unfällen mit sehr hoher Geschwindigkeit sind die Folgen fast immer schlimm. Aus meiner beruflichen Erfahrung kann ich nur sagen: Ein Limit würde Leben retten. Manchmal muss ich nachts bei einer Familie klingeln und ihr sagen, was passiert ist. Diese Gespräche vergisst man nie. Meistens hätte ein bisschen weniger Tempo schon gereicht.",True,"Ja."),
    ("Holger, 58","Statt eines festen Limits sollte man flexible Schilder aufstellen, die je nach Verkehr und Wetter die Geschwindigkeit anzeigen. Das ist intelligenter als ein starres Verbot. Auf dem Weg zu meiner Arbeit gibt es das schon. Bei Regen steht dort 80, am Sonntagmorgen ist dagegen alles frei. Das versteht jeder, und deshalb halten sich auch fast alle daran.",False,"Prefiere señales variables en vez de un límite fijo: Nein.")]),
  (("Allgemeine Geschäftsbedingungen · Fitnessstudio FitLine","""1. Mitgliedschaft
-Die Mitgliedschaft beginnt mit dem Tag der Anmeldung und läuft mindestens zwölf Monate. Danach verlängert sie sich automatisch um jeweils einen Monat, wenn sie nicht gekündigt wird.
+Die Mitgliedschaft beginnt mit dem Tag der Anmeldung und läuft mindestens zwölf Monate. Danach verlängert sie sich automatisch um jeweils einen Monat, wenn sie nicht gekündigt wird. Mitglied werden können alle Personen ab 16 Jahren. Unter 18 Jahren ist die Unterschrift eines Elternteils notwendig. Die Mitgliedskarte ist persönlich und darf nicht an andere weitergegeben werden.
 
 2. Beitrag
-Der Monatsbeitrag beträgt 34,90 €. Schüler, Studierende und Auszubildende zahlen gegen Nachweis 24,90 €. Bei Anmeldung wird einmalig eine Startgebühr von 19 € fällig.
+Der Monatsbeitrag beträgt 34,90 €. Schüler, Studierende und Auszubildende zahlen gegen Nachweis 24,90 €. Bei Anmeldung wird einmalig eine Startgebühr von 19 € fällig. Der Beitrag wird jeweils am Monatsanfang vom Konto abgebucht. Die Startgebühr gilt für alle Mitglieder in gleicher Höhe und wird mit dem ersten Beitrag bezahlt.
 
 3. Pause der Mitgliedschaft
-Bei Krankheit (mit ärztlichem Attest), Schwangerschaft oder einem Auslandsaufenthalt von mindestens vier Wochen kann die Mitgliedschaft unterbrochen werden. Die Laufzeit verlängert sich entsprechend.
+Bei Krankheit (mit ärztlichem Attest), Schwangerschaft oder einem Auslandsaufenthalt von mindestens vier Wochen kann die Mitgliedschaft unterbrochen werden. Die Laufzeit verlängert sich entsprechend. Der Antrag ist spätestens eine Woche vorher mit den nötigen Unterlagen an der Theke abzugeben. Für die Zeit der Unterbrechung wird kein Beitrag berechnet.
 
 4. Kündigung
-Die Kündigung muss schriftlich erfolgen. Nach Ablauf der Mindestlaufzeit beträgt die Kündigungsfrist einen Monat.
+Die Kündigung muss schriftlich erfolgen. Nach Ablauf der Mindestlaufzeit beträgt die Kündigungsfrist einen Monat. Sie können uns dafür einen Brief oder eine E-Mail schicken. Bitte geben Sie immer Ihre Mitgliedsnummer an. Sie erhalten von uns danach eine Bestätigung.
 
 5. Kurse und Sauna
-Alle Kurse sind im Beitrag enthalten. Für die Nutzung der Sauna wird ein Zuschlag von 5 € pro Monat erhoben.""","Sie möchten sich in einem Fitnessstudio anmelden."),
+Alle Kurse sind im Beitrag enthalten. Für die Nutzung der Sauna wird ein Zuschlag von 5 € pro Monat erhoben. Für beliebte Kurse sollten Sie sich online einen Platz reservieren, da die Zahl der Teilnehmenden begrenzt ist. In allen Räumen sind saubere Sportschuhe und ein Handtuch Pflicht.""","Sie möchten sich in einem Fitnessstudio anmelden."),
   [("Sie sind Student. Im ersten Monat bezahlen Sie …",["43,90 €.","24,90 €.","34,90 €."],"24,90 € de cuota reducida + 19 € de alta = 43,90 €."),
    ("Sie fahren für drei Wochen in Urlaub. Sie …",["können die Mitgliedschaft nicht unterbrechen.","können die Mitgliedschaft für diese Zeit unterbrechen.","bekommen einen Monat geschenkt."],"La pausa por estancia en el extranjero exige al menos cuatro semanas."),
    ("Nach den ersten zwölf Monaten …",["können Sie mit einer Frist von einem Monat kündigen.","endet die Mitgliedschaft automatisch.","verlängert sich die Mitgliedschaft um ein Jahr."],"Se prorroga mes a mes; preaviso de un mes."),
@@ -370,34 +370,34 @@ Gewinn macht die Kneipe bisher kaum. Doch darum gehe es auch nicht, betont Wendt
    ("Die Gaststätte wird geführt …",["von einem Paar, das nicht aus dem Dorf kommt.","von den Mitgliedern der Genossenschaft.","vom Bürgermeister."],"Una pareja joven de la ciudad, que la arrienda."),
    ("Heute …",["wird die Kneipe auch für andere Veranstaltungen genutzt.","verdient die Genossenschaft mit der Kneipe jedes Jahr viel Geld.","gibt es jeden Abend Kino."],"Coro, reuniones, cine una vez al mes.")])),
  ("""a  Seniorenresidenz Abendrot
-Tag der offenen Tür: Besichtigung der Wohnungen und Beratung, Samstag 10–16 Uhr.
+Tag der offenen Tür: Besichtigung der Wohnungen und Beratung, Samstag 10–16 Uhr. Unsere Bewohner leben selbstständig, bekommen aber Hilfe, wenn sie sie brauchen. Zum Mittagessen laden wir Sie herzlich ein.
 
 b  Malkurs im Freien
-Aquarellmalen in der Natur, für Anfänger und Fortgeschrittene, Juni bis August.
+Aquarellmalen in der Natur, für Anfänger und Fortgeschrittene, Juni bis August. Wir treffen uns samstags am See oder im Botanischen Garten. Farben und Papier sind im Preis enthalten.
 
 c  Babysitterbörse
-Geprüfte Babysitter mit Erste-Hilfe-Kurs, auch spontan am Abend.
+Geprüfte Babysitter mit Erste-Hilfe-Kurs, auch spontan am Abend. Auf unserer Internetseite können Sie sich die Personen ansehen und direkt anfragen. Bezahlt wird pro Stunde.
 
 d  Second-Hand-Kaufhaus
-Gut erhaltene Kinderkleidung, Möbel und Elektrogeräte zu kleinen Preisen.
+Gut erhaltene Kinderkleidung, Möbel und Elektrogeräte zu kleinen Preisen. Mit Ihrem Einkauf unterstützen Sie Menschen, die lange keine Arbeit hatten. Geöffnet Montag bis Samstag ab 10 Uhr.
 
 e  Stadtführungen „Krimi-Tour“
-Auf den Spuren berühmter Kriminalfälle durch die Altstadt. Freitags 20 Uhr.
+Auf den Spuren berühmter Kriminalfälle durch die Altstadt. Freitags 20 Uhr. Unterwegs müssen Sie selbst einen kleinen Fall lösen. Festes Schuhwerk ist sinnvoll, die Tour dauert zwei Stunden.
 
 f  Schuldnerberatung der Caritas
-Kostenlose und vertrauliche Hilfe, wenn Sie Ihre Rechnungen nicht mehr bezahlen können.
+Kostenlose und vertrauliche Hilfe, wenn Sie Ihre Rechnungen nicht mehr bezahlen können. Wir sprechen für Sie auch mit der Bank und machen mit Ihnen einen Plan. Bitte vereinbaren Sie einen Termin.
 
 g  Fahrschule Grünpfeil
-Auffrischungsstunden für Menschen, die lange nicht Auto gefahren sind.
+Auffrischungsstunden für Menschen, die lange nicht Auto gefahren sind. Wir üben Autobahn, Parkhaus und Fahren bei Nacht. Unsere Lehrer sind freundlich und haben viel Geduld.
 
 h  Internetcafé 50+
-Hilfe beim Online-Banking und bei Videoanrufen, Di und Do nachmittags.
+Hilfe beim Online-Banking und bei Videoanrufen, Di und Do nachmittags. Bringen Sie einfach Ihr eigenes Handy oder Tablet mit. Unsere jungen Helfer erklären alles Schritt für Schritt.
 
 i  Chor „Klangfarben“
-Wir singen Pop und Jazz. Neue Stimmen willkommen, Vorsingen nicht nötig.
+Wir singen Pop und Jazz. Neue Stimmen willkommen, Vorsingen nicht nötig. Wir proben montags um 19.30 Uhr in der Pauluskirche. Zweimal im Jahr geben wir ein großes Konzert.
 
 j  Tierheim Pfötchen
-Katzen suchen ein neues Zuhause. Besuchszeiten Mi–So 14–17 Uhr.""",
+Katzen suchen ein neues Zuhause. Besuchszeiten Mi–So 14–17 Uhr. Lernen Sie die Tiere zuerst in Ruhe kennen. Wir beraten Sie, welches zu Ihnen und Ihrer Wohnung passt.""",
   ("Ihre Freundin hat seit zehn Jahren kein Auto mehr gefahren und hat jetzt Angst.","g"),
   [("Ein Bekannter hat viele Schulden und weiß nicht mehr weiter.","f","Asesoría de deudas gratuita."),
    ("Ihre Eltern überlegen, in eine Wohnung für ältere Menschen zu ziehen.","a","Jornada de puertas abiertas."),
@@ -416,19 +416,19 @@ Katzen suchen ein neues Zuhause. Besuchszeiten Mi–So 14–17 Uhr.""",
    ("Prof. Dr. Ilse Mahler, Bildungsforscherin","Studien zeigen, dass gut gemachte Hausaufgaben vor allem älteren Schülern helfen. Man sollte sie nicht abschaffen, sondern verbessern. Wichtig ist, dass die Lehrkraft die Ergebnisse auch wirklich anschaut und bespricht. Drei interessante Aufgaben bringen mehr als eine ganze Seite, auf der man immer dasselbe rechnet.",False,"Mejorarlos, no eliminarlos: Nein."),
    ("Günter, 70","Wir hatten früher auch Hausaufgaben, und es hat uns nicht geschadet. Ich verstehe die ganze Diskussion nicht. Nach dem Mittagessen haben wir uns hingesetzt, und danach durften wir auf die Straße. Mein Vater hat nur kurz in das Heft geschaut, und damit war die Sache erledigt.",False,"Nein.")]),
  (("Benutzungsordnung · Stadtbibliothek Neustadt","""1. Bibliotheksausweis
-Der Ausweis wird gegen Vorlage eines Personalausweises ausgestellt. Kinder unter 14 Jahren brauchen die Unterschrift eines Elternteils. Die Jahresgebühr beträgt 15 €; Kinder, Jugendliche bis 18 Jahre und Studierende sind befreit.
+Der Ausweis wird gegen Vorlage eines Personalausweises ausgestellt. Kinder unter 14 Jahren brauchen die Unterschrift eines Elternteils. Die Jahresgebühr beträgt 15 €; Kinder, Jugendliche bis 18 Jahre und Studierende sind befreit. Der Ausweis gilt nur für die Person, auf deren Namen er ausgestellt ist. Wenn Sie ihn verlieren, informieren Sie uns bitte sofort. Ein neuer Ausweis kostet 5 €.
 
 2. Leihfristen
-Bücher können vier Wochen, DVDs und Spiele zwei Wochen ausgeliehen werden. Eine Verlängerung ist zweimal möglich, online oder an der Theke, wenn keine Vormerkung vorliegt.
+Bücher können vier Wochen, DVDs und Spiele zwei Wochen ausgeliehen werden. Eine Verlängerung ist zweimal möglich, online oder an der Theke, wenn keine Vormerkung vorliegt. Die Verlängerung gilt jeweils noch einmal für die gleiche Zeit. Lexika und aktuelle Zeitungen können nur im Lesesaal benutzt werden.
 
 3. Gebühren bei Überschreitung
-Für jeden angefangenen Tag nach Ablauf der Leihfrist werden pro Medium 0,50 € berechnet. Nach drei Wochen Überschreitung wird der Ausweis gesperrt.
+Für jeden angefangenen Tag nach Ablauf der Leihfrist werden pro Medium 0,50 € berechnet. Nach drei Wochen Überschreitung wird der Ausweis gesperrt. Eine Erinnerung per E-Mail schicken wir Ihnen als freundlichen Service zwei Tage vor dem Ende der Frist. Die Gebühren müssen aber auch dann bezahlt werden, wenn Sie keine Nachricht bekommen haben.
 
 4. Verlust und Beschädigung
-Verlorene oder beschädigte Medien sind zu ersetzen. Die Bibliothek kann statt eines Ersatzexemplars den Wiederbeschaffungswert verlangen.
+Verlorene oder beschädigte Medien sind zu ersetzen. Die Bibliothek kann statt eines Ersatzexemplars den Wiederbeschaffungswert verlangen. Bitte prüfen Sie deshalb die Medien schon beim Ausleihen und zeigen Sie uns Schäden sofort. Versuchen Sie nicht, etwas selbst zu reparieren.
 
 5. Kopien und Internet
-Die Nutzung der Internetplätze ist für Ausweisinhaber eine Stunde täglich kostenlos. Kopien kosten 0,10 € pro Seite.""","Sie möchten die Stadtbibliothek benutzen."),
+Die Nutzung der Internetplätze ist für Ausweisinhaber eine Stunde täglich kostenlos. Kopien kosten 0,10 € pro Seite. Wenn alle Plätze besetzt sind, tragen Sie sich bitte in die Liste an der Theke ein. Essen ist an den Computern nicht erlaubt, Wasser in geschlossenen Flaschen schon.""","Sie möchten die Stadtbibliothek benutzen."),
   [("Ihre Tochter ist 12 und möchte einen Ausweis. Sie …",["braucht die Unterschrift von Mutter oder Vater.","muss 15 € im Jahr bezahlen.","kann keinen eigenen Ausweis bekommen."],"Menores de 14 necesitan la firma de un progenitor; menores de 18 no pagan."),
    ("Eine DVD können Sie höchstens …",["sechs Wochen behalten.","zwei Wochen behalten.","vier Wochen behalten."],"2 semanas + 2 prórrogas de 2 = 6 semanas, si no está reservada."),
    ("Sie bringen zwei Bücher drei Tage zu spät zurück. Sie zahlen …",["3 €.","1,50 €.","0,50 €."],"0,50 € × 3 días × 2 libros = 3 €."),
@@ -471,34 +471,34 @@ Wissenschaftlich bewiesen ist das allerdings nur teilweise. Eine Studie der Univ
    ("Die Studie hat gezeigt, dass Waldkinder …",["körperlich geschickter sind.","besser zählen können.","besser sprechen."],"Se mueven mejor; en contar y lenguaje no hay grandes diferencias."),
    ("Im Text steht, dass …",["viele Familien einen Platz möchten.","der Kindergarten neue Kinder sucht.","die Erzieherinnen die Studie gemacht haben."],"Más de 60 familias en lista de espera.")])),
  ("""a  Vereinsheim TuS
-Raum für Feiern bis 50 Personen zu mieten, mit Küche. Nur für Mitglieder.
+Raum für Feiern bis 50 Personen zu mieten, mit Küche. Nur für Mitglieder. Anfragen bitte mindestens sechs Wochen vorher an das Vereinsbüro. Nach der Feier müssen Sie den Raum selbst putzen.
 
 b  Catering Gaumenfreude
-Wir liefern Buffets für Firmenfeiern und private Feste ab 20 Personen.
+Wir liefern Buffets für Firmenfeiern und private Feste ab 20 Personen. Ob warm oder kalt, mit Fleisch oder vegetarisch: Wir beraten Sie gern. Teller und Besteck bringen wir mit.
 
 c  Partyservice Jung
-Hüpfburg, Popcornmaschine und Zauberer für Kindergeburtstage.
+Hüpfburg, Popcornmaschine und Zauberer für Kindergeburtstage. Sie wählen ein Thema, zum Beispiel Piraten oder Weltraum, und wir kümmern uns um das ganze Programm. Für Kinder von 4 bis 10.
 
 d  Fotobox-Verleih
-Spaß auf jeder Party: Fotobox mit Sofortdruck für ein Wochenende.
+Spaß auf jeder Party: Fotobox mit Sofortdruck für ein Wochenende. Lustige Hüte und Brillen sind auch dabei. Wir bauen alles auf und holen es am Montag wieder ab.
 
 e  DJ Max
-Musik für Hochzeiten und Geburtstage, Schwerpunkt 80er und 90er.
+Musik für Hochzeiten und Geburtstage, Schwerpunkt 80er und 90er. Schicken Sie mir vorher Ihre Lieblingslieder, dann passe ich das Programm an. Technik und Licht bringe ich selbst mit.
 
 f  Gasthaus Linde
-Saal für bis zu 120 Gäste, Menü oder Buffet, eigener Parkplatz.
+Saal für bis zu 120 Gäste, Menü oder Buffet, eigener Parkplatz. Unsere Küche kocht regional und nach Jahreszeit. Für Gäste, die übernachten möchten, haben wir zwölf Zimmer.
 
 g  Konditorei Zucker
-Hochzeits- und Geburtstagstorten nach Ihren Wünschen. Bestellung zwei Wochen vorher.
+Hochzeits- und Geburtstagstorten nach Ihren Wünschen. Bestellung zwei Wochen vorher. Kommen Sie zum Probieren vorbei: Jeden Dienstag stellen wir unsere zehn beliebtesten Sorten vor. Schnellere Aufträge sind leider nicht möglich.
 
 h  Getränkemarkt Durst
-Getränke auf Kommission: Was Sie nicht brauchen, nehmen wir zurück. Lieferung kostenlos.
+Getränke auf Kommission: Was Sie nicht brauchen, nehmen wir zurück. Lieferung kostenlos. Auch Gläser und Kühlschränke können Sie bei uns leihen. Bezahlen müssen Sie erst nach dem Fest.
 
 i  Mietmöbel Event
-Stehtische, Bierbänke und Zelte für Feiern im Garten.
+Stehtische, Bierbänke und Zelte für Feiern im Garten. Wir liefern am Tag vorher und helfen beim Aufbauen. Ein Teil unserer Sachen ist auch für Regen geeignet.
 
 j  Floristik Blütenzauber
-Blumenschmuck für Tisch und Raum, auch für Trauerfeiern.""",
+Blumenschmuck für Tisch und Raum, auch für Trauerfeiern. Wir arbeiten am liebsten mit Pflanzen aus der Region. Zeigen Sie uns ein Foto vom Saal, und wir machen Ihnen Vorschläge.""",
   ("Ihre Freunde feiern ihre Hochzeit mit 100 Gästen und suchen einen Raum.","f"),
   [("Sie feiern im Garten und brauchen Tische und Bänke.","i","Muebles y carpas en alquiler."),
    ("Ihr Sohn wird sechs und Sie möchten eine besondere Kinderparty.","c","Castillo hinchable, mago…"),
@@ -517,19 +517,19 @@ Blumenschmuck für Tisch und Raum, auch für Trauerfeiern.""",
    ("Sophie, 15","Ich habe meins mit zehn bekommen und war am Anfang fast süchtig. Heute würde ich meinen Eltern raten, noch ein paar Jahre zu warten. Ich habe damals nachts heimlich unter der Decke gespielt und war am Morgen immer müde. Meine Eltern haben das lange nicht bemerkt, und meine Noten wurden immer schlechter.",False,"Nein: esperar."),
    ("Thomas, 42","Kinder müssen den Umgang mit digitalen Medien lernen, und das geht nur, wenn sie sie benutzen. Mit zehn ist ein gutes Alter, um damit anzufangen. Schwimmen lernt man ja auch nicht mit einem Buch, sondern im Wasser, und am Anfang steht jemand daneben. Unsere Tochter dreht jetzt kleine Filme über ihre Kaninchen und macht das richtig gut.",True,"Ja.")]),
  (("Reisebedingungen · Busreisen Sonnenschein","""1. Buchung und Bezahlung
-Mit der Buchung ist eine Anzahlung von 20 % des Reisepreises fällig. Der Rest muss spätestens vier Wochen vor Reisebeginn bezahlt sein.
+Mit der Buchung ist eine Anzahlung von 20 % des Reisepreises fällig. Der Rest muss spätestens vier Wochen vor Reisebeginn bezahlt sein. Etwa eine Woche vor der Abfahrt schicken wir Ihnen die Reiseunterlagen mit dem genauen Treffpunkt und den Adressen der Hotels zu.
 
 2. Rücktritt
-Treten Sie von der Reise zurück, berechnen wir folgende Gebühren: bis 30 Tage vor Abreise 10 %, bis 7 Tage vor Abreise 50 %, danach 80 % des Reisepreises. Wir empfehlen den Abschluss einer Reiserücktrittsversicherung.
+Treten Sie von der Reise zurück, berechnen wir folgende Gebühren: bis 30 Tage vor Abreise 10 %, bis 7 Tage vor Abreise 50 %, danach 80 % des Reisepreises. Wir empfehlen den Abschluss einer Reiserücktrittsversicherung. Ein Rücktritt ist nur schriftlich möglich. Es zählt der Tag, an dem Ihre Nachricht bei uns ankommt. Statt zurückzutreten, können Sie uns auch eine andere Person nennen, die an Ihrer Stelle reist.
 
 3. Gepäck
-Pro Person sind ein Koffer (max. 20 kg) und ein Handgepäckstück erlaubt. Fahrräder können nur nach vorheriger Anmeldung und gegen eine Gebühr von 25 € mitgenommen werden.
+Pro Person sind ein Koffer (max. 20 kg) und ein Handgepäckstück erlaubt. Fahrräder können nur nach vorheriger Anmeldung und gegen eine Gebühr von 25 € mitgenommen werden. Bitte schreiben Sie Ihren Namen und Ihre Telefonnummer auf jedes Gepäckstück. Wertsachen und wichtige Medikamente gehören nicht in den Koffer, sondern in die Tasche, die Sie bei sich haben.
 
 4. Sitzplätze
-Die Sitzplätze werden in der Reihenfolge der Buchung vergeben. Wünsche nach einem bestimmten Platz versuchen wir zu berücksichtigen, können sie aber nicht garantieren.
+Die Sitzplätze werden in der Reihenfolge der Buchung vergeben. Wünsche nach einem bestimmten Platz versuchen wir zu berücksichtigen, können sie aber nicht garantieren. Auf längeren Fahrten machen wir mindestens alle drei Stunden eine Pause. Das Rauchen ist im Bus nicht gestattet.
 
 5. Änderungen
-Muss das Programm wegen schlechten Wetters oder aus anderen Gründen geändert werden, bemühen wir uns um einen gleichwertigen Ersatz.""","Sie möchten eine Busreise buchen."),
+Muss das Programm wegen schlechten Wetters oder aus anderen Gründen geändert werden, bemühen wir uns um einen gleichwertigen Ersatz. Für Verspätungen durch Staus können wir leider keine Verantwortung übernehmen. Mit Fragen wenden Sie sich unterwegs bitte zuerst an Ihre Reiseleitung, die während der gesamten Fahrt für Sie da ist.""","Sie möchten eine Busreise buchen."),
   [("Wann müssen Sie den ganzen Preis bezahlt haben?",["einen Monat vor der Reise","bei der Buchung","am ersten Reisetag im Bus"],"El resto, a más tardar cuatro semanas antes."),
    ("Sie sagen die Reise zehn Tage vor Abreise ab. Sie zahlen …",["die Hälfte des Preises.","10 % des Preises.","80 % des Preises."],"Entre 30 y 7 días antes: 50 %."),
    ("Ihr Fahrrad …",["müssen Sie vorher anmelden und extra bezahlen.","können Sie kostenlos mitnehmen.","darf nicht mit."],"Aviso previo y 25 €."),
@@ -574,34 +574,34 @@ Ein halbes Jahr später ist die Bilanz positiv. Die Kästen sind fast immer gut 
    ("Die Stadt hat das Projekt erlaubt, nachdem …",["die Schülerinnen versprochen hatten, die Kästen zu pflegen.","die Schülerinnen mit ihrer Idee einen Preis bei einem Wettbewerb gewonnen hatten.","andere Städte gute Erfahrungen gemacht hatten."],"Prometieron cuidarlas cada semana."),
    ("Mit dem Preisgeld …",["sollen neue Bücherkästen gebaut werden.","wird die Brücke repariert.","kaufen die Schülerinnen Kinderbücher."],"Dos cajas más en la estación.")])),
  ("""a  Kletterwald Hochseil
-Klettern zwischen Bäumen für Familien mit Kindern ab 6 Jahren. April bis Oktober.
+Klettern zwischen Bäumen für Familien mit Kindern ab 6 Jahren. April bis Oktober. Sechs verschiedene Strecken, von leicht bis schwer. Vor dem Start bekommen alle eine kurze Einführung und einen Helm.
 
 b  Saunalandschaft Thermalis
-Zwölf Saunen, Ruhebereiche, Massage. Mittwochs Damensauna.
+Zwölf Saunen, Ruhebereiche, Massage. Mittwochs Damensauna. Handtücher und Bademäntel können Sie vor Ort leihen. In unserem Restaurant bekommen Sie leichte Gerichte und frische Säfte.
 
 c  Fotokurs „Nachtfotografie“
-Mit der eigenen Kamera die Stadt bei Nacht entdecken. Zwei Abende.
+Mit der eigenen Kamera die Stadt bei Nacht entdecken. Zwei Abende. Wir zeigen Ihnen, wie Sie auch bei wenig Licht scharfe Bilder machen. Ein Stativ können Sie bei uns leihen.
 
 d  Kanuverleih Lahn
-Boote für 2–3 Personen, Tagestouren mit Rücktransport zum Start.
+Boote für 2–3 Personen, Tagestouren mit Rücktransport zum Start. Schwimmwesten und wasserdichte Taschen gehören dazu. Wer nicht schwimmen kann, darf leider nicht mitfahren.
 
 e  Golfclub Grüne Wiese
-Schnupperkurs für Einsteiger: Schläger werden gestellt. Samstag.
+Schnupperkurs für Einsteiger: Schläger werden gestellt. Samstag. Nach drei Stunden wissen Sie, ob Ihnen dieser Sport gefällt. Danach laden wir Sie zu Kaffee und Kuchen ein.
 
 f  Escape Room „Das Labor“
-Rätselspiel für 3–6 Personen, ab 16 Jahren. Abends und am Wochenende.
+Rätselspiel für 3–6 Personen, ab 16 Jahren. Abends und am Wochenende. Sie haben sechzig Minuten Zeit, um aus dem Raum zu kommen. Bitte buchen Sie Ihren Termin online.
 
 g  Planetarium
-Sternenshows für Kinder ab 5 und Erwachsene, auch Vorträge über das Weltall.
+Sternenshows für Kinder ab 5 und Erwachsene, auch Vorträge über das Weltall. Bequeme Sessel, große Kuppel, moderne Technik: So nah waren Sie den Planeten noch nie. Karten nur an der Kasse.
 
 h  Bauernhofcafé Mühle
-Selbst gebackener Kuchen, Spielplatz und Streicheltiere. Nur am Wochenende.
+Selbst gebackener Kuchen, Spielplatz und Streicheltiere. Nur am Wochenende. Bei schönem Wetter sitzen Sie im Garten unter alten Bäumen. Eier, Käse und Brot können Sie auch mitnehmen.
 
 i  Lasertag-Arena
-Für Kindergeburtstage ab 10 Jahren, mit Pizza und Getränken.
+Für Kindergeburtstage ab 10 Jahren, mit Pizza und Getränken. Zwei Teams spielen gegeneinander, danach ist für alle der Tisch gedeckt. Eine Betreuerin ist die ganze Zeit dabei.
 
 j  Volkssternwarte
-Beobachtung des Himmels mit Teleskopen, bei klarem Himmel freitags ab 21 Uhr.""",
+Beobachtung des Himmels mit Teleskopen, bei klarem Himmel freitags ab 21 Uhr. Unsere Mitglieder erklären Ihnen, was Sie gerade sehen. Ziehen Sie sich warm an, denn wir stehen im Freien.""",
   ("Sie möchten mit Freunden einen Fluss hinunterfahren.","d"),
   [("Ihre Nichte (12) möchte ihren Geburtstag mit Freunden besonders feiern.","i","Láser tag para cumpleaños desde 10."),
    ("Ein Kollege interessiert sich für Sterne und möchte selbst durch ein Teleskop schauen.","j","Observatorio con telescopios."),
@@ -620,19 +620,19 @@ Beobachtung des Himmels mit Teleskopen, bei klarem Himmel freitags ab 21 Uhr."""
    ("Andreas, 47","Wir haben eine Putzfrau, und meine Kinder sollen sich auf die Schule konzentrieren. Haushalt lernen sie noch früh genug, wenn sie ausziehen. Ich selbst konnte mit zwanzig nicht einmal ein Ei kochen. Nach drei Monaten in meiner ersten eigenen Wohnung wusste ich alles, was man wissen muss. So schwer ist das nun wirklich nicht.",False,"Nein."),
    ("Helga, 75","Es kommt darauf an, wie man es macht. Mit meinen Enkeln backe ich gern zusammen, aber zwingen würde ich sie zu nichts. Ich selbst musste als Mädchen jeden Samstag die Treppe putzen, während die anderen draußen gespielt haben. Daran denke ich noch heute nicht gern zurück. Mit Freude lernt man mehr.",False,"No obligaría a nada: Nein.")]),
  (("Mietvertrag · Auszug: Pflichten des Mieters","""§ 7 Schönheitsreparaturen
-Der Mieter ist nicht verpflichtet, die Wohnung beim Auszug zu streichen, wenn er sie unrenoviert übernommen hat. Dübellöcher sind fachgerecht zu verschließen.
+Der Mieter ist nicht verpflichtet, die Wohnung beim Auszug zu streichen, wenn er sie unrenoviert übernommen hat. Dübellöcher sind fachgerecht zu verschließen. Eigene Lampen, Regale und Teppiche sind mitzunehmen. Die Räume müssen beim Auszug sauber und leer sein. Bei der Übergabe wird ein Protokoll geschrieben, das beide Seiten unterschreiben.
 
 § 8 Haustiere
-Kleintiere wie Fische oder Hamster dürfen ohne Erlaubnis gehalten werden. Für Hunde und Katzen ist die schriftliche Zustimmung des Vermieters erforderlich.
+Kleintiere wie Fische oder Hamster dürfen ohne Erlaubnis gehalten werden. Für Hunde und Katzen ist die schriftliche Zustimmung des Vermieters erforderlich. Die Zustimmung kann zurückgenommen werden, wenn sich andere Bewohner wiederholt über Lärm oder Schmutz beschweren. Besuch mit Tieren ist für kurze Zeit gestattet.
 
 § 9 Untervermietung
-Die Untervermietung eines Zimmers ist nur mit Erlaubnis des Vermieters zulässig. Die Vermietung der Wohnung an Feriengäste ist grundsätzlich untersagt.
+Die Untervermietung eines Zimmers ist nur mit Erlaubnis des Vermieters zulässig. Die Vermietung der Wohnung an Feriengäste ist grundsätzlich untersagt. Der Name der Person, die einzieht, ist dem Vermieter vorher mitzuteilen. Für Schäden, die sie verursacht, ist weiterhin der Mieter verantwortlich.
 
 § 10 Reparaturen
-Kleinere Reparaturen bis 100 € pro Fall trägt der Mieter, höchstens jedoch 300 € im Jahr. Größere Schäden sind dem Vermieter unverzüglich zu melden.
+Kleinere Reparaturen bis 100 € pro Fall trägt der Mieter, höchstens jedoch 300 € im Jahr. Größere Schäden sind dem Vermieter unverzüglich zu melden. Bei einem Notfall außerhalb der Bürozeiten, zum Beispiel bei einem Rohrbruch, darf der Mieter direkt einen Handwerker rufen. Die Rechnung ist danach an den Vermieter zu schicken.
 
 § 11 Treppenhausreinigung
-Die Reinigung des Treppenhauses erfolgt im wöchentlichen Wechsel durch die Mieter. Der Plan hängt im Eingangsbereich aus.""","Sie haben einen neuen Mietvertrag bekommen."),
+Die Reinigung des Treppenhauses erfolgt im wöchentlichen Wechsel durch die Mieter. Der Plan hängt im Eingangsbereich aus. Dazu gehören auch das Fenster und die Haustür. Wer in seiner Woche verreist ist, tauscht bitte rechtzeitig mit einem Nachbarn.""","Sie haben einen neuen Mietvertrag bekommen."),
   [("Sie möchten einen Hund halten. Sie …",["brauchen die schriftliche Erlaubnis des Vermieters.","dürfen das ohne Erlaubnis.","dürfen keinen Hund halten."],"Para perros y gatos hace falta permiso por escrito."),
    ("Während Ihres Urlaubs möchten Sie die Wohnung an Touristen vermieten. Das …",["ist nicht erlaubt.","ist mit Erlaubnis möglich.","ist ohne Erlaubnis möglich."],"Alquiler turístico prohibido por principio."),
    ("Der Wasserhahn in der Küche ist kaputt. Die Reparatur kostet 80 €. Wer bezahlt?",["Sie selbst.","der Vermieter.","Sie und der Vermieter zusammen."],"Reparaciones pequeñas hasta 100 € las paga el inquilino."),
@@ -678,34 +678,34 @@ Die Politik diskutiert deshalb, ob einzelne Wölfe, die immer wieder Herden angr
    ("Viele Schäfer finden die Schutzmaßnahmen …",["schwer umzusetzen.","sehr einfach und wirksam.","zu billig."],"Vallas difíciles en terreno montañoso y perros caros."),
    ("Die Naturschutzverbände …",["sind unter bestimmten Bedingungen bereit, das Schießen zu akzeptieren.","sind gegen jedes Schießen von Wölfen.","wollen alle Wölfe schießen lassen."],"No lo rechazan por principio, piden revisión de cada caso.")])),
  ("""a  Kinderchor der Musikschule
-Für Kinder von 6 bis 10 Jahren, Probe freitags 15 Uhr. Kostenlos.
+Für Kinder von 6 bis 10 Jahren, Probe freitags 15 Uhr. Kostenlos. Wir singen Lieder aus aller Welt und treten zweimal im Jahr auf. Kommen Sie einfach zu einer Probe vorbei.
 
 b  Kfz-Werkstatt Huber
-Reifenwechsel ohne Termin, Mo–Sa. Winterreifen-Einlagerung möglich.
+Reifenwechsel ohne Termin, Mo–Sa. Winterreifen-Einlagerung möglich. Kommen Sie einfach vorbei, meistens dauert es nicht länger als eine halbe Stunde. Kaffee gibt es bei uns umsonst.
 
 c  Bürgerverein Ost
-Sucht Freiwillige für das Straßenfest im September: Aufbau, Getränkestand, Kinderprogramm.
+Sucht Freiwillige für das Straßenfest im September: Aufbau, Getränkestand, Kinderprogramm. Schon zwei Stunden helfen uns sehr. Zum Dank laden wir alle danach zu einem gemeinsamen Grillabend ein.
 
 d  Wohnungsbaugenossenschaft
-Neue barrierefreie Wohnungen für Senioren, mit Gemeinschaftsraum.
+Neue barrierefreie Wohnungen für Senioren, mit Gemeinschaftsraum. Alle Wohnungen haben einen Aufzug und einen Balkon. Der Einzug ist ab Herbst möglich. Vermietet wird nur an Mitglieder.
 
 e  Physiotherapie Bewegung
-Rückenkurs am Abend, Kosten übernimmt die Krankenkasse teilweise.
+Rückenkurs am Abend, Kosten übernimmt die Krankenkasse teilweise. Unter Anleitung lernen Sie Übungen, die Sie auch im Büro machen können. Maximal zehn Personen pro Gruppe.
 
 f  Zahnarztpraxis Weiß
-Neue Patienten willkommen, Termine auch am Samstagvormittag.
+Neue Patienten willkommen, Termine auch am Samstagvormittag. Wir nehmen uns Zeit, auch für Menschen mit Angst. Ein Parkplatz und die Straßenbahn sind direkt vor der Tür.
 
 g  Steuerberatung Klar
-Hilfe bei der Steuererklärung für Arbeitnehmer und Rentner.
+Hilfe bei der Steuererklärung für Arbeitnehmer und Rentner. Bringen Sie einfach alle Papiere mit, wir ordnen sie gemeinsam. Beim ersten Gespräch erfahren Sie, was es kostet.
 
 h  Sprachschule Lingua
-Business-Englisch für Berufstätige, online, abends.
+Business-Englisch für Berufstätige, online, abends. Sie üben E-Mails, Telefongespräche und Präsentationen in Gruppen mit höchstens sechs Personen. Der Einstieg ist jederzeit möglich.
 
 i  Malerbetrieb Farbe
-Streichen, Tapezieren, Bodenbeläge. Kostenloser Kostenvoranschlag.
+Streichen, Tapezieren, Bodenbeläge. Kostenloser Kostenvoranschlag. Wir arbeiten sauber, stellen Ihre Möbel vorsichtig zur Seite und räumen am Ende alles wieder auf.
 
 j  Schuhmacher Sohle
-Reparatur von Schuhen und Taschen, Schlüsseldienst.""",
+Reparatur von Schuhen und Taschen, Schlüsseldienst. Die meisten Arbeiten sind schon nach einem Tag fertig. In dringenden Fällen können Sie auch bei uns warten.""",
   ("Sie möchten Ihr Wohnzimmer neu tapezieren lassen und wissen, was es kostet.","i"),
   [("Ihre Absätze sind kaputt.","j","Zapatero."),
    ("Sie arbeiten unter der Woche und brauchen einen Zahnarzt.","f","Citas también el sábado."),
@@ -724,19 +724,19 @@ Reparatur von Schuhen und Taschen, Schlüsseldienst.""",
    ("Wolfgang, 58","Die Radfahrer halten sich sowieso an keine Regeln. Solange das so ist, sehe ich nicht ein, für sie Millionen auszugeben. Gestern ist mir einer bei Rot fast vor das Auto gefahren und hat auch noch geschimpft. Ohne Licht war er natürlich auch unterwegs. Und dafür soll ich bezahlen?",False,"Nein."),
    ("Sarah, 27","Ich fahre gern Rad, aber ehrlich gesagt gibt es bei uns genug Radwege. Das Problem ist eher, dass sie im Winter nicht geräumt werden. Im Januar lag dort zwei Wochen lang Eis, und alle sind auf die Straße ausgewichen. Dafür muss man nichts Neues bauen, da genügt jemand mit einem Besen und etwas Salz.",False,"Hay suficientes: Nein.")]),
  (("Teilnahmebedingungen · Stadtlauf 10 km","""1. Anmeldung
-Die Anmeldung ist bis zum 30. April online möglich. Nachmeldungen am Veranstaltungstag kosten 10 € zusätzlich, sofern noch Startplätze frei sind.
+Die Anmeldung ist bis zum 30. April online möglich. Nachmeldungen am Veranstaltungstag kosten 10 € zusätzlich, sofern noch Startplätze frei sind. Ihre Anmeldung wird per E-Mail bestätigt. Die Startnummer können Sie am Tag vor dem Lauf von 14 bis 19 Uhr im Rathaus oder am Morgen des Laufs direkt am Start abholen.
 
 2. Startgebühr
-Erwachsene zahlen 25 €, Jugendliche unter 18 Jahren 12 €. In der Gebühr enthalten sind ein Funktions-T-Shirt und die Zeitmessung.
+Erwachsene zahlen 25 €, Jugendliche unter 18 Jahren 12 €. In der Gebühr enthalten sind ein Funktions-T-Shirt und die Zeitmessung. Bezahlt wird bei der Anmeldung mit Karte oder per Überweisung. Wasser, Tee und Obst bekommen alle Läuferinnen und Läufer kostenlos an der Strecke und im Ziel.
 
 3. Teilnahme von Jugendlichen
-Teilnehmende unter 16 Jahren dürfen nur mit schriftlicher Erlaubnis der Eltern starten.
+Teilnehmende unter 16 Jahren dürfen nur mit schriftlicher Erlaubnis der Eltern starten. Die Erlaubnis ist beim Abholen der Startnummer abzugeben. Ein Formular dafür finden Sie auf unserer Internetseite. Für Kinder bis 10 Jahre gibt es am Vormittag einen eigenen Lauf über einen Kilometer.
 
 4. Absage durch Teilnehmende
-Eine Rückerstattung der Gebühr ist nicht möglich. Der Startplatz kann aber bis zum 10. Mai kostenlos auf eine andere Person übertragen werden.
+Eine Rückerstattung der Gebühr ist nicht möglich. Der Startplatz kann aber bis zum 10. Mai kostenlos auf eine andere Person übertragen werden. Schreiben Sie uns dazu bitte eine E-Mail mit dem Namen und dem Geburtsdatum der neuen Person. Nach diesem Datum können wir keine Änderungen mehr annehmen.
 
 5. Absage durch den Veranstalter
-Muss der Lauf wegen Unwetters abgesagt werden, wird die Gebühr nicht zurückgezahlt. Die Teilnehmenden erhalten jedoch einen Gutschein für den Lauf im nächsten Jahr.""","Sie möchten am Stadtlauf teilnehmen."),
+Muss der Lauf wegen Unwetters abgesagt werden, wird die Gebühr nicht zurückgezahlt. Die Teilnehmenden erhalten jedoch einen Gutschein für den Lauf im nächsten Jahr. Über eine Absage informieren wir so früh wie möglich im Internet und im Radio. Bei leichtem Regen findet der Lauf statt. Bitte achten Sie auf Ihre Gesundheit und starten Sie nur, wenn Sie sich fit fühlen.""","Sie möchten am Stadtlauf teilnehmen."),
   [("Sie melden sich erst am Tag des Laufs an. Sie bezahlen als Erwachsener …",["35 €.","25 €.","10 €."],"25 € + 10 € de recargo."),
    ("Ihr Sohn ist 15. Er …",["braucht eine Erlaubnis von Ihnen.","darf nicht teilnehmen.","bezahlt 25 €."],"Menores de 16 con permiso escrito; paga 12 €."),
    ("Sie sind krank und können nicht laufen. Sie …",["können Ihren Platz einer anderen Person geben.","bekommen das ganze Geld von uns zurück.","bekommen einen Gutschein."],"Se puede transferir gratis hasta el 10 de mayo."),
@@ -781,34 +781,34 @@ Nicht alle Bürger sind begeistert. Einige beschweren sich, die Wiesen sähen un
    ("Der Imker …",["arbeitet ohne Bezahlung.","ist bei der Stadt angestellt.","verkauft den Honig für sich selbst."],"Ehrenamtlich; el dinero va a nuevas praderas."),
    ("Die Stadt will Schilder aufstellen, weil …",["manche Bürger die Wiesen nicht schön finden.","die Wiesen in Zukunft viel öfter gemäht werden sollen.","Bienen gefährlich sind."],"Algunos dicen que parecen desordenadas.")])),
  ("""a  Kochkurs „Orientalische Küche“
-Vier Abende, mit Einkauf auf dem Markt. Vegetarische Gerichte.
+Vier Abende, mit Einkauf auf dem Markt. Vegetarische Gerichte. Unsere Köchin kommt aus Marokko und erzählt beim Kochen viel über ihr Land. Rezeptheft und Getränke sind im Preis enthalten.
 
 b  Wanderverein Höhenweg
-Geführte Tageswanderungen jeden zweiten Sonntag, auch für Familien mit Kindern.
+Geführte Tageswanderungen jeden zweiten Sonntag, auch für Familien mit Kindern. Wir gehen langsam und machen viele Pausen. Treffpunkt ist um 9 Uhr am Bahnhof, Mittagessen bitte selbst mitbringen.
 
 c  Imkerei Honigtopf
-Schnupperkurs Bienenhaltung: drei Samstage im Frühjahr.
+Schnupperkurs Bienenhaltung: drei Samstage im Frühjahr. Schutzkleidung bekommen Sie von uns. Am Ende dürfen Sie ein Glas aus eigener Arbeit mit nach Hause nehmen.
 
 d  Nachbarschaftshilfe
-Wir suchen Menschen, die älteren Nachbarn beim Einkaufen helfen.
+Wir suchen Menschen, die älteren Nachbarn beim Einkaufen helfen. Ein bis zwei Stunden pro Woche reichen schon. Wir zahlen Ihnen die Fahrkarte und treffen uns einmal im Monat.
 
 e  Second-Hand-Fahrräder
-Geprüfte gebrauchte Räder mit sechs Monaten Garantie.
+Geprüfte gebrauchte Räder mit sechs Monaten Garantie. Vom Kinderrad bis zum Rennrad finden Sie bei uns fast alles, nur ohne Motor. Probefahrten sind jederzeit möglich.
 
 f  Yoga am Morgen
-Vor der Arbeit: Mo, Mi, Fr 6.30–7.30 Uhr im Stadtpark, bei Regen in der Halle.
+Vor der Arbeit: Mo, Mi, Fr 6.30–7.30 Uhr im Stadtpark, bei Regen in der Halle. Alle Übungen sind auch für Ungeübte geeignet. Bringen Sie eine Matte mit, Duschen gibt es im Sportheim nebenan.
 
 g  Spieleabend im Café Würfel
-Brettspiele für Erwachsene, jeden Donnerstag, neue Gesichter willkommen.
+Brettspiele für Erwachsene, jeden Donnerstag, neue Gesichter willkommen. Ab 19 Uhr erklären wir an jedem Tisch ein anderes Spiel. Sie müssen nichts mitbringen und sich nicht anmelden.
 
 h  Gitarrenkurs für Jugendliche
-12–16 Jahre, in kleinen Gruppen, Leihgitarren vorhanden.
+12–16 Jahre, in kleinen Gruppen, Leihgitarren vorhanden. Wir spielen bekannte Lieder aus dem Radio. Der Unterricht ist dienstags um 16 Uhr, in den Ferien ist frei.
 
 i  Stadtgärtnerei
-Gemeinschaftsgarten: Beete für Hobbygärtner zu vergeben.
+Gemeinschaftsgarten: Beete für Hobbygärtner zu vergeben. Wasser und Werkzeug sind vorhanden. Unsere Gärtnerin zeigt Ihnen gern, was im Frühling in die Erde muss.
 
 j  Erste-Hilfe-Kurs
-Für den Führerschein, Samstag 8–16 Uhr.""",
+Für den Führerschein, Samstag 8–16 Uhr. Bitte bringen Sie Ihren Ausweis mit. Die Bescheinigung bekommen Sie direkt am Ende des Tages.""",
   ("Ihr Freund möchte vor der Arbeit Sport machen.","f"),
   [("Ihre Tochter (14) möchte Gitarre spielen, hat aber kein Instrument.","h","Grupo 12–16, guitarras de préstamo."),
    ("Ein Kollege ist neu in der Stadt und möchte abends Leute kennenlernen.","g","Noche de juegos, nuevas caras bienvenidas."),
@@ -827,19 +827,19 @@ Für den Führerschein, Samstag 8–16 Uhr.""",
    ("Gerd, 72","Statt die Preise zu erhöhen, sollte man lieber die Tierhaltung kontrollieren. Höhere Preise allein ändern nichts. Ich habe früher selbst Schweine gehalten und weiß, wie es in manchen Ställen aussieht. Da müsste viel öfter jemand vorbeikommen und nachschauen, und zwar ohne vorher anzurufen.",False,"Nein: controles en vez de precios."),
    ("Elif, 28","Ich verstehe die Argumente, aber ich habe drei Kinder. Ich kann mir einfach nicht leisten, dass Lebensmittel noch teurer werden. Letzten Monat waren Milch, Brot und Obst wieder ein paar Cent teurer, und am Ende der Woche ist mein Geldbeutel leer. Von guten Argumenten werden meine Kinder leider nicht satt.",False,"Nein.")]),
  (("Nutzungsbedingungen · Carsharing Stadtmobil","""1. Registrierung
-Voraussetzung für die Nutzung ist ein gültiger Führerschein, den Sie seit mindestens einem Jahr besitzen. Die Registrierung kostet einmalig 29 €.
+Voraussetzung für die Nutzung ist ein gültiger Führerschein, den Sie seit mindestens einem Jahr besitzen. Die Registrierung kostet einmalig 29 €. Zur Registrierung kommen Sie bitte mit Führerschein und Ausweis in unser Büro am Hauptbahnhof. Danach erhalten Sie Ihre Zugangsdaten für die App. Diese dürfen Sie nicht an andere Personen weitergeben.
 
 2. Buchung
-Fahrzeuge können über die App bis zu 30 Tage im Voraus gebucht werden. Eine Stornierung ist bis eine Stunde vor Fahrtbeginn kostenlos.
+Fahrzeuge können über die App bis zu 30 Tage im Voraus gebucht werden. Eine Stornierung ist bis eine Stunde vor Fahrtbeginn kostenlos. Danach müssen Sie die erste Stunde bezahlen. Wenn Sie länger fahren möchten, können Sie die Buchung unterwegs verlängern, sofern das Auto noch frei ist.
 
 3. Preise
-Pro Stunde berechnen wir 3,50 €, zusätzlich 0,30 € pro Kilometer. Benzin ist im Preis enthalten. Tanken Sie unterwegs, bezahlen Sie mit der Tankkarte im Fahrzeug.
+Pro Stunde berechnen wir 3,50 €, zusätzlich 0,30 € pro Kilometer. Benzin ist im Preis enthalten. Tanken Sie unterwegs, bezahlen Sie mit der Tankkarte im Fahrzeug. Die Rechnung kommt am Monatsende per E-Mail. Strafen für falsches Parken oder zu schnelles Fahren bezahlen Sie natürlich selbst.
 
 4. Rückgabe
-Das Fahrzeug muss pünktlich an seinem Stellplatz zurückgegeben werden. Bei Verspätung berechnen wir 10 € pro angefangene halbe Stunde.
+Das Fahrzeug muss pünktlich an seinem Stellplatz zurückgegeben werden. Bei Verspätung berechnen wir 10 € pro angefangene halbe Stunde. Stellen Sie das Auto mit mindestens einem Viertel vollem Tank ab und schließen Sie alle Fenster. Ist der Stellplatz besetzt, rufen Sie bitte unsere Hotline an.
 
 5. Sauberkeit
-Rauchen und der Transport von Tieren ohne Transportbox sind nicht erlaubt. Bei starker Verschmutzung berechnen wir eine Reinigungsgebühr von 50 €.""","Sie möchten sich bei einem Carsharing-Anbieter anmelden."),
+Rauchen und der Transport von Tieren ohne Transportbox sind nicht erlaubt. Bei starker Verschmutzung berechnen wir eine Reinigungsgebühr von 50 €. Bitte schauen Sie sich das Auto vor jeder Fahrt kurz an und melden Sie Schäden sofort über die App. Vergessene Gegenstände können Sie eine Woche lang in unserem Büro abholen.""","Sie möchten sich bei einem Carsharing-Anbieter anmelden."),
   [("Sie haben Ihren Führerschein seit sechs Monaten. Sie …",["können sich noch nicht registrieren.","können sich für 29 € registrieren.","können das Auto nur eine Stunde nutzen."],"Hace falta un año de carné."),
    ("Sie fahren zwei Stunden und 50 Kilometer. Das kostet …",["22 €.","7 €.","15 €."],"2 × 3,50 € + 50 × 0,30 € = 22 €."),
    ("Sie müssen unterwegs tanken. Sie …",["bezahlen mit einer Karte, die im Auto liegt.","bezahlen selbst und bekommen das Geld zurück.","dürfen nicht tanken."],"Tarjeta de combustible del coche."),
@@ -883,34 +883,34 @@ Die Nachfrage ist größer als das Angebot. Im letzten Sommer mussten viele Inte
    ("Die Teilnehmer …",["müssen die Fahrt mit der Bergbahn bezahlen.","müssen die Rollstühle mieten.","bezahlen die Helfer."],"Las sillas son gratis; el teleférico, no."),
    ("Der Verein sucht Helfer, die …",["körperlich fit sind.","Medizin studieren.","Erfahrung mit Rollstühlen haben."],"No hacen falta conocimientos, solo buena forma física.")])),
  ("""a  Theater im Hof
-Improvisationstheater zum Mitmachen, Workshop für Anfänger am Wochenende.
+Improvisationstheater zum Mitmachen, Workshop für Anfänger am Wochenende. Einen Text müssen Sie nicht lernen, denn alles entsteht im Moment. Am Sonntagabend zeigen wir das Ergebnis unseren Freunden.
 
 b  Tierpension Waldblick
-Hunde und Katzen in Urlaubsbetreuung, mit großem Auslauf.
+Hunde und Katzen in Urlaubsbetreuung, mit großem Auslauf. Sie bekommen jeden Tag ein Foto auf Ihr Handy. Für die Ferien sollten Sie den Platz früh reservieren.
 
 c  Schreibwerkstatt
-Kreatives Schreiben: Geschichten und Gedichte, fünf Abende, Leitung: eine Autorin.
+Kreatives Schreiben: Geschichten und Gedichte, fünf Abende, Leitung: eine Autorin. Sie bekommen zu jedem Text eine persönliche Rückmeldung. Am Ende drucken wir ein kleines Buch mit allen Arbeiten.
 
 d  Fahrradtouren Weinland
-Geführte Radtouren mit Weinprobe, auch mit E-Bike.
+Geführte Radtouren mit Weinprobe, auch mit E-Bike. Wir fahren höchstens vierzig Kilometer am Tag und haben viel Zeit. Ihr Gepäck bringt unser Bus zum Hotel.
 
 e  Elternschule
-Kurs „Erste Hilfe am Kind“: Was tun bei Fieber, Verbrennungen, Unfällen?
+Kurs „Erste Hilfe am Kind“: Was tun bei Fieber, Verbrennungen, Unfällen? Eine Kinderärztin erklärt alles einfach und übt mit Ihnen an einer Puppe. Ihre Kleinen dürfen Sie gern mitbringen.
 
 f  Umzugsfirma Blitz
-Komplettservice inklusive Ein- und Auspacken. Auch Klaviertransport.
+Komplettservice inklusive Ein- und Auspacken. Auch Klaviertransport. Wir bringen Kartons mit und bauen Schränke und Betten wieder auf. Der Preis steht vorher fest.
 
 g  Fotostudio Moment
-Familienfotos im Studio oder draußen, auch Babyfotos.
+Familienfotos im Studio oder draußen, auch Babyfotos. Wir haben viel Geduld, auch wenn jemand nicht stillsitzen will. Die besten zwanzig Bilder bekommen Sie digital.
 
 h  Computerclub 60+
-Fotos am Computer bearbeiten und Fotobücher erstellen.
+Fotos am Computer bearbeiten und Fotobücher erstellen. Wir treffen uns mittwochs um 10 Uhr. Eigene Geräte sind nicht nötig, aber bringen Sie gern Ihre Bilder mit.
 
 i  Nähcafé
-Kleider ändern und reparieren lassen, während Sie Kaffee trinken.
+Kleider ändern und reparieren lassen, während Sie Kaffee trinken. Kleine Arbeiten dauern etwa eine halbe Stunde. Unsere Schneiderin berät Sie auch, wenn etwas gar nicht mehr passt.
 
 j  Kanuschule Wildwasser
-Kajakkurse für Anfänger, nur Mai–September.""",
+Kajakkurse für Anfänger, nur Mai–September. Boot, Helm und Anzug bekommen Sie von uns. Im Winter ist die Schule geschlossen, denn der Fluss ist dann zu gefährlich.""",
   ("Ihre Tante (68) möchte aus ihren Urlaubsfotos ein Buch machen.","h"),
   [("Ihre Freunde ziehen um und haben ein Klavier.","f","Mudanza con transporte de piano."),
    ("Sie schreiben gern Geschichten und möchten von einer Profi lernen.","c","Taller de escritura con una autora."),
@@ -929,19 +929,19 @@ Kajakkurse für Anfänger, nur Mai–September.""",
    ("Monika, 55","Mit 16 darf man noch keinen Vertrag unterschreiben und kein Auto fahren. Warum soll man dann über die Regierung entscheiden? Meine Enkelin ist sechzehn und ein kluges Mädchen, aber sie vergisst jeden zweiten Tag ihren Schlüssel. Zwei Jahre mehr Erfahrung tun da bestimmt jedem gut.",False,"Nein."),
    ("Erik, 20","Ich hätte mit 16 wahrscheinlich gewählt, was meine Eltern wählen. Das ist doch keine eigene Entscheidung. Beim Abendessen hat mein Vater gesagt, was richtig ist, und ich habe das geglaubt. Erst als ich ausgezogen bin, habe ich angefangen, selbst nachzudenken und auch andere Zeitungen zu lesen.",False,"Nein.")]),
  (("Hausordnung · Kleingartenverein Sonnenland","""1. Ruhezeiten
-Lärmende Arbeiten (Rasenmähen, Sägen) sind werktags von 13 bis 15 Uhr sowie nach 19 Uhr und an Sonn- und Feiertagen ganztägig verboten.
+Lärmende Arbeiten (Rasenmähen, Sägen) sind werktags von 13 bis 15 Uhr sowie nach 19 Uhr und an Sonn- und Feiertagen ganztägig verboten. Auch Musik darf in dieser Zeit nur so laut sein, dass sie im Nachbargarten nicht zu hören ist. Leise Arbeiten wie Gießen oder Pflanzen sind jederzeit möglich.
 
 2. Bepflanzung
-Mindestens ein Drittel der Gartenfläche ist für den Anbau von Obst und Gemüse zu nutzen. Bäume dürfen eine Höhe von vier Metern nicht überschreiten.
+Mindestens ein Drittel der Gartenfläche ist für den Anbau von Obst und Gemüse zu nutzen. Bäume dürfen eine Höhe von vier Metern nicht überschreiten. Auf der übrigen Fläche können Sie Blumen pflanzen oder eine Wiese anlegen. Chemische Mittel gegen Unkraut sind im ganzen Verein nicht erlaubt.
 
 3. Gartenlaube
-Die Laube darf nicht als dauernde Wohnung genutzt werden. Übernachtungen sind gelegentlich erlaubt.
+Die Laube darf nicht als dauernde Wohnung genutzt werden. Übernachtungen sind gelegentlich erlaubt. Bevor Sie eine neue Laube bauen oder eine vorhandene vergrößern, brauchen Sie die schriftliche Erlaubnis des Vorstands. Die Größe von 24 Quadratmetern darf dabei nicht überschritten werden.
 
 4. Wasser
-Das Wasser wird über einen eigenen Zähler abgerechnet. Im Winter (November bis März) ist die Wasserleitung abgestellt.
+Das Wasser wird über einen eigenen Zähler abgerechnet. Im Winter (November bis März) ist die Wasserleitung abgestellt. Bitte sammeln Sie Regenwasser zum Gießen, wenn das möglich ist. Vor dem ersten Frost müssen Sie Ihre Leitungen selbst leeren, damit sie nicht kaputtgehen.
 
 5. Gemeinschaftsarbeit
-Jedes Mitglied leistet im Jahr fünf Stunden Gemeinschaftsarbeit, z. B. Hecken schneiden oder Wege pflegen. Für jede nicht geleistete Stunde sind 15 € zu zahlen.""","Sie haben einen Kleingarten gepachtet."),
+Jedes Mitglied leistet im Jahr fünf Stunden Gemeinschaftsarbeit, z. B. Hecken schneiden oder Wege pflegen. Für jede nicht geleistete Stunde sind 15 € zu zahlen. Die Termine finden an vier Samstagen statt und werden im Frühjahr am Vereinshaus ausgehängt. Wer krank ist oder aus einem anderen Grund nicht helfen kann, darf auch eine andere Person schicken.""","Sie haben einen Kleingarten gepachtet."),
   [("Am Sonntagnachmittag möchten Sie den Rasen mähen. Das …",["ist nicht erlaubt.","ist ab 15 Uhr erlaubt.","ist bis 19 Uhr erlaubt."],"Domingos y festivos, prohibido todo el día."),
    ("In Ihrem Garten …",["müssen Sie auch Obst oder Gemüse anbauen.","dürfen Sie nur Blumen pflanzen.","dürfen keine Bäume stehen."],"Al menos un tercio para frutas y verduras."),
    ("In der Gartenlaube …",["dürfen Sie ab und zu übernachten.","dürfen Sie das ganze Jahr wohnen.","dürfen Sie nie übernachten."],"Ocasionalmente sí."),
@@ -984,34 +984,34 @@ Am Ende des Schuljahres schreiben die Jugendlichen einen Bericht über eine Pers
    ("Die Lehrerin hatte die Idee, weil …",["viele Jugendliche wenig Kontakt zu Älteren hatten.","die Senioren aus dem Heim sich das gewünscht hatten.","die Schüler das Heim kannten."],"Muchos no tenían contacto con mayores."),
    ("Nach dem Projekt …",["bleiben viele Jugendliche mit den Senioren in Kontakt.","schreiben alle Schüler ein Buch.","arbeiten viele Schüler im Seniorenheim."],"Siguen visitándolos.")])),
  ("""a  Stadtbibliothek
-Vorlesestunde für Kinder von 3 bis 6 Jahren, jeden Mittwoch 16 Uhr.
+Vorlesestunde für Kinder von 3 bis 6 Jahren, jeden Mittwoch 16 Uhr. Danach wird gemalt oder gebastelt. Eltern können in der Zeit in unserem Café warten. Der Eintritt ist frei.
 
 b  Kunstschule Pinsel
-Malkurse für Erwachsene, auch für Menschen, die nie gemalt haben.
+Malkurse für Erwachsene, auch für Menschen, die nie gemalt haben. Unsere Lehrerin zeigt Ihnen zuerst einfache Techniken. Farben, Pinsel und Papier stellen wir zur Verfügung.
 
 c  Volkshochschule
-Kurs „Deutsch für den Beruf“, Niveau B2, abends.
+Kurs „Deutsch für den Beruf“, Niveau B2, abends. Sie üben Gespräche mit Kollegen, Telefonieren und Berichte. Ein kurzer Test vor dem Kurs ist notwendig.
 
 d  Fitnessstudio Vital
-Probetraining kostenlos, Kinderbetreuung während des Trainings.
+Probetraining kostenlos, Kinderbetreuung während des Trainings. Moderne Geräte, viele Kurse und eine kleine Sauna warten auf Sie. Unsere Betreuerinnen spielen mit Kindern ab einem Jahr.
 
 e  Seniorentreff
-Tanznachmittag jeden Dienstag mit Live-Musik, Kaffee und Kuchen.
+Tanznachmittag jeden Dienstag mit Live-Musik, Kaffee und Kuchen. Partner müssen Sie nicht mitbringen, bei uns findet sich immer jemand. Der Eintritt kostet vier Euro.
 
 f  Reisebüro Fernweh
-Gruppenreisen für Alleinreisende, auch ohne Einzelzimmerzuschlag.
+Gruppenreisen für Alleinreisende, auch ohne Einzelzimmerzuschlag. Sie reisen mit höchstens fünfzehn Personen und einer erfahrenen Leitung. Vor der Abfahrt lernen sich alle bei einem Abendessen kennen.
 
 g  Schuldnerberatung
-Kostenlose Beratung bei Geldproblemen, Termin nötig.
+Kostenlose Beratung bei Geldproblemen, Termin nötig. Wir ordnen mit Ihnen Ihre Briefe und Rechnungen. Alles, was Sie uns erzählen, bleibt unter uns.
 
 h  Hundefriseur Wuff
-Waschen, Schneiden, Krallen schneiden.
+Waschen, Schneiden, Krallen schneiden. Auch ängstliche Tiere sind bei uns in guten Händen. Bitte rufen Sie an, wir arbeiten nur nach Termin.
 
 i  Repair-Café
-Elektrogeräte und Fahrräder reparieren, jeden letzten Samstag im Monat.
+Elektrogeräte und Fahrräder reparieren, jeden letzten Samstag im Monat. Unsere freiwilligen Helfer arbeiten mit Ihnen zusammen und erklären jeden Schritt. Sie zahlen nur neue Teile.
 
 j  Gemeinschaftsgarten Grün
-Mitmachen erwünscht! Gartenwerkzeug wird gestellt.""",
+Mitmachen erwünscht! Gartenwerkzeug wird gestellt. Jeden Donnerstag ab 17 Uhr pflanzen und ernten wir gemeinsam. Was wächst, wird unter allen geteilt.""",
   ("Ihre Kollegin muss für ihre Arbeit besser Deutsch sprechen.","c"),
   [("Ihr Onkel ist verwitwet und möchte gern verreisen, aber nicht allein.","f","Viajes en grupo para quien viaja solo."),
    ("Ihre Mutter (72) tanzt gern.","e","Baile los martes."),
@@ -1030,19 +1030,19 @@ Mitmachen erwünscht! Gartenwerkzeug wird gestellt.""",
    ("Uwe, 57","Früher hatten wir den Sonntag frei und haben trotzdem gut gelebt. Heute rennen alle nur noch dem Geld hinterher. Ich wäre für strengere Regeln. Mein Vater hat nach dem Essen eine Stunde geschlafen, danach sind wir alle spazieren gegangen. Meine Tochter dagegen bekommt am Samstagabend eine Nachricht, dass sie am nächsten Morgen kommen soll.",True,"Ja."),
    ("Lara, 35","Ich arbeite in der IT und manchmal muss ich am Sonntag ein Problem lösen. Das gehört einfach dazu. Neulich saß ich mit dem Laptop auf dem Spielplatz und habe einen Server neu gestartet, während mein Sohn gerutscht ist. Dafür bin ich dann am Montag erst um elf ins Büro gegangen.",False,"Nein.")]),
  (("Teilnahmebedingungen · Sprachreise nach Malta","""1. Leistungen
-Im Preis enthalten sind 20 Unterrichtsstunden pro Woche, Unterkunft in einer Gastfamilie mit Halbpension sowie der Transfer vom und zum Flughafen. Der Flug ist nicht enthalten.
+Im Preis enthalten sind 20 Unterrichtsstunden pro Woche, Unterkunft in einer Gastfamilie mit Halbpension sowie der Transfer vom und zum Flughafen. Der Flug ist nicht enthalten. Auch das Lehrbuch und ein Stadtrundgang am ersten Tag gehören dazu. Weitere Ausflüge können Sie vor Ort buchen. Bitte nennen Sie uns Ihre Ankunftszeit, sobald Sie die Reise gebucht haben.
 
 2. Unterkunft
-Die Unterbringung erfolgt im Doppelzimmer mit einem anderen Teilnehmer. Ein Einzelzimmer ist gegen einen Aufpreis von 80 € pro Woche möglich.
+Die Unterbringung erfolgt im Doppelzimmer mit einem anderen Teilnehmer. Ein Einzelzimmer ist gegen einen Aufpreis von 80 € pro Woche möglich. Alle Familien wohnen höchstens dreißig Minuten von der Schule entfernt. Wenn Sie etwas nicht essen dürfen, teilen Sie uns das bitte schon bei der Anmeldung mit.
 
 3. Altersgrenze
-Teilnehmende müssen mindestens 18 Jahre alt sein. Für Jugendliche zwischen 14 und 17 Jahren bieten wir ein eigenes Programm an.
+Teilnehmende müssen mindestens 18 Jahre alt sein. Für Jugendliche zwischen 14 und 17 Jahren bieten wir ein eigenes Programm an. Dieses findet in einem anderen Gebäude statt und wird rund um die Uhr betreut. Informationen dazu schicken wir Ihnen gern zu.
 
 4. Einstufung
-Vor Kursbeginn ist online ein Einstufungstest zu machen. Wer den Test nicht macht, wird am ersten Kurstag eingestuft und verliert dadurch einen Teil des Unterrichts.
+Vor Kursbeginn ist online ein Einstufungstest zu machen. Wer den Test nicht macht, wird am ersten Kurstag eingestuft und verliert dadurch einen Teil des Unterrichts. Den Link bekommen Sie zwei Wochen vor der Abreise. Der Test dauert etwa vierzig Minuten. In einer Gruppe lernen höchstens zwölf Personen mit ähnlichen Kenntnissen.
 
 5. Zertifikat
-Am Ende des Kurses erhalten alle Teilnehmenden, die mindestens 80 % des Unterrichts besucht haben, ein Zertifikat.""","Sie möchten eine Sprachreise buchen."),
+Am Ende des Kurses erhalten alle Teilnehmenden, die mindestens 80 % des Unterrichts besucht haben, ein Zertifikat. Darauf stehen Ihr Niveau und die Zahl der Stunden. Wer krank ist, sollte sich im Büro der Schule melden und später ein ärztliches Attest zeigen.""","Sie möchten eine Sprachreise buchen."),
   [("Was müssen Sie selbst organisieren?",["den Flug","den Weg vom Flughafen","das Abendessen"],"El vuelo no está incluido."),
    ("Sie möchten allein in einem Zimmer schlafen. Sie …",["müssen mehr bezahlen.","bekommen das automatisch.","können das nicht."],"80 € más por semana."),
    ("Ihre Tochter ist 16. Sie …",["kann an einem anderen Programm teilnehmen.","kann mit Ihnen den Kurs machen.","darf in diesem Alter noch nicht nach Malta reisen."],"Programa propio para 14–17."),
@@ -1086,34 +1086,34 @@ Das Angebot kommt gut an: In den ersten drei Monaten kamen über 40.000 Kunden. 
    ("Die Elektrogeräte …",["werden vorher kontrolliert.","sind alle neu.","haben keine Garantie."],"Revisados en un taller propio, con garantía de un año."),
    ("Die Kunden …",["kommen aus verschiedenen Gründen.","haben alle wenig Geld.","sind vor allem Studierende aus der Stadt."],"Tanto gente con poco dinero como gente que quiere consumir sostenible.")])),
  ("""a  Ferienwohnung Seeblick
-Für 2–4 Personen, Haustiere erlaubt, Mindestaufenthalt eine Woche.
+Für 2–4 Personen, Haustiere erlaubt, Mindestaufenthalt eine Woche. Nur fünfzig Meter bis zum Wasser, mit kleiner Küche und Terrasse. Bettwäsche und Handtücher sind im Preis enthalten.
 
 b  Jugendherberge Burg
-Klassenfahrten und Gruppenreisen, Programm mit Ritterspielen.
+Klassenfahrten und Gruppenreisen, Programm mit Ritterspielen. Vollpension und Zimmer für vier bis acht Personen. Lehrkräfte bekommen ein eigenes Zimmer, Lunchpakete sind möglich.
 
 c  Hotel Bergfrieden
-Wellnesshotel nur für Erwachsene, Massage und Yoga inklusive.
+Wellnesshotel nur für Erwachsene, Massage und Yoga inklusive. Genießen Sie die Ruhe, ein großes Schwimmbad und feine Küche. Unser Paket für zwei Nächte ist besonders beliebt.
 
 d  Campingplatz Waldsee
-Stellplätze für Wohnmobile, Strom und Wasser, ganzjährig geöffnet.
+Stellplätze für Wohnmobile, Strom und Wasser, ganzjährig geöffnet. Duschen und Toiletten sind beheizt. In unserem kleinen Laden bekommen Sie jeden Morgen frische Brötchen.
 
 e  Pension Stadtmitte
-Günstige Einzelzimmer für Geschäftsreisende, Frühstück ab 6 Uhr.
+Günstige Einzelzimmer für Geschäftsreisende, Frühstück ab 6 Uhr. Nur drei Minuten vom Bahnhof entfernt, mit schnellem Internet und Schreibtisch in jedem Zimmer. Rechnung auf Wunsch per E-Mail.
 
 f  Bauernhofurlaub Familie Huber
-Kinder helfen im Stall, Ponyreiten inklusive. Nur in den Ferien.
+Kinder helfen im Stall, Ponyreiten inklusive. Nur in den Ferien. Sie wohnen in gemütlichen Zimmern über der alten Scheune. Morgens gibt es Milch und Eier von unseren Tieren.
 
 g  Berghütte Gipfelglück
-Übernachtung im Schlafsaal, nur für Wanderer mit Reservierung.
+Übernachtung im Schlafsaal, nur für Wanderer mit Reservierung. Der Aufstieg dauert etwa vier Stunden. Abends kocht der Wirt für alle, um 22 Uhr geht das Licht aus.
 
 h  Hausboot Havel
-Boot mieten ohne Führerschein, für bis zu sechs Personen.
+Boot mieten ohne Führerschein, für bis zu sechs Personen. Vor der Abfahrt üben Sie eine Stunde mit unserem Personal. Küche, Dusche und sogar ein Grill sind an Bord.
 
 i  Schlosshotel
-Hochzeiten und Feiern mit bis zu 150 Gästen, eigene Kapelle.
+Hochzeiten und Feiern mit bis zu 150 Gästen, eigene Kapelle. Unser Team plant mit Ihnen das Menü, die Musik und die Blumen. Besichtigung nur nach Anmeldung.
 
 j  Seniorenreisen Sonnenschein
-Betreute Reisen mit Arzt an Bord, Busreisen in ganz Europa.""",
+Betreute Reisen mit Arzt an Bord, Busreisen in ganz Europa. Wir holen Sie zu Hause ab und tragen Ihr Gepäck. Die Tagesprogramme sind ruhig und haben viele Pausen.""",
   ("Ihre Kollegin muss oft beruflich in die Stadt und sucht ein günstiges Zimmer.","e"),
   [("Ihre Großeltern möchten verreisen, aber nur mit medizinischer Begleitung.","j","Viajes con médico a bordo."),
    ("Sie wollen mit Ihrem Hund eine Woche am See verbringen.","a","Admite mascotas, mínimo una semana."),
@@ -1132,19 +1132,19 @@ Betreute Reisen mit Arzt an Bord, Busreisen in ganz Europa.""",
    ("Thomas, 49","Ich war auf einer Schule in England und hatte eine Uniform. Das war für mich nie ein Problem, im Gegenteil: Wir waren stolz darauf. Auch zu Hause gab es deshalb nie Diskussionen. Und am Wochenende haben wir uns doppelt gefreut, wenn wir unsere eigenen Sachen anziehen durften. Meine alte Krawatte habe ich heute noch.",True,"Ja."),
    ("Jana, 14","Bei uns gibt es keine Uniform, aber ich finde es auch so okay. Ich sehe keinen Grund, etwas zu ändern. In unserer Klasse zieht jeder an, was er will, und niemand sagt etwas dazu. Meine Freundin trägt immer Schwarz, ich mag bunte Sachen, und wir sitzen trotzdem nebeneinander.",False,"Nein.")]),
  (("Regeln für die Nutzung · Gemeinschaftsraum Wohnanlage Lindenstraße","""1. Reservierung
-Der Gemeinschaftsraum kann von allen Mietern für private Feiern reserviert werden. Die Reservierung erfolgt über die Liste beim Hausmeister, höchstens drei Monate im Voraus.
+Der Gemeinschaftsraum kann von allen Mietern für private Feiern reserviert werden. Die Reservierung erfolgt über die Liste beim Hausmeister, höchstens drei Monate im Voraus. Bitte tragen Sie Ihren Namen, das Datum und die Zahl der Gäste ein. Es dürfen höchstens vierzig Personen im Raum sein. Können Sie den Termin nicht wahrnehmen, streichen Sie ihn bitte frühzeitig.
 
 2. Kosten
-Die Nutzung ist kostenlos. Es wird jedoch eine Kaution von 100 € verlangt, die nach der Kontrolle des Raums zurückgezahlt wird.
+Die Nutzung ist kostenlos. Es wird jedoch eine Kaution von 100 € verlangt, die nach der Kontrolle des Raums zurückgezahlt wird. Das Geld geben Sie beim Abholen des Schlüssels ab. Ist etwas kaputt oder schmutzig, wird ein Teil davon einbehalten.
 
 3. Zeiten
-Feiern müssen um 22 Uhr enden. Am Freitag und Samstag ist eine Verlängerung bis 24 Uhr möglich, wenn die Fenster geschlossen bleiben.
+Feiern müssen um 22 Uhr enden. Am Freitag und Samstag ist eine Verlängerung bis 24 Uhr möglich, wenn die Fenster geschlossen bleiben. An den übrigen Tagen gibt es keine Ausnahmen, auch nicht vor Feiertagen. Bitte verlassen Sie das Haus leise und sprechen Sie nicht laut im Treppenhaus.
 
 4. Reinigung
-Der Raum ist bis 12 Uhr am folgenden Tag gereinigt zu übergeben. Putzmittel stehen im Schrank zur Verfügung.
+Der Raum ist bis 12 Uhr am folgenden Tag gereinigt zu übergeben. Putzmittel stehen im Schrank zur Verfügung. Dazu gehören auch die Küche und die Toilette. Stühle und Tische sind wieder an ihren Platz zu stellen. Ihren Müll nehmen Sie bitte mit und werfen ihn in die eigenen Tonnen.
 
 5. Musik
-Musik ist nur in Zimmerlautstärke erlaubt. Die Nutzung einer Musikanlage ist nicht gestattet.""","Sie möchten in Ihrer Wohnanlage eine Feier machen."),
+Musik ist nur in Zimmerlautstärke erlaubt. Die Nutzung einer Musikanlage ist nicht gestattet. Bei Beschwerden der Nachbarn kann der Hausmeister eine Feier beenden. Wer sich wiederholt nicht an die Regeln hält, darf den Raum ein Jahr lang nicht mehr reservieren.""","Sie möchten in Ihrer Wohnanlage eine Feier machen."),
   [("Sie möchten den Raum für eine Feier in fünf Monaten reservieren. Das …",["ist noch nicht möglich.","ist sofort möglich.","kostet 100 €."],"Máximo tres meses antes."),
    ("Die Kaution …",["bekommen Sie zurück, wenn alles in Ordnung ist.","ist die Miete für den Raum.","müssen Sie nicht bezahlen."],"Se devuelve tras revisar la sala."),
    ("Sie feiern an einem Samstag. Sie können …",["bis Mitternacht feiern, wenn die Fenster zu bleiben.","bis 22 Uhr feiern.","so lange feiern, wie Sie möchten."],"Viernes y sábado hasta las 24 h con ventanas cerradas."),
@@ -1188,34 +1188,34 @@ Für viele Bewohner ist der Kinoabend der Höhepunkt des Monats. Manche singen b
    ("Die Idee hatte …",["ein Student, dessen Großmutter dort wohnt.","die Leiterin des Heims nach einer Reise.","eine Bewohnerin."],"Visitaba a su abuela."),
    ("Die Studierenden brauchen …",["Hilfe, um mehr Heime zu besuchen.","mehr Popcorn.","neue Filme, die für Senioren passen."],"Buscan quien done equipos técnicos.")])),
  ("""a  Ferienkurs Programmieren
-Für Kinder von 9 bis 13 Jahren: eigene Spiele programmieren, eine Woche in den Sommerferien.
+Für Kinder von 9 bis 13 Jahren: eigene Spiele programmieren, eine Woche in den Sommerferien. Laptops sind vorhanden, Vorkenntnisse braucht niemand. Am Freitag zeigen die Kinder ihren Eltern, was sie gemacht haben.
 
 b  Elternberatung
-Hilfe bei Problemen in der Pubertät, kostenlos und vertraulich.
+Hilfe bei Problemen in der Pubertät, kostenlos und vertraulich. Unsere Psychologinnen sprechen mit Ihnen allein oder mit der ganzen Familie. Termine sind meist innerhalb einer Woche möglich.
 
 c  Fahrradwerkstatt für Kinder
-Kinder lernen, ihr Fahrrad selbst zu reparieren. Samstags.
+Kinder lernen, ihr Fahrrad selbst zu reparieren. Samstags. Bitte das eigene Rad mitbringen, Werkzeug haben wir genug. Eltern dürfen zuschauen, aber nicht helfen.
 
 d  Schwimmverein
-Seepferdchen-Kurse für Kinder ab 5 Jahren. Warteliste!
+Seepferdchen-Kurse für Kinder ab 5 Jahren. Warteliste! Der Unterricht ist zweimal pro Woche in der Halle am Ring. Jüngere können wir leider noch nicht aufnehmen.
 
 e  Musikschule
-Instrumentenkarussell: Kinder ab 6 probieren in einem Jahr vier Instrumente aus.
+Instrumentenkarussell: Kinder ab 6 probieren in einem Jahr vier Instrumente aus. Danach fällt die Entscheidung leichter. Die Instrumente gehören der Schule und dürfen zum Üben mit nach Hause.
 
 f  Theaterwerkstatt
-Für Jugendliche ab 14: Wir schreiben und spielen unser eigenes Stück.
+Für Jugendliche ab 14: Wir schreiben und spielen unser eigenes Stück. Ein Schauspieler unterstützt uns bei den Proben. Im Juni zeigen wir das Ergebnis drei Mal vor Publikum.
 
 g  Kindergeburtstag im Museum
-Rätseltour durch das Naturkundemuseum mit Dinosauriern, für 6- bis 10-Jährige.
+Rätseltour durch das Naturkundemuseum mit Dinosauriern, für 6- bis 10-Jährige. Danach gibt es Saft und Kuchen in unserem Café. Bitte melden Sie sich mindestens drei Wochen vorher an.
 
 h  Nachhilfe Mathe
-Einzelunterricht für Oberstufenschüler, Prüfungsvorbereitung.
+Einzelunterricht für Oberstufenschüler, Prüfungsvorbereitung. Unser Lehrer hat selbst viele Jahre an einem Gymnasium gearbeitet. Unterricht bei uns oder online.
 
 i  Kinderkochschule
-Kochen für Kinder ab 8, gesund und lecker, Mittwochnachmittag.
+Kochen für Kinder ab 8, gesund und lecker, Mittwochnachmittag. Alle schneiden, rühren und probieren selbst. Am Schluss wird zusammen gegessen, und jedes Kind bekommt ein kleines Rezeptheft.
 
 j  Waldjugend
-Natur entdecken mit Förster: Tiere beobachten, Bäume pflanzen, ab 10 Jahren.""",
+Natur entdecken mit Förster: Tiere beobachten, Bäume pflanzen, ab 10 Jahren. Wir treffen uns jeden zweiten Samstag bei jedem Wetter. Wichtig sind gute Schuhe und Kleidung, die schmutzig werden darf.""",
   ("Ihr Neffe (11) spielt gern Computerspiele und möchte selbst eins machen.","a"),
   [("Ihre Tochter (15) möchte auf der Bühne stehen.","f","Teatro juvenil desde 14."),
    ("Ihr Sohn (7) liebt Dinosaurier und hat bald Geburtstag.","g","Cumpleaños en el museo con dinosaurios."),
@@ -1234,19 +1234,19 @@ Natur entdecken mit Förster: Tiere beobachten, Bäume pflanzen, ab 10 Jahren.""
    ("Leon, 19","Ich sehe überall Zigarettenkippen auf dem Boden. Wenn man nicht mehr draußen rauchen darf, wären die Städte endlich sauberer. Beim Frühjahrsputz in unserem Viertel haben wir in zwei Stunden einen ganzen Eimer davon gesammelt, die meisten direkt neben dem Spielplatz. Das ist eklig und auch noch giftig.",True,"Ja."),
    ("Angelika, 68","Wer will das denn kontrollieren? Die Polizei hat Wichtigeres zu tun. Ein Gesetz, das niemand durchsetzt, ist sinnlos. Auch das Müllverbot im Stadtpark steht auf einem großen Schild, und daneben liegt der Müll. Ein weiteres Schild an derselben Stelle macht die Welt nicht besser.",False,"Nein.")]),
  (("Garantiebedingungen · Fahrradhaus Speiche","""1. Dauer
-Auf alle neuen Fahrräder geben wir zwei Jahre Garantie ab dem Kaufdatum. Für Akkus von E-Bikes gilt eine Garantie von einem Jahr.
+Auf alle neuen Fahrräder geben wir zwei Jahre Garantie ab dem Kaufdatum. Für Akkus von E-Bikes gilt eine Garantie von einem Jahr. Bitte bewahren Sie den Kassenbon gut auf, denn ohne ihn können wir das Datum nicht prüfen. Wenn Sie das Rad verkaufen, gilt die Garantie auch für den neuen Besitzer.
 
 2. Voraussetzungen
-Die Garantie gilt nur, wenn das Fahrrad nach 300 Kilometern oder spätestens drei Monaten zur kostenlosen ersten Inspektion in unser Geschäft gebracht wird.
+Die Garantie gilt nur, wenn das Fahrrad nach 300 Kilometern oder spätestens drei Monaten zur kostenlosen ersten Inspektion in unser Geschäft gebracht wird. Dabei prüfen wir Schrauben, Licht und Schaltung. Bitte vereinbaren Sie dafür einen Termin, da wir vor allem im Frühling viel zu tun haben.
 
 3. Ausschlüsse
-Nicht von der Garantie erfasst sind Verschleißteile wie Reifen, Bremsbeläge und Ketten sowie Schäden durch Unfälle oder falsche Benutzung.
+Nicht von der Garantie erfasst sind Verschleißteile wie Reifen, Bremsbeläge und Ketten sowie Schäden durch Unfälle oder falsche Benutzung. Auch wenn Sie selbst Teile umbauen oder das Rad in einer anderen Werkstatt verändern lassen, können Sie keine Garantie mehr verlangen.
 
 4. Ablauf
-Im Garantiefall bringen Sie das Fahrrad mit dem Kassenbon in unser Geschäft. Die Reparatur erfolgt in der Regel innerhalb von fünf Werktagen. Auf Wunsch stellen wir Ihnen in dieser Zeit ein Leihfahrrad zur Verfügung.
+Im Garantiefall bringen Sie das Fahrrad mit dem Kassenbon in unser Geschäft. Die Reparatur erfolgt in der Regel innerhalb von fünf Werktagen. Auf Wunsch stellen wir Ihnen in dieser Zeit ein Leihfahrrad zur Verfügung. Dauert es länger, weil wir ein Teil bestellen müssen, rufen wir Sie an. Kann der Fehler nach zwei Versuchen nicht behoben werden, erhalten Sie ein neues Fahrrad desselben Modells.
 
 5. Abholservice
-Gegen eine Gebühr von 20 € holen wir Ihr Fahrrad im Stadtgebiet bei Ihnen zu Hause ab.""","Sie haben ein neues E-Bike gekauft."),
+Gegen eine Gebühr von 20 € holen wir Ihr Fahrrad im Stadtgebiet bei Ihnen zu Hause ab. Auch die Lieferung nach der Reparatur ist in diesem Preis enthalten. Nennen Sie uns bitte ein Zeitfenster von zwei Stunden, in dem Sie sicher zu Hause sind.""","Sie haben ein neues E-Bike gekauft."),
   [("Der Akku Ihres E-Bikes geht nach 18 Monaten kaputt. Die Garantie …",["gilt nicht mehr.","gilt noch.","gilt nur mit Inspektion."],"Batería: un año."),
    ("Damit Sie Garantie haben, müssen Sie …",["das Fahrrad nach einiger Zeit kontrollieren lassen.","das Fahrrad jedes Jahr zur Inspektion bringen.","für die Inspektion bezahlen."],"Primera revisión gratuita a los 300 km o tres meses."),
    ("Ihre Bremsbeläge sind nach einem Jahr abgefahren. Sie …",["müssen die Reparatur selbst bezahlen.","bekommen bei uns immer neue Bremsbeläge gratis.","bekommen ein neues Fahrrad."],"Piezas de desgaste excluidas."),
@@ -1292,34 +1292,34 @@ Finanziert wird der Betrieb durch die Einnahmen aus Café und Veranstaltungen so
    ("Die Renovierung …",["haben vor allem Freiwillige gemacht.","hat am Ende die Bahn vollständig bezahlt.","hat ein Jahr gedauert."],"Tres años, sobre todo voluntarios."),
    ("Im Güterschuppen soll …",["eine Werkstatt für Jugendliche entstehen.","ein zweites Café eröffnen.","eine Bühne gebaut werden."],"Taller de bicis con formación.")])),
  ("""a  Pflegeberatung der Stadt
-Kostenlose Beratung für Angehörige: Wie organisiere ich Pflege zu Hause?
+Kostenlose Beratung für Angehörige: Wie organisiere ich Pflege zu Hause? Wir erklären Ihnen, welche Hilfen es gibt und wer sie bezahlt. Auf Wunsch füllen wir die Anträge mit Ihnen aus.
 
 b  Tanzschule Tango
-Tango-Kurs für Paare und Singles, Mittwochabend.
+Tango-Kurs für Paare und Singles, Mittwochabend. Nach zehn Abenden kennen Sie die wichtigsten Schritte. Bitte bringen Sie Schuhe mit glatter Sohle mit.
 
 c  Fahrdienst „Mobil im Alter“
-Wir fahren ältere Menschen zum Arzt oder zum Einkaufen.
+Wir fahren ältere Menschen zum Arzt oder zum Einkaufen. Unsere Fahrer helfen beim Einsteigen und warten, bis Sie fertig sind. Bitte rufen Sie einen Tag vorher an.
 
 d  Hörgeräte Klangvoll
-Kostenloser Hörtest und Beratung, auch Hausbesuche.
+Kostenloser Hörtest und Beratung, auch Hausbesuche. Der Test dauert nur zwanzig Minuten. Danach können Sie ein Gerät vier Wochen lang zu Hause ausprobieren.
 
 e  Selbsthilfegruppe Trauer
-Treffen für Menschen, die einen Angehörigen verloren haben.
+Treffen für Menschen, die einen Angehörigen verloren haben. Wir treffen uns jeden zweiten Dienstag in einer kleinen Runde. Man darf reden, muss aber nicht.
 
 f  Seniorenstudium
-Vorlesungen an der Universität für Menschen ab 60.
+Vorlesungen an der Universität für Menschen ab 60. Ob Literatur, Kunst oder die Zeit der Römer: Sie wählen selbst. Abitur brauchen Sie nicht, Prüfungen gibt es keine.
 
 g  Wohnberatung
-Wir helfen, Ihre Wohnung barrierefrei umzubauen.
+Wir helfen, Ihre Wohnung barrierefrei umzubauen. Wir kommen zu Ihnen, messen alles aus und kennen gute Handwerker. Oft bezahlt die Pflegekasse einen Teil davon.
 
 h  Gedächtnistraining
-Spielerische Übungen für ein besseres Gedächtnis, ab 65.
+Spielerische Übungen für ein besseres Gedächtnis, ab 65. In fröhlicher Runde lösen wir Rätsel und spielen mit Wörtern. Jeden Montagvormittag im Gemeindehaus, Kaffee inklusive.
 
 i  Essen auf Rädern
-Warme Mahlzeiten täglich nach Hause geliefert.
+Warme Mahlzeiten täglich nach Hause geliefert. Sie wählen jede Woche aus drei Menüs, auch ohne Salz oder Fleisch. Der Fahrer bringt das Essen bis an den Tisch.
 
 j  Reisebüro 60+
-Kreuzfahrten mit Arzt an Bord.""",
+Kreuzfahrten mit Arzt an Bord. Im Mittelmeer oder zu den Fjorden: Wir buchen Ihnen eine Kabine und den Transfer zum Hafen.""",
   ("Die Mutter Ihrer Freundin kann nicht mehr selbst kochen.","i"),
   [("Ihr Vater (75) möchte gern noch etwas über Geschichte lernen, wie an einer Uni.","f","Estudios universitarios para mayores."),
    ("Ihre Tante hört schlecht, kann aber nicht mehr gut aus dem Haus gehen.","d","Prueba auditiva con visitas a domicilio."),
@@ -1338,19 +1338,19 @@ Kreuzfahrten mit Arzt an Bord.""",
    ("Annette, 58","Die Kontrollen gibt es schon, aber die Strafen sind viel zu niedrig. Zehn Euro schrecken niemanden ab. Höhere Strafen und mehr Kontrollen – das wäre richtig. In meiner Straße steht jeden Abend derselbe Wagen vor der Einfahrt. Der Besitzer hat mir lachend erklärt, das sei immer noch billiger als ein Platz im Parkhaus.",True,"Ja."),
    ("Oliver, 41","Die Stadt will doch nur Geld verdienen. Mit Sicherheit hat das nichts zu tun. In meiner Straße kommen sie immer nur am Monatsende, und dann gleich zu dritt. Wo es wirklich gefährlich ist, vor der Schule zum Beispiel, habe ich noch nie jemanden gesehen.",False,"Nein.")]),
  (("Kursbedingungen · Volkshochschule Nord","""1. Anmeldung
-Anmeldungen sind online, telefonisch oder persönlich möglich. Ein Platz ist erst nach Zahlung der Kursgebühr sicher.
+Anmeldungen sind online, telefonisch oder persönlich möglich. Ein Platz ist erst nach Zahlung der Kursgebühr sicher. Sie erhalten danach eine Bestätigung mit Raum und Uhrzeit. Sind alle Plätze vergeben, können Sie sich auf eine Warteliste setzen lassen. Wir melden uns, sobald jemand absagt.
 
 2. Ermäßigung
-Schüler, Studierende, Rentner und Menschen mit geringem Einkommen erhalten gegen Nachweis 30 % Ermäßigung. Die Ermäßigung gilt nicht für Kurse unter 20 €.
+Schüler, Studierende, Rentner und Menschen mit geringem Einkommen erhalten gegen Nachweis 30 % Ermäßigung. Die Ermäßigung gilt nicht für Kurse unter 20 €. Den Nachweis zeigen Sie bitte bei der Anmeldung oder schicken ihn als Foto per E-Mail. Nach Kursbeginn kann der Preis nicht mehr geändert werden.
 
 3. Abmeldung
-Eine kostenlose Abmeldung ist bis eine Woche vor Kursbeginn möglich. Danach wird die volle Gebühr fällig, auch wenn Sie nicht teilnehmen.
+Eine kostenlose Abmeldung ist bis eine Woche vor Kursbeginn möglich. Danach wird die volle Gebühr fällig, auch wenn Sie nicht teilnehmen. Bitte melden Sie sich immer schriftlich ab. Es genügt nicht, der Kursleitung Bescheid zu geben oder einfach nicht zu kommen.
 
 4. Kursausfall
-Kurse mit weniger als acht Anmeldungen können abgesagt werden. In diesem Fall wird die Gebühr vollständig erstattet.
+Kurse mit weniger als acht Anmeldungen können abgesagt werden. In diesem Fall wird die Gebühr vollständig erstattet. Wir informieren Sie darüber einige Tage vorher per E-Mail oder Telefon. Fällt nur ein einzelner Termin aus, zum Beispiel weil die Lehrkraft krank ist, wird er am Ende des Kurses nachgeholt.
 
 5. Material
-Materialkosten (z. B. für Koch- oder Malkurse) sind nicht in der Kursgebühr enthalten und werden direkt bei der Kursleitung bezahlt.""","Sie möchten einen Kurs an der Volkshochschule machen."),
+Materialkosten (z. B. für Koch- oder Malkurse) sind nicht in der Kursgebühr enthalten und werden direkt bei der Kursleitung bezahlt. Wie hoch sie sind, steht in der Beschreibung des Kurses. Eine Teilnahmebescheinigung stellen wir Ihnen kostenlos aus, wenn Sie bei mindestens drei Vierteln der Termine anwesend waren.""","Sie möchten einen Kurs an der Volkshochschule machen."),
   [("Sie sind Rentner. Ein Kurs kostet 60 €. Sie bezahlen …",["42 €.","60 €.","30 €."],"30 % de descuento: 42 €."),
    ("Drei Tage vor Kursbeginn sagen Sie ab. Sie …",["müssen trotzdem alles bezahlen.","bekommen das Geld zurück.","müssen die Hälfte bezahlen."],"Pasado el plazo de una semana se paga todo."),
    ("Wenn sich nur fünf Personen anmelden, …",["kann der Kurs ausfallen.","findet der Kurs sicher statt.","wird der Kurs teurer."],"Menos de ocho: puede cancelarse."),
@@ -1394,34 +1394,34 @@ Die Lehrerinnen der teilnehmenden Schulen berichten von deutlichen Fortschritten
    ("Kinder trauen sich, laut zu lesen, weil …",["der Hund sie nicht kritisiert.","keine Erwachsenen da sind.","sie vorher geübt haben."],"El perro no se ríe ni interrumpe; sí hay adultos presentes."),
    ("Das Projekt kann nicht mehr Kinder aufnehmen, weil …",["es nicht genug passende Hunde gibt.","die Bibliothek zu klein ist.","die Lehrerinnen keine Zeit haben."],"Pocos perros adecuados.")])),
  ("""a  Ferienbetreuung „Sommerspaß“
-Ganztägige Betreuung für Schulkinder von 6 bis 12 in den Sommerferien.
+Ganztägige Betreuung für Schulkinder von 6 bis 12 in den Sommerferien. Wir basteln, spielen draußen und machen Ausflüge in den Zoo. Ein warmes Mittagessen ist inklusive, abends sind alle wieder zu Hause.
 
 b  Nachhilfe Deutsch
-Für Kinder, deren Muttersprache nicht Deutsch ist, Klassen 1–6.
+Für Kinder, deren Muttersprache nicht Deutsch ist, Klassen 1–6. Wir üben Lesen, Schreiben und neue Wörter in kleinen Gruppen. Eltern bekommen Tipps, wie sie zu Hause helfen können.
 
 c  Babysitting-Kurs
-Für Jugendliche ab 14: Wie passe ich richtig auf kleine Kinder auf? Mit Zertifikat.
+Für Jugendliche ab 14: Wie passe ich richtig auf kleine Kinder auf? Mit Zertifikat. Der Kurs dauert zwei Samstage. Danach nehmen wir Sie auf Wunsch in unsere Liste für Familien auf.
 
 d  Kinderflohmarkt
-Kinder verkaufen ihr Spielzeug selbst. Sonntag 10–14 Uhr, Schulhof.
+Kinder verkaufen ihr Spielzeug selbst. Sonntag 10–14 Uhr, Schulhof. Ein Tisch kostet nichts, eine Decke auf dem Boden reicht aber auch. Bei Regen gehen wir in die Turnhalle.
 
 e  Familienzentrum
-Elterncafé für Mütter und Väter mit Babys, jeden Donnerstag.
+Elterncafé für Mütter und Väter mit Babys, jeden Donnerstag. Bei Kaffee und Brötchen können Sie sich austauschen und Fragen stellen. Auf dem Boden liegen Decken und Spielsachen bereit.
 
 f  Kinderyoga
-Entspannung und Bewegung für Kinder von 4 bis 8 Jahren.
+Entspannung und Bewegung für Kinder von 4 bis 8 Jahren. Mit Tiergeschichten und leiser Musik finden auch lebhafte Kinder zur Ruhe. Mittwochs um 15.30 Uhr im Familienzentrum, erster Stock.
 
 g  Musikgarten
-Singen und Spielen mit Instrumenten für Kinder ab 18 Monaten mit Eltern.
+Singen und Spielen mit Instrumenten für Kinder ab 18 Monaten mit Eltern. Wir klatschen, trommeln und tanzen. Eine Stunde pro Woche am Vormittag, Geschwister dürfen gern dabei sein.
 
 h  Schachclub
-Jugendgruppe ab 8 Jahren, Turniere am Wochenende.
+Jugendgruppe ab 8 Jahren, Turniere am Wochenende. Gespielt wird mittwochs um 17 Uhr. Wer neu ist, lernt die Regeln bei unserem Trainer Herrn Novak.
 
 i  Ferienfreizeit Ostsee
-Zwei Wochen Zeltlager für Jugendliche von 13 bis 16 Jahren.
+Zwei Wochen Zeltlager für Jugendliche von 13 bis 16 Jahren. Baden, Lagerfeuer und Sport am Strand. Ein erfahrenes Team begleitet die Gruppe, die Anreise ist mit dem Bus.
 
 j  Leseclub
-Kinder ab 10 lesen gemeinsam Bücher und sprechen darüber.""",
+Kinder ab 10 lesen gemeinsam Bücher und sprechen darüber. Einmal im Monat stimmen alle ab, welcher Titel als Nächstes kommt. Die Bibliothek stellt die Exemplare kostenlos bereit.""",
   ("Ihre Kollegin muss in den Sommerferien arbeiten und weiß nicht, wo ihr Sohn (8) bleiben soll.","a"),
   [("Ihre Nachbarin (15) möchte als Babysitterin Geld verdienen, hat aber keine Erfahrung.","c","Curso con certificado desde 14."),
    ("Ihr Sohn (10) liest gern und möchte mit anderen über Bücher reden.","j","Club de lectura desde 10."),
@@ -1440,19 +1440,19 @@ Kinder ab 10 lesen gemeinsam Bücher und sprechen darüber.""",
    ("Selin, 19","Ich mag Feuerwerk zwar nicht besonders, aber ein Verbot fände ich übertrieben. Vielleicht sollte man es einfach auf bestimmte Plätze beschränken. Mir ist es einfach zu laut, deshalb bleibe ich um Mitternacht meistens drinnen und schaue aus dem Fenster zu. Aber meine Brüder haben Spaß daran, und den möchte ich ihnen nicht nehmen.",False,"Nein: restringir lugares, no prohibir."),
    ("Ralf, 58","Ich verkaufe Feuerwerk in meinem Laden. Für mich wäre ein Verbot das Ende eines wichtigen Geschäfts. In den drei Tagen vor Silvester verdiene ich so viel wie sonst in zwei Monaten. Außerdem erkläre ich jedem Kunden genau, wie man die Sachen richtig benutzt.",False,"Nein.")]),
  (("Informationen zur Wohnungsübergabe · Hausverwaltung Meier","""1. Termin
-Den Termin für die Übergabe vereinbaren Sie bitte spätestens zwei Wochen vor Ihrem Auszug mit uns. Die Übergabe findet in der Regel am letzten Werktag des Monats statt.
+Den Termin für die Übergabe vereinbaren Sie bitte spätestens zwei Wochen vor Ihrem Auszug mit uns. Die Übergabe findet in der Regel am letzten Werktag des Monats statt. Planen Sie dafür bitte etwa eine Stunde ein. Können Sie selbst nicht dabei sein, darf eine andere Person mit einer schriftlichen Erlaubnis von Ihnen kommen.
 
 2. Zustand der Wohnung
-Die Wohnung muss besenrein übergeben werden. Alle Einbauten, die Sie ohne unsere Zustimmung vorgenommen haben, sind zu entfernen.
+Die Wohnung muss besenrein übergeben werden. Alle Einbauten, die Sie ohne unsere Zustimmung vorgenommen haben, sind zu entfernen. Bitte vergessen Sie auch Keller, Balkon und Briefkasten nicht. Löcher in den Wänden sind zu schließen. Möbel können Sie nur zurücklassen, wenn der neue Mieter sie schriftlich übernimmt.
 
 3. Schlüssel
-Bei der Übergabe sind alle Schlüssel abzugeben, auch selbst angefertigte Nachschlüssel. Fehlt ein Schlüssel, wird aus Sicherheitsgründen das Schloss auf Ihre Kosten ausgetauscht.
+Bei der Übergabe sind alle Schlüssel abzugeben, auch selbst angefertigte Nachschlüssel. Fehlt ein Schlüssel, wird aus Sicherheitsgründen das Schloss auf Ihre Kosten ausgetauscht. Dazu gehören auch die Schlüssel für Briefkasten, Keller und Fahrradraum. Die Zahl der Schlüssel wird im Protokoll notiert.
 
 4. Zählerstände
-Gemeinsam lesen wir die Zählerstände für Strom, Wasser und Heizung ab. Bitte melden Sie sich selbst beim Stromanbieter ab.
+Gemeinsam lesen wir die Zählerstände für Strom, Wasser und Heizung ab. Bitte melden Sie sich selbst beim Stromanbieter ab. Die Zahlen tragen wir in das Protokoll ein, und Sie erhalten eine Kopie. Teilen Sie außerdem der Post Ihre neue Adresse mit, damit keine Briefe verloren gehen.
 
 5. Kaution
-Die Kaution wird spätestens sechs Monate nach dem Auszug zurückgezahlt, sobald die Nebenkostenabrechnung erstellt ist.""","Sie ziehen aus Ihrer Mietwohnung aus."),
+Die Kaution wird spätestens sechs Monate nach dem Auszug zurückgezahlt, sobald die Nebenkostenabrechnung erstellt ist. Bitte nennen Sie uns dafür Ihre Kontonummer und Ihre neue Anschrift. Gibt es Schäden in der Wohnung, werden die Kosten der Reparatur vorher abgezogen.""","Sie ziehen aus Ihrer Mietwohnung aus."),
   [("Wann müssen Sie sich bei der Hausverwaltung melden?",["mindestens zwei Wochen vor dem Auszug","am letzten Tag des Monats","sechs Monate vorher"],"Concertar la cita como tarde dos semanas antes."),
    ("Ein Regal, das Sie ohne Erlaubnis an die Wand geschraubt haben, …",["müssen Sie abbauen.","dürfen Sie hängen lassen.","bezahlt die Hausverwaltung."],"Lo instalado sin permiso hay que quitarlo."),
    ("Sie haben einen Schlüssel verloren. Dann …",["müssen Sie ein neues Schloss bezahlen.","bekommen Sie die Kaution nicht.","müssen Sie einen Nachschlüssel machen lassen."],"Se cambia la cerradura a su costa."),
@@ -1496,34 +1496,34 @@ Nicht alle waren mit dem Projekt einverstanden. Geschäftsleute befürchteten, d
    ("Die Geschäftsleute …",["hatten Angst, Kunden zu verlieren.","haben den Park zum großen Teil bezahlt.","wollten mehr Bäume."],"Temían perder clientes por falta de aparcamiento."),
    ("Nach sechs Monaten …",["haben die meisten Geschäfte nicht weniger Kunden.","sind viele Geschäfte in der Straße für immer geschlossen.","gibt es wieder einen Parkplatz."],"No han perdido clientes.")])),
  ("""a  Hausaufgabenhilfe im Jugendzentrum
-Kostenlos, Mo–Do 14–17 Uhr, für alle Schulformen.
+Kostenlos, Mo–Do 14–17 Uhr, für alle Schulformen. Studierende helfen bei Mathe, Deutsch und Englisch. Kommt einfach vorbei, bringt eure Hefte mit und esst mit uns zu Mittag.
 
 b  Fahrschule Spur
-Motorradführerschein in den Ferien, Intensivkurs.
+Motorradführerschein in den Ferien, Intensivkurs. In zwei Wochen zur Prüfung, ab 18 Jahren. Helm und Jacke können Sie bei uns ausleihen.
 
 c  Bewerbungscafé
-Hilfe bei Lebenslauf und Anschreiben, jeden Freitag, ohne Anmeldung.
+Hilfe bei Lebenslauf und Anschreiben, jeden Freitag, ohne Anmeldung. Bringen Sie Ihre Unterlagen auf einem Stick mit, wir lesen alles gemeinsam durch. Drucken können Sie bei uns auch.
 
 d  Jobbörse für Schüler
-Ferienjobs und Minijobs für Jugendliche ab 15.
+Ferienjobs und Minijobs für Jugendliche ab 15. Zeitungen austragen, Regale einräumen oder im Freibad helfen: Jede Woche gibt es neue Angebote auf unserer Internetseite.
 
 e  Sprachreisen Jugend
-Englischkurs in Irland für 14- bis 17-Jährige, mit Gastfamilie.
+Englischkurs in Irland für 14- bis 17-Jährige, mit Gastfamilie. Vormittags Unterricht, nachmittags Ausflüge ans Meer. Unsere Betreuer fliegen mit und sind immer erreichbar.
 
 f  Berufsberatung der Arbeitsagentur
-Welcher Beruf passt zu mir? Termin nach Vereinbarung.
+Welcher Beruf passt zu mir? Termin nach Vereinbarung. Wir machen mit Ihnen einen Test zu Ihren Stärken und sprechen über Ausbildung und Studium. Die Eltern dürfen mitkommen.
 
 g  Jugendchor
-Pop und Gospel, Proben jeden Mittwoch.
+Pop und Gospel, Proben jeden Mittwoch. Wir suchen besonders tiefe Stimmen. Im Sommer fahren wir für vier Tage zu einem Festival nach Wien.
 
 h  Kletterhalle
-Jugendgruppe ab 12 Jahren, Ausrüstung kann geliehen werden.
+Jugendgruppe ab 12 Jahren, Ausrüstung kann geliehen werden. Unsere Wand ist vierzehn Meter hoch, ein Trainer ist immer dabei. Jeden Dienstag von 17 bis 19 Uhr.
 
 i  Erste-Hilfe-Kurs
-Für den Führerschein, auch auf Englisch.
+Für den Führerschein, auch auf Englisch. Sie lernen an einem Tag, was man nach einem Unfall tun muss. Sehtest und Passfoto sind ebenfalls möglich.
 
 j  Streetdance
-Hip-Hop und Breakdance für Jugendliche, Anfänger willkommen.""",
+Hip-Hop und Breakdance für Jugendliche, Anfänger willkommen. Unser Trainer hat schon bei vielen Shows mitgemacht. Ihr braucht nur bequeme Kleidung und saubere Turnschuhe.""",
   ("Ihr Sohn (16) möchte im Sommer etwas Geld verdienen.","d"),
   [("Ihre Tochter (17) weiß nicht, was sie nach der Schule machen soll.","f","Orientación profesional."),
    ("Ihr Neffe (15) möchte sein Englisch im Ausland verbessern.","e","Irlanda, 14–17."),
@@ -1542,19 +1542,19 @@ Hip-Hop und Breakdance für Jugendliche, Anfänger willkommen.""",
    ("Lea, 21","Ich fahre Fahrrad und fühle mich auf vielen Straßen nicht sicher. Wenn alle langsamer fahren müssen, wäre das viel besser. Wenn ein Auto mit 50 ganz nah an mir vorbeifährt, halte ich jedes Mal die Luft an. Meine Mutter ruft mich deshalb immer an, wenn ich nach dem Training später nach Hause komme.",True,"Ja."),
    ("Helmut, 72","Ich habe nichts gegen langsameres Fahren, aber wer kontrolliert das? Ohne Kontrollen bringt die Regel gar nichts. Vor meinem Haus steht seit zwei Jahren so ein Schild, und ich habe von meinem Balkon aus gezählt: Von zwanzig Autos ist genau eines langsamer gefahren, und das hat einen Parkplatz gesucht.",False,"No toma partido a favor: Nein.")]),
  (("Hinweise für Patienten · Praxis Dr. Fischer","""1. Termine
-Termine vergeben wir telefonisch oder online. Bitte sagen Sie einen Termin, den Sie nicht wahrnehmen können, mindestens 24 Stunden vorher ab. Bei unentschuldigtem Fehlen können wir Ihnen 30 € in Rechnung stellen.
+Termine vergeben wir telefonisch oder online. Bitte sagen Sie einen Termin, den Sie nicht wahrnehmen können, mindestens 24 Stunden vorher ab. Bei unentschuldigtem Fehlen können wir Ihnen 30 € in Rechnung stellen. Das gilt nicht, wenn Sie uns rechtzeitig informieren oder ein Notfall vorliegt. Bringen Sie zu jedem ersten Besuch im Quartal bitte Ihre Versichertenkarte mit.
 
 2. Akutsprechstunde
-Bei akuten Beschwerden können Sie ohne Termin in unsere offene Sprechstunde kommen: Mo–Fr 8–9 Uhr. Bitte rechnen Sie mit Wartezeiten.
+Bei akuten Beschwerden können Sie ohne Termin in unsere offene Sprechstunde kommen: Mo–Fr 8–9 Uhr. Bitte rechnen Sie mit Wartezeiten. Patienten mit starken Schmerzen werden zuerst behandelt. In der Nacht und am Wochenende wenden Sie sich bitte an den ärztlichen Notdienst unter der Nummer 116 117.
 
 3. Rezepte
-Folgerezepte für Medikamente, die Sie regelmäßig nehmen, können Sie per E-Mail bestellen und nach zwei Werktagen abholen.
+Folgerezepte für Medikamente, die Sie regelmäßig nehmen, können Sie per E-Mail bestellen und nach zwei Werktagen abholen. Nennen Sie uns in Ihrer Nachricht den Namen, Ihr Geburtsdatum und das genaue Medikament. Für neue Medikamente ist immer ein Gespräch mit der Ärztin oder dem Arzt nötig.
 
 4. Krankmeldungen
-Eine Krankmeldung können wir nur ausstellen, wenn wir Sie untersucht haben. Telefonische Krankmeldungen sind nur bei leichten Erkältungen möglich.
+Eine Krankmeldung können wir nur ausstellen, wenn wir Sie untersucht haben. Telefonische Krankmeldungen sind nur bei leichten Erkältungen möglich. In diesem Fall gilt die Bescheinigung höchstens für fünf Tage. Sind Sie danach noch krank, kommen Sie bitte persönlich zu uns.
 
 5. Urlaub
-Während unseres Urlaubs vertritt uns die Praxis Dr. Schneider in der Bahnhofstraße 7.""","Sie sind Patient in einer Arztpraxis."),
+Während unseres Urlaubs vertritt uns die Praxis Dr. Schneider in der Bahnhofstraße 7. Die genauen Zeiten finden Sie auf unserer Internetseite und an der Eingangstür. Bestellen Sie Medikamente, die Sie täglich brauchen, bitte rechtzeitig vorher. E-Mails werden in dieser Zeit nicht gelesen.""","Sie sind Patient in einer Arztpraxis."),
   [("Sie haben einen Termin, können aber nicht kommen. Sie …",["sollten einen Tag vorher absagen.","müssen immer 30 € bezahlen.","müssen einen neuen Termin online machen."],"Al menos 24 horas antes; si no, pueden cobrar 30 €."),
    ("Sie haben plötzlich starke Halsschmerzen. Sie können …",["morgens ohne Termin kommen.","nur mit Termin kommen.","nur am Nachmittag kommen."],"Consulta abierta de 8 a 9 h."),
    ("Sie brauchen ein Rezept für Ihr Blutdruckmittel. Sie …",["können es per E-Mail bestellen.","müssen in die Sprechstunde kommen.","bekommen es sofort am Telefon."],"Recetas de continuación por email."),
@@ -1600,34 +1600,34 @@ Die Leihbar wird von Freiwilligen betrieben und hat dreimal pro Woche geöffnet.
    ("Um etwas auszuleihen, …",["muss man einen kleinen Jahresbeitrag bezahlen.","muss man selbst etwas spenden.","muss man pro Woche bezahlen."],"10 € al año; el préstamo es gratis."),
    ("In der neuen Werkstatt …",["können Mitglieder selbst Möbel bauen.","werden Werkzeuge verkauft.","arbeiten nur Fachleute."],"Con ayuda de expertos.")])),
  ("""a  Tanzschule Swing
-Discofox für Paare, Anfängerkurs am Freitagabend.
+Discofox für Paare, Anfängerkurs am Freitagabend. In sechs Wochen lernen Sie die Grundschritte und zwei Figuren. Danach können Sie auf jeder Hochzeit mitmachen.
 
 b  Fotoclub Linse
-Treffen jeden ersten Montag, gemeinsame Ausflüge zum Fotografieren.
+Treffen jeden ersten Montag, gemeinsame Ausflüge zum Fotografieren. Jeder bringt drei Bilder mit, über die wir sprechen. Eine teure Kamera brauchen Sie dafür nicht.
 
 c  Schwimmschule Welle
-Aquajogging für Menschen mit Gelenkproblemen.
+Aquajogging für Menschen mit Gelenkproblemen. Das Wasser ist angenehm warm, und Musik gibt es auch. Viele Krankenkassen zahlen einen Teil der Kosten.
 
 d  Kochkurs Italien
-Pasta selbst machen, Samstagnachmittag.
+Pasta selbst machen, Samstagnachmittag. Unser Koch zeigt Ihnen drei verschiedene Soßen. Danach essen wir gemeinsam und trinken ein Glas Wein.
 
 e  Wanderclub Höhenluft
-Mehrtägige Wanderungen in den Alpen, nur für erfahrene Wanderer.
+Mehrtägige Wanderungen in den Alpen, nur für erfahrene Wanderer. Sie sollten sechs Stunden mit einem schweren Rucksack gehen können und schon mehrere Touren gemacht haben.
 
 f  Lauftreff City
-Gemeinsam laufen, alle Niveaus, Sonntag 9 Uhr.
+Gemeinsam laufen, alle Niveaus, Sonntag 9 Uhr. Wir bilden drei Gruppen, von langsam bis schnell. Treffpunkt ist der Brunnen am Marktplatz, Anmeldung nicht nötig.
 
 g  Gärtnerei Grünzeug
-Kurs: Gemüse auf dem Balkon anbauen.
+Kurs: Gemüse auf dem Balkon anbauen. Sie erfahren, welche Töpfe und welche Erde Sie brauchen. Drei kleine Pflanzen dürfen Sie mit nach Hause nehmen.
 
 h  Strickcafé
-Stricken und Häkeln lernen und dabei Kaffee trinken.
+Stricken und Häkeln lernen und dabei Kaffee trinken. Wolle und Nadeln können Sie bei uns kaufen oder leihen. Unsere Chefin hilft, wenn etwas nicht klappt.
 
 i  Imkerverein
-Einführung in die Bienenhaltung, vier Samstage.
+Einführung in die Bienenhaltung, vier Samstage. Sie dürfen selbst einen Kasten öffnen und lernen, was im Laufe des Jahres zu tun ist.
 
 j  Chor Stimmband
-Männerchor sucht Sänger aller Altersgruppen.""",
+Männerchor sucht Sänger aller Altersgruppen. Wir singen Volkslieder und Schlager. Noten müssen Sie nicht lesen können, gute Laune ist uns wichtiger.""",
   ("Ihre Freundin hat Probleme mit den Knien und möchte trotzdem Sport machen.","c"),
   [("Ihr Mann möchte gern in einem Chor singen.","j","Coro masculino."),
    ("Sie möchten mit Ihrem Partner tanzen lernen.","a","Discofox para parejas."),
@@ -1646,19 +1646,19 @@ Männerchor sucht Sänger aller Altersgruppen.""",
    ("Klara, 26","In Frankreich und Italien ist das ganz normal, und niemand regt sich darüber auf. Warum nicht auch bei uns? Ich habe ein Jahr in Bologna gelebt, und in meiner Lieblingspizzeria lag immer mindestens einer neben der Heizung. Die Kinder haben ihn gestreichelt, und der Kellner ist einfach um ihn herumgegangen.",True,"Ja."),
    ("Detlef, 63","Kleine Hunde – meinetwegen. Aber große Hunde blockieren die Gänge und machen den Kellnern das Leben schwer. Die sollten verboten werden. Mein Sohn arbeitet am Wochenende als Kellner und ist mit einem vollen Tablett über einen Schäferhund gestolpert. Verletzt hat sich niemand, aber zwölf Gläser waren kaputt.",False,"Contra los grandes: Nein.")]),
  (("Regeln für das Schwimmbad · Freibad Sonnenwiese","""1. Öffnungszeiten
-Das Freibad ist von Mai bis September täglich von 8 bis 20 Uhr geöffnet. Bei Gewitter wird das Becken sofort geräumt.
+Das Freibad ist von Mai bis September täglich von 8 bis 20 Uhr geöffnet. Bei Gewitter wird das Becken sofort geräumt. Bitte folgen Sie dann den Anweisungen des Personals und stellen Sie sich nicht unter Bäume. Die letzte Eintrittskarte wird eine Stunde vor Schluss verkauft.
 
 2. Eintritt
-Erwachsene zahlen 5 €, Kinder von 6 bis 17 Jahren 2,50 €. Kinder unter 6 Jahren haben freien Eintritt. Ab 18 Uhr gilt für alle ein ermäßigter Abendtarif von 3 €.
+Erwachsene zahlen 5 €, Kinder von 6 bis 17 Jahren 2,50 €. Kinder unter 6 Jahren haben freien Eintritt. Ab 18 Uhr gilt für alle ein ermäßigter Abendtarif von 3 €. Karten für zehn Besuche und für die ganze Saison erhalten Sie günstiger an der Kasse. Wer das Bad verlässt, muss beim nächsten Mal neu bezahlen.
 
 3. Kinder
-Kinder unter 10 Jahren dürfen das Bad nur in Begleitung eines Erwachsenen besuchen.
+Kinder unter 10 Jahren dürfen das Bad nur in Begleitung eines Erwachsenen besuchen. Auch ältere Kinder, die nicht sicher schwimmen, brauchen eine Begleitung. Im Kinderbecken achten die Eltern selbst auf ihre Kinder. Schwimmflügel können Sie kostenlos beim Bademeister leihen.
 
 4. Sprungturm
-Der Sprungturm ist nur zu bestimmten Zeiten geöffnet, die an der Kasse aushängen. Springen ist nur erlaubt, wenn das Becken darunter frei ist.
+Der Sprungturm ist nur zu bestimmten Zeiten geöffnet, die an der Kasse aushängen. Springen ist nur erlaubt, wenn das Becken darunter frei ist. Es darf immer nur eine Person auf dem Brett stehen. Vom Rand des Beckens zu springen, ist im ganzen Bad verboten.
 
 5. Essen und Trinken
-Mitgebrachte Speisen dürfen nur auf der Liegewiese verzehrt werden. Glasflaschen sind im gesamten Bad verboten.""","Sie möchten ins Freibad gehen."),
+Mitgebrachte Speisen dürfen nur auf der Liegewiese verzehrt werden. Glasflaschen sind im gesamten Bad verboten. Am Kiosk bekommen Sie Eis, Getränke und kleine warme Gerichte. Bitte werfen Sie Ihren Müll in die Tonnen am Ausgang. Für verlorene Wertsachen übernimmt das Bad keine Verantwortung.""","Sie möchten ins Freibad gehen."),
   [("Sie gehen mit Ihrem Sohn (8) um 15 Uhr ins Bad. Sie zahlen zusammen …",["7,50 €.","5 €.","6 €."],"5 € + 2,50 € = 7,50 €."),
    ("Ihre Tochter (9) möchte mit einer Freundin (9) allein ins Bad. Das …",["geht nicht.","geht, wenn sie bis 18 Uhr bleiben.","kostet weniger."],"Menores de 10 solo con adulto."),
    ("Ab 18 Uhr …",["ist der Eintritt für Erwachsene billiger.","ist das Bad geschlossen.","können Kinder und Jugendliche umsonst ins Bad."],"Tarifa de tarde 3 €."),
@@ -1704,34 +1704,34 @@ Der Laden ist inzwischen mehr als nur ein Geschäft: In einer kleinen Ecke gibt 
    ("Die Bewohner …",["haben den Laden gemeinsam gekauft.","arbeiten alle ohne Bezahlung im Laden.","bekommen 100 Euro, wenn sie dort einkaufen."],"Fundaron una cooperativa; hay dos empleados pagados además de voluntarios."),
    ("Im Laden kann man heute auch …",["einmal pro Woche Geld bekommen.","jeden Tag in einer kleinen Bank Geld bekommen.","Bauernhöfe besichtigen."],"Una empleada de la Sparkasse viene una vez por semana.")])),
  ("""a  Fahrradwerkstatt Speiche
-Wir reparieren Ihr Rad – auch am Samstag. Keine Termine nötig.
+Wir reparieren Ihr Rad – auch am Samstag. Keine Termine nötig. Einfache Arbeiten erledigen wir sofort, bei größeren rufen wir Sie vorher an und nennen den Preis.
 
 b  Nachhilfe Plus
-Mathematik und Englisch für Schüler der Klassen 5–10, Einzelunterricht bei Ihnen zu Hause.
+Mathematik und Englisch für Schüler der Klassen 5–10, Einzelunterricht bei Ihnen zu Hause. Unsere Lehrkräfte sind geduldig und haben viel Erfahrung. Die erste Stunde ist kostenlos, einen Vertrag gibt es nicht.
 
 c  Umzugshelfer Schmidt
-Wir tragen Ihre Möbel – schnell und günstig. Auch kleine Umzüge.
+Wir tragen Ihre Möbel – schnell und günstig. Auch kleine Umzüge. Auf Wunsch bringen wir Kartons mit und packen auch ein. Fragen Sie nach unseren Preisen unter der Woche.
 
 d  Volkshochschule
-Kurs „Deutsch im Beruf“: Bewerbungen schreiben und Vorstellungsgespräche üben. Für Teilnehmende ab Niveau B1.
+Kurs „Deutsch im Beruf“: Bewerbungen schreiben und Vorstellungsgespräche üben. Für Teilnehmende ab Niveau B1. Der Kurs findet zweimal pro Woche abends statt. Am Ende haben Sie eine fertige Mappe mit allen Unterlagen.
 
 e  Sprachschule Lingua
-Spanisch für Anfänger, zehn Abende, Gruppen mit max. 8 Personen.
+Spanisch für Anfänger, zehn Abende, Gruppen mit max. 8 Personen. Unsere Lehrerin kommt aus Sevilla. Sie sprechen vom ersten Abend an und lernen auch etwas über Land und Küche.
 
 f  Fahrrad-Verleih am Bahnhof
-E-Bikes und Tourenräder ab 15 € pro Tag. Auch Kindersitze.
+E-Bikes und Tourenräder ab 15 € pro Tag. Auch Kindersitze. Helm und Schloss gehören dazu. Unsere Karte mit den schönsten Strecken der Umgebung schenken wir Ihnen.
 
 g  Computerhilfe Meyer
-Ihr Laptop ist langsam? Wir kommen zu Ihnen nach Hause und helfen sofort.
+Ihr Laptop ist langsam? Wir kommen zu Ihnen nach Hause und helfen sofort. Auch bei Problemen mit Drucker oder Internet sind wir für Sie da. Sie zahlen nur, wenn wir helfen konnten.
 
 h  Babysitter-Börse
-Erfahrene Babysitter für Abende und Wochenenden. Alle mit Erste-Hilfe-Kurs.
+Erfahrene Babysitter für Abende und Wochenenden. Alle mit Erste-Hilfe-Kurs. Beim ersten Treffen lernen Sie sich ohne Kosten kennen. Bezahlt wird pro Stunde, nach Mitternacht etwas mehr.
 
 i  Musikschule Klangfarbe
-Gitarrenunterricht für Kinder ab 8 Jahren, auch Leihinstrumente.
+Gitarrenunterricht für Kinder ab 8 Jahren, auch Leihinstrumente. Einzelunterricht oder Gruppen mit drei Schülern. Vor den Sommerferien geben alle zusammen ein kleines Konzert.
 
 j  Möbelbörse Zweite Chance
-Gebrauchte Möbel in gutem Zustand, Lieferung möglich.""",
+Gebrauchte Möbel in gutem Zustand, Lieferung möglich. Unser Lager hat 600 Quadratmeter und ist donnerstags bis samstags geöffnet. Jede Woche kommen neue Stücke dazu.""",
   ("Ihre Nachbarin möchte bei einer Firma anfangen und muss sich dafür vorstellen.","d"),
   [("Ein Freund besucht Sie und möchte mit Ihnen eine Radtour machen, hat aber kein Fahrrad.","f","Alquiler de bicis en la estación. El taller solo repara."),
    ("Ihr Sohn hat schlechte Noten in Mathe.","b","Clases particulares de matemáticas."),
@@ -1750,19 +1750,19 @@ Gebrauchte Möbel in gutem Zustand, Lieferung möglich.""",
    ("Lisa, 31","Meine Eltern sind alt und krank. Ich muss erreichbar sein, falls etwas passiert. Vor zwei Jahren ist mein Vater gestürzt, als ich gerade in Spanien war. Weil mich die Nachbarin sofort angerufen hat, war ich am nächsten Tag bei ihm im Krankenhaus.",False,"Nein."),
    ("Uwe, 47","Am Anfang war es schwer, aber nach drei Tagen habe ich das Handy gar nicht mehr vermisst. Nächstes Jahr mache ich das wieder. Ich habe dafür zwei dicke Romane gelesen und mit meinem Sohn ein Boot aus Holz gebaut. Er hat danach gesagt, das sei der beste Urlaub gewesen, den wir je hatten.",True,"Ja.")]),
  (("Hausordnung · Studentenwohnheim Am Lindenpark","""1. Ruhezeiten
-Von 22 bis 7 Uhr sowie sonntags ganztägig ist auf Ruhe zu achten. Partys in den Gemeinschaftsräumen sind bis 24 Uhr erlaubt, müssen aber eine Woche vorher beim Hausmeister angemeldet werden.
+Von 22 bis 7 Uhr sowie sonntags ganztägig ist auf Ruhe zu achten. Partys in den Gemeinschaftsräumen sind bis 24 Uhr erlaubt, müssen aber eine Woche vorher beim Hausmeister angemeldet werden. Den Schlüssel bekommen Sie am Tag der Feier. Der Raum ist bis zum nächsten Mittag aufzuräumen, und leere Flaschen sind mitzunehmen.
 
 2. Küche
-Jede Etage hat eine Gemeinschaftsküche. Geschirr muss nach dem Benutzen sofort gespült werden. Lebensmittel im Kühlschrank sind mit Namen zu beschriften; nicht beschriftete Lebensmittel werden freitags entsorgt.
+Jede Etage hat eine Gemeinschaftsküche. Geschirr muss nach dem Benutzen sofort gespült werden. Lebensmittel im Kühlschrank sind mit Namen zu beschriften; nicht beschriftete Lebensmittel werden freitags entsorgt. Töpfe und Pfannen gehören allen und müssen in der Küche bleiben. Bitte schalten Sie den Herd immer aus, bevor Sie den Raum verlassen. Einmal im Monat putzen alle gemeinsam.
 
 3. Besuch
-Gäste dürfen höchstens drei Nächte hintereinander im Wohnheim übernachten. Für längere Aufenthalte ist eine Genehmigung der Verwaltung nötig.
+Gäste dürfen höchstens drei Nächte hintereinander im Wohnheim übernachten. Für längere Aufenthalte ist eine Genehmigung der Verwaltung nötig. Schreiben Sie dafür mindestens zehn Tage vorher eine E-Mail. Sie sind dafür verantwortlich, dass sich Ihre Gäste an die Hausordnung halten.
 
 4. Fahrräder
-Fahrräder dürfen nur im Keller oder in den Fahrradständern vor dem Haus abgestellt werden, nicht in den Fluren.
+Fahrräder dürfen nur im Keller oder in den Fahrradständern vor dem Haus abgestellt werden, nicht in den Fluren. Den Schlüssel für den Keller erhalten Sie gegen eine Kaution von 10 €. Räder, die Türen oder Wege versperren, werden entfernt.
 
 5. Auszug
-Das Zimmer muss beim Auszug gereinigt und leer übergeben werden. Ein Termin für die Übergabe ist mindestens zwei Wochen vorher mit dem Hausmeister zu vereinbaren.""","Sie wohnen seit Kurzem in einem Studentenwohnheim."),
+Das Zimmer muss beim Auszug gereinigt und leer übergeben werden. Ein Termin für die Übergabe ist mindestens zwei Wochen vorher mit dem Hausmeister zu vereinbaren. Der Hausmeister prüft dann mit Ihnen Möbel, Fenster und Heizung. Schäden, die Sie verursacht haben, müssen Sie bezahlen. Bitte denken Sie daran, Ihren Namen vom Briefkasten zu entfernen.""","Sie wohnen seit Kurzem in einem Studentenwohnheim."),
   [("Sie möchten am Samstag im Gemeinschaftsraum Ihren Geburtstag feiern. Sie müssen …",["die Party vorher beim Hausmeister anmelden.","die Party um 22 Uhr beenden.","die Verwaltung mindestens einen Monat vorher um Erlaubnis bitten."],"Hasta las 24 h y avisando al conserje una semana antes; la administración es para visitas largas."),
    ("Ihr Joghurt im Kühlschrank ist verschwunden. Wahrscheinlich …",["stand kein Name darauf.","war er abgelaufen.","haben Sie ihn nicht gespült."],"Lo no etiquetado se tira los viernes."),
    ("Ihre Schwester möchte Sie eine Woche lang besuchen und bei Ihnen schlafen. Sie …",["brauchen dafür eine Erlaubnis.","dürfen das nicht.","müssen dem Hausmeister Bescheid sagen."],"Más de tres noches requiere permiso de la administración."),
@@ -1810,34 +1810,34 @@ Damit es keinen Streit gibt, sollten allerdings klare Regeln gelten. Alle Kolleg
    ("Ein Vorteil ist, dass …",["die Mitarbeiter mittags mehr nach draußen gehen.","die Mitarbeiter weniger Pausen machen.","die Firma Geld spart."],"Salen más al aire libre; el ahorro del Hundesitter es del empleado, no de la empresa."),
    ("Hunde sollten nur ins Büro kommen, wenn …",["die Kollegen nichts dagegen haben.","sie nicht größer als ein bestimmtes Maß sind.","der Chef selbst einen Hund hat."],"Todos los compañeros deben estar de acuerdo.")])),
  ("""a  Reisebüro Fernweh
-Rundreisen durch Asien und Südamerika, zwei bis drei Wochen.
+Rundreisen durch Asien und Südamerika, zwei bis drei Wochen. Kleine Gruppen, erfahrene Reiseleiter und gute Hotels. Beim Infoabend am 12. Mai zeigen wir Ihnen Bilder und beantworten Fragen.
 
 b  Campingplatz Seeblick
-Zelt- und Wohnmobilplätze direkt am See, Hunde erlaubt.
+Zelt- und Wohnmobilplätze direkt am See, Hunde erlaubt. Mit Laden, Spielplatz und modernen Duschen. Von Juni bis August empfehlen wir, früh zu reservieren.
 
 c  Jugendherberge Altstadt
-Günstige Zimmer für Gruppen und Familien, mitten in der Stadt.
+Günstige Zimmer für Gruppen und Familien, mitten in der Stadt. Das Frühstück ist inklusive, ein warmes Abendessen können Sie dazubuchen. Museum und Theater sind zu Fuß erreichbar.
 
 d  Wellnesshotel Bergruh
-Sauna, Massagen, Yoga – Entspannung pur. Kinder unter 14 nicht erlaubt.
+Sauna, Massagen, Yoga – Entspannung pur. Kinder unter 14 nicht erlaubt. Am Abend verwöhnt Sie unsere Küche mit einem Menü bei Kerzenlicht. Günstige Angebote für zwei Nächte finden Sie online.
 
 e  Kletterhalle Gipfelstürmer
-Kurse für Anfänger, Kinder ab 6 Jahren, Ausrüstung kann geliehen werden.
+Kurse für Anfänger, Kinder ab 6 Jahren, Ausrüstung kann geliehen werden. Unsere Trainer achten auf die Sicherheit und machen jedem Mut. Der Einführungskurs dauert zwei Stunden.
 
 f  Ferienbauernhof Kuhglocke
-Urlaub mit Tieren: Kinder helfen im Stall und reiten auf Ponys.
+Urlaub mit Tieren: Kinder helfen im Stall und reiten auf Ponys. Die Eltern können in der Zeit wandern oder sich ausruhen. Alle Zimmer haben eine kleine Küche.
 
 g  Kanuverleih Flussabwärts
-Tagestouren auf der Lahn, Rücktransport mit dem Bus inklusive.
+Tagestouren auf der Lahn, Rücktransport mit dem Bus inklusive. Wir haben Boote für zwei, vier oder acht Personen. Schwimmwesten sind Pflicht und inklusive.
 
 h  Stadtführungen „Krimi-Tour“
-Abends auf den Spuren berühmter Kriminalfälle, ab 16 Jahren.
+Abends auf den Spuren berühmter Kriminalfälle, ab 16 Jahren. Unser Führer trägt Mantel und Hut wie ein Kommissar von 1920. Treffpunkt ist um 21 Uhr am alten Gefängnis.
 
 i  Sprachreisen Lingo
-Englisch lernen in Irland, mit Wohnen in einer Gastfamilie.
+Englisch lernen in Irland, mit Wohnen in einer Gastfamilie. Für Jugendliche ab 14 und Erwachsene. Vormittags haben Sie Unterricht, nachmittags gibt es Ausflüge und Sport.
 
 j  Busreisen Weber
-Tagesfahrten zu Weihnachtsmärkten, Abfahrt ab Busbahnhof.""",
+Tagesfahrten zu Weihnachtsmärkten, Abfahrt ab Busbahnhof. Im November und Dezember fahren wir nach Nürnberg, Dresden und Straßburg. Der heiße Punsch auf der Rückfahrt ist gratis.""",
   ("Sie möchten mit Ihrer Familie eine Woche Urlaub machen, wo Ihre Kinder Tiere erleben.","f"),
   [("Sie möchten ein Wochenende nur mit Ihrem Partner verbringen und sich ausruhen.","d","Hotel de bienestar sin niños."),
    ("Sie möchten mit Ihren Freunden einen Tag lang auf dem Wasser verbringen.","g","Excursiones en canoa de un día."),
@@ -1856,19 +1856,19 @@ Tagesfahrten zu Weihnachtsmärkten, Abfahrt ab Busbahnhof.""",
    ("Jana, 27","Ich arbeite ehrenamtlich bei der Tafel und sehe jeden Tag, wie wichtig diese Spenden sind. Wenn alle Märkte mitmachen müssten, könnten wir viel mehr Menschen helfen. Letzten Samstag standen fast zweihundert Leute vor unserer Tür, und schon um elf Uhr waren die Regale leer. Den Letzten in der Reihe mussten wir sagen, dass nichts mehr da ist.",True,"Ja."),
    ("Henrik, 44","Ich finde, das muss jeder Laden selbst entscheiden dürfen. Der Staat sollte sich da raushalten. Der eine Händler backt aus alten Bananen Kuchen, der andere verkauft am Abend alles zum halben Preis. Das sind gute Ideen, und keine davon kam von einer Behörde.",False,"Nein.")]),
  (("Teilnahmebedingungen · Fotowettbewerb „Unsere Stadt im Wandel“","""1. Wer darf teilnehmen?
-Teilnehmen dürfen alle Personen, die in der Stadt wohnen. Jugendliche unter 18 Jahren brauchen die Erlaubnis ihrer Eltern. Mitarbeiter der Stadtverwaltung sind von der Teilnahme ausgeschlossen.
+Teilnehmen dürfen alle Personen, die in der Stadt wohnen. Jugendliche unter 18 Jahren brauchen die Erlaubnis ihrer Eltern. Mitarbeiter der Stadtverwaltung sind von der Teilnahme ausgeschlossen. Auch Schulklassen und Vereine können sich beteiligen; hier gilt jeder Schüler und jedes Mitglied als einzelner Teilnehmer. Kosten entstehen Ihnen nicht.
 
 2. Fotos
-Jede Person darf maximal drei Fotos einreichen. Die Fotos müssen in diesem Jahr aufgenommen worden sein und dürfen nicht schon in einem anderen Wettbewerb gezeigt worden sein.
+Jede Person darf maximal drei Fotos einreichen. Die Fotos müssen in diesem Jahr aufgenommen worden sein und dürfen nicht schon in einem anderen Wettbewerb gezeigt worden sein. Erlaubt sind Bilder in Farbe und in Schwarz-Weiß. Personen dürfen nur zu erkennen sein, wenn sie damit einverstanden sind. Kleine Korrekturen am Computer sind möglich, das Motiv darf aber nicht verändert werden.
 
 3. Einsendung
-Die Fotos sind bis zum 30. September per E-Mail zu senden. Bitte geben Sie Ihren Namen, Ihre Adresse und den Ort an, an dem das Foto gemacht wurde.
+Die Fotos sind bis zum 30. September per E-Mail zu senden. Bitte geben Sie Ihren Namen, Ihre Adresse und den Ort an, an dem das Foto gemacht wurde. Schreiben Sie außerdem in zwei oder drei Sätzen, was das Bild zeigt. Sie erhalten danach eine kurze Bestätigung. Später eingesandte Bilder können wir nicht berücksichtigen.
 
 4. Preise
-Eine Jury wählt die drei besten Fotos aus. Der erste Preis ist ein Gutschein über 300 €. Alle ausgewählten Fotos werden im Rathaus ausgestellt.
+Eine Jury wählt die drei besten Fotos aus. Der erste Preis ist ein Gutschein über 300 €. Alle ausgewählten Fotos werden im Rathaus ausgestellt. Der zweite und der dritte Preis sind jeweils ein Fotobuch über unsere Region. Die Gewinner werden im November per E-Mail benachrichtigt und zu einer kleinen Feier eingeladen.
 
 5. Rechte
-Mit der Teilnahme erlauben Sie der Stadt, die Fotos kostenlos in Broschüren und im Internet zu verwenden.""","Sie möchten an einem Fotowettbewerb teilnehmen."),
+Mit der Teilnahme erlauben Sie der Stadt, die Fotos kostenlos in Broschüren und im Internet zu verwenden. Ihr Name wird dabei immer genannt. Ihre Adresse benutzen wir nur für den Wettbewerb und geben sie nicht an andere weiter.""","Sie möchten an einem Fotowettbewerb teilnehmen."),
   [("Ihr Sohn ist 16 und möchte mitmachen. Er …",["braucht dafür Ihre Zustimmung.","darf nicht teilnehmen.","darf nur ein Foto schicken."],"Menores de 18 con permiso de los padres."),
    ("Sie haben ein schönes Foto vom letzten Jahr. Sie …",["können es nicht einsenden.","können es einsenden, wenn es noch in keinem Wettbewerb war.","müssen den Ort angeben."],"Las fotos deben ser de este año."),
    ("Mit Ihrem Foto müssen Sie auch …",["angeben, wo es aufgenommen wurde.","eine Teilnahmegebühr zahlen.","einen Brief ans Rathaus schicken."],"Nombre, dirección y lugar de la foto, por e-mail."),
@@ -1914,34 +1914,34 @@ Etwa zwei Drittel der Gegenstände können repariert werden. Ersatzteile müssen
    ("Die Besucher …",["sollen bei der Reparatur selbst helfen.","können ihre Sachen abgeben und später abholen.","müssen einen Kurs besuchen."],"La fundadora dice justo que no es un taller de dejar y recoger."),
    ("Kosten entstehen für die Besucher, wenn …",["neue Teile nötig sind.","die Reparatur nicht klappt.","sie Kaffee trinken."],"Las piezas de repuesto se pagan; el café es donativo voluntario.")])),
  ("""a  Elektro Brandt
-Verkauf und Reparatur von Waschmaschinen und Kühlschränken, schneller Service.
+Verkauf und Reparatur von Waschmaschinen und Kühlschränken, schneller Service. Bei einem neuen Gerät nehmen wir das alte kostenlos mit. Rufen Sie uns an, oft kommen wir noch am selben Tag.
 
 b  Schneiderei Nadel & Faden
-Änderungen und Reparaturen von Kleidung, auch Express-Service.
+Änderungen und Reparaturen von Kleidung, auch Express-Service. Auch neue Reißverschlüsse und Knöpfe sind kein Problem. Normale Aufträge sind nach drei Tagen fertig.
 
 c  Gartenbau Grün
-Wir pflegen Ihren Garten: Rasen mähen, Hecke schneiden, Bäume fällen.
+Wir pflegen Ihren Garten: Rasen mähen, Hecke schneiden, Bäume fällen. Wir kommen regelmäßig oder nur einmal im Jahr. Äste und Blätter nehmen wir natürlich mit.
 
 d  Malerbetrieb Farbenfroh
-Wände streichen, tapezieren – auch kleine Aufträge.
+Wände streichen, tapezieren – auch kleine Aufträge. Wir beraten Sie zu Hause und bringen Muster mit. Am Abend können Sie den Raum schon wieder benutzen.
 
 e  Schlüsseldienst 24
-Tür zu, Schlüssel weg? Wir kommen Tag und Nacht.
+Tür zu, Schlüssel weg? Wir kommen Tag und Nacht. Sie erfahren den Preis schon am Telefon. In der Regel sind wir innerhalb von dreißig Minuten bei Ihnen.
 
 f  Haushaltshilfe Sauber
-Wir putzen Ihre Wohnung, auch einmalig nach einer Party oder einem Umzug.
+Wir putzen Ihre Wohnung, auch einmalig nach einer Party oder einem Umzug. Unser Team bringt alle Geräte und Mittel mit. Fenster und Balkon machen wir auf Wunsch ebenfalls sauber.
 
 g  Tierpension Pfötchen
-Wir betreuen Ihre Katze oder Ihren Hund, während Sie verreist sind.
+Wir betreuen Ihre Katze oder Ihren Hund, während Sie verreist sind. Es gibt einen großen Garten, und wir spielen viel mit den Tieren. Bitte bringen Sie den Impfpass mit.
 
 h  Fahrschule Grüne Welle
-Führerschein Klasse B, Intensivkurse in den Ferien.
+Führerschein Klasse B, Intensivkurse in den Ferien. In drei Wochen zur Prüfung für das Auto, andere Klassen bieten wir nicht an. Fahrstunden auch am Abend.
 
 i  Computerkurse für Senioren
-Internet, E-Mail, Videotelefonie – in kleinen Gruppen.
+Internet, E-Mail, Videotelefonie – in kleinen Gruppen. Geräte sind vorhanden, Sie können aber auch Ihr eigenes mitbringen. Zu jeder Stunde gibt es ein Blatt mit großer Schrift.
 
 j  Partyservice Lecker
-Buffets für Feiern ab 20 Personen, Lieferung und Abholung.""",
+Buffets für Feiern ab 20 Personen, Lieferung und Abholung. Von der Suppe bis zum Nachtisch bereiten wir alles frisch zu. Teller und Gläser können Sie dazu mieten.""",
   ("Ihre Waschmaschine ist kaputt.","a"),
   [("Sie haben eine Hose gekauft, aber sie ist zu lang.","b","Arreglos de ropa."),
    ("Sie möchten Ihr Wohnzimmer in einer neuen Farbe haben.","d","Pintores, también encargos pequeños."),
@@ -1960,16 +1960,16 @@ Buffets für Feiern ab 20 Personen, Lieferung und Abholung.""",
    ("Amira, 35","Mein Bruder hat im sozialen Jahr gemerkt, dass er Krankenpfleger werden will. So etwas sollte jeder erleben – deshalb bin ich für eine Pflicht. Vorher wollte er unbedingt etwas mit Computern machen. Nach zwei Wochen im Krankenhaus rief er mich an und erzählte eine Stunde lang nur von seinen Patienten.",True,"Ja."),
    ("Dirk, 53","Man kann junge Menschen nicht zwingen, sich zu engagieren. Besser wäre es, das freiwillige Jahr besser zu bezahlen. Mein Sohn hätte es gern gemacht, aber von vierhundert Euro im Monat kann in unserer Stadt niemand eine Wohnung bezahlen. Er hat dann doch lieber gleich eine Ausbildung angefangen.",False,"Nein.")]),
  (("Ausleihbedingungen · Stadtbibliothek","""1. Bibliotheksausweis
-Für die Ausleihe brauchen Sie einen Bibliotheksausweis. Er kostet für Erwachsene 15 € im Jahr. Kinder, Schüler und Studierende erhalten ihn kostenlos.
+Für die Ausleihe brauchen Sie einen Bibliotheksausweis. Er kostet für Erwachsene 15 € im Jahr. Kinder, Schüler und Studierende erhalten ihn kostenlos. Bitte bringen Sie zur Anmeldung Ihren Personalausweis mit, Studierende auch ihren Studentenausweis. Die Karte ist persönlich; andere Personen dürfen sie nicht benutzen. Ändert sich Ihre Adresse, teilen Sie uns das bitte bald mit.
 
 2. Leihfrist
-Bücher können vier Wochen ausgeliehen werden, DVDs und Zeitschriften eine Woche. Die Leihfrist kann zweimal online verlängert werden, wenn kein anderer Leser das Medium vorbestellt hat.
+Bücher können vier Wochen ausgeliehen werden, DVDs und Zeitschriften eine Woche. Die Leihfrist kann zweimal online verlängert werden, wenn kein anderer Leser das Medium vorbestellt hat. Sie können bis zu zwanzig Medien gleichzeitig ausleihen. Ist ein Buch nicht da, reservieren wir es gern für Sie. Wir benachrichtigen Sie, sobald es zurückgekommen ist, und legen es eine Woche für Sie bereit.
 
 3. Gebühren
-Bei verspäteter Rückgabe werden pro Medium und Tag 0,50 € berechnet. Bei Verlust oder Beschädigung müssen Sie den Wiederbeschaffungswert ersetzen.
+Bei verspäteter Rückgabe werden pro Medium und Tag 0,50 € berechnet. Bei Verlust oder Beschädigung müssen Sie den Wiederbeschaffungswert ersetzen. Wenn Sie mehr als 20 € schulden, können Sie nichts mehr ausleihen, bis alles bezahlt ist. Bezahlen können Sie bar oder mit Karte.
 
 4. Rückgabe
-Außerhalb der Öffnungszeiten können Medien in den Rückgabekasten am Eingang geworfen werden. DVDs geben Sie bitte nur an der Theke zurück.""","Sie möchten Bücher in der Stadtbibliothek ausleihen."),
+Außerhalb der Öffnungszeiten können Medien in den Rückgabekasten am Eingang geworfen werden. DVDs geben Sie bitte nur an der Theke zurück. Medien, die nach 18 Uhr dort liegen, gelten als am nächsten Tag zurückgegeben. Bei Fragen hilft Ihnen unser Team während der Öffnungszeiten von Dienstag bis Samstag gern weiter. Sonntags und montags ist die Bibliothek geschlossen.""","Sie möchten Bücher in der Stadtbibliothek ausleihen."),
   [("Ihre Tochter studiert. Für den Ausweis …",["muss sie nichts bezahlen.","zahlt sie 15 €.","braucht sie eine Bescheinigung der Eltern."],"Gratis para estudiantes."),
    ("Sie möchten ein Buch länger behalten. Das ist möglich, wenn …",["niemand anderes es reserviert hat.","Sie eine Gebühr bezahlen.","Sie in die Bibliothek kommen."],"Se puede prorrogar online si nadie lo ha reservado."),
    ("Sie haben am Sonntag eine DVD zurückzugeben. Sie …",["müssen warten, bis die Bibliothek geöffnet ist.","können sie in den Rückgabekasten werfen.","können sie bei einem Nachbarn abgeben."],"Los DVD solo en el mostrador, no en el buzón."),

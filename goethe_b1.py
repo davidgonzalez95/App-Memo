@@ -55,34 +55,34 @@ Die Nachfrage ist groß: In den ersten zwei Wochen wurden alle Bohrmaschinen meh
  it("Wer ein Gerät ausleihen will, …",["muss eine Gebühr bezahlen.","muss vorher einen Kurs besuchen.","kann es eine Woche behalten."],2,"«nach einer Woche zurückbringen». La explicación es opcional («Wer möchte») y es gratis."),
  it("Was plant die Bibliothek?",["Sie will mehr verschiedene Dinge anbieten.","Sie will keine Bohrmaschinen mehr verleihen.","Sie will ab dem Sommer Geld verlangen."],0,"«Ab dem Sommer sollen auch Spiele und Campingausrüstung dazukommen».")]},
 {"titulo":"Teil 3","consigna":"Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Sie können jede Anzeige nur einmal verwenden. Die Anzeige aus dem Beispiel können Sie nicht mehr verwenden. Für eine Situation gibt es keine passende Anzeige. Wählen Sie hier 0.","texto":"""a  Sprachschule Lingua
-Intensivkurse Englisch für Berufstätige, abends und samstags. Kleine Gruppen, höchstens acht Personen.
+Intensivkurse Englisch für Berufstätige, abends und samstags. Kleine Gruppen, höchstens acht Personen. Mit Vorbereitung auf Gespräche mit Kunden und Kollegen. Eine Probestunde ist kostenlos, der nächste Kurs beginnt im März.
 
 b  Kochschule Pfeffer
-Vegetarisch kochen für Anfänger: vier Abende, mittwochs 18–21 Uhr. Alle Zutaten inklusive.
+Vegetarisch kochen für Anfänger: vier Abende, mittwochs 18–21 Uhr. Alle Zutaten inklusive. Sie kochen in kleinen Teams und essen danach gemeinsam. Bitte bringen Sie eine Schürze mit.
 
 c  Babysitter-Service Sonnenschein
-Wir vermitteln zuverlässige Babysitter, auch kurzfristig und am Wochenende.
+Wir vermitteln zuverlässige Babysitter, auch kurzfristig und am Wochenende. Alle sprechen mindestens zwei Sprachen und haben einen Kurs in Erster Hilfe gemacht. Rufen Sie uns an, auch abends.
 
 d  Fahrschule Müller
-Führerschein in den Sommerferien: Intensivkurs in drei Wochen.
+Führerschein in den Sommerferien: Intensivkurs in drei Wochen. Theorie am Vormittag, Fahrstunden am Nachmittag. Anmeldung ab 17 Jahren, bitte bis Ende Mai.
 
 e  Tanzschule Rhythmus
-Salsa für Paare, freitags 20 Uhr. Auch ohne Vorkenntnisse.
+Salsa für Paare, freitags 20 Uhr. Auch ohne Vorkenntnisse. In acht Wochen lernen Sie die wichtigsten Schritte. Danach können Sie bei unserer großen Sommerparty mittanzen.
 
 f  Umzüge Stark
-Wir helfen beim Umzug – mit Transporter und Möbelpackern. Günstige Preise unter der Woche.
+Wir helfen beim Umzug – mit Transporter und Möbelpackern. Günstige Preise unter der Woche. Auch Kartons können Sie bei uns leihen. Schicken Sie uns eine Liste Ihrer Sachen, dann nennen wir Ihnen den Preis.
 
 g  Computerhilfe 60plus
-Geduldige Studierende erklären Seniorinnen und Senioren Handy und Computer – bei Ihnen zu Hause.
+Geduldige Studierende erklären Seniorinnen und Senioren Handy und Computer – bei Ihnen zu Hause. Sie bestimmen das Tempo und dürfen alles dreimal fragen. Die erste halbe Stunde kostet nichts.
 
 h  Fitnessstudio Aktiv
-Rückenkurs mit Physiotherapeutin, dienstags 10 Uhr. Wird von vielen Krankenkassen bezahlt.
+Rückenkurs mit Physiotherapeutin, dienstags 10 Uhr. Wird von vielen Krankenkassen bezahlt. Wir üben mit Matten und kleinen Bällen. Bitte bringen Sie bequeme Kleidung und ein Handtuch mit.
 
 i  Markthalle
-Möbel, Lampen und Geschirr aus zweiter Hand – jeden Samstag.
+Möbel, Lampen und Geschirr aus zweiter Hand – jeden Samstag. Über fünfzig Verkäufer erwarten Sie von 8 bis 14 Uhr. Große Stücke bringen wir gegen einen kleinen Aufpreis nach Hause.
 
 j  Nachhilfe Schulfit
-Mathe und Deutsch für Schülerinnen und Schüler der Klassen 5 bis 10, in kleinen Gruppen.""",
+Mathe und Deutsch für Schülerinnen und Schüler der Klassen 5 bis 10, in kleinen Gruppen. Der Unterricht findet zweimal pro Woche am Nachmittag statt. Unsere Lehrkräfte sprechen auch regelmäßig mit den Eltern.""",
  "beispiel":it("Ihre Nachbarin möchte endlich Auto fahren lernen, hat aber nur im August Zeit.",["d"],0),
  "items":[
  it("Ihr Onkel (72) hat ein neues Smartphone und weiß nicht, wie man es benutzt.",T3OPC,t3("g"),"Ayuda con el móvil para mayores, en casa."),
@@ -129,22 +129,22 @@ Studien zeigen, dass Handys in der Klasse die Konzentration stören. Ich halte e
 {"titulo":"Teil 5","consigna":"Lesen Sie die Aufgaben 27 bis 30 und den Text dazu. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.","texto":"""Hausordnung · Wohnanlage Lindenhof
 
 1. Ruhezeiten
-Von 22 bis 7 Uhr sowie sonntags und an Feiertagen ganztägig ist auf Ruhe zu achten. Musik und Fernseher sind in dieser Zeit auf Zimmerlautstärke zu stellen.
+Von 22 bis 7 Uhr sowie sonntags und an Feiertagen ganztägig ist auf Ruhe zu achten. Musik und Fernseher sind in dieser Zeit auf Zimmerlautstärke zu stellen. Möchten Sie ausnahmsweise länger feiern, informieren Sie bitte Ihre Nachbarn einige Tage vorher mit einem Aushang.
 
 2. Treppenhaus und Keller
-Fahrräder, Kinderwagen und Schuhe dürfen nicht im Treppenhaus abgestellt werden. Für Fahrräder steht der Fahrradraum im Keller zur Verfügung; Kinderwagen können im Raum neben dem Eingang abgestellt werden.
+Fahrräder, Kinderwagen und Schuhe dürfen nicht im Treppenhaus abgestellt werden. Für Fahrräder steht der Fahrradraum im Keller zur Verfügung; Kinderwagen können im Raum neben dem Eingang abgestellt werden. Diese Regel gilt aus Gründen der Sicherheit, denn das Treppenhaus ist bei einem Brand der einzige Fluchtweg. Gegenstände, die dort länger stehen, werden vom Hausmeister entfernt.
 
 3. Müll
-Der Müll ist nach Papier, Verpackungen, Bio- und Restmüll zu trennen. Sperrmüll (z. B. alte Möbel) darf nicht neben die Mülltonnen gestellt werden; er wird nach Anmeldung bei der Stadt kostenlos abgeholt.
+Der Müll ist nach Papier, Verpackungen, Bio- und Restmüll zu trennen. Sperrmüll (z. B. alte Möbel) darf nicht neben die Mülltonnen gestellt werden; er wird nach Anmeldung bei der Stadt kostenlos abgeholt. Die Tonnen werden dienstags geleert. Glas gehört in die Container am Supermarkt und nicht in den Restmüll.
 
 4. Grillen
-Grillen auf den Balkonen ist nur mit Elektrogrills erlaubt. Im Garten hinter dem Haus darf von Mai bis September auch mit Holzkohle gegrillt werden.
+Grillen auf den Balkonen ist nur mit Elektrogrills erlaubt. Im Garten hinter dem Haus darf von Mai bis September auch mit Holzkohle gegrillt werden. Achten Sie bitte darauf, dass der Rauch niemanden stört, und räumen Sie den Platz danach auf.
 
 5. Waschküche
-Die Waschmaschinen im Keller können von 7 bis 20 Uhr benutzt werden. Bitte tragen Sie sich vorher in den Plan an der Tür ein.
+Die Waschmaschinen im Keller können von 7 bis 20 Uhr benutzt werden. Bitte tragen Sie sich vorher in den Plan an der Tür ein. Pro Haushalt sind höchstens zwei Termine in der Woche möglich. Leeren Sie die Maschine gleich nach dem Ende, damit die nächste Person pünktlich beginnen kann.
 
 6. Schäden
-Schäden in der Wohnung oder im Haus melden Sie bitte sofort der Hausverwaltung (Tel. 0761 / 23 45 67).""",
+Schäden in der Wohnung oder im Haus melden Sie bitte sofort der Hausverwaltung (Tel. 0761 / 23 45 67). In dringenden Fällen, zum Beispiel bei einem Wasserschaden am Wochenende, erreichen Sie unseren Notdienst unter der Nummer, die im Eingang aushängt.""",
  "items":[
  it("Wo dürfen Kinderwagen stehen?",["im Treppenhaus","im Fahrradraum","in einem Raum neben dem Eingang"],2,"Punto 2: «Kinderwagen können im Raum neben dem Eingang abgestellt werden». El cuarto de bicis es la trampa."),
  it("Alte Möbel …",["darf man am Abend vorher neben die Mülltonnen stellen.","werden abgeholt, wenn man das bei der Stadt anmeldet.","muss man selbst wegbringen."],1,"«nach Anmeldung bei der Stadt kostenlos abgeholt»."),
