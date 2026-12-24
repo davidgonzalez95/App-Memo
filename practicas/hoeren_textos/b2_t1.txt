@@ -1,0 +1,487 @@
+## 1
+@
+F1: Guten Tag, Herr Lorenz, hier ist die Stadtbibliothek. Das Buch, das Sie vorbestellt haben, ist zurückgekommen und liegt ab heute für Sie an der Ausleihe bereit. Wir heben es sieben Tage auf, danach bekommt es der nächste auf der Liste. Bitte beachten Sie, dass wir wegen der Inventur am Donnerstag und Freitag geschlossen haben. Das Buch können Sie an diesen Tagen auch nicht am Automaten im Eingang bekommen.
+f Herr Lorenz kann das Buch am Freitag am Automaten abholen. # El jueves y el viernes tampoco funciona el automático.
+? Was passiert nach sieben Tagen mit dem Buch? | Eine andere Person bekommt es. | Es wird nach Hause geschickt. | Es kostet eine Gebühr. # «danach bekommt es der nächste auf der Liste».
+@
+M1: Und nun zum Verkehr. Auf der A7 zwischen Göttingen und Kassel hat ein Lastwagen mehrere Paletten mit Orangensaft verloren. Verletzt wurde niemand, die Fahrbahn Richtung Süden ist aber voraussichtlich bis 18 Uhr komplett gesperrt, weil der klebrige Saft erst entfernt werden muss. Die Polizei bittet darum, nicht auf die Landstraßen auszuweichen, denn dort staut sich der Verkehr bereits. Wer kann, sollte die Fahrt verschieben oder die Bahn nehmen.
+r Bei dem Unfall kam niemand zu Schaden. # «Verletzt wurde niemand».
+? Was rät die Polizei den Autofahrern? | später zu fahren | über die Landstraßen zu fahren | auf der Autobahn zu warten # «die Fahrt verschieben oder die Bahn nehmen».
+@
+F1: Sag mal, Jens, wie läuft es eigentlich mit deinem Klavierunterricht?
+M1: Ganz gut, aber ich habe die Lehrerin gewechselt. Die erste war fachlich hervorragend, nur hat sie mich ständig Tonleitern üben lassen. Mit der neuen spiele ich von Anfang an richtige Stücke.
+F1: Und übst du genug?
+M1: Ehrlich gesagt nicht jeden Tag. Ich komme abends spät nach Hause, und dann beschweren sich die Nachbarn. Deshalb habe ich mir jetzt ein elektrisches Klavier bestellt, da kann ich Kopfhörer benutzen.
+f Jens war mit den Fachkenntnissen der ersten Lehrerin unzufrieden. # Era «fachlich hervorragend»; le aburrían las escalas.
+? Warum hat Jens ein elektrisches Klavier bestellt? | Damit er abends niemanden stört. | Weil es billiger ist. | Weil die Lehrerin es empfohlen hat. # Por los vecinos: puede usar auriculares.
+@
+F1: Willkommen bei „Haushalt kurz erklärt“. Heute geht es um Kalk in der Kaffeemaschine. Viele greifen zu teuren Spezialmitteln aus dem Fachhandel. Dabei reicht einfache Zitronensäure aus dem Supermarkt meistens völlig aus. Wichtig ist nur, dass das Wasser kalt bleibt, denn bei Hitze entsteht ein neuer Belag, der sich kaum noch lösen lässt. Und bitte vorher in die Anleitung schauen: Manche Hersteller schließen die Garantie aus, wenn man keine Originalmittel verwendet.
+r Für die Reinigung genügt meistens ein billiges Mittel. # Ácido cítrico del supermercado.
+? Was soll man beim Entkalken beachten? | Man darf das Wasser nicht erhitzen. | Man muss sehr heißes Wasser nehmen. | Man soll das Mittel über Nacht einwirken lassen. # «dass das Wasser kalt bleibt».
+@
+M1: Liebe Gäste, hier spricht der Kapitän Ihrer Fähre nach Norderney. Wegen des niedrigen Wasserstands müssen wir heute eine etwas längere Strecke fahren und kommen etwa zwanzig Minuten später an als geplant. Der Inselbus am Hafen ist informiert und wartet auf uns. Unser Restaurant auf dem Oberdeck ist geöffnet, dort können Sie heute allerdings nur bar bezahlen, da das Kartengerät ausgefallen ist. Wir wünschen Ihnen trotzdem eine angenehme Überfahrt.
+f Die Passagiere verpassen wegen der Verspätung den Bus. # El autobús espera.
+? Was funktioniert auf der Fähre heute nicht? | die Kartenzahlung | das Restaurant | der Motor # «das Kartengerät ausgefallen».
+## 2
+@
+M1: Hallo Frau Winter, Ralf Decker hier vom Fahrradladen am Ring. Ihr E-Bike ist repariert. Wie sich herausgestellt hat, war nicht der Akku kaputt, sondern nur ein Kabel am Motor. Die Rechnung ist deshalb deutlich niedriger als im Kostenvoranschlag. Beim Testen ist uns noch aufgefallen, dass die Reifen bald gewechselt werden sollten. Das haben wir aber nicht gemacht, ohne Sie zu fragen. Sie können das Rad ab morgen abholen, wir haben bis 19 Uhr geöffnet.
+r Die Reparatur kostet weniger als erwartet. # «deutlich niedriger als im Kostenvoranschlag».
+? Was ist mit den Reifen? | Sie müssen bald ausgetauscht werden. | Sie wurden gerade erneuert. | Sie sind in gutem Zustand. # «sollten bald gewechselt werden»; no lo han hecho.
+@
+F1: In der Nacht hat es in einem Hotel in der Dresdner Altstadt gebrannt. Das Feuer war gegen zwei Uhr in der Wäscherei im Keller ausgebrochen. Alle 140 Gäste konnten das Gebäude rechtzeitig verlassen und wurden in einer Turnhalle untergebracht. Die Feuerwehr hatte den Brand nach drei Stunden gelöscht. Ein technischer Defekt an einem Trockner gilt inzwischen als sicher. Das Hotel bleibt mindestens bis Ende des Monats geschlossen, bereits bezahlte Zimmer werden erstattet.
+f Die Ursache des Brandes ist noch völlig unklar. # Defecto técnico de una secadora, ya seguro.
+? Was gilt für Gäste, die schon bezahlt haben? | Sie bekommen ihr Geld zurück. | Sie wohnen in einem anderen Hotel. | Sie dürfen ab morgen zurückkommen. # «werden erstattet».
+@
+M1: Anna, du siehst müde aus. Hast du wieder bis spät gearbeitet?
+F1: Nein, ich war gestern bei der Probe unserer Theatergruppe. In zwei Wochen ist Premiere, und unser Hauptdarsteller ist krank geworden.
+M1: Oje. Verschiebt ihr die Aufführung?
+F1: Das haben wir überlegt, aber der Saal ist danach monatelang belegt. Jetzt übernimmt unser Regisseur die Rolle selbst. Er kennt den Text ja auswendig. Nur beim Singen hat er noch Probleme.
+r Die Premiere findet zum geplanten Termin statt. # No se aplaza porque la sala está ocupada después.
+? Wer spielt jetzt die Hauptrolle? | der Regisseur | ein Profi von außerhalb | Anna # «übernimmt unser Regisseur die Rolle selbst».
+@
+F1: Und hier noch ein Tipp aus unserer Gartenredaktion. Wenn Ihre Zimmerpflanzen im Winter gelbe Blätter bekommen, liegt das selten an zu wenig Wasser. Im Gegenteil: Die meisten Menschen gießen im Winter viel zu viel. Die Pflanzen wachsen in der dunklen Jahreszeit kaum und brauchen nur etwa halb so viel Wasser wie im Sommer. Stecken Sie einfach den Finger in die Erde. Erst wenn sie zwei Zentimeter tief trocken ist, sollten Sie wieder gießen. Dünger können Sie sich bis März ganz sparen.
+f Gelbe Blätter im Winter sind meist ein Zeichen für Wassermangel. # Al contrario: se riega demasiado.
+? Wie erkennt man, ob die Pflanze Wasser braucht? | Man prüft die Erde mit dem Finger. | Man schaut auf die Farbe der Blätter. | Man wiegt den Topf. # Dos centímetros secos.
+@
+M1: Achtung, eine Durchsage für alle Besucherinnen und Besucher der Messe. Der Vortrag von Professor Lindner über digitale Medizin, der um 14 Uhr in Halle 3 stattfinden sollte, wird wegen des großen Interesses in den Kongresssaal im ersten Stock verlegt. Er beginnt dort eine halbe Stunde später. Eine Anmeldung ist nicht nötig, die Plätze sind jedoch begrenzt. Wer keinen Platz findet, kann den Vortrag live auf den Bildschirmen im Foyer verfolgen.
+r Der Vortrag findet in einem anderen Raum statt als geplant. # Pasa al Kongresssaal.
+? Was können Besucher ohne Platz tun? | den Vortrag im Foyer sehen | am nächsten Tag wiederkommen | sich auf eine Warteliste setzen lassen # «live auf den Bildschirmen im Foyer».
+## 3
+@
+F1: Guten Tag, Herr Aydin, hier spricht Carola Metz von der Personalabteilung der Firma Bertram. Vielen Dank für das nette Gespräch am Montag. Wir würden Sie gern zu einem Probetag einladen, damit Sie das Team kennenlernen. Wir dachten an nächsten Dienstag oder Mittwoch. Den Tag bezahlen wir Ihnen selbstverständlich. Eine Entscheidung treffen wir dann bis zum Monatsende. Schreiben Sie mir bitte kurz per Mail, welcher Tag Ihnen besser passt.
+r Herr Aydin bekommt für den Probetag Geld. # «Den Tag bezahlen wir Ihnen».
+? Was soll Herr Aydin jetzt tun? | einen Termin auswählen | seine Unterlagen schicken | den Vertrag unterschreiben # Escribir qué día le conviene.
+@
+M1: Berliner Forscher haben untersucht, warum manche Menschen häufiger von Mücken gestochen werden als andere. Süßes Blut, wie der Volksmund sagt, spielt dabei keine Rolle. Entscheidend ist vielmehr der Geruch der Haut, der von Bakterien bestimmt wird. Auch wer viel Kohlendioxid ausatmet, zum Beispiel beim Sport, zieht die Insekten an. Knoblauch zu essen hilft nach Ansicht der Wissenschaftler nicht. Empfehlenswert ist dagegen helle, weite Kleidung.
+f Mücken mögen Menschen mit süßem Blut. # «spielt dabei keine Rolle».
+? Was schützt laut Bericht vor Mücken? | weite, helle Kleidung | Knoblauch | dunkle, enge Kleidung # «Empfehlenswert ist … helle, weite Kleidung».
+@
+F1: Du, Paul, hast du schon ein Geschenk für Mamas Sechzigsten?
+M1: Ich dachte an einen Gutschein für ein Wochenende in Wien.
+F1: Sie reist doch nicht gern allein, und Papa kann nicht so lange laufen. Ich habe eine andere Idee: Wir digitalisieren die alten Familienfilme. Die liegen seit Jahren im Keller, und keiner kann sie mehr abspielen.
+M1: Das ist genial! Aber schaffen wir das bis zum Fest?
+F1: Es gibt Firmen, die das in zwei Wochen erledigen. Ich rufe morgen an, und du holst die Kisten.
+f Die Geschwister schenken ihrer Mutter eine Reise. # Digitalizarán las películas familiares.
+? Was ist Pauls Aufgabe? | die Filme aus dem Keller zu holen | bei der Firma anzurufen | das Fest zu organisieren # «du holst die Kisten».
+@
+M1: Sie hören „Recht im Alltag“. Heute fragt eine Hörerin: Darf mein Vermieter einfach in meine Wohnung kommen, wenn ich nicht da bin? Die Antwort ist eindeutig: nein. Auch wenn er einen Schlüssel besitzt, muss er seinen Besuch vorher ankündigen und einen konkreten Grund nennen, etwa eine Reparatur. Nur in echten Notfällen, zum Beispiel bei einem Wasserrohrbruch, darf die Tür ohne Zustimmung geöffnet werden. Übrigens können Mieter das Schloss auf eigene Kosten austauschen, solange sie das alte aufbewahren.
+r Bei einem Notfall darf der Vermieter die Wohnung ohne Erlaubnis betreten. # P. ej. si revienta una tubería.
+? Was sagt der Sprecher über das Türschloss? | Mieter dürfen es wechseln. | Der Vermieter muss es bezahlen. | Es darf nicht verändert werden. # «können Mieter das Schloss … austauschen».
+@
+F1: Liebe Kundinnen und Kunden, unser Möbelhaus schließt in dreißig Minuten. Bitte beachten Sie, dass die Warenausgabe für große Artikel bereits in fünfzehn Minuten schließt. Haben Sie heute mehr als 500 Euro eingekauft? Dann liefern wir Ihre Möbel kostenlos nach Hause. Fragen Sie an der Information nach einem Termin. Und noch ein Hinweis: Am kommenden Sonntag feiern wir unser Jubiläum. Das Haus ist dann zum Anschauen geöffnet, verkauft wird an diesem Tag jedoch nichts.
+f Am Sonntag kann man im Möbelhaus besonders günstig einkaufen. # El domingo no se vende nada.
+? Wann ist die Lieferung gratis? | bei einem Einkauf über 500 Euro | nur am Jubiläumstag | bei allen großen Möbeln # «mehr als 500 Euro».
+## 4
+@
+M1: Guten Morgen, Frau Seifert, hier ist die Autovermietung am Flughafen. Sie haben für Samstag einen Kleinwagen reserviert. Leider steht uns dieses Modell nicht mehr zur Verfügung. Wir geben Ihnen stattdessen einen Kombi, natürlich zum gleichen Preis. Der Wagen verbraucht allerdings etwas mehr Benzin. Falls Sie lieber ein kleineres Auto möchten, könnten wir Ihnen eines in unserer Filiale in der Innenstadt anbieten. Bitte geben Sie uns bis morgen Mittag Bescheid.
+f Frau Seifert muss für den größeren Wagen mehr bezahlen. # «zum gleichen Preis».
+? Was müsste Frau Seifert tun, wenn sie ein kleines Auto will? | es in der Innenstadt abholen | einen Tag länger warten | einen Aufpreis zahlen # En la filial del centro.
+@
+F1: Das Museum für Naturkunde meldet einen Besucherrekord. Mehr als 800.000 Menschen kamen im vergangenen Jahr, ein Viertel mehr als im Jahr davor. Den Grund sieht die Direktorin nicht in der neuen Dinosaurierausstellung, sondern im freien Eintritt an jedem ersten Sonntag im Monat. An diesen Tagen kämen vor allem Familien, die sich den Besuch sonst nicht leisten könnten. Ob es das Angebot auch im nächsten Jahr gibt, ist offen, denn die Stadt muss sparen.
+r Viele Familien nutzen die Tage mit freiem Eintritt. # «An diesen Tagen kämen vor allem Familien».
+? Was ist noch unklar? | ob es weiter freien Eintritt gibt | wie viele Besucher gekommen sind | wann die neue Ausstellung beginnt # «ist offen, denn die Stadt muss sparen».
+@
+M1: Frau Doktor, ich habe seit Wochen Rückenschmerzen. Brauche ich eine Röntgenaufnahme?
+F1: Nach der Untersuchung sehe ich dafür keinen Grund. Ihre Muskeln sind stark verspannt, das kommt wahrscheinlich vom langen Sitzen.
+M1: Dann soll ich mich wohl schonen?
+F1: Genau das nicht. Bewegen Sie sich so viel wie möglich. Ich verschreibe Ihnen Krankengymnastik. Schmerztabletten nehmen Sie bitte nur, wenn Sie sonst nicht schlafen können. In vier Wochen sehen wir uns wieder.
+f Die Ärztin empfiehlt dem Patienten viel Ruhe. # «Genau das nicht. Bewegen Sie sich».
+? Wann soll der Patient Tabletten nehmen? | nur bei Schlafproblemen | jeden Morgen | vor der Krankengymnastik # «nur, wenn Sie sonst nicht schlafen können».
+@
+F1: Hallo und herzlich willkommen zu meinem Reisepodcast. Heute: Zugfahren mit dem Nachtzug. Ich bin letzte Woche von Hamburg nach Zürich gefahren, im Schlafwagen. Geschlafen habe ich, ehrlich gesagt, kaum, weil der Zug nachts mehrmals lange hielt. Trotzdem würde ich es wieder tun. Man kommt morgens mitten in der Stadt an, bekommt ein Frühstück ans Bett und spart eine Hotelnacht. Mein Rat: mindestens zwei Monate vorher buchen, dann kostet das Bett weniger als die Hälfte.
+r Die Sprecherin würde wieder mit dem Nachtzug fahren. # «Trotzdem würde ich es wieder tun».
+? Was empfiehlt sie den Hörern? | früh zu reservieren | im Hotel zu frühstücken | Ohrstöpsel mitzunehmen # «mindestens zwei Monate vorher buchen».
+@
+M1: Guten Tag, meine Damen und Herren, hier spricht Ihr Zugchef. Wegen einer defekten Klimaanlage müssen wir den Wagen 23 leider räumen. Die Fahrgäste bitten wir, in die Wagen 27 und 28 umzusteigen, dort sind noch zahlreiche Plätze frei. Ihre Reservierung bleibt selbstverständlich gültig, und das Geld für die Platzkarte bekommen Sie auf Antrag zurück. Als kleine Entschuldigung erhalten Sie im Bordbistro ein kostenloses Wasser. Unsere Ankunft in Hannover verzögert sich dadurch nicht.
+f Der Zug kommt wegen des Problems später in Hannover an. # «verzögert sich dadurch nicht».
+? Was bekommen die Fahrgäste aus Wagen 23? | ein Getränk | einen Platz in der ersten Klasse | ein neues Ticket # Agua gratis en el bistró.
+## 5
+@
+F1: Hallo Herr Brandt, hier ist Miriam Fuchs, Ihre Nachbarin aus dem dritten Stock. Bei uns wurde heute ein Paket für Sie abgegeben. Es ist ziemlich groß und schwer, deshalb habe ich es nicht hochgetragen, es steht im Fahrradkeller. Den Schlüssel dafür haben Sie ja. Ich bin ab morgen für zwei Wochen im Urlaub, also bitte nicht bei mir klingeln. Ach, und könnten Sie vielleicht ab und zu meinen Briefkasten leeren? Das wäre furchtbar nett.
+f Herr Brandt soll das Paket bei Frau Fuchs in der Wohnung abholen. # Está en el Fahrradkeller.
+? Worum bittet Frau Fuchs? | Herr Brandt soll ihre Post herausnehmen. | Herr Brandt soll ihre Blumen gießen. | Herr Brandt soll ihr den Schlüssel bringen. # «meinen Briefkasten leeren».
+@
+M1: Aus der Welt der Wirtschaft: Der Spielzeughersteller Holzmann zieht mit seiner Produktion aus Asien zurück nach Thüringen. Dort sollen rund 80 neue Stellen entstehen. Billiger werde die Herstellung dadurch nicht, sagte der Geschäftsführer, im Gegenteil. Aber die langen Lieferwege hätten in den letzten Jahren immer wieder zu leeren Regalen geführt, gerade vor Weihnachten. Die Preise für die Kunden sollen zunächst stabil bleiben.
+r Mit dem Umzug entstehen Arbeitsplätze in Thüringen. # «rund 80 neue Stellen».
+? Warum kehrt die Firma nach Deutschland zurück? | wegen der Probleme beim Transport | wegen niedrigerer Kosten | wegen der besseren Qualität # Los largos trayectos dejaban estanterías vacías.
+@
+F1: Na, Timo, wie war dein erster Tag als Lehrer?
+M1: Anstrengend, aber schön. Vor den Schülern hatte ich gar keine Angst, das kannte ich ja aus dem Praktikum. Aber stell dir vor, der Kopierer war kaputt, und ich stand ohne Arbeitsblätter da.
+F1: Und dann?
+M1: Dann habe ich improvisiert, und wir haben einfach diskutiert. Eine Kollegin meinte hinterher, das sei wahrscheinlich die beste Stunde des ganzen Tages gewesen.
+f Timo war vor allem wegen der Schüler nervös. # «gar keine Angst».
+? Was hat Timo in der Stunde gemacht? | Er hat ein Gespräch mit der Klasse geführt. | Er hat Arbeitsblätter verteilt. | Er hat eine Kollegin um Hilfe gebeten. # «wir haben einfach diskutiert».
+@
+F1: Die Verbraucherzentrale warnt vor einer neuen Betrugsmasche. Dabei erhalten Menschen eine SMS, angeblich von ihrem Kind, das eine neue Telefonnummer habe und dringend Geld brauche. Wer antwortet, wird gebeten, sofort eine Rechnung zu überweisen. Wichtig sei, Ruhe zu bewahren und das Kind unter der alten Nummer anzurufen. Wer schon Geld überwiesen hat, sollte umgehend seine Bank informieren. Oft lässt sich die Zahlung noch stoppen, wenn man innerhalb weniger Stunden reagiert.
+r Manchmal kann man das überwiesene Geld noch retten. # «lässt sich die Zahlung noch stoppen».
+? Was soll man tun, wenn man so eine Nachricht bekommt? | die bekannte Nummer des Kindes anrufen | auf die Nachricht antworten | die Nummer sofort sperren lassen # «das Kind unter der alten Nummer anzurufen».
+@
+M1: Willkommen im Kletterwald. Bevor es losgeht, ein paar Hinweise. Bitte nehmen Sie Schmuck und Schals ab, lange Haare müssen zusammengebunden sein. Handys dürfen Sie mitnehmen, wenn sie in einer geschlossenen Tasche stecken. Kinder unter zehn Jahren klettern nur in Begleitung eines Erwachsenen. Alle machen zuerst den kurzen Übungsparcours, auch wenn Sie schon einmal hier waren. Die schwarze Strecke bleibt heute wegen des starken Windes geschlossen, alle anderen sind offen.
+f Wer schon einmal da war, darf die Übung auslassen. # «auch wenn Sie schon einmal hier waren».
+? Was ist heute wegen des Wetters nicht möglich? | eine bestimmte Strecke zu klettern | mit Kindern zu klettern | Fotos zu machen # La pista negra, por el viento.
+## 6
+@
+F1: Guten Tag, Frau Kowalski, Praxis Doktor Heller am Apparat. Die Ergebnisse Ihrer Augenuntersuchung sind da. Es ist alles in Ordnung, der Druck ist normal. Der Doktor möchte Sie trotzdem in einem halben Jahr noch einmal sehen, weil es in Ihrer Familie Augenkrankheiten gibt. Das Rezept für die Brille liegt am Empfang bereit. Sie können es auch von jemand anderem abholen lassen, wenn diese Person eine Vollmacht mitbringt.
+r Die Untersuchung hat keine Probleme gezeigt. # «alles in Ordnung».
+? Warum soll Frau Kowalski wiederkommen? | wegen Krankheiten in der Familie | wegen schlechter Werte | wegen der neuen Brille # «weil es in Ihrer Familie Augenkrankheiten gibt».
+@
+M1: Seit gestern gilt in der Kölner Innenstadt ein neues Parksystem. Statt Automaten mit Papierscheinen gibt es nur noch wenige moderne Geräte, an denen man das Kennzeichen eingibt. Bezahlt werden kann mit Karte, mit dem Handy und, anders als zunächst angekündigt, weiterhin mit Münzen. Darauf hatten vor allem Seniorenverbände bestanden. In den ersten zwei Wochen will die Stadt bei Fehlern noch keine Strafen verteilen, sondern nur Hinweise an die Autos stecken.
+f Man kann in Köln beim Parken nicht mehr mit Bargeld bezahlen. # «weiterhin mit Münzen».
+? Was passiert in den ersten zwei Wochen, wenn man etwas falsch macht? | Man bekommt nur eine Information. | Das Auto wird abgeschleppt. | Man zahlt die halbe Strafe. # «nur Hinweise an die Autos stecken».
+@
+M1: Lena, kommst du am Samstag mit zum Flohmarkt?
+F1: Eigentlich wollte ich dort sogar selbst verkaufen. Ich habe so viele Bücher, dass die Regale fast zusammenbrechen.
+M1: Dann teilen wir uns doch einen Stand!
+F1: Dafür ist es zu spät, die Plätze sind seit drei Wochen vergeben. Aber weißt du was, ich spende die Bücher einfach dem Krankenhaus. Meine Schwester arbeitet dort, und die Patienten freuen sich. Zum Flohmarkt komme ich trotzdem mit, aber ich kaufe nichts, das verspreche ich!
+f Lena und ihr Freund verkaufen am Samstag zusammen Sachen. # Ya no quedan puestos.
+? Was macht Lena mit ihren Büchern? | Sie gibt sie einem Krankenhaus. | Sie verkauft sie im Internet. | Sie schenkt sie ihrer Schwester. # «ich spende die Bücher einfach dem Krankenhaus».
+@
+F1: In unserer Reihe „Vergessene Berufe“ stellen wir heute den Eismann vor. Bevor es Kühlschränke gab, brachte er große Blöcke Eis in die Wohnungen, meist zweimal pro Woche. Im Winter wurde das Eis aus gefrorenen Seen gesägt und in tiefen Kellern gelagert, wo es bis in den Sommer hielt. Es war Schwerarbeit: Ein Block wog bis zu 25 Kilo und musste oft in den vierten Stock getragen werden. Erst in den fünfziger und sechziger Jahren, als sich fast jede Familie einen Kühlschrank leisten konnte, verschwand der Beruf.
+r Das Eis wurde für die warme Jahreszeit im Keller aufbewahrt. # «in tiefen Kellern … bis in den Sommer».
+? Warum gibt es den Beruf nicht mehr? | Weil die Leute eigene Geräte bekamen. | Weil die Arbeit zu schwer war. | Weil die Seen nicht mehr zufroren. # Por los frigoríficos.
+@
+M1: Liebe Schwimmbadgäste, wir haben eine Bitte: Der Besitzer eines weißen Kombis mit dem Kennzeichen aus Bonn möchte bitte sofort zu seinem Wagen kommen. Das Auto steht in der Einfahrt für die Feuerwehr und muss sonst abgeschleppt werden. Außerdem möchten wir Sie daran erinnern, dass das große Becken heute schon um 17 Uhr schließt, weil dann der Schwimmverein trainiert. Das Kinderbecken und die Sauna bleiben wie gewohnt bis 21 Uhr geöffnet.
+f Die Sauna schließt heute früher als sonst. # Solo la piscina grande.
+? Warum soll der Autobesitzer kommen? | Weil er falsch geparkt hat. | Weil sein Auto beschädigt wurde. | Weil sein Licht noch brennt. # Está en la entrada de bomberos.
+## 7
+@
+M1: Guten Tag, Frau Neumann, hier ist die Musikschule Allegro. Sie hatten nach Gitarrenunterricht für Ihren Sohn gefragt. Im Moment sind alle Einzelstunden besetzt, die Warteliste ist lang. Wir könnten ihm aber einen Platz in einer kleinen Gruppe anbieten, immer dienstags um vier. Dort sind drei Kinder in seinem Alter. Viele Eltern sind anfangs skeptisch, aber gerade am Anfang lernen die Kinder in der Gruppe oft schneller. Kommen Sie doch zu einer kostenlosen Probestunde!
+r Zurzeit ist kein Einzelunterricht möglich. # «alle Einzelstunden besetzt».
+? Was sagt der Anrufer über den Gruppenunterricht? | Er ist gerade für Anfänger gut geeignet. | Er ist nur für ältere Kinder. | Er ist bei allen Eltern beliebt. # «gerade am Anfang lernen die Kinder … schneller».
+@
+F1: Deutschlands größte Eule brütet zum ersten Mal seit Jahrzehnten wieder mitten in einer Großstadt. Ein Uhu-Paar hat sich ausgerechnet den Turm einer Kirche in Hildesheim ausgesucht. Die Glocken scheinen die Tiere nicht zu stören, auch bei Gottesdiensten bleiben sie ruhig sitzen. Damit niemand zu nahe herankommt, bleibt der Turm bis zum Sommer für Besucher geschlossen. Dafür hat die Gemeinde eine Kamera installiert, die Bilder aus dem Nest direkt ins Internet überträgt.
+f Die Vögel haben Angst vor dem Läuten der Glocken. # «scheinen die Tiere nicht zu stören».
+? Wie kann man die Vögel sehen? | über eine Kamera im Internet | bei einer Führung auf den Turm | nach dem Gottesdienst # La cámara emite en internet.
+@
+F1: Du fährst neuerdings mit dem Bus zur Arbeit, Markus? Ist dein Auto kaputt?
+M1: Nein, das habe ich verkauft. Die Firma zahlt uns jetzt die Monatskarte, und in der Stadt habe ich sowieso immer ewig einen Parkplatz gesucht.
+F1: Dauert das nicht viel länger?
+M1: Zehn Minuten vielleicht. Aber die nutze ich zum Lesen. Was ich vermisse, ist nur der Großeinkauf am Wochenende. Dafür leihe ich mir manchmal den Wagen meiner Eltern.
+r Der Arbeitgeber übernimmt die Kosten für den Bus. # «Die Firma zahlt uns jetzt die Monatskarte».
+? Wofür braucht Markus ab und zu noch ein Auto? | zum Einkaufen | für den Weg zur Arbeit | um seine Eltern zu besuchen # «der Großeinkauf am Wochenende».
+@
+M1: Hier ist der Gesundheitstipp. Viele glauben, man müsse unbedingt zwei bis drei Liter Wasser am Tag trinken. Fachleute sehen das gelassener. Gesunde Erwachsene kommen meist mit etwa anderthalb Litern aus, denn auch Obst, Gemüse und Suppen enthalten viel Flüssigkeit. Sogar Kaffee zählt mit, das war lange umstritten. Nur bei Hitze, bei Sport oder Fieber braucht der Körper deutlich mehr. Ältere Menschen sollten nicht auf den Durst warten, weil sie ihn oft nicht mehr richtig spüren.
+f Kaffee darf man bei der Trinkmenge nicht mitrechnen. # «Sogar Kaffee zählt mit».
+? Warum sollen ältere Menschen besonders aufpassen? | Weil sie seltener Durst haben. | Weil sie mehr schwitzen. | Weil sie weniger Obst essen. # No sienten bien la sed.
+@
+F1: Meine Damen und Herren, herzlich willkommen im Schloss. Unsere Führung dauert heute etwa eine Stunde. Fotografieren ist erlaubt, aber bitte ohne Blitz, weil das Licht den alten Stoffen schadet. Der Spiegelsaal wird gerade restauriert, den können wir leider nicht betreten. Dafür zeige ich Ihnen die alte Küche, die normalerweise nicht zur Führung gehört. Am Ende haben Sie noch Zeit, allein durch den Park zu gehen, Ihr Ticket gilt dort bis Sonnenuntergang.
+r Die Gäste sehen heute einen Raum, der sonst nicht gezeigt wird. # La cocina antigua.
+? Was gilt für das Fotografieren? | Es ist nur ohne Blitz erlaubt. | Es ist nur im Park erlaubt. | Es kostet extra. # «bitte ohne Blitz».
+## 8
+@
+F1: Hallo Tom, hier ist Vera von der Hausgemeinschaft. Wir müssen das Sommerfest leider vom 12. auf den 19. Juli verschieben, weil der Hof an dem Wochenende gepflastert wird. Den Grill bringt Familie Öztürk mit, und Salate haben wir schon mehr als genug auf der Liste. Was noch fehlt, sind Bänke und Tische. Du hattest doch erzählt, dass dein Verein welche hat. Könntest du fragen, ob wir sie leihen können? Melde dich bitte bis Sonntag.
+r Das Fest findet eine Woche später statt als geplant. # Del 12 al 19 de julio.
+? Worum soll sich Tom kümmern? | um Möbel für das Fest | um einen Grill | um einen Salat # «Bänke und Tische».
+@
+M1: Das Wetter. Heute scheint im Süden noch überwiegend die Sonne, nur an den Alpen bilden sich am Nachmittag einzelne Gewitter. Im Norden dagegen ziehen schon am Vormittag dichte Wolken auf, und es regnet längere Zeit. Die Temperaturen liegen zwischen 16 Grad an der Küste und 29 Grad am Oberrhein. In der Nacht erreicht der Regen auch die Mitte. Ab Donnerstag beruhigt sich das Wetter, dann wird es überall trocken, allerdings bleibt es kühler als bisher.
+f In den Alpen bleibt es den ganzen Tag trocken. # Tormentas aisladas por la tarde.
+? Wie wird das Wetter ab Donnerstag? | ohne Regen, aber kühler | sonnig und heiß | stürmisch und nass # «überall trocken, … kühler».
+@
+M1: Sandra, stimmt es, dass du deinen Job bei der Bank gekündigt hast?
+F1: Ja, zum Jahresende. Ich fange eine Ausbildung zur Optikerin an.
+M1: Mit 38? Mutig! Verdienst du da nicht viel weniger?
+F1: In den ersten Jahren schon, aber wir haben etwas gespart. Weißt du, das Gehalt und die Kollegen waren prima. Aber ich habe den ganzen Tag nur Tabellen gesehen. Ich möchte etwas mit den Händen machen und am Abend wissen, wem ich geholfen habe.
+f Sandra kündigt, weil sie sich mit den Kollegen nicht versteht. # «die Kollegen waren prima».
+? Was erwartet Sandra von ihrem neuen Beruf? | eine praktische Arbeit | ein höheres Gehalt | mehr freie Zeit # «etwas mit den Händen machen».
+@
+F1: Ob Socken, Regenschirme oder ein ganzes Gebiss: In den Zügen der Deutschen Bahn bleiben jedes Jahr Hunderttausende Gegenstände liegen. Etwas mehr als die Hälfte davon findet zu ihren Besitzern zurück. Der Rest wird nach einigen Wochen versteigert, vieles davon in Wuppertal. Dort kann man auch ganze Koffer kaufen, ohne vorher zu wissen, was darin ist. Persönliche Dinge wie Briefe oder Fotos werden allerdings vorher herausgenommen. Die meisten Bieter kommen aus Spaß, nicht um Geld zu sparen.
+r Mehr als die Hälfte der verlorenen Sachen wird zurückgegeben. # «Etwas mehr als die Hälfte».
+? Was erfährt man über die Koffer bei der Versteigerung? | Der Inhalt ist nicht bekannt. | Sie sind immer leer. | Sie enthalten private Fotos. # «ohne vorher zu wissen, was darin ist».
+@
+M1: Liebe Fluggäste des Fluges nach Lissabon, wir beginnen jetzt mit dem Einsteigen. Zuerst bitten wir Familien mit kleinen Kindern und Passagiere, die Hilfe benötigen. Da der Flug vollständig ausgebucht ist, suchen wir noch Freiwillige, die ihr Handgepäck kostenlos aufgeben. Außerdem hat sich das Gate geändert: Wir starten nicht von B12, sondern von B21. Bitte folgen Sie den Schildern, der Weg dauert etwa fünf Minuten. Getränke dürfen Sie von hier mitnehmen.
+f Im Flugzeug sind noch einige Plätze frei. # «vollständig ausgebucht».
+? Was sollen einige Passagiere freiwillig tun? | ihr Handgepäck abgeben | einen späteren Flug nehmen | zuletzt einsteigen # «ihr Handgepäck kostenlos aufgeben».
+## 9
+@
+M1: Guten Tag, Herr Falk, Gärtnerei Sonnenhof. Sie haben bei uns zwei Apfelbäume bestellt. Die Bäume sind da, wir empfehlen Ihnen aber, mit dem Pflanzen noch zu warten, weil der Boden zurzeit gefroren ist. Wir bewahren sie gern bis März kostenlos für Sie auf. Wenn Sie möchten, kommt dann auch ein Mitarbeiter und pflanzt sie ein, das kostet 40 Euro pro Baum. Rufen Sie uns einfach Ende Februar an.
+r Die Gärtnerei lagert die Bäume, ohne Geld dafür zu verlangen. # «bis März kostenlos».
+? Warum soll Herr Falk noch nicht pflanzen? | Der Boden ist zu hart. | Die Bäume sind noch zu klein. | Der Mitarbeiter hat keine Zeit. # «weil der Boden zurzeit gefroren ist».
+@
+F1: Ein ungewöhnlicher Fund beschäftigt die Polizei in Lübeck. Beim Aufräumen des Dachbodens entdeckte eine Rentnerin in einem alten Schuhkarton Goldmünzen im Wert von mehreren tausend Euro. Statt sie zu behalten, brachte sie den Karton zur Polizei. Es stellte sich heraus, dass die Münzen 1985 bei einem Einbruch gestohlen worden waren. Die Familie von damals konnte ausfindig gemacht werden. Sie will der ehrlichen Finderin nun eine Reise schenken.
+f Die Rentnerin darf die Münzen behalten. # Eran robadas; se localizó a la familia.
+? Wie bedankt sich die Familie? | mit einer Reise | mit einer Goldmünze | mit einer Geldsumme # «eine Reise schenken».
+@
+F1: Oliver, wie findest du unsere neue Kantine?
+M1: Das Essen ist besser geworden, vor allem das Gemüse. Aber es ist so laut, dass man sich kaum unterhalten kann.
+F1: Ich finde ja die Preise ziemlich hoch. Sechs Euro für eine Suppe!
+M1: Das geht noch, dafür ist alles frisch. Aber ich gehe jetzt immer erst um halb zwei, da ist es fast leer.
+F1: Gute Idee. Dann komme ich morgen mit.
+f Oliver findet das Essen in der Kantine zu teuer. # «Das geht noch»; es ella quien se queja.
+? Warum geht Oliver spät essen? | Weil es dann ruhiger ist. | Weil es dann billiger ist. | Weil er dann Pause hat. # A la una y media está casi vacía.
+@
+M1: Sie möchten im neuen Jahr eine Sprache lernen? Unsere Redakteurin hat zehn Apps getestet. Ihr Ergebnis: Für den Wortschatz sind fast alle nützlich, besonders wenn man jeden Tag nur zehn Minuten übt. Beim Sprechen sieht es dagegen schlecht aus. Keine einzige App ersetzt das Gespräch mit einem echten Menschen. Teure Programme waren im Test übrigens nicht besser als kostenlose, sie hatten nur weniger Werbung. Ihr Rat lautet deshalb: App plus Tandempartner.
+r Die teuren Apps sind nicht besser als die kostenlosen. # Solo tienen menos publicidad.
+? Was kann man mit den Apps nicht gut lernen? | Sprechen | Wörter | regelmäßig zu üben # «Beim Sprechen sieht es dagegen schlecht aus».
+@
+F1: Liebe Eltern, willkommen zum Informationsabend. Bevor die Schulleiterin zu Ihnen spricht, noch kurz etwas Organisatorisches. Die Anmeldung für die fünfte Klasse ist in diesem Jahr zum ersten Mal nur online möglich. Sie brauchen dafür das letzte Zeugnis und die Geburtsurkunde Ihres Kindes als Datei. Wer zu Hause keinen Computer hat, kann unsere Bibliothek nutzen, dort hilft Ihnen auch jemand. Die Frist endet am 28. Februar, und spätere Anmeldungen können wir nicht annehmen.
+f Man kann das Kind auch persönlich im Sekretariat anmelden. # «nur online möglich».
+? Was können Eltern ohne Computer tun? | die Geräte in der Schulbibliothek benutzen | die Schulleiterin um Hilfe mit der Datei bitten | ihre Unterlagen später abgeben # «kann unsere Bibliothek nutzen».
+## 10
+@
+F1: Guten Tag, Herr Stein, Reinigung Blitzblank. Ihr Anzug ist fertig, aber leider ist der Rotweinfleck am Ärmel nicht ganz verschwunden. Wir haben es zweimal versucht. Eine dritte Behandlung würde dem Stoff schaden, deshalb raten wir davon ab. Selbstverständlich berechnen wir Ihnen nur die Hälfte. Der Knopf, der locker war, ist wieder fest, das machen wir immer gratis. Sie können den Anzug bis Samstag um 13 Uhr abholen, danach haben wir eine Woche Betriebsferien.
+f Der Fleck wurde vollständig entfernt. # «nicht ganz verschwunden».
+? Was gilt für den Preis? | Herr Stein zahlt nur einen Teil. | Herr Stein zahlt extra für den Knopf. | Die Reinigung ist kostenlos. # «nur die Hälfte».
+@
+M1: Der Deutsche Wetterdienst wird seit vielen Jahren von Freiwilligen unterstützt. Einer von ihnen ist Gerhard Molitor aus der Eifel. Jeden Morgen um halb acht misst der 79-Jährige in seinem Garten, wie viel Regen gefallen ist, und meldet die Zahl per Computer. Krank war er in all den Jahren nur einmal, da übernahm seine Frau. Geld bekommt er dafür kaum, nur eine kleine Entschädigung. Jetzt sucht er einen Nachfolger, bisher ohne Erfolg.
+r Herrn Molitors Frau hat ihn einmal vertreten. # «da übernahm seine Frau».
+? Was ist Herrn Molitors Problem? | Er findet niemanden, der weitermacht. | Er wird schlecht informiert. | Er versteht den Computer nicht. # Busca sucesor «ohne Erfolg».
+@
+M1: Entschuldigung, ist das Ihr Hund? Der hat gerade mein Brötchen gefressen.
+F1: Oh nein, Bruno! Das tut mir furchtbar leid. Er ist erst seit einer Woche bei mir, aus dem Tierheim. Darf ich Ihnen ein neues kaufen?
+M1: Ach, das ist nicht nötig. Ich hatte früher selbst so einen. Darf ich ihn mal streicheln?
+F1: Gern, er ist ganz lieb. Aber einen Kaffee nehmen Sie doch an?
+M1: Na gut, da sage ich nicht nein.
+f Die Frau hat den Hund schon seit mehreren Jahren. # Una semana.
+? Wie reagiert der Mann? | Er nimmt es nicht übel. | Er verlangt ein neues Brötchen. | Er hat Angst vor dem Tier. # «das ist nicht nötig»; quiere acariciarlo.
+@
+F1: Eine internationale Studie hat untersucht, wie sich ein Umzug ins Ausland auf Freundschaften auswirkt. Das Ergebnis überrascht: Die meisten Befragten hatten nach zwei Jahren nicht weniger Kontakt zu ihren engsten Freunden als vorher, sondern sogar intensiveren. Verloren gingen vor allem lockere Bekanntschaften. Schwierig sei weniger die Entfernung als die Zeitverschiebung, sagten viele. Wer feste Termine zum Telefonieren vereinbart hatte, war besonders zufrieden.
+r Enge Freundschaften werden nach einem Umzug oft noch intensiver. # «sogar intensiveren».
+? Was hilft laut Studie, den Kontakt zu halten? | regelmäßige Verabredungen zum Telefonieren | häufige gegenseitige Besuche am Wochenende | gemeinsame Bekannte # «feste Termine zum Telefonieren».
+@
+M1: Verehrtes Publikum, herzlich willkommen zum heutigen Konzert. Leider muss unsere Pianistin Elena Marin krankheitsbedingt absagen. Wir freuen uns sehr, dass Daniel Kron kurzfristig eingesprungen ist. Statt des Klavierkonzerts von Schumann hören Sie deshalb das zweite Konzert von Chopin. Alles andere bleibt unverändert. Wer seine Karte zurückgeben möchte, kann das bis zum Beginn an der Kasse tun. Nach dem Konzert gibt Herr Kron im Foyer Autogramme.
+f Das gesamte Programm wurde geändert. # Solo cambia el concierto de piano.
+? Bis wann kann man die Karte zurückgeben? | bevor das Konzert anfängt | in der Pause | bis zum nächsten Tag # «bis zum Beginn».
+## 11
+@
+M1: Guten Tag, Frau Albers, hier spricht Kai Brunner vom Fundbüro. Sie haben letzte Woche eine schwarze Handtasche als verloren gemeldet. Heute wurde eine Tasche abgegeben, auf die Ihre Beschreibung passt. Geld ist leider keines mehr darin, aber Ausweise und Schlüssel sind noch da. Bitte kommen Sie persönlich vorbei und bringen Sie, wenn möglich, einen Reisepass mit, damit wir Sie eindeutig identifizieren können. Wir haben täglich ab neun geöffnet, mittwochs nur am Nachmittag.
+f In der gefundenen Tasche fehlt nichts. # Falta el dinero.
+? Was soll Frau Albers mitbringen? | ein Dokument | den Schlüssel | ein Foto der Tasche # Un pasaporte para identificarse.
+@
+F1: In Freiburg testet eine Grundschule seit einem Jahr einen späteren Unterrichtsbeginn. Die Kinder dürfen zwischen acht und neun Uhr kommen, erst dann beginnen die gemeinsamen Stunden. Die Lehrkräfte berichten, dass es seltener Streit gibt und die Kinder morgens aufmerksamer sind. Bessere Noten konnten die Forscher, die das Projekt begleiten, bisher nicht feststellen. Skeptisch waren anfangs vor allem berufstätige Eltern, inzwischen unterstützt eine große Mehrheit den Versuch.
+f Die Schüler haben durch das Projekt bessere Noten bekommen. # «bisher nicht feststellen».
+? Was denken die Eltern heute? | Die meisten sind dafür. | Die meisten sind dagegen. | Sie haben keine klare Meinung. # «unterstützt eine große Mehrheit den Versuch».
+@
+F1: Herr Doktor Paulsen, unsere Katze frisst seit Tagen kaum etwas.
+M1: Hat sich bei Ihnen zu Hause etwas verändert?
+F1: Na ja, wir haben seit letzter Woche ein Baby.
+M1: Das erklärt einiges. Körperlich fehlt ihr nichts, ich habe sie gründlich untersucht. Sie hat Stress. Geben Sie ihr einen ruhigen Platz, an den das Baby nicht kommt, und spielen Sie jeden Tag eine Viertelstunde nur mit ihr. Das Futter sollten Sie auf keinen Fall wechseln, das macht es nur schlimmer.
+r Die Katze ist organisch gesund. # «Körperlich fehlt ihr nichts».
+? Was rät der Tierarzt? | mehr Zeit mit der Katze zu verbringen | ihr anderes Futter zu geben | ihr Medikamente zu geben # Jugar con ella un cuarto de hora al día.
+@
+M1: Willkommen bei „Kochen ohne Stress“. Heute verrate ich Ihnen, warum Ihr Nudelwasser kein Öl braucht. Viele glauben, dass die Nudeln dann nicht zusammenkleben. In Wirklichkeit schwimmt das Öl oben und bleibt später an den Nudeln, sodass die Soße abrutscht. Viel wichtiger sind ein großer Topf, reichlich Salz und regelmäßiges Umrühren in den ersten zwei Minuten. Und schütten Sie nicht das ganze Kochwasser weg! Ein paar Löffel davon machen jede Soße cremiger.
+f Öl im Wasser verbessert den Geschmack der Soße. # El aceite hace que la salsa resbale.
+? Wozu kann man das Kochwasser noch benutzen? | für die Soße | zum Gießen der Pflanzen | zum Kochen von Gemüse # «machen jede Soße cremiger».
+@
+F1: Liebe Studierende, dies ist eine Information der Universitätsbibliothek. Während der Prüfungszeit haben wir ab Montag rund um die Uhr geöffnet, auch am Wochenende. Nachts kommen Sie nur mit Ihrem Studierendenausweis herein. Bitte belegen Sie die Arbeitsplätze nicht mit Jacken oder Büchern. Plätze, an denen länger als eine Stunde niemand sitzt, werden von unserem Personal geräumt. Die Sachen können Sie dann am Empfang abholen. Essen ist weiterhin nur in der Cafeteria erlaubt.
+r Man kann nachts nur mit einem Ausweis in die Bibliothek. # «nur mit Ihrem Studierendenausweis».
+? Was passiert, wenn ein Platz lange leer bleibt? | Die Gegenstände werden weggeräumt. | Man muss eine Strafe zahlen. | Man verliert den Ausweis. # «von unserem Personal geräumt».
+## 12
+@
+F1: Hallo Herr Wirth, hier ist Tanja vom Fitnessstudio Aktiv. Sie sind seit drei Monaten nicht mehr bei uns gewesen, und wir haben uns gefragt, ob alles in Ordnung ist. Falls Sie verletzt sind, können wir Ihren Vertrag für bis zu sechs Monate unterbrechen, dafür brauchen wir nur ein ärztliches Attest. Wenn Ihnen einfach die Motivation fehlt, schenke ich Ihnen gern zwei Stunden mit einem persönlichen Trainer. Rufen Sie mich doch an, ich bin täglich bis 20 Uhr da.
+f Herr Wirth möchte seinen Vertrag kündigen. # Llaman ellos porque no va; nadie habla de baja.
+? Was braucht man, um den Vertrag zu unterbrechen? | eine Bescheinigung vom Arzt | sechs Monate Mitgliedschaft | ein Gespräch mit dem Trainer # «ein ärztliches Attest».
+@
+M1: Weil immer weniger junge Leute auf dem Land bleiben, geht die Gemeinde Altenau einen neuen Weg. Sie verkauft leer stehende Häuser für einen symbolischen Preis von einem Euro. Die Käufer müssen sich allerdings verpflichten, das Haus innerhalb von drei Jahren zu renovieren und mindestens zehn Jahre selbst darin zu wohnen. Über 200 Interessenten haben sich schon gemeldet, die meisten aus Großstädten. Ausgewählt werden bevorzugt Familien mit Kindern.
+r Die Käufer dürfen das Haus nicht sofort weitervermieten. # Deben vivir en él al menos diez años.
+? Wer hat die besten Chancen auf ein Haus? | Familien | Handwerker | Menschen aus der Region # «bevorzugt Familien mit Kindern».
+@
+M1: Und, Marie, wie war das Vorstellungsgespräch?
+F1: Komisch. Erst haben sie mich zwanzig Minuten warten lassen, und dann wollten sie nur wissen, ob ich auch am Wochenende arbeiten kann.
+M1: Und kannst du?
+F1: Einmal im Monat wäre kein Problem, aber sie meinten jedes zweite. Das passt nicht mit den Kindern. Falls sie mir die Stelle anbieten, sage ich ab. Nächste Woche habe ich ja noch ein anderes Gespräch, bei einer kleineren Firma.
+f Marie möchte unter keinen Umständen am Wochenende arbeiten. # Una vez al mes no sería problema.
+? Was will Marie tun, wenn sie die Stelle bekommt? | sie ablehnen | über das Gehalt verhandeln | sie annehmen # «sage ich ab».
+@
+F1: Wussten Sie, dass der Teddybär nach einem amerikanischen Präsidenten heißt? Theodore Roosevelt, genannt Teddy, soll sich 1902 bei einer Jagd geweigert haben, einen angebundenen Bären zu erschießen. Eine Zeitung machte daraus eine Karikatur, und bald nannte man Stoffbären „Teddys“. Etwa zur selben Zeit entwickelte in Deutschland die Firma von Margarete Steiff einen Bären mit beweglichen Armen und Beinen. Auf einer Messe in Leipzig bestellte ein Händler aus Amerika gleich 3000 Stück. So begann der Welterfolg.
+r Der Name des Teddybären hängt mit einer Geschichte über die Jagd zusammen. # Roosevelt se negó a disparar a un oso.
+? Was war das Besondere an dem deutschen Bären? | Man konnte seine Arme und Beine bewegen. | Er war besonders billig. | Er konnte beim Drücken laute Geräusche machen. # «mit beweglichen Armen und Beinen».
+@
+M1: Liebe Mieterinnen und Mieter, eine kurze Information vom Hausmeister. Am Mittwoch zwischen acht und zwölf Uhr wird das Wasser abgestellt, weil im Keller ein Rohr ausgetauscht wird. Füllen Sie sich am besten vorher ein paar Flaschen ab. Die Heizung ist davon nicht betroffen. Wenn das Wasser wieder läuft, kann es am Anfang etwas braun sein. Das ist ungefährlich, lassen Sie es einfach einige Minuten laufen. Der Aufzug fährt wie immer.
+f Am Mittwochvormittag funktioniert auch die Heizung nicht. # «ist davon nicht betroffen».
+? Was sagt der Hausmeister über braunes Wasser? | Es schadet nicht. | Man soll ihn dann anrufen. | Man darf es nicht benutzen. # «Das ist ungefährlich».
+## 13
+@
+M1: Guten Tag, Frau Linke, Reisebüro Horizont. Es geht um Ihre Rundreise durch Marokko. Der Veranstalter hat den Flug verlegt, Sie würden jetzt schon um fünf Uhr morgens starten statt um elf. Das müssen Sie nicht akzeptieren. Sie können kostenlos stornieren oder einen Tag später fliegen, dann verlieren Sie allerdings die erste Übernachtung in Marrakesch. Den Preis dafür würde ich Ihnen natürlich abziehen lassen. Überlegen Sie es sich bitte bis übermorgen.
+r Frau Linke kann die Reise absagen, ohne etwas zu bezahlen. # «kostenlos stornieren».
+? Was passiert, wenn sie einen Tag später fliegt? | Sie bekommt einen Teil des Geldes zurück. | Die Reise dauert länger. | Sie muss für die Änderung eine Gebühr zahlen. # Le descuentan la primera noche.
+@
+F1: Der Zoll am Flughafen Leipzig hat gestern einen ungewöhnlichen Schmuggel gestoppt. In einem Koffer fanden die Beamten 140 lebende Schildkröten, die in Socken versteckt waren. Der Reisende behauptete, er habe die Tiere geschenkt bekommen. Ihm droht nun eine hohe Geldstrafe. Die Schildkröten haben den Flug fast alle gut überstanden und werden im Leipziger Zoo versorgt. Zurück in ihre Heimat können sie nach Angaben der Behörden voraussichtlich nicht.
+f Die meisten Schildkröten sind auf der Reise gestorben. # «fast alle gut überstanden».
+? Wo sind die Tiere jetzt? | in einem Zoo | auf dem Weg in ihre Heimat | bei der Polizei # «im Leipziger Zoo versorgt».
+@
+F1: Herr Krüger, Sie wollten mit mir über Ihre Arbeitszeit sprechen?
+M1: Ja. Meine Mutter ist gestürzt und braucht vormittags Hilfe. Könnte ich für einige Wochen erst um zehn Uhr anfangen und dafür abends länger bleiben?
+F1: Grundsätzlich gern. Nur montags ist um neun die Teamsitzung, da brauche ich Sie.
+M1: Montags könnte meine Schwester einspringen, das bekommen wir hin.
+F1: Gut, dann machen wir das erst einmal bis Ende März so. Schicken Sie mir bitte noch eine kurze Mail, damit die Personalabteilung Bescheid weiß.
+r Die Chefin ist mit Herrn Krügers Wunsch einverstanden. # «Grundsätzlich gern».
+? Was gilt für Montag? | Herr Krüger kommt pünktlich zur Sitzung. | Herr Krüger arbeitet von zu Hause. | Die Sitzung wird verschoben. # Su hermana le sustituye ese día.
+@
+M1: Hier sind die Kulturtipps fürs Wochenende. Im Stadttheater gibt es noch Karten für die Komödie „Drei Männer im Schnee“, allerdings nur für Sonntag. Im Kunsthaus endet die Ausstellung über Plakate der zwanziger Jahre. Ich fand sie etwas überladen, aber der Audioguide ist hervorragend. Mein persönlicher Favorit ist das Straßenmusikfestival am Hafen. Der Eintritt ist frei, die Musiker freuen sich aber über Spenden. Bei Regen findet es in der alten Markthalle statt.
+f Der Sprecher ist von der Plakatausstellung begeistert. # «etwas überladen»; le gustó la audioguía.
+? Was passiert mit dem Festival bei schlechtem Wetter? | Es findet an einem anderen Ort statt. | Es fällt aus. | Es wird auf Sonntag verschoben. # «in der alten Markthalle».
+@
+F1: Sehr geehrte Damen und Herren, wir unterbrechen kurz die Musik für einen Hinweis. Ein kleiner Junge, etwa vier Jahre alt, blaue Jacke, rote Mütze, wartet an der Information im Erdgeschoss auf seine Eltern. Er heißt Emil, und es geht ihm gut, er isst gerade ein Eis. Außerdem möchten wir Sie auf unsere Bastelaktion im zweiten Stock hinweisen. Bis 17 Uhr können Kinder dort kostenlos Laternen basteln, während Sie in Ruhe einkaufen.
+r Der Junge hat seine Eltern im Kaufhaus verloren. # Espera a sus padres en información.
+? Was können Kinder heute im zweiten Stock machen? | etwas basteln | ein Eis essen | einen Film ansehen # «Laternen basteln».
+## 14
+@
+F1: Guten Tag, Herr Yildiz, Volkshochschule Mitte, Sommer am Apparat. Für den Kochkurs am Freitag haben sich leider nur drei Personen angemeldet, wir brauchen aber mindestens acht. Der Kurs kann deshalb nicht stattfinden. Das Geld überweisen wir Ihnen in den nächsten Tagen zurück. Alternativ gibt es im November einen ähnlichen Kurs mit persischer Küche. Da sind noch zwei Plätze frei. Wenn Sie Interesse haben, melden Sie sich bitte schnell, erfahrungsgemäß sind die sofort weg.
+f Der Kochkurs wird auf November verschoben. # Se cancela; en noviembre hay otro distinto.
+? Warum fällt der Kurs aus? | Es gibt zu wenige Teilnehmer. | Der Lehrer ist krank. | Die Küche wird renoviert. # Solo tres inscritos.
+@
+M1: Nach dem starken Schneefall ist der Flughafen München seit heute Morgen wieder in Betrieb. Allerdings fallen noch rund 200 Flüge aus, vor allem innerhalb Deutschlands. Reisende sollten sich vor der Fahrt zum Flughafen unbedingt bei ihrer Fluggesellschaft informieren. Die Bahn akzeptiert Flugtickets für Strecken innerhalb Deutschlands, sodass viele Betroffene umsteigen können. In der Nacht hatten etwa 600 Menschen auf Feldbetten im Terminal übernachtet.
+r Wer ein Flugticket innerhalb Deutschlands hat, kann mit dem Zug fahren. # «Die Bahn akzeptiert Flugtickets».
+? Was sollen Reisende zuerst tun? | mit der Fluggesellschaft Kontakt aufnehmen | so früh wie möglich zum Flughafen fahren | ein Hotelzimmer reservieren # «bei ihrer Fluggesellschaft informieren».
+@
+F1: Ach Björn, ich beneide dich um deinen Balkon! Wie machst du das nur?
+M1: Reine Übung. Im ersten Jahr ist mir alles vertrocknet, weil die Töpfe zu klein waren.
+F1: Und jetzt hast du sogar Tomaten!
+M1: Die sind aber gar nicht von mir, die habe ich fertig im Gartencenter gekauft. Selbst gezogen sind nur die Kräuter. Wenn du willst, gebe ich dir ein paar Pflanzen mit. Minze zum Beispiel, die ist unkaputtbar.
+f Björn hatte mit Pflanzen von Anfang an Erfolg. # El primer año se le secó todo.
+? Was hat Björn selbst gezogen? | die Kräuter | die Tomaten | die Blumen # «Selbst gezogen sind nur die Kräuter».
+@
+F1: Und jetzt unser Technikkommentar. Fast jeder kennt das: Das Handy ist drei Jahre alt und wird plötzlich langsam. Muss gleich ein neues her? Meistens nicht. Oft reicht es, den Akku für rund 60 Euro austauschen zu lassen und Apps zu löschen, die man nicht braucht. Wichtig ist allerdings, dass der Hersteller noch Sicherheitsupdates liefert. Ist das nicht mehr der Fall, würde ich persönlich kein Bankgeschäft mehr damit erledigen.
+r Ein altes Handy lässt sich oft günstig verbessern. # Cambiar la batería y borrar apps.
+? Wann soll man das alte Handy vorsichtig benutzen? | wenn es keine Updates mehr bekommt | wenn der Akku schwach ist | wenn viele Apps darauf sind # Sin actualizaciones, nada de banca.
+@
+M1: Willkommen an Bord unserer Stadtrundfahrt. Unser Bus hält an zwölf Stationen, und Sie können überall aussteigen und mit einem späteren Bus weiterfahren. Die Busse kommen alle zwanzig Minuten. Ihr Ticket gilt übrigens 24 Stunden ab dem ersten Einsteigen, also auch noch morgen Vormittag. Kopfhörer liegen an Ihrem Platz, die Erklärungen gibt es in neun Sprachen. Wegen eines Marathons fahren wir heute nicht zum Dom. Der Fußweg vom Rathaus dorthin dauert aber nur fünf Minuten.
+f Das Ticket ist nur heute gültig. # 24 horas desde la primera subida.
+? Wie kommt man heute zum Dom? | zu Fuß vom Rathaus aus | mit einem Extrabus | mit dem nächsten Bus # «Der Fußweg vom Rathaus … nur fünf Minuten».
+## 15
+@
+M1: Guten Tag, Frau Reuter, hier ist das Restaurant Lindenhof. Sie haben für Samstagabend einen Tisch für acht Personen auf der Terrasse reserviert. Da Regen angesagt ist, würden wir Ihnen gern den kleinen Saal anbieten, ohne Zusatzkosten. Ihre Gruppe wäre dort ganz unter sich. Eine Bitte hätte unser Koch noch: Sie hatten zwei Gäste mit Nussallergie erwähnt. Bitte sagen Sie uns, ob auch Spuren von Nüssen ein Problem sind.
+r Das Restaurant schlägt Frau Reuter einen anderen Platz vor. # La sala pequeña en vez de la terraza.
+? Was möchte der Koch genauer wissen? | wie stark die Allergie ist | wie viele Gäste kommen | welche Getränke gewünscht sind # Si las trazas también son problema.
+@
+F1: Die Stadt Münster hat gestern eine Brücke eröffnet, die ausschließlich Fußgängern und Radfahrern gehört. Sie ist 160 Meter lang und verbindet zwei Stadtteile, die bisher durch Bahngleise getrennt waren. Der Weg zur Schule verkürzt sich für viele Kinder um eine Viertelstunde. Die Baukosten sind mit elf Millionen Euro fast doppelt so hoch wie geplant, was im Stadtrat für Ärger gesorgt hatte. Immerhin wurde die Brücke pünktlich fertig.
+f Die Brücke wurde später fertig als vorgesehen. # «pünktlich fertig».
+? Worüber gab es Streit? | über die Kosten | über den Ort | über den Lärm # Casi el doble de lo previsto.
+@
+M1: Entschuldigung, ich habe diesen Mantel letzte Woche hier gekauft, und jetzt ist schon die Naht aufgegangen.
+F1: Oh, das tut mir leid. Haben Sie den Kassenbon dabei?
+M1: Nein, aber ich habe mit Karte bezahlt, hier ist die Buchung auf meinem Handy.
+F1: Das genügt. Sie können einen neuen haben, allerdings nur noch in Dunkelblau. Oder unsere Schneiderei repariert ihn bis morgen.
+M1: Dann bitte reparieren. Ich möchte unbedingt den grauen behalten.
+r Der Kunde kann ohne Kassenbon beweisen, dass er bezahlt hat. # Con el cargo en el móvil: «Das genügt».
+? Wofür entscheidet sich der Kunde? | Er lässt den Mantel in Ordnung bringen. | Er nimmt stattdessen einen neuen in Dunkelblau. | Er möchte sein Geld zurück. # «Dann bitte reparieren».
+@
+F1: Tipps für den Alltag, heute: Konzentration im Büro. Wer ständig von E-Mails unterbrochen wird, braucht viele Minuten, um wieder in seine Aufgabe zu finden. Deshalb raten Fachleute, Nachrichten nur zu festen Zeiten zu lesen, etwa dreimal am Tag. Musik dagegen ist Geschmackssache: Bei einfachen Aufgaben kann sie helfen, beim Schreiben schwieriger Texte stört sie eher, besonders wenn gesungen wird. Und unterschätzen Sie die frische Luft nicht. Fünf Minuten am offenen Fenster wirken oft besser als der dritte Kaffee.
+f Musik hilft laut Sprecherin bei allen Arbeiten. # Solo en tareas sencillas.
+? Wie soll man mit E-Mails umgehen? | sie zu bestimmten Uhrzeiten lesen | sie sofort beantworten | sie nur am Abend lesen # «nur zu festen Zeiten».
+@
+M1: Achtung, liebe Wanderer, hier spricht die Bergbahn. Wegen eines aufziehenden Gewitters fährt die letzte Bahn ins Tal heute bereits um 15 Uhr 30 und nicht erst um 17 Uhr. Wenn Sie noch unterwegs zum Gipfel sind, kehren Sie bitte jetzt um. Der Abstieg zu Fuß dauert etwa drei Stunden und ist bei Nässe gefährlich. Wer die Bahn verpasst, kann in der Berghütte übernachten, dort sind genügend Betten frei.
+f Die letzte Bahn fährt um 17 Uhr. # Hoy a las 15:30.
+? Was kann man tun, wenn man die letzte Bahn nicht erreicht? | in der Hütte schlafen | ein Taxi rufen | auf eine Sonderfahrt warten # «in der Berghütte übernachten».
+## 16
+@
+F1: Hallo Frau Peters, hier ist Doris Kern, die Klassenlehrerin von Jonas. Keine Sorge, es ist nichts passiert. Jonas hat beim Vorlesewettbewerb gewonnen und darf im Februar unsere Schule beim Stadtfinale vertreten. Er selbst weiß noch nichts davon, ich möchte es ihm morgen vor der Klasse sagen. Bitte verraten Sie ihm also nichts. Für die Teilnahme brauche ich noch Ihre Unterschrift, das Formular schicke ich Ihnen heute per Mail.
+f Jonas hat seiner Mutter schon von seinem Erfolg erzählt. # Él aún no lo sabe.
+? Was soll Frau Peters tun? | ein Formular unterschreiben | mit Jonas üben | morgen in die Schule kommen # «brauche ich noch Ihre Unterschrift».
+@
+M1: Seit heute müssen Kundinnen und Kunden der Post in vielen Dörfern umdenken. Statt Filialen mit Personal gibt es dort nun Automaten, an denen man rund um die Uhr Briefmarken kaufen und Pakete aufgeben kann. Bei Fragen hilft ein Mitarbeiter per Video. Der Seniorenbeirat kritisiert, dass die Bedienung für viele zu kompliziert sei. Die Post verspricht Schulungen vor Ort. Banken und Supermärkte sollen die Automaten in Zukunft ebenfalls nutzen können.
+r Am Automaten kann man auch nachts Pakete verschicken. # «rund um die Uhr».
+? Was kritisieren die Senioren? | Die Geräte sind schwer zu bedienen. | Die Automaten sind zu weit weg. | Die Preise sind gestiegen. # «für viele zu kompliziert».
+@
+F1: Und, Felix, wie lebt es sich ohne soziale Medien?
+M1: In der ersten Woche war es furchtbar. Ich habe ständig zum Handy gegriffen. Inzwischen genieße ich es. Ich lese wieder Bücher und schlafe besser.
+F1: Fehlt dir gar nichts?
+M1: Doch, Geburtstage! Ich habe schon zwei vergessen. Jetzt habe ich mir einen Kalender aus Papier an die Tür gehängt, wie meine Oma. Ganz zurück will ich jedenfalls nicht mehr.
+f Felix möchte bald wieder soziale Medien nutzen. # «Ganz zurück will ich … nicht mehr».
+? Wofür braucht Felix den Kalender? | um an Geburtstage zu denken | um seine Lesezeit zu planen | um seinen Schlaf zu kontrollieren # Ya había olvidado dos.
+@
+F1: Woran erkennt man gutes Olivenöl? Jedenfalls nicht an der Farbe, sagt unser Experte aus der Lebensmittelchemie. Ob grün oder gelb, das hängt vor allem von der Olivensorte und dem Zeitpunkt der Ernte ab. Ein gutes Öl schmeckt fruchtig, leicht bitter und kratzt sogar ein wenig im Hals. Was viele für einen Fehler halten, ist in Wirklichkeit ein Zeichen von Frische. Lagern sollte man es dunkel, aber nicht im Kühlschrank, dort wird es fest.
+r Ein leichtes Kratzen im Hals spricht für ein frisches Öl. # «ein Zeichen von Frische».
+? Was sagt die Farbe des Öls aus? | nichts über die Qualität | wie alt das Öl ist | wie gesund das Öl ist # «Jedenfalls nicht an der Farbe».
+@
+M1: Guten Abend, liebe Gäste, willkommen im Planetarium. Unsere Vorstellung beginnt in fünf Minuten. Bitte schalten Sie Ihre Telefone ganz aus, denn auch das Licht der Displays stört im dunklen Saal. Wenn die Vorstellung angefangen hat, können wir niemanden mehr hereinlassen. Falls Ihnen beim Blick in die Kuppel schwindlig wird, schließen Sie einfach kurz die Augen. Im Anschluss können Sie bei klarem Himmel, so wie heute, auf der Dachterrasse durch unser Teleskop schauen.
+f Es reicht, das Handy leise zu stellen. # «ganz aus»: molesta también la luz.
+? Was können die Gäste nach der Vorstellung machen? | den echten Himmel beobachten | ein Teleskop kaufen | mit einem Astronomen essen # Mirar por el telescopio en la terraza.
+## 17
+@
+M1: Guten Morgen, Frau Hoppe, hier ist Ihre Bank, mein Name ist Stein. Wir haben auf Ihrer Kreditkarte eine Zahlung über 900 Euro in Brasilien bemerkt und die Karte vorsichtshalber gesperrt. Das Geld wurde nicht abgebucht. Eine neue Karte ist schon unterwegs und kommt in etwa fünf Tagen. Ihre Geheimzahl bleibt gleich. Wichtig: Wir fragen Sie niemals am Telefon nach Ihrer Geheimzahl. Falls das jemand tut, legen Sie bitte sofort auf.
+f Frau Hoppe hat 900 Euro verloren. # «Das Geld wurde nicht abgebucht».
+? Was ändert sich für Frau Hoppe? | Sie erhält eine neue Karte. | Sie bekommt eine neue Geheimzahl. | Sie bekommt eine neue Kontonummer. # La tarjeta nueva está en camino; el PIN no cambia.
+@
+F1: Immer mehr Menschen in Deutschland lernen als Erwachsene schwimmen. Das meldet der Deutsche Schwimmverband. Die Kurse sind in vielen Städten auf Monate ausgebucht. Der häufigste Grund ist nicht der Wunsch nach mehr Fitness, sondern sind die eigenen Kinder: Eltern möchten ihnen im Wasser helfen können. Viele Teilnehmer schämen sich zunächst, berichtet eine Trainerin. Die meisten schwimmen aber schon nach zehn Stunden sicher eine Bahn. Zu alt sei niemand, ihr ältester Schüler ist 81.
+r Viele Erwachsene lernen wegen ihrer Kinder schwimmen. # «der häufigste Grund … die eigenen Kinder».
+? Was ist laut Bericht ein Problem? | Es gibt lange Wartezeiten. | Die Kurse sind zu teuer. | Es fehlen moderne Schwimmbäder. # «auf Monate ausgebucht».
+@
+F1: Kemal, warum hast du dein Restaurant eigentlich montags und dienstags zu?
+M1: Weil ich keine Leute finde. Ich habe lieber fünf Tage ein Team, das gern arbeitet, als sieben Tage lang Stress.
+F1: Und das Geld?
+M1: Erstaunlicherweise verdienen wir kaum weniger. Die Stammgäste kommen einfach an den anderen Tagen. Und ich sehe endlich meine Kinder. Nächstes Jahr mache ich vielleicht sogar im August ganz zu, wie die Restaurants in Paris.
+f Seit das Restaurant zwei Tage geschlossen ist, verdient Kemal viel weniger. # «kaum weniger».
+? Warum hat Kemal montags geschlossen? | Ihm fehlt Personal. | Es kommen zu wenige Gäste. | Seine Kinder haben dann frei. # «Weil ich keine Leute finde».
+@
+M1: In unserer Serie über Erfindungen geht es heute um den Reißverschluss. Schon 1851 hatte ein Amerikaner eine ähnliche Idee, er kümmerte sich aber nicht um den Verkauf. Ein späteres Modell war kompliziert und ging ständig von allein auf. Erst der schwedische Ingenieur Gideon Sundbäck baute 1913 einen Verschluss, der wirklich funktionierte. Zuerst benutzte man ihn für Taschen und Stiefel. In die Mode kam er erst in den dreißiger Jahren, zunächst übrigens bei Kinderkleidung, damit sich die Kleinen selbst anziehen konnten.
+r Die ersten Reißverschlüsse funktionierten nicht zuverlässig. # Se abrían solos.
+? Warum wurden sie zuerst für Kinderkleidung verwendet? | Damit die Kinder selbstständiger wurden. | Weil sie billiger als Knöpfe waren. | Weil Erwachsene sie hässlich fanden. # Para que los pequeños se vistieran solos.
+@
+F1: Liebe Kinobesucher, wegen einer technischen Störung beginnt der Film in Saal 4 etwa eine halbe Stunde später. Wir arbeiten an einer Lösung. Wer nicht warten möchte, kann seine Karte an der Kasse gegen einen Gutschein tauschen, der ein Jahr lang gültig ist. Allen, die bleiben, schenken wir eine kleine Tüte Popcorn. Die Vorstellungen in den Sälen 1 bis 3 sind nicht betroffen und beginnen pünktlich. Vielen Dank für Ihre Geduld.
+f In allen Sälen beginnen die Filme später. # Solo en la sala 4.
+? Was bekommt man, wenn man seine Karte zurückgibt? | einen Gutschein | das Geld in bar | Popcorn # «gegen einen Gutschein tauschen».
+## 18
+@
+F1: Guten Tag, Herr Michels, hier spricht Ayse Demir von der Tageszeitung. Sie haben uns einen Leserbrief zum neuen Radweg geschickt. Wir würden ihn gern am Samstag drucken, er ist allerdings zu lang. Dürften wir die Einleitung streichen? Den Kern Ihrer Kritik würden wir unverändert lassen. Außerdem suchen wir für eine Diskussion im Rathaus noch jemanden, der dort wohnt und selbst Auto und Rad fährt. Hätten Sie Lust? Bitte melden Sie sich bis Donnerstagmittag.
+f Die Zeitung möchte Herrn Michels' Kritik abschwächen. # El núcleo de la crítica no se toca.
+? Wozu wird Herr Michels eingeladen? | zu einem öffentlichen Gespräch | zu einer Fahrradtour | zu einem Praktikum bei der Zeitung # «eine Diskussion im Rathaus».
+@
+M1: Ein Bäckermeister aus Ulm sorgt im Internet für Aufsehen. In kurzen Videos zeigt er nachts um drei, wie Brezeln entstehen, und beantwortet dabei Fragen zu seinem Beruf. Inzwischen folgen ihm über 300.000 Menschen. Mehr Brot verkaufe er deswegen kaum, erzählt er. Der eigentliche Gewinn seien die Bewerbungen: Früher habe er jahrelang keinen Auszubildenden gefunden, dieses Jahr konnte er unter vierzig auswählen.
+r Der Bäcker hat dieses Jahr viele Bewerbungen bekommen. # Cuarenta candidatos.
+? Was sagt der Bäcker über den Verkauf? | Er hat sich kaum verändert. | Er ist stark gestiegen. | Er läuft jetzt über das Internet. # «Mehr Brot verkaufe er deswegen kaum».
+@
+M1: Du, Katrin, ich brauche deinen Rat. Mein Sohn will nach dem Abitur ein Jahr nach Neuseeland.
+F1: Ist doch wunderbar! Oder fehlt das Geld?
+M1: Das nicht, er hat selbst gespart. Ich habe eher Angst, dass er danach keine Lust mehr auf ein Studium hat.
+F1: Das dachte meine Mutter damals auch. Ich bin sogar fleißiger zurückgekommen, weil ich endlich wusste, was ich will. Lass ihn fahren, aber er soll sich vorher um den Studienplatz kümmern.
+f Der Vater macht sich Sorgen wegen der Kosten. # Ha ahorrado él; teme que luego no estudie.
+? Was empfiehlt Katrin? | Der Sohn soll vor der Reise einen Studienplatz suchen. | Der Sohn soll zuerst studieren und dann verreisen. | Der Sohn soll kürzer reisen. # «er soll sich vorher um den Studienplatz kümmern».
+@
+F1: Frühjahrsputz am Computer, das empfiehlt heute unsere Digitalredaktion. Beginnen Sie mit den Fotos: Meist kann man jedes zweite Bild löschen, weil es doppelt oder unscharf ist. Danach kommen die Passwörter an die Reihe. Entgegen einem alten Rat muss man sie nicht alle drei Monate ändern. Besser ist ein langes Passwort für jedes einzelne Konto. Und das Wichtigste zum Schluss: Speichern Sie Ihre Daten auf einer zweiten Festplatte, die nicht ständig am Computer hängt.
+f Man sollte seine Passwörter alle drei Monate wechseln. # «muss man sie nicht».
+? Was ist laut Sprecherin am wichtigsten? | eine Kopie der Daten zu haben | den Computer zu reinigen | weniger zu fotografieren # Copia en un segundo disco.
+@
+M1: Liebe Läuferinnen und Läufer, noch zehn Minuten bis zum Start. Wegen der Hitze haben wir die Strecke von zehn auf acht Kilometer verkürzt. Getrunken werden kann an vier Stationen statt an zwei. Bitte laufen Sie nicht zu schnell los, und machen Sie eine Pause, wenn Ihnen schlecht wird. Eine Zeitmessung gibt es heute für alle, eine Rangliste aber nicht. Die Medaillen bekommen Sie im Ziel, die Taschen können Sie noch bis kurz vor dem Start am roten Zelt abgeben.
+r Der Lauf ist heute kürzer als ursprünglich geplant. # De diez a ocho kilómetros.
+? Was gibt es wegen der Hitze zusätzlich? | mehr Stellen mit Getränken | eine Pause für alle | einen späteren Start # Cuatro puestos en vez de dos.
+## 19
+@
+M1: Hallo Frau Ott, Schreinerei Wagner hier. Der Küchentisch, den Sie bestellt haben, ist fast fertig. Beim Schleifen haben wir im Holz einen kleinen Riss entdeckt. Stabil ist der Tisch trotzdem, da brauchen Sie sich keine Sorgen zu machen. Wir könnten den Riss füllen, dann sieht man ihn kaum noch, oder ihn offen lassen, was viele Kunden gerade schön finden. Schauen Sie sich das am besten selbst an. Wir sind jeden Tag bis fünf in der Werkstatt.
+f Wegen des Risses ist der Tisch nicht mehr stabil. # «Stabil ist der Tisch trotzdem».
+? Was schlägt der Schreiner vor? | Frau Ott soll in die Werkstatt kommen. | Frau Ott soll ein anderes Holz wählen. | Frau Ott soll weniger bezahlen. # «Schauen Sie sich das am besten selbst an».
+@
+F1: Im Tierpark Görlitz ist in der Nacht ein Roter Panda ausgebrochen. Das Tier war über einen Ast geklettert, der bei dem Sturm auf den Zaun gefallen war. Ein Zeitungsbote entdeckte es am frühen Morgen auf dem Dach eines Supermarkts. Mitarbeiter lockten den Panda mit Weintrauben herunter. Nach zwei Stunden war er wieder zu Hause, unverletzt und offenbar sehr müde. Für Menschen bestand laut Tierpark keine Gefahr.
+r Der Sturm hat dem Panda die Flucht möglich gemacht. # La rama caída en la valla.
+? Wie wurde der Panda gefangen? | mit Futter | mit einem Netz | mit Hilfe der Feuerwehr # «mit Weintrauben».
+@
+F1: Herr Janssen, Ihre Mietwohnung ist wirklich hell. Aber wie laut ist die Straße?
+M1: Tagsüber hören Sie den Verkehr, das will ich gar nicht verschweigen. Das Schlafzimmer liegt aber zum Garten.
+F1: Und dürfte ich einen Hund haben?
+M1: Einen kleinen, ja. Mein Vormieter hatte sogar zwei. Nur Rauchen in der Wohnung möchte der Eigentümer nicht.
+F1: Kein Problem. Wann könnte ich einziehen?
+M1: Ich ziehe Ende Mai aus, dann wird gestrichen, also ab Mitte Juni.
+r Das Schlafzimmer ist ruhiger als der Rest der Wohnung. # Da al jardín.
+? Was ist in der Wohnung verboten? | zu rauchen | Tiere zu halten | die Wände zu streichen # «Nur Rauchen … möchte der Eigentümer nicht».
+@
+M1: Heute in „Körper und Geist“: das Gähnen. Lange dachte man, wir gähnen, weil dem Körper Sauerstoff fehlt. Versuche haben das widerlegt: Auch wer reinen Sauerstoff einatmet, gähnt nicht seltener. Einige Forscher vermuten heute, dass Gähnen das Gehirn kühlt. Sicher ist, dass es ansteckt, und zwar umso stärker, je näher uns der andere steht. Bei Familienmitgliedern gähnen wir also eher mit als bei Fremden. Kleine Kinder lassen sich übrigens kaum anstecken.
+f Es ist bewiesen, dass wir wegen Sauerstoffmangels gähnen. # «Versuche haben das widerlegt».
+? Bei wem gähnen wir am ehesten mit? | bei Menschen, die uns nah sind | bei Menschen, die wir nicht kennen | bei kleinen Kindern # «je näher uns der andere steht».
+@
+F1: Willkommen im Erlebnismuseum Energie. Bei uns dürfen Sie fast alles anfassen und ausprobieren. Nur die historischen Maschinen im Erdgeschoss, erkennbar am gelben Band, sind tabu. Um elf und um fünfzehn Uhr zeigen wir im Hof, wie eine Dampfmaschine läuft. Achtung, das wird ziemlich laut, für kleine Kinder bekommen Sie an der Kasse Ohrenschützer. Ihre Garderobe können Sie einschließen, die Münze für den Schrank kommt am Ende wieder heraus.
+f Die alten Maschinen darf man berühren. # Las de la cinta amarilla, no.
+? Wofür gibt es Ohrenschützer? | für die Vorführung im Hof | für den Film im Erdgeschoss | für die Arbeit im Museum # La máquina de vapor es ruidosa.
+## 20
+@
+F1: Guten Tag, Herr Voss, Zahnarztpraxis Ritter. Ihr Termin morgen um neun muss leider ausfallen, weil unsere Zahnärztin krank ist. Der nächste freie Termin bei ihr wäre erst in drei Wochen. Wenn Sie Schmerzen haben, können Sie aber schon morgen Nachmittag zu ihrem Kollegen Doktor Lang kommen. Er hat seine Praxis direkt gegenüber und kennt Ihre Unterlagen. Falls Sie lieber warten möchten, rufen Sie uns bitte zurück, damit ich Sie eintragen kann.
+r Herr Voss kann bei Schmerzen schnell behandelt werden. # Mañana por la tarde con el doctor Lang.
+? Wo arbeitet Doktor Lang? | auf der anderen Straßenseite | in derselben Praxis | in einem Krankenhaus # «direkt gegenüber».
+@
+M1: Aus der Wissenschaft: Raben können offenbar besser planen als bisher angenommen. In einem Experiment lernten die Vögel, mit einem Stein eine Kiste zu öffnen, in der Futter lag. Später durften sie zwischen mehreren Gegenständen wählen. Die meisten Raben nahmen nicht den kleinen Leckerbissen, der sofort zu haben war, sondern den Stein, obwohl die Kiste erst am nächsten Tag wieder da war. Solche Geduld kannte man bisher vor allem von Menschen und Menschenaffen.
+f Die meisten Raben entschieden sich für das Futter, das sie gleich fressen konnten. # Eligieron la piedra.
+? Was zeigt das Experiment? | Raben denken an die Zukunft. | Raben bauen eigene Werkzeuge. | Raben lernen schneller als Affen. # «besser planen als bisher angenommen».
+@
+M1: Frau Sander, ich möchte meinen Handyvertrag ändern. Ich zahle 40 Euro und nutze fast nichts.
+F1: Ich sehe es. Sie verbrauchen nicht einmal ein Zehntel der Daten. Mit dem kleinen Tarif zahlen Sie zwölf Euro. Der Wechsel geht aber erst zum 1. Mai, vorher läuft Ihr alter Vertrag.
+M1: Das ist ja schon in vier Wochen. Behalte ich meine Nummer?
+F1: Selbstverständlich, und auch Ihr Gerät. Ich bräuchte nur eine Unterschrift.
+r Der Kunde kann seine Telefonnummer behalten. # «Selbstverständlich».
+? Warum will der Kunde einen anderen Vertrag? | Er braucht nur wenig Datenvolumen. | Er möchte ein neues Gerät. | Er hat oft kein Netz. # Paga 40 € y casi no usa nada.
+@
+F1: Zum Schluss der Buchtipp der Woche. Es ist ausnahmsweise ein Kochbuch, und zwar eines ohne ein einziges Foto. Die Autorin Greta Malm erzählt darin zu jedem der sechzig Gerichte eine kurze Geschichte, mal komisch, mal traurig. Die Rezepte selbst sind einfach und gelingen auch Anfängern. Schade ist nur, dass ein Register fehlt, man blättert also lange, bis man etwas wiederfindet. Trotzdem: Ich habe es an einem Abend von vorn bis hinten gelesen wie einen Roman.
+f In dem Buch gibt es viele schöne Bilder. # «ohne ein einziges Foto».
+? Was kritisiert die Sprecherin? | Man findet die Rezepte nur schwer. | Die Rezepte sind zu schwierig. | Die Geschichten sind zu lang. # Falta un índice.
+@
+M1: Liebe Fahrgäste der Linie U3, zwischen Hauptbahnhof und Messe fahren wegen Bauarbeiten bis Sonntag keine Bahnen. Bitte benutzen Sie die Ersatzbusse, sie stehen am Ausgang Süd bereit. Planen Sie etwa fünfzehn Minuten mehr ein. Fahrräder können in den Bussen leider nicht mitgenommen werden, Kinderwagen selbstverständlich schon. Zur Messe kommen Sie schneller mit der S-Bahn-Linie 2, dort gelten alle U-Bahn-Tickets ebenfalls.
+f In den Ersatzbussen darf man sein Fahrrad mitnehmen. # No; cochecitos sí.
+? Wie kommt man am schnellsten zur Messe? | mit der S-Bahn | mit dem Ersatzbus | mit dem Fahrrad # «schneller mit der S-Bahn-Linie 2».

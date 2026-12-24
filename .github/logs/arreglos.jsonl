@@ -1,0 +1,348 @@
+{"id": "c1h4", "nivel": "C1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p6-5", "nivel": "B1", "voces": {"M3": "de-CH-JanNeural"}, "antes": [["geschlossen", "beschlossen"]], "cambio": {"M3": "de-DE-KasperNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 272}
+{"id": "ga1m10-2-4", "nivel": "A1", "voces": {"F2": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t2p5", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["anja", "aya"], ["eier", ""]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 947}
+{"id": "gc1m17-3-1", "nivel": "C1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "M2": "de-DE-BerndNeural"}, "antes": [["art", "artikel"]], "cambio": null, "quedan": [["art", "artikel"]], "intentos": 2}
+{"gasto": 1228}
+{"id": "ta2m11-2", "nivel": "A2", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "tb1m13-2", "nivel": "B1", "voces": {"F2": "de-AT-IngridNeural", "M2": "de-DE-ConradNeural"}, "antes": [["hundertjähriges", "einhundert jähriges"]], "cambio": null, "quedan": [["hundertjähriges", "einhundert jähriges"]], "intentos": 2}
+{"gasto": 2480}
+{"id": "tb2m3-1", "nivel": "B2", "voces": {"M3": "de-DE-Grant:MAI-Voice-2.1-Flash"}, "antes": [["für badegäste", "köln die stadt will bis ende"], ["trinkbrunnen aufstellen", ""]], "cambio": {"M3": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1106}
+{"id": "tb2m18-1", "nivel": "B2", "voces": {"M3": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "tc1m8-3", "nivel": "C1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [["polyester", "polyvester"], ["second", "sie konnt"]], "cambio": {"M2": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1978}
+{"id": "tc1m14-3", "nivel": "C1", "voces": {"M2": "de-DE-BerndNeural"}, "antes": [["taschenuhren", "taschenohren"], ["armbanduhren", "armbandohren"]], "cambio": {"M2": "de-DE-KlausNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 4200}
+{"id": "tc1m17-3", "nivel": "C1", "voces": {"F1": "de-DE-TanjaNeural"}, "antes": [["der zweite", "ii"]], "cambio": null, "quedan": [["der zweite", "ii"]], "intentos": 2}
+{"gasto": 4072}
+{"id": "tc1m20-3", "nivel": "C1", "voces": {"M2": "de-AT-JonasNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "ga1m17-2-4", "nivel": "A1", "voces": {"F2": "de-DE-AmalaNeural"}, "antes": [["b", "d"]], "cambio": {"F2": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 91}
+{"id": "gb1m2-3", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [["ach", ""]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1420}
+{"id": "gb1m4-2", "nivel": "B1", "voces": {"M1": "de-DE-KasperNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gb2m13-3", "nivel": "B2", "voces": {"F1": "de-DE-LouisaNeural", "F2": "de-CH-LeniNeural", "M1": "de-DE-ConradNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gb2m15-2", "nivel": "B2", "voces": {"F1": "de-AT-IngridNeural", "M1": "de-CH-JanNeural"}, "antes": [["grafikdesign", "grafikdieseln"], ["sprayern", "sprären"]], "cambio": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 1879}
+{"id": "gc1m2-3-1", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural", "F2": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "gc1m13-1", "nivel": "C1", "voces": {"M1": "de-DE-KillianNeural"}, "antes": [["hodzic", "hocic"], ["hodzic", "hotzisch"], ["hodzic", "hotsitch"]], "cambio": null, "quedan": [["hodzic", "hocic"], ["hodzic", "hotzisch"], ["hodzic", "hotsitch"]], "intentos": 2}
+{"gasto": 3154}
+{"id": "gc1m15-2", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural", "M1": "de-DE-RalfNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 0}
+{"id": "a2h1-1", "nivel": "A2", "voces": {"N1": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1h3", "nivel": "C1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [["rem", "aim"], ["fehlerfreier", "fehlerfeier"], ["rem", "aim"]], "cambio": null, "quedan": [["rem", "aim"], ["fehlerfreier", "fehlerfeier"], ["rem", "aim"]], "intentos": 2}
+{"id": "gb1m2-1-5", "nivel": "B1", "voces": {"F3": "de-AT-IngridNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m15-2", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["wegen", "wiegen"]], "cambio": null, "quedan": [["wegen", "wiegen"]], "intentos": 2}
+{"id": "gb2m9-1-4", "nivel": "B2", "voces": {"F2": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["caterern", "ketterern"]], "cambio": null, "quedan": [["caterern", "ketterern"]], "intentos": 2}
+{"id": "gc1m4-3-1", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural", "F2": "de-DE-KatjaNeural"}, "antes": [["die", ""], ["testet", "getestet"]], "cambio": {"F1": "de-DE-LouisaNeural", "F2": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m13-2", "nivel": "C1", "voces": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-BerndNeural"}, "antes": [["feldraine", "felddrehen"]], "cambio": null, "quedan": [["feldraine", "felddrehen"]], "intentos": 2}
+{"id": "ta1m5-2-4", "nivel": "A1", "voces": {"N1": "de-DE-KlausNeural"}, "antes": null, "cambio": {"N1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "tb1m9-1-4", "nivel": "B1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [["fünf bis zehn", "fünfzehn"]], "cambio": {"F1": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m7-3-5", "nivel": "B2", "voces": {"M2": "de-DE-KasperNeural"}, "antes": [["kassenbon", "kassenbaum"]], "cambio": {"M2": "de-DE-BerndNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m11-1-2", "nivel": "C1", "voces": {"M1": "de-DE-RalfNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga2t3p20-2", "nivel": "A2", "voces": {"M2": "de-DE-ChristophNeural", "F2": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t2p18", "nivel": "B1", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["stand by modus", "standbeimodus"]], "cambio": null, "quedan": [["stand by modus", "standbeimodus"]], "intentos": 2}
+{"gasto": 16799}
+{"id": "a2h3-3", "nivel": "A2", "voces": {"M2": "de-DE-BerndNeural", "F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga1m2-3-1", "nivel": "A1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m2-4", "nivel": "B1", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-LouisaNeural", "M2": "de-CH-JanNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m16-1-2", "nivel": "B1", "voces": {"M1": "de-DE-RalfNeural"}, "antes": null, "cambio": {"M1": "de-DE-ConradNeural"}, "quedan": [["boarding", "boding"]], "intentos": 3}
+{"id": "gb2m9-4", "nivel": "B2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["versiegelung", "versiedelung"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m4-4", "nivel": "C1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [["flächenverbrauch", "flächenverbruch"]], "cambio": null, "quedan": [["flächenverbrauch", "flächenverbruch"]], "intentos": 2}
+{"id": "gc1m13-3-3", "nivel": "C1", "voces": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-RalfNeural", "F2": "de-CH-LeniNeural"}, "antes": [["die", ""]], "cambio": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-KlausNeural", "F2": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta1m8-1-4", "nivel": "A1", "voces": {"F2": "de-DE-MajaNeural", "M2": "de-DE-BerndNeural"}, "antes": [["töchter", "tüchter"]], "cambio": {"F2": "de-DE-AmalaNeural", "M2": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb1m9-2", "nivel": "B1", "voces": {"F1": "de-DE-Seraphina:DragonLatestNeural", "M1": "de-DE-RalfNeural"}, "antes": [["früher", "früh"], ["", "untertitelung des zdf zweitausendzwanzig"]], "cambio": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m8-1", "nivel": "B2", "voces": {"M3": "de-DE-ChristophNeural"}, "antes": [["", "vielen dank"]], "cambio": {"M3": "de-DE-BerndNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m11-2", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-DE-KillianNeural"}, "antes": [["eisschilden", "eischelden"], ["inseln", "insel"], ["halligen", "heiligen"]], "cambio": {"F1": "de-DE-TanjaNeural", "M1": "de-DE-ConradNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga2t2p11", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-MajaNeural"}, "antes": [["angelt", "annet"]], "cambio": {"M1": "de-DE-BerndNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t3p3", "nivel": "B1", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-CH-LeniNeural"}, "antes": [["ihr eine", "ihre"]], "cambio": {"M1": "de-DE-ConradNeural", "F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 20360}
+{"id": "c1h3-4", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural", "F2": "de-DE-KatjaNeural", "M1": "de-DE-BerndNeural"}, "antes": [["aydin", "eiden"]], "cambio": null, "quedan": [["aydin", "eiden"]], "intentos": 2}
+{"id": "ga2m3-4", "nivel": "A2", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["unsere", "unserer"], ["petrovi", "petrovic"], ["petrovi", "petrovic"]], "cambio": null, "quedan": [["unsere", "unserer"], ["petrovi", "petrovic"], ["petrovi", "petrovic"]], "intentos": 2}
+{"id": "gb1m7-3", "nivel": "B1", "voces": {"F1": "de-DE-Mia:MAI-Voice-2.1-Flash", "M1": "de-DE-Grant:MAI-Voice-2.1-Flash"}, "antes": [["ach", ""]], "cambio": {"F1": "de-DE-KatjaNeural", "M1": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m3-3", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-DE-ConradNeural", "F2": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m19-2", "nivel": "B2", "voces": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m8-4", "nivel": "C1", "voces": {"M1": "de-DE-KasperNeural"}, "antes": [["signalisiert", "signaliert"]], "cambio": null, "quedan": [["signalisiert", "signaliert"]], "intentos": 2}
+{"id": "gc1m17-2", "nivel": "C1", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-AT-IngridNeural"}, "antes": [["nutzen sie solche programme selbst", ""], ["dem", "den"]], "cambio": {"M1": "de-DE-RalfNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta2m10-3-1", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["angle", "engel"]], "cambio": null, "quedan": [["angle", "engel"]], "intentos": 2}
+{"id": "tb1m19-1-4", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["null eins sieben sechs zwölf dreizehn vierzehn", "siebzehntausendsechshundertzwölf s drei s vier"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m2-1-3", "nivel": "C1", "voces": {"F2": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m19-3", "nivel": "C1", "voces": {"F1": "de-DE-TanjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p7-3", "nivel": "B1", "voces": {"F2": "de-CH-LeniNeural"}, "antes": [["leider", "jeder"]], "cambio": {"F2": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t4p15", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural", "F1": "de-AT-IngridNeural", "M2": "de-DE-ChristophNeural"}, "antes": [["obst", "uxt"]], "cambio": {"M1": "de-DE-KasperNeural", "F1": "de-DE-ElkeNeural", "M2": "de-DE-BerndNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 15248}
+{"id": "tb3-1", "nivel": "B1", "voces": {"N1": "de-DE-KlausNeural"}, "antes": [["an", "am"], ["von", "vom"], ["von", "vom"]], "cambio": {"N1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga2m7-2", "nivel": "A2", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-KlarissaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m8-1-5", "nivel": "B1", "voces": {"F3": "de-DE-KatjaNeural"}, "antes": [["schieben", "skieben"]], "cambio": null, "quedan": [["schieben", "skieben"]], "intentos": 2}
+{"id": "gb2m4-2", "nivel": "B2", "voces": {"M1": "de-CH-JanNeural", "F1": "de-DE-MajaNeural"}, "antes": [["versorgungsschiff", "versorgungschef"]], "cambio": null, "quedan": [["versorgungsschiff", "versorgungschef"]], "intentos": 2}
+{"id": "gb2m20-2", "nivel": "B2", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-CH-LeniNeural"}, "antes": [["wege", "wiege"], ["nebenbei", "nebenbein"], ["die", ""], ["zum beispiel", "z b"], ["die studierenden", "studierende"]], "cambio": {"M1": "de-DE-ConradNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m9-4", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["unter gehwegen drittens", "untergeben dritte"]], "cambio": {"F1": "de-DE-AmalaNeural"}, "quedan": [["drittens", "dritte"]], "intentos": 2}
+{"id": "gc1m17-4", "nivel": "C1", "voces": {"M1": "de-DE-RalfNeural"}, "antes": [["schrieb", "schwebt"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta2m13-2", "nivel": "A2", "voces": {"M2": "de-DE-RalfNeural", "F2": "de-DE-ElkeNeural"}, "antes": [["", "untertitelung des zdf zweitausendzwanzig"]], "cambio": {"M2": "de-DE-KlausNeural", "F2": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb1m19-2", "nivel": "B1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "M1": "de-DE-RalfNeural"}, "antes": [["carsharing", "casa ring"]], "cambio": {"F1": "de-DE-MajaNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m2-1-4", "nivel": "C1", "voces": {"M2": "de-DE-RalfNeural"}, "antes": [["stipendienrate", "stiebenden ratte"]], "cambio": {"M2": "de-DE-ChristophNeural"}, "quedan": [["stipendienrate", "stietenwinrate"]], "intentos": 2}
+{"id": "ga1t1p18-6", "nivel": "A1", "voces": {"F3": "de-DE-MajaNeural", "M3": "de-DE-RalfNeural"}, "antes": [["kühn", "küng"]], "cambio": {"F3": "de-DE-LouisaNeural", "M3": "de-DE-ConradNeural"}, "quedan": [], "intentos": 2}
+{"id": "gb1t1p9-4", "nivel": "B1", "voces": {"M2": "de-DE-KillianNeural"}, "antes": [["körbe", "körbel"]], "cambio": {"M2": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t4p17", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural", "M2": "de-DE-RalfNeural", "F1": "de-DE-AmalaNeural"}, "antes": [["tischlermeister", "tischlermäster"]], "cambio": {"M1": "de-DE-KasperNeural", "M2": "de-DE-KlausNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 18201}
+{"id": "tb3-3", "nivel": "B1", "voces": {"M3": "de-DE-RalfNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga2m8-2", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-TanjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m10-2", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [["naturschutzzentrum", "naturschützzentrum"]], "cambio": {"M1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m5-1-1", "nivel": "B2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["bello", "bella"]], "cambio": null, "quedan": [["bello", "bella"]], "intentos": 2}
+{"id": "gb2m20-4", "nivel": "B2", "voces": {"F1": "de-AT-IngridNeural"}, "antes": [["länger", "länge"]], "cambio": {"F1": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m10-1", "nivel": "C1", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["cellistin", "zellistin"], ["lindqvist", "lindquist"], ["lindqvist", "lindquist"], ["djane", "dj"]], "cambio": null, "quedan": [["cellistin", "zellistin"], ["lindqvist", "lindquist"], ["lindqvist", "lindquist"], ["djane", "dj"]], "intentos": 2}
+{"id": "gc1m18-4", "nivel": "C1", "voces": {"F1": "de-DE-ElkeNeural"}, "antes": [["boreout", "boraut"]], "cambio": null, "quedan": [["boreout", "boraut"]], "intentos": 2}
+{"id": "ta2m16-3-4", "nivel": "A2", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb1m19-3-3", "nivel": "B1", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [["nähkurs", "neckars"]], "cambio": null, "quedan": [["nähkurs", "neckars"]], "intentos": 2}
+{"id": "tc1m4-2", "nivel": "C1", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-DE-MajaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga1t2p1-2", "nivel": "A1", "voces": {"F2": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p12-1", "nivel": "B1", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [["jan", "januar"]], "cambio": null, "quedan": [["jan", "januar"]], "intentos": 2}
+{"id": "gb1t4p19", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-Seraphina:DragonLatestNeural", "M2": "de-DE-KlausNeural"}, "antes": [["durften", "dürften"]], "cambio": null, "quedan": [["durften", "dürften"]], "intentos": 2}
+{"gasto": 14719}
+{"id": "ta1h2-2", "nivel": "A1", "voces": {"F2": "de-DE-AmalaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga2m10-3-5", "nivel": "A2", "voces": {"F2": "de-DE-LouisaNeural", "M2": "de-DE-KillianNeural"}, "antes": [["s", "es"]], "cambio": {"F2": "de-DE-TanjaNeural", "M2": "de-DE-KasperNeural"}, "quedan": [], "intentos": 2}
+{"id": "gb1m10-4", "nivel": "B1", "voces": {"M1": "de-DE-KlausNeural", "M2": "de-DE-KasperNeural", "F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m6-2", "nivel": "B2", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-DE-TanjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m2-1", "nivel": "C1", "voces": {"F1": "de-AT-IngridNeural"}, "antes": [["wirtschaftsthriller", "wirtschaftsriller"], ["leyla", "lela"], ["", "vielen dank"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m10-2", "nivel": "C1", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-DE-AmalaNeural"}, "antes": [["erziehern", "erzählen"]], "cambio": {"M1": "de-DE-ConradNeural", "F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m19-1", "nivel": "C1", "voces": {"M1": "de-DE-RalfNeural"}, "antes": [["ulbrich", "ulbricht"]], "cambio": null, "quedan": [["ulbrich", "ulbricht"]], "intentos": 2}
+{"id": "ta2m19-1", "nivel": "A2", "voces": {"F2": "de-DE-LouisaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb2m2-1", "nivel": "B2", "voces": {"M3": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m4-3", "nivel": "C1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [["niet verband", "nied verbannt"], ["nietbrillen", "niedbrillen"]], "cambio": null, "quedan": [["niet verband", "nied verbannt"], ["nietbrillen", "niedbrillen"]], "intentos": 2}
+{"id": "ga1t2p2-3", "nivel": "A1", "voces": {"N1": "de-DE-ChristophNeural"}, "antes": null, "cambio": {"N1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t1p13-2", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 14731}
+{"id": "ta1h2-4", "nivel": "A1", "voces": {"F1": "de-DE-ElkeNeural"}, "antes": null, "cambio": {"F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2m11-1-1", "nivel": "A2", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["b m vier sieben zwei", "bm vierhundertzweiundsiebzig"]], "cambio": null, "quedan": [["b m vier sieben zwei", "bm vierhundertzweiundsiebzig"]], "intentos": 2}
+{"id": "gb1m11-2", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["eine", "einer"]], "cambio": {"F1": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m6-3", "nivel": "B2", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-Mia:MAI-Voice-2.1-Flash", "M2": "de-DE-KlausNeural"}, "antes": [["engel", "enne"], ["", "zwei"]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-ElkeNeural", "M2": "de-DE-BerndNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m2-2", "nivel": "C1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "M1": "de-DE-KasperNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m10-3-1", "nivel": "C1", "voces": {"M1": "de-DE-ConradNeural", "M2": "de-DE-KillianNeural"}, "antes": [["arslan", "aslan"], ["arslan", "aslan"]], "cambio": null, "quedan": [["arslan", "aslan"], ["arslan", "aslan"]], "intentos": 2}
+{"id": "gc1m19-2", "nivel": "C1", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-DE-Mia:MAI-Voice-2.1-Flash"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb1m2-2", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-CH-LeniNeural"}, "antes": [["ihren familien", "ihrer familie"], ["das", "es"], ["leihe", "leih"]], "cambio": {"M1": "de-DE-RalfNeural", "F1": "de-DE-LouisaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m2-2", "nivel": "B2", "voces": {"F1": "de-DE-Mia:MAI-Voice-2.1-Flash", "M1": "de-DE-KasperNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m5-2", "nivel": "C1", "voces": {"F1": "de-DE-TanjaNeural", "M1": "de-CH-JanNeural"}, "antes": [["diese angst berechtigt", "dieser angstberechtigt"], ["anwohnerparkausweis", "anwohner parkesweis"]], "cambio": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga1t2p19-1", "nivel": "A1", "voces": {"N1": "de-DE-RalfNeural"}, "antes": [["dem", "den"]], "cambio": {"N1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t1p13-3", "nivel": "B1", "voces": {"F2": "de-CH-LeniNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 8317}
+{"id": "ta1h3-2", "nivel": "A1", "voces": {"M1": "de-DE-KasperNeural"}, "antes": [["jan", "januar"]], "cambio": null, "quedan": [["jan", "januar"]], "intentos": 2}
+{"id": "ga2m11-1-5", "nivel": "A2", "voces": {"F3": "de-DE-AmalaNeural"}, "antes": [["pinguinbecken", "pinguindecken"]], "cambio": {"F3": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m12-2", "nivel": "B1", "voces": {"F1": "de-DE-TanjaNeural"}, "antes": [["bestellt", "gestellt"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m6-4", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["das", "es"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m2-3-2", "nivel": "C1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m10-3-3", "nivel": "C1", "voces": {"M1": "de-DE-BerndNeural", "M2": "de-CH-JanNeural", "F1": "de-AT-IngridNeural"}, "antes": [["arslan", "aslan"]], "cambio": {"M1": "de-DE-KlausNeural", "M2": "de-DE-ConradNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m19-3-1", "nivel": "C1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["durften", "dürften"]], "cambio": null, "quedan": [["durften", "dürften"]], "intentos": 2}
+{"id": "tb1m3-1-3", "nivel": "B1", "voces": {"F1": "de-DE-Mia:MAI-Voice-2.1-Flash"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb2m3-2", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural", "F2": "de-DE-LouisaNeural"}, "antes": [["arbeiten", "orbitet"], ["haben sie ein", "hansi"]], "cambio": {"F1": "de-DE-ElkeNeural", "F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m7-1-4", "nivel": "C1", "voces": {"M2": "de-CH-JanNeural"}, "antes": [["lieblingsthemen", "lieblingsstimmen"]], "cambio": {"M2": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga1t3p1-4", "nivel": "A1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p16-1", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["doktor pohl", "dr pull"]], "cambio": {"M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 7786}
+{"id": "ta2h1", "nivel": "A2", "voces": {"F2": "de-DE-TanjaNeural"}, "antes": [["mia", "nia"]], "cambio": {"F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2m13-4", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-MajaNeural"}, "antes": [["hebamme", "hibame"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m14-2", "nivel": "B1", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["drais", "dress"]], "cambio": null, "quedan": [["drais", "dress"]], "intentos": 2}
+{"id": "gb2m7-1-4", "nivel": "B2", "voces": {"F2": "de-DE-LouisaNeural"}, "antes": [["gartenfreunde", "gartenfreude"]], "cambio": null, "quedan": [["gartenfreunde", "gartenfreude"]], "intentos": 2}
+{"id": "gc1m2-3-3", "nivel": "C1", "voces": {"F2": "de-CH-LeniNeural", "F1": "de-DE-LouisaNeural"}, "antes": [["gehören", "hören"]], "cambio": {"F2": "de-DE-TanjaNeural", "F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m11-2", "nivel": "C1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "M1": "de-CH-JanNeural"}, "antes": [["spannbreite", "spannbrite"]], "cambio": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m20-3-4", "nivel": "C1", "voces": {"M1": "de-CH-JanNeural", "F1": "de-CH-LeniNeural", "M2": "de-DE-Grant:MAI-Voice-2.1-Flash"}, "antes": [["den herkunftssprachen", "der herkunftssprache"]], "cambio": {"M1": "de-DE-ConradNeural", "F1": "de-DE-KlarissaNeural", "M2": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb1m3-3-3", "nivel": "B1", "voces": {"N1": "de-DE-TanjaNeural"}, "antes": null, "cambio": {"N1": "de-DE-TanjaNeural"}, "quedan": [["gate", "garte"], ["gate", "garte"]], "intentos": 3}
+{"id": "tb2m5-3-4", "nivel": "B2", "voces": {"F1": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["dienstfahrrads", "dienstverrats"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m8-1-2", "nivel": "C1", "voces": {"M1": "de-DE-KlausNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga2t1p9-4", "nivel": "A2", "voces": {"M2": "de-DE-RalfNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p17-1", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["dein", "den"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 8886}
+{"id": "tb2h1", "nivel": "B2", "voces": {"M3": "de-DE-ChristophNeural"}, "antes": [["fehlendes tageslicht", "vielen des tages licht"]], "cambio": {"M3": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2m14-1-3", "nivel": "A2", "voces": {"F2": "de-DE-TanjaNeural"}, "antes": [["arslan", "aslan"]], "cambio": {"F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m14-4", "nivel": "B1", "voces": {"M1": "de-DE-ConradNeural", "M2": "de-AT-JonasNeural", "F1": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m7-4", "nivel": "B2", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [["hausstaubmilben", "haustoppmilben"]], "cambio": null, "quedan": [["hausstaubmilben", "haustoppmilben"]], "intentos": 2}
+{"id": "gc1m3-1", "nivel": "C1", "voces": {"M1": "de-DE-KillianNeural"}, "antes": [["lehnert", "lienert"]], "cambio": null, "quedan": [["lehnert", "lienert"]], "intentos": 2}
+{"id": "gc1m11-4", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["dieser", "der"], ["der sache", "den sachen"], ["die", ""]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m20-4", "nivel": "C1", "voces": {"M1": "de-DE-ConradNeural"}, "antes": [["fielen", "fiel"]], "cambio": null, "quedan": [["fielen", "fiel"]], "intentos": 2}
+{"id": "tb1m5-2", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-CH-JanNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb2m6-1", "nivel": "B2", "voces": {"M3": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m8-2", "nivel": "C1", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-LouisaNeural"}, "antes": [["kolkraben", "kohlgraben"]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2t1p11-3", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t2p3", "nivel": "B1", "voces": {"F1": "de-AT-IngridNeural"}, "antes": [["sankt goar", "st goor"], ["sankt goar", "st goor"]], "cambio": null, "quedan": [["sankt goar", "st goor"], ["sankt goar", "st goor"]], "intentos": 2}
+{"gasto": 19530}
+{"id": "tc1h2", "nivel": "C1", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-CH-LeniNeural"}, "antes": [["das", "es"], ["sieht", "zieht"], ["hatten", "hätten"], ["eis", "es"], ["um die uhr hell", "und urhell"], ["hatten", "haben"], ["reicht das", "reichte es"], ["das", "es"], ["gerade auf dem eis proben", "geradeauf ein missproben"]], "cambio": {"M1": "de-DE-ConradNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2m18-4", "nivel": "A2", "voces": {"F1": "de-DE-TanjaNeural", "M1": "de-DE-KillianNeural"}, "antes": [["demir", "denier"], ["demir", "denier"]], "cambio": {"F1": "de-DE-KatjaNeural", "M1": "de-DE-BerndNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m15-1-2", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m8-3", "nivel": "B2", "voces": {"M1": "de-CH-JanNeural", "F1": "de-CH-LeniNeural", "M2": "de-AT-JonasNeural"}, "antes": [["suchtforscherin doktor", "suchtfascherin dr"], ["mag das", "magden"], ["der kneipe", "den kneipen"]], "cambio": {"M1": "de-DE-BerndNeural", "F1": "de-DE-LouisaNeural", "M2": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m3-2", "nivel": "C1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F1": "de-DE-AmalaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m12-1", "nivel": "C1", "voces": {"F1": "de-DE-KlarissaNeural"}, "antes": [["miriam ostrowski", "mirjam ostowski"], ["arztterminvereinbarung", "arztterminveranbarung"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta1m2-1-3", "nivel": "A1", "voces": {"M1": "de-DE-KillianNeural", "F2": "de-DE-MajaNeural"}, "antes": [["wo wohnt", "bogo und"]], "cambio": {"M1": "de-DE-KlausNeural", "F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb1m7-1-4", "nivel": "B1", "voces": {"F2": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["behrens", "berns"]], "cambio": {"F2": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m6-2", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural", "F2": "de-DE-Mia:MAI-Voice-2.1-Flash"}, "antes": [["klein", "klee"], ["klein", "klee"], ["auszubildende", "auszubildenden"]], "cambio": {"F1": "de-DE-MajaNeural", "F2": "de-DE-LouisaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m9-1-8", "nivel": "C1", "voces": {"M2": "de-DE-KillianNeural"}, "antes": [["gewohnt", "gebohnt"]], "cambio": {"M2": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga2t3p12-4", "nivel": "A2", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["stock", "stopp"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t2p13", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["heu", "eul"], ["aussenanlage", "ausseneinlage"]], "cambio": {"M1": "de-DE-KasperNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 11840}
+{"id": "b2h1-4", "nivel": "B2", "voces": {"M3": "de-DE-KillianNeural"}, "antes": [["", "untertitelung des zdf zweitausendzwanzig"]], "cambio": {"M3": "de-DE-RalfNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga1m4-2-2", "nivel": "A1", "voces": {"M2": "de-DE-ConradNeural"}, "antes": [["fischtheke", "fischdecke"]], "cambio": {"M2": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m3-2", "nivel": "B1", "voces": {"F1": "de-DE-AmalaNeural"}, "antes": [["frische", "frischer"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m17-2", "nivel": "B1", "voces": {"F1": "de-DE-KatjaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m10-1-5", "nivel": "B2", "voces": {"F3": "de-DE-AmalaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m5-2", "nivel": "C1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m14-2", "nivel": "C1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F1": "de-AT-IngridNeural"}, "antes": [["vogt", "fugt"], ["vogt", "fugt"], ["ausdauersport", "aus der sport"]], "cambio": {"M1": "de-DE-RalfNeural", "F1": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta1m11-2-3", "nivel": "A1", "voces": {"N1": "de-DE-ChristophNeural"}, "antes": null, "cambio": {"N1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 3}
+{"id": "tb1m9-3-3", "nivel": "B1", "voces": {"M2": "de-CH-JanNeural"}, "antes": [["seeufer", "seehofer"]], "cambio": {"M2": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m8-2", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural", "F2": "de-DE-ElkeNeural"}, "antes": [["zu gast mareike", "ist mareke"], ["den", "der"], ["die", ""], ["kann man davon leben", "kommt der vorlauf"]], "cambio": {"F1": "de-DE-KatjaNeural", "F2": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m12-1-4", "nivel": "C1", "voces": {"F2": "de-CH-LeniNeural"}, "antes": [["einer", "eins"]], "cambio": {"F2": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga2t2p17", "nivel": "A2", "voces": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-BerndNeural"}, "antes": [["kanu fahren", "kanufan"]], "cambio": null, "quedan": [["kanu fahren", "kanufan"]], "intentos": 2}
+{"id": "gb1t3p4", "nivel": "B1", "voces": {"F1": "de-DE-AmalaNeural", "F2": "de-DE-Mia:MAI-Voice-2.1-Flash"}, "antes": [["aksoy", "axel"]], "cambio": {"F1": "de-DE-MajaNeural", "F2": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 9592}
+{"id": "b2h1-5", "nivel": "B2", "voces": {"M1": "de-DE-KlausNeural"}, "antes": [["hey", "hi"]], "cambio": {"M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga1m4-3-2", "nivel": "A1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [["jan", "januar"]], "cambio": null, "quedan": [["jan", "januar"]], "intentos": 2}
+{"id": "gb1m3-3", "nivel": "B1", "voces": {"F1": "de-DE-KatjaNeural", "M1": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m17-4", "nivel": "B1", "voces": {"F1": "de-DE-AmalaNeural", "F2": "de-CH-LeniNeural", "M1": "de-CH-JanNeural"}, "antes": [["das", "es"], ["", "vielen dank"]], "cambio": {"F1": "de-DE-KlarissaNeural", "F2": "de-DE-LouisaNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m10-2", "nivel": "B2", "voces": {"M1": "de-DE-KillianNeural", "F1": "de-DE-KatjaNeural"}, "antes": [["kilometer", "kilometern"]], "cambio": null, "quedan": [["kilometer", "kilometern"]], "intentos": 2}
+{"id": "gc1m5-3-1", "nivel": "C1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "F2": "de-AT-IngridNeural"}, "antes": [["lindqvist", "lindquist"], ["lindqvist", "lindquist"], ["den", "in"]], "cambio": {"F1": "de-DE-KlarissaNeural", "F2": "de-DE-LouisaNeural"}, "quedan": [["lindqvist", "lindquist"], ["lindqvist", "lindquist"]], "intentos": 2}
+{"id": "gc1m15-1", "nivel": "C1", "voces": {"M1": "de-DE-KillianNeural"}, "antes": [["deniz aksoy", "dennis axol"], ["aksoy", "axol"]], "cambio": null, "quedan": [["deniz aksoy", "dennis axol"], ["aksoy", "axol"]], "intentos": 2}
+{"id": "ta1m12-2-3", "nivel": "A1", "voces": {"N1": "de-DE-TanjaNeural"}, "antes": [["zoo", "zu"]], "cambio": null, "quedan": [["zoo", "zu"]], "intentos": 2}
+{"id": "tb1m10-2", "nivel": "B1", "voces": {"M2": "de-DE-ChristophNeural", "F2": "de-CH-LeniNeural"}, "antes": [["das", "es"], ["gelesen", "gelegen"], ["das frühe", "zu früh"]], "cambio": {"M2": "de-DE-KasperNeural", "F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m9-2", "nivel": "B2", "voces": {"F1": "de-DE-Seraphina:DragonLatestNeural", "M1": "de-DE-ConradNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m12-1-7", "nivel": "C1", "voces": {"M2": "de-DE-KasperNeural"}, "antes": [["tomatensosse", "tomatensauce"]], "cambio": null, "quedan": [["tomatensosse", "tomatensauce"]], "intentos": 2}
+{"id": "ga2t2p20", "nivel": "A2", "voces": {"M1": "de-DE-KillianNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["früher", "frühe"]], "cambio": {"M1": "de-DE-KasperNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t3p6", "nivel": "B1", "voces": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-RalfNeural"}, "antes": [["kassenbon", "kassenbomb"]], "cambio": {"F1": "de-DE-KatjaNeural", "M1": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 13819}
+{"id": "b2h3", "nivel": "B2", "voces": {"M1": "de-DE-BerndNeural", "F2": "de-DE-ElkeNeural", "F1": "de-CH-LeniNeural"}, "antes": [["das", "es"], ["das", "es"], ["frau yilmaz was sagen denn die beschäftigten selbst mit denen sie sprechen", ""]], "cambio": {"M1": "de-DE-KlausNeural", "F2": "de-DE-MajaNeural", "F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga1m6-3-1", "nivel": "A1", "voces": {"F1": "de-DE-KatjaNeural"}, "antes": [["yilmaz", "jilmers"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m4-3", "nivel": "B1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F1": "de-CH-LeniNeural"}, "antes": [["für das", "fürs"], ["abgebrochen", "abgerufen"]], "cambio": {"M1": "de-DE-BerndNeural", "F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m18-4", "nivel": "B1", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-AT-IngridNeural", "M2": "de-DE-ChristophNeural"}, "antes": [["ihm", "ihn"]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-KlarissaNeural", "M2": "de-DE-KasperNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m12-4", "nivel": "B2", "voces": {"F1": "de-DE-AmalaNeural"}, "antes": [["schlecht", "schlicht"]], "cambio": {"F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m6-2", "nivel": "C1", "voces": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-ChristophNeural"}, "antes": [["zurücklegen", "zurückliegen"]], "cambio": {"F1": "de-DE-KlarissaNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m15-3-1", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural", "F2": "de-DE-KlarissaNeural"}, "antes": [["doktor anja", "dr aya"]], "cambio": {"F1": "de-DE-KatjaNeural", "F2": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta1m14-1-2", "nivel": "A1", "voces": {"M1": "de-DE-RalfNeural", "F2": "de-DE-LouisaNeural"}, "antes": [["tomatensuppe", "tomatensoppe"]], "cambio": {"M1": "de-DE-KillianNeural", "F2": "de-DE-AmalaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb1m12-2", "nivel": "B1", "voces": {"M2": "de-DE-KillianNeural", "F2": "de-AT-IngridNeural"}, "antes": [["bücherflohmarkt", "bücherflurmarkt"]], "cambio": {"M2": "de-DE-ChristophNeural", "F2": "de-DE-LouisaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m11-2", "nivel": "B2", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "F2": "de-CH-LeniNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m12-2", "nivel": "C1", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-MajaNeural"}, "antes": [["bairische vorn", "bayerische form"]], "cambio": null, "quedan": [["bairische vorn", "bayerische form"]], "intentos": 2}
+{"id": "ga2t4p3", "nivel": "A2", "voces": {"M1": "de-DE-KlausNeural", "F1": "de-DE-KlarissaNeural"}, "antes": [["aylin", "aileen"], ["probier", "probiere"]], "cambio": {"M1": "de-DE-KasperNeural", "F1": "de-DE-LouisaNeural"}, "quedan": [["aylin", "aileen"]], "intentos": 2}
+{"id": "gb1t3p9", "nivel": "B1", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-CH-LeniNeural"}, "antes": [["eine gemüselasagne", "ein gemüse lassen"], ["gern", "gerne"]], "cambio": {"M1": "de-DE-KillianNeural", "F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 26058}
+{"id": "b2h4", "nivel": "B2", "voces": {"F1": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["zur", "zu"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ga1m7-3-3", "nivel": "A1", "voces": {"F3": "de-DE-ElkeNeural"}, "antes": [["leyla ahmadi", "lela amadi"]], "cambio": null, "quedan": [["leyla ahmadi", "lela amadi"]], "intentos": 2}
+{"id": "gb1m4-4", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "M2": "de-DE-ChristophNeural", "F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [["eher", "ihr"]], "cambio": {"M1": "de-DE-KlausNeural", "M2": "de-DE-KasperNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m19-1-5", "nivel": "B1", "voces": {"M3": "de-DE-ConradNeural"}, "antes": [["zeiten", "zeit"]], "cambio": {"M3": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m13-1-3", "nivel": "B2", "voces": {"M2": "de-CH-JanNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m6-4", "nivel": "C1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m15-3-3", "nivel": "C1", "voces": {"M1": "de-DE-ConradNeural", "F2": "de-AT-IngridNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ta1m19-1-6", "nivel": "A1", "voces": {"F1": "de-DE-LouisaNeural", "M2": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb1m12-3-3", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["goethestrasse", "güterstrasse"]], "cambio": {"M1": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m12-2", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-DE-BerndNeural"}, "antes": [["hütehunde", "hüterhunde"], ["es", "s"]], "cambio": {"F1": "de-DE-KatjaNeural", "M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m13-1-6", "nivel": "C1", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga2t4p6", "nivel": "A2", "voces": {"F1": "de-DE-TanjaNeural", "M1": "de-DE-BerndNeural"}, "antes": [["durften", "dürften"]], "cambio": null, "quedan": [["durften", "dürften"]], "intentos": 2}
+{"id": "gb1t3p13", "nivel": "B1", "voces": {"F1": "de-DE-AmalaNeural", "M1": "de-CH-JanNeural"}, "antes": [["yilmaz", "jilmers"]], "cambio": {"F1": "de-DE-TanjaNeural", "M1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 10994}
+{"id": "c1h1", "nivel": "C1", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["sommer lang vögel", "sommerlammvögel"]], "cambio": {"F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 2}
+{"id": "ga1m13-3-5", "nivel": "A1", "voces": {"M3": "de-DE-ChristophNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m5-1-1", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [["wäre", "werde"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1m20-1-1", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb2m15-1-4", "nivel": "B2", "voces": {"F2": "de-CH-LeniNeural"}, "antes": [["den mensen", "der mensa"], ["kündigte", "kündigt die"]], "cambio": {"F2": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m7-2", "nivel": "C1", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-AT-IngridNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gc1m15-4", "nivel": "C1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash"}, "antes": [["", "für"], ["hälfte der büroangestellten", "helfbüroangestellten"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta1m20-1-2", "nivel": "A1", "voces": {"F2": "de-DE-TanjaNeural", "M2": "de-DE-ConradNeural"}, "antes": [["tomatensosse", "tomatensauce"]], "cambio": null, "quedan": [["tomatensosse", "tomatensauce"]], "intentos": 2}
+{"id": "tb1m15-2", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-DE-RalfNeural"}, "antes": [["elternzeit", "älterer zeit"]], "cambio": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m15-1", "nivel": "B2", "voces": {"M3": "de-DE-KillianNeural"}, "antes": [["siegen", "sieden"]], "cambio": {"M3": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m15-2", "nivel": "C1", "voces": {"F1": "de-CH-LeniNeural", "M1": "de-DE-KillianNeural"}, "antes": [["moore wieder", "moorwieder"]], "cambio": null, "quedan": [["moore wieder", "moorwieder"]], "intentos": 2}
+{"id": "ga2t4p18", "nivel": "A2", "voces": {"F1": "de-DE-KlarissaNeural", "M1": "de-DE-BerndNeural"}, "antes": [["tänze", "tänzer"]], "cambio": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb1t4p6", "nivel": "B1", "voces": {"M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F1": "de-DE-AmalaNeural", "M2": "de-CH-JanNeural"}, "antes": [["burger", "bürger"], ["vollkornmehl", "vollkörmel"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-LouisaNeural", "M2": "de-DE-KillianNeural"}, "quedan": [["burger", "bürger"]], "intentos": 2}
+{"gasto": 20485}
+{"id": "c1h2", "nivel": "C1", "voces": {"M1": "de-DE-ChristophNeural", "F1": "de-DE-AmalaNeural"}, "antes": [["hausgrille", "hauskrelle"], ["krebstiere", "krebsziere"], ["hausstaubmilben", "hausstockmelben"]], "cambio": {"M1": "de-DE-KasperNeural", "F1": "de-DE-MajaNeural"}, "quedan": [["wanderheuschrecke", "wanderhörschrecke"], ["hausstaubmilben", "hausstaubmelben"]], "intentos": 2}
+{"id": "ga1m19-1-5", "nivel": "A1", "voces": {"F2": "de-DE-LouisaNeural", "M2": "de-DE-BerndNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m6-1-1", "nivel": "B1", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["linde", "lindi"]], "cambio": {"F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m2-4", "nivel": "B2", "voces": {"F1": "de-CH-LeniNeural"}, "antes": [["verbote", "verboten"]], "cambio": {"F1": "de-DE-KlarissaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m15-1-5", "nivel": "B2", "voces": {"M3": "de-DE-ChristophNeural"}, "antes": [["legen", "liegen"]], "cambio": {"M3": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m7-3-1", "nivel": "C1", "voces": {"F1": "de-DE-Harper:MAI-Voice-2.1-Flash", "F2": "de-CH-LeniNeural"}, "antes": [["gezögert", "gesögert"], ["hatte", "hätte"]], "cambio": {"F1": "de-DE-MajaNeural", "F2": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m16-2", "nivel": "C1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-TanjaNeural"}, "antes": [["qualzuchten", "qualzirten"], ["schlecht luft", "schlichtluft"]], "cambio": {"M1": "de-DE-RalfNeural", "F1": "de-DE-MajaNeural"}, "quedan": [], "intentos": 2}
+{"id": "ta2m2-3-5", "nivel": "A2", "voces": {"M3": "de-DE-RalfNeural"}, "antes": [["tomatensosse", "tomatensauce"]], "cambio": null, "quedan": [["tomatensosse", "tomatensauce"]], "intentos": 2}
+{"id": "tb1m18-1-3", "nivel": "B1", "voces": {"F1": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["es", "s"]], "cambio": {"F1": "de-DE-LouisaNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m16-2", "nivel": "B2", "voces": {"F1": "de-DE-KatjaNeural", "M1": "de-CH-JanNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tc1m16-3", "nivel": "C1", "voces": {"M2": "de-CH-JanNeural"}, "antes": [["ihm", "ihn"], ["recyclingbeton", "recycling beting"]], "cambio": {"M2": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "gb1t1p3-2", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t4p8", "nivel": "B1", "voces": {"M1": "de-DE-RalfNeural", "M2": "de-DE-BerndNeural", "F1": "de-DE-MajaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"gasto": 18747}
+{"id": "c1h3-1", "nivel": "C1", "voces": {"F1": "de-DE-Mia:MAI-Voice-2.1-Flash", "M1": "de-DE-Grant:MAI-Voice-2.1-Flash", "F2": "de-DE-ElkeNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "ga1m19-3-3", "nivel": "A1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m6-2", "nivel": "B1", "voces": {"M1": "de-DE-RalfNeural"}, "antes": [["sankt goar", "st goor"]], "cambio": null, "quedan": [["sankt goar", "st goor"]], "intentos": 2}
+{"id": "gb2m3-1-3", "nivel": "B2", "voces": {"M2": "de-DE-BerndNeural"}, "antes": [["", "vielen dank"]], "cambio": {"M2": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m18-2", "nivel": "B2", "voces": {"M1": "de-DE-ConradNeural", "F1": "de-CH-LeniNeural"}, "antes": [["vom studium", "des studiums"], ["es", "s"], ["das", "es"], ["pausen", "pause"], ["nie", "nicht"]], "cambio": {"M1": "de-DE-BerndNeural", "F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m8-2", "nivel": "C1", "voces": {"F1": "de-DE-LouisaNeural", "M1": "de-AT-JonasNeural"}, "antes": [["overtourism", "overtouristen"]], "cambio": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m16-4", "nivel": "C1", "voces": {"M1": "de-DE-KlausNeural"}, "antes": [["vati mir", "fatimea"], ["", "leistungswärmen"]], "cambio": {"M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 1}
+{"id": "ta2m3-2", "nivel": "A2", "voces": {"F1": "de-DE-KatjaNeural", "M2": "de-DE-KillianNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb1m18-2", "nivel": "B1", "voces": {"M1": "de-CH-JanNeural", "F1": "de-DE-KatjaNeural"}, "antes": [["uppsala", "absala"]], "cambio": null, "quedan": [["uppsala", "absala"]], "intentos": 2}
+{"id": "tb2m17-1", "nivel": "B2", "voces": {"M3": "de-DE-KlausNeural"}, "antes": [["moore", "moor"], ["moore", "moor"]], "cambio": null, "quedan": [["moore", "moor"], ["moore", "moor"]], "intentos": 2}
+{"id": "tc1m17-2", "nivel": "C1", "voces": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-KlausNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t1p5-2", "nivel": "B1", "voces": {"M1": "de-DE-ConradNeural"}, "antes": [["eins zu melden", "einzumelden"]], "cambio": null, "quedan": [["eins zu melden", "einzumelden"]], "intentos": 2}
+{"id": "gb1t4p9", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "M2": "de-DE-KillianNeural", "F1": "de-CH-LeniNeural"}, "antes": [["die", ""]], "cambio": {"M1": "de-DE-RalfNeural", "M2": "de-DE-ChristophNeural", "F1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 16679}
+{"id": "c1h3-2", "nivel": "C1", "voces": {"F1": "de-AT-IngridNeural", "F2": "de-DE-LouisaNeural"}, "antes": [["aydin", "eiden"], ["mir", "mia"]], "cambio": {"F1": "de-DE-MajaNeural", "F2": "de-DE-TanjaNeural"}, "quedan": [["aydin", "aiden"]], "intentos": 2}
+{"id": "ga2m3-2", "nivel": "A2", "voces": {"M1": "de-DE-BerndNeural", "F1": "de-DE-LouisaNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1m6-4", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural", "M2": "de-DE-ConradNeural", "F1": "de-DE-LouisaNeural"}, "antes": [["murat", "morad"]], "cambio": null, "quedan": [["murat", "morad"]], "intentos": 2}
+{"id": "gb2m3-2", "nivel": "B2", "voces": {"F1": "de-DE-TanjaNeural", "M1": "de-CH-JanNeural"}, "antes": [["ausverkauft", "ausverkäfft"]], "cambio": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "gb2m18-4", "nivel": "B2", "voces": {"F1": "de-DE-AmalaNeural"}, "antes": [["erstens", "erste"]], "cambio": {"F1": "de-DE-KatjaNeural"}, "quedan": [], "intentos": 1}
+{"id": "gc1m8-3-1", "nivel": "C1", "voces": {"M1": "de-DE-KillianNeural", "F1": "de-DE-AmalaNeural"}, "antes": [["okafor", "ockefor"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 2}
+{"id": "gc1m17-1", "nivel": "C1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [["wiederholt er", "wiederholte"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "ta2m9-2", "nivel": "A2", "voces": {"F2": "de-DE-MajaNeural", "M2": "de-DE-KlausNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "tb1m19-1-3", "nivel": "B1", "voces": {"M3": "de-DE-KlausNeural"}, "antes": [["in gesund leben", "im gesundleben"]], "cambio": {"M3": "de-DE-KillianNeural"}, "quedan": [], "intentos": 1}
+{"id": "tb2m19-2", "nivel": "B2", "voces": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-ChristophNeural"}, "antes": [["uhren", "ohren"], ["uhren", "ohren"], ["uhren", "ohren"]], "cambio": {"F1": "de-DE-LouisaNeural", "M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 1}
+{"id": "tc1m19-1-7", "nivel": "C1", "voces": {"F2": "de-DE-AmalaNeural"}, "antes": [["uni chor", "unikor"]], "cambio": null, "quedan": [["uni chor", "unikor"]], "intentos": 2}
+{"id": "gb1t1p5-3", "nivel": "B1", "voces": {"F2": "de-AT-IngridNeural"}, "antes": [], "cambio": null, "quedan": [], "intentos": 0}
+{"id": "gb1t4p11", "nivel": "B1", "voces": {"M1": "de-DE-ConradNeural", "F1": "de-DE-KatjaNeural", "M2": "de-DE-BerndNeural"}, "antes": [["mir", "mehr"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-KlarissaNeural", "M2": "de-DE-ConradNeural"}, "quedan": [], "intentos": 1}
+{"gasto": 18746}
+{"id": "c1h2", "nivel": "C1", "voces": {"M1": "de-DE-KasperNeural", "F1": "de-DE-MajaNeural"}, "antes": [["wanderheuschrecke", "wanderhörschrecke"], ["hausstaubmilben", "hausstaubmelben"]], "cambio": {"M1": "de-DE-KlausNeural", "F1": "de-DE-TanjaNeural"}, "quedan": [], "intentos": 3}
+{"id": "gc1m20-4", "nivel": "C1", "voces": {"M1": "de-DE-ConradNeural"}, "antes": [["fielen", "fiel"]], "cambio": null, "quedan": [["fielen", "fiel"]], "intentos": 4}
+{"gasto": 19288}
+{"id": "tc1h3", "nivel": "C1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [["rem", "aim"], ["rem", "adm"]], "cambio": null, "quedan": [["rem", "aim"], ["rem", "adm"]], "intentos": 4}
+{"id": "ta1m12-2-3", "nivel": "A1", "voces": {"N1": "de-DE-TanjaNeural"}, "antes": [["zoo", "zu"]], "cambio": null, "quedan": [["zoo", "zu"]], "intentos": 4}
+{"gasto": 13192}
+{"id": "gb2m7-4", "nivel": "B2", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [["hausstaubmilben", "haustoppmilben"]], "cambio": {"M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 3822}
+{"id": "gb2m9-1-4", "nivel": "B2", "voces": {"F2": "de-DE-Seraphina:DragonLatestNeural"}, "antes": [["caterern", "ketterern"]], "cambio": null, "quedan": [["caterern", "ketterern"]], "intentos": 4}
+{"gasto": 1660}
+{"id": "gb2m10-2", "nivel": "B2", "voces": {"M1": "de-DE-KillianNeural", "F1": "de-DE-KatjaNeural"}, "antes": [["kilometer", "kilometern"]], "cambio": null, "quedan": [["kilometer", "kilometern"]], "intentos": 4}
+{"gasto": 7264}
+{"id": "gc1m4-4", "nivel": "C1", "voces": {"M1": "de-CH-JanNeural"}, "antes": [["flächenverbrauch", "flächenverbruch"]], "cambio": {"M1": "de-DE-ChristophNeural"}, "quedan": [], "intentos": 3}
+{"gasto": 7455}
+{"id": "gc1m8-4", "nivel": "C1", "voces": {"M1": "de-DE-KasperNeural"}, "antes": [["signalisiert", "signaliert"]], "cambio": null, "quedan": [["signalisiert", "signaliert"]], "intentos": 4}
+{"gasto": 9556}
+{"id": "gc1m9-4", "nivel": "C1", "voces": {"F1": "de-DE-AmalaNeural"}, "antes": [["drittens", "dritte"]], "cambio": null, "quedan": [["drittens", "dritte"]], "intentos": 4}
+{"gasto": 9136}
+{"id": "gc1m13-2", "nivel": "C1", "voces": {"F1": "de-DE-ElkeNeural", "M1": "de-DE-BerndNeural"}, "antes": [["feldraine", "felddrehen"]], "cambio": null, "quedan": [["feldraine", "felddrehen"]], "intentos": 4}
+{"gasto": 8336}
+{"id": "gc1m18-4", "nivel": "C1", "voces": {"F1": "de-DE-ElkeNeural"}, "antes": [["boreout", "boraut"]], "cambio": null, "quedan": [["boreout", "boraut"]], "intentos": 4}
+{"gasto": 8568}
+{"id": "gc1m19-3-1", "nivel": "C1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["durften", "dürften"]], "cambio": null, "quedan": [["durften", "dürften"]], "intentos": 4}
+{"gasto": 2340}
+{"id": "ga2m3-4", "nivel": "A2", "voces": {"M1": "de-DE-RalfNeural", "F1": "de-DE-ElkeNeural"}, "antes": [["unsere", "unserer"], ["petrovi", "petrovic"], ["petrovi", "petrovic"]], "cambio": null, "quedan": [["unsere", "unserer"], ["petrovi", "petrovic"], ["petrovi", "petrovic"]], "intentos": 4}
+{"id": "ta2m10-3-1", "nivel": "A2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["angle", "engel"]], "cambio": null, "quedan": [["angle", "engel"]], "intentos": 4}
+{"gasto": 5948}
+{"id": "gb1m8-1-5", "nivel": "B1", "voces": {"F3": "de-DE-KatjaNeural"}, "antes": [["schieben", "skieben"]], "cambio": null, "quedan": [["schieben", "skieben"]], "intentos": 4}
+{"id": "tb1m3-3-3", "nivel": "B1", "voces": {"N1": "de-DE-TanjaNeural"}, "antes": [["gate", "garte"], ["gate", "garte"]], "cambio": {"N1": "de-DE-ElkeNeural"}, "quedan": [], "intentos": 3}
+{"gasto": 1876}
+{"id": "gb1m14-2", "nivel": "B1", "voces": {"F1": "de-DE-MajaNeural"}, "antes": [["drais", "dress"]], "cambio": null, "quedan": [["drais", "dress"]], "intentos": 4}
+{"id": "tb1m19-3-3", "nivel": "B1", "voces": {"M1": "de-DE-BerndNeural"}, "antes": [["nähkurs", "neckars"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 4510}
+{"id": "gb1m15-2", "nivel": "B1", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["wegen", "wiegen"]], "cambio": {"M1": "de-DE-RalfNeural"}, "quedan": [], "intentos": 2}
+{"id": "tc1m2-1-4", "nivel": "C1", "voces": {"M2": "de-DE-ChristophNeural"}, "antes": [["stipendienrate", "stietenwinrate"]], "cambio": {"M2": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"gasto": 2722}
+{"id": "gb1m16-1-2", "nivel": "B1", "voces": {"M1": "de-DE-ConradNeural"}, "antes": [["boarding", "boding"]], "cambio": {"M1": "de-DE-KillianNeural"}, "quedan": [], "intentos": 2}
+{"id": "tc1m4-3", "nivel": "C1", "voces": {"M2": "de-DE-KlausNeural"}, "antes": [["nietbrillen", "niedbrillen"]], "cambio": null, "quedan": [["nietbrillen", "niedbrillen"]], "intentos": 4}
+{"gasto": 8652}
+{"id": "gb2m4-2", "nivel": "B2", "voces": {"M1": "de-CH-JanNeural", "F1": "de-DE-MajaNeural"}, "antes": [["versorgungsschiff", "versorgungschef"]], "cambio": null, "quedan": [["versorgungsschiff", "versorgungschef"]], "intentos": 4}
+{"id": "ga2t4p6", "nivel": "A2", "voces": {"F1": "de-DE-TanjaNeural", "M1": "de-DE-BerndNeural"}, "antes": [["durften", "dürften"]], "cambio": {"F1": "de-DE-AmalaNeural", "M1": "de-DE-KasperNeural"}, "quedan": [], "intentos": 3}
+{"gasto": 10819}
+{"id": "gb2m5-1-1", "nivel": "B2", "voces": {"M1": "de-DE-ChristophNeural"}, "antes": [["bello", "bella"]], "cambio": {"M1": "de-DE-KlausNeural"}, "quedan": [], "intentos": 3}
+{"id": "gb1t4p6", "nivel": "B1", "voces": {"M1": "de-DE-KlausNeural", "F1": "de-DE-LouisaNeural", "M2": "de-DE-KillianNeural"}, "antes": [["burger", "bürger"]], "cambio": null, "quedan": [["burger", "bürger"]], "intentos": 4}
+{"gasto": 7187}
+{"id": "gb2m7-1-4", "nivel": "B2", "voces": {"F2": "de-DE-LouisaNeural"}, "antes": [["gartenfreunde", "gartenfreude"]], "cambio": null, "quedan": [["gartenfreunde", "gartenfreude"]], "intentos": 4}
+{"id": "gb1t4p19", "nivel": "B1", "voces": {"M1": "de-AT-JonasNeural", "F1": "de-DE-Seraphina:DragonLatestNeural", "M2": "de-DE-KlausNeural"}, "antes": [["durften", "dürften"]], "cambio": null, "quedan": [["durften", "dürften"]], "intentos": 4}
+{"gasto": 7660}
