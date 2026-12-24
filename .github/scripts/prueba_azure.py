@@ -11,6 +11,7 @@ import numpy as np
 import hoeren_azure as h
 from num2words import num2words
 n2 = lambda n, **k: num2words(int(n), lang="de", **k)
+ORD = {n2(i, to="ordinal").replace("ß", "ss") for i in range(1, 100)}
 def norm(t):
     t = t.lower().replace("ß", "ss").replace("€", " euro ").replace("%", " prozent ").replace("°c", " grad ").replace("°", " grad ").replace("&", " und ")
     t = re.sub(r"(\d)\.(\d{3})\b", r"\1\2", t)
@@ -22,7 +23,8 @@ def norm(t):
     t = re.sub(r"\b(\d{1,2})\.(?= ?[a-zäöü])", lambda m: n2(m[1], to="ordinal") + " ", t)
     t = re.sub(r"\b0\d+\b|\b\d{5,}\b", lambda m: " ".join(n2(c) for c in m[0]), t)
     t = re.sub(r"\d+", lambda m: " " + n2(m[0]) + " ", t)
-    return re.findall(r"[a-zäöü]+", t)
+    # «am 7. Mai» no dice la terminación: siebte, siebten, siebter… valen lo mismo
+    return [re.sub(r"[nrsm]$", "", x) if x[:-1] in ORD else x for x in re.findall(r"[a-zäöü]+", t.replace("ß", "ss"))]
 def difs(a, b):
     """Diferencias entre palabras; si juntas suenan igual (Haus Tür / Haustür) no cuentan."""
     out = []
