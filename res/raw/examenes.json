@@ -261727,14 +261727,14 @@
        "exp": "La cantina es solo un ejemplo."
       },
       {
-       "p": "In Großbritannien drohte man Steuerzahlern mit höheren Strafen.",
+       "p": "Der neue Satz in den britischen Steuermahnungen hatte kaum Wirkung.",
        "o": [
         "Stimmt",
         "Stimmt nicht",
         "Dazu wird nichts gesagt"
        ],
        "c": 1,
-       "exp": "Se les dijo que los vecinos ya habían pagado."
+       "exp": "«Prompt überwiesen deutlich mehr Leute rechtzeitig»."
       },
       {
        "p": "Das Schild im Naturpark wurde nach kurzer Zeit entfernt.",
