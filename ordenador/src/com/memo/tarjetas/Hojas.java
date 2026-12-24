@@ -121,8 +121,8 @@ final class Hojas extends LinearLayout {
         if (lector != null) post(this::cuenta);
     }
 
-    /** ¿Hay ancho para dos hojas? */
-    boolean caben(int W) { return W >= UI.dp(getContext(), 800); }
+    /** ¿Hay ancho para dos hojas? Con la letra más pequeña hace falta menos. */
+    boolean caben(int W) { return W >= UI.dp(getContext(), 7.2f * zoom); }
 
     /** El zoom: cambia la letra y las hojas se vuelven a repartir, así siempre ocupan la ventana. */
     private void agranda(ViewGroup g, float f) {
