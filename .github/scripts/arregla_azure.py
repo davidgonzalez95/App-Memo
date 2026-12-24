@@ -1,7 +1,7 @@
 """Repasa los audios dudosos y regraba con otra voz los que dicen mal alguna palabra.
 Uso: python3 arregla_azure.py <parte> <partes> <dudosos.jsonl> <salida>
 1) Tercera escucha, con Whisper large-v3. Si ahí se entiende bien, el audio vale: se equivocaba el reconocedor.
-2) Si no, se regraba con otras voces (hasta 2 intentos) y se queda la mejor versión.
+2) Si no, se regraba con otras voces (2 intentos; 4 en las rondas siguientes) y se queda la mejor versión.
 Deja en <salida> los .ogg nuevos y parte-N.jsonl con lo que ha pasado en cada audio."""
 import json, os, random, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.getcwd()]
@@ -20,7 +20,7 @@ def main():
         d = [e for e in x.get("difs", []) if not trivial(*e)]
         if d: dud[x["id"]] = d
     # «Gate» se grabó como «Gäit»: hay que repetirlos en todo caso
-    forzar = set() if "p4" in DUD else {i for i, ls in lineas.items() if any("Gate" in h.limpia(t) for _, t in ls)}
+    forzar = set() if "parcial" not in DUD else {i for i, ls in lineas.items() if any("Gate" in h.limpia(t) for _, t in ls)}
     todos = [t for t in h.reparto(datos) if t[0] in dud or t[0] in forzar][PARTE::PARTES]
     os.makedirs(SAL, exist_ok=True)
     v3 = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=4)
@@ -44,8 +44,8 @@ def main():
         if aid not in forzar:
             mejor = ambos(os.path.join("hoeren", ogg), bueno); r["antes"] = mejor
         intentos = []
-        rnd = random.Random(aid + "2")
-        for n in range(3 if aid in forzar else 2):
+        rnd = random.Random(aid + DUD)
+        for n in range(4 if "ronda" in DUD else 3 if aid in forzar else 2):
             if mejor is not None and not mejor: break
             nueva = dict(asig)
             if not (aid in forzar and n == 0):
