@@ -232,7 +232,7 @@ public class TemarioActivity extends Activity {
         progreso(0, UI.VERDE);
         final Temario.Carta c = vuelve != null ? vuelve : q.get(0);
         if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
-        final int color = Temario.color(c.d);
+        final int color = Temario.legible(Temario.color(c.d));
         // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
         LinearLayout cara = UI.columna(this);
         cara.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -263,23 +263,17 @@ public class TemarioActivity extends Activity {
                 } else textos.add(x);
             }
             if (!textos.isEmpty()) {
-                // La respuesta corta, con una raya del color del día.
-                LinearLayout r = UI.fila(this);
-                r.setBackground(UI.redondo(Temario.suave(color), 12, this));
-                View raya = new View(this);
-                raya.setBackgroundColor(color);
-                r.addView(raya, new LinearLayout.LayoutParams(UI.dp(this, 3), ViewGroup.LayoutParams.MATCH_PARENT));
+                // La respuesta corta, directamente sobre el fondo de la tarjeta, sin caja de color: así se lee mejor.
                 LinearLayout tx = UI.columna(this);
-                tx.setPadding(UI.dp(this, 14), UI.dp(this, 10), UI.dp(this, 14), UI.dp(this, 12));
                 for (int i = 0; i < textos.size(); i++) {
-                    TextView p = UI.texto(this, "", g(16.5f), UI.TINTA);
+                    TextView p = UI.texto(this, "", g(18), UI.TINTA);
                     p.setText(Temario.negritas(textos.get(i), color));
+                    p.setLineSpacing(UI.dp(this, 4), 1.1f);
                     tx.addView(p);
-                    if (i > 0) UI.margen(p, this, 0, 6, 0, 0);
+                    if (i > 0) UI.margen(p, this, 0, 14, 0, 0);
                 }
-                r.addView(tx, UI.lpPeso(1));
-                der.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                UI.margen(r, this, 0, 14, 0, 0);
+                der.addView(tx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                UI.margen(tx, this, 0, 18, 0, 0);
             }
             if (filasX.length() > 0) {
                 Temario.acento = color;

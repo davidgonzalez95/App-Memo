@@ -653,6 +653,33 @@ public class Temario {
     /** El color muy suave para fondos (la caja «En corto»). */
     public static int suave(int c) { return mezcla(c, UI.BLANCO, UI.oscuro ? 0.82f : 0.9f); }
 
+    /**
+     * El color del día, aclarado (en oscuro) u oscurecido (en claro) lo justo para leerse bien como letra,
+     * tanto sobre el fondo de la pantalla como sobre su propia caja suave: contraste mínimo 7:1 en oscuro y 5,5:1 en claro y en azul.
+     */
+    public static int legible(int c) {
+        int hacia = UI.oscuro ? android.graphics.Color.WHITE : android.graphics.Color.BLACK;
+        double minimo = UI.oscuro && !UI.azul ? 7 : 5.5;
+        int r = c;
+        for (int i = 1; i <= 20 && Math.min(contraste(r, UI.BLANCO), contraste(r, suave(r))) < minimo; i++) r = mezcla(c, hacia, i / 20f);
+        return r;
+    }
+
+    /** Contraste entre dos colores según las WCAG (de 1 a 21). */
+    static double contraste(int a, int b) {
+        double x = luminancia(a), y = luminancia(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+
+    static double luminancia(int c) {
+        return 0.2126 * lineal(android.graphics.Color.red(c)) + 0.7152 * lineal(android.graphics.Color.green(c)) + 0.0722 * lineal(android.graphics.Color.blue(c));
+    }
+
+    static double lineal(int v) {
+        double x = v / 255.0;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    }
+
     // ---------------- Marca del día (como la planta de los logros de Foco) ----------------
 
     /** Un aro que se llena con lo hecho del día, el número del día dentro; lleno del todo cuando está hecho. */
