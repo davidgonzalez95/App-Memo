@@ -15,6 +15,22 @@ final class Plataforma {
     /** Ancho de una hoja: en el móvil, el de la pantalla. */
     static int anchoHoja(Activity a) { return a.getResources().getDisplayMetrics().widthPixels; }
 
-    /** En la sincronización, el móvil espera y el ordenador lo busca. */
-    static final boolean ESPERA = true;
+    private static int abiertas = -1;
+    /** Pantallas de estudio o de examen que siguen vivas aunque Memo no esté delante: no se les cambia la colección por debajo. */
+    static volatile int aMedias = 0;
+
+    /** Al abrir Memo: cuenta las pantallas a la vista para saber cuándo se sale de la app y mandar a la nube lo estudiado. */
+    static void empieza(final Activity a) {
+        if (abiertas >= 0) return;
+        abiertas = 0;
+        a.getApplication().registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityStarted(Activity x) { abiertas++; }
+            @Override public void onActivityStopped(Activity x) { if (--abiertas <= 0) { abiertas = 0; if (!x.isChangingConfigurations()) TrabajoNube.programa(x.getApplicationContext()); } }
+            @Override public void onActivityCreated(Activity x, android.os.Bundle b) { if (!(x instanceof MainActivity)) aMedias++; }
+            @Override public void onActivityResumed(Activity x) { }
+            @Override public void onActivityPaused(Activity x) { }
+            @Override public void onActivitySaveInstanceState(Activity x, android.os.Bundle b) { }
+            @Override public void onActivityDestroyed(Activity x) { if (!(x instanceof MainActivity)) aMedias--; }
+        });
+    }
 }

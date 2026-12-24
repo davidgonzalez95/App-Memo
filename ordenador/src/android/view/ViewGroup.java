@@ -6,6 +6,8 @@ public abstract class ViewGroup extends View implements ViewParent {
     public static class MarginLayoutParams extends LayoutParams { public int leftMargin, topMargin, rightMargin, bottomMargin; public MarginLayoutParams(int w, int h) { super(w, h); } public void setMargins(int l, int t, int r, int b) { leftMargin = l; topMargin = t; rightMargin = r; bottomMargin = b; } }
     final ArrayList<View> hijos = new ArrayList<>(); boolean recortaHijos = true, recortaMargen = true, noIntercepta; View objetivo;
     public ViewGroup(Context c) { super(c); }
+    /** Pasa un rectángulo de una vista de dentro (a cualquier profundidad) a las medidas de este grupo. */
+    public final void offsetDescendantRectToMyCoords(View v, android.graphics.Rect r) { for (; v != null && v != this; v = (View) v.getParent()) { ViewGroup p = (ViewGroup) v.getParent(); int x = v.getLeft() - (p == null || p == this ? 0 : p.getScrollX()), y = v.getTop() - (p == null || p == this ? 0 : p.getScrollY()); r.set(r.left + x, r.top + y, r.right + x, r.bottom + y); } }
     public int getChildCount() { return hijos.size(); } public View getChildAt(int i) { return i < 0 || i >= hijos.size() ? null : hijos.get(i); } public int indexOfChild(View v) { return hijos.indexOf(v); }
     public void addView(View v) { addView(v, -1); } public void addView(View v, int i) { addView(v, i, v.lp == null ? defecto() : v.lp); } public void addView(View v, LayoutParams p) { addView(v, -1, p); }
     public void addView(View v, int i, LayoutParams p) { if (v.padre != null) throw new IllegalStateException("La vista ya tiene padre"); v.lp = adapta(p); v.padre = this; if (i < 0) hijos.add(v); else hijos.add(i, v); v.fuerza = true; requestLayout(); }

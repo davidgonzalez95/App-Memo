@@ -7,16 +7,17 @@
 set -e
 cd "$(dirname "$0")/.."
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-VERSION=0.1
+VERSION=0.2
 DEPS=${DEPS:-$PWD/out/deps}
 O=out/ordenador
 LIBS="sqlite slf4j android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract"
 CP=$(for l in $LIBS; do printf '%s:' "$DEPS/$l.jar"; done)
 mkdir -p $O; rm -rf $O/clases $O/fuentes $O/cont; mkdir -p $O/clases $O/fuentes $O/cont/fuentes $O/cont/icono
 
-# 1. El mismo código que el móvil. Solo se cambian Ocr y Plataforma, que aquí tienen su versión, y los textos que dicen «móvil».
+# 1. El mismo código que el móvil. Solo se cambian Ocr y Plataforma, que aquí tienen su versión, se quita TrabajoNube (tareas en segundo plano de Android) y los textos que dicen «móvil».
 cp src/com/memo/tarjetas/*.java $O/fuentes/
-rm $O/fuentes/Ocr.java $O/fuentes/Plataforma.java
+rm $O/fuentes/Ocr.java $O/fuentes/Plataforma.java $O/fuentes/TrabajoNube.java
+herramientas/clave_google.sh $O/fuentes
 python3 - $O/fuentes $VERSION <<'P'
 import sys, glob, re
 d, v = sys.argv[1], sys.argv[2]

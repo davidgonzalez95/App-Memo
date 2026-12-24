@@ -1,6 +1,7 @@
 package android.util;
 
 public final class Log {
+    public static int w(String t, String m, Throwable x) { return e(t, m, x); }
     public static int e(String t, String m, Throwable x) {
         synchronized (Log.class) {
             java.io.StringWriter w = new java.io.StringWriter(); if (x != null) x.printStackTrace(new java.io.PrintWriter(w));

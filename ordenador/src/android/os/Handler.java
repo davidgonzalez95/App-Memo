@@ -3,6 +3,8 @@ package android.os;
 import java.util.*;
 public class Handler {
     static final Map<Runnable, List<javax.swing.Timer>> T = new IdentityHashMap<>();
+    public Handler() { }
+    public Handler(Looper l) { }
     public boolean post(Runnable r) { return pon(r, 0); }
     public boolean postDelayed(Runnable r, long ms) { return pon(r, ms); }
     public void removeCallbacks(Runnable r) { quita(r); }

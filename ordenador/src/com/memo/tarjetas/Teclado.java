@@ -99,6 +99,21 @@ public final class Teclado {
         else Toast.makeText(a, "Memo abre archivos .apkg y .colpkg.", Toast.LENGTH_SHORT).show();
     }
 
+    /** La ventana vuelve a estar delante: puede haber algo nuevo del móvil. */
+    public static void despierta(Activity a) { if (a instanceof MainActivity) ((MainActivity) a).nube.vuelve(); }
+
+    /** Con la ventana ya cerrada: manda a la nube lo que falte, sin esperar más de un minuto. */
+    public static void despide() {
+        final android.content.Context c = android.content.Context.app();
+        if (!Nube.disponible() || !Nube.conectada(c)) return;
+        Thread t = new Thread(() -> {
+            try { Nube.sincroniza(c, true, null, null, que -> { }); } catch (Throwable e) { /* al abrir Memo se vuelve a intentar */ }
+        }, "memo-nube");
+        t.setDaemon(true);
+        t.start();
+        try { t.join(60000); } catch (InterruptedException e) { /* se sale */ }
+    }
+
     /** Al salir: cierra la base de datos. */
     public static void cierra() { Col c = Col.get(android.content.Context.app()); if (!c.vacia()) c.cierra(); }
 }

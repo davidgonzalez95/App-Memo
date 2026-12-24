@@ -17,6 +17,7 @@ public final class Ventana extends JComponent {
     public static void abre(final Intent i, final Activity de, final int req) {
         if (i.clase != null) { SwingUtilities.invokeLater(() -> { if (de != null && !de.fin && de == arriba()) de.pausa(); lanza(i, null, pila.size()); }); return; }
         String a = i.getAction() == null ? "" : i.getAction();
+        if (a.equals(Intent.ACTION_VIEW) && i.getData() != null && i.getData().toString().startsWith("http")) { try { Desktop.getDesktop().browse(java.net.URI.create(i.getData().toString())); return; } catch (Exception e) { throw new RuntimeException("No se abre el navegador", e); } }
         if (!a.equals(Intent.ACTION_OPEN_DOCUMENT) && !a.equals(Intent.ACTION_CREATE_DOCUMENT) && !a.equals(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)) throw new RuntimeException("Nada abre " + a);
         SwingUtilities.invokeLater(() -> { de.pausa(); Intent r = null; try { r = a.equals(android.provider.MediaStore.ACTION_IMAGE_CAPTURE) ? pega(de) : elige(i, a.equals(Intent.ACTION_CREATE_DOCUMENT)); } catch (Exception e) { android.util.Log.e("Memo", "archivo", e); } if (de.fin) return; de.resultado(req, r == null ? 0 : -1, r); if (!de.fin) de.reanuda(); repinta(); });
     }
@@ -90,7 +91,7 @@ public final class Ventana extends JComponent {
     }
     static void escribe(KeyEvent e) { View f = foco(); char c = e.getKeyChar(); if (!(f instanceof EditText) || c == KeyEvent.CHAR_UNDEFINED || Character.isISOControl(c) || e.isControlDown() != e.isAltDown() && !e.isAltGraphDown()) return; ((EditText) f).escribe(c); repinta(); }
     // --- arranque
-    static void cierra() { try { for (Activity a : new ArrayList<>(pila)) a.pausa(); guardaVentana(); Preferencias.guardaTodo(); com.memo.tarjetas.Teclado.cierra(); } finally { System.exit(0); } }
+    static void cierra() { try { for (Activity a : new ArrayList<>(pila)) a.pausa(); guardaVentana(); if (marco != null) marco.setVisible(false); } catch (Throwable x) { android.util.Log.e("Memo", "cerrar", x); } Thread t = new Thread(() -> { try { Preferencias.guardaTodo(); Teclado.despide(); Preferencias.guardaTodo(); Teclado.cierra(); } finally { System.exit(0); } }, "salir"); t.start(); }
     static void guardaVentana() { if (marco == null) return; android.content.SharedPreferences.Editor p = Preferencias.de("ventana").edit(); boolean max = (marco.getExtendedState() & Frame.MAXIMIZED_BOTH) != 0; p.putBoolean("max", max); if (!max) p.putInt("x", marco.getX()).putInt("y", marco.getY()).putInt("w", marco.getWidth()).putInt("h", marco.getHeight()); p.apply(); }
     Ventana() { setFocusable(true); setFocusTraversalKeysEnabled(false); enableInputMethods(true); setOpaque(true);
         MouseAdapter m = new MouseAdapter() { float x(MouseEvent e) { return e.getX() * escala; } float y(MouseEvent e) { return e.getY() * escala; }
@@ -106,11 +107,12 @@ public final class Ventana extends JComponent {
         String ap = System.getenv("APPDATA"); DATOS = new File(System.getProperty("memo.datos", ap != null ? ap + "/Memo" : System.getProperty("user.home") + "/.memo")); DATOS.mkdirs(); PROGRAMA = new File(System.getProperty("memo.programa", "."));
         javax.imageio.ImageIO.setUseCache(false);
         Thread.setDefaultUncaughtExceptionHandler((t, x) -> android.util.Log.e("Memo", t.getName(), x));
-        if (!unica()) { JOptionPane.showMessageDialog(null, "Memo ya está abierto.", "Memo", JOptionPane.INFORMATION_MESSAGE); return; }
+        boolean sola = unica(); for (int k = 0; !sola && k < 20; k++) { Thread.sleep(200); sola = unica(); } // puede estar acabando de subir lo de antes
+        if (!sola) { JOptionPane.showMessageDialog(null, "Memo ya está abierto.", "Memo", JOptionPane.INFORMATION_MESSAGE); return; }
         Runtime.getRuntime().addShutdownHook(new Thread(Preferencias::guardaTodo));
         SwingUtilities.invokeLater(() -> {
             V = new Ventana(); marco = new JFrame("Memo"); try { List<Image> ic = new ArrayList<>(); for (int n : new int[]{16, 32, 48, 256}) ic.add(javax.imageio.ImageIO.read(Ventana.class.getResource("/icono/" + n + ".png"))); marco.setIconImages(ic); } catch (Exception e) { android.util.Log.e("Memo", "icono", e); }
-            marco.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); marco.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { cierra(); } }); marco.setContentPane(V); marco.getContentPane().setBackground(new Color(0x2F5EA8)); marco.setMinimumSize(new Dimension(420, 560));
+            marco.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); marco.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { cierra(); } @Override public void windowActivated(WindowEvent e) { if (arriba() != null) Teclado.despierta(arriba()); } }); marco.setContentPane(V); marco.getContentPane().setBackground(new Color(0x2F5EA8)); marco.setMinimumSize(new Dimension(420, 560));
             Preferencias p = Preferencias.de("ventana"); Rectangle s = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds(); int w = Math.min(p.getInt("w", 1060), s.width), h = Math.min(p.getInt("h", 820), s.height); marco.setSize(w, h); Rectangle r = new Rectangle(p.getInt("x", -99999), p.getInt("y", 0), w, h); boolean cabe = false; for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) { Rectangle q = d.getDefaultConfiguration().getBounds().intersection(r); cabe |= q.width > 200 && q.height > 200; } if (cabe) marco.setLocation(r.x, r.y); else marco.setLocation(s.x + (s.width - w) / 2, s.y + (s.height - h) / 2);
             if (p.getBoolean("max", false)) marco.setExtendedState(Frame.MAXIMIZED_BOTH); marco.setVisible(true); double e = marco.getGraphicsConfiguration().getDefaultTransform().getScaleX(); mide((int) Math.ceil(V.getWidth() * e), (int) Math.ceil(V.getHeight() * e), (float) e); recuerda();
             Intent i = new Intent(null, com.memo.tarjetas.MainActivity.class); lanza(i, null, 0); if (ar.length > 0 && new File(ar[0]).isFile()) Teclado.archivo(arriba(), Uri.fromFile(new File(ar[0]).getAbsoluteFile())); V.requestFocusInWindow();

@@ -11,6 +11,7 @@ CP=$(ls $ML/jars/*.jar | tr '\n' ':')
 # Recursos de las librerías que los usan desde código (sus clases R): libs/mlkit/res/<librería>.
 rm -rf out && mkdir -p out/gen out/classes
 aapt package -f -m -J out/gen -M AndroidManifest.xml -S res $(for r in $ML/res/*; do echo -S $r; done) --auto-add-overlay --extra-packages com.google.android.gms.common:com.google.android.gms.base:androidx.core:androidx.coordinatorlayout -A assets -0 binarypb -0 bincfg -0 tflite -0 fb -0 pb -0 conv_model -0 lstm_model -I $RJ -F out/memo.unsigned.apk
+herramientas/clave_google.sh out/gen/com/memo/tarjetas
 javac -nowarn -Xlint:-options -source 8 -target 8 -encoding UTF-8 -bootclasspath $AJ -cp "$CP" -d out/classes $(find src out/gen -name '*.java')
 mkdir -p out/dex
 dalvik-exchange --dex --multi-dex --output=out/dex out/classes $ML/jars/*.jar

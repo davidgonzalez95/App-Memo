@@ -68,6 +68,7 @@ public final class Preferencias implements SharedPreferences {
             @Override public Editor putBoolean(String k, boolean v) { c.put(k, v); return this; }
             @Override public Editor putString(String k, String v) { c.put(k, v); return this; }
             @Override public Editor remove(String k) { c.put(k, null); return this; }
+            @Override public boolean commit() { apply(); synchronized (Preferencias.this) { guarda(); return !sucio; } }
             @Override public void apply() {
                 synchronized (Preferencias.this) {
                     for (Map.Entry<String, Object> e : c.entrySet()) if (e.getValue() == null) m.remove(e.getKey()); else m.put(e.getKey(), e.getValue());

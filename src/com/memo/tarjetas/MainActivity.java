@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
         UI.barras(this);
         UI.cargaSonidos(this);
         col = Col.get(this);
+        Plataforma.empieza(this);
         // 4.4: todas las fotos que puso Memo (las automáticas, las memo_<nid>.jpg que metimos en los mazos de alemán con
         // fotos_mazo.py y las elegidas en el buscador antes de la 4.1) se bajaron cuando se aceptaban licencias con
         // derechos (CC BY, BY-SA…) y con una búsqueda que cogía el primer resultado. Se quitan una vez y se vuelven a
@@ -268,15 +269,15 @@ public class MainActivity extends Activity {
         col.cuenta();
         pinta();
         if (!enEntrada) Imagenes.fondo(this);
-        sincro.vuelve();
+        nube.vuelve();
     }
 
     @Override protected void onPause() {
         super.onPause();
-        sincro.sale();
+        nube.sale();
     }
 
-    final SincroPantalla sincro = new SincroPantalla(this);   // sincronizar con el otro aparato
+    final NubePantalla nube = new NubePantalla(this);   // sincronizar con los otros aparatos
 
     @Override public void onBackPressed() {
         if (pantalla == AJUSTES && ajSec >= 0) { ajSec = -1; pinta(); return; }
@@ -422,7 +423,7 @@ public class MainActivity extends Activity {
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vaA(cual); } });
             navegacion.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 46)));
         }
-        if (!Sincro.enlazado(this)) return;
+        if (!Nube.disponible() || !Nube.conectada(this)) return;
         navegacion.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1f));
         LinearLayout b = UI.fila(this);
         b.setGravity(Gravity.CENTER_VERTICAL);
@@ -432,12 +433,12 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams li = new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22));
         li.leftMargin = UI.dp(this, 22);
         b.addView(ic, li);
-        TextView t = UI.texto(this, "Sincronizar", 15, UI.TINTA);
+        TextView t = UI.texto(this, nube.ocupada() ? "Sincronizando…" : "Sincronizar", 15, nube.ocupada() ? UI.GRIS : UI.TINTA);
         t.setSingleLine(true);
         b.addView(t);
         UI.margen(t, this, 14, 0, 0, 0);
         UI.pulsable(b);
-        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sincro.sincroniza(); } });
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } });
         LinearLayout.LayoutParams lb = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 46));
         lb.bottomMargin = UI.dp(this, 14);
         navegacion.addView(b, lb);
@@ -1619,7 +1620,7 @@ public class MainActivity extends Activity {
         UI.margen(pasos, this, 0, 22, 0, 0);
         pasos.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         String[] ps = {"En AnkiDroid: Mazos › ⋮ › Exportar colección.", "Marca \"Incluir multimedia\" y \"Compatibilidad con versiones antiguas\".", "Aquí: Importar y elige el archivo .colpkg o .apkg."};
-        if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Sincronizar con el ordenador. Verás un código.", "Aquí: pulsa Traer del móvil y escribe el código. Los dos tienen que estar en la misma Wi-Fi.", "Si prefieres un archivo, suéltalo encima de esta ventana o pulsa Importar. También valen los de Anki."};
+        if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Sincronizar, y entra con tu cuenta de Google.", "Aquí: pulsa Entrar con Google y usa la misma cuenta. Llegará todo: tarjetas, progreso, fotos y audios.", "Si prefieres un archivo, suéltalo encima de esta ventana o pulsa Importar. También valen los de Anki."};
         for (int i = 0; i < ps.length; i++) {
             if (i > 0) pasos.addView(UI.linea(this));
             LinearLayout f = UI.fila(this);
@@ -1633,18 +1634,17 @@ public class MainActivity extends Activity {
             ((LinearLayout.LayoutParams) t.getLayoutParams()).width = 0;
             pasos.addView(f);
         }
-        if (Plataforma.ORDENADOR) {
-            TextView m = UI.boton(this, "Traer del móvil", true);
-            m.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (Sincro.enlazado(MainActivity.this)) sincro.sincroniza(); else sincro.enlaza(); } });
-            c.addView(m);
-            UI.margen(m, this, 0, 22, 0, 0);
-            m.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
-        }
-        TextView b = UI.boton(this, "Importar", !Plataforma.ORDENADOR);
+        // En el ordenador, lo primero es entrar con la cuenta; en el móvil, importar (y la nube si ya se usaba en otro aparato).
+        final boolean nubeAntes = Plataforma.ORDENADOR && Nube.disponible();
+        TextView b = UI.boton(this, "Importar", !nubeAntes), m = UI.boton(this, "Entrar con Google", nubeAntes);
         b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { eligeArchivo(); } });
-        c.addView(b);
-        UI.margen(b, this, 0, Plataforma.ORDENADOR ? 8 : 22, 0, 0);
-        b.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        m.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } });
+        TextView[] bs = !Nube.disponible() ? new TextView[]{b} : nubeAntes ? new TextView[]{m, b} : new TextView[]{b, m};
+        for (int i = 0; i < bs.length; i++) {
+            c.addView(bs[i]);
+            UI.margen(bs[i], this, 0, i == 0 ? 22 : 8, 0, 0);
+            bs[i].getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        }
         return sv;
     }
 
@@ -2805,12 +2805,7 @@ public class MainActivity extends Activity {
         });
         interruptor(t, "Estadísticas avanzadas", "Hoy, retención, facilidad, horas, botones y añadidas", "statsAvanzadas", aj.si("statsAvanzadas", false));
         } else if (sec == 5) {
-        final boolean enl = Sincro.enlazado(this);
-        boton(t, Plataforma.ORDENADOR ? "Sincronizar con el móvil" : "Sincronizar con el ordenador",
-                enl ? "Enlazado con " + Sincro.enlace(this).optString("nombre") + ", " + Sincro.cuando(this)
-                    : "Tarjetas, progreso, gramática, temarios y exámenes, por la Wi-Fi de casa", new Runnable() { @Override public void run() {
-            if (Plataforma.ORDENADOR && enl) sincro.opciones(); else if (Plataforma.ORDENADOR) sincro.enlaza(); else sincro.espera();
-        } });
+        if (Nube.disponible()) boton(t, "Sincronizar", nube.detalle(), new Runnable() { @Override public void run() { nube.abre(); } });
         boton(t, "Importar", ".apkg o .colpkg de AnkiDroid", new Runnable() { @Override public void run() { eligeArchivo(); } });
         int nh = Hoeren.cuantos(this);
         boton(t, "Audios de los Hören", nh > 0 ? nh + " audios grabados importados" : "Importa Memo-Hoeren.zip; sin él suenan con la voz del móvil", new Runnable() { @Override public void run() {
@@ -2844,9 +2839,9 @@ public class MainActivity extends Activity {
         });
         boton(t, "Borrar todo", null, new Runnable() {
             @Override public void run() {
-                Hoja.confirma(MainActivity.this, "¿Borrar la colección?", "Se borran de este móvil todas las tarjetas, el progreso y la multimedia. Tu AnkiDroid no se toca.", "Borrar todo", true, new Runnable() {
+                Hoja.confirma(MainActivity.this, "¿Borrar la colección?", "Se borran de este móvil todas las tarjetas, el progreso y la multimedia. Tu AnkiDroid no se toca." + (Nube.conectada(MainActivity.this) ? " Este aparato deja de sincronizarse; lo que hay en la nube y en el otro no se borra." : ""), "Borrar todo", true, new Runnable() {
                     @Override public void run() {
-                        Sincro.olvida(MainActivity.this);
+                        Nube.sal(MainActivity.this);
                         col.cierra();
                         Col.fichero(MainActivity.this).delete();
                         java.io.File[] fs = Col.carpetaMedia(MainActivity.this).listFiles();
@@ -2858,7 +2853,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.39", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.40", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

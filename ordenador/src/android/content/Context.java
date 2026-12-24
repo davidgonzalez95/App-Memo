@@ -17,6 +17,8 @@ public class Context {
     static File dir(String n) { File f = new File(escritorio.Ventana.DATOS, n); f.mkdirs(); return f; }
     public File getFilesDir() { return dir("files"); }
     public File getCacheDir() { return dir("cache"); }
+    /** Fuera de files/: la clave de Gemini y la cuenta de la nube no entran en ninguna copia. */
+    public File getNoBackupFilesDir() { return dir("privado"); }
     public ContentResolver getContentResolver() { return CR; }
     public SharedPreferences getSharedPreferences(String n, int m) { return escritorio.Preferencias.de(n); }
     public Object getSystemService(String s) {

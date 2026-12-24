@@ -95,7 +95,6 @@ public class Importa {
         File destino = Col.fichero(ctx);
         if (sustituir || col.vacia()) {
             compruebaColeccion(base);   // antes de tocar la tuya
-            if (sustituir) Sincro.olvida(ctx);
             boolean habia = !col.vacia();
             pon(ctx, col, base, ".antes");
             if (pro != null) Progreso.guarda(ctx, sustituir && habia ? pro : Progreso.junta(Progreso.lee(ctx), pro, null, true));
@@ -121,12 +120,12 @@ public class Importa {
 
     private static String juntaCopia(Context ctx, Col col, File base, JSONObject pro, int media) throws Exception {
         for (int vez = 0; vez < 3; vez++) {
-            Sincro.Foto yo = Sincro.foto(ctx, "import_aqui.anki2");
+            Nube.Foto yo = Nube.foto(ctx, "import_aqui.anki2");
             File otra = new File(ctx.getCacheDir(), "import_otra.anki2");
             try {
-                Sincro.duplica(base, otra);
+                Nube.duplica(base, otra);
                 Junta j = Junta.mezcla(yo.col, otra, null, false, false);
-                if (!Sincro.aplica(ctx, yo.col, Progreso.junta(yo.pro, pro, null, false), yo.sello)) continue;   // algo ha cambiado a la vez
+                if (Nube.aplica(ctx, yo.col, Progreso.junta(yo.pro, pro, null, false), yo.sello) == null) continue;   // algo ha cambiado a la vez
                 base.delete();
                 return "Juntado con lo que ya tenías: " + j.notasDelOtro + " notas nuevas, " + j.repasosDelOtro + " repasos que faltaban y " + media
                         + " archivos de audio e imagen. También el progreso de gramática, temarios y exámenes. De cada tarjeta queda lo más reciente.";
@@ -145,7 +144,7 @@ public class Importa {
             new File(destino.getPath() + "-journal").delete();
             new File(destino.getPath() + "-wal").delete();
             try {
-                if (!nueva.renameTo(destino)) { Sincro.duplica(nueva, destino); nueva.delete(); }
+                if (!nueva.renameTo(destino)) { Nube.duplica(nueva, destino); nueva.delete(); }
             } catch (Exception e) { vuelve(ctx, col, sufijo); throw e; }
             col.abre();
             if (col.vacia() && antes.exists()) {
@@ -324,13 +323,17 @@ public class Importa {
     /** Copia coherente de la colección (sin cambios a medio escribir). */
     static File instantanea(Context ctx, Col col) throws Exception {
         File out = new File(ctx.getCacheDir(), "export.anki2");
+        instantanea(ctx, col, out);
+        return out;
+    }
+
+    static void instantanea(Context ctx, Col col, File out) throws Exception {
         out.delete();
         synchronized (col) {
             if (col.db == null) throw new Exception("No hay ninguna colección que exportar.");
             try { col.db.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close(); } catch (Exception e) { /* sin WAL */ }
             try (InputStream in = new java.io.FileInputStream(Col.fichero(ctx)); OutputStream o = new FileOutputStream(out)) { copia(in, o); }
         }
-        return out;
     }
 
     /** Exporta un mazo (con sus submazos) como .apkg: notas, tarjetas, progreso y su multimedia. */

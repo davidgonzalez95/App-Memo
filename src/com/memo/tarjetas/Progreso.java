@@ -98,7 +98,7 @@ public class Progreso {
         it = s.keys();
         while (it.hasNext()) {
             String n = it.next();
-            if (n.endsWith(".json") && Sincro.nombreSano(n)) escribe(new File(dir, n), s.getString(n));
+            if (n.endsWith(".json") && Nube.nombreSano(n)) escribe(new File(dir, n), s.getString(n));
         }
     }
 
