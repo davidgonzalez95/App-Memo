@@ -7,7 +7,10 @@ out/
 *.class
 gen/
 
-# La firma (.keystore y firma.env) SÍ va en el repo: es privado y David lo pidió.
+# La firma nunca va en el repo (desde la 4.35)
+*.keystore
+*.jks
+firma*.env
 
 # Datos personales y pesados
 *.colpkg

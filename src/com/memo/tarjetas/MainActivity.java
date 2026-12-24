@@ -2779,6 +2779,9 @@ public class MainActivity extends Activity {
             i.setType("*/*");
             startActivityForResult(i, IMPORTAR_HOEREN);
         } });
+        boton(t, "Corregir Schreiben con Gemini", Corrector.clave(this).isEmpty() ? "Pega tu clave gratuita de Google para que te corrija los textos" : "Activado · toca para cambiar o quitar la clave", new Runnable() { @Override public void run() {
+            Corrector.pideClave(MainActivity.this, refresca);
+        } });
         if (!col.vacia() && !col.inglesSinOrdenar().isEmpty())
             boton(t, "Ordenar el inglés por nivel", "Un mazo English con B2, C1 y C2 dentro", new Runnable() { @Override public void run() { ofreceOrdenarIngles(); } });
         boton(t, "Exportar copia de todo", ".colpkg con todos los mazos; se abre en AnkiDroid", new Runnable() {
@@ -2814,7 +2817,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.34", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.36", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -12,7 +12,13 @@ jobs:
       - name: Herramientas
         run: sudo apt-get update && sudo apt-get install -y aapt zipalign apksigner dalvik-exchange android-sdk-platform-23
       - name: Compilar
-        run: ./build.sh
+        env:
+          KS_B64: ${{ secrets.MEMO_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.MEMO_KS_PASS }}
+          MEMO_FIRMA: ${{ runner.temp }}/firma
+        run: |
+          mkdir -p "$MEMO_FIRMA" && printf '%s' "$KS_B64" | base64 -d > "$MEMO_FIRMA/memo2.keystore"
+          ./build.sh
       - name: Versión
         run: echo "V=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
