@@ -917,6 +917,34 @@ public class Temario {
         return sb;
     }
 
+    /** Lista de dos columnas de una tarjeta («~ palabra | significado»): la palabra en negrita y su color, el significado al lado, una fila por palabra.
+     *  El ancho sale de todas las listas de la tarjeta, para que sus columnas queden alineadas. */
+    static View listaDoble(Activity a, List<String> filas, List<String> todas, float sp, int color) {
+        LinearLayout caja = UI.columna(a);
+        Typeface tf = Typeface.create("sans-serif-medium", Typeface.BOLD);
+        TextView m = UI.texto(a, "", sp, color);
+        m.setTypeface(tf);
+        float ancho = 0;
+        for (String x : todas) if (x.startsWith("~") && x.contains("|")) ancho = Math.max(ancho, m.getPaint().measureText(x.substring(1, x.indexOf('|')).trim()));
+        // La primera columna mide lo que su palabra más larga; si pasa del 60 % del ancho, se encoge su letra para no partir palabras.
+        float tope = Plataforma.anchoHoja(a) * 0.6f - UI.dp(a, 16), spIzq = ancho > tope ? sp * tope / ancho * 0.98f : sp;
+        int w = (int) Math.ceil(Math.min(ancho, tope)) + UI.dp(a, 18);
+        for (String x : filas) {
+            String[] p = x.substring(1).split("\\|", 2);
+            TextView t = UI.texto(a, p[0].trim(), spIzq, color);
+            t.setTypeface(tf);
+            TextView s = UI.texto(a, "", sp, UI.TINTA);
+            s.setText(negritas(p[1].trim(), color));
+            LinearLayout f = UI.fila(a);
+            f.setGravity(Gravity.TOP);
+            f.setPadding(0, UI.dp(a, 3), 0, UI.dp(a, 3));
+            f.addView(t, new LinearLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT));
+            f.addView(s, UI.lpPeso(1));
+            caja.addView(f);
+        }
+        return caja;
+    }
+
     /** Los mazos de teoría: Deutsch (Grammatik A1 = repaso de A1, Grammatik A2 = el resto) y Databricks (Data Engineer). */
     public static final String[] MAZOS = {"Deutsch", "Databricks"};
     public static final String[] IDIOMA = {"DE", "EN"};

@@ -16,7 +16,12 @@
 + La tarea For each acaba en **fallo**. Cada iteración puede tener sus propios reintentos.
 
 # Operadores de If/else
-+ EQUAL_TO, NOT_EQUAL, GREATER_THAN, **GREATER_THAN_OR_EQUAL**, LESS_THAN, LESS_THAN_OR_EQUAL.
++ ~ EQUAL_TO | igual
++ ~ NOT_EQUAL | distinto
++ ~ GREATER_THAN | mayor
++ ~ GREATER_THAN_OR_EQUAL | mayor o igual
++ ~ LESS_THAN | menor
++ ~ LESS_THAN_OR_EQUAL | menor o igual
 + «Al menos 100» = GREATER_THAN_OR_EQUAL; con GREATER_THAN, 100 va por la rama false.
 
 # For each con objetos en inputs
