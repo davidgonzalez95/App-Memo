@@ -11,7 +11,9 @@ jlink --module-path $J/jmods --add-modules java.desktop,java.sql,java.management
 # 2. El programa y las librerías (de las que traen partes para varios sistemas, solo la de Windows).
 cp $O/memo.jar $D/app/
 L=
-for l in slf4j android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract javacpp-windows-x86_64 leptonica-windows-x86_64 tesseract-windows-x86_64 sqlite; do cp "$DEPS/$l.jar" $D/app/; L="$L;app/$l.jar"; done
+for l in android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract javacpp-windows-x86_64 leptonica-windows-x86_64 tesseract-windows-x86_64 sqlite; do cp "$DEPS/$l.jar" $D/app/; L="$L;app/$l.jar"; done
+# Sueltas, para que Java no las copie a una carpeta temporal cada vez que se abre: la base de datos y las letras.
+mkdir -p $D/app/nativo; unzip -qoj "$DEPS/sqlite.jar" org/sqlite/native/Windows/x86_64/sqlitejdbc.dll -d $D/app/nativo; cp -r $O/cont/fuentes $D/app/fuentes
 zip -q -d $D/app/sqlite.jar 'org/sqlite/native/Linux*' 'org/sqlite/native/Mac/*' 'org/sqlite/native/FreeBSD/*' 'org/sqlite/native/Windows/x86/*' 'org/sqlite/native/Windows/aarch64/*' 'org/sqlite/native/Windows/arm*' || true
 # 3. Voces y lector de fotos.
 unzip -q "$DEPS/piper_win.zip" -d $T/piper; cp -r $T/piper/piper $D/voces/piper; rm -rf $D/voces/piper/pkgconfig

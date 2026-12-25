@@ -17,7 +17,7 @@ int WINAPI wWinMain(HINSTANCE h, HINSTANCE p, LPWSTR c, int n) {
     if (!jvm) return mal(L"Falta una parte de Memo. Vuelve a instalarlo.");
     Crea crea = (Crea) (void *) GetProcAddress(jvm, "JNI_CreateJavaVM");
     /* Rutas relativas a la carpeta de Memo: así da igual que el usuario de Windows tenga tildes. */
-    JavaVMOption o[] = {{"-Djava.class.path=app/memo.jar;" LIBS}, {"-Dmemo.programa=."}, {"-Xmx1400m"}, {"-XX:+UseSerialGC"}, {"-XX:TieredStopAtLevel=4"},
+    JavaVMOption o[] = {{"-Djava.class.path=app/memo.jar;" LIBS}, {"-Dmemo.programa=."}, {"-Dorg.sqlite.lib.path=app/nativo"}, {"-Xmx1400m"}, {"-XX:+UseSerialGC"}, {"-XX:TieredStopAtLevel=4"},
         {"-Xshare:auto"}, {"-Dsun.java2d.d3d=false"}, {"-Dsun.awt.noerasebackground=true"}, {"-Duser.language=es"}, {"-Djava.net.useSystemProxies=true"}, {"-Dorg.bytedeco.javacpp.logger.debug=false"}};
     JavaVMInitArgs v = {JNI_VERSION_10, sizeof o / sizeof *o, o, JNI_TRUE};
     JavaVM *vm; JNIEnv *e;

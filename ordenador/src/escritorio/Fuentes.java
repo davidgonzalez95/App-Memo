@@ -7,15 +7,17 @@ public final class Fuentes {
     static final FontRenderContext FRC = new FontRenderContext(null, true, true);
     static final int EM = 1000;
     public static final class Cara {
-        final Font f; final Font[] resto; final float asc, desc;
+        final Font f; final int estilo; Font[] resto; final float asc, desc;
         final float[] av = new float[0x2200]; final boolean[] tiene = new boolean[0x2200];
         final Map<Integer, Float> otros = new HashMap<>(); final Map<Integer, Shape> formas = new HashMap<>();
         Cara(Font base, int estilo) {
-            f = base.deriveFont((float) EM); resto = new Font[]{lee((estilo & 1) != 0 ? "Simbolos-Bold" : "Simbolos-Regular").deriveFont((float) EM), new Font("Segoe UI Symbol", estilo & 1, EM), new Font("Segoe UI Emoji", 0, EM), new Font("Dialog", estilo & 1, EM)};
+            f = base.deriveFont((float) EM); this.estilo = estilo;
             LineMetrics m = f.getLineMetrics("Hg", FRC); asc = m.getAscent() / EM; desc = m.getDescent() / EM;
             Arrays.fill(av, -1);
         }
-        Font fuente(int c) { if (f.canDisplay(c)) return f; for (Font r : resto) if (r.canDisplay(c)) return r; return f; }
+        /** Las letras de repuesto se leen la primera vez que hacen falta, no al abrir. */
+        synchronized Font[] resto() { if (resto == null) resto = new Font[]{lee((estilo & 1) != 0 ? "Simbolos-Bold" : "Simbolos-Regular").deriveFont((float) EM), new Font("Segoe UI Symbol", estilo & 1, EM), new Font("Segoe UI Emoji", 0, EM), new Font("Dialog", estilo & 1, EM)}; return resto; }
+        Font fuente(int c) { if (f.canDisplay(c)) return f; for (Font r : resto()) if (r.canDisplay(c)) return r; return f; }
         public float ancho(int c) {
             if (c == '\n' || c == 0x200b || c == 0xad) return 0;
             if (c == '\t') return ancho(' ') * 4;
@@ -26,7 +28,8 @@ public final class Fuentes {
         synchronized Shape forma(int c) { return formas.computeIfAbsent(c, k -> fuente(k).createGlyphVector(FRC, new String(Character.toChars(k))).getOutline()); }
     }
     static final Map<Typeface, Cara> CARAS = new HashMap<>(); static final Map<String, Font> LEIDAS = new HashMap<>();
-    static Font lee(String n) { return LEIDAS.computeIfAbsent(n, k -> { try (java.io.InputStream i = Fuentes.class.getResourceAsStream("/fuentes/" + k + ".ttf")) { return Font.createFont(Font.TRUETYPE_FONT, i); } catch (Exception e) { throw new RuntimeException(k, e); } }); }
+    /** Mejor de un archivo suelto (app/fuentes): desde el .jar, Java las copia antes a una carpeta temporal y en Windows eso tarda. */
+    static synchronized Font lee(String n) { return LEIDAS.computeIfAbsent(n, k -> { java.io.File s = new java.io.File(Ventana.PROGRAMA, "app/fuentes/" + k + ".ttf"); if (s.isFile()) try { return Font.createFont(Font.TRUETYPE_FONT, s); } catch (Exception e) { /* la del .jar */ } try (java.io.InputStream i = Fuentes.class.getResourceAsStream("/fuentes/" + k + ".ttf")) { return Font.createFont(Font.TRUETYPE_FONT, i); } catch (Exception e) { throw new RuntimeException(k, e); } }); }
     public static synchronized Cara cara(Typeface t) {
         return CARAS.computeIfAbsent(t == null ? Typeface.DEFAULT : t, k -> {
             boolean n = (k.estilo & 1) != 0, i = (k.estilo & 2) != 0;

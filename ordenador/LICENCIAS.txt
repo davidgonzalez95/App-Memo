@@ -9,6 +9,6 @@ Tesseract y sus modelos (lector de fotos): Apache 2.0. https://github.com/tesser
 Leptonica: BSD de 2 cláusulas. JavaCPP: Apache 2.0
 Apache PDFBox, FontBox y Commons Logging: Apache 2.0
 SQLite JDBC: Apache 2.0. SQLite: dominio público
-org.json de Android: Apache 2.0. SLF4J: MIT
+org.json de Android: Apache 2.0.
 Concentus (Opus): BSD de 3 cláusulas. java-vorbis-support y JLayer: LGPL 2.1
 Letras Roboto (Apache 2.0), JetBrains Mono (OFL 1.1) y DejaVu Sans (licencia libre Bitstream Vera)
