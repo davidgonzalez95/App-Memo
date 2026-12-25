@@ -15,7 +15,7 @@ cp ordenador/portable/{Memo.bat,LEEME.txt} "$D/"
 CP=app/memo.jar\;app/sqlite.jar\;app/android-json.jar
 for j in "$D"/app/*.jar; do j=app/$(basename "$j"); case ";$CP;" in *";$j;"*) ;; *) CP="$CP;$j";; esac; done
 # arranque.jsa: Java guarda ahí sus clases ya preparadas al cerrar por primera vez, y lo rehace solo si cambia algo.
-printf '%s\n' -Dmemo.programa=. -Dorg.sqlite.lib.path=app/nativo -Duser.language=es -Xmx1400m -XX:+UseSerialGC -XX:+AutoCreateSharedArchive -XX:SharedArchiveFile=app/arranque.jsa -Xlog:disable --enable-native-access=ALL-UNNAMED \
+printf '%s\n' -Dmemo.programa=. -Dorg.sqlite.lib.path=app/nativo -Duser.language=es -Xmx1400m -XX:+UseSerialGC -XX:MetaspaceSize=128m -XX:+AutoCreateSharedArchive -XX:SharedArchiveFile=app/arranque.jsa -Xlog:disable --enable-native-access=ALL-UNNAMED \
   -Dsun.java2d.d3d=false -Dsun.awt.noerasebackground=true -Djava.net.useSystemProxies=true -Dorg.bytedeco.javacpp.logger.debug=false "-cp \"$CP\"" escritorio.Ventana > "$D/app/opciones.txt"
 javac -nowarn -Xlint:-options --release 8 -encoding UTF-8 -cp "$T/clases" -d "$T/clases" ordenador/portable/Abre.java
 printf 'Main-Class: Abre\nImplementation-Title: Memo\nImplementation-Version: %s\n' $VERSION > "$T/manifiesto"

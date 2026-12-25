@@ -145,7 +145,7 @@ public final class Teclado {
         new Thread(() -> {
             java.io.File[] fs = new java.io.File(programa, "hoeren").listFiles((d, n) -> n.endsWith(".zip"));
             if (fs == null || fs.length == 0) return;
-            java.util.Arrays.sort(fs);
+            java.util.Arrays.sort(fs); escritorio.Entrada.espera();
             for (java.io.File f : fs) try { if (Hoeren.importa(a, Uri.fromFile(f), null) > 0) f.delete(); } catch (Throwable e) { android.util.Log.e("Memo", "audios " + f.getName(), e); }
             new java.io.File(programa, "hoeren").delete();   // solo si ha quedado vacía
             a.runOnUiThread(() -> { if (!UI.viva(a)) return; Toast.makeText(a, "Listas las voces grabadas de los Hören", Toast.LENGTH_LONG).show(); if (a instanceof MainActivity && !((MainActivity) a).enEntrada && ((MainActivity) a).pantalla == 2) ((MainActivity) a).pinta(); });

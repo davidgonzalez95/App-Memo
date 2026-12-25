@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
         final boolean limpiar = !col.aj.si("fotosIngles45", false);
         if (limpiar) col.aj.pon("fotosIngles45", true);
         new Thread(new Runnable() { @Override public void run() {
+            Plataforma.esperaEntrada();
             try {
                 Ingles.carga(MainActivity.this);
                 Ficha.CACHE.clear(); // lo que se resumió antes de cargar el formato de inglés
@@ -92,6 +93,7 @@ public class MainActivity extends Activity {
         // 4.13: los exámenes (examenes.json, 7,5 MB) y la gramática se leen en segundo plano al abrir la app.
         // Antes se leían en el hilo de la pantalla la primera vez que se abría su pestaña, y esta se quedaba parada.
         Thread pre = new Thread(new Runnable() { @Override public void run() {
+            Plataforma.esperaEntrada();
             try { Lecciones.carga(MainActivity.this); } catch (Exception e) { /* se reintenta al abrir la pestaña */ }
             try { Examen.carga(MainActivity.this); } catch (Exception e) { /* se reintenta al abrir la pestaña */ }
         } });
@@ -137,11 +139,10 @@ public class MainActivity extends Activity {
 
     /** Al abrir la app: las tres cartas del logo caen juntas y se abren en abanico. Un toque la salta. */
     static final int RETRASO_SONIDO = 50;
-    /** En el ordenador la entrada va más deprisa (David la notaba lenta al abrir); en el móvil, como siempre. */
-    static int ritmo(int ms) { return Plataforma.ORDENADOR ? ms * 6 / 10 : ms; }
 
     void entrada(final FrameLayout marco) {
         enEntrada = true;
+        if (Plataforma.entrada(new Runnable() { @Override public void run() { enEntrada = false; if (UI.viva(MainActivity.this)) Imagenes.fondo(MainActivity.this); } })) return;
         final FrameLayout capa = new FrameLayout(this);
         capa.setBackgroundColor(AZUL_LOGO);
         getWindow().setStatusBarColor(AZUL_LOGO);
@@ -169,29 +170,29 @@ public class MainActivity extends Activity {
                 android.animation.ObjectAnimator cae = android.animation.ObjectAnimator.ofPropertyValuesHolder(v,
                         android.animation.PropertyValuesHolder.ofFloat("alpha", 0f, 1f, 1f, 1f),
                         android.animation.PropertyValuesHolder.ofFloat("translationY", getResources().getDisplayMetrics().heightPixels * 0.55f, 0f));
-                cae.setDuration(ritmo(480));
+                cae.setDuration(480);
                 // Sale disparada desde abajo (máxima velocidad al arrancar) y frena hasta pararse en el centro.
                 cae.setInterpolator(new android.view.animation.DecelerateInterpolator(2f));
                 // El sonido va con la apertura del abanico (cuando aparecen las verdes). Se lanza un pelín
                 // antes, porque el móvil tarda unos 50 ms en hacerlo sonar; así el golpe coincide con la apertura.
                 android.animation.ValueAnimator suena = android.animation.ValueAnimator.ofFloat(0f, 1f);
                 suena.setDuration(1);
-                suena.setStartDelay(ritmo(540));
+                suena.setStartDelay(540);
                 UI.alEmpezar(suena, UI.sonido(this, "sonido_abre"));
                 todas.add(suena);
                 todas.add(cae);
             } else {
                 android.animation.ObjectAnimator ve = android.animation.ObjectAnimator.ofFloat(v, "alpha", 0f, 1f);
                 ve.setDuration(1);
-                ve.setStartDelay(ritmo(480));
+                ve.setStartDelay(480);
                 todas.add(ve);
             }
             android.animation.ObjectAnimator abre = android.animation.ObjectAnimator.ofPropertyValuesHolder(v,
                     android.animation.PropertyValuesHolder.ofFloat("rotation", 0f, ang[i]),
                     android.animation.PropertyValuesHolder.ofFloat("translationX", 0f, dx[i] * w),
                     android.animation.PropertyValuesHolder.ofFloat("translationY", 0f, dy[i] * w));
-            abre.setDuration(ritmo(650));
-            abre.setStartDelay(ritmo(540) + RETRASO_SONIDO);
+            abre.setDuration(650);
+            abre.setStartDelay(540 + RETRASO_SONIDO);
             abre.setInterpolator(new android.view.animation.OvershootInterpolator(1.6f));
             todas.add(abre);
         }
@@ -204,7 +205,7 @@ public class MainActivity extends Activity {
                 // Barras de arriba y abajo: del azul a su color normal a la vez que se va el azul.
                 final int hasta = UI.BLANCO;
                 android.animation.ValueAnimator barras = android.animation.ValueAnimator.ofObject(new android.animation.ArgbEvaluator(), AZUL_LOGO, hasta);
-                barras.setDuration(ritmo(420));
+                barras.setDuration(420);
                 barras.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
                     @Override public void onAnimationUpdate(android.animation.ValueAnimator va) {
                         int c = (Integer) va.getAnimatedValue();
@@ -218,14 +219,14 @@ public class MainActivity extends Activity {
                 barras.start();
                 // Las cartas se alejan un poco y se desvanecen; debajo, la pantalla principal se asienta.
                 for (int i = 0; i < capa.getChildCount(); i++) {
-                    capa.getChildAt(i).animate().alpha(0f).scaleX(0.9f).scaleY(0.9f).setDuration(ritmo(260))
+                    capa.getChildAt(i).animate().alpha(0f).scaleX(0.9f).scaleY(0.9f).setDuration(260)
                             .setInterpolator(new android.view.animation.AccelerateInterpolator());
                 }
                 hueco.setScaleX(0.97f);
                 hueco.setScaleY(0.97f);
-                hueco.animate().scaleX(1f).scaleY(1f).setDuration(ritmo(460)).setInterpolator(new android.view.animation.DecelerateInterpolator());
+                hueco.animate().scaleX(1f).scaleY(1f).setDuration(460).setInterpolator(new android.view.animation.DecelerateInterpolator());
                 capa.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-                capa.animate().alpha(0f).setStartDelay(ritmo(90)).setDuration(ritmo(380)).setInterpolator(new android.view.animation.DecelerateInterpolator()).withEndAction(new Runnable() {
+                capa.animate().alpha(0f).setStartDelay(90).setDuration(380).setInterpolator(new android.view.animation.DecelerateInterpolator()).withEndAction(new Runnable() {
                     @Override public void run() {
                         marco.removeView(capa);
                         enEntrada = false;
@@ -245,7 +246,7 @@ public class MainActivity extends Activity {
                 // Espera a que la app termine de cargar (hilo libre) y un poco más, para que no falten fotogramas.
                 android.os.Looper.myQueue().addIdleHandler(new android.os.MessageQueue.IdleHandler() {
                     @Override public boolean queueIdle() {
-                        capa.postDelayed(new Runnable() { @Override public void run() { set.start(); capa.postDelayed(fin, Plataforma.ORDENADOR ? 800 : 1600 + RETRASO_SONIDO); } }, Plataforma.ORDENADOR ? 30 : 350);
+                        capa.postDelayed(new Runnable() { @Override public void run() { set.start(); capa.postDelayed(fin, 1600 + RETRASO_SONIDO); } }, 350);
                         return false;
                     }
                 });

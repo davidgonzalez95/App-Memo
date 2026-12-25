@@ -103,4 +103,9 @@ final class Plataforma {
 
     /** En el ordenador se sincroniza al cerrar la ventana (Teclado.cierra). */
     static void empieza(Activity a) { }
+
+    /** La animación del logo al abrir la hace el ordenador por su cuenta (en el móvil, MainActivity.entrada). */
+    static boolean entrada(Runnable alAcabar) { return escritorio.Entrada.pon(alAcabar); }
+    /** Lo que se prepara en segundo plano al abrir: en el ordenador, cuando ya ha acabado la animación, para no cortarla. */
+    static void esperaEntrada() { escritorio.Entrada.espera(); }
 }
