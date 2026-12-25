@@ -1,6 +1,8 @@
 # Batch, streaming e incremental
 > 1
-+ **Batch** = todo cada vez · **streaming** = continuo · **incremental** = solo lo nuevo, con checkpoint.
++ ~ Batch | todo cada vez
++ ~ Streaming | continuo
++ ~ Incremental | solo lo nuevo, con checkpoint
 
 # ¿Qué es el checkpoint?
 > 4

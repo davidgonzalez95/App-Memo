@@ -22,8 +22,8 @@ def Q(p,o,c,exp="",audio=None,img=False,r=None):
     assert r is not None or 0<=c<len(o),(p,o,c)
     return q
 RF=["Richtig","Falsch"]; JN=["Ja","Nein"]
-def rf(p,c,exp="",audio=None): return Q(p,RF,0 if c in (True,"r","R",0) else 1,exp,audio)
-def jn(p,c,exp="",audio=None): return Q(p,JN,0 if c in (True,"j","J",0) else 1,exp,audio)
+def rf(p,c,exp="",audio=None): return Q(p,RF,0 if c is True or c in ("r","R") else 1,exp,audio)
+def jn(p,c,exp="",audio=None): return Q(p,JN,0 if c is True or c in ("j","J") else 1,exp,audio)
 def TEIL(titulo,consigna,items,audio=None,**extra):
     t={"titulo":titulo,"consigna":consigna}
     t.update(extra)

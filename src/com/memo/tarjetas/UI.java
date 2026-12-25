@@ -304,4 +304,22 @@ public class UI {
             @Override public void onAnimationEnd(android.animation.Animator a) { s.run(); }
         });
     }
+
+    /** El círculo de una opción: relleno si está marcada. */
+    public static View circulo(Context c, final int color, final boolean lleno) {
+        final float g = dp(c, 1.6f);
+        return new View(c) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas cv) {
+                float r = Math.min(getWidth(), getHeight()) / 2f;
+                p.setColor(color);
+                p.setStyle(android.graphics.Paint.Style.STROKE);
+                p.setStrokeWidth(g);
+                cv.drawCircle(getWidth() / 2f, getHeight() / 2f, r - g, p);
+                if (!lleno) return;
+                p.setStyle(android.graphics.Paint.Style.FILL);
+                cv.drawCircle(getWidth() / 2f, getHeight() / 2f, r * 0.55f, p);
+            }
+        };
+    }
 }

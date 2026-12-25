@@ -12,6 +12,9 @@ import java.util.Map;
 
 /** Graficas dibujadas a mano: barras (simples o apiladas), donut y calendario. */
 public class Graficos {
+    /** En el ordenador las gráficas van a todo el ancho y son más altas: números y márgenes crecen con ellas. */
+    static float z(Context c) { return Plataforma.ancho(c) ? 1.4f : 1f; }
+    static int dp(Context c, float v) { return UI.dp(c, v * z(c)); }
 
     public static class Barras extends View {
         float[][] datos = new float[0][];   // datos[i] = trozos apilados de la barra i
@@ -31,12 +34,12 @@ public class Graficos {
             super(c);
             // Ejes como los de Anki: línea con marcas, sin rejilla; el acumulado es un área gris.
             t.setColor(UI.azul ? 0xFFDDE5F2 : UI.oscuro ? 0xFFBDBDBD : 0xFF555555);
-            t.setTextSize(UI.dp(c, 10));
+            t.setTextSize(dp(c, 10));
             g.setColor(UI.azul ? 0xFFC9D6EE : UI.oscuro ? 0xFF8A8A8A : 0xFF9E9E9E);
-            g.setStrokeWidth(Math.max(1, UI.dp(c, 0.8f)));
+            g.setStrokeWidth(Math.max(1, dp(c, 0.8f)));
             linea.setColor(UI.azul ? 0x66FFFFFF : UI.oscuro ? 0x66FFFFFF : 0x55000000);
             linea.setStyle(Paint.Style.STROKE);
-            linea.setStrokeWidth(UI.dp(c, 0.8f));
+            linea.setStrokeWidth(dp(c, 0.8f));
             area.setColor(UI.azul ? 0x22FFFFFF : UI.oscuro ? 0x22FFFFFF : 0x16000000);
             marca.setColor(0x1A2E6B52);
         }
@@ -46,7 +49,7 @@ public class Graficos {
             if (e.getAction() == android.view.MotionEvent.ACTION_DOWN) return true;
             if (e.getAction() == android.view.MotionEvent.ACTION_UP) {
                 Context c = getContext();
-                float izq = UI.dp(c, 34), der = acumulado ? UI.dp(c, 38) : UI.dp(c, 8);
+                float izq = dp(c, 34), der = acumulado ? dp(c, 38) : dp(c, 8);
                 float W = getWidth() - izq - der;
                 int i = (int) ((e.getX() - izq) / (W / datos.length));
                 if (i >= 0 && i < datos.length) { sel = i; invalidate(); oyente.toca(i); }
@@ -62,12 +65,12 @@ public class Graficos {
         }
 
         @Override protected void onMeasure(int w, int h) {
-            setMeasuredDimension(MeasureSpec.getSize(w), UI.dp(getContext(), 170));
+            setMeasuredDimension(MeasureSpec.getSize(w), UI.dp(getContext(), z(getContext()) > 1 ? 360 : 170));
         }
 
         @Override protected void onDraw(Canvas cv) {
             Context c = getContext();
-            float izq = UI.dp(c, 34), der = acumulado ? UI.dp(c, 38) : UI.dp(c, 8), arr = UI.dp(c, 8), abajo = UI.dp(c, 20);
+            float izq = dp(c, 34), der = acumulado ? dp(c, 38) : dp(c, 8), arr = dp(c, 8), abajo = dp(c, 20);
             float W = getWidth() - izq - der, H = getHeight() - arr - abajo;
             int n = datos.length;
             if (n == 0) {
@@ -84,14 +87,14 @@ public class Graficos {
                 total += sumas[i];
             }
             float tope = bonito(max);
-            float marcaL = UI.dp(c, 4);
+            float marcaL = dp(c, 4);
             t.setTextAlign(Paint.Align.RIGHT);
             cv.drawLine(izq, arr, izq, arr + H, g);
             cv.drawLine(izq, arr + H, izq + W, arr + H, g);
             for (int k = 0; k <= 4; k++) {
                 float y = arr + H - H * k / 4f;
                 cv.drawLine(izq - marcaL, y, izq, y, g);
-                cv.drawText(num(tope * k / 4f), izq - marcaL - UI.dp(c, 3), y + UI.dp(c, 3.5f), t);
+                cv.drawText(num(tope * k / 4f), izq - marcaL - dp(c, 3), y + dp(c, 3.5f), t);
             }
             float paso = W / n;
             RectF r = new RectF();
@@ -129,8 +132,8 @@ public class Graficos {
                 cv.drawLine(izq + W, arr, izq + W, arr + H, g);
                 for (int k = 0; k <= 4; k++) {
                     float y = arr + H - H * k / 4f;
-                    cv.drawLine(izq + W, y, izq + W + UI.dp(c, 4), y, g);
-                    cv.drawText(num(total * k / 4f), izq + W + UI.dp(c, 7), y + UI.dp(c, 3.5f), t);
+                    cv.drawLine(izq + W, y, izq + W + dp(c, 4), y, g);
+                    cv.drawText(num(total * k / 4f), izq + W + dp(c, 7), y + dp(c, 3.5f), t);
                 }
             }
             if (etiquetas != null) {
@@ -138,8 +141,8 @@ public class Graficos {
                 for (int i = 0; i < n && i < etiquetas.length; i++) {
                     if (etiquetas[i] == null) continue;
                     float xm = izq + i * paso + paso / 2;
-                    cv.drawLine(xm, arr + H, xm, arr + H + UI.dp(c, 4), g);
-                    cv.drawText(etiquetas[i], xm, getHeight() - UI.dp(c, 4), t);
+                    cv.drawLine(xm, arr + H, xm, arr + H + dp(c, 4), g);
+                    cv.drawText(etiquetas[i], xm, getHeight() - dp(c, 4), t);
                 }
             }
             t.setTextAlign(Paint.Align.LEFT);
@@ -170,20 +173,20 @@ public class Graficos {
             super(c);
             p.setStyle(Paint.Style.FILL);
             sep.setStyle(Paint.Style.STROKE);
-            sep.setStrokeWidth(UI.dp(c, 2));
+            sep.setStrokeWidth(dp(c, 2));
             sep.setColor(UI.BLANCO);
         }
 
         public void pon(float[] v, int[] cols) { valores = v; colores = cols; invalidate(); }
 
         @Override protected void onMeasure(int w, int h) {
-            setMeasuredDimension(MeasureSpec.getSize(w), UI.dp(getContext(), 230));
+            setMeasuredDimension(MeasureSpec.getSize(w), UI.dp(getContext(), z(getContext()) > 1 ? 380 : 230));
         }
 
         @Override protected void onDraw(Canvas cv) {
             float tot = 0;
             for (float v : valores) tot += v;
-            float cx = getWidth() / 2f, cy = getHeight() / 2f, rad = Math.min(cx, cy) - UI.dp(getContext(), 8);
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, rad = Math.min(cx, cy) - dp(getContext(), 8);
             RectF r = new RectF(cx - rad, cy - rad, cx + rad, cy + rad);
             if (tot <= 0) { p.setColor(UI.PIEDRA); cv.drawCircle(cx, cy, rad, p); return; }
             float a = -90;
@@ -217,13 +220,13 @@ public class Graficos {
         public Donut(Context c) {
             super(c);
             p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(UI.dp(c, 26));
+            p.setStrokeWidth(dp(c, 26));
             t.setColor(UI.TINTA);
-            t.setTextSize(UI.dp(c, 22));
+            t.setTextSize(dp(c, 22));
             t.setFakeBoldText(true);
             t.setTextAlign(Paint.Align.CENTER);
             s.setColor(UI.GRIS);
-            s.setTextSize(UI.dp(c, 11));
+            s.setTextSize(dp(c, 11));
             s.setTextAlign(Paint.Align.CENTER);
         }
 
@@ -233,13 +236,13 @@ public class Graficos {
         }
 
         @Override protected void onMeasure(int w, int h) {
-            setMeasuredDimension(MeasureSpec.getSize(w), UI.dp(getContext(), 190));
+            setMeasuredDimension(MeasureSpec.getSize(w), dp(getContext(), 190));
         }
 
         @Override protected void onDraw(Canvas cv) {
             float tot = 0;
             for (float v : valores) tot += v;
-            float cx = getWidth() / 2f, cy = getHeight() / 2f, rad = Math.min(cx, cy) - UI.dp(getContext(), 16);
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, rad = Math.min(cx, cy) - dp(getContext(), 16);
             RectF r = new RectF(cx - rad, cy - rad, cx + rad, cy + rad);
             float a = -90;
             for (int i = 0; i < valores.length; i++) {
@@ -250,8 +253,8 @@ public class Graficos {
                 a += barrido;
             }
             if (tot <= 0) { p.setColor(UI.PIEDRA); cv.drawArc(r, 0, 360, false, p); }
-            cv.drawText(centro, cx, cy + UI.dp(getContext(), 4), t);
-            cv.drawText(sub, cx, cy + UI.dp(getContext(), 20), s);
+            cv.drawText(centro, cx, cy + dp(getContext(), 4), t);
+            cv.drawText(sub, cx, cy + dp(getContext(), 20), s);
         }
     }
 
@@ -285,7 +288,7 @@ public class Graficos {
         /** Temario: el valor es lo hecho del día en % (verde según cuánto) y -1 un día del temario sin empezar (gris). */
         public boolean temario;
 
-        float izq() { return UI.dp(getContext(), 12); }
+        float izq() { return dp(getContext(), 12); }
         float paso() { return (getWidth() - izq()) / 53f; }
 
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
@@ -320,7 +323,7 @@ public class Graficos {
         @Override protected void onDraw(Canvas cv) {
             float paso = paso(), lado = paso * 0.86f, x0 = izq();
             // Letra del tamaño de la casilla, para que no se monten unas sobre otras.
-            t.setTextSize(Math.min(UI.dp(getContext(), 9), paso * 0.95f));
+            t.setTextSize(Math.min(dp(getContext(), 9), paso * 0.95f));
             for (int i = 0; i < 7; i++) cv.drawText(DIAS[i], x0 / 2f, i * paso + lado * 0.88f, t);
             Calendar uno = Calendar.getInstance();
             uno.clear();

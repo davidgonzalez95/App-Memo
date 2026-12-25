@@ -32,7 +32,7 @@ Nur der Platz ist ein Problem: Die Küche im Gemeindezentrum ist eng, mehr als z
   ("Am ersten Abend …",["kamen weniger Leute als heute.","gab es schon eine Warteliste.","kamen zwölf Personen."],0,"Primero vinieron solo cuatro; la lista de espera llegó después."),
   ("Was die Gruppe kocht, …",["entscheidet jede Woche eine andere Person.","entscheidet Herr Berger.","steht auf einem Zettel im Supermarkt."],0,"«das Rezept bestimmt jede Woche ein anderer Teilnehmer». En el súper solo colgó el anuncio."),
   ("Amira …",["hat durch die Gruppe Freunde gefunden.","wohnt schon lange in Lindenau.","kocht nur am Wochenende."],0,"Ve a algunos del grupo también el fin de semana. Vive allí solo desde hace un año."),
-  ("Herr Berger sucht jemanden, der …",["eine weitere Gruppe übernimmt.","eine größere Küche hat.","beim Einkaufen hilft."],0,"Busca a alguien que dirija un segundo grupo, mejor en la misma cocina otro día; no busca otra cocina.")]),
+  ("Herr Berger sucht jemanden, der …",["eine weitere Gruppe übernimmt.","eine größere Küche für die Gruppe hat.","beim Einkaufen hilft."],0,"Busca a alguien que dirija un segundo grupo, mejor en la misma cocina otro día; no busca otra cocina.")]),
  (("im Kaufhaus","""Kaufhaus Brenner · Wegweiser
 
 4. OG   Restaurant mit Dachterrasse · Kundentoiletten · Wickelraum
@@ -63,7 +63,7 @@ Bis Samstag!
 Martina"""),
  ("Martina geht am Samstag …",["zu Katrin zum Grillen."]),
  [("Martina kommt später, weil sie …",["vorher arbeitet und dann zum Friseur geht.","den Termin beim Friseur vergessen hat.","bis 16 Uhr im Laden arbeitet."],0,"Trabaja por la mañana y a las 14 h tiene peluquería; llega hacia las 16 h. No trabaja hasta las 16."),
-  ("Martina bringt …",["einen Kartoffelsalat mit.","Getränke mit.","einen Kuchen mit."],0,"Las bebidas las lleva Jens."),
+  ("Martina bringt …",["einen Kartoffelsalat mit.","Getränke mit.","einen selbst gebackenen Kuchen mit."],0,"Las bebidas las lleva Jens."),
   ("Lotta …",["verbringt das Wochenende bei ihrer Tante.","fährt mit ihren Eltern nach Hamburg.","ist Martinas Tochter."],0,"Es su sobrina y pasa el fin de semana con ella porque sus padres están en una boda."),
   ("Wenn Lotta nicht mitkommen darf, …",["bleibt sie bei Martinas Nachbarin.","kommt Martina nicht zum Grillen.","fährt sie zu ihren Eltern."],0,"«dann frage ich meine Nachbarin»."),
   ("Martina möchte wissen, …",["wie sie mit dem Bus zu Katrin kommt.","ob Peter sie mit dem Auto bringen kann.","wann der Bus an der Post abfährt."],0,"Pregunta si la línea 5 llega a la calle o si hay que hacer transbordo. El coche lo necesita Peter.")]),
@@ -103,7 +103,7 @@ Ihre Mitschüler sind zwischen 18 und 45 Jahre alt. „Am Anfang haben die Junge
  [("Als Jugendliche hat Frau Hollmann die Schule verlassen, weil …",["sie zu Hause arbeiten musste.","sie in einer Bäckerei arbeiten wollte.","sie keine Lust mehr hatte."],0,"Con 14 años tuvo que trabajar en la granja de sus padres. La panadería llegó después."),
   ("Für den Kurs angemeldet hat …",["ihre Enkelin sie.","sie sich selbst im Internet.","die Volkshochschule sie."],0,"La nieta buscó el curso y la inscribió."),
   ("Neben dem Unterricht …",["muss sie täglich zu Hause lernen.","arbeitet sie noch in der Bäckerei.","hat sie viermal pro Woche Englisch."],0,"Dos horas de deberes al día. Tiene clase cuatro veces por semana, no inglés cuatro veces."),
-  ("Mathematik …",["findet sie leichter als Englisch.","hat sie nie gelernt.","ist ihr schwerstes Fach."],0,"El inglés es lo más difícil; las matemáticas le gustan porque siempre calculaba en la panadería."),
+  ("Mathematik …",["findet sie leichter als Englisch.","hat sie nie gelernt.","ist für sie das schwerste Fach."],0,"El inglés es lo más difícil; las matemáticas le gustan porque siempre calculaba en la panadería."),
   ("Die anderen Kursteilnehmer …",["bitten Frau Hollmann oft um Hilfe.","finden Frau Hollmann immer noch komisch.","sind alle unter 20."],0,"Ahora le piden consejo a menudo. Al principio la miraban raro. Tienen entre 18 y 45.")]),
  (("in der Stadtbibliothek","""Stadtbibliothek · Übersicht
 
@@ -177,7 +177,7 @@ Kleidung bekommt der Bus inzwischen mehr als genug. Was fehlt, sind Helfer, die 
   ("Den Bus …",["haben Schüler umgebaut.","hat die Stadt umgebaut.","haben die Frauen geschenkt bekommen."],0,"Lo transformaron alumnos de una escuela profesional. La ciudad lo vendió por un euro: no fue regalo."),
   ("Am Montag steht der Bus …",["am Bahnhof.","auf dem Marktplatz.","jede Woche an einem anderen Ort."],0,"Lunes, delante de la estación central; viernes, en la plaza."),
   ("Wer Kleidung möchte, …",["kann bis zu drei Sachen mitnehmen.","muss seinen Ausweis zeigen.","muss vorher Fragen beantworten."],0,"Tres prendas, sin documento ni preguntas."),
-  ("Das Projekt sucht …",["Leute, die mitarbeiten.","mehr Kleidung.","einen neuen Bus."],0,"Ropa sobra; faltan voluntarios y un conductor.")]),
+  ("Das Projekt sucht …",["Leute, die mitarbeiten.","mehr Kleidung.","einen neuen und größeren Bus."],0,"Ropa sobra; faltan voluntarios y un conductor.")]),
  (("im Krankenhaus","""St.-Marien-Krankenhaus · Wegweiser
 
 4. OG   Kinderklinik · Elternzimmer · Spielzimmer
@@ -247,10 +247,10 @@ Das Projekt kostet nichts. Bezahlt wird es von einer Stiftung. Rund 300 „Video
 Im letzten Sommer gab es dann eine Überraschung: Die Familie Haddad ist ins Allgäu gefahren und hat Frau Vogt zum ersten Mal besucht. „Die Kinder sind sofort in meinen Garten gelaufen, als ob sie schon immer hier gewesen wären“, erzählt sie. Für Weihnachten hat die Familie sie nun nach Berlin eingeladen. Ob sie fährt? „Mit dem Zug ganz allein? Na ja, ich überlege noch.“"""),
  ("Frau Vogt liest den Kindern vor …",["über das Internet."]),
  [("Bei dem Projekt …",["treffen ältere Menschen Familien ohne Großeltern in der Nähe.","bekommen Großeltern Hilfe im Haushalt.","können Familien ihre Großeltern in Australien anrufen."],0,"Une a mayores con familias cuyos abuelos viven lejos o han muerto. Australia es donde viven sus propios nietos."),
-  ("Mit dem Computer …",["kommt Frau Vogt inzwischen allein zurecht.","hilft ihr immer noch ein junger Mann.","hatte Frau Vogt nie Probleme."],0,"«Heute braucht sie keine Hilfe mehr». Al principio tenía miedo."),
+  ("Mit dem Computer …",["kommt Frau Vogt inzwischen allein zurecht.","hilft ihr immer noch jede Woche ein junger Mann.","hatte Frau Vogt nie Probleme."],0,"«Heute braucht sie keine Hilfe mehr». Al principio tenía miedo."),
   ("Das Projekt …",["ist für die Teilnehmer kostenlos.","wird von den Familien bezahlt.","gibt es nur im Allgäu."],0,"Lo paga una fundación, en toda Alemania."),
   ("Letzten Sommer …",["hat die Familie Haddad Frau Vogt besucht.","war Frau Vogt in Berlin.","haben sich die Kinder im Garten verlaufen."],0,"La familia fue al Allgäu a verla."),
-  ("Zu Weihnachten …",["weiß Frau Vogt noch nicht, ob sie nach Berlin fährt.","fährt Frau Vogt sicher nach Berlin.","kommt die Familie wieder ins Allgäu."],0,"«ich überlege noch»: todavía lo está pensando.")]),
+  ("Zu Weihnachten …",["weiß Frau Vogt noch nicht, ob sie nach Berlin fährt.","fährt Frau Vogt sicher nach Berlin.","kommt die ganze Familie aus Berlin wieder ins Allgäu."],0,"«ich überlege noch»: todavía lo está pensando.")]),
  (("im Rathaus","""Rathaus Bergheim · Wegweiser
 
 3. OG   Bauamt (Baugenehmigungen) · Umweltamt · Sitzungssaal
@@ -282,7 +282,7 @@ Bis Samstag und tausend Dank!
 Tobi"""),
  ("Tobi zieht …",["am Samstag um."]),
  [("Sie beginnen um 8 Uhr, weil …",["der Transporter am Nachmittag nicht mehr da ist.","Tobis Bruder um 14 Uhr arbeiten muss.","Tobi sich bei der Uhrzeit geirrt hat."],0,"La empresa del hermano necesita la furgoneta a las 14 h. No es el hermano quien trabaja."),
-  ("In der alten Wohnung …",["muss man alles die Treppe hinuntertragen.","gibt es einen Aufzug.","wohnt Tobi im Erdgeschoss."],0,"Cuarto piso sin ascensor. El bajo es el piso nuevo."),
+  ("In der alten Wohnung …",["muss man alles die Treppe hinuntertragen.","gibt es einen großen Aufzug für alle Möbel.","wohnt Tobi im Erdgeschoss."],0,"Cuarto piso sin ascensor. El bajo es el piso nuevo."),
   ("Lisa soll …",["Kisten tragen.","die schweren Möbel tragen.","Geschirr einpacken."],0,"Llevará las cajas de libros y vajilla."),
   ("Lisa soll Tobi Bescheid sagen, wenn …",["sie vegetarisch isst.","sie Getränke mitbringt.","sie keine Pizza mag."],0,"«Wenn du kein Fleisch isst, sag mir bitte vorher Bescheid»."),
   ("Lisa soll …",["mit der Straßenbahn kommen.","vor dem Haus parken.","am Uhlandplatz warten."],0,"No hay aparcamiento; mejor tranvía hasta Uhlandplatz.")]),
@@ -354,7 +354,7 @@ Eine Bitte noch: Sag Opa am Telefon auf keinen Fall etwas! Du weißt, wie neugie
 Liebe Grüße
 deine Mama"""),
  ("Sophie studiert …",["in Wien."]),
- [("Die Feier ist …",["im Garten von Sophies Onkel.","im Gasthaus „Zur Linde“.","in Sophies Elternhaus."],0,"El salón del Gasthaus estaba reservado; lo hacen en el jardín del tío Martin."),
+ [("Die Feier ist …",["im Garten von Sophies Onkel.","im Gasthaus „Zur Linde“ im Stadtzentrum.","in Sophies Elternhaus."],0,"El salón del Gasthaus estaba reservado; lo hacen en el jardín del tío Martin."),
   ("Wenn das Wetter schlecht ist, …",["feiern sie in der Garage.","verschieben sie die Feier.","gehen sie ins Gasthaus."],0,"«können wir in seine große Garage gehen»."),
   ("Sophie soll …",["am Freitag anreisen.","am Samstagmorgen kommen.","eine Fahrkarte kaufen und sie später bezahlen lassen."],0,"Llegar el viernes por la noche y dormir en casa. El billete lo pagan ellos."),
   ("Für das Geschenk …",["kann Sophie Geld geben, wenn sie will.","muss Sophie ein Fahrrad aussuchen.","hat die Familie schon genug Geld."],0,"«du musst nicht»: es voluntario."),
@@ -391,7 +391,7 @@ Gegründet wurde das Hotel von Eltern, deren Kinder eine Behinderung haben. Sie 
 
 Manche Arbeiten dauern etwas länger als in anderen Hotels. Die Gäste stört das aber kaum. „Wer bei uns bucht, weiß, was ihn erwartet“, sagt Hotelchefin Petra Wolff. Viele kommen immer wieder. Und es gibt schon Pläne für ein zweites Hotel, diesmal in Leipzig."""),
  ("Im Hotel „Mittendrin“ …",["arbeiten viele Menschen mit Behinderung."]),
- [("Lukas Brenner …",["bedient die Gäste im Restaurant.","arbeitet an der Rezeption.","macht die Zimmer sauber."],0,"Pone mesas, sirve café y recoge."),
+ [("Lukas Brenner …",["bedient die Gäste im Restaurant.","arbeitet an der Rezeption.","macht die Zimmer der Gäste sauber."],0,"Pone mesas, sirve café y recoge."),
   ("Seine frühere Arbeit …",["fand Lukas nicht interessant.","hat ihm mehr Spaß gemacht.","war auch in einem Hotel."],0,"Doblaba cajas en un taller: «Das war langweilig»."),
   ("Die Eltern haben das Hotel gegründet, weil …",["ihre Kinder richtig arbeiten und verdienen sollten.","sie selbst ein Hotel leiten wollten.","sie keine Arbeit gefunden hatten."],0,"Querían un trabajo normal con sueldo normal para sus hijos."),
   ("Heute …",["ist das Hotel oft voll.","glauben viele nicht an das Hotel.","hat das Hotel 40 Zimmer."],0,"Casi siempre completo. Tiene 30 habitaciones y 40 empleados."),
@@ -426,11 +426,11 @@ Soll ich dir das Rad am Freitagabend bringen, oder holst du es selbst in der Wer
 Noch einmal: Entschuldigung!
 Amir"""),
  ("Amir hat …",["Julias Fahrrad geliehen."]),
- [("Der Unfall ist passiert, weil …",["ein Auto plötzlich abgebogen ist.","Amir zu schnell gefahren ist.","die Bremsen kaputt waren."],0,"Un coche giró de repente y tuvo que frenar fuerte."),
+ [("Der Unfall ist passiert, weil …",["ein Auto plötzlich abgebogen ist.","Amir zu schnell um die Ecke gefahren ist.","die Bremsen kaputt waren."],0,"Un coche giró de repente y tuvo que frenar fuerte."),
   ("Amir …",["hat sich nur leicht verletzt.","musste ins Krankenhaus.","hat sich gar nicht verletzt."],0,"Solo le duele un poco la rodilla."),
   ("Die Reparatur …",["bezahlt Amir.","bezahlt die Versicherung des Autofahrers.","ist schon fertig."],0,"El conductor no paró; paga Amir."),
   ("Wenn Julias Rad nicht rechtzeitig fertig ist, …",["kann sie ein anderes Fahrrad benutzen.","muss sie die Tour absagen.","leiht Amir ihr sein eigenes Rad."],0,"El de su compañero de piso, que está de vacaciones."),
-  ("Amir möchte wissen, …",["wie Julia ihr Fahrrad zurückbekommen möchte.","wann Julias Tour beginnt.","welche Werkstatt Julia empfiehlt."],0,"¿Se lo lleva él o lo recoge ella en el taller?")]),
+  ("Amir möchte wissen, …",["wie Julia ihr Fahrrad zurückbekommen möchte.","wann Julias Tour beginnt.","welche Werkstatt Julia ihm für die Reparatur empfiehlt."],0,"¿Se lo lleva él o lo recoge ella en el taller?")]),
  (("eine Arbeit","""a  Bäckerei Krüger
 Verkäufer/in für die Frühschicht (5–11 Uhr) gesucht. Auch für Quereinsteiger.
 
@@ -467,7 +467,7 @@ Für die Familie Petersen ist das Projekt viel Arbeit. Geld bekommt sie dafür k
  [("Frau Sommer hatte die Idee, weil …",["die Kinder wenig über die Herkunft von Lebensmitteln wussten.","die Kinder nicht gern im Klassenzimmer lernen.","die Schule einen Bauernhof gekauft hatte."],0,"No sabían que la leche viene de la vaca."),
   ("Die Schulleitung …",["war am Anfang gegen das Projekt.","hat Unterschriften gesammelt.","hatte die Idee zu dem Projekt."],0,"Temía accidentes; las firmas las reunieron los padres."),
   ("Mittags …",["kochen die Kinder mit Gemüse vom Hof.","fahren die Kinder zurück zur Schule.","essen die Kinder in einem Restaurant."],0,"Sopa con lo que han cosechado."),
-  ("Auf dem Bauernhof …",["haben die Kinder auch Unterricht in Mathematik.","lernen die Kinder kein Deutsch.","verkaufen die Kinder Kartoffeln."],0,"Pesan patatas y calculan precios. Calculan precios, no venden."),
+  ("Auf dem Bauernhof …",["haben die Kinder auch Unterricht in Mathematik.","lernen die Kinder kein Deutsch.","verkaufen die Kinder Kartoffeln und Eier an Besucher."],0,"Pesan patatas y calculan precios. Calculan precios, no venden."),
   ("Familie Petersen …",["verdient mit dem Projekt fast nichts.","bekommt viel Geld von der Gemeinde.","möchte das Projekt bald beenden."],0,"Solo una pequeña cantidad del municipio.")]),
  (("in der Volkshochschule","""Volkshochschule Mitte · Wegweiser
 
@@ -534,11 +534,11 @@ Für längere Fahrten gibt es seit letztem Jahr im Dorf ein Carsharing-Auto, das
 
 Und die Kinder? Der zwölfjährige Jonas findet es manchmal blöd, wenn seine Freunde zum Fußballtraining gebracht werden und er mit dem Rad fahren muss. Seine Schwester Emma (9) sieht das anders: „Mit dem Fahrrad bin ich oft schneller, weil die Autos im Stau stehen.“"""),
  ("Familie Rohde wohnt …",["in einem kleinen Dorf."]),
- [("Die Rohdes haben ihr Auto verkauft, weil …",["sie es selten benutzt haben und es teuer war.","es kaputt war.","sie in die Stadt gezogen sind."],0,"Estaba casi siempre parado y costaba más de 300 € al mes."),
+ [("Die Rohdes haben ihr Auto verkauft, weil …",["sie es selten benutzt haben und es teuer war.","es kaputt war und die Reparatur zu viel gekostet hat.","sie in die Stadt gezogen sind."],0,"Estaba casi siempre parado y costaba más de 300 € al mes."),
   ("Simone Rohde fährt zur Arbeit …",["mit dem Elektrofahrrad.","mit dem Bus.","mit dem Carsharing-Auto."],0,"E-Bike, 14 km, incluso en invierno."),
-  ("Das Carsharing-Auto …",["benutzen mehrere Familien zusammen.","gehört Familie Rohde allein.","kann man nur am Sonntag fahren."],0,"Lo comparten doce familias."),
+  ("Das Carsharing-Auto …",["benutzen mehrere Familien zusammen.","gehört Familie Rohde allein.","kann man nur am Sonntag und nur kurz fahren."],0,"Lo comparten doce familias."),
   ("Die Nachbarn …",["interessieren sich inzwischen für das Carsharing.","finden die Rohdes immer noch verrückt.","haben das Carsharing erfunden."],0,"Cada vez más preguntan cómo participar."),
-  ("Jonas …",["fährt nicht immer gern mit dem Fahrrad zum Training.","findet das Leben ohne Auto toll.","ist schneller als die Autos."],0,"Le parece una lata cuando a sus amigos los llevan. Lo de ser más rápida lo dice Emma.")]),
+  ("Jonas …",["fährt nicht immer gern mit dem Fahrrad zum Training.","findet das Leben ohne Auto jeden Tag und bei jedem Wetter toll.","ist schneller als die Autos."],0,"Le parece una lata cuando a sus amigos los llevan. Lo de ser más rápida lo dice Emma.")]),
  (("im Bahnhof","""Hauptbahnhof · Übersicht
 
 2. OG   Lounge (nur für Kunden mit Ticket 1. Klasse) · Büros der Bahnpolizei
@@ -606,8 +606,8 @@ Reich wird er mit seinem Kiosk nicht. Zeitungen kaufen immer weniger Menschen, u
  ("Der Kiosk öffnet …",["früh am Morgen."]),
  [("Für viele Kunden ist Herr Petrović wichtig, weil …",["sie sonst kaum mit jemandem sprechen.","er billiger ist als der Supermarkt.","er ihnen Zeitungen nach Hause bringt."],0,"Para algunos es la única persona con la que hablan al día."),
   ("Im Winter …",["bekommen Stammkunden kostenlos Kaffee.","ist der Kiosk geschlossen.","steht vor dem Kiosk eine Bank."],0,"Café gratis para clientes fijos. El banco está todo el año."),
-  ("Herr Petrović …",["hilft seinen Nachbarn auf verschiedene Weise.","ist Arzt von Beruf.","bringt Pakete zur Post."],0,"Recoge paquetes, guarda llaves, llamó al médico de urgencias."),
-  ("Dass Herr Petrović weniger verdient, liegt auch daran, dass …",["es in der Nähe einen Supermarkt gibt.","er so oft Urlaub macht.","er so viel verschenkt."],0,"Menos periódicos y el súper de enfrente."),
+  ("Herr Petrović …",["hilft seinen Nachbarn auf verschiedene Weise.","ist Arzt von Beruf.","bringt jeden Tag Pakete für das Dorf zur Post."],0,"Recoge paquetes, guarda llaves, llamó al médico de urgencias."),
+  ("Dass Herr Petrović weniger verdient, liegt auch daran, dass …",["es in der Nähe einen Supermarkt gibt.","er so oft Urlaub macht.","er so viel Obst und Gemüse an Kunden verschenkt."],0,"Menos periódicos y el súper de enfrente."),
   ("Als Herr Petrović in Serbien war, …",["hat ein Verwandter im Kiosk gearbeitet.","war der Kiosk zwei Wochen zu.","hat seine Tochter den Kiosk übernommen."],0,"Su sobrino (Neffe) se encargó.")]),
  (("in der Universität","""Universität · Hauptgebäude · Wegweiser
 
@@ -638,10 +638,10 @@ Mit freundlichen Grüßen
 Ihr Praxisteam Dr. Hoff"""),
  ("Die Praxis …",["sagt einen Termin ab."]),
  [("Herr Kaiser kann am 12. März nicht zum Zahnarzt, weil …",["der Arzt krank ist.","er selbst krank ist.","die Praxis Urlaub hat."],0,"Dr. Hoff está enfermo."),
-  ("Wenn Herr Kaiser zu Dr. Hoff möchte, …",["kann er am 17. oder am 20. März kommen.","muss er bis April warten.","kann er am 18. März kommen."],0,"Las dos citas con Dr. Hoff. El 18 es con Dr. Laurin."),
+  ("Wenn Herr Kaiser zu Dr. Hoff möchte, …",["kann er am 17. oder am 20. März kommen.","muss er mit seinem Besuch bis Ende April warten.","kann er am 18. März kommen."],0,"Las dos citas con Dr. Hoff. El 18 es con Dr. Laurin."),
   ("Dr. Laurin …",["arbeitet in derselben Praxis.","ist auch krank.","hat nur am Nachmittag Termine."],0,"«unsere Kollegin». Su hueco es a las 11 h."),
   ("Am Mittwochnachmittag …",["kann man die Praxis nicht anrufen.","ist die Praxis telefonisch erreichbar.","hat Dr. Laurin Termine frei."],0,"Por la tarde solo martes y jueves."),
-  ("Herr Kaiser soll …",["beim nächsten Besuch ab April eine neue Karte zeigen.","seine alte Versichertenkarte zurückschicken.","bis 31. März eine neue Karte bestellen."],0,"Desde abril necesitan la nueva tarjeta.")]),
+  ("Herr Kaiser soll …",["beim nächsten Besuch ab April eine neue Karte zeigen.","seine alte Versichertenkarte sofort mit der Post zurückschicken.","bis 31. März eine neue Karte bestellen."],0,"Desde abril necesitan la nueva tarjeta.")]),
  (("ein Geschenk","""a  Kochschule Würze
 Gutscheine für Kochkurse: thailändisch, italienisch, vegetarisch. Für Anfänger und Profis.
 
@@ -675,8 +675,8 @@ Jedes Mitglied hat ein eigenes Beet, um das es sich kümmern muss. Die Apfelbäu
 Inzwischen ist der Garten so beliebt, dass über 100 Menschen auf der Warteliste stehen. Neue Beete gibt es leider nicht, weil das Dach voll ist. Der Verein sucht deshalb nach einem zweiten Dach. Ein Supermarkt in der Nähe hat schon Interesse gezeigt."""),
  ("Der Garten ist …",["auf einem Parkhaus."]),
  [("Der Verein wurde gegründet, weil …",["die Mitglieder keinen eigenen Garten hatten.","das Parkhaus leer war.","man in Frankfurt kein Gemüse kaufen kann."],0,"«Wir hatten alle keinen Garten»."),
-  ("Der Besitzer des Parkhauses …",["hatte am Anfang Sorgen wegen des Dachs.","hat den Garten selbst geplant.","bekommt keine Miete."],0,"Temía que el techo no aguantara. Sí recibe alquiler y una cesta."),
-  ("Die Apfelbäume …",["gehören allen Mitgliedern zusammen.","gehören Frau Kaya.","wachsen direkt im Boden."],0,"Árboles y abejas son de todos; están en macetas grandes."),
+  ("Der Besitzer des Parkhauses …",["hatte am Anfang Sorgen wegen des Dachs.","hat den Garten auf dem Dach selbst geplant.","bekommt keine Miete."],0,"Temía que el techo no aguantara. Sí recibe alquiler y una cesta."),
+  ("Die Apfelbäume …",["gehören allen Mitgliedern zusammen.","gehören Frau Kaya.","wachsen hinter dem Haus direkt im Boden."],0,"Árboles y abejas son de todos; están en macetas grandes."),
   ("Wenn ein Mitglied in den Urlaub fährt, …",["muss es jemanden finden, der für es gießt.","gießt der Besitzer des Parkhauses.","gießt niemand."],0,"Busca él mismo un sustituto."),
   ("In Zukunft …",["möchte der Verein ein weiteres Dach nutzen.","bekommt jeder auf der Warteliste ein Beet.","verkauft der Verein Gemüse im Supermarkt."],0,"Buscan un segundo tejado; un súper está interesado.")]),
  (("im Einkaufszentrum","""Einkaufszentrum Rheinpark · Wegweiser
@@ -744,7 +744,7 @@ Frau Hagen kümmert sich zweimal pro Woche um die Zelle. Sie sortiert die Büche
 
 Besonders beliebt sind Krimis und Kinderbücher. Die Kinderbücher sind oft schon nach einem Tag weg. Frau Hagen hat beobachtet, dass manche Leute die Zelle nicht nur zum Lesen besuchen: „Hier treffen sich Nachbarn und empfehlen sich gegenseitig Bücher.“ Weil das Projekt so gut ankommt, möchte das Nachbardorf jetzt auch eine Bücherzelle aufstellen."""),
  ("Die Bücherzelle steht …",["in Oberdorf."]),
- [("In der Bücherzelle …",["kann man kostenlos Bücher mitnehmen.","muss man einen Ausweis zeigen.","kann man auch telefonieren."],0,"Sin carné, sin tasas, sin horario."),
+ [("In der Bücherzelle …",["kann man kostenlos Bücher mitnehmen.","muss man am Eingang einen Ausweis zeigen.","kann man auch telefonieren."],0,"Sin carné, sin tasas, sin horario."),
   ("Frau Hagen hatte die Idee, weil …",["es im Dorf keine Bibliothek mehr gibt.","sie als Lehrerin viele Bücher hatte.","die Telefongesellschaft sie gefragt hat."],0,"Ya no hay biblioteca y la librería está a 15 km."),
   ("Die Regale …",["hat ein Handwerker kostenlos gebaut.","hat Frau Hagen selbst gebaut.","hat die Telefongesellschaft bezahlt."],0,"Un carpintero del pueblo, sin cobrar."),
   ("Alte Zeitschriften …",["werden weggeworfen.","sind besonders beliebt.","kommen in ein extra Regal."],0,"Hay que tirarlas por falta de sitio."),
@@ -780,7 +780,7 @@ Kai Hoffmann"""),
  ("Herr Hoffmann antwortet auf …",["einen Brief der Stadt."]),
  [("Herr Hoffmann …",["hat den Parkausweis schon vor Wochen beantragt.","hat vergessen, den Parkausweis zu beantragen.","hat den Parkausweis verloren."],0,"Lo pidió en marzo al mudarse."),
   ("Im Bürgerbüro hat man ihm gesagt, dass …",["er den Ausweis nach ungefähr einem Monat bekommt.","er den Ausweis selbst abholen muss.","er nicht in der Kleiststraße parken darf."],0,"Unas cuatro semanas, por correo."),
-  ("Herr Hoffmann möchte, dass …",["er die Strafzettel nicht bezahlen muss.","die Stadt ihm 60 Euro schenkt.","die Strafzettel geteilt werden."],0,"Pide que se anulen las multas."),
+  ("Herr Hoffmann möchte, dass …",["er die Strafzettel nicht bezahlen muss.","die Stadt ihm die 60 Euro wieder zurückgibt.","die Strafzettel geteilt werden."],0,"Pide que se anulen las multas."),
   ("Mit seinem Brief schickt Herr Hoffmann …",["eine Kopie seines Antrags.","die Strafzettel.","seinen Mietvertrag."],0,"«Eine Kopie meines Antrags schicke ich Ihnen im Anhang»."),
   ("Herr Hoffmann möchte …",["den Ausweis an einem Donnerstag im Büro abholen.","den Ausweis mit der Post bekommen.","bis 17 Uhr ins Bürgerbüro kommen."],0,"Los jueves abren hasta las 19 h y él trabaja hasta las 17.")]),
  (("eine Wohnung oder ein Haus","""a  Haus am Waldrand
@@ -816,7 +816,7 @@ Heute ist Samir 21 und macht eine Ausbildung als Elektriker. Den Ausbildungsplat
 Der Verein hat in den letzten Jahren über 30 junge Geflüchtete aufgenommen. Nicht alles war einfach: Manche Eltern hatten am Anfang Bedenken, und es gab Streit über Trainingszeiten im Ramadan. „Aber wir haben immer eine Lösung gefunden“, sagt Kramer. Für seine Arbeit hat der Verein im letzten Jahr einen Preis der Stadt bekommen. Das Geld soll in einen neuen Rasenplatz fließen."""),
  ("Samir kam mit 15 Jahren …",["nach Deutschland."]),
  [("Am Anfang in Deutschland …",["fühlte sich Samir sehr einsam.","wohnte Samir bei seiner Familie.","konnte Samir schon etwas Deutsch."],0,"«Ich war sehr allein», sin familia y sin alemán."),
-  ("Deutsch gelernt hat Samir vor allem …",["mit den anderen Spielern.","im Deutschkurs.","beim Trainer."],0,"En las comidas después del entreno, más que en el curso."),
+  ("Deutsch gelernt hat Samir vor allem …",["mit den anderen Spielern.","im Deutschkurs an der Volkshochschule.","beim Trainer."],0,"En las comidas después del entreno, más que en el curso."),
   ("Seinen Ausbildungsplatz …",["hat Samir durch Kontakte im Verein gefunden.","hat ihm der Trainer gegeben.","hat er im Heim gefunden."],0,"El padre de un compañero tiene una empresa de electricidad."),
   ("Heute …",["trainiert Samir auch Kinder.","spielt Samir nicht mehr Fußball.","ist Samir Trainer der ersten Mannschaft."],0,"Juega en el primer equipo y entrena a los menores de diez."),
   ("Mit dem Geld aus dem Preis …",["will der Verein einen neuen Platz bauen.","bezahlt der Verein Deutschkurse.","kauft der Verein neue Trikots."],0,"«ein neuer Rasenplatz».")]),
@@ -854,7 +854,7 @@ Gerd Schulte"""),
  [("Die Heizung …",["funktioniert nur im Bad nicht.","ist in der ganzen Wohnung kaputt.","hat Herr Schulte schon repariert."],0,"En salón y cocina va bien. Intentó purgarla sin éxito."),
   ("Das Licht im Treppenhaus …",["kann Herr Schulte nicht selbst wechseln.","hat Frau Werner kaputt gemacht.","ist im dritten Stock kaputt."],0,"Ha comprado una bombilla pero no llega sin escalera. Está roto en el 2.º piso."),
   ("Die Fahrräder im Hof …",["stören, weil sie vor den Mülltonnen stehen.","gehören Herrn Ali.","sind kaputt."],0,"Bloquean el paso a los cubos."),
-  ("Herr Schulte ist …",["am Freitag den ganzen Tag zu Hause.","jeden Vormittag zu Hause.","diese Woche nicht zu Hause."],0,"A partir de las 15 h cada día, y el viernes todo el día."),
+  ("Herr Schulte ist …",["am Freitag den ganzen Tag zu Hause.","jeden Vormittag zu Hause.","diese Woche wegen einer Reise nicht zu Hause."],0,"A partir de las 15 h cada día, y el viernes todo el día."),
   ("Der Handwerker kann …",["den Schlüssel beim Nachbarn bekommen.","jederzeit in die Wohnung gehen.","den Schlüssel bei Frau Schmidt abholen."],0,"Con el vecino, Herrn Ali.")]),
  (("Hilfe beim Lernen","""a  Mathe-Nachhilfe Plus
 Einzelunterricht für Schüler der Klassen 5–13 bei Ihnen zu Hause.
@@ -891,9 +891,9 @@ Nicht immer klappt es. Manchmal haben die Studierenden zu wenig Zeit, manchmal s
  ("Bei dem Projekt wohnen …",["ältere Menschen und Studierende zusammen."]),
  [("Wie viel Hilfe leisten die Studierenden?",["Das hängt von der Größe ihres Zimmers ab.","Immer 18 Stunden im Monat.","So viel, wie die Älteren möchten."],0,"Una hora al mes por metro cuadrado. Lo de 18 horas es el caso de Clara."),
   ("Clara …",["bezahlt keine Miete, aber Strom und Wasser.","bezahlt 400 Euro im Monat.","wohnt kostenlos und bezahlt gar nichts."],0,"Solo los gastos de luz y agua. 400 € costaría un piso compartido."),
-  ("Die Studierenden …",["müssen die Älteren nicht pflegen.","sind meistens Pflegekräfte.","müssen jeden Tag helfen."],0,"«Pflege gehört ausdrücklich nicht zu den Aufgaben»."),
+  ("Die Studierenden …",["müssen die Älteren nicht pflegen.","sind meistens Pflegekräfte.","müssen den Älteren jeden Tag im Haushalt helfen."],0,"«Pflege gehört ausdrücklich nicht zu den Aufgaben»."),
   ("Das Studentenwerk …",["sucht passende Paare aus.","bezahlt die Nebenkosten.","schreibt die Verträge für die Älteren."],0,"Junta a las parejas y hace una entrevista."),
-  ("Wenn Clara ins Ausland geht, …",["will Herr Linke ihr Zimmer nicht neu vermieten.","sucht Herr Linke einen neuen Studenten.","zieht Herr Linke zu seiner Familie."],0,"«Das Zimmer bleibt für dich frei»."),]),
+  ("Wenn Clara ins Ausland geht, …",["will Herr Linke ihr Zimmer nicht neu vermieten.","sucht Herr Linke sofort einen neuen Studenten für das Zimmer.","zieht Herr Linke zu seiner Familie."],0,"«Das Zimmer bleibt für dich frei»."),]),
  (("im Rathaus","""Rathaus Neuburg · Wegweiser
 
 4. OG   Kulturamt (Veranstaltungen, Stadtfeste) · Sportamt (Sporthallen mieten)
@@ -926,8 +926,8 @@ Emma"""),
  ("Der Vater wird …",["60 Jahre alt."]),
  [("Emma möchte dem Vater …",["etwas schenken, was er sich früher gewünscht hat.","wieder ein Buch schenken.","ein Motorrad kaufen."],0,"De joven quería recorrer los Alpes en moto. El regalo es alquilar, no comprar."),
   ("Für jeden kostet das Geschenk …",["160 Euro.","480 Euro.","240 Euro."],0,"480 entre tres."),
-  ("Das Training vor der Fahrt …",["muss man nicht extra bezahlen.","dauert ein Wochenende.","ist für die Mutter."],0,"«im Preis schon enthalten», una tarde."),
-  ("Die Mutter …",["findet das Geschenk gut, macht sich aber Sorgen.","möchte nicht mitbezahlen.","möchte mit dem Vater fahren."],0,"Le parece genial, pero teme que sea peligroso."),
+  ("Das Training vor der Fahrt …",["muss man nicht extra bezahlen.","dauert ein ganzes Wochenende in Köln.","ist für die Mutter."],0,"«im Preis schon enthalten», una tarde."),
+  ("Die Mutter …",["findet das Geschenk gut, macht sich aber Sorgen.","möchte nicht mitbezahlen.","möchte zusammen mit dem Vater ein Wochenende wegfahren."],0,"Le parece genial, pero teme que sea peligroso."),
   ("Lucas soll …",["bis Sonntag antworten.","das Wochenende buchen.","mit dem Vater sprechen."],0,"Emma reserva después; nada al padre.")]),
  (("eine Veranstaltung","""a  Stadtfest
 Musik, Essen und Flohmarkt in der Altstadt. Sa und So ab 11 Uhr, Eintritt frei.
@@ -963,9 +963,9 @@ Billig ist der Laden nicht. Manches kostet mehr als im Supermarkt, anderes, zum 
  ("Im Laden „Lose“ …",["gibt es kaum Verpackungen."]),
  [("Wer kein eigenes Glas mitbringt, …",["kann im Laden ein Glas bekommen.","kann nichts kaufen.","muss eine Plastiktüte nehmen."],0,"Puede comprar uno o coger gratis uno usado."),
   ("Frau Wulf hat den Laden eröffnet, weil …",["ihre Familie zu viel Plastikmüll produziert hat.","sie ihre Stelle in der Bank verloren hat.","sie Lebensmittel billiger verkaufen wollte."],0,"Un saco de plástico a la semana."),
-  ("Am Anfang war es schwierig, …",["Produkte in großen Mengen zu bekommen.","Kunden zu finden.","einen Hof zu finden."],0,"Los mayoristas solo tenían paquetes pequeños."),
-  ("Gewürze …",["sind im Laden manchmal billiger als im Supermarkt.","sind im Laden teurer.","gibt es im Laden nicht."],0,"Se compra poca cantidad."),
-  ("Für ältere Kunden …",["ist diese Art einzukaufen bekannt.","ist der Laden zu teuer.","ist der Laden zu kompliziert."],0,"«So hat man früher eingekauft»."),]),
+  ("Am Anfang war es schwierig, …",["Produkte in großen Mengen zu bekommen.","Kunden zu finden.","einen Hof in der Nähe der Stadt zu finden."],0,"Los mayoristas solo tenían paquetes pequeños."),
+  ("Gewürze …",["sind im Laden manchmal billiger als im Supermarkt.","sind im Laden immer teurer als in jedem Supermarkt.","gibt es im Laden nicht."],0,"Se compra poca cantidad."),
+  ("Für ältere Kunden …",["ist diese Art einzukaufen bekannt.","ist der Laden zu teuer.","ist der neue Laden viel zu kompliziert."],0,"«So hat man früher eingekauft»."),]),
  (("im Bürgerhaus","""Bürgerhaus Süd · Wegweiser
 
 3. OG   Proberäume für Bands · Tanzsaal · Musikschule
@@ -997,7 +997,7 @@ Deine Tanja"""),
  [("Tanja braucht Hilfe, weil …",["ihr Mann verreist ist.","ihre Nachbarin krank ist.","ihre Kinder krank sind."],0,"El marido está de viaje en Polonia."),
   ("Tanja kommt am Donnerstag …",["am Nachmittag zurück.","um 10 Uhr zurück.","erst am Abend zurück."],0,"Hacia las 15 h."),
   ("Frau Weber …",["kann die Kinder von der Schule abholen.","kann die Kinder morgens zur Schule bringen.","arbeitet am Nachmittag."],0,"Puede recogerlos, pero por la mañana trabaja."),
-  ("Kerstin soll …",["die Kinder eine Nacht bei sich schlafen lassen.","am Donnerstag zu Tanja kommen.","mit nach Hannover fahren."],0,"Que duerman en su casa el miércoles y los lleve al colegio."),
+  ("Kerstin soll …",["die Kinder eine Nacht bei sich schlafen lassen.","am Donnerstag mit den Kindern zu Tanja kommen.","mit nach Hannover fahren."],0,"Que duerman en su casa el miércoles y los lleve al colegio."),
   ("Für Kerstin ist das nicht so schwierig, weil …",["sie selbst neben der Schule der Kinder arbeitet.","sie keine eigenen Kinder hat.","sie am Donnerstag frei hat."],0,"Su escuela está al lado de la primaria; se deduce que trabaja allí.")]),
  (("einen Kurs im Internet","""a  Excel für Einsteiger
 Online-Kurs mit Videos, eigenes Tempo, Zertifikat am Ende. 49 €.
@@ -1032,11 +1032,11 @@ Bevor die Kinder mitfahren dürfen, müssen sie in der dritten Klasse eine Fahrr
 
 Inzwischen kommen über 70 Prozent der Kinder ohne Auto zur Schule. Die Polizei zählt deutlich weniger gefährliche Situationen als früher. Nur im Winter, wenn es dunkel und glatt ist, kommen wieder mehr Eltern mit dem Auto. Für die nächsten Jahre wünscht sich die Schule einen richtigen Radweg. Die Stadt hat versprochen, ihn bis 2027 zu bauen."""),
  ("Herr Gross hilft Kindern …",["über die Straße."]),
- [("Die Straße vor der Schule ist gefährlich, weil …",["dort seit zwei Jahren viel mehr Verkehr ist.","dort eine Autobahn gebaut wird.","es dort keine Ampel gibt."],0,"Se convirtió en conexión a la autopista y pasan miles de coches."),
-  ("Dass viele Eltern ihre Kinder mit dem Auto gebracht haben, …",["hat das Problem noch größer gemacht.","hat den Kindern sehr geholfen.","wollte die Schulleiterin so."],0,"«dadurch wurde der Verkehr vor der Schule noch schlimmer»."),
-  ("Bei dem Projekt …",["fahren die Kinder zusammen mit Erwachsenen.","fahren die Kinder allein mit dem Rad.","bringt ein Schulbus die Kinder."],0,"En grupos acompañados."),
+ [("Die Straße vor der Schule ist gefährlich, weil …",["dort seit zwei Jahren viel mehr Verkehr ist.","dort eine Autobahn gebaut wird.","es dort keine Ampel gibt und die Autos zu schnell fahren."],0,"Se convirtió en conexión a la autopista y pasan miles de coches."),
+  ("Dass viele Eltern ihre Kinder mit dem Auto gebracht haben, …",["hat das Problem noch größer gemacht.","hat den Kindern und der Schule sehr geholfen.","wollte die Schulleiterin so."],0,"«dadurch wurde der Verkehr vor der Schule noch schlimmer»."),
+  ("Bei dem Projekt …",["fahren die Kinder zusammen mit Erwachsenen.","fahren die Kinder jeden Morgen allein mit dem Rad.","bringt ein Schulbus die Kinder."],0,"En grupos acompañados."),
   ("Die Kinder der ersten Klasse …",["gehen zu Fuß.","machen eine Fahrradprüfung.","kommen mit dem Auto."],0,"Primero y segundo curso van a pie en grupo."),
-  ("Im Winter …",["bringen wieder mehr Eltern ihre Kinder mit dem Auto.","gibt es keine Schulweghelfer.","fahren die Kinder mit dem Bus."],0,"Cuando está oscuro y resbala."),]),
+  ("Im Winter …",["bringen wieder mehr Eltern ihre Kinder mit dem Auto.","gibt es keine Schulweghelfer.","fahren alle Kinder aus der Schule mit dem Bus."],0,"Cuando está oscuro y resbala."),]),
  (("im Hotel","""Hotel Rheinblick · Hausübersicht
 
 5. OG   Wellness (Sauna, Massage, Fitnessraum) · Dachterrasse
@@ -1070,7 +1070,7 @@ Ich bitte um eine Antwort innerhalb von zwei Wochen.
 Mit freundlichen Grüßen
 Frank Berger"""),
  ("Herr Berger war …",["auf Mallorca im Urlaub."]),
- [("Der Strand …",["war weiter weg als im Katalog beschrieben.","war direkt vor dem Hotel.","war wegen einer Straße gesperrt."],0,"15 minutos andando y cruzar una carretera."),
+ [("Der Strand …",["war weiter weg als im Katalog beschrieben.","war direkt vor dem Hotel.","war wegen einer Baustelle an der Straße gesperrt."],0,"15 minutos andando y cruzar una carretera."),
   ("In den ersten Tagen …",["hatte die Familie nicht das gebuchte Zimmer.","hatte die Familie ein Zimmer mit Meerblick.","wohnte die Familie in einem anderen Hotel."],0,"Una habitación pequeña al aparcamiento; cambiaron al tercer día."),
   ("Mit dem Essen …",["war Herr Berger zufrieden.","war Herr Berger nicht zufrieden.","hatten die Kinder Probleme."],0,"Comida y personal muy buenos."),
   ("Herr Berger möchte …",["Geld zurückbekommen.","den ganzen Reisepreis zurück.","nächstes Jahr wieder in das Hotel fahren."],0,"Un 20 %."),
@@ -1107,11 +1107,11 @@ Heute hat der Verein 120 Mitglieder. Ein Mitglied bezahlt 30 Euro im Jahr und ka
 
 Welche Filme gezeigt werden, entscheiden die Mitglieder einmal im Monat. Am beliebtesten sind Komödien und Familienfilme. Vor dem Film gibt es Würstchen und Getränke, und in der Pause verkaufen die Kinder des Dorfes selbst gebackene Kekse – damit verdienen sie Geld für ihre Klassenfahrt."""),
  ("In Hollerbach gibt es Filme …",["in einer Turnhalle."]),
- [("Herr Fuchs hat den Verein gegründet, weil …",["ihm der Weg zum nächsten Kino zu weit war.","er Filme machen wollte.","die Gemeinde ihn darum gebeten hatte."],0,"No quería conducir una hora tras el trabajo."),
+ [("Herr Fuchs hat den Verein gegründet, weil …",["ihm der Weg zum nächsten Kino zu weit war.","er Filme machen wollte.","die Gemeinde ihn und seine Freunde darum gebeten hatte."],0,"No quería conducir una hora tras el trabajo."),
   ("Am Anfang …",["hat Herr Fuchs Filme bei sich zu Hause gezeigt.","hat Herr Fuchs die Turnhalle gemietet.","sind nur wenige Leute gekommen."],0,"En su jardín, con su proyector. Cada vez venía más gente."),
-  ("Mitglieder …",["bezahlen einmal im Jahr und können immer kommen.","bezahlen fünf Euro pro Film.","bekommen die Filme kostenlos."],0,"30 € al año. Los 5 € son para invitados."),
+  ("Mitglieder …",["bezahlen einmal im Jahr und können immer kommen.","bezahlen fünf Euro pro Film.","bekommen die Filme kostenlos mit nach Hause."],0,"30 € al año. Los 5 € son para invitados."),
   ("Über das Programm …",["stimmen die Mitglieder ab.","entscheidet Herr Fuchs allein.","entscheiden die Kinder."],0,"Los socios deciden una vez al mes."),
-  ("Die Kinder des Dorfes …",["verkaufen Kekse für ihre Klassenfahrt.","sehen die Filme kostenlos.","dürfen keine Komödien sehen."],0,"Venden galletas para el viaje de fin de curso.")]),
+  ("Die Kinder des Dorfes …",["verkaufen Kekse für ihre Klassenfahrt.","sehen alle Filme des Dorfkinos kostenlos.","dürfen keine Komödien sehen."],0,"Venden galletas para el viaje de fin de curso.")]),
  (("in der Arztpraxis","""Ärztehaus am Markt · Wegweiser
 
 4. OG   Dr. Kraus, Augenärztin · Dr. Selim, Hals-Nasen-Ohren-Arzt
@@ -1142,7 +1142,7 @@ Bitte schreib Frau Maier bis Ende Juni, ob du die Wohnung nehmen möchtest. Ihre
 Viele Grüße
 Anna Kühn"""),
  ("Maria macht ein Praktikum …",["in Bonn."]),
- [("Frau Dr. Maier vermietet ihre Wohnung, weil …",["sie einige Monate im Ausland ist.","sie umzieht.","sie Geld braucht."],0,"Está en EE. UU. de septiembre a diciembre."),
+ [("Frau Dr. Maier vermietet ihre Wohnung, weil …",["sie einige Monate im Ausland ist.","sie zu ihrem Mann in eine andere Stadt umzieht.","sie Geld braucht."],0,"Está en EE. UU. de septiembre a diciembre."),
   ("Für die Wohnung …",["muss Maria außer der Miete nichts extra bezahlen.","muss Maria auch Strom bezahlen.","muss Maria ein Fahrrad kaufen."],0,"350 € «alles inklusive»; la bici se la presta."),
   ("Maria soll …",["sich um die Pflanzen kümmern.","die Post der Nachbarin holen.","jede Woche die Wohnung putzen."],0,"Regar las plantas. La vecina recoge el correo."),
   ("Maria kann …",["schon vor dem Praktikum in die Wohnung einziehen.","erst am 1. Oktober einziehen.","nur bis Ende Oktober bleiben."],0,"Libre desde mediados de septiembre."),
@@ -1182,11 +1182,11 @@ Zur ersten Party kamen nur etwa 30 Leute, die meisten aus Leas Schule. Inzwische
 
 Für die Zukunft hat Lea schon neue Pläne: Sie möchte bei der nächsten Party eine Nähecke einrichten, wo man kleine Löcher reparieren oder Hosen kürzer machen kann. Eine Schneiderin aus der Nachbarschaft hat bereits ihre Hilfe angeboten."""),
  ("Die Tauschparty ist …",["einmal im Monat."]),
- [("Bei der Tauschparty …",["bekommt man für jedes Kleidungsstück ein anderes.","kann man Kleidung günstig kaufen.","darf man so viel mitnehmen, wie man möchte."],0,"Por cada prenda, un punto y otra prenda."),
+ [("Bei der Tauschparty …",["bekommt man für jedes Kleidungsstück ein anderes.","kann man Kleidung günstig kaufen.","darf man so viele Kleidungsstücke mitnehmen, wie man möchte."],0,"Por cada prenda, un punto y otra prenda."),
   ("Was nimmt das Team nicht an?",["Socken","Jacken","Hemden"],0,"Ni ropa interior ni calcetines."),
   ("Lea hat mit dem Projekt angefangen, nachdem …",["sie einen Film über Arbeit in Textilfabriken gesehen hatte.","sie in Bangladesch gewesen war.","ihre Kleidung zu klein geworden war."],0,"Película en clase sobre fábricas en Bangladés."),
-  ("Heute …",["kommen auch ältere Menschen zur Party.","kommen vor allem Leas Mitschüler.","kommen etwa 30 Leute."],0,"«nicht nur junge Leute». Los 30 fueron la primera vez."),
-  ("Bei der nächsten Party …",["soll man auch Kleidung reparieren lassen können.","soll eine Schneiderin Kleider verkaufen.","bekommt die Kleiderkammer alle Sachen."],0,"Rincón de costura con ayuda de una costurera."),]),
+  ("Heute …",["kommen auch ältere Menschen zur Party.","kommen vor allem Leas Mitschüler zur Party.","kommen etwa 30 Leute."],0,"«nicht nur junge Leute». Los 30 fueron la primera vez."),
+  ("Bei der nächsten Party …",["soll man auch Kleidung reparieren lassen können.","soll eine Schneiderin selbst gemachte Kleider verkaufen.","bekommt die Kleiderkammer alle Sachen."],0,"Rincón de costura con ayuda de una costurera."),]),
  (("im Museum","""Landesmuseum · Übersicht
 
 3. OG   Sonderausstellung „Die Römer am Rhein“ · Museumspädagogik (Workshops für Schulklassen)
@@ -1219,7 +1219,7 @@ Martin Lorenz
 Stadtwerke Ost"""),
  ("Herr Yilmaz möchte …",["seinen Stromanbieter wechseln."]),
  [("Ab wann kann Herr Yilmaz Strom von den Stadtwerken bekommen?",["ab Juni","sofort","ab dem 31. Mai"],0,"Desde el 1 de junio; el contrato viejo termina el 31 de mayo."),
-  ("Den alten Vertrag …",["kündigen die Stadtwerke für Herrn Yilmaz.","muss Herr Yilmaz selbst kündigen.","kann Herr Yilmaz nicht kündigen."],0,"«kündigen wir Ihren alten Vertrag für Sie»."),
+  ("Den alten Vertrag …",["kündigen die Stadtwerke für Herrn Yilmaz.","muss Herr Yilmaz selbst schriftlich kündigen.","kann Herr Yilmaz nicht kündigen."],0,"«kündigen wir Ihren alten Vertrag für Sie»."),
   ("Der Tarif „Grün Plus“ …",["kostet mehr als der normale Tarif.","ist billiger als der normale Tarif.","kostet 5 Euro im Monat."],0,"2 céntimos más por kWh; unos 5 € más al mes."),
   ("Den Bonus von 50 Euro …",["zieht man von der ersten Rechnung ab.","bekommt Herr Yilmaz bar.","bekommt Herr Yilmaz jedes Jahr."],0,"«mit Ihrer ersten Jahresrechnung verrechnet»."),
   ("Herr Yilmaz soll …",["ein Foto vom Stromzähler schicken.","einen Termin für den Zähler machen.","den Zähler in den Keller bringen."],0,"Foto con lectura y número del contador.")]),
@@ -1255,11 +1255,11 @@ Seine Kunden sind zwischen 50 und 102 Jahre alt. Viele kennt er schon lange. „
 
 Inzwischen hat Sander so viele Anfragen, dass er eine zweite Friseurin eingestellt hat. Und er bildet aus: Seine Auszubildende Jessica lernt nicht nur Haare schneiden, sondern auch, wie man mit Menschen umgeht, die krank oder vergesslich sind."""),
  ("Michael Sander arbeitet …",["bei seinen Kunden."]),
- [("Herr Sander hatte die Idee, als …",["er gesehen hat, wie schwer es seiner Großmutter fiel, zum Friseur zu gehen.","er seinen Salon verloren hat.","er selbst einen Unfall hatte."],0,"Su abuela, en silla de ruedas tras un accidente."),
+ [("Herr Sander hatte die Idee, als …",["er gesehen hat, wie schwer es seiner Großmutter fiel, zum Friseur zu gehen.","er seinen Salon verloren hat.","er selbst einen Unfall hatte und viele Monate nicht mehr in seinem Salon arbeiten konnte."],0,"Su abuela, en silla de ruedas tras un accidente."),
   ("Seinen Salon …",["hat er verkauft.","hat er noch.","hat seine Großmutter übernommen."],0,"Lo vendió hace seis años."),
   ("Bei vielen Kunden …",["bleibt er länger, als nötig ist.","bleibt er nur ein paar Minuten.","trinkt er nichts."],0,"Se queda, toma café y escucha historias."),
   ("Ein Haarschnitt bei Herrn Sander …",["ist teurer als in einem Salon.","kostet weniger als in einem Salon.","kostet für alte Menschen weniger."],0,"25 €, algo más que en una peluquería normal, por el desplazamiento."),
-  ("Jessica …",["lernt den Beruf bei Herrn Sander.","ist die zweite Friseurin.","arbeitet im Altenheim."],0,"Es su aprendiz.")]),
+  ("Jessica …",["lernt den Beruf bei Herrn Sander.","ist die zweite Friseurin im Salon.","arbeitet im Altenheim."],0,"Es su aprendiz.")]),
  (("in der Stadtverwaltung","""Stadtverwaltung · Technisches Rathaus · Wegweiser
 
 4. OG   Stadtplanung · Denkmalschutz
@@ -1293,9 +1293,9 @@ Mit freundlichen Grüßen
 Julian Peters"""),
  ("Herr Peters heiratet …",["im September."]),
  [("Herr Peters und seine Verlobte …",["haben noch nie getanzt.","tanzen schon lange zusammen.","sind Tanzlehrer."],0,"«können wir beide überhaupt nicht tanzen»."),
-  ("Herr Peters fragt, ob seine Verlobte …",["einen verpassten Termin später machen kann.","den Kurs am Dienstag machen kann.","im Krankenhaus tanzen kann."],0,"Recuperar una clase otro día por los turnos de tarde."),
+  ("Herr Peters fragt, ob seine Verlobte …",["einen verpassten Termin später machen kann.","den ganzen Kurs auch am Dienstagabend machen kann.","im Krankenhaus tanzen kann."],0,"Recuperar una clase otro día por los turnos de tarde."),
   ("Zusätzlich zum Walzer möchte das Paar …",["einen eigenen Tanz zu einem bestimmten Lied lernen.","einen zweiten Kurs am Dienstag machen.","Tanzschuhe kaufen."],0,"Clases privadas para su canción favorita."),
-  ("Herr Peters möchte wissen, …",["ob man mit Sportschuhen tanzen darf.","wo man Tanzschuhe kaufen kann.","was Tanzschuhe kosten."],0,"Pregunta si valen zapatillas."),
+  ("Herr Peters möchte wissen, …",["ob man mit Sportschuhen tanzen darf.","wo man in der Stadt günstige Tanzschuhe kaufen kann.","was Tanzschuhe kosten."],0,"Pregunta si valen zapatillas."),
   ("Der Kurs …",["beginnt am 1. Juli.","beginnt im September.","hat schon begonnen."],0,"Según la web, el próximo empieza el 1 de julio.")]),
  (("einen Ort zum Feiern","""a  Bootshaus am See
 Feiern direkt am Wasser, bis 60 Personen. Grillplatz vorhanden. Nur Mai–September.

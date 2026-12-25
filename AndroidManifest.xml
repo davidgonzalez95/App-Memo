@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.memo.tarjetas" android:versionCode="155" android:versionName="4.34">
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    package="com.memo.tarjetas" android:versionCode="169" android:versionName="4.48">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <queries>
@@ -47,6 +47,8 @@
         <!-- Lector de texto ML Kit: lo que Gradle fusionaría desde los manifiestos de sus .aar (libs/mlkit). -->
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
         <!-- Sin MlKitInitProvider: ML Kit se arranca al usar la cámara (Ocr.lee), así un fallo suyo nunca impide abrir la app. -->
+        <!-- Sube a la nube lo estudiado al salir de Memo. -->
+        <service android:name=".TrabajoNube" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
         <service android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
             android:directBootAware="true" android:exported="false">
             <meta-data android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"

@@ -309,7 +309,7 @@ public class Temario {
         tv.setLineSpacing(UI.dp(a, 2), 1.05f);
         tv.setPadding(UI.dp(a, 12), UI.dp(a, 10), UI.dp(a, 12), UI.dp(a, 10));
         // Ancho libre: la pantalla menos los márgenes de la hoja o de la tarjeta, la raya y el relleno.
-        float libre = a.getResources().getDisplayMetrics().widthPixels - UI.dp(a, 48 + 3 + 24);
+        float libre = Plataforma.anchoHoja(a) - UI.dp(a, 48 + 3 + 24);
         android.graphics.Paint pt = new android.graphics.Paint(tv.getPaint());
         float ancho = 0;
         for (String l : x.split("\n")) ancho = Math.max(ancho, pt.measureText(l));
@@ -419,6 +419,7 @@ public class Temario {
         final Tam tam;
         final List<TextView[]> filas = new ArrayList<>();
         int anchoHecho = -1;
+        float escala = 1f;   // letra mayor con una sola hoja (ordenador)
 
         Rejilla(Context c, int nc, Tam tam) {
             super(c);
@@ -463,7 +464,7 @@ public class Temario {
             int w = MeasureSpec.getSize(wSpec) - getPaddingLeft() - getPaddingRight();
             if (w > 0 && w != anchoHecho && nc > 0) {
                 anchoHecho = w;
-                float k = 1f, minK = 9f / 14.5f;
+                float k = escala, minK = 9f / 14.5f;
                 float[][] m = mide(k);
                 while (k > minK && suma(m[0]) > w) { k = Math.max(minK, k - 0.04f); m = mide(k); }
                 float[] min = m[0], nat = m[1], an = new float[nc];
@@ -651,6 +652,38 @@ public class Temario {
 
     /** El color muy suave para fondos (la caja «En corto»). */
     public static int suave(int c) { return mezcla(c, UI.BLANCO, UI.oscuro ? 0.82f : 0.9f); }
+
+    /**
+     * El color del día, aclarado (en oscuro) u oscurecido (en claro) lo justo para leerse bien como letra,
+     * tanto sobre el fondo de la pantalla como sobre su propia caja suave. Primero se le sube el brillo sin
+     * quitarle color, y solo si no basta se acerca al blanco.
+     */
+    public static int legible(int c) {
+        double fondo = UI.azul ? 4.6 : UI.oscuro ? 9 : 5.5, caja = UI.azul ? 3 : UI.oscuro ? 6.5 : 4.6;
+        int max = Math.max(android.graphics.Color.red(c), Math.max(android.graphics.Color.green(c), android.graphics.Color.blue(c)));
+        float k = 255f / Math.max(1, max);
+        int vivo = android.graphics.Color.rgb((int) (android.graphics.Color.red(c) * k), (int) (android.graphics.Color.green(c) * k), (int) (android.graphics.Color.blue(c) * k));
+        int r = c;
+        for (int i = 1; i <= 40 && (contraste(r, UI.BLANCO) < fondo || contraste(r, suave(r)) < caja); i++)
+            r = !UI.oscuro ? mezcla(c, android.graphics.Color.BLACK, i / 40f)
+                : i <= 20 ? mezcla(c, vivo, i / 20f) : mezcla(vivo, android.graphics.Color.WHITE, (i - 20) / 20f);
+        return r;
+    }
+
+    /** Contraste entre dos colores según las WCAG (de 1 a 21). */
+    static double contraste(int a, int b) {
+        double x = luminancia(a), y = luminancia(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+
+    static double luminancia(int c) {
+        return 0.2126 * lineal(android.graphics.Color.red(c)) + 0.7152 * lineal(android.graphics.Color.green(c)) + 0.0722 * lineal(android.graphics.Color.blue(c));
+    }
+
+    static double lineal(int v) {
+        double x = v / 255.0;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    }
 
     // ---------------- Marca del día (como la planta de los logros de Foco) ----------------
 
@@ -870,6 +903,8 @@ public class Temario {
     /** Texto con **negrita** de las tarjetas. */
     public static CharSequence negritas(String x, int color) {
         SpannableStringBuilder sb = new SpannableStringBuilder();
+        // Guion que no se separa de su terminación al partir la línea (-em, -er).
+        x = x.replaceAll("(^|[\\s*(])-(?=\\p{L})", "$1\u2011");
         String[] p = x.split("\\*\\*", -1);
         for (int i = 0; i < p.length; i++) {
             int ini = sb.length();
@@ -880,6 +915,34 @@ public class Temario {
             }
         }
         return sb;
+    }
+
+    /** Lista de dos columnas de una tarjeta («~ palabra | significado»): la palabra en negrita y su color, el significado al lado, una fila por palabra.
+     *  El ancho sale de todas las listas de la tarjeta, para que sus columnas queden alineadas. */
+    static View listaDoble(Activity a, List<String> filas, List<String> todas, float sp, int color) {
+        LinearLayout caja = UI.columna(a);
+        Typeface tf = Typeface.create("sans-serif-medium", Typeface.BOLD);
+        TextView m = UI.texto(a, "", sp, color);
+        m.setTypeface(tf);
+        float ancho = 0;
+        for (String x : todas) if (x.startsWith("~") && x.contains("|")) ancho = Math.max(ancho, m.getPaint().measureText(x.substring(1, x.indexOf('|')).trim()));
+        // La primera columna mide lo que su palabra más larga; si pasa del 60 % del ancho, se encoge su letra para no partir palabras.
+        float tope = Plataforma.anchoHoja(a) * 0.6f - UI.dp(a, 16), spIzq = ancho > tope ? sp * tope / ancho * 0.98f : sp;
+        int w = (int) Math.ceil(Math.min(ancho, tope)) + UI.dp(a, 18);
+        for (String x : filas) {
+            String[] p = x.substring(1).split("\\|", 2);
+            TextView t = UI.texto(a, p[0].trim(), spIzq, color);
+            t.setTypeface(tf);
+            TextView s = UI.texto(a, "", sp, UI.TINTA);
+            s.setText(negritas(p[1].trim(), color));
+            LinearLayout f = UI.fila(a);
+            f.setGravity(Gravity.TOP);
+            f.setPadding(0, UI.dp(a, 3), 0, UI.dp(a, 3));
+            f.addView(t, new LinearLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT));
+            f.addView(s, UI.lpPeso(1));
+            caja.addView(f);
+        }
+        return caja;
     }
 
     /** Los mazos de teoría: Deutsch (Grammatik A1 = repaso de A1, Grammatik A2 = el resto) y Databricks (Data Engineer). */
@@ -899,6 +962,23 @@ public class Temario {
 
     // Repetición espaciada en el ajuste «temarioSRS» (formato en `tipo`), con el planificador de los mazos de vocabulario.
     public static final int NUEVAS_DIA = 20;
+
+    /** Los días de los que ya se ha empezado alguna tarjeta de teoría en Mazos: su id y, en Databricks, su fecha (la de las preguntas). */
+    public static Set<String> repasando(Context c, Ajustes aj, String tid) {
+        Set<String> r = new HashSet<>();
+        JSONObject s = srs(aj);
+        for (Carta k : cartas(c, tid)) if (s.has(k.cid)) r.add(tid.equals("db") ? k.d.f : k.d.id);
+        return r;
+    }
+
+    /** Las preguntas de una sección (todas si es -1) que son de los días dados; con null, todas. */
+    public static List<Pregunta> preguntasTema(Context c, int sec, Set<String> dias) {
+        List<Pregunta> l = preguntasTema(c, sec);
+        if (dias == null) return l;
+        List<Pregunta> r = new ArrayList<>();
+        for (Pregunta p : l) if (dias.contains(p.d)) r.add(p);
+        return r;
+    }
 
     public static JSONObject srs(Ajustes aj) {
         try { return new JSONObject(aj.texto("temarioSRS", "{}")); } catch (Exception e) { return new JSONObject(); }
@@ -1049,7 +1129,8 @@ public class Temario {
         try {
             JSONArray v = s.optJSONArray(k.cid);
             Col.Paso p = paso(col, s, k, boton);
-            anota(c, k.cid, boton, v, p, ms);
+            limpiaPila(col);
+            PILA.add(new String[]{k.cid, v == null ? null : v.toString(), anota(c, k.cid, boton, v, p, ms)});
             long ini = v == null ? System.currentTimeMillis() : v.optLong(2);
             long vence = p.queue == 1 ? p.due * 1000L : col.inicioDia() + (p.due - col.hoyCol()) * 86400000L;
             JSONArray n = new JSONArray();
@@ -1064,12 +1145,53 @@ public class Temario {
         } catch (Exception e) { /* nada */ }
     }
 
+    /** Respuestas de hoy que se pueden deshacer, como en el vocabulario: {cid, cómo estaba la tarjeta (null = nueva), línea del historial}. */
+    static final List<String[]> PILA = new ArrayList<>();
+    static long diaPila;
+
+    static void limpiaPila(Col col) { if (diaPila != col.inicioDia()) { PILA.clear(); diaPila = col.inicioDia(); } }
+
+    /** Dónde está en la pila la última respuesta a una tarjeta de este mazo; -1 si no hay. */
+    static int ultima(Col col, List<Carta> l) {
+        limpiaPila(col);
+        java.util.Set<String> ids = new HashSet<>();
+        for (Carta k : l) ids.add(k.cid);
+        for (int i = PILA.size() - 1; i >= 0; i--) if (ids.contains(PILA.get(i)[0])) return i;
+        return -1;
+    }
+
+    /** Quita la última respuesta: la tarjeta vuelve a estar como antes y el repaso deja de contar. Devuelve su cid. */
+    static String deshace(Context c, Col col, JSONObject s, List<Carta> l) {
+        int i = ultima(col, l);
+        if (i < 0) return null;
+        String[] x = PILA.remove(i);
+        try {
+            if (x[1] == null) s.remove(x[0]); else s.put(x[0], new JSONArray(x[1]));
+            col.aj.pon("temarioSRS", s.toString());
+            if (x[2] != null) {
+                java.io.File f = new java.io.File(c.getFilesDir(), "temario_log.txt");
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                    byte[] b = new byte[16384];
+                    for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+                }
+                String t = o.toString("UTF-8");
+                int p = t.lastIndexOf(x[2]);
+                if (p >= 0) try (java.io.FileOutputStream w = new java.io.FileOutputStream(f)) {
+                    w.write((t.substring(0, p) + t.substring(p + x[2].length())).getBytes("UTF-8"));
+                }
+            }
+        } catch (Exception e) { /* la tarjeta ya ha vuelto; como mucho queda el repaso en las gráficas */ }
+        return x[0];
+    }
+
 
     // ---------------- Historial de repasos de las tarjetas de teoría (desde la 4.24) ----------------
     // files/temario_log.txt, una línea por respuesta: ms|cid|botón 1-4|tipo (0 aprendiendo, 1 repaso, 2 reaprendiendo)|intervalo antes|intervalo nuevo|ms pensando.
     // Los intervalos van como en el revlog de Anki: días si es positivo, segundos en negativo.
 
-    static void anota(Context c, String cid, int boton, JSONArray antes, Col.Paso p, long ms) {
+    /** Devuelve la línea escrita (para poder deshacerla) o null. */
+    static String anota(Context c, String cid, int boton, JSONArray antes, Col.Paso p, long ms) {
         int t = tipo(antes);
         double ivl = t == 2 ? antes.optDouble(0) : 0;
         int tipo = t == 2 ? 1 : t == 3 ? 2 : 0;
@@ -1077,7 +1199,8 @@ public class Temario {
         String l = System.currentTimeMillis() + "|" + cid + "|" + (boton + 1) + "|" + tipo + "|" + Math.round(ivl) + "|" + ni + "|" + Math.max(0, Math.min(ms, 60000)) + "\n";
         try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "temario_log.txt"), true)) {
             o.write(l.getBytes("UTF-8"));
-        } catch (Exception e) { /* sin historial, la tarjeta sigue igual */ }
+            return l;
+        } catch (Exception e) { return null; /* sin historial, la tarjeta sigue igual */ }
     }
 
     /** Mazo de teoría para las estadísticas (did en la base de memoria): Deutsch 1 (A1 2, A2 3), Databricks 11 (Data Engineer 12). */

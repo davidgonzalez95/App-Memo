@@ -11,7 +11,7 @@ Orden de las fases: 0, 1, 2, 2b, 3, 4, 5, 6, 7, 8.
 - Textos, comentarios y documentos en español. Cambios completos, nada a medias. Si algo no se puede, dilo claro. No inventes datos.
 - Diseño: nada que parezca hecho por IA (píldoras, números gigantes, todo en recuadros redondeados, rellenos).
 - Mejor sin foto que una foto sin relación con la palabra o sin licencia clara.
-- El repo es privado y lleva la llave de firma (`memo.keystore` + `firma.env`). Nunca lo hagas público ni subas APK, AAB o builds al repo.
+- La llave de firma está fuera del repo desde la 4.35 (ver CLAUDE.md). Nunca la subas, ni APK, AAB o builds.
 - No hay emulador: di siempre qué has comprobado y qué no.
 - Lee los archivos grandes por trozos (grep primero); `MainActivity.java` es enorme. No vuelvas a explorar todo el repo: `docs/ESPEC.md` y `docs/ESTADO.md` ya lo resumen.
 - Trabaja solo en la rama `flutter`. Al terminar: actualiza `docs/ESTADO.md` (qué hiciste, qué falta, qué no se pudo comprobar), commit y push a `flutter`.
@@ -126,7 +126,7 @@ Hecho cuando: todas las clases Java de ESPEC.md tienen su equivalente (márcalo 
 
 ## Fase 7. Compilar: web, Android API 36 y AAB
 
-1. Android: targetSdkVersion 36 y compileSdk 36 (Google Play lo exige desde el 31-ago-2026), pantalla de borde a borde bien resuelta, versionCode mayor que 122 y versionName 5.0. Firma con memo.keystore y firma.env del repo (mismo alias que usa build.sh), para que se instale encima de la 4.1 sin desinstalar.
+1. Android: targetSdkVersion 36 y compileSdk 36 (Google Play lo exige desde el 31-ago-2026), pantalla de borde a borde bien resuelta, versionCode mayor que 122 y versionName 5.0. Firma con la llave nueva y firma/linaje.bin, como hace build.sh, para que se instale encima de la 4.1 sin desinstalar.
 2. Un workflow de GitHub Actions (`.github/workflows/`) que, al pulsar Run workflow, compila APK, AAB y web y los deja como artefactos del run (privados, caducan solos). Nada se sube al repo. El workflow no debe imprimir nunca la llave ni la contraseña en el log.
 3. Explica a David, en 5 pasos cortos, cómo bajar el APK desde GitHub en el móvil.
 4. Antes de instalar, que David haga "Exportar copia de todo" desde la 4.1 y guarde el archivo. Luego instala la 5.0 encima y comprueba que siguen sus mazos, su progreso y sus fotos.

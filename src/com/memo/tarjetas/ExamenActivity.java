@@ -40,6 +40,12 @@ public class ExamenActivity extends Activity {
     String[][] respTxt;         // respuestas escritas (formularios)
     String[] escrito;           // Schreiben: texto de cada Teil
     boolean[][] revisado;       // Schreiben: lista de revisión marcada
+    org.json.JSONObject[] corregido;   // Schreiben: corrección de Gemini de cada Teil (Corrector)
+    boolean corrigiendo;
+    String falloCorr;           // por qué no se ha podido corregir
+    long corrDesde;             // cuándo empezó la corrección, para contar los segundos
+    TextView tCorr;             // texto de carga de la barra de abajo
+    int turno;                  // cambia al abrir un módulo: una corrección que llegue tarde no toca el siguiente
     boolean entregado, guardado;
     long fin;
     final Map<String, Integer> oidas = new HashMap<>();
@@ -48,6 +54,15 @@ public class ExamenActivity extends Activity {
 
     LinearLayout contenido, abajo, pestanas;
     ScrollView scroll;
+    /** Ordenador: un Teil cada vez, con el texto (o la consigna y el audio) a la izquierda y las preguntas a la derecha. */
+    boolean ancha;
+    /** Ordenador: como el examen digital, un Teil por pantalla (lo que se lee a la izquierda, las tareas a la derecha),
+     *  con el tiempo restante arriba y abajo el resumen de lo contestado y los botones para pasar de parte. */
+    int visto;
+    LinearLayout lectura, enunciado, pieEx;
+    ScrollView scrollIzq;
+    LinearLayout.LayoutParams lpIzq;
+    static final float[] LETRAS = {0.9f, 1f, 1.15f, 1.3f, 1.5f};
     TextView tTitulo, tReloj, tPrueba;
     /** Modo prueba: tocar una palabra (o mantener pulsado y elegir una frase) para traducirla y añadirla a un mazo. */
     boolean prueba;
@@ -77,6 +92,8 @@ public class ExamenActivity extends Activity {
         ids = getIntent().getStringArrayListExtra("ids");
         if (ids == null || ids.isEmpty()) { finish(); return; }
 
+        ancha = Plataforma.ancho(this);
+        if (ancha) Plataforma.ventanaEntera(this);
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
         LinearLayout cab = UI.fila(this);
@@ -106,6 +123,7 @@ public class ExamenActivity extends Activity {
         });
         tPrueba = sw;
         rotulaPrueba();
+        if (ancha) { cab.addView(letra("A−", -1)); cab.addView(letra("A+", 1)); }
         cab.addView(tPrueba);
         tReloj = UI.texto(this, "", 15, UI.GRIS);
         tReloj.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -122,17 +140,32 @@ public class ExamenActivity extends Activity {
         pestanas = UI.fila(this);
         pestanas.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 10));   // arriba también: si no, pegado a la franja del modo prueba
         hs.addView(pestanas);
-        raiz.addView(hs);
+        if (!ancha) raiz.addView(hs);
         raiz.addView(UI.linea(this));
 
         scroll = new ScrollView(this);
         contenido = UI.columna(this);
         contenido.setPadding(UI.dp(this, 20), UI.dp(this, 6), UI.dp(this, 20), UI.dp(this, 32));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        abajo = UI.columna(this);
+        if (ancha) {
+            enunciado = UI.columna(this);
+            enunciado.setPadding(UI.dp(this, 32), UI.dp(this, 14), UI.dp(this, 32), UI.dp(this, 14));
+            enunciado.setBackgroundColor(UI.PIEDRA);
+            raiz.addView(enunciado, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            contenido.setPadding(UI.dp(this, 32), UI.dp(this, 10), UI.dp(this, 32), UI.dp(this, 32));
+            scrollIzq = new ScrollView(this);
+            lectura = UI.columna(this);
+            lectura.setPadding(UI.dp(this, 32), UI.dp(this, 20), UI.dp(this, 32), UI.dp(this, 32));
+            scrollIzq.addView(lectura);
+            raiz.addView(Plataforma.paneles(this, scrollIzq, scroll, 1f, 1f), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            lpIzq = (LinearLayout.LayoutParams) scrollIzq.getLayoutParams();
+            pieEx = UI.fila(this);
+            pieEx.setPadding(UI.dp(this, 20), UI.dp(this, 10), UI.dp(this, 20), UI.dp(this, 10));
+        } else raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        abajo = Plataforma.tope(this, 560);
         abajo.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
         raiz.addView(UI.linea(this));
+        if (ancha) raiz.addView(pieEx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         raiz.addView(abajo);
         setContentView(raiz);
 
@@ -170,8 +203,15 @@ public class ExamenActivity extends Activity {
             escrito[i] = aj.texto("exTexto_" + m.id + "_" + i, "");
             if (t.escribir != null) revisado[i] = new boolean[t.escribir.revision == null ? 0 : t.escribir.revision.length];
         }
+        corregido = new org.json.JSONObject[m.teile.size()];
+        corrigiendo = false;
+        falloCorr = null;
+        falloClave = false;
+        turno++;
         entregado = false;
         guardado = false;
+        visto = 0;
+        if (ancha) for (View v : new View[]{enunciado, scrollIzq, pieEx}) v.setVisibility(View.VISIBLE);
         tPrueba.setVisibility(View.VISIBLE);
         oidas.clear();
         hablantes.clear();
@@ -213,7 +253,7 @@ public class ExamenActivity extends Activity {
         @Override public void run() {
             if (!UI.viva(ExamenActivity.this) || entregado) return;
             long q = Math.max(0, fin - System.currentTimeMillis()) / 1000;
-            tReloj.setText(String.format(Locale.ROOT, "%d:%02d", q / 60, q % 60));
+            tReloj.setText((ancha ? "Restzeit  " : "") + String.format(Locale.ROOT, "%d:%02d", q / 60, q % 60));
             tReloj.setTextColor(q < 300 ? UI.ROJO : UI.GRIS);
             if (q > 0) tReloj.postDelayed(this, 1000);
             else {
@@ -226,6 +266,7 @@ public class ExamenActivity extends Activity {
     // ------------------------------------------------------------------ pantalla
 
     void pinta() {
+        if (ancha) { pintaAncho(); return; }
         contenido.removeAllViews();
         secciones.clear();
         int n = 1;
@@ -260,6 +301,152 @@ public class ExamenActivity extends Activity {
         }
         pintaPestanas();
         pintaAbajo();
+    }
+
+    void pintaAncho() {
+        float antes = UI.ESCALA;
+        UI.ESCALA = antes * LETRAS[Math.max(0, Math.min(LETRAS.length - 1, aj.entero("exLetra", 1)))];
+        try { pintaTeil(); } finally { UI.ESCALA = antes; }
+        pintaPieEx();
+        abajo.setVisibility(entregado ? View.VISIBLE : View.GONE);
+        pintaAbajo();
+    }
+
+    /** Botón de letra más pequeña o más grande de la cabecera. */
+    View letra(String t, final int paso) {
+        TextView v = UI.negrita(this, t, paso < 0 ? 14 : 17, UI.TINTA);
+        v.setGravity(Gravity.CENTER);
+        v.setContentDescription(paso < 0 ? "Letra más pequeña" : "Letra más grande");
+        v.setLayoutParams(new LinearLayout.LayoutParams(UI.dp(this, 40), UI.dp(this, 36)));
+        UI.pulsable(v);
+        v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+            aj.pon("exLetra", Math.max(0, Math.min(LETRAS.length - 1, aj.entero("exLetra", 1) + paso)));
+            pintaSinSaltar();
+        } });
+        return v;
+    }
+
+    void pintaTeil() {
+        contenido.removeAllViews();
+        lectura.removeAllViews();
+        enunciado.removeAllViews();
+        secciones.clear();
+        int n = 1;
+        for (int i = 0; i < visto; i++) n += m.teile.get(i).items.size();
+        final int ti = visto;
+        Examen.Teil t = m.teile.get(ti);
+        String rot = t.titulo + (t.items.isEmpty() ? "" : "  ·  Aufgaben " + n + "–" + (n + t.items.size() - 1));
+        if (entregado && !t.items.isEmpty()) {
+            int a = 0;
+            for (int k = 0; k < t.items.size(); k++) if (bien(ti, k)) a++;
+            rot += "  ·  " + a + " de " + t.items.size() + " correctas";
+        }
+        enunciado.addView(UI.negrita(this, rot, 17, UI.TINTA));
+        TextView con = traducible(UI.texto(this, t.consigna, 15, UI.TINTA));
+        enunciado.addView(con);
+        UI.margen(con, this, 0, 4, 0, 0);
+        if (t.audio != null) lectura.addView(botonAudio(t.audio));
+        if (t.bilder != null) lectura.addView(rejilla(t.bilder));
+        if (t.texto != null) {   // el texto va suelto sobre el papel, sin recuadro
+            TextView x = UI.texto(this, t.texto, 16, UI.TINTA);
+            x.setLineSpacing(UI.dp(this, 4), 1.15f);
+            x.setTextIsSelectable(true);
+            lectura.addView(traducible(x), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        if (t.escribir != null && t.escribir.puntos != null) for (String s : t.escribir.puntos) {
+            TextView x = traducible(UI.texto(this, "•   " + s, 16, UI.TINTA));
+            lectura.addView(x);
+            UI.margen(x, this, 0, 0, 0, 10);
+        }
+        if (t.beispiel != null) lectura.addView(beispiel(t));
+        if (entregado && hayAudio()) {
+            TextView tr = UI.titulo(this, "Transcripción");
+            lectura.addView(tr);
+            UI.margen(tr, this, 0, 24, 0, 8);
+            lectura.addView(caja(transcripcion()));
+        }
+        // Sin nada que leer, las tareas ocupan toda la ventana, en columnas.
+        boolean leer = lectura.getChildCount() > 0, poco = t.texto == null && t.bilder == null && t.escribir == null && !entregado;
+        scrollIzq.setVisibility(leer ? View.VISIBLE : View.GONE);
+        lpIzq.weight = poco ? 0.42f : 1f;
+        scrollIzq.requestLayout();
+        LinearLayout qs = leer && !poco ? UI.columna(this) : Plataforma.seguido(this, 380);
+        contenido.addView(qs, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        for (int k = 0; k < t.items.size(); k++) {
+            LinearLayout una = UI.columna(this);
+            pintaItem(una, t, ti, k, n++);
+            qs.addView(una, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            secciones.add(una);
+        }
+        if (t.escribir != null) pintaEscribir(contenido, t, ti);
+    }
+
+    void veTeil(int k, final int tarea) {
+        visto = k;
+        if (sonando != null) calla();
+        pinta();
+        scrollIzq.scrollTo(0, 0);
+        scroll.scrollTo(0, 0);
+        if (tarea >= 0) scroll.post(new Runnable() { @Override public void run() {
+            if (tarea < secciones.size()) scroll.scrollTo(0, Math.max(0, secciones.get(tarea).getTop() - UI.dp(ExamenActivity.this, 8)));
+        } });
+    }
+
+    /** Zurück, el resumen de tareas de cada Teil (las contestadas, rellenas; se puede saltar a cualquiera) y Weiter. */
+    void pintaPieEx() {
+        pieEx.removeAllViews();
+        TextView atras = botonPie("Zurück", false), sigue = botonPie(visto + 1 < m.teile.size() ? "Weiter" : "Prüfung beenden", true);
+        atras.setVisibility(visto > 0 ? View.VISIBLE : View.INVISIBLE);
+        atras.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (visto > 0) veTeil(visto - 1, -1); } });
+        sigue.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (visto + 1 < m.teile.size()) veTeil(visto + 1, -1); else confirmaEntrega(); } });
+        if (entregado && visto + 1 >= m.teile.size()) sigue.setVisibility(View.INVISIBLE);
+        pieEx.addView(atras);
+        LinearLayout todas = Plataforma.partes(this);
+        int n = 1;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            Examen.Teil t = m.teile.get(ti);
+            LinearLayout parte = UI.fila(this);
+            parte.setGravity(Gravity.CENTER_VERTICAL);
+            final int q = ti;
+            TextView nom = UI.texto(this, t.titulo, 13.5f, ti == visto ? UI.TINTA : UI.GRIS);
+            if (ti == visto) nom.setTypeface(Typeface.DEFAULT_BOLD);
+            nom.setPadding(UI.dp(this, 4), UI.dp(this, 6), UI.dp(this, 8), UI.dp(this, 6));
+            UI.pulsable(nom);
+            nom.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { veTeil(q, -1); } });
+            parte.addView(nom);
+            for (int k = 0; k < t.items.size(); k++) {
+                final int tarea = k;
+                boolean hecha = contestada(ti, k);
+                int color = entregado ? (bien(ti, k) ? UI.VERDE : UI.ROJO) : UI.AZUL;
+                TextView c = UI.texto(this, String.valueOf(n++), 12.5f, hecha || entregado ? UI.BLANCO : UI.TINTA);
+                c.setGravity(Gravity.CENTER);
+                c.setIncludeFontPadding(false);
+                c.setBackground(hecha || entregado ? UI.redondo(color, 3, this) : UI.borde(UI.BLANCO, UI.GRIS, 3, this));
+                UI.pulsable(c);
+                c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { veTeil(q, tarea); } });
+                parte.addView(c, new LinearLayout.LayoutParams(UI.dp(this, 26), UI.dp(this, 26)));
+                UI.margen(c, this, 0, 0, 4, 0);
+            }
+            todas.addView(parte);
+        }
+        pieEx.addView(todas, UI.lpPeso(1));
+        pieEx.addView(sigue);
+    }
+
+    TextView botonPie(String t, boolean principal) {
+        TextView b = UI.boton(this, t, principal);
+        b.setTextSize(15 * UI.ESCALA);
+        b.setPadding(UI.dp(this, 22), UI.dp(this, 11), UI.dp(this, 22), UI.dp(this, 11));
+        b.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return b;
+    }
+
+    View puntos(Examen.Escribir w) {
+        StringBuilder sb = new StringBuilder();
+        for (String s : w.puntos) { if (sb.length() > 0) sb.append('\n'); sb.append("•  ").append(s); }
+        View c = caja(sb.toString());
+        UI.margen(c, this, 0, 12, 0, 0);
+        return c;
     }
 
     void pintaPestanas() {
@@ -326,7 +513,31 @@ public class ExamenActivity extends Activity {
             View.OnClickListener al = entregado ? null : new View.OnClickListener() {
                 @Override public void onClick(View v) { resp[ti][k] = op; pintaSinSaltar(); }
             };
-            if (dibujos) {
+            if (ancha && !dibujos) {
+                // Como en el examen digital: un círculo que se marca y el texto al lado, sin recuadros.
+                boolean buena = entregado && o == q.c, mala = tuya && !buena;
+                int color = buena ? UI.VERDE : mala ? UI.ROJO : elegida ? UI.AZUL : UI.GRIS;
+                LinearLayout f = UI.fila(this);
+                f.setGravity(Gravity.TOP);
+                f.setPadding(UI.dp(this, letras ? 6 : 24), UI.dp(this, 7), UI.dp(this, letras ? 16 : 10), UI.dp(this, 7));
+                View c = UI.circulo(this, color, elegida || tuya);
+                LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(UI.dp(this, 18), UI.dp(this, 18));
+                lc.topMargin = Math.round(UI.dp(this, 4) * UI.ESCALA);
+                f.addView(c, lc);
+                TextView v = UI.texto(this, (q.o.length == 2 || letras ? "" : (char) ('a' + o) + "   ") + q.o[o], 16, buena || mala ? color : UI.TINTA);
+                f.addView(v, letras ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT) : UI.lpPeso(1));
+                UI.margen(v, this, letras ? 7 : 10, 0, 0, 0);
+                if (al != null) { UI.pulsable(f); f.setOnClickListener(al); }
+                if (prueba && !letras) { if (al != null) v.setOnClickListener(al); Prueba.traducibleLargo(this, v, voz); }
+                if (letras) {
+                    if (fila == null || fila.getChildCount() == 8) {
+                        fila = UI.fila(this);
+                        sec.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                        UI.margen(fila, this, 18, 0, 0, 0);
+                    }
+                    fila.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                } else sec.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            } else if (dibujos) {
                 // Opciones con dibujo: fichas en fila con la letra y el dibujo.
                 if (fila == null || fila.getChildCount() == 4) {
                     fila = UI.fila(this);
@@ -501,13 +712,7 @@ public class ExamenActivity extends Activity {
 
     void pintaEscribir(LinearLayout sec, Examen.Teil t, final int ti) {
         final Examen.Escribir w = t.escribir;
-        if (w.puntos != null) {
-            StringBuilder sb = new StringBuilder();
-            for (String s : w.puntos) { if (sb.length() > 0) sb.append('\n'); sb.append("•  ").append(s); }
-            View c = caja(sb.toString());
-            sec.addView(c);
-            UI.margen(c, this, 0, 12, 0, 0);
-        }
+        if (w.puntos != null && !ancha) sec.addView(puntos(w));
         if (w.min > 0) {
             TextView pal = UI.texto(this, "Schreiben Sie " + w.min + "–" + w.max + " Wörter.", 13.5f, UI.GRIS);
             sec.addView(pal);
@@ -519,7 +724,9 @@ public class ExamenActivity extends Activity {
         e.setHintTextColor(UI.GRIS);
         e.setHint("Escribe aquí…");
         e.setGravity(Gravity.TOP | Gravity.START);
-        e.setMinLines(w.max > 0 && w.max <= 40 ? 5 : 9);
+        // En el ordenador, mientras se escribe, el papel llega casi hasta abajo de la ventana.
+        if (ancha && !entregado) e.setMinimumHeight(Math.max(UI.dp(this, 200), getResources().getDisplayMetrics().heightPixels - UI.dp(this, 330)));
+        else e.setMinLines(w.max > 0 && w.max <= 40 ? 5 : 9);
         e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         e.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 10, this));
         e.setPadding(UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12), UI.dp(this, 12));
@@ -548,12 +755,28 @@ public class ExamenActivity extends Activity {
                 cuenta2.run();
             }
         });
-        if (!entregado) return;
+        if (!entregado) {
+            final org.json.JSONObject antes = Corrector.guardada(this, m.id, ti);
+            if (antes != null) {
+                TextView v = UI.negrita(this, "Ver tu última corrección", 14, UI.VERDE);
+                v.setPadding(0, UI.dp(this, 8), 0, UI.dp(this, 8));
+                UI.pulsable(v);
+                v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                    Hoja h = new Hoja(ExamenActivity.this, null);
+                    Corrector.pinta(ExamenActivity.this, h.cuerpo, antes);
+                    h.muestra();
+                } });
+                sec.addView(v);
+            }
+            return;
+        }
+        if (corregido[ti] != null) Corrector.pinta(this, sec, corregido[ti]);
+        else if (corrigiendo && !escrito[ti].trim().isEmpty()) sec.addView(cargando());
         TextView tm = UI.titulo(this, "Respuesta modelo");
         sec.addView(tm);
         UI.margen(tm, this, 0, 20, 0, 8);
         sec.addView(caja(w.modelo + "\n\n(" + Examen.palabras(w.modelo) + " palabras)"));
-        if (w.revision == null) return;
+        if (w.revision == null || corregido[ti] != null || corrigiendo) return;   // la lista es para corregirse uno mismo
         TextView tr = UI.titulo(this, "Revisa tu texto");
         sec.addView(tr);
         UI.margen(tr, this, 0, 20, 0, 4);
@@ -592,8 +815,39 @@ public class ExamenActivity extends Activity {
             ancho(b);
             return;
         }
+        if (corrigiendo) {
+            LinearLayout f = UI.fila(this);
+            f.setGravity(Gravity.CENTER);
+            f.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 12));
+            android.widget.ProgressBar pb = new android.widget.ProgressBar(this);
+            pb.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(UI.VERDE));
+            f.addView(pb, new LinearLayout.LayoutParams(UI.dp(this, 22), UI.dp(this, 22)));
+            tCorr = UI.texto(this, "", 15, UI.TINTA);
+            f.addView(tCorr);
+            UI.margen(tCorr, this, 12, 0, 0, 0);
+            abajo.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            abajo.removeCallbacks(segundos);
+            segundos.run();
+            return;
+        }
         if (m.escribir() && !guardado) {
-            TextView b = UI.boton(this, "Guardar autoevaluación", true);
+            boolean hayTexto = hayTexto();
+            if (falloCorr != null) {
+                TextView p = UI.texto(this, falloCorr, 14, UI.ROJO);
+                p.setGravity(Gravity.CENTER);
+                ancho(p);
+                UI.margen(p, this, 0, 0, 0, 10);
+            }
+            if (hayTexto) {
+                TextView g = UI.boton(this, falloCorr != null ? "Volver a intentarlo" : "Corregir con Gemini", true);
+                g.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                    if (falloClave || Corrector.clave(ExamenActivity.this).isEmpty())
+                        Corrector.pideClave(ExamenActivity.this, new Runnable() { @Override public void run() { if (!Corrector.clave(ExamenActivity.this).isEmpty()) corrige(); } });
+                    else corrige();
+                } });
+                ancho(g);
+            }
+            TextView b = UI.boton(this, "Guardar autoevaluación", !hayTexto);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 // Autoevaluación de los textos y, si hay formulario, sus respuestas corregidas.
                 int si = correctas(), n = m.numItems();
@@ -602,12 +856,15 @@ public class ExamenActivity extends Activity {
                 pintaSinSaltar();
             } });
             ancho(b);
+            if (hayTexto) UI.margen(b, this, 0, 8, 0, 0);
             return;
         }
         int pct = resultados.isEmpty() ? 0 : resultados.get(resultados.size() - 1)[0];
         boolean ok = tipo == null || pct >= tipo.aprobado;
-        String detalle = m.escribir() ? "Autoevaluación: " + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
-        TextView r = UI.negrita(this, detalle + (ok ? " · aprobado" : " · no aprobado"), 15, ok ? UI.VERDE : UI.ROJO);
+        String detalle = m.escribir() ? (todoCorregido() ? "Nota orientativa: " : "Autoevaluación: ") + pct + " %" : correctas() + " de " + m.numItems() + " correctas · " + pct + " %";
+        // Solo Goethe B1, B2 y C1 aprueban módulo a módulo; en los demás decide el examen entero.
+        String fallo = Examen.modular(m.examen, m.nivel) ? (ok ? " · aprobado" : " · no aprobado") : "";
+        TextView r = UI.negrita(this, detalle + fallo, 15, ok ? UI.VERDE : UI.ROJO);
         r.setGravity(Gravity.CENTER);
         abajo.addView(r);
         UI.margen(r, this, 0, 0, 0, 10);
@@ -622,6 +879,15 @@ public class ExamenActivity extends Activity {
         if (ids.size() == 1) {
             TextView rep = UI.boton(this, "Repetir", false);
             rep.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abre(); } });
+            if (ancha) {   // los dos en una fila, para no quitarle sitio a la corrección
+                abajo.removeView(b);
+                LinearLayout f = UI.fila(this);
+                f.addView(rep, UI.lpPeso(1));
+                f.addView(b, UI.lpPeso(1));
+                UI.margen(b, this, 10, 0, 0, 0);
+                abajo.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                return;
+            }
             ancho(rep);
             UI.margen(rep, this, 0, 8, 0, 0);
         }
@@ -643,6 +909,16 @@ public class ExamenActivity extends Activity {
         return a;
     }
 
+    /** Porcentaje de los puntos: en telc cada Teil vale lo que en el examen oficial. */
+    int notaTest() {
+        float tiene = 0, max = 0;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            float v = Examen.valor(m, ti);
+            for (int k = 0; k < m.teile.get(ti).items.size(); k++) { max += v; if (bien(ti, k)) tiene += v; }
+        }
+        return Math.round(100f * tiene / Math.max(1, max));
+    }
+
     void confirmaEntrega() {
         int total = m.numItems(), hechas = 0;
         for (int ti = 0; ti < resp.length; ti++) for (int k = 0; k < resp[ti].length; k++) if (contestada(ti, k)) hechas++;
@@ -655,14 +931,147 @@ public class ExamenActivity extends Activity {
     void entrega() {
         if (entregado) return;
         entregado = true;
+        if (!m.escribir()) visto = 0;   // la corrección se lee desde el principio
         calla();
         tReloj.removeCallbacks(reloj);
         long usado = Math.max(0, m.minutos * 60L - Math.max(0, fin - System.currentTimeMillis()) / 1000);
         tReloj.setText(usado / 60 + " min");
         tReloj.setTextColor(UI.GRIS);
-        if (!m.escribir()) apunta(Math.round(100f * correctas() / Math.max(1, m.numItems())));
+        if (!m.escribir()) apunta(notaTest());
+        if (hayTexto() && !Corrector.clave(this).isEmpty()) { corrige(); return; }
         pinta();
         scroll.post(new Runnable() { @Override public void run() { scroll.smoothScrollTo(0, 0); } });
+    }
+
+    // ------------------------------------------------------------------ corrección con Gemini
+
+    boolean falloClave;
+
+    /** Cuenta los segundos mientras Gemini corrige. */
+    final Runnable segundos = new Runnable() { @Override public void run() {
+        if (!corrigiendo || !UI.viva(ExamenActivity.this)) return;
+        long s = (android.os.SystemClock.elapsedRealtime() - corrDesde) / 1000;
+        int van = 0, total = 0;
+        for (int ti = 0; ti < escrito.length; ti++)
+            if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty()) { total++; if (corregido[ti] != null) van++; }
+        tCorr.setText((s >= 45 ? "Está tardando más de lo normal…" : total > 1 ? "Corrigiendo texto " + Math.min(total, van + 1) + " de " + total + "…" : "Corrigiendo tu texto…") + "  " + s + " s");
+        abajo.postDelayed(this, 1000);
+    } };
+
+    /** Hueco de la corrección mientras llega: renglones grises que laten. */
+    View cargando() {
+        LinearLayout c = UI.columna(this);
+        TextView t = UI.titulo(this, "Corrección");
+        c.addView(t);
+        UI.margen(t, this, 0, 22, 0, 12);
+        float[] largo = {0.4f, 1f, 0.92f, 0.65f};
+        for (int i = 0; i < largo.length; i++) {
+            LinearLayout f = UI.fila(this);
+            View v = new View(this);
+            v.setBackground(UI.redondo(UI.LINEA, 4, this));
+            f.addView(v, new LinearLayout.LayoutParams(0, UI.dp(this, i == 0 ? 18 : 12), largo[i]));
+            if (largo[i] < 1) f.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1 - largo[i]));
+            c.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(f, this, 0, i == 0 ? 0 : 12, 0, 0);
+            android.view.animation.AlphaAnimation an = new android.view.animation.AlphaAnimation(1f, 0.35f);
+            an.setDuration(800);
+            an.setStartOffset(i * 120);
+            an.setRepeatMode(android.view.animation.Animation.REVERSE);
+            an.setRepeatCount(android.view.animation.Animation.INFINITE);
+            v.startAnimation(an);
+        }
+        c.setTag("cargando");
+        return c;
+    }
+
+    /** Baja hasta donde va a salir la corrección. */
+    void bajaACorreccion() {
+        scroll.post(new Runnable() { @Override public void run() {
+            View c = contenido.findViewWithTag("cargando");
+            if (c == null) { scroll.smoothScrollTo(0, 0); return; }   // ya estaba corregido
+            android.graphics.Rect q = new android.graphics.Rect(0, 0, c.getWidth(), c.getHeight());
+            contenido.offsetDescendantRectToMyCoords(c, q);
+            // Un tercio de pantalla por encima, para seguir viendo el final del texto propio.
+            scroll.smoothScrollTo(0, Math.max(0, q.top - scroll.getHeight() / 3));
+        } });
+    }
+
+    boolean hayTexto() {
+        for (int ti = 0; ti < escrito.length; ti++) if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty()) return true;
+        return false;
+    }
+
+    /** Todos los textos escritos tienen corrección (los Teile en blanco no se mandan: cuentan 0). */
+    boolean todoCorregido() {
+        if (!hayTexto()) return false;
+        for (int ti = 0; ti < escrito.length; ti++)
+            if (m.teile.get(ti).escribir != null && !escrito[ti].trim().isEmpty() && corregido[ti] == null) return false;
+        return true;
+    }
+
+    /** Corrige los Teile que falten, uno detrás de otro, y al acabar apunta la nota. */
+    void corrige() {
+        if (corrigiendo || guardado) return;
+        corrigiendo = true;
+        corrDesde = android.os.SystemClock.elapsedRealtime();
+        falloCorr = null;
+        falloClave = false;
+        final Examen.Modelo mo = m;
+        final int tu = turno;
+        final String[] textos = escrito.clone();
+        final boolean[] hecho = new boolean[textos.length];
+        for (int ti = 0; ti < textos.length; ti++) {
+            hecho[ti] = corregido[ti] != null || mo.teile.get(ti).escribir == null || textos[ti].trim().isEmpty();
+            if (hecho[ti]) continue;
+            // Mismo texto que la última vez: vale la corrección guardada, sin gastar otra petición.
+            org.json.JSONObject g = Corrector.guardada(this, mo.id, ti);
+            if (Corrector.vale(g, textos[ti])) { corregido[ti] = g; hecho[ti] = true; }
+        }
+        pintaSinSaltar();
+        bajaACorreccion();
+        final android.content.Context app = getApplicationContext();
+        new Thread(new Runnable() { @Override public void run() {
+            Corrector.Fallo mal = null;
+            for (int ti = 0; ti < textos.length && mal == null; ti++) {
+                if (hecho[ti]) continue;
+                try {
+                    final org.json.JSONObject c = Corrector.corrige(app, mo, ti, textos[ti]);
+                    final int k = ti;
+                    runOnUiThread(new Runnable() { @Override public void run() {
+                        if (tu != turno || !UI.viva(ExamenActivity.this)) return;
+                        corregido[k] = c;
+                        pintaSinSaltar();
+                    } });
+                } catch (Corrector.Fallo e) {
+                    mal = e;
+                } catch (RuntimeException e) {
+                    android.util.Log.e("Memo", "corregir", e);
+                    mal = new Corrector.Fallo("No se ha podido corregir el texto. Prueba otra vez.", false, false);
+                }
+            }
+            final Corrector.Fallo f = mal;
+            runOnUiThread(new Runnable() { @Override public void run() {
+                if (tu != turno || !UI.viva(ExamenActivity.this)) return;
+                corrigiendo = false;
+                if (f != null) { falloCorr = f.getMessage(); falloClave = f.clave; }
+                else apunta(notaCorregida());
+                pintaSinSaltar();
+            } });
+        } }, "memo-corrector").start();
+    }
+
+    /** Porcentaje de los puntos del módulo: los textos según su baremo y los formularios a punto por hueco. */
+    int notaCorregida() {
+        double tiene = 0, max = 0;
+        for (int ti = 0; ti < m.teile.size(); ti++) {
+            Examen.Teil t = m.teile.get(ti);
+            if (t.escribir != null) {
+                if (corregido[ti] != null) { double[] p = Corrector.puntos(corregido[ti]); tiene += p[0]; max += p[1]; }
+                else max += Baremo.de(m, m.practica && m.teil > 0 ? m.teil : ti + 1, t.escribir).maximo();   // en blanco
+            }
+            for (int k = 0; k < t.items.size(); k++) { max++; if (bien(ti, k)) tiene++; }
+        }
+        return (int) Math.round(100 * tiene / Math.max(1, max));
     }
 
     void apunta(int pct) {
@@ -677,6 +1086,7 @@ public class ExamenActivity extends Activity {
         tPrueba.setVisibility(View.GONE);
         tReloj.setText("");
         pestanas.removeAllViews();
+        if (ancha) { for (View v : new View[]{enunciado, scrollIzq, pieEx}) v.setVisibility(View.GONE); abajo.setVisibility(View.VISIBLE); }
         contenido.removeAllViews();
         abajo.removeAllViews();
         TextView t = UI.negrita(this, "Resultado", 22, UI.TINTA);
@@ -700,7 +1110,19 @@ public class ExamenActivity extends Activity {
         }
         if (!resultados.isEmpty()) {
             int media = Math.round(suma / (float) resultados.size());
-            TextView r = UI.texto(this, "Media: " + media + " %. Para aprobar hace falta al menos un " + (tipo == null ? 60 : tipo.aprobado) + " %.", 14, UI.GRIS);
+            Examen.Modelo s = Examen.modelo(ids.get(0));
+            String fin;
+            if (Examen.modular(s.examen, s.nivel)) fin = "Media: " + media + " %. Cada módulo se aprueba por separado, con un " + (tipo == null ? 60 : tipo.aprobado) + " %.";
+            else {
+                List<String> mods = new ArrayList<>();
+                List<Integer> pcts = new ArrayList<>();
+                for (int i = 0; i < ids.size() && i < resultados.size(); i++) { mods.add(Examen.modelo(ids.get(i)).modulo); pcts.add(resultados.get(i)[0]); }
+                Examen.Conjunto c = Examen.conjunto(s.examen, s.nivel, mods, pcts);
+                boolean todos = Examen.nivelCompleto(s.examen, s.nivel, mods);
+                if (todos) contenido.addView(UI.negrita(this, c.ok ? "Escrito aprobado" : "Escrito no aprobado", 16, c.ok ? UI.VERDE : UI.ROJO));
+                fin = todos ? c.texto : "Media: " + media + " %. Este examen se aprueba por el conjunto de todas las partes.";
+            }
+            TextView r = UI.texto(this, fin, 14, UI.GRIS);
             contenido.addView(r);
             UI.margen(r, this, 0, 14, 0, 0);
         }
@@ -853,9 +1275,9 @@ public class ExamenActivity extends Activity {
     // ------------------------------------------------------------------ ayudas
 
     void pintaSinSaltar() {
-        final int y = scroll.getScrollY();
+        final int y = scroll.getScrollY(), yi = ancha ? scrollIzq.getScrollY() : 0;
         pinta();
-        scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); } });
+        scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); if (ancha) scrollIzq.scrollTo(0, yi); } });
     }
 
     View caja(String texto) {

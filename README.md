@@ -10,7 +10,7 @@ Herramientas (Debian/Ubuntu):
 
     apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23 default-jdk
 
-Firma: `memo.keystore` y `firma.env` (contraseña) están en el repo, por eso tiene que seguir siendo privado. Sin esta llave el APK no se instala encima de la app que ya está en el móvil.
+Firma: desde la 4.35 la llave (`memo2.keystore`) y su contraseña (`firma2.env`) están fuera del repo; `build.sh` las busca en la carpeta `MEMO_FIRMA`. Sin esa llave el APK no se instala encima de la app que ya está en el móvil.
 
     ./build.sh      # deja el APK en out/Memo.apk
 

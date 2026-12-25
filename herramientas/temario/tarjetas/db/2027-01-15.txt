@@ -6,4 +6,11 @@
 + GRANT **da** acceso; máscaras y filtros lo **recortan**.
 
 # Pesos del examen
-+ S1 6% · S2 21% · S3 22% · S4 16% · S5 10% · S6 10% · S7 15%. **S2 y S3** suman casi la mitad.
++ ~ S1 | 6 %
++ ~ S2 | 21 %
++ ~ S3 | 22 %
++ ~ S4 | 16 %
++ ~ S5 | 10 %
++ ~ S6 | 10 %
++ ~ S7 | 15 %
++ **S2 y S3** suman casi la mitad.

@@ -39,7 +39,7 @@ public class GramaticaActivity extends Activity {
     LinearLayout contenido, pie;
     ScrollView scroll;
     TextView titulo;
-    boolean practica;
+    boolean practica, ancha;   // ancha: en el ordenador, la teoría en hojas y los ejercicios en una columna centrada
     TextToSpeech tts;
     boolean ttsListo;
     final Prueba.Voz voz = new Prueba.Voz() {
@@ -76,6 +76,8 @@ public class GramaticaActivity extends Activity {
         Prueba.carga(this);
         tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { @Override public void onInit(int st) { ttsListo = st == TextToSpeech.SUCCESS; } });
 
+        ancha = Plataforma.ancho(this);
+        if (ancha) Plataforma.ventanaEntera(this);
         LinearLayout raiz = UI.columna(this);
         raiz.setBackgroundColor(UI.BLANCO);
         LinearLayout cab = UI.fila(this);
@@ -86,15 +88,24 @@ public class GramaticaActivity extends Activity {
         cab.addView(atras);
         titulo = UI.texto(this, repaso ? "Repaso" : (practica ? "Practicar · " : "Gramática · ") + (tema != null ? tema.nivel : nivel), 15, UI.GRIS);
         cab.addView(titulo, UI.lpPeso(1));
+        if (repaso) {
+            tDeshacer = UI.icono(this, "deshacer");
+            tDeshacer.setContentDescription("Deshacer");
+            tDeshacer.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { deshacer(); } });
+            cab.addView(tDeshacer);
+            cab.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6));
+        }
         raiz.addView(cab);
         raiz.addView(UI.linea(this));
         scroll = new ScrollView(this);
-        contenido = UI.columna(this);
-        contenido.setPadding(UI.dp(this, 20), UI.dp(this, 18), UI.dp(this, 20), UI.dp(this, 32));
-        scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        contenido = practica || repaso ? Plataforma.tope(this, 760) : Plataforma.hojas(this);
+        View lector = practica || repaso ? null : Plataforma.lector(this, contenido);   // ordenador: la teoría en hojas, de una en una o de dos en dos
+        if (lector == null) contenido.setPadding(UI.dp(this, ancha ? 48 : 20), UI.dp(this, ancha ? 28 : 18), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 32));
+        if (lector == null) scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        else scroll = (ScrollView) contenido.getParent();
+        raiz.addView(lector == null ? scroll : lector, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         // Botón fijo abajo: «Practicar» en la teoría, «Siguiente» en la práctica.
-        pie = UI.columna(this);
+        pie = Plataforma.tope(this, 720);
         pie.setPadding(UI.dp(this, 20), UI.dp(this, 10), UI.dp(this, 20), UI.dp(this, 14));
         raiz.addView(UI.linea(this));
         raiz.addView(pie);
@@ -161,9 +172,9 @@ public class GramaticaActivity extends Activity {
             t.setTypeface(t.getTypeface(), Typeface.BOLD);
             contenido.addView(t);
             UI.margen(t, this, 0, 3, 0, 6);
-            LinearLayout caja = UI.columna(this);
+            LinearLayout caja = ancha ? contenido : UI.columna(this);   // en hojas, pieza a pieza, para que cada una caiga donde quepa
             Temario.pinta(this, caja, d.b, color);
-            contenido.addView(caja, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (!ancha) contenido.addView(caja, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             TextView abre = UI.texto(this, "Soluciones y ejercicios de este día  ›", 15, color);
             abre.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 6));
             UI.pulsable(abre);
@@ -306,6 +317,9 @@ public class GramaticaActivity extends Activity {
         tarjeta();
     }
 
+    /** Tamaño de letra de los ejercicios: en el ordenador, un cuarto mayor. */
+    float g(float sp) { return ancha ? sp * 1.25f : sp; }
+
     /** Barra fina de avance arriba de la tarjeta. */
     void avance(final float hecho) {
         View avance = new View(this) {
@@ -316,6 +330,7 @@ public class GramaticaActivity extends Activity {
             }
         };
         contenido.addView(avance, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 3)));
+        if (ancha) UI.margen(avance, this, 0, 0, 0, 40);
     }
 
     /** La frase con el hueco: vacío, o relleno con la respuesta en verde. */
@@ -353,9 +368,10 @@ public class GramaticaActivity extends Activity {
         TextView te = UI.texto(this, t.titulo + (mezcla && "Todos".equals(nivel) ? " · " + t.nivel : ""), 13, UI.GRIS);
         contenido.addView(te);
         UI.margen(te, this, 0, 14, 0, 0);
-        TextView fr = frase(e, hecho, 21);
+        TextView fr = frase(e, hecho, g(21));
         contenido.addView(fr);
         UI.margen(fr, this, 0, 18, 0, 22);
+        LinearLayout der = contenido;
         int[] ord = ordenDe(c);
         for (final int o : ord) {
             int fondo = UI.BLANCO, borde = UI.BORDE, color = UI.TINTA;
@@ -365,7 +381,7 @@ public class GramaticaActivity extends Activity {
                 else if (o == elegida) { fondo = UI.ROJO_SUAVE; borde = UI.ROJO; color = UI.ROJO; marca = "✗  "; }
                 else color = UI.GRIS;
             }
-            TextView op = UI.texto(this, marca + e.opciones[o], 17, color);
+            TextView op = UI.texto(this, marca + e.opciones[o], g(17), color);
             op.setPadding(UI.dp(this, 16), UI.dp(this, 13), UI.dp(this, 16), UI.dp(this, 13));
             android.graphics.drawable.GradientDrawable g = UI.redondo(fondo, 10, this);
             g.setStroke(UI.dp(this, hecho && (o == e.correcta || o == elegida) ? 2 : 1), borde);
@@ -378,7 +394,7 @@ public class GramaticaActivity extends Activity {
                     tarjeta();
                 } });
             }
-            contenido.addView(op, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            der.addView(op, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             UI.margen(op, this, 0, 8, 0, 0);
         }
         if (hecho) {
@@ -386,12 +402,12 @@ public class GramaticaActivity extends Activity {
             x.setSpan(new ForegroundColorSpan(ok ? UI.VERDE : UI.ROJO), 0, x.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             x.setSpan(new StyleSpan(Typeface.BOLD), 0, x.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             x.append(e.explicacion);
-            TextView ex = UI.texto(this, "", 15.5f, UI.TINTA);
+            TextView ex = UI.texto(this, "", g(15.5f), UI.TINTA);
             ex.setText(x);
             ex.setLineSpacing(UI.dp(this, 3), 1f);
-            contenido.addView(ex);
+            der.addView(ex);
             UI.margen(ex, this, 0, 18, 0, 0);
-            if (mezcla) enlaceTeoria(t);
+            if (mezcla) enlaceTeoria(t, der);
             TextView sig = UI.boton(this, pos + 1 < cola.size() ? "Siguiente" : "Ver resultado", true);
             sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { pos++; elegida = -1; tarjeta(); } });
             pie.addView(sig, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -403,14 +419,14 @@ public class GramaticaActivity extends Activity {
     }
 
     /** «Ver la teoría de …»: abre el tema sin perder la tanda. */
-    void enlaceTeoria(final Lecciones.Tema t) {
+    void enlaceTeoria(final Lecciones.Tema t, LinearLayout donde) {
         TextView v = UI.texto(this, "Ver la teoría: " + t.titulo, 14.5f, UI.VERDE);
         v.setPadding(0, UI.dp(this, 12), 0, UI.dp(this, 6));
         UI.pulsable(v);
         v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
             startActivity(new Intent(GramaticaActivity.this, GramaticaActivity.class).putExtra("id", t.id));
         } });
-        contenido.addView(v);
+        donde.addView(v);
     }
 
     void resumen() {
@@ -457,7 +473,7 @@ public class GramaticaActivity extends Activity {
             TextView h = UI.texto(this, "Temas que fallaste", 13, UI.GRIS);
             contenido.addView(h);
             UI.margen(h, this, 0, 22, 0, 0);
-            for (Lecciones.Tema m : malos) enlaceTeoria(m);
+            for (Lecciones.Tema m : malos) enlaceTeoria(m, contenido);
         }
         if (!fallos.isEmpty()) {
             final List<int[]> f = new ArrayList<>(fallos);
@@ -496,7 +512,32 @@ public class GramaticaActivity extends Activity {
         tarjetaRepaso();
     }
 
+    View tDeshacer;
+    /** Repaso: cómo estaba todo antes de cada respuesta, para volver a la tarjeta anterior. {cola, pos, vistas, otraVez, clave, caja y día (null = nueva), historial}. */
+    final List<Object[]> pila = new ArrayList<>();
+
+    @SuppressWarnings("unchecked")
+    void deshacer() {
+        if (vuelta) vuelta = false;
+        else {
+            if (pila.isEmpty()) return;
+            Object[] x = pila.remove(pila.size() - 1);
+            Ajustes aj = Col.get(this).aj;
+            cola = (List<int[]>) x[0];
+            pos = (Integer) x[1];
+            vistas = (Integer) x[2];
+            otraVez = (Integer) x[3];
+            if (x[5] == null) srs.remove((String) x[4]); else srs.put((String) x[4], (int[]) x[5]);
+            Lecciones.guardaSrs(aj, srs);
+            aj.pon("gramHist", (String) x[6]);
+        }
+        tarjetaRepaso();
+    }
+
     void tarjetaRepaso() {
+        boolean hay = vuelta || !pila.isEmpty();
+        tDeshacer.setEnabled(hay);
+        tDeshacer.setAlpha(hay ? 1f : 0.25f);
         contenido.removeAllViews();
         pie.removeAllViews();
         scroll.scrollTo(0, 0);
@@ -517,12 +558,13 @@ public class GramaticaActivity extends Activity {
         TextView tt = UI.texto(this, t.titulo + (st == null ? "  ·  nueva" : ""), 14, UI.GRIS);
         contenido.addView(tt);
         UI.margen(tt, this, 0, 3, 0, 0);
-        TextView fr = frase(e, vuelta, 23);
+        TextView fr = frase(e, vuelta, g(23));
         contenido.addView(fr);
         UI.margen(fr, this, 0, 26, 0, 0);
         if (!vuelta) {
+            LinearLayout lado = contenido;
             TextView q = UI.texto(this, "Piensa qué va en el hueco y luego mira la respuesta.", 14, UI.GRIS);
-            contenido.addView(q);
+            lado.addView(q);
             UI.margen(q, this, 0, 24, 0, 0);
             // Pista: las opciones, solo si las pides.
             final TextView pista = UI.texto(this, "Ver opciones", 14.5f, UI.VERDE);
@@ -535,19 +577,20 @@ public class GramaticaActivity extends Activity {
                 pista.setTextColor(UI.TINTA);
                 pista.setOnClickListener(null);
             } });
-            contenido.addView(pista);
+            lado.addView(pista);
             TextView ver = UI.boton(this, "Mostrar respuesta", true);
             ver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { vuelta = true; tarjetaRepaso(); } });
             pie.addView(ver, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return;
         }
+        LinearLayout der = contenido;
         View sep = UI.linea(this);
         contenido.addView(sep);
         UI.margen(sep, this, 0, 22, 0, 16);
-        TextView ex = UI.texto(this, e.explicacion, 15.5f, UI.TINTA);
+        TextView ex = UI.texto(this, e.explicacion, g(15.5f), UI.TINTA);
         ex.setLineSpacing(UI.dp(this, 3), 1f);
-        contenido.addView(ex);
-        enlaceTeoria(t);
+        der.addView(ex);
+        enlaceTeoria(t, der);
         // Otra vez · Bien · Fácil, con cuándo vuelve cada una (como en el estudio de tarjetas).
         LinearLayout fila = UI.fila(this);
         String[] nom = {"Otra vez", "Bien", "Fácil"};
@@ -569,6 +612,7 @@ public class GramaticaActivity extends Activity {
             UI.pulsable(b);
             final int diasF = dias;
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                pila.add(new Object[]{new ArrayList<>(cola), pos, vistas, otraVez, clave, st, Col.get(GramaticaActivity.this).aj.texto("gramHist", "")});
                 srs.put(clave, new int[]{resp == 0 ? 0 : Math.max(1, caja), Lecciones.hoy() + diasF});
                 Lecciones.guardaSrs(Col.get(GramaticaActivity.this).aj, srs);
                 Lecciones.anotaHist(Col.get(GramaticaActivity.this).aj, t.id, resp == 0 ? 0 : 1, 1);

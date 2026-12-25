@@ -83,6 +83,10 @@ public class Importa {
                 }
             }
         }
+        // Una copia de Memo trae además la gramática, los temarios y los exámenes.
+        JSONObject pro = null;
+        ZipEntry pe = zip.getEntry(Progreso.ENTRADA);
+        if (pe != null) try (InputStream in = zip.getInputStream(pe)) { pro = new JSONObject(new String(lee(in), "UTF-8")); }
         zip.close();
         tmp.delete();
 
@@ -91,25 +95,12 @@ public class Importa {
         File destino = Col.fichero(ctx);
         if (sustituir || col.vacia()) {
             compruebaColeccion(base);   // antes de tocar la tuya
-            File antes = new File(destino.getPath() + ".antes");
-            synchronized (col) {
-                col.cierra();
-                antes.delete();
-                if (destino.exists() && !destino.renameTo(antes)) throw new Exception("No he podido apartar tu colección actual.");
-                new File(destino.getPath() + "-journal").delete();
-                new File(destino.getPath() + "-wal").delete();
-                if (!base.renameTo(destino)) {
-                    try (InputStream in = new java.io.FileInputStream(base); OutputStream out = new FileOutputStream(destino)) { copia(in, out); }
-                    base.delete();
-                }
-                col.abre();
-                if (col.vacia() && antes.exists()) {   // la nueva no abre: se vuelve a la de antes
-                    destino.delete();
-                    antes.renameTo(destino);
-                    col.abre();
-                    throw new Exception("La colección del archivo está dañada. Se mantiene la tuya.");
-                }
-            }
+            boolean habia = !col.vacia();
+            pon(ctx, col, base, ".antes");
+            if (pro != null) Progreso.guarda(ctx, sustituir && habia ? pro : Progreso.junta(Progreso.lee(ctx), pro, null, true));
+        } else if (pro != null) {
+            // Copia entera de Memo sobre lo que ya hay: de cada tarjeta queda el progreso más reciente y se suman los repasos.
+            return juntaCopia(ctx, col, base, pro, media);
         } else {
             int[] nuevas = mezcla(col, base);
             base.delete();
@@ -122,8 +113,55 @@ public class Importa {
             return "Añadidas " + nuevas[0] + " notas y " + nuevas[1] + " tarjetas nuevas (de " + notas + " notas del archivo), con " + media + " archivos de audio e imagen." + fotos;
         }
         if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
-        ajustesDeAnki(col);
-        return notas + " notas, " + cartas + " tarjetas, " + repasos + " repasos y " + media + " archivos de audio e imagen.";
+        if (pro == null) ajustesDeAnki(col);
+        return notas + " notas, " + cartas + " tarjetas, " + repasos + " repasos y " + media + " archivos de audio e imagen."
+                + (pro == null ? "" : " También el progreso de gramática, temarios y exámenes.");
+    }
+
+    private static String juntaCopia(Context ctx, Col col, File base, JSONObject pro, int media) throws Exception {
+        for (int vez = 0; vez < 3; vez++) {
+            Nube.Foto yo = Nube.foto(ctx, "import_aqui.anki2");
+            File otra = new File(ctx.getCacheDir(), "import_otra.anki2");
+            try {
+                Nube.duplica(base, otra);
+                Junta j = Junta.mezcla(yo.col, otra, null, false, false);
+                if (Nube.aplica(ctx, yo.col, Progreso.junta(yo.pro, pro, null, false), yo.sello) == null) continue;   // algo ha cambiado a la vez
+                base.delete();
+                return "Juntado con lo que ya tenías: " + j.notasDelOtro + " notas nuevas, " + j.repasosDelOtro + " repasos que faltaban y " + media
+                        + " archivos de audio e imagen. También el progreso de gramática, temarios y exámenes. De cada tarjeta queda lo más reciente.";
+            } finally { yo.col.delete(); otra.delete(); }
+        }
+        throw new Exception("Algo ha cambiado mientras se importaba. Prueba otra vez.");
+    }
+
+    /** Pone otra colección en lugar de la actual, que queda al lado con ese sufijo. Si la nueva no abre, vuelve la de antes. */
+    static void pon(Context ctx, Col col, File nueva, String sufijo) throws Exception {
+        File destino = Col.fichero(ctx), antes = new File(destino.getPath() + sufijo);
+        synchronized (col) {
+            col.cierra();
+            antes.delete();
+            if (destino.exists() && !destino.renameTo(antes)) { col.abre(); throw new Exception("No he podido apartar tu colección actual."); }
+            new File(destino.getPath() + "-journal").delete();
+            new File(destino.getPath() + "-wal").delete();
+            try {
+                if (!nueva.renameTo(destino)) { Nube.duplica(nueva, destino); nueva.delete(); }
+            } catch (Exception e) { vuelve(ctx, col, sufijo); throw e; }
+            col.abre();
+            if (col.vacia() && antes.exists()) {
+                vuelve(ctx, col, sufijo);
+                throw new Exception("La colección del archivo está dañada. Se mantiene la tuya.");
+            }
+        }
+    }
+
+    static void vuelve(Context ctx, Col col, String sufijo) {
+        File destino = Col.fichero(ctx), antes = new File(destino.getPath() + sufijo);
+        synchronized (col) {
+            col.cierra();
+            destino.delete();
+            antes.renameTo(destino);
+            col.abre();
+        }
     }
 
     static void compruebaColeccion(File f) throws Exception {
@@ -208,7 +246,7 @@ public class Importa {
         try (Cursor c = col.db.rawQuery("SELECT dconf FROM col", null)) {
             c.moveToFirst();
             JSONObject todos = new JSONObject(c.getString(0));
-            JSONObject o = todos.has("1") ? todos.getJSONObject("1") : todos.getJSONObject(todos.keys().next());
+            JSONObject o = todos.has("1") ? todos.getJSONObject("1") : todos.getJSONObject((String) todos.keys().next());
             JSONObject n = o.getJSONObject("new"), r = o.getJSONObject("rev"), l = o.getJSONObject("lapse");
             col.aj.pon("nuevas", n.optInt("perDay", 20));
             col.aj.pon("repasos", r.optInt("perDay", 200));
@@ -258,6 +296,9 @@ public class Importa {
             try (InputStream in = new java.io.FileInputStream(copiaCol)) { copia(in, z); }
             finally { copiaCol.delete(); }
             z.closeEntry();
+            z.putNextEntry(new ZipEntry(Progreso.ENTRADA));   // Anki no la mira
+            z.write(Progreso.lee(ctx).toString().getBytes("UTF-8"));
+            z.closeEntry();
             for (int i = 0; i < fs.length; i++) {
                 if (i % 100 == 0) av.paso("Copiando audio e imágenes… " + i + " de " + fs.length);
                 z.putNextEntry(new ZipEntry(String.valueOf(i)));
@@ -267,8 +308,8 @@ public class Importa {
             av.paso("Terminando…");
             z.finish();
         }
-        if (!conMedia) return "Tus tarjetas y su progreso, sin audio ni imágenes.";
-        return "Tus tarjetas, su progreso y " + fs.length + " archivos de audio e imagen.";
+        if (!conMedia) return "Tus tarjetas y todo tu progreso (también gramática, temarios y exámenes), sin audio ni imágenes.";
+        return "Tus tarjetas, todo tu progreso (también gramática, temarios y exámenes) y " + fs.length + " archivos de audio e imagen.";
     }
 
     static OutputStream abreSalida(Context ctx, Uri uri) throws Exception {
@@ -282,13 +323,17 @@ public class Importa {
     /** Copia coherente de la colección (sin cambios a medio escribir). */
     static File instantanea(Context ctx, Col col) throws Exception {
         File out = new File(ctx.getCacheDir(), "export.anki2");
+        instantanea(ctx, col, out);
+        return out;
+    }
+
+    static void instantanea(Context ctx, Col col, File out) throws Exception {
         out.delete();
         synchronized (col) {
             if (col.db == null) throw new Exception("No hay ninguna colección que exportar.");
             try { col.db.rawQuery("PRAGMA wal_checkpoint(FULL)", null).close(); } catch (Exception e) { /* sin WAL */ }
             try (InputStream in = new java.io.FileInputStream(Col.fichero(ctx)); OutputStream o = new FileOutputStream(out)) { copia(in, o); }
         }
-        return out;
     }
 
     /** Exporta un mazo (con sus submazos) como .apkg: notas, tarjetas, progreso y su multimedia. */

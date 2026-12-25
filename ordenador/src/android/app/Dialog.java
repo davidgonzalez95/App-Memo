@@ -1,0 +1,5 @@
+package android.app;
+
+import android.content.*; import android.view.*;
+public class Dialog implements DialogInterface { final Window w; View v; boolean cancelable = true, fuera = true; OnDismissListener o; escritorio.Capa c; public Dialog(Context x) { w = new Window(x); } public Window getWindow() { return w; } public boolean requestWindowFeature(int f) { return true; } public void setCancelable(boolean b) { cancelable = b; } public void setCanceledOnTouchOutside(boolean b) { fuera = b; } public void setContentView(View x) { v = x; } public void setOnDismissListener(OnDismissListener l) { o = l; } public boolean isShowing() { return c != null; }
+    public void show() { if (c != null) return; c = new escritorio.Capa(v); c.w = w.ancho; c.h = w.alto; c.gravedad = w.gravedad; c.velo = w.velo; c.alCerrar = () -> { if (cancelable) dismiss(); }; escritorio.Ventana.pon(c); } public void dismiss() { if (c == null) return; escritorio.Ventana.quita(c); c = null; if (o != null) o.onDismiss(this); } }

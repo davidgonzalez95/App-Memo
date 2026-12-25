@@ -188,6 +188,7 @@ public class Prueba {
     /** La tarjeta que sale junto a lo seleccionado, debajo (o encima si no cabe). */
     static class Flotante {
         final Activity a;
+        final View ancla;
         final android.widget.PopupWindow pw;
         final android.widget.ScrollView sv;
         final LinearLayout card;
@@ -195,10 +196,11 @@ public class Prueba {
 
         Flotante(Activity a, View ancla, int arriba, int abajo) {
             this.a = a;
+            this.ancla = ancla;
             this.arriba = arriba;
             this.abajo = abajo;
             android.util.DisplayMetrics dm = a.getResources().getDisplayMetrics();
-            ancho = Math.min(dm.widthPixels - UI.dp(a, 24), UI.dp(a, 460));
+            ancho = Math.min(Plataforma.anchoVentana(a) - UI.dp(a, 24), UI.dp(a, 460));
             card = UI.columna(a);
             card.setPadding(UI.dp(a, 18), UI.dp(a, 16), UI.dp(a, 18), UI.dp(a, 16));
             sv = new android.widget.ScrollView(a);
@@ -221,7 +223,7 @@ public class Prueba {
             android.util.DisplayMetrics dm = a.getResources().getDisplayMetrics();
             card.measure(View.MeasureSpec.makeMeasureSpec(ancho, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             int h = card.getMeasuredHeight(), sep = UI.dp(a, 8), margen = UI.dp(a, 28);
-            int x = (dm.widthPixels - ancho) / 2, y;
+            int x = Plataforma.xFlotante(a, ancla, ancho), y;
             int bajo = dm.heightPixels - margen - (abajo + sep), alto = arriba - sep - margen;
             if (h <= bajo) y = abajo + sep;
             else if (h <= alto) y = arriba - sep - h;

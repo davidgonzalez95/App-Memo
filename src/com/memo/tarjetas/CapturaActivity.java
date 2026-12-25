@@ -90,7 +90,7 @@ public class CapturaActivity extends Activity {
             titulo.setText("Imagen compartida");
             if (b == null) abre((Uri) i.getParcelableExtra(Intent.EXTRA_STREAM), i.getType());
         } else if ("camara".equals(modo)) {
-            titulo.setText("Hacer foto");
+            titulo.setText(Plataforma.ORDENADOR ? "Pegar imagen" : "Hacer foto");
             if (b == null) camara();
         } else {
             titulo.setText("PDF o imagen");
@@ -127,7 +127,7 @@ public class CapturaActivity extends Activity {
         if (req == CAMARA) {
             java.io.File f = Fotos.archivo(this);
             if (res != RESULT_OK || !f.exists() || f.length() == 0) { if (contenido.getChildCount() == 0) finish(); return; }
-            titulo.setText("Hacer foto");
+            titulo.setText(Plataforma.ORDENADOR ? "Pegar imagen" : "Hacer foto");
             leeImagen(f);
         } else if (req == ARCHIVO) {
             if (res != RESULT_OK || data == null || data.getData() == null) { if (contenido.getChildCount() == 0) finish(); return; }
@@ -271,7 +271,7 @@ public class CapturaActivity extends Activity {
             final String q = bs[k][1];
             TextView b = UI.boton(this, bs[k][0], k == 0);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-                if (q.equals("c")) { titulo.setText("Hacer foto"); camara(); }
+                if (q.equals("c")) { titulo.setText(Plataforma.ORDENADOR ? "Pegar imagen" : "Hacer foto"); camara(); }
                 else if (q.equals("a")) { titulo.setText("PDF o imagen"); eligeArchivo(); }
                 else pega();
             } });

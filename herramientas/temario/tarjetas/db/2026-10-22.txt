@@ -10,7 +10,11 @@
 + CREATE TABLE IF NOT EXISTS t; + COPY_OPTIONS (**'mergeSchema' = 'true'**): el primer COPY INTO pone el esquema.
 
 # Partes de la orden
-+ **FROM** carpeta · **FILEFORMAT** (CSV, JSON, PARQUET, AVRO, ORC, TEXT, BINARYFILE) · **FORMAT_OPTIONS** cómo leer · **COPY_OPTIONS** cómo cargar.
++ ~ FROM | la carpeta
++ ~ FILEFORMAT | el tipo de fichero
++ ~ FORMAT_OPTIONS | cómo leer
++ ~ COPY_OPTIONS | cómo cargar
++ Tipos: CSV, JSON, PARQUET, AVRO, ORC, TEXT o BINARYFILE.
 
 # ¿Dónde guarda COPY INTO su estado?
 > 6

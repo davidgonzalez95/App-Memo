@@ -248,6 +248,21 @@ public class Col {
         return c.getTimeInMillis();
     }
 
+    /** Inicio del día de estudio de hace n días. Por calendario: con el cambio de hora hay días de 23 y de 25 horas. */
+    public long inicioDia(int hace) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.setTimeInMillis(inicioDia());
+        c.add(java.util.Calendar.DAY_OF_MONTH, -hace);
+        return c.getTimeInMillis();
+    }
+
+    /** Número del día de estudio al que pertenece un momento, según el reloj local y la hora de corte (0 = 1 ene 1970). */
+    public static int diaEstudio(long ms, java.util.TimeZone zona, int corte) {
+        return (int) ((ms + zona.getOffset(ms) - corte * 3600000L) / 86400000L);
+    }
+
+    public int diaEstudio(long ms) { return diaEstudio(ms, java.util.TimeZone.getDefault(), aj.horaCorte()); }
+
     /** Dia de la coleccion para cards.due de repaso. Anki lo cuenta desde crt. */
     public int hoyCol() {
         return (int) ((System.currentTimeMillis() / 1000 - crt) / 86400);
