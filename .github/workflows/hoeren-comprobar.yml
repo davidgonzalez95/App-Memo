@@ -1,5 +1,5 @@
 name: Comprobar Hören (Whisper)
-# Al subir .github/azure_comprueba.txt a hoeren-azure: revisa todos los audios y deja los dudosos en .github/logs/dudosos.jsonl
+# Al subir .github/azure_comprueba.txt a hoeren-azure: revisa los audios que casan con la expresión de ese fichero (.* = todos) y deja los dudosos en .github/logs/dudosos.jsonl
 on:
   push:
     branches: [hoeren-azure]
@@ -9,14 +9,14 @@ permissions:
 jobs:
   parte:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]}
+      matrix: {n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy piper-tts faster-whisper num2words
-      - run: python3 .github/scripts/prueba_azure.py ${{ matrix.n }} 15 dudosos-${{ matrix.n }}.jsonl
+      - run: python3 .github/scripts/prueba_azure.py ${{ matrix.n }} 20 dudosos-${{ matrix.n }}.jsonl
       - uses: actions/upload-artifact@v4
         with: {name: 'dudosos-${{ matrix.n }}', path: 'dudosos-*.jsonl', retention-days: 5}
   junta:

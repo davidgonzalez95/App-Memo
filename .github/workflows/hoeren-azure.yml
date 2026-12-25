@@ -2,8 +2,8 @@ name: Grabar Hören (voces Azure)
 
 # Se lanza al subir a la rama hoeren-azure. .github/azure_modo.txt dice qué hacer:
 #   piloto -> unos pocos audios de cada nivel, para comprobarlos
-#   comprobar -> solo la comprobación con Whisper, sin grabar
 #   todo   -> graba los que falten (.github/azure_hechos.txt lleva la cuenta)
+# Después se comprueban con hoeren-comprobar.yml.
 on:
   push:
     branches: [hoeren-azure]
@@ -32,9 +32,8 @@ jobs:
         run: |
           mkdir -p salida .github/logs
           if [ -z "$AZURE_SPEECH_KEY" ]; then echo "Falta el secreto AZURE_SPEECH_KEY: no se graba nada ($(date -u))" | tee .github/logs/azure-log.txt; exit 0; fi
-          grep -q comprobar .github/azure_modo.txt && exit 0
           [ "$(tr -d ' \n' < .github/azure_modo.txt)" = piloto ] && P=--piloto || P=
-          timeout 150m python3 hoeren_azure.py salida $P 2>&1 | tee .github/logs/azure-log.txt || true
+          timeout 150m python3 hoeren_azure.py salida $P --max-car 2900000 2>&1 | tee .github/logs/azure-log.txt || true
       - name: Guardar en la rama
         if: always()
         run: |
@@ -48,8 +47,3 @@ jobs:
           git push -q origin HEAD:hoeren-azure
           F
           bash guarda.sh "Hören: audios grabados con Azure"
-      - name: Comprobar con Whisper
-        run: |
-          pip install -q faster-whisper
-          timeout 120m python3 .github/scripts/prueba_azure.py hoeren 500 2>&1 | tail -60 | tee .github/logs/azure-prueba-log.txt
-          bash guarda.sh "Hören: comprobación con Whisper"

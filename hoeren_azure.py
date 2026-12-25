@@ -15,6 +15,8 @@ sys.argv, _args = [sys.argv[0], "/tmp", "/tmp"], sys.argv[1:]
 sys.path.insert(0, RAIZ)
 from hoeren import limpia as _limpia, audios
 def limpia(t): return _limpia(t).replace("Gäit", "Gate")  # «Gäit» era un truco para Piper: Azure ya dice bien «Gate»
+# Casi todas las voces de Azure leen «durfte» como «dürfte»; con doble f lo dicen bien (medido con Whisper, 25-dic-2026).
+def dicho(t): return re.sub(r"\b([Dd])urft(e|en|est|et)\b", r"\1urfft\2", limpia(t))
 SALIDA = _args[0]
 def opt(n, d=None):
     return _args[_args.index(n) + 1] if n in _args else d
@@ -23,9 +25,9 @@ HECHOS = opt("--hechos", os.path.join(RAIZ, ".github", "azure_hechos.txt"))
 KEY, REG = os.environ["AZURE_SPEECH_KEY"], os.environ.get("AZURE_SPEECH_REGION", "westeurope")
 TTS = "https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % REG
 
-# Voces elegidas por David (24-dic-2026). ALTA: otra gama (Dragon HD y MAI); solo desde B1, porque ahí no se
+# Voces elegidas por David (24-dic-2026), menos Leni (Suiza), quitada en la regrabación larga porque se equivocaba mucho. ALTA: otra gama (Dragon HD y MAI); solo desde B1, porque ahí no se
 # cambia la velocidad. Lista fija: si Azure añade voces, los audios ya grabados no cambian.
-F = ["de-AT-IngridNeural", "de-CH-LeniNeural"] + ["de-DE-%sNeural" % v for v in "Amala Elke Katja Klarissa Louisa Maja Tanja".split()]
+F = ["de-AT-IngridNeural"] + ["de-DE-%sNeural" % v for v in "Amala Elke Katja Klarissa Louisa Maja Tanja".split()]
 M = ["de-AT-JonasNeural", "de-CH-JanNeural"] + ["de-DE-%sNeural" % v for v in "Bernd Christoph Conrad Kasper Killian Klaus Ralf".split()]
 ALTA_F = ["de-DE-Harper:MAI-Voice-2.1-Flash", "de-DE-Mia:MAI-Voice-2.1-Flash", "de-DE-Seraphina:DragonLatestNeural"]
 ALTA_M = ["de-DE-Grant:MAI-Voice-2.1-Flash"]
@@ -42,7 +44,7 @@ def ssml(lineas, asig, rate, pausa):
         else: grupos.append((s, [t]))
     partes = []
     for i, (s, ts) in enumerate(grupos):
-        cuerpo = '<break time="600ms"/>'.join(escape(limpia(t)) for t in ts)
+        cuerpo = '<break time="600ms"/>'.join(escape(dicho(t)) for t in ts)
         if rate != "0%": cuerpo = '<prosody rate="%s">%s</prosody>' % (rate, cuerpo)
         brk = '<break time="%dms"/>' % pausa if i < len(grupos) - 1 else ""
         partes.append('<voice name="%s">%s%s</voice>' % (asig[s], cuerpo, brk))

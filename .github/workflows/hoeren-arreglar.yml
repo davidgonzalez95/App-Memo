@@ -9,17 +9,17 @@ permissions:
 jobs:
   parte:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
     strategy:
       fail-fast: false
-      matrix: {n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}
+      matrix: {n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy piper-tts faster-whisper num2words
-      - run: python3 .github/scripts/arregla_azure.py ${{ matrix.n }} 19 "$(cat .github/azure_arregla.txt)" arreglos
+      - run: python3 .github/scripts/arregla_azure.py ${{ matrix.n }} 20 "$(cat .github/azure_arregla.txt)" arreglos
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'arreglos-${{ matrix.n }}', path: arreglos, retention-days: 5}

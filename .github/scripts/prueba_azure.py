@@ -1,4 +1,4 @@
-"""Comprueba con Whisper que TODOS los audios de Azure dicen su texto.
+"""Comprueba con Whisper que los audios de Azure dicen su texto (los que casan con la expresión de .github/azure_comprueba.txt).
 Uso: python3 prueba_azure.py <parte> <partes> <salida.jsonl>
 1) Whisper small; las cifras se pasan a palabras y se quitan espacios y guiones, para que «20 %» = «zwanzig Prozent».
 2) Lo que no coincide se repite con large-v3-turbo. Una palabra solo es dudosa si no coincide en ninguna de las dos.
@@ -38,7 +38,8 @@ def main():
     texto = {a["id"]: norm(" ".join(h.limpia(t) for _, t in a["lineas"])) for a, _ in h.audios(datos)}
     fich = lambda i: os.path.join("hoeren", "hoeren_" + i.replace("-", "_") + ".ogg")
     hechos = {l.split()[0] for l in open(h.HECHOS)}
-    todos = h.reparto(datos)[PARTE::PARTES]; hay = [t for t in todos if t[0] in hechos]
+    solo = re.compile(open(".github/azure_comprueba.txt").read().split()[0])
+    todos = [t for t in h.reparto(datos) if solo.match(t[0])][PARTE::PARTES]; hay = [t for t in todos if t[0] in hechos]
     def pasa(modelo, lista, beam):
         m = WhisperModel(modelo, device="cpu", compute_type="int8", cpu_threads=1, num_workers=4)
         oye = lambda t: difs(texto[t[0]], norm(" ".join(x.text for x in m.transcribe(pcm(fich(t[0])), language="de", beam_size=beam)[0])))
