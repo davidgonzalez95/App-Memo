@@ -1,0 +1,22 @@
+﻿MEMO - versión portable para ordenador (Windows)
+================================================
+
+No se instala: usa el Java que ya tienes en el equipo (21 o posterior;
+compruébalo con  java -version  en una consola).
+
+ABRIRLA
+1. Descomprime la carpeta "Memo" donde quieras.
+2. Dentro, doble clic en  Memo.bat
+
+ANCLARLA A LA BARRA DE TAREAS
+1. Clic derecho en Memo.bat, Crear acceso directo.
+2. Clic derecho en el acceso directo, Propiedades, Cambiar icono: elige Memo.ico
+3. Clic derecho en el acceso directo, Anclar a la barra de tareas.
+
+ACTUALIZARLA
+Cierra Memo, borra la carpeta antigua y pon la nueva. Tus tarjetas y tu
+progreso no están aquí, sino en  %APPDATA%\Memo
+
+SINCRONIZAR CON EL MÓVIL
+Ajustes, Sincronizar, Entrar con Google. Usa la misma cuenta en el móvil.
+Se guarda en tu Google Drive, en la carpeta "Memo (no borrar)".

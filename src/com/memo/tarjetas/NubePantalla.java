@@ -108,7 +108,7 @@ class NubePantalla {
 
     void entra() {
         final Hoja h = new Hoja(a, "Entrar con Google");
-        texto(h, "Tus tarjetas, tu progreso, las fotos y los audios se guardan en tu Google Drive, en una carpeta que solo usa Memo. Memo no puede ver el resto de tus archivos.\n\nAbre la página de Google, entra con tu cuenta y escribe este código:", 0);
+        texto(h, "Tus tarjetas, tu progreso, las fotos y los audios se guardan en tu Google Drive, en la carpeta «" + Nube.CARPETA + "». Memo no puede ver el resto de tus archivos.\n\nAbre la página de Google, entra con tu cuenta y escribe este código:", 0);
         final TextView cod = UI.texto(a, "Pidiendo el código…", 15, UI.GRIS);
         cod.setGravity(Gravity.CENTER);
         cod.setTextIsSelectable(true);

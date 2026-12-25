@@ -32,8 +32,9 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 /**
- * Sincroniza Memo entre aparatos con el Google Drive del usuario. Memo solo tiene permiso para su carpeta oculta de Drive
- * (drive.appdata), no para el resto de los archivos. En esa carpeta hay:
+ * Sincroniza Memo entre aparatos con el Google Drive del usuario. Memo solo tiene permiso para los archivos que crea él mismo
+ * (drive.file), no para el resto. Van en la carpeta «Memo (no borrar)», a la vista: la oculta (drive.appdata) Google no la
+ * admite cuando se entra con código («Invalid device flow scope»), aunque su documentación diga que sí. En esa carpeta hay:
  *  - «e-<uid>»: un estado entero (colección, progreso y de qué estados viene). Cada aparato sube uno nuevo que ya lleva dentro
  *    los que había y los borra. Si dos suben a la vez quedan dos, y el siguiente que entra los junta: no hace falta bloquear nada.
  *  - «p-<uid>.zip» y «p-<uid>.json»: paquetes de fotos y audios y su lista. No cambian nunca; el .json se sube al final, así que
@@ -41,7 +42,9 @@ import java.util.zip.ZipOutputStream;
  * Cada aparato guarda cómo quedó todo la última vez («base») para saber qué ha cambiado en cada lado (ver Junta y Progreso).
  */
 class Nube {
-    static final String PERMISO = "https://www.googleapis.com/auth/drive.appdata";
+    static final String PERMISO = "https://www.googleapis.com/auth/drive.file";
+    static final String CARPETA = "Memo (no borrar)";
+    private static final String TIPO_CARPETA = "application/vnd.google-apps.folder";
     /** Solo para probar con un Drive simulado (memo.google=http://127.0.0.1:puerto). */
     private static final String PRUEBA = System.getProperty("memo.google");
     static final String CUENTAS = PRUEBA == null ? "https://oauth2.googleapis.com" : PRUEBA, DRIVE = PRUEBA == null ? "https://www.googleapis.com" : PRUEBA;
@@ -241,19 +244,35 @@ class Nube {
         }
     }
 
-    /** nombre → {id, tamaño}. Si un nombre está dos veces (una subida repetida), vale cualquiera: son iguales. */
+    /** La carpeta de Memo en Drive, vista en la última lista; null si no la hay (la primera vez, o la han borrado). */
+    private static volatile String carpetaDrive;
+
+    /** nombre → id, sin lo que esté en la papelera. Si un nombre está dos veces (una subida repetida), vale cualquiera: son iguales. */
     private static Map<String, String> lista(Context c) throws Exception {
         Map<String, String> r = new java.util.TreeMap<>();
-        String sig = "";
+        String sig = "", carpeta = null;
         do {
-            final String url = DRIVE + "/drive/v3/files?spaces=appDataFolder&pageSize=1000&fields=" + URLEncoder.encode("nextPageToken,files(id,name)", "UTF-8")
+            final String url = DRIVE + "/drive/v3/files?spaces=drive&pageSize=1000&q=" + URLEncoder.encode("trashed=false", "UTF-8") + "&fields=" + URLEncoder.encode("nextPageToken,files(id,name,mimeType)", "UTF-8")
                     + (sig.isEmpty() ? "" : "&pageToken=" + URLEncoder.encode(sig, "UTF-8"));
             JSONObject j = insiste(c, new Intento<JSONObject>() { @Override public JSONObject haz(String a) throws Exception { return pide("GET", url, a, null, false); } });
             JSONArray fs = j.optJSONArray("files");
-            if (fs != null) for (int i = 0; i < fs.length(); i++) r.put(fs.getJSONObject(i).getString("name"), fs.getJSONObject(i).getString("id"));
+            if (fs != null) for (int i = 0; i < fs.length(); i++) {
+                JSONObject f = fs.getJSONObject(i);
+                if (TIPO_CARPETA.equals(f.optString("mimeType"))) carpeta = f.getString("id"); else r.put(f.getString("name"), f.getString("id"));
+            }
             sig = j.optString("nextPageToken");
         } while (!sig.isEmpty());
+        carpetaDrive = carpeta;
         return r;
+    }
+
+    /** El sitio donde se sube: se crea la primera vez. Si dos aparatos la crean a la vez quedan dos, y da igual: la lista mira en todas. */
+    private static String carpetaDrive(Context c) throws Exception {
+        if (carpetaDrive == null) {
+            final byte[] m = new JSONObject().put("name", CARPETA).put("mimeType", TIPO_CARPETA).put("description", "Aquí guarda Memo tus tarjetas y tu progreso para sincronizar tus aparatos.").toString().getBytes("UTF-8");
+            carpetaDrive = insiste(c, new Intento<String>() { @Override public String haz(String a) throws Exception { return pide("POST", DRIVE + "/drive/v3/files?fields=id", a, m, false).getString("id"); } });
+        }
+        return carpetaDrive;
     }
 
     private static void baja(Context c, final String id, final File f) throws Exception {
@@ -268,7 +287,7 @@ class Nube {
     }
 
     private static String sube(Context c, final String nombre, final File f) throws Exception {
-        final byte[] meta = new JSONObject().put("name", nombre).put("parents", new JSONArray().put("appDataFolder")).toString().getBytes("UTF-8");
+        final byte[] meta = new JSONObject().put("name", nombre).put("parents", new JSONArray().put(carpetaDrive(c))).toString().getBytes("UTF-8");
         return insiste(c, new Intento<String>() { @Override public String haz(String a) throws Exception {
             HttpURLConnection h = abre("POST", DRIVE + "/upload/drive/v3/files?uploadType=resumable&fields=id", a);
             String sitio;
