@@ -617,34 +617,21 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Lo mismo en el ordenador: una tabla centrada como la de Ejercicios, con cuándo se hizo cada uno y su mejor nota. */
+    /** Lo mismo en el ordenador, con el formato de los exámenes de alemán: el recuadro del examen y un número por modelo. */
     void examenesDbAnchos(LinearLayout c, org.json.JSONArray ex) {
-        int m = UI.dp(this, margenTabla());
-        c.setPadding(m, 0, m, UI.dp(this, 28));
-        java.util.Map<String, Long> hechos = new java.util.HashMap<>();   // última vez, en segundos
-        for (String h : col.aj.texto("dbHist", "").split("\n")) {
-            String[] x = h.split("\\|");
-            if (x.length < 5 || !x[0].matches("\\d+")) continue;
-            long s = Long.parseLong(x[0]);
-            if (!hechos.containsKey(x[1]) || hechos.get(x[1]) < s) hechos.put(x[1], s);
+        TextView info = UI.texto(this, "Se aprueba con un " + Temario.APROBADO_DB + " %", 13, UI.GRIS);
+        c.addView(info);
+        UI.margen(info, this, 0, 14, 0, 4);
+        int[] notas = new int[ex.length()];
+        int hechos = 0, suma = 0;
+        for (int i = 0; i < notas.length; i++) {
+            notas[i] = col.aj.entero("dbExNota_" + ex.optJSONObject(i).optString("id"), -1);
+            if (notas[i] >= 0) { hechos++; suma += notas[i]; }
         }
-        c.addView(rotuloTabla("45 preguntas en 90 minutos", "Mejor nota"));
-        for (int i = 0; i < ex.length(); i++) {
-            final int n = i;
-            String id = ex.optJSONObject(i).optString("id");
-            int nota = col.aj.entero("dbExNota_" + id, -1);
-            LinearLayout f = UI.fila(this);
-            TextView t = UI.texto(this, "Examen " + (i + 1), 16, UI.TINTA);
-            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            f.addView(t, new LinearLayout.LayoutParams(UI.dp(this, 150), ViewGroup.LayoutParams.WRAP_CONTENT));
-            Long s = hechos.get(id);
-            f.addView(UI.texto(this, s == null ? nota < 0 ? "Sin hacer" : "Hecho" : "Hecho el " + new java.text.SimpleDateFormat("d MMM", new Locale("es", "ES")).format(new java.util.Date(s * 1000)).replace(".", ""), 14, UI.GRIS), UI.lpPeso(1));
-            TextView d = UI.texto(this, nota < 0 ? "Empezar" : nota + " %", 15, nota < 0 || nota >= Temario.APROBADO_DB ? UI.VERDE : UI.ROJO);
-            d.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            ponFilaTabla(c, f, d, new Runnable() { @Override public void run() {
-                startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "examen").putExtra("n", n));
-            } });
-        }
+        LinearLayout m = recuadroModulo(c, "Data Engineer", "45 preguntas · 90 min", hechos == 0 ? -1 : Math.round(suma / (float) hechos), Temario.APROBADO_DB);
+        casillas(m, "Examen completo", notas, Temario.APROBADO_DB, new Estadisticas.Elige() { @Override public void k(int i) {
+            startActivity(new Intent(MainActivity.this, TemarioActivity.class).putExtra("modo", "examen").putExtra("n", i));
+        } });
     }
 
     /**
@@ -1329,7 +1316,6 @@ public class MainActivity extends Activity {
         final boolean de = !col.aj.texto("temarioEjT", "de").equals("db");
         final int max = col.aj.entero("temarioEjMax", 20);
         final String cosas = de ? "frases" : "preguntas";
-        final boolean corto = anchoDp() < 1000;   // ventana pequeña: los filtros, con una palabra
         LinearLayout dos = UI.fila(this);
         dos.addView(desplegable(Temario.NOMBRES[de ? 0 : 1], new View.OnClickListener() { @Override public void onClick(View v) {
             Hoja h = new Hoja(MainActivity.this, "Ejercicios");
@@ -1340,7 +1326,7 @@ public class MainActivity extends Activity {
         // Con «Solo lo que repaso» quedan los días (o las preguntas de los días) cuyas tarjetas de teoría ya se han empezado en Mazos.
         final boolean solo = col.aj.si("temarioEjSolo", false);
         final java.util.Set<String> rep = Temario.repasando(this, col.aj, de ? "de" : "db");
-        TextView fs = desplegable(corto ? (solo ? "Repaso" : "Todo") : solo ? "Solo lo que repaso" : "Todo el temario", new View.OnClickListener() { @Override public void onClick(View v) {
+        TextView fs = desplegable(solo ? "Solo lo que repaso" : "Todo el temario", new View.OnClickListener() { @Override public void onClick(View v) {
             Hoja h = new Hoja(MainActivity.this, "De qué hacer ejercicios");
             h.opcion("Todo el temario", solo ? "también lo que aún no has empezado" : "✓", new Runnable() { @Override public void run() { col.aj.pon("temarioEjSolo", false); pinta(); } });
             h.opcion("Solo lo que repaso", solo ? "✓" : rep.isEmpty() ? "aún no has empezado ninguna tarjeta en Mazos" : rep.size() + (rep.size() == 1 ? " día con tarjetas empezadas en Mazos" : " días con tarjetas empezadas en Mazos"),
@@ -1349,7 +1335,7 @@ public class MainActivity extends Activity {
         } });
         dos.addView(fs, UI.lpPeso(1));
         UI.margen(fs, this, 10, 0, 0, 0);
-        TextView fm = desplegable(corto ? "Máx. " + max : "Máximo " + max + " " + cosas, new View.OnClickListener() { @Override public void onClick(View v) {
+        TextView fm = desplegable("Máximo " + max + " " + cosas, new View.OnClickListener() { @Override public void onClick(View v) {
             Hoja h = new Hoja(MainActivity.this, "Cuántas " + cosas + " cada vez");
             for (final int k : new int[]{10, 20, 50, 100})
                 h.opcion("Máximo " + k, k == max ? "✓" : null, new Runnable() { @Override public void run() { col.aj.pon("temarioEjMax", k); pinta(); } });
@@ -1358,6 +1344,7 @@ public class MainActivity extends Activity {
         dos.addView(fm, UI.lpPeso(1));
         UI.margen(fm, this, 10, 0, 0, 0);
         fijo.addView(dos, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dos.setTag("linea");   // los tres filtros, en su propia línea: al lado de las secciones no caben enteros
         UI.margen(dos, this, 0, 12, 0, 0);
         int m = UI.dp(this, margenTabla());
         c.setPadding(m, UI.dp(this, 10), m, UI.dp(this, 28));
@@ -1733,7 +1720,7 @@ public class MainActivity extends Activity {
     LinearLayout[] paginaFija(ScrollView sv, String titulo, View derecha) {
         LinearLayout todo = UI.columna(this);
         LinearLayout fijo = Plataforma.cabecera(this);
-        int lado = UI.dp(this, Plataforma.ancho(this) ? 32 : 20);
+        int lado = UI.dp(this, Plataforma.ancho(this) ? margenTabla() : 20);   // en el ordenador, filtros y contenido miden lo que la tabla de mazos
         fijo.setPadding(lado, UI.dp(this, Plataforma.ancho(this) ? 14 : 20), lado, UI.dp(this, 12));
         LinearLayout cab = UI.fila(this);
         cab.setGravity(Gravity.CENTER_VERTICAL);
@@ -2354,25 +2341,12 @@ public class MainActivity extends Activity {
         sd.post(new Runnable() { @Override public void run() { sd.scrollTo(0, Plataforma.hojaDe(panelDia, ini)); marcaDia(d.clave); } });
     }
 
-    /** Examen: cada módulo en su columna, con sus modelos y los ejercicios de cada Teil a un clic. */
+    /** Examen: un recuadro por módulo, uno debajo de otro, con sus modelos y los ejercicios de cada Teil a un clic. */
     void modulosAnchos(LinearLayout c, final Examen.Tipo tipo, final String nivel, Examen.Nivel nv) {
-        LinearLayout g = Plataforma.rejilla(this, 250);
-        c.addView(g, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(g, this, 0, 12, 0, 6);
-        g.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         for (Examen.Modulo mo : nv.modulos) {
             java.util.List<Examen.Modelo> modelos = Examen.de(tipo.id, nivel, mo.id);
-            LinearLayout m = UI.columna(this);
-            m.setBackground(UI.borde(UI.BLANCO, UI.LINEA, 8, this));
-            m.setPadding(UI.dp(this, 18), UI.dp(this, 16), UI.dp(this, 18), UI.dp(this, 18));
             int[] r = Examen.resumen(col.aj, tipo.id, nivel, mo.id);
-            LinearLayout f = UI.fila(this);
-            TextView n = UI.texto(this, mo.nombre, 18, UI.TINTA);
-            n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            f.addView(n, UI.lpPeso(1));
-            if (r[0] > 0) f.addView(UI.texto(this, r[2] + " %", 16, r[2] >= tipo.aprobado ? UI.VERDE : UI.ROJO));
-            m.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            m.addView(UI.texto(this, mo.sub + " · " + mo.minutos + " min", 13, UI.GRIS));
+            LinearLayout m = recuadroModulo(c, mo.nombre, mo.sub + " · " + mo.minutos + " min", r[0] > 0 ? r[2] : -1, tipo.aprobado);
             casillas(m, "Examen completo", modelos, tipo.aprobado);
             int nt = modelos.isEmpty() ? 0 : modelos.get(0).teile.size();
             for (int i = 1; i <= nt; i++) {
@@ -2380,45 +2354,69 @@ public class MainActivity extends Activity {
                 if (t != null && !t.isEmpty() && !t.equalsIgnoreCase(nombre)) nombre = t.startsWith("Teil") ? t : nombre + " · " + t;
                 casillas(m, nombre, Examen.practicas(tipo.id, nivel, mo.id, i), tipo.aprobado);
             }
-            g.addView(m);
         }
     }
 
+    /** El recuadro de un módulo: su nombre, la nota media a la derecha y, debajo, en qué consiste. */
+    LinearLayout recuadroModulo(LinearLayout c, String nombre, String sub, int media, int aprobado) {
+        LinearLayout m = UI.columna(this);
+        m.setBackground(UI.borde(UI.BLANCO, UI.LINEA, 8, this));
+        m.setPadding(UI.dp(this, 18), UI.dp(this, 16), UI.dp(this, 18), UI.dp(this, 18));
+        LinearLayout f = UI.fila(this);
+        TextView n = UI.texto(this, nombre, 18, UI.TINTA);
+        n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        f.addView(n, UI.lpPeso(1));
+        if (media >= 0) f.addView(UI.texto(this, media + " %", 16, media >= aprobado ? UI.VERDE : UI.ROJO));
+        m.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        m.addView(UI.texto(this, sub, 13, UI.GRIS));
+        c.addView(m, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(m, this, 0, 12, 0, 0);
+        m.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        return m;
+    }
+
     /** Un número por modelo, en verde o rojo con su nota si ya está hecho. */
-    void casillas(LinearLayout m, String titulo, java.util.List<Examen.Modelo> l, int aprobado) {
-        if (l.isEmpty()) return;
+    void casillas(LinearLayout m, String titulo, final java.util.List<Examen.Modelo> l, int aprobado) {
+        int[] notas = new int[l.size()];
+        for (int i = 0; i < notas.length; i++) notas[i] = Examen.nota(col.aj, l.get(i).id);
+        casillas(m, titulo, notas, aprobado, new Estadisticas.Elige() { @Override public void k(int i) { abreExamen(l.get(i).id); } });
+    }
+
+    void casillas(LinearLayout m, String titulo, int[] notas, int aprobado, final Estadisticas.Elige abre) {
+        if (notas.length == 0) return;
+        final int POR = 20;   // por fila
         int hechos = 0;
-        for (Examen.Modelo e : l) if (Examen.nota(col.aj, e.id) >= 0) hechos++;
+        for (int x : notas) if (x >= 0) hechos++;
         LinearLayout cab = UI.fila(this);
         TextView t = UI.texto(this, titulo, 14, UI.TINTA);
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         cab.addView(t, UI.lpPeso(1));
-        cab.addView(UI.texto(this, hechos + " de " + l.size(), 13, UI.GRIS));
+        cab.addView(UI.texto(this, hechos + " de " + notas.length, 13, UI.GRIS));
         m.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         UI.margen(cab, this, 0, 16, 0, 0);
         cab.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         LinearLayout f = null;
-        for (int i = 0; i < l.size(); i++) {
-            if (i % 10 == 0) {
+        for (int i = 0; i < notas.length; i++) {
+            if (i % POR == 0) {
                 f = UI.fila(this);
                 m.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 30)));
                 UI.margen(f, this, 0, i == 0 ? 7 : 4, 0, 0);
                 f.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
             }
-            final Examen.Modelo e = l.get(i);
-            int nota = Examen.nota(col.aj, e.id);
+            final int cual = i;
+            int nota = notas[i];
             TextView v = UI.texto(this, String.valueOf(i + 1), 12.5f, nota < 0 ? UI.TINTA : nota >= aprobado ? UI.VERDE : UI.ROJO);
             if (nota >= 0) v.setTypeface(v.getTypeface(), Typeface.BOLD);
             v.setGravity(Gravity.CENTER);
             v.setBackground(UI.redondo(nota < 0 ? UI.PIEDRA : nota >= aprobado ? UI.VERDE_SUAVE : UI.ROJO_SUAVE, 5, this));
             UI.pulsable(v);
-            v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { abreExamen(e.id); } });
+            v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { abre.k(cual); } });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            if (i % 10 > 0) lp.leftMargin = UI.dp(this, 4);
+            if (i % POR > 0) lp.leftMargin = UI.dp(this, 4);
             f.addView(v, lp);
         }
-        for (int i = l.size() % 10; i > 0 && i < 10; i++) {
+        for (int i = notas.length % POR; i > 0 && i < POR; i++) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, 1, 1f);
             lp.leftMargin = UI.dp(this, 4);
             f.addView(new View(this), lp);

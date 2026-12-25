@@ -41,7 +41,7 @@ final class Cabecera extends LinearLayout {
         for (int i = 1; i < n; i++) {
             View v = getChildAt(i);
             int quiere = UI.dp(c, v instanceof EditText ? 260 : v instanceof LinearLayout && ((LinearLayout) v).getChildCount() == 3 ? 330 : n <= 3 ? 400 : 320);
-            if (x > x0 && x + quiere > tope && x + UI.dp(c, 230) > tope) { x = x0; y += linea + sep; f++; }
+            if (x > x0 && (x + quiere > tope && x + UI.dp(c, 230) > tope || "linea".equals(v.getTag()))) { x = x0; y += linea + sep; f++; }
             ws[i] = Math.max(UI.dp(c, 160), Math.min(quiere, tope - x));
             fs[i] = f;
             x += ws[i] + sep;
