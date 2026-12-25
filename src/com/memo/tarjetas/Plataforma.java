@@ -53,4 +53,9 @@ final class Plataforma {
             @Override public void onActivityDestroyed(Activity x) { if (!(x instanceof MainActivity)) aMedias--; }
         });
     }
+
+    /** La animación del logo al abrir la hace el ordenador por su cuenta (en el móvil, MainActivity.entrada). */
+    static boolean entrada(Runnable alAcabar) { return false; }
+    /** Lo que se prepara en segundo plano al abrir: en el ordenador, cuando ya ha acabado la animación, para no cortarla. */
+    static void esperaEntrada() { }
 }
