@@ -159,6 +159,12 @@
 "gb1m8-2": {
 "M1": "de-DE-RalfNeural"
 },
+"gb1t1p17-2": {
+"M1": "de-DE-BerndNeural"
+},
+"gb1t1p18-3": {
+"M2": "de-DE-RalfNeural"
+},
 "gb1t1p8-2": {
 "F1": "de-DE-MajaNeural"
 },
@@ -423,11 +429,57 @@
 "gc1m7-1": {
 "M1": "de-DE-KasperNeural"
 },
+"gc1t1p15": {
+"F1": "de-DE-KlarissaNeural"
+},
+"gc1t1p18": {
+"M1": "de-DE-ConradNeural"
+},
+"gc1t1p2": {
+"M1": "de-DE-ConradNeural"
+},
 "gc1t1p4": {
 "M1": "de-DE-ChristophNeural"
 },
+"gc1t2p1": {
+"F1": "de-DE-LouisaNeural",
+"M1": "de-DE-KasperNeural"
+},
+"gc1t2p16": {
+"F1": "de-DE-KlarissaNeural",
+"M1": "de-DE-BerndNeural"
+},
+"gc1t2p17": {
+"F1": "de-DE-MajaNeural",
+"M1": "de-DE-KasperNeural"
+},
+"gc1t2p19": {
+"F1": "de-DE-LouisaNeural",
+"M1": "de-DE-KillianNeural"
+},
+"gc1t2p3": {
+"F1": "de-DE-ElkeNeural",
+"M1": "de-DE-RalfNeural"
+},
+"gc1t2p7": {
+"F1": "de-DE-AmalaNeural",
+"M1": "de-DE-KillianNeural"
+},
+"gc1t2p8": {
+"F1": "de-DE-LouisaNeural",
+"M1": "de-DE-RalfNeural"
+},
+"gc1t4p12": {
+"M1": "de-DE-KasperNeural"
+},
 "gc1t4p13": {
 "F1": "de-DE-LouisaNeural"
+},
+"gc1t4p8": {
+"M1": "de-DE-BerndNeural"
+},
+"gc1t4p9": {
+"F1": "de-DE-MajaNeural"
 },
 "ta1m11-2-3": {
 "N1": "de-DE-KillianNeural"
