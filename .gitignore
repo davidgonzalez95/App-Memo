@@ -11,6 +11,8 @@ gen/
 *.keystore
 *.jks
 firma*.env
+google_oauth*.json
+client_secret*.json
 
 # Datos personales y pesados
 *.colpkg
