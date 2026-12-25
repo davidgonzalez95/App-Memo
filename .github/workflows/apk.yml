@@ -25,6 +25,11 @@ jobs:
           mkdir -p "$MEMO_FIRMA" && printf '%s' "$KS_B64" | base64 -d > "$MEMO_FIRMA/memo2.keystore"
           keytool -list -keystore "$MEMO_FIRMA/memo2.keystore" -storepass:env KS_PASS >/dev/null 2>&1 || { echo "::error::La llave o la contraseña de los secretos no es correcta: vuelve a pegarlas"; exit 1; }
           ./build.sh
+      - name: Comprobar la firma
+        # Huella pública de la llave de los APK que ya están en el móvil: con otra, no se instalaría encima.
+        run: |
+          H=$(apksigner verify --print-certs out/Memo.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p'); echo "Firma: $H"
+          [ "$H" = 7381bc5b741f4840a6864a7b496785e126508df26195280eb4bf1fed14d91561 ] || { echo "::error::El APK no va firmado con la llave de Memo"; exit 1; }
       - name: Versión
         run: echo "V=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
