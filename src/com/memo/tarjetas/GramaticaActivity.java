@@ -318,7 +318,7 @@ public class GramaticaActivity extends Activity {
     }
 
     /** Tamaño de letra de los ejercicios: en el ordenador, un cuarto mayor. */
-    float g(float sp) { return ancha ? sp * 1.25f : sp; }
+    float g(float sp) { return ancha ? Math.max(16, sp * 0.92f) : sp; }
 
     /** Barra fina de avance arriba de la tarjeta. */
     void avance(final float hecho) {

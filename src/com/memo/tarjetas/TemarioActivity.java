@@ -76,6 +76,19 @@ public class TemarioActivity extends Activity {
         cab.addView(titulo, UI.lpPeso(1));
         derecha = UI.texto(this, "", 14, UI.GRIS);
         derecha.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        if (ancha && modo.equals("examen")) {   // el modo prueba no es del examen de verdad: va aparte, en la cabecera
+            cabPrueba = UI.fila(this);
+            cabPrueba.setGravity(Gravity.CENTER_VERTICAL);
+            cabPrueba.addView(UI.texto(this, "Modo prueba: corrige al momento", 13.5f, UI.GRIS));
+            android.widget.Switch sw = new android.widget.Switch(this);
+            sw.setChecked(col.aj.si("dbPrueba", false));
+            sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+                @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean on) { prueba = on; col.aj.pon("dbPrueba", on); if (!entregado) preguntaAncha(); }
+            });
+            cabPrueba.addView(sw);
+            UI.margen(sw, this, 10, 0, 22, 0);
+            cab.addView(cabPrueba);
+        }
         cab.addView(derecha);
         UI.margen(derecha, this, 10, 0, 0, 0);
         if (modo.equals("tarjetas")) {   // volver a la tarjeta anterior, como en el vocabulario
@@ -104,7 +117,7 @@ public class TemarioActivity extends Activity {
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         scroll.setFillViewport(true);
         raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        pie = Plataforma.tope(this, 720);
+        pie = Plataforma.tope(this, modo.equals("examen") ? 1100 : 720);
         pie.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
         raiz.addView(UI.linea(this));
         raiz.addView(pie);
@@ -120,7 +133,8 @@ public class TemarioActivity extends Activity {
     }
 
     /** Tamaño de letra: en el ordenador, un cuarto mayor. */
-    float g(float sp) { return ancha ? sp * 1.25f : sp; }
+    /** Letra en pantallas anchas: más grande en las tarjetas y el examen; en los ejercicios, como un texto normal. */
+    float g(float sp) { return !ancha ? sp : modo.equals("escribe") || modo.equals("test") ? Math.max(16, sp * 0.92f) : sp * 1.25f; }
 
     void progreso(float f, int color) {
         avance = Math.max(0, Math.min(1, f));
@@ -137,7 +151,9 @@ public class TemarioActivity extends Activity {
     void ponPie(View... vs) {
         pie.removeAllViews();
         if (vs.length == 1) {
-            pie.addView(vs[0], new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ancha && modo.equals("examen") ? UI.dp(this, 420) : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.gravity = Gravity.CENTER_HORIZONTAL;
+            pie.addView(vs[0], lp);
             return;
         }
         LinearLayout f = UI.fila(this);
@@ -381,7 +397,7 @@ public class TemarioActivity extends Activity {
                 @Override public int compare(Temario.Frase a, Temario.Frase b) { return (f.contains(b.clave) ? 1 : 0) - (f.contains(a.clave) ? 1 : 0); }
             });
             colorEj = UI.VERDE;
-            titulo.setText(solo == null ? "Alemán · al azar" : "Alemán · lo que estás repasando");
+            titulo.setText(solo == null ? "Alemán · mezcla" : "Alemán · lo que estás repasando");
         }
         frases = new ArrayList<>(todas.subList(0, Math.min(max, todas.size())));
         if (frases.isEmpty()) { finish(); return; }
@@ -710,7 +726,7 @@ public class TemarioActivity extends Activity {
         if (qs.isEmpty()) { finish(); return; }
         practica = true;
         prueba = true;
-        titEx = sec < 0 ? (solo == null ? "Databricks · al azar" : "Databricks · lo que estás repasando") : "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec];
+        titEx = sec < 0 ? (solo == null ? "Databricks · mezcla" : "Databricks · lo que estás repasando") : "Tema " + (sec + 1) + " · " + Temario.SECCIONES[sec];
         resp = new int[qs.size()];
         java.util.Arrays.fill(resp, -1);
         rev = new boolean[qs.size()];
@@ -722,7 +738,7 @@ public class TemarioActivity extends Activity {
         qs = Temario.preguntas(this, examenN);
         if (qs.isEmpty()) { finish(); return; }
         prueba = col.aj.si("dbPrueba", false);
-        titEx = "Simulacro " + (examenN + 1);
+        titEx = "Examen " + (examenN + 1);
         resp = new int[qs.size()];
         java.util.Arrays.fill(resp, -1);
         rev = new boolean[qs.size()];
@@ -738,7 +754,7 @@ public class TemarioActivity extends Activity {
 
     @Override public void onBackPressed() {
         if ("examen".equals(modo) && !entregado) {
-            Hoja.confirma(this, "¿Salir del simulacro?", "Se pierde lo que llevas contestado.", "Salir", true, new Runnable() {
+            Hoja.confirma(this, "¿Salir del examen?", "Se pierde lo que llevas contestado.", "Salir", true, new Runnable() {
                 @Override public void run() { finish(); }
             });
             return;
@@ -746,8 +762,89 @@ public class TemarioActivity extends Activity {
         super.onBackPressed();
     }
 
-    /** Simulacro en el ordenador, como el examen oficial: una pregunta por pantalla, marcar para revisar y la lista de todas antes de entregar. */
+    /**
+     * Examen en el ordenador. Funciona como el de Kryterion, la plataforma con la que examina Databricks (según las guías para candidatos
+     * de otras certificaciones que la usan): una pregunta por pantalla con «x de 45», el reloj arriba, la casilla de marcar para revisar y
+     * «Revisar todas», con la respuesta elegida en cada una y un asterisco en las marcadas. La tira de números de abajo es de Memo.
+     */
     boolean lista;
+    LinearLayout cabPrueba;
+
+    /** Las preguntas 1…45 en una tira (en dos si la ventana es estrecha): la actual rellena, las contestadas en azul y las marcadas con asterisco. */
+    View tiraPreguntas() {
+        LinearLayout t = UI.columna(this);
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        int n = qs.size(), porFila = dm.widthPixels / dm.density >= 1080 ? n : (n + 1) / 2;
+        LinearLayout f = null;
+        for (int k = 0; k < (n + porFila - 1) / porFila * porFila; k++) {
+            if (k % porFila == 0) {
+                f = UI.fila(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 30));
+                if (k > 0) lp.topMargin = UI.dp(this, 3);
+                t.addView(f, lp);
+            }
+            LinearLayout.LayoutParams lc = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (k % porFila > 0) lc.leftMargin = UI.dp(this, 3);
+            if (k >= n) { f.addView(new View(this), lc); continue; }   // para que las casillas de la última fila midan lo mismo
+            final int i = k;
+            boolean aqui = k == pq && !lista, hecha = resp[k] >= 0;
+            int color = !hecha ? UI.GRIS : !prueba ? UI.AZUL : resp[k] == qs.get(k).c ? UI.VERDE : UI.ROJO;
+            TextView c = UI.texto(this, (k + 1) + (rev[k] ? "*" : ""), 12, aqui ? UI.BLANCO : rev[k] ? UI.NARANJA : color);
+            c.setTypeface(Typeface.create("sans-serif-medium", aqui || rev[k] ? Typeface.BOLD : Typeface.NORMAL));
+            c.setGravity(Gravity.CENTER);
+            c.setSingleLine(true);
+            c.setIncludeFontPadding(false);
+            c.setPadding(0, 0, 0, 0);
+            if (aqui) c.setBackground(UI.redondo(UI.TINTA, 3, this));
+            else if (hecha) c.setBackground(UI.redondo(Temario.mezcla(UI.BLANCO, color, UI.oscuro ? 0.26f : 0.16f), 3, this));
+            else c.setBackground(UI.borde(UI.BLANCO, UI.BORDE, 3, this));
+            c.setContentDescription("Pregunta " + (k + 1) + (hecha ? ", contestada" : ", sin contestar") + (rev[k] ? ", marcada" : ""));
+            UI.pulsable(c);
+            c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = false; pq = i; preguntaAncha(); arriba(); } });
+            f.addView(c, lc);
+        }
+        return t;
+    }
+
+    /** El pie del examen: la tira de preguntas y, debajo, los botones; los de pasar de pregunta, uno a cada lado. */
+    void pieExamen(TextView izq, TextView centro, TextView der) {
+        pie.removeAllViews();
+        View t = tiraPreguntas();
+        pie.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout f = UI.fila(this);
+        TextView[] bs = {izq, centro, der};
+        for (int i = 0; i < bs.length; i++) {
+            if (i > 0) f.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            if (bs[i] == null) { f.addView(new View(this), new LinearLayout.LayoutParams(UI.dp(this, 210), 1)); continue; }
+            bs[i].setTextSize(15 * UI.ESCALA);
+            bs[i].setPadding(UI.dp(this, 8), UI.dp(this, 11), UI.dp(this, 8), UI.dp(this, 11));
+            f.addView(bs[i], new LinearLayout.LayoutParams(UI.dp(this, 210), ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        pie.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(f, this, 0, 12, 0, 0);
+    }
+
+    /** «Marcar para revisar después», con su casilla. */
+    View casillaRevisar() {
+        LinearLayout f = UI.fila(this);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        f.setPadding(UI.dp(this, 8), UI.dp(this, 6), UI.dp(this, 8), UI.dp(this, 6));
+        TextView c = UI.texto(this, rev[pq] ? "\u2713" : "", 13, UI.BLANCO);
+        c.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        c.setGravity(Gravity.CENTER);
+        c.setIncludeFontPadding(false);
+        c.setPadding(0, 0, 0, 0);
+        android.graphics.drawable.GradientDrawable g = UI.redondo(rev[pq] ? UI.NARANJA : UI.BLANCO, 3, this);
+        g.setStroke(UI.dp(this, 1.5f), rev[pq] ? UI.NARANJA : UI.GRIS);
+        c.setBackground(g);
+        f.addView(c, new LinearLayout.LayoutParams(UI.dp(this, 19), UI.dp(this, 19)));
+        TextView t = UI.texto(this, "Marcar para revisar después", 15, UI.TINTA);
+        f.addView(t);
+        UI.margen(t, this, 10, 0, 0, 0);
+        UI.pulsable(f);
+        f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { rev[pq] = !rev[pq]; preguntaAncha(); } });
+        return f;
+    }
 
     void preguntaAncha() {
         contenido.removeAllViews();
@@ -757,17 +854,15 @@ public class TemarioActivity extends Activity {
         for (int x : resp) if (x >= 0) hechas++;
         progreso(hechas / (float) qs.size(), UI.AZUL);
         titulo.setText(titEx + " · " + hechas + " de " + qs.size() + " contestadas");
-        TextView ant = boton("Anterior", false, 0), sig = boton("Siguiente", true, 0), ver = boton("Revisar todas", false, 0), fin = boton("Entregar", true, 0);
-        final TextView marca = boton(rev[pq] ? "Quitar la marca" : "Marcar para revisar", false, 0);
+        TextView ant = boton("Anterior", false, 0), sig = boton("Siguiente", true, 0), ver = boton("Revisar todas", false, 0), fin = boton("Entregar el examen", true, 0);
         ant.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (pq > 0) { pq--; preguntaAncha(); arriba(); } } });
         sig.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (pq + 1 < qs.size()) pq++; else lista = true; preguntaAncha(); arriba(); } });
-        marca.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { rev[pq] = !rev[pq]; preguntaAncha(); } });
         ver.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = true; preguntaAncha(); arriba(); } });
         fin.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { entregar(); } });
         if (lista) {
             TextView t = UI.negrita(this, "Revisar antes de entregar", 20, UI.TINTA);
             c.addView(t);
-            TextView s = UI.texto(this, "Pulsa una pregunta para volver a ella.", 15, UI.GRIS);
+            TextView s = UI.texto(this, "Pulsa una pregunta para volver a ella. Las que llevan * las has marcado para revisar.", 15, UI.GRIS);
             c.addView(s);
             UI.margen(s, this, 0, 4, 0, 14);
             LinearLayout l = Plataforma.seguido(this, 300);
@@ -776,17 +871,18 @@ public class TemarioActivity extends Activity {
                 final int i = k;
                 LinearLayout f = UI.fila(this);
                 f.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
-                f.addView(UI.texto(this, "Pregunta " + (k + 1), 15.5f, UI.TINTA), UI.lpPeso(1));
-                if (rev[k]) { TextView r = UI.texto(this, "Marcada", 14, UI.NARANJA); f.addView(r); UI.margen(r, this, 0, 0, 14, 0); }
-                f.addView(UI.texto(this, resp[k] < 0 ? "Sin contestar" : "Contestada", 14, resp[k] < 0 ? UI.ROJO : UI.GRIS));
+                f.addView(UI.texto(this, "Pregunta " + (k + 1), 15.5f, UI.TINTA));
+                if (rev[k]) { TextView r = UI.negrita(this, "*", 17, UI.NARANJA); f.addView(r); UI.margen(r, this, 5, 0, 0, 0); }
+                f.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+                f.addView(UI.texto(this, resp[k] < 0 ? "Sin contestar" : "Respuesta " + (char) ('A' + resp[k]), 14, resp[k] < 0 ? UI.ROJO : UI.GRIS));
                 UI.pulsable(f);
                 f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = false; pq = i; preguntaAncha(); arriba(); } });
                 l.addView(f);
                 l.addView(UI.linea(this));
             }
-            ant.setText("Volver a la pregunta " + (pq + 1));
+            ant.setText("Volver a la " + (pq + 1));
             ant.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { lista = false; preguntaAncha(); arriba(); } });
-            ponPie(ant, fin);
+            pieExamen(ant, null, fin);
             return;
         }
         final Temario.Pregunta q = qs.get(pq);
@@ -795,17 +891,8 @@ public class TemarioActivity extends Activity {
         LinearLayout cab = UI.fila(this);
         cab.setGravity(Gravity.CENTER_VERTICAL);
         cab.addView(UI.negrita(this, "Pregunta " + (pq + 1) + " de " + qs.size(), 17, UI.TINTA));
-        if (rev[pq]) { TextView mk = UI.texto(this, "Marcada para revisar", 14, UI.NARANJA); cab.addView(mk); UI.margen(mk, this, 16, 0, 0, 0); }
         cab.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
-        TextView mp = UI.texto(this, "Modo prueba: corrige al momento", 13.5f, UI.GRIS);
-        cab.addView(mp);
-        android.widget.Switch sw = new android.widget.Switch(this);
-        sw.setChecked(prueba);
-        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(android.widget.CompoundButton b, boolean on) { prueba = on; col.aj.pon("dbPrueba", on); preguntaAncha(); }
-        });
-        cab.addView(sw);
-        UI.margen(sw, this, 10, 0, 0, 0);
+        cab.addView(casillaRevisar());
         c.addView(cab, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView en = UI.texto(this, q.f, 18, UI.TINTA);
         en.setLineSpacing(UI.dp(this, 4), 1.1f);
@@ -839,7 +926,7 @@ public class TemarioActivity extends Activity {
             c.addView(d);
             UI.margen(d, this, 0, 8, 0, 0);
         }
-        if (pq == 0) ponPie(marca, ver, sig); else ponPie(ant, marca, ver, sig);
+        pieExamen(pq == 0 ? null : ant, ver, sig);
     }
 
     void entregar() {
@@ -999,6 +1086,7 @@ public class TemarioActivity extends Activity {
 
     void corrige() {
         entregado = true;
+        if (cabPrueba != null) cabPrueba.setVisibility(View.GONE);
         reloj.removeCallbacks(tic);
         contenido.removeAllViews();
         int tot = qs.size(), bienEx = 0;

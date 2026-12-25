@@ -21,6 +21,7 @@ public class UI {
     public static int GRIS = Color.parseColor("#6B6D75");
     public static int VERDE = Color.parseColor("#2E6B52");
     public static int VERDE_SUAVE = Color.parseColor("#EAF2ED");
+    public static int VERDE_MARCA = Color.parseColor("#DCEAE2");   // pestaña abierta en el ordenador
     public static int VERDE_FONDO = Color.parseColor("#F4F7F5");
     public static int PIEDRA = Color.parseColor("#F2F1EE");
     public static int PAPEL = Color.parseColor("#F7F6F4");
@@ -59,14 +60,14 @@ public class UI {
         ESCALA = tam <= 0 ? 1f : tam == 1 ? 1.15f : 1.3f;   // "Normal" es el antiguo "Grande"
         if (oscuro) {
             TINTA = Color.parseColor("#ECECEF"); GRIS = Color.parseColor("#9A9CA6"); VERDE = Color.parseColor("#4FAF84");
-            VERDE_SUAVE = Color.parseColor("#1D3329"); VERDE_FONDO = Color.parseColor("#1A2420"); PIEDRA = Color.parseColor("#26272C");
+            VERDE_SUAVE = Color.parseColor("#1D3329"); VERDE_MARCA = Color.parseColor("#26443A"); VERDE_FONDO = Color.parseColor("#1A2420"); PIEDRA = Color.parseColor("#26272C");
             PAPEL = Color.parseColor("#1E1F23"); LINEA = Color.parseColor("#2E2F35"); BORDE = Color.parseColor("#3A3B42");
             BLANCO = Color.parseColor("#16171A"); AZUL = Color.parseColor("#6B9BFF"); ROJO = Color.parseColor("#F26B6B");
             NARANJA = Color.parseColor("#F0A040"); VERDE_CLARO = Color.parseColor("#6FB08F"); AZUL_SUAVE = Color.parseColor("#1C2640");
             ROJO_SUAVE = Color.parseColor("#3A1E1F");
         } else {
             TINTA = Color.parseColor("#15161A"); GRIS = Color.parseColor("#6B6D75"); VERDE = Color.parseColor("#2E6B52");
-            VERDE_SUAVE = Color.parseColor("#EAF2ED"); VERDE_FONDO = Color.parseColor("#F4F7F5"); PIEDRA = Color.parseColor("#F2F1EE");
+            VERDE_SUAVE = Color.parseColor("#EAF2ED"); VERDE_MARCA = Color.parseColor("#DCEAE2"); VERDE_FONDO = Color.parseColor("#F4F7F5"); PIEDRA = Color.parseColor("#F2F1EE");
             PAPEL = Color.parseColor("#F7F6F4"); LINEA = Color.parseColor("#E6E5E2"); BORDE = Color.parseColor("#DDDCD8");
             BLANCO = Color.WHITE; AZUL = Color.parseColor("#2563EB"); ROJO = Color.parseColor("#DC2626");
             NARANJA = Color.parseColor("#D97706"); VERDE_CLARO = Color.parseColor("#8CC7A6"); AZUL_SUAVE = Color.parseColor("#EAF1FD");
@@ -77,7 +78,7 @@ public class UI {
             BLANCO = Color.parseColor("#2F5EA8"); PAPEL = Color.parseColor("#3666B0"); PIEDRA = Color.parseColor("#3A6BB6");
             LINEA = Color.parseColor("#4A78C0"); BORDE = Color.parseColor("#6189CB");
             TINTA = Color.parseColor("#F2F5FA"); GRIS = Color.parseColor("#C9D6EE"); VERDE = Color.parseColor("#8BE7B8");
-            VERDE_SUAVE = Color.parseColor("#2F7A78"); VERDE_FONDO = Color.parseColor("#2E6C86");
+            VERDE_SUAVE = Color.parseColor("#2F7A78"); VERDE_MARCA = Color.parseColor("#2F7A78"); VERDE_FONDO = Color.parseColor("#2E6C86");
             AZUL = Color.parseColor("#D2E2FF"); AZUL_SUAVE = Color.parseColor("#4573BC");
             ROJO = Color.parseColor("#FF8A8A"); ROJO_SUAVE = Color.parseColor("#6A4A86");
             NARANJA = Color.parseColor("#FFC27A"); VERDE_CLARO = Color.parseColor("#9FE3BE");
