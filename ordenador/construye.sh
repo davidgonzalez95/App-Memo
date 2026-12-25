@@ -7,10 +7,10 @@
 set -e
 cd "$(dirname "$0")/.."
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
-VERSION=0.12
+VERSION=0.13
 DEPS=${DEPS:-$PWD/out/deps}
 O=out/ordenador
-LIBS="sqlite slf4j android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract"
+LIBS="sqlite android-json pdfbox fontbox pdfbox-io cl concentus vorbis jlayer javacpp leptonica tesseract"
 CP=$(for l in $LIBS; do printf '%s:' "$DEPS/$l.jar"; done)
 mkdir -p $O; rm -rf $O/clases $O/fuentes $O/cont; mkdir -p $O/clases $O/fuentes $O/cont/fuentes $O/cont/icono
 

@@ -111,6 +111,8 @@ public final class Ventana extends JComponent {
         boolean sola = unica(); for (int k = 0; !sola && k < 20; k++) { Thread.sleep(200); sola = unica(); } // puede estar acabando de subir lo de antes
         if (!sola) { JOptionPane.showMessageDialog(null, "Memo ya está abierto.", "Memo", JOptionPane.INFORMATION_MESSAGE); return; }
         Runtime.getRuntime().addShutdownHook(new Thread(Preferencias::guardaTodo));
+        // Mientras Java prepara la ventana, se va cargando la base de datos.
+        new Thread(() -> { try { android.database.sqlite.SQLiteDatabase.create(null).close(); } catch (Throwable x) { /* se verá al abrir la colección */ } }, "prepara").start();
         SwingUtilities.invokeLater(() -> {
             V = new Ventana(); marco = new JFrame("Memo"); try { List<Image> ic = new ArrayList<>(); for (int n : new int[]{16, 32, 48, 256}) ic.add(javax.imageio.ImageIO.read(Ventana.class.getResource("/icono/" + n + ".png"))); marco.setIconImages(ic); } catch (Exception e) { android.util.Log.e("Memo", "icono", e); }
             marco.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); marco.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { cierra(); } @Override public void windowActivated(WindowEvent e) { if (arriba() != null) Teclado.despierta(arriba()); } }); marco.setContentPane(V); marco.getContentPane().setBackground(new Color(0x2F5EA8)); marco.setMinimumSize(new Dimension(420, 560));

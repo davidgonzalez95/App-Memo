@@ -10,7 +10,6 @@ baja() { # nombre url  (de una en una y con pausas: Maven corta si se le pide mu
 }
 M=https://repo1.maven.org/maven2
 baja sqlite.jar $M/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar
-baja slf4j.jar $M/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
 baja android-json.jar $M/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar
 for p in pdfbox fontbox pdfbox-io; do baja $p.jar $M/org/apache/pdfbox/$p/3.0.8/$p-3.0.8.jar; done
 baja cl.jar $M/commons-logging/commons-logging/1.3.4/commons-logging-1.3.4.jar
