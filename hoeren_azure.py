@@ -15,6 +15,8 @@ sys.argv, _args = [sys.argv[0], "/tmp", "/tmp"], sys.argv[1:]
 sys.path.insert(0, RAIZ)
 from hoeren import limpia as _limpia, audios
 def limpia(t): return _limpia(t).replace("Gäit", "Gate")  # «Gäit» era un truco para Piper: Azure ya dice bien «Gate»
+# Casi todas las voces de Azure leen «durfte» como «dürfte»; con doble f lo dicen bien (medido con Whisper, 25-dic-2026).
+def dicho(t): return re.sub(r"\b([Dd])urft(e|en|est|et)\b", r"\1urfft\2", limpia(t))
 SALIDA = _args[0]
 def opt(n, d=None):
     return _args[_args.index(n) + 1] if n in _args else d
@@ -42,7 +44,7 @@ def ssml(lineas, asig, rate, pausa):
         else: grupos.append((s, [t]))
     partes = []
     for i, (s, ts) in enumerate(grupos):
-        cuerpo = '<break time="600ms"/>'.join(escape(limpia(t)) for t in ts)
+        cuerpo = '<break time="600ms"/>'.join(escape(dicho(t)) for t in ts)
         if rate != "0%": cuerpo = '<prosody rate="%s">%s</prosody>' % (rate, cuerpo)
         brk = '<break time="%dms"/>' % pausa if i < len(grupos) - 1 else ""
         partes.append('<voice name="%s">%s%s</voice>' % (asig[s], cuerpo, brk))
