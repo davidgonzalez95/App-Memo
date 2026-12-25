@@ -817,7 +817,7 @@ public class MainActivity extends Activity {
             }
         }
         lista.addView(UI.linea(this));
-        int hoy = Temario.nuevasHoy(s);
+        int hoy = Temario.nuevasHoy(s, col.inicioDia());
         TextView t = UI.texto(this, hoy > 0 ? "Hoy has visto " + hoy + (hoy == 1 ? " tarjeta nueva" : " tarjetas nuevas") + " de teoría."
                 : "Hoy aún no has repasado la teoría. Toca un mazo para empezar.", 12.5f, UI.GRIS);
         c.addView(t);
@@ -880,7 +880,7 @@ public class MainActivity extends Activity {
         }
         f.addView(txt, UI.lpPeso(1));
         if (Plataforma.ancho(this)) f.addView(barraT == null ? new View(this) : barraT, lpBarraAncha());
-        int[] k = Temario.cuentas(s, cs, Temario.topes(this, col.aj, s, pad, hijo));
+        int[] k = Temario.cuentas(this, col.aj, s, pad, hijo);
         f.addView(cuenta(k[0], UI.AZUL));
         f.addView(cuenta(k[1], UI.ROJO));
         f.addView(cuenta(k[2], UI.VERDE));
@@ -899,7 +899,7 @@ public class MainActivity extends Activity {
     /** ⋮ de un mazo de teoría: lo mismo que en Mazos (estudiar, nuevas y repasos al día, ver sus tarjetas, estadísticas, más opciones). */
     void opcionesTeoria(final int pad, final int hijo, final String nombre, final java.util.List<Temario.Carta> cs) {
         org.json.JSONObject s = Temario.srs(col.aj);
-        int[] k = Temario.cuentas(s, cs, Temario.topes(this, col.aj, s, pad, hijo));
+        int[] k = Temario.cuentas(this, col.aj, s, pad, hijo);
         final String largo = hijo < 0 ? nombre : Temario.MAZOS[pad] + " › " + nombre;
         Hoja h = new Hoja(this, largo);
         h.opcion("Estudiar", (k[0] + k[1] + k[2]) + " para hoy", new Runnable() { @Override public void run() {
@@ -919,7 +919,7 @@ public class MainActivity extends Activity {
 
     void limiteTeoria(final int pad, final int hijo, String nombre, final boolean nuevas) {
         Hoja.pide(this, (nuevas ? "Nuevas al día" : "Repasos al día") + " · " + nombre,
-                hijo < 0 ? "Para este mazo; también limita a sus submazos." : "Solo para este submazo; el mazo padre también pone su tope.",
+                hijo < 0 ? "Para cuando estudias el mazo entero. Cada submazo tiene su propio número." : "Solo para este submazo: lo que hagas en otro no le quita tarjetas.",
                 String.valueOf(Temario.limite(col.aj, pad, hijo, nuevas)), true, new Hoja.Valor() {
                     @Override public void listo(String v) {
                         try { Temario.ponLimite(col.aj, pad, hijo, nuevas, Integer.parseInt(v.trim())); pinta(); }
@@ -932,7 +932,7 @@ public class MainActivity extends Activity {
     void verTeoria(String titulo, java.util.List<Temario.Carta> cs) {
         org.json.JSONObject s = Temario.srs(col.aj);
         Hoja h = new Hoja(this, titulo);
-        long hoy = Temario.inicioHoy();
+        long hoy = col.inicioDia();
         for (final Temario.Carta k : cs) {
             org.json.JSONArray v = s.optJSONArray(k.cid);
             String est;
@@ -3282,7 +3282,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.51", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.52", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

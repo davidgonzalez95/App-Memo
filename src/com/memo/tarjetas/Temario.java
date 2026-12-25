@@ -961,7 +961,6 @@ public class Temario {
     }
 
     // Repetición espaciada en el ajuste «temarioSRS» (formato en `tipo`), con el planificador de los mazos de vocabulario.
-    public static final int NUEVAS_DIA = 20;
 
     /** Los días de los que ya se ha empezado alguna tarjeta de teoría en Mazos: su id y, en Databricks, su fecha (la de las preguntas). */
     public static Set<String> repasando(Context c, Ajustes aj, String tid) {
@@ -990,50 +989,113 @@ public class Temario {
         return k.getTimeInMillis();
     }
 
-    /** Tarjetas de teoría vistas por primera vez hoy (para el tope de nuevas). */
-    public static int nuevasHoy(JSONObject s) {
-        long h = inicioHoy();
+    /** Tarjetas de teoría vistas por primera vez desde `ini` (el inicio del día de estudio). */
+    public static int nuevasHoy(JSONObject s, long ini) {
         int n = 0;
         java.util.Iterator<String> it = s.keys();
-        while (it.hasNext()) { JSONArray v = s.optJSONArray(it.next()); if (v != null && v.optLong(2) >= h) n++; }
+        while (it.hasNext()) { JSONArray v = s.optJSONArray(it.next()); if (v != null && v.optLong(2) >= ini) n++; }
         return n;
     }
 
-    /** Nuevas y repasos al día de un mazo de teoría (hijo -1 = el mazo padre), como «Nuevas al día» de Mazos. */
+    /** Nuevas y repasos al día de un mazo de teoría (hijo -1 = el mazo padre). Sin valor propio, el general de Ajustes, como en Mazos. */
     public static int limite(Ajustes aj, int pad, int hijo, boolean nuevas) {
-        return aj.entero((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, nuevas ? NUEVAS_DIA : 200);
+        return aj.entero((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, nuevas ? aj.nuevasDia() : aj.repasosDia());
     }
 
     public static void ponLimite(Ajustes aj, int pad, int hijo, boolean nuevas, int v) {
         aj.pon((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, Math.max(0, v));
     }
 
-    /** Nuevas vistas hoy entre estas tarjetas. */
-    public static int nuevasHoy(JSONObject s, List<Carta> l) {
-        long h = inicioHoy();
-        int n = 0;
-        for (Carta k : l) { JSONArray v = s.optJSONArray(k.cid); if (v != null && v.optLong(2) >= h) n++; }
-        return n;
+    // Repasos hechos hoy por tarjeta (cid → cuántos), leídos del historial; se releen solo si el archivo cambia.
+    private static java.util.Map<String, Integer> repasosHoy;
+    private static String repasosDe;
+
+    private static synchronized java.util.Map<String, Integer> repasosHoy(Context c, long ini) {
+        java.io.File f = new java.io.File(c.getFilesDir(), "temario_log.txt");
+        String de = ini + "|" + f.length() + "|" + f.lastModified();
+        if (de.equals(repasosDe)) return repasosHoy;
+        java.util.Map<String, Integer> m = new java.util.HashMap<>();
+        if (f.exists()) try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8"))) {
+            for (String l; (l = r.readLine()) != null; ) {
+                String[] x = l.split("\\|");
+                if (x.length < 7 || !x[3].equals("1")) continue;
+                try { if (Long.parseLong(x[0]) < ini) continue; } catch (NumberFormatException e) { continue; }
+                Integer n = m.get(x[1]);
+                m.put(x[1], n == null ? 1 : n + 1);
+            }
+        } catch (java.io.IOException e) { /* sin historial no se descuenta nada */ }
+        repasosHoy = m;
+        repasosDe = de;
+        return m;
     }
 
-    /** {nuevas que aún caben hoy, repasos como máximo} del mazo: su propio tope y, si es submazo, también el del padre. */
+    /** {nuevas, repasos} que aún caben hoy en el mazo. Cada mazo descuenta solo lo hecho con sus tarjetas de su propio
+     *  límite, como `Col.cuentaNodo`: lo que se hace en un submazo no gasta el cupo de otro. */
     public static int[] topes(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
-        List<Carta> padre = cartasMazo(c, pad, -1);
-        int n = limite(aj, pad, -1, true) - nuevasHoy(s, padre), r = limite(aj, pad, -1, false);
-        if (hijo >= 0) {
-            n = Math.min(n, limite(aj, pad, hijo, true) - nuevasHoy(s, cartasMazo(c, pad, hijo)));
-            r = Math.min(r, limite(aj, pad, hijo, false));
+        long ini = Col.get(c).inicioDia();
+        java.util.Map<String, Integer> rep = repasosHoy(c, ini);
+        int n = limite(aj, pad, hijo, true), r = limite(aj, pad, hijo, false);
+        for (Carta k : cartasMazo(c, pad, hijo)) {
+            JSONArray v = s.optJSONArray(k.cid);
+            if (v != null && v.optLong(2) >= ini) n--;
+            Integer x = rep.get(k.cid);
+            if (x != null) r -= x;
         }
         return new int[]{Math.max(0, n), Math.max(0, r)};
     }
 
-    /** {nuevas que tocan hoy, aprendiendo, para repasar}, como las columnas de Mazos. */
-    public static int[] cuentas(JSONObject s, List<Carta> l, int[] tope) {
-        int[] k = cuentas(s, l);
-        return new int[]{Math.min(k[0], tope[0]), k[1], Math.min(k[2], tope[1])};
+    /** Las tarjetas que cuentan hoy al estudiar un mazo. En un mazo padre no entran las nuevas ni los repasos que
+     *  pasan del límite de su submazo; en un submazo, todas las suyas. */
+    public static List<Carta> disponibles(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
+        if (hijo >= 0) return cartasMazo(c, pad, hijo);
+        Set<String> fuera = new HashSet<>();
+        for (int h = 0; h < HIJOS[pad].length; h++) {
+            int[] t = topes(c, aj, s, pad, h);
+            List<Carta> l = cartasMazo(c, pad, h), re = repasos(c, s, l);
+            int n = 0;
+            for (Carta k : l) if (tipo(s.optJSONArray(k.cid)) == 0 && ++n > t[0]) fuera.add(k.cid);
+            for (int i = t[1]; i < re.size(); i++) fuera.add(re.get(i).cid);
+        }
+        List<Carta> r = new ArrayList<>();
+        for (Carta k : cartasMazo(c, pad, -1)) if (!fuera.contains(k.cid)) r.add(k);
+        return r;
     }
 
-    /** Como en Mazos: aprendiendo = las que ya han cumplido su hora; para repasar = las que vencen hoy. */
+    /** Los repasos que ya tocan: por día de vencimiento y, dentro del día, en un orden al azar que cambia cada día (como `Col.azar`). */
+    static List<Carta> repasos(Context c, final JSONObject s, List<Carta> l) {
+        final long ahora = System.currentTimeMillis(), semilla = (Col.get(c).inicioDia() / 86400000L) * 7919L % 99989L + 1;
+        List<Carta> r = new ArrayList<>();
+        for (Carta k : l) {
+            JSONArray v = s.optJSONArray(k.cid);
+            if (tipo(v) == 2 && v.optLong(1) <= ahora) r.add(k);
+        }
+        java.util.Collections.sort(r, new java.util.Comparator<Carta>() {
+            long azar(Carta k) { return ((k.cid.hashCode() & 0x7fffffffL) % 99991) * semilla % 99991; }
+            @Override public int compare(Carta a, Carta b) {
+                int d = Long.compare(s.optJSONArray(a.cid).optLong(1), s.optJSONArray(b.cid).optLong(1));
+                return d != 0 ? d : Long.compare(azar(a), azar(b));
+            }
+        });
+        return r;
+    }
+
+    /** {nuevas que tocan hoy, aprendiendo, para repasar} de un mazo de teoría, como las columnas de Mazos. */
+    public static int[] cuentas(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
+        int[] k = cuentas(s, disponibles(c, aj, s, pad, hijo)), t = topes(c, aj, s, pad, hijo);
+        return new int[]{Math.min(k[0], t[0]), k[1], Math.min(k[2], t[1])};
+    }
+
+    /** El siguiente submazo con tarjetas para hoy que no sea el actual ni esté dentro de él: {pad, hijo, pendientes}, o null. */
+    public static int[] siguienteMazo(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
+        for (int p = 0; p < MAZOS.length; p++) for (int h = 0; h < HIJOS[p].length; h++) {
+            if (p == pad && (hijo < 0 || h == hijo)) continue;
+            int[] k = cuentas(c, aj, s, p, h);
+            if (k[0] + k[1] + k[2] > 0) return new int[]{p, h, k[0] + k[1] + k[2]};
+        }
+        return null;
+    }
+
+    /** Como en Mazos: aprendiendo = las que ya han cumplido su hora o la cumplen en 20 minutos; para repasar = las que vencen hoy. */
     public static int[] cuentas(JSONObject s, List<Carta> l) {
         long ahora = System.currentTimeMillis();
         int n = 0, ap = 0, re = 0;
@@ -1041,7 +1103,7 @@ public class Temario {
             JSONArray v = s.optJSONArray(k.cid);
             int t = tipo(v);
             if (t == 0) n++;
-            else if (v.optLong(1) > ahora) continue;
+            else if (v.optLong(1) > (t == 2 ? ahora : ahora + 20 * 60000L)) continue;
             else if (t == 2) re++;
             else ap++;
         }
@@ -1066,16 +1128,16 @@ public class Temario {
      *  aprendiendo y ya han cumplido su hora; luego nuevas y repasos según «Orden» de Ajustes › Diario; y al final,
      *  solo si no queda nada más, las que se aprenden y vuelven en menos de 20 minutos. Así «Otra vez» no repite
      *  la misma tarjeta enseguida: vuelve cuando toca su paso (con los pasos de Ajustes, igual que el vocabulario). */
-    public static List<Carta> cola(JSONObject s, List<Carta> l, int[] topes, int orden) {
+    public static List<Carta> cola(Context c, JSONObject s, List<Carta> l, int[] topes, int orden) {
         final long ahora = System.currentTimeMillis();
-        List<Carta> ya = new ArrayList<>(), re = new ArrayList<>(), nu = new ArrayList<>(), luego = new ArrayList<>();
+        List<Carta> ya = new ArrayList<>(), re = repasos(c, s, l), nu = new ArrayList<>(), luego = new ArrayList<>();
         for (Carta k : l) {
             JSONArray v = s.optJSONArray(k.cid);
             int t = tipo(v);
             if (t == 0) { if (nu.size() < topes[0]) nu.add(k); continue; }
             long due = v.optLong(1);
-            if (t == 2) { if (due <= ahora) re.add(k); }
-            else if (due <= ahora) ya.add(k);
+            if (t == 2) continue;
+            if (due <= ahora) ya.add(k);
             else if (due <= ahora + 20 * 60000L) luego.add(k);
         }
         while (re.size() > topes[1]) re.remove(re.size() - 1);
@@ -1086,7 +1148,9 @@ public class Temario {
         java.util.Collections.sort(ya, porHora);
         java.util.Collections.sort(luego, porHora);
         List<Carta> r = new ArrayList<>(ya);
-        if (orden == 1) { r.addAll(nu); r.addAll(re); } else { r.addAll(re); r.addAll(nu); }
+        // Mezclado: una nueva de cada tres veces, mientras no queden muchos más repasos que nuevas.
+        boolean nueva = orden == 1 || (orden == 0 && nu.size() * 3 >= re.size() && ahora % 3 == 0);
+        if (nueva) { r.addAll(nu); r.addAll(re); } else { r.addAll(re); r.addAll(nu); }
         r.addAll(luego);
         return r;
     }

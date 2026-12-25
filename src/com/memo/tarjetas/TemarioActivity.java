@@ -173,7 +173,7 @@ public class TemarioActivity extends Activity {
     boolean vuelta;
     String nombreMazo;
     View tDeshacer;
-    String cartaVuelve;     // la que se acaba de deshacer: sale ella, no la primera de la cola
+    String cartaVuelve;     // la que está en pantalla o se acaba de deshacer: hasta responderla sale ella, no la primera de la cola
     String cartaVista;      // la tarjeta en pantalla y desde cuándo (para el tiempo de cada repaso)
     long cartaDesde;
 
@@ -204,9 +204,10 @@ public class TemarioActivity extends Activity {
         tDeshacer.setEnabled(hay);
         tDeshacer.setAlpha(hay ? 1f : 0.25f);
         contenido.removeAllViews();
-        int[] tp = Temario.topes(this, col.aj, srs, getIntent().getIntExtra("pad", 0), getIntent().getIntExtra("hijo", -1));
-        List<Temario.Carta> q = Temario.cola(srs, cartas, tp, col.aj.entero("ordenCola", 1));
-        int[] k = Temario.cuentas(srs, cartas, tp);
+        int pad = getIntent().getIntExtra("pad", 0), hijo = getIntent().getIntExtra("hijo", -1);
+        int[] tp = Temario.topes(this, col.aj, srs, pad, hijo);
+        List<Temario.Carta> q = Temario.cola(this, srs, Temario.disponibles(this, col.aj, srs, pad, hijo), tp, col.aj.entero("ordenCola", 1));
+        int[] k = Temario.cuentas(this, col.aj, srs, pad, hijo);
         SpannableStringBuilder sb = new SpannableStringBuilder();
         int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
         for (int i = 0; i < 3; i++) {
@@ -240,13 +241,31 @@ public class TemarioActivity extends Activity {
                 contenido.addView(pr);
                 UI.margen(pr, this, 0, 8, 0, 0);
             }
+            final int[] sig = Temario.siguienteMazo(this, col.aj, srs, pad, hijo);
             TextView v = boton("Volver", false, 0);
             v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { finish(); } });
-            ponPie(v);
+            if (sig == null) { ponPie(v); return; }
+            // Como al terminar un mazo de vocabulario: el siguiente con tarjetas para hoy.
+            final String nom = Temario.HIJOS[sig[0]][sig[1]];
+            TextView sb2 = boton("Siguiente: " + nom + " (" + sig[2] + ")", true, 0);
+            sb2.setSingleLine(true);
+            sb2.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            sb2.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                startActivity(new android.content.Intent(TemarioActivity.this, TemarioActivity.class).putExtra("modo", "tarjetas")
+                        .putExtra("pad", sig[0]).putExtra("hijo", sig[1]).putExtra("titulo", nom));
+                overridePendingTransition(0, 0);
+                finish();
+            } });
+            pie.removeAllViews();
+            pie.addView(sb2, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            pie.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            UI.margen(v, this, 0, 8, 0, 0);
+            v.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
             return;
         }
         progreso(0, UI.VERDE);
         final Temario.Carta c = vuelve != null ? vuelve : q.get(0);
+        cartaVuelve = c.cid;   // al enseñar la respuesta, la cola puede haber cambiado
         if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
         final int color = Temario.legible(Temario.color(c.d));
         // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
