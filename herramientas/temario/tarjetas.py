@@ -4,6 +4,8 @@ Formato de cada tarjeta:
   # pregunta (la cara)
   > 0 1 a9:0     bloques del día que salen en el reverso (aN:k = punto k de la caja N)
   + texto extra del reverso (**negrita**); una línea por párrafo
+  + ~ palabra | significado     lista de dos columnas, una fila por línea; «+ ~ Rótulo» pone un titulillo encima
+    (nunca varias palabras seguidas con comas: a David no se le leen bien)
 """
 import json, os, sys, glob
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

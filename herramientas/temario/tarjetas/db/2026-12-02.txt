@@ -7,7 +7,9 @@
 > 3
 
 # Expectations en Python
-+ **@dp.expect** (warn) · **@dp.expect_or_drop** · **@dp.expect_or_fail**.
++ ~ @dp.expect | avisa y deja la fila (warn)
++ ~ @dp.expect_or_drop | quita la fila
++ ~ @dp.expect_or_fail | detiene la actualización
 
 # Constraints de Delta fuera de un pipeline
 + ALTER COLUMN id **SET NOT NULL** · ADD CONSTRAINT imp_ok **CHECK** (importe >= 0).

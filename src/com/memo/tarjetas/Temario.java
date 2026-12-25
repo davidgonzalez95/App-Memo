@@ -653,6 +653,38 @@ public class Temario {
     /** El color muy suave para fondos (la caja «En corto»). */
     public static int suave(int c) { return mezcla(c, UI.BLANCO, UI.oscuro ? 0.82f : 0.9f); }
 
+    /**
+     * El color del día, aclarado (en oscuro) u oscurecido (en claro) lo justo para leerse bien como letra,
+     * tanto sobre el fondo de la pantalla como sobre su propia caja suave. Primero se le sube el brillo sin
+     * quitarle color, y solo si no basta se acerca al blanco.
+     */
+    public static int legible(int c) {
+        double fondo = UI.azul ? 4.6 : UI.oscuro ? 9 : 5.5, caja = UI.azul ? 3 : UI.oscuro ? 6.5 : 4.6;
+        int max = Math.max(android.graphics.Color.red(c), Math.max(android.graphics.Color.green(c), android.graphics.Color.blue(c)));
+        float k = 255f / Math.max(1, max);
+        int vivo = android.graphics.Color.rgb((int) (android.graphics.Color.red(c) * k), (int) (android.graphics.Color.green(c) * k), (int) (android.graphics.Color.blue(c) * k));
+        int r = c;
+        for (int i = 1; i <= 40 && (contraste(r, UI.BLANCO) < fondo || contraste(r, suave(r)) < caja); i++)
+            r = !UI.oscuro ? mezcla(c, android.graphics.Color.BLACK, i / 40f)
+                : i <= 20 ? mezcla(c, vivo, i / 20f) : mezcla(vivo, android.graphics.Color.WHITE, (i - 20) / 20f);
+        return r;
+    }
+
+    /** Contraste entre dos colores según las WCAG (de 1 a 21). */
+    static double contraste(int a, int b) {
+        double x = luminancia(a), y = luminancia(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+
+    static double luminancia(int c) {
+        return 0.2126 * lineal(android.graphics.Color.red(c)) + 0.7152 * lineal(android.graphics.Color.green(c)) + 0.0722 * lineal(android.graphics.Color.blue(c));
+    }
+
+    static double lineal(int v) {
+        double x = v / 255.0;
+        return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    }
+
     // ---------------- Marca del día (como la planta de los logros de Foco) ----------------
 
     /** Un aro que se llena con lo hecho del día, el número del día dentro; lleno del todo cuando está hecho. */
@@ -871,6 +903,8 @@ public class Temario {
     /** Texto con **negrita** de las tarjetas. */
     public static CharSequence negritas(String x, int color) {
         SpannableStringBuilder sb = new SpannableStringBuilder();
+        // Guion que no se separa de su terminación al partir la línea (-em, -er).
+        x = x.replaceAll("(^|[\\s*(])-(?=\\p{L})", "$1\u2011");
         String[] p = x.split("\\*\\*", -1);
         for (int i = 0; i < p.length; i++) {
             int ini = sb.length();
@@ -881,6 +915,34 @@ public class Temario {
             }
         }
         return sb;
+    }
+
+    /** Lista de dos columnas de una tarjeta («~ palabra | significado»): la palabra en negrita y su color, el significado al lado, una fila por palabra.
+     *  El ancho sale de todas las listas de la tarjeta, para que sus columnas queden alineadas. */
+    static View listaDoble(Activity a, List<String> filas, List<String> todas, float sp, int color) {
+        LinearLayout caja = UI.columna(a);
+        Typeface tf = Typeface.create("sans-serif-medium", Typeface.BOLD);
+        TextView m = UI.texto(a, "", sp, color);
+        m.setTypeface(tf);
+        float ancho = 0;
+        for (String x : todas) if (x.startsWith("~") && x.contains("|")) ancho = Math.max(ancho, m.getPaint().measureText(x.substring(1, x.indexOf('|')).trim()));
+        // La primera columna mide lo que su palabra más larga; si pasa del 60 % del ancho, se encoge su letra para no partir palabras.
+        float tope = Plataforma.anchoHoja(a) * 0.6f - UI.dp(a, 16), spIzq = ancho > tope ? sp * tope / ancho * 0.98f : sp;
+        int w = (int) Math.ceil(Math.min(ancho, tope)) + UI.dp(a, 18);
+        for (String x : filas) {
+            String[] p = x.substring(1).split("\\|", 2);
+            TextView t = UI.texto(a, p[0].trim(), spIzq, color);
+            t.setTypeface(tf);
+            TextView s = UI.texto(a, "", sp, UI.TINTA);
+            s.setText(negritas(p[1].trim(), color));
+            LinearLayout f = UI.fila(a);
+            f.setGravity(Gravity.TOP);
+            f.setPadding(0, UI.dp(a, 3), 0, UI.dp(a, 3));
+            f.addView(t, new LinearLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT));
+            f.addView(s, UI.lpPeso(1));
+            caja.addView(f);
+        }
+        return caja;
     }
 
     /** Los mazos de teoría: Deutsch (Grammatik A1 = repaso de A1, Grammatik A2 = el resto) y Databricks (Data Engineer). */
