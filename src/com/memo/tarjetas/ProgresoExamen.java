@@ -103,7 +103,7 @@ public class ProgresoExamen {
             i.s = Long.parseLong(x[0]);
             Integer nn = num.get(x[1]);
             i.prueba = x[3].equals("1");
-            i.nombre = "Simulacro " + (nn == null ? x[1] : String.valueOf(nn)) + (i.prueba ? " (prueba)" : "");
+            i.nombre = "Examen " + (nn == null ? x[1] : String.valueOf(nn)) + (i.prueba ? " (prueba)" : "");
             i.grupo = "";
             i.pct = Integer.parseInt(x[2]);
             i.ok = i.pct >= Temario.APROBADO_DB;
@@ -120,7 +120,7 @@ public class ProgresoExamen {
         calendario(a, e, l, null);
         notas(a, e, l, Temario.APROBADO_DB);
         // Por sección del examen: acierto sumando todos los simulacros.
-        LinearLayout s = e.seccion("Por sección", "Acierto en cada sección del examen, sumando todos los simulacros.");
+        LinearLayout s = e.seccion("Por sección", "Acierto en cada sección del examen, sumando todos los exámenes.");
         int n = Temario.SECCIONES.length;
         float[][] d = new float[n][1];
         String[] et = new String[n];
@@ -140,7 +140,7 @@ public class ProgresoExamen {
         b.pon(d, cols, et, false);
         e.pon(s, b, 12);
         for (String[] f : filas) e.dato(s, f[0], f[1]);
-        LinearLayout m = e.seccion("Simulacros hechos", null);
+        LinearLayout m = e.seccion("Exámenes hechos", null);
         int hechos = 0, aprob = 0;
         for (int k = 0; k < ex.length(); k++) {
             int nota = col.aj.entero("dbExNota_" + ex.optJSONObject(k).optString("id"), -1);

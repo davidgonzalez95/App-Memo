@@ -127,6 +127,7 @@ public final class Teclado {
             StudyActivity s = (StudyActivity) a;
             if (s.carta != null) { s.altoCid = -1; s.fotoCid = 0; s.fotoYCid = 0; s.callada = true; s.pinta(); s.callada = false; }
         } else if (a instanceof MainActivity && !((MainActivity) a).enEntrada) ((MainActivity) a).cambiaTamano();
+        else if (a instanceof TemarioActivity && "examen".equals(((TemarioActivity) a).modo) && ((TemarioActivity) a).ancha && !((TemarioActivity) a).entregado) ((TemarioActivity) a).preguntaAncha();   // la tira de preguntas, en una fila o en dos
     }
 
     /** Un archivo soltado en la ventana o abierto con Memo. */
