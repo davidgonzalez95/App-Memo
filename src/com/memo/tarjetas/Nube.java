@@ -411,12 +411,16 @@ class Nube {
         boolean cambio;       // aquí hay cosas nuevas: hay que volver a pintar
         int repasos, notas, borradas, archivosAqui, archivosAlli;
         boolean subido, primera, pendientes;   // pendientes: fotos y audios que esperan a la Wi-Fi
+        boolean vacia;        // no hay tarjetas ni aquí ni en la nube
+        String correo = "";
         String texto() {
             List<String> p = new ArrayList<>();
             if (repasos > 0) p.add(repasos + (repasos == 1 ? " repaso" : " repasos"));
             if (notas > 0) p.add(notas + (notas == 1 ? " nota nueva" : " notas nuevas"));
             if (borradas > 0) p.add(borradas + (borradas == 1 ? " nota borrada" : " notas borradas"));
             if (archivosAqui > 0) p.add(archivosAqui + (archivosAqui == 1 ? " archivo de audio o imagen" : " archivos de audio o imagen"));
+            String cuenta = correo.isEmpty() ? "" : "\nCuenta: " + correo;
+            if (vacia) return "En esta cuenta de Google aún no hay tarjetas. Sincroniza primero el aparato donde las tienes, con la misma cuenta." + cuenta;
             StringBuilder s = new StringBuilder(primera ? "Ya tienes aquí todo lo que había en la nube." : "Todo al día.");
             if (!p.isEmpty() && !primera) {
                 s.append("\nHan llegado de otro aparato: ");
@@ -425,7 +429,7 @@ class Nube {
             } else if (cambio && !primera) s.append("\nHa llegado lo último de tu otro aparato.");
             if (subido) s.append("\nLo de este aparato ya está guardado en la nube").append(archivosAlli > 0 ? ", con " + archivosAlli + (archivosAlli == 1 ? " foto o audio nuevo." : " fotos y audios nuevos.") : ".");
             if (pendientes) s.append("\nLas fotos y los audios que faltan se pasarán cuando haya Wi-Fi.");
-            return s.toString();
+            return s + cuenta;
         }
     }
 
@@ -485,8 +489,9 @@ class Nube {
             // Si uno ya contiene a otro (se cortó antes de borrarlo), el contenido sobra.
             for (int i = es.size() - 1; i >= 0; i--) for (Estado x : es) if (x != es.get(i) && x.linaje.contains(es.get(i).uid)) { viejos.add("e-" + es.get(i).uid); if (es.get(i).col != null) es.get(i).col.delete(); es.remove(i); break; }
 
-            // Fotos y audios antes que las tarjetas: ninguna tarjeta llega sin su foto.
-            medios(c, nube, conMedia, r, av);
+            // Lo que hay en la nube se trae antes que las tarjetas, para que no lleguen sin su foto. Lo de aquí se sube después
+            // (abajo): la primera vez son muchos minutos, y así las tarjetas ya están en la nube desde el principio.
+            medios(c, nube, conMedia, false, r, av);
 
             Col col = Col.get(c);
             if (!col.vacia()) col.desentierra();
@@ -587,6 +592,9 @@ class Nube {
             }
             viejos.remove("e-" + uid);
             for (String n : new HashSet<>(viejos)) if (nube.containsKey(n)) borra(c, nube.get(n));
+            r.vacia = nueva == null;
+            r.correo = cu.optString("correo");
+            medios(c, nube, conMedia, true, r, av);
             return r;
         } finally {
             if (yo != null && yo.col != null) yo.col.delete();
@@ -620,7 +628,8 @@ class Nube {
         if (fs != null) for (File f : fs) if (f.isFile() && f.length() > 0 && nombreSano(f.getName()) && !f.getName().endsWith(".tmp")) r.put(p + f.getName(), new long[]{f.length(), f.lastModified()});
     }
 
-    private static void medios(Context c, Map<String, String> nube, boolean conMedia, Resultado r, Avance av) throws Exception {
+    /** sube = false: trae lo que falta aquí. sube = true: lleva lo que falta en la nube. */
+    private static void medios(Context c, Map<String, String> nube, boolean conMedia, boolean sube, Resultado r, Avance av) throws Exception {
         JSONObject sabidos;   // uid del paquete → {archivo: [tamaño, fecha]}
         try { sabidos = fPaquetes(c).isFile() ? new JSONObject(Progreso.texto(fPaquetes(c))) : new JSONObject(); } catch (Exception e) { sabidos = new JSONObject(); }
         File tmp = new File(c.getCacheDir(), "nube_paquete");
@@ -665,10 +674,10 @@ class Nube {
             long[] a = alli.get(e.getKey());
             if (a == null || (a[0] != e.getValue()[0] && e.getValue()[1] > a[1])) lleva.add(e.getKey());
         }
-        if (faltan + lleva.size() == 0) return;
+        if ((sube ? lleva.size() : faltan) == 0) return;
         if (!conMedia) { r.pendientes = true; return; }
 
-        for (Map.Entry<String, List<String>> e : trae.entrySet()) {
+        if (!sube) for (Map.Entry<String, List<String>> e : trae.entrySet()) {
             av.paso("Trayendo fotos y audios… " + r.archivosAqui + " de " + faltan);
             baja(c, nube.get("p-" + e.getKey() + ".zip"), tmp);
             try (ZipFile z = new ZipFile(tmp)) {
@@ -686,9 +695,10 @@ class Nube {
                 }
             }
         }
+        if (!sube) return;
         Collections.sort(lleva);
         for (int i = 0; i < lleva.size(); ) {
-            av.paso("Subiendo fotos y audios… " + i + " de " + lleva.size());
+            av.paso("Tus tarjetas ya están en la nube. Subiendo fotos y audios… " + i + " de " + lleva.size());
             JSONObject ind = new JSONObject();
             long peso = 0;
             try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(tmp), 65536))) {

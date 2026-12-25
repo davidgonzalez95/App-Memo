@@ -13,9 +13,9 @@ La primera vez que la cierras, Memo deja preparado un archivo de arranque
 (app\arranque.jsa). Desde la segunda vez abre más deprisa.
 
 ANCLARLA A LA BARRA DE TAREAS
-1. Clic derecho en Memo.bat, Crear acceso directo.
-2. Clic derecho en el acceso directo, Propiedades, Cambiar icono: elige Memo.ico
-3. Clic derecho en el acceso directo, Anclar a la barra de tareas.
+1. Abre Memo. La primera vez añade "Memo" al menú Inicio.
+2. Clic derecho en su icono de la barra de tareas, Anclar a la barra de tareas.
+Si cambias la carpeta de sitio, abre Memo.jar una vez y vuelve a anclarla.
 
 ACTUALIZARLA
 Cierra Memo, borra la carpeta antigua y pon la nueva en el mismo sitio. Tus
