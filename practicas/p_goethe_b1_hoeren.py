@@ -22,7 +22,7 @@ def T3(k,sit,g,its):
     return P("goethe","B1","hoeren",3,k,8,H.TEIL("Teil 3",K3%sit,[H.Q(p,H.RF,0 if v else 1,e) for p,v,e in its],audio=H.A("gb1t3p%d"%k,1,g,"Gespräch")))
 def T4(k,intro,op,g,ej,its):
     assert len(its)==8 and op[0]=="Moderator" and len(op)==3
-    return P("goethe","B1","hoeren",4,k,12,H.TEIL("Teil 4",K4%intro,[H.Q(p,op,c,e) for p,c,e in its],audio=H.A("gb1t4p%d"%k,2,g,"Diskussion"),
+    return P("goethe","B1","hoeren",4,k,14,H.TEIL("Teil 4",K4%intro,[H.Q(p,op,c,e) for p,c,e in its],audio=H.A("gb1t4p%d"%k,2,g,"Diskussion"),
         beispiel={"p":ej[0],"o":op,"c":ej[1],"exp":""}))
 PRACTICAS=[]
 PRACTICAS+=[
