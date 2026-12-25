@@ -116,7 +116,7 @@ ej=[
 ("Wo ___ du gestern?", ["warst", "bist", "wart"], 0, "Pasado de sein, du: warst."),
 ("Wir ___ keine Zeit.", ["hatten", "hattet", "habten"], 0, "wir hatten."),
 ("Ich ___ nicht kommen, ich war krank.", ["kann", "konnte", "könnte"], 1, "Pasado de können: konnte."),
-("Er ___ lange warten.", ["muss", "musste", "müsste"], 1, "Pasado de müssen: musste (sin diéresis)."),
+("Gestern ___ er lange warten.", ["muss", "musste", "müsste"], 1, "Pasado de müssen: musste (sin diéresis)."),
 ("___ ihr schon in Spanien?", ["Wart", "Wardet", "Seid"], 0, "ihr wart (pasado)."),
 ("Sie ___ eigentlich Ärztin werden.", ["wollte", "wollt", "willte"], 0, "Pasado de wollen: wollte."),
 ]),

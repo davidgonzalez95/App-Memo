@@ -1,0 +1,143 @@
+? A colleague wants to see the state of a Delta table as it was at version 12, without changing the table. Which query fits?
+= SELECT * FROM sales VERSION AS OF 12
+- RESTORE TABLE sales TO VERSION AS OF 12
+- DESCRIBE HISTORY sales LIMIT 12, which lists the old rows
+- VACUUM sales RETAIN 12 HOURS, then a normal SELECT
+! El time travel lee una versión antigua; RESTORE sí cambia la tabla.
+@ 2026-10-12
+
+? VACUUM ran with the default retention. An analyst then queries a version from 40 days ago and gets an error. Why?
+= The data files that version needs were deleted
+- Time travel only works on views, not on tables
+- VACUUM deletes the complete history of the table each time
+- The analyst must first run OPTIMIZE on the old version
+! VACUUM borra ficheros que ya no se usan y pasaron la retención (7 días por defecto).
+@ 2026-10-12
+
+? An application needs new events in a dashboard within seconds, all day. Which ingestion pattern fits?
+= Streaming
+- A full batch load that replaces the table every night
+- A manual upload of a CSV file at the end of each week
+- A one-time CREATE TABLE AS SELECT from the source
+! Pocos segundos de retraso y llegada continua piden streaming.
+@ 2026-10-20
+
+? A source has 2 billion rows and 50,000 change each day. A daily refresh is enough. Which pattern is the most efficient?
+= Incremental batch, loading only the changed rows
+- Full batch, reading all the rows again every day
+- A continuous stream on a cluster that never stops
+- A CSV export that analysts download and join by hand
+! Si basta con un día de retraso y cambia poco, lo eficiente es cargar por lotes solo lo nuevo.
+@ 2026-10-20
+
+? COPY INTO already loaded orders_01.csv. The file is still in the folder when the command runs again. What happens?
+= The file is skipped
+- The file is loaded again and its rows are duplicated
+- The command fails until the file is removed from the folder
+- The rows of the file are deleted and inserted once more
+! COPY INTO recuerda los ficheros ya cargados. Para forzar la recarga está COPY_OPTIONS ('force' = 'true').
+@ 2026-10-23
+
+? Millions of files arrive every day in a volume and their schema changes from time to time. Which option is recommended?
+= Auto Loader
+- COPY INTO with a list of all the file names
+- INSERT INTO with one VALUES clause for each file
+- CREATE TABLE AS SELECT, run once for each new file
+! Auto Loader escala mejor con muchos ficheros y gestiona la evolución del esquema.
+@ 2026-10-23
+
+? An Auto Loader stream uses schemaEvolutionMode = rescue and receives a file with a new column. What happens?
+= The stream continues and the new data goes to _rescued_data
+- The stream stops and adds the column when it is restarted
+- The column is added to the table and old rows are deleted
+- The complete file is ignored and no trace of it is kept
+! Con rescue el esquema no cambia y lo inesperado se guarda en _rescued_data. Con addNewColumns, el stream para y al reiniciar incluye la columna.
+@ 2026-10-24
+
+? Auto Loader infers all columns of a CSV source as strings, but the column amount must be a decimal. What is the simplest way to fix only that column?
+= Use cloudFiles.schemaHints for amount
+- Write the full schema of the 300 columns by hand
+- Convert the CSV files to Excel before they are loaded
+- Set cloudFiles.maxFilesPerTrigger to 1 for this source
+! schemaHints fija el tipo de las columnas que digas y deja que infiera las demás.
+@ 2026-10-24
+
+? The column items is an array. A row with items = [] disappears after explode(items). Which function keeps the row, with NULL as the item?
+= explode_outer
+- posexplode, which also returns the position of each item
+- flatten, which joins arrays that are inside other arrays
+- collect_list, which builds an array from several rows
+! explode quita las filas con array vacío o nulo; explode_outer las conserva con NULL.
+@ 2026-11-06
+
+? A table has one row per order, with an array of products. The report needs one row per product. Which function is used?
+= explode
+- array_contains, with the name of each product
+- collect_set, grouped by the order number
+- size, which returns the number of products
+! explode convierte cada elemento del array en una fila.
+@ 2026-11-06
+
+? The string column payload holds {"user":{"id":7}}. Which expression reads the id in Databricks SQL?
+= payload:user.id
+- payload.user.id, because strings are read like structs
+- explode(payload, 'user.id'), which returns one row
+- cast(payload AS INT), which finds the first number
+! Los dos puntos entran en un texto JSON; después se baja con puntos.
+@ 2026-11-07
+
+? A string column with JSON is read by many queries that need typed fields. What is the usual step in the silver layer?
+= Parse it once with from_json and a schema
+- Keep it as text and repeat the parsing in each query
+- Split the text with split(payload, ',') into columns
+- Save each JSON text as a file in a volume
+! from_json lo convierte en un struct con tipos, y las consultas ya no repiten el trabajo.
+@ 2026-11-07
+
+? In an RDD operation such as reduceByKey, no number of partitions is given. Which setting decides the default?
+= spark.default.parallelism
+- spark.sql.shuffle.partitions, which only RDDs use
+- spark.executor.memory, divided by the size of each row
+- spark.sql.autoBroadcastJoinThreshold, in number of rows
+! spark.default.parallelism es para RDD; spark.sql.shuffle.partitions, para los shuffles de DataFrames y SQL.
+@ s3
+
+? A large join of DataFrames creates 200 partitions after the shuffle, although spark.default.parallelism is 64. Why?
+= DataFrame shuffles use spark.sql.shuffle.partitions, 200 by default
+- The number is always 200 and no setting can change it
+- spark.default.parallelism is added to the number of workers
+- The driver chooses 200 when there are more than 64 columns
+! Cada parámetro manda en lo suyo. Con AQE, además, Spark puede juntar particiones pequeñas.
+@ s3
+
+? The last step of a job must update an AI/BI dashboard and send it to its subscribers. Which task type does this directly?
+= A Dashboard task
+- A Notebook task that takes a picture of the dashboard
+- A Pipeline task that writes the dashboard as a gold table
+- An If/else task that checks who opened the dashboard
+! La tarea de tipo Dashboard actualiza el panel publicado y puede enviarlo a los suscriptores.
+@ s4
+
+? An external table was converted with ALTER TABLE ... SET MANAGED last week and an old tool now fails. What is the documented way back to external?
+= ALTER TABLE ... UNSET MANAGED
+- DROP TABLE, then CREATE TABLE at the same location
+- VACUUM with a retention of 0 hours on the table
+- REVOKE MANAGE on the table from all the users
+! UNSET MANAGED deshace la conversión dentro de los 14 días siguientes.
+@ s1
+
+? A security team needs to know who read a table last month. Audit system tables are enabled. Where should it look?
+= system.access.audit
+- information_schema.columns of the catalog of that table
+- DESCRIBE HISTORY, which lists each SELECT on the table
+- The Spark UI of the last cluster that wrote the table
+! DESCRIBE HISTORY solo guarda escrituras. Los accesos están en los registros de auditoría.
+@ s7
+
+? The exam guide mentions GRANT, REVOKE and DENY. Which statement about the SQL command DENY is correct?
+= It applies only to the legacy hive_metastore, not to Unity Catalog
+- It is the recommended way to block a table in Unity Catalog
+- It removes a grant, exactly like REVOKE, in both systems
+- It works in Unity Catalog only for service principals
+! La guía lo nombra, pero la instrucción DENY es del Hive metastore. En Unity Catalog se revoca o se concede más abajo.
+@ s7

@@ -247,7 +247,7 @@
 @ 2026-12-17
 
 ? A team wants to deploy the same jobs and pipelines to dev, staging and prod workspaces with different cluster sizes, keeping the definitions in Git. What should they use?
-= Databricks Asset Bundles with one target per environment
+= Declarative Automation Bundles with one target per environment
 - Export notebooks as DBC files and import them in each workspace
 - Clone the jobs manually from the UI
 - A Git folder per workspace with copies of the job JSON

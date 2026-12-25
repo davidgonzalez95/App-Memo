@@ -8,12 +8,12 @@ teoria=[
 ],
 ej=[
 ("Gestern ___ ich einen alten Freund. (treffen)", ["treffte", "traf", "trof"], 1, "treffen → traf."),
-("Sie ___ den ganzen Tag. (arbeiten)", ["arbeitete", "arbeitet", "arbeite"], 0, "Raíz en -t: arbeit + e + te."),
-("Wir ___ uns im Wald. (verlaufen)", ["verliefen", "verlaufen", "verlauften"], 0, "laufen → lief: wir verliefen."),
-("Er ___ mir nicht. (glauben)", ["glaubte", "glob", "glaubt"], 0, "Regular: glaubte."),
+("Gestern ___ sie den ganzen Tag. (arbeiten)", ["arbeitete", "arbeitet", "arbeite"], 0, "Raíz en -t: arbeit + e + te."),
+("Letzten Sommer ___ wir uns im Wald. (verlaufen)", ["verliefen", "verlaufen", "verlauften"], 0, "laufen → lief: wir verliefen."),
+("Damals ___ er mir nicht. (glauben)", ["glaubte", "glob", "glaubt"], 0, "Regular: glaubte."),
 ("Plötzlich ___ das Telefon. (klingeln)", ["klang", "klingelte", "klingt"], 1, "klingeln es regular: klingelte."),
 ("Ich ___ nicht, was ich sagen sollte. (wissen)", ["wisste", "wusste", "weißte"], 1, "wissen → wusste (mixto)."),
-("Sie ___ ihm das Buch. (geben)", ["gab", "gebte", "gibt"], 0, "geben → gab."),
+("Gestern ___ sie ihm das Buch. (geben)", ["gab", "gebte", "gibt"], 0, "geben → gab."),
 ]),
 dict(id="b1_relativas", titulo="Oraciones de relativo", resumen="der Mann, der … / den … / dem … / dessen …",
 teoria=[

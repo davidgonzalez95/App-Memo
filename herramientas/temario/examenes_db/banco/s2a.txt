@@ -297,7 +297,7 @@
 @ 2026-10-27
 
 ? A team wants to create a Lakeflow Connect managed ingestion pipeline. Which statement about how it can be created is correct?
-= It can be created from the Data ingestion UI, with the API, or with Databricks Asset Bundles
+= It can be created from the Data ingestion UI, with the API, or with Declarative Automation Bundles
 - It can only be created by writing PySpark code in a notebook
 - It can only be created by Databricks support
 - It can only be created from a SQL warehouse with COPY INTO

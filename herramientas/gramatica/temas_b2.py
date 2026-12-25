@@ -41,7 +41,7 @@ ej=[
 ("Der Sprecher erklärte, das Problem ___ gelöst.", ["sei", "ist", "wäre"], 0, "Konjunktiv I de sein: sei."),
 ("Die Zeugen gaben an, sie ___ nichts gesehen.", ["haben", "hätten", "habe"], 1, "Plural: haben coincide con el indicativo, se usa hätten."),
 ("Er behauptet, er ___ morgen.", ["kommt", "komme", "kam"], 1, "Konjunktiv I: komme."),
-("Laut Polizei ___ der Täter geflohen.", ["sei", "habe", "wäre"], 0, "fliehen va con sein: sei geflohen."),
+("Die Polizei teilte mit, der Täter ___ geflohen.", ["sei", "habe", "seien"], 0, "Lo cuenta otra persona (Konjunktiv I) y fliehen va con sein: sei geflohen."),
 ("Sie meinte, man ___ das nicht ändern.", ["kann", "könne", "konnte"], 1, "Konjunktiv I de können: könne."),
 ]),
 dict(id="b2_partizipien", titulo="Participios como adjetivo", resumen="das schlafende Kind · das gekochte Essen",

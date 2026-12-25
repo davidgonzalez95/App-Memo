@@ -196,6 +196,72 @@ public class Examen {
         return r;
     }
 
+    // ---- Puntos y aprobado de cada examen (la app no tiene la parte oral) ----
+
+    /** Goethe B1, B2 y C1 son modulares: cada módulo se aprueba solo, con 60 de 100. En los demás decide el conjunto. */
+    public static boolean modular(String examen, String nivel) { return !examen.startsWith("telc") && !nivel.startsWith("A"); }
+
+    /** Puntos por respuesta en un Teil (en telc B1, B2 y C1 no valen todas lo mismo). */
+    static float valor(Modelo m, int ti) {
+        if (!m.examen.startsWith("telc") || m.practica) return 1;
+        if (m.nivel.equals("C1")) return m.modulo.equals("lesen") || (m.modulo.equals("hoeren") && ti > 0) ? 2 : 1;
+        if (m.nivel.equals("B1") || m.nivel.equals("B2")) {
+            if (m.modulo.equals("lesen")) return ti == 2 ? 2.5f : 5;
+            if (m.modulo.equals("hoeren")) return ti == 1 ? 2.5f : 5;
+        }
+        return 1;
+    }
+
+    /** Puntos máximos de un módulo en el examen oficial. */
+    static int puntosModulo(String examen, String nivel, String modulo) {
+        if (examen.startsWith("telc")) {
+            boolean lh = modulo.equals("lesen") || modulo.equals("hoeren");
+            if (nivel.startsWith("A")) return 15;
+            if (nivel.equals("C1")) return modulo.equals("sprach") ? 22 : 48;
+            return lh ? 75 : modulo.equals("sprach") ? 30 : 45;
+        }
+        return nivel.startsWith("A") ? 25 : 100;
+    }
+
+    /** Resultado de un examen completo de los que se deciden en conjunto. pct: nota de cada módulo, en el orden de modulos. */
+    public static class Conjunto { public float puntos; public int max; public boolean ok; public String texto; }
+
+    public static Conjunto conjunto(String examen, String nivel, List<String> modulos, List<Integer> pct) {
+        Conjunto r = new Conjunto();
+        for (int i = 0; i < modulos.size(); i++) {
+            int p = puntosModulo(examen, nivel, modulos.get(i));
+            r.max += p;
+            r.puntos += p * pct.get(i) / 100f;
+        }
+        r.puntos = Math.round(r.puntos * 2) / 2f;
+        String tiene = "Parte escrita: " + num(r.puntos) + " de " + r.max + " puntos. ";
+        if (nivel.equals("A1") || (examen.startsWith("telc") && nivel.equals("A2"))) {
+            // Se aprueba con el 60 % de todo, también el oral (Goethe A1: 60 de 100; telc A1 y A2: 36 de 60).
+            boolean telc = examen.startsWith("telc");
+            int oral = telc ? 15 : 25, pasa = telc ? 36 : 60;
+            float falta = Math.max(0, pasa - r.puntos);
+            r.ok = r.puntos >= 0.6f * r.max;
+            if (falta > oral) r.texto = tiene + "Se aprueba con " + pasa + " de " + (r.max + oral) + " contando el oral, que vale " + oral + ": con esta nota no llegarías.";
+            else r.texto = tiene + "Se aprueba con " + pasa + " de " + (r.max + oral) + " contando el oral: te harían falta " + num(falta) + " de sus " + oral + " puntos.";
+        } else {
+            float pasa = Math.round(0.6f * r.max * 2) / 2f;
+            r.ok = r.puntos >= pasa;
+            r.texto = tiene + "Hacen falta " + num(pasa) + " en el conjunto, y aprobar aparte el oral.";
+        }
+        return r;
+    }
+
+    /** ¿Están todos los módulos escritos del nivel? */
+    public static boolean nivelCompleto(String examen, String nivel, List<String> modulos) {
+        for (Tipo t : tipos) if (t.id.equals(examen) && t.niveles.get(nivel) != null) {
+            for (Modulo mo : t.niveles.get(nivel).modulos) if (!modulos.contains(mo.id)) return false;
+            return true;
+        }
+        return false;
+    }
+
+    static String num(float x) { return x == Math.round(x) ? String.valueOf(Math.round(x)) : String.valueOf(x).replace('.', ','); }
+
     // ---- Resultados: mejor nota de cada modelo (0–100, -1 sin hacer) e historial de intentos ----
 
     public static int nota(Ajustes aj, String id) { return aj.entero("exNota_" + id, -1); }

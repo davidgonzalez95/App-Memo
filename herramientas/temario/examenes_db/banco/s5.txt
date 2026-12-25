@@ -1,0 +1,295 @@
+? Two engineers work in the same Git folder. One of them switches the branch and the other suddenly sees different code. Why?
+= The checked-out branch belongs to the folder, so it changes for everyone using it
+- Git folders always follow the main branch of the remote repository
+- The second engineer has no permission to read the first branch in Git
+- The workspace admin restarted the cluster attached to the notebooks
+! La rama activa es de la carpeta, no de la persona. Por eso cada uno debe trabajar en su propia Git folder.
+@ 2026-12-17
+
+? A data engineer needs to start a new feature without touching the code on main. What should be done first in the Git folder?
+= Create a new branch from main and work there
+- Commit straight to main and revert later
+- Export the notebooks as a DBC archive and edit the copy
+- Clone the production job and edit its notebook
+! Cada cambio se hace en su propia rama; main se queda como estaba hasta que la PR se aprueba.
+@ 2026-12-17
+
+? An engineer commits in a Git folder, but colleagues cannot see the change in GitHub. What is the most likely reason?
+= The commit was not pushed to the remote
+- Notebooks can only be stored in Git as binary files
+- GitHub shows notebook changes only after a job run succeeds
+- The Git folder must be deleted and cloned again after a commit
+! El commit guarda el cambio en la rama local; hasta el push no llega al repositorio remoto.
+@ 2026-12-17
+
+? What must each user configure before pushing from a Git folder to a private repository?
+= Git provider credentials linked to their own Databricks user
+- A cluster-scoped init script that installs the Git client
+- A Unity Catalog external location that points to the repository
+- An instance pool shared by all members of the team
+! Databricks actúa en el proveedor Git con la credencial de cada usuario (token o cuenta enlazada).
+@ 2026-12-17
+
+? In which format does a Python notebook in a Git folder normally reach the remote repository, so that reviewers can read the diff?
+= As source code, in a .py file
+- As a Delta table with one row per cell
+- As a compiled .whl file built at commit time
+- As an encrypted DBC archive that only Databricks can open
+! En formato source, el notebook se guarda como .py o .sql, y los cambios se leen línea a línea.
+@ 2026-12-17
+
+? A teammate merged changes into main. How does an engineer bring them into a Git folder that has main checked out?
+= Pull in the Git dialog
+- Push in the Git dialog, which also downloads all remote changes
+- Restart the cluster so that the notebooks are loaded again
+- Run the job once more with the parameter refresh=true
+! Pull trae los commits del remoto; push hace lo contrario.
+@ 2026-12-17
+
+? Where is a pull request for code developed in a Git folder reviewed and merged?
+= In the Git provider, for example GitHub
+- In Catalog Explorer, on the Permissions tab
+- In the Jobs UI, on the page of the last run
+- In the Spark UI, before the first stage starts
+! En Databricks se crean la rama, el commit y el push. La PR se revisa y se fusiona en el proveedor Git.
+@ 2026-12-18
+
+? Two branches changed the same line of a notebook. What happens when one is merged into the other in a Git folder?
+= A merge conflict appears and someone must choose the final version
+- The most recent commit always wins and the other line is lost
+- Databricks keeps both notebooks and runs them one after the other
+- The Git folder becomes read-only until an admin deletes it
+! Git no decide solo cuando los dos cambian la misma línea: hay que resolver el conflicto y confirmar.
+@ 2026-12-18
+
+? A production job runs a notebook from the personal Git folder of a developer. What is the main risk?
+= The job runs whatever branch or edit the developer has there at that moment
+- Jobs cannot read notebooks that are stored inside the workspace
+- The job can only be started manually, never on a schedule
+- The run cost doubles, because the notebook is cloned for each task
+! Producción debe usar código fijo: un bundle desplegado, o la tarea leyendo de una rama o etiqueta de Git.
+@ 2026-12-18
+
+? A job must always run the code of the release tagged v2.3, no matter what is edited in the workspace. Which option fits without a bundle?
+= Set the job source to the remote Git repository with the tag v2.3
+- Point the job to a notebook in the shared workspace folder
+- Copy the notebook to DBFS and schedule the copy each night
+- Set max_concurrent_runs to 1 and pause the other triggers
+! Una tarea puede leer el código del repositorio remoto en una rama, etiqueta o commit concretos.
+@ 2026-12-18
+
+? An automated process must update a production Git folder every time main changes. What should it do after the merge?
+= Call the Repos API or the CLI to update the folder to main
+- Delete the workspace and create it again from a backup
+- Ask each developer to open the folder and press Run all
+- Convert the folder into a managed table and refresh it
+! El CI/CD puede actualizar la Git folder con la API o la CLI, sin que nadie toque la interfaz.
+@ 2026-12-18
+
+? Which practice best protects the main branch from code that was never reviewed?
+= Require an approved pull request before merging
+- Give every engineer direct push rights on main
+- Keep all the work in one shared notebook without Git
+- Run VACUUM on the production tables after each merge
+! La rama protegida obliga a pasar por una PR aprobada, normalmente con pruebas automáticas.
+@ 2026-12-18
+
+? What does a Declarative Automation Bundle (formerly Databricks Asset Bundle) contain?
+= Source code plus configuration files that describe jobs, pipelines and other resources
+- Only the compiled libraries that a cluster installs at startup
+- A backup of the Delta tables that a job reads and writes
+- A list of users and the passwords they need in each workspace
+! Un bundle junta el código y la definición de los recursos en YAML, para versionarlos y desplegarlos juntos.
+@ 2026-12-21
+
+? Which file must be at the root of a bundle?
+= databricks.yml
+- requirements.txt with every library used by the notebooks
+- cluster_policy.json with the settings approved by the admin
+- main.py with the code of the first task of the job
+! databricks.yml es la configuración principal; desde ahí se pueden incluir otros YAML.
+@ 2026-12-21
+
+? A bundle uses ${var.catalog} in several places. The variable has no default and no target sets it. What happens?
+= Validation or deployment fails until a value is given
+- The bundle uses the catalog main, because it is the default everywhere
+- The job is created and asks for the value in the first run
+- The expression is stored as text and used as the catalog name
+! Una variable sin default es obligatoria: hay que darle valor en el target, con --var o con una variable de entorno.
+@ 2026-12-21
+
+? A team moves its project from Databricks Asset Bundles to Declarative Automation Bundles. What must change in the existing databricks.yml?
+= Nothing; only the product name changed
+- The file must be renamed to automation.yml in every repository
+- All targets must be deleted and written again with new keywords
+- The commands must be changed from bundle to automation
+! Es el mismo producto con otro nombre. El comando databricks bundle y la configuración siguen igual.
+@ 2026-12-21
+
+? A databricks.yml file has grown to 900 lines because it defines 20 jobs. How can it be split?
+= Move resources to other YAML files and list them under include
+- Create 20 workspaces, each with its own databricks.yml file
+- Store the job definitions in a Delta table and read them at run time
+- Compress the file, because bundles accept zipped configuration
+! include añade otros ficheros YAML a la configuración, por ejemplo resources/*.yml.
+@ 2026-12-21
+
+? Where in a bundle is a new Lakeflow Job defined?
+= Under resources, in jobs
+- Under bundle, in name, separated by commas from the project name
+- Under workspace, in host, together with the address of the workspace
+- Under variables, in default, as a single line of text
+! resources agrupa lo que se despliega: jobs, pipelines, schemas, volumes, etc.
+@ 2026-12-21
+
+? Why is a bundle better than creating the same job by hand in the UI of three workspaces?
+= The definition is versioned, reviewed and repeated without manual differences
+- Jobs created by a bundle do not need any compute to run
+- Jobs created in the UI cannot have more than one task
+- A bundle removes the need for permissions in the target workspaces
+! Con el bundle, el job es código: se revisa en Git y se despliega igual en cada entorno.
+@ 2026-12-21
+
+? A bundle must use the catalog dev_sales in development and sales in production, with the same code. What should be used?
+= A variable with a different value in each target
+- Two copies of the repository, one for each environment
+- An IF statement in each notebook that checks the user name
+- A manual edit of databricks.yml before each deployment
+! El código usa ${var.catalog} y cada target le da su valor.
+@ 2026-12-22
+
+? In a bundle, a job is defined at the top level with 2 workers, and the target prod sets 8 workers for the same job cluster. What is deployed to prod?
+= 8 workers; the other settings come from the top level
+- 2 workers, because top-level settings cannot be overridden
+- 10 workers, because both values are added in the target
+- Nothing; the deployment fails because the job is defined twice
+! El target se fusiona con lo común, y lo que define el target gana.
+@ 2026-12-22
+
+? A databricks.yml has the targets dev (default: true) and prod. An engineer runs databricks bundle deploy without -t. Where is it deployed?
+= To dev
+- To prod, because it is the last target in the file
+- To both targets, one after the other
+- Nowhere; -t is always mandatory in this command
+! Sin -t se usa el target marcado con default: true.
+@ 2026-12-22
+
+? A variable has a default, a value in the target prod, and is also passed with --var on the command line. Which value is used when deploying to prod?
+= The one passed with --var
+- The default, because it is the first one that is read
+- The one in the target, because targets override everything else
+- None; giving more than one value is an error
+! La línea de comandos tiene la prioridad más alta; después van la variable de entorno, el target y el default.
+@ 2026-12-22
+
+? Which target setting tells the bundle which workspace it must be deployed to?
+= workspace.host
+- bundle.name, which must match the name of the workspace
+- resources.jobs, where each job lists its own workspace
+- variables.default, which stores the address for all targets
+! Cada target puede tener su workspace.host, así dev y prod van a workspaces distintos.
+@ 2026-12-22
+
+? A bundle target has mode: development. What happens to its scheduled jobs after the deployment?
+= Their schedules and triggers are paused
+- They run twice as often, to find errors sooner
+- They run only on the clusters of the production target
+- They are deleted automatically after the first successful run
+! En development, los recursos llevan el prefijo [dev usuario] y los triggers quedan en pausa.
+@ 2026-12-23
+
+? Three engineers deploy the same bundle to one dev workspace with mode: development. Why do their jobs not overwrite each other?
+= Each deployment is separate and its job names get a prefix with the user
+- Only the first engineer can deploy until the job is deleted
+- The workspace merges the three jobs into one with three tasks
+- Each engineer must first rename the bundle by hand
+! El modo development pone [dev usuario] delante del nombre y despliega en la carpeta de cada uno.
+@ 2026-12-23
+
+? A production job fails because the engineer who deployed it left the company. How should the bundle avoid this?
+= Set run_as to a service principal in the prod target
+- Set mode: development in the prod target to unlock the job
+- Deploy with the personal token of another team member
+- Give all users the CAN MANAGE permission on the job
+! Un service principal no depende de una persona, así que el job sigue funcionando.
+@ 2026-12-23
+
+? Which order describes a sound CI/CD flow for a bundle?
+= Validate, deploy to a test target, run the tests, then deploy to prod
+- Deploy to prod, run the tests there, then validate the configuration
+- Run the tests in prod, copy the jobs to dev, then open a pull request
+- Deploy to prod from each branch, then keep the version that works
+! Primero se valida y se prueba fuera de producción; a prod llega lo que ya ha pasado las pruebas.
+@ 2026-12-23
+
+? A team wants the target prod to reject deployments from any branch other than main. What should the target contain?
+= The setting git.branch: main
+- A cluster policy named main that is assigned to all users
+- A task that checks the branch after the job has finished
+- The setting default: true, which blocks the other branches
+! Con git.branch, el despliegue avisa y se detiene si la rama actual no es esa, salvo que se fuerce.
+@ 2026-12-23
+
+? The same bundle was tested in test and is now promoted to prod. What should be different between both deployments?
+= Only the target and its values
+- The business logic of the notebooks, adapted to production data
+- The Git repository, because each environment needs its own
+- The definition of each job, written again in the production UI
+! Promocionar es desplegar el mismo código con otro target: cambian workspace, catálogo o tamaño, no la lógica.
+@ 2026-12-23
+
+? A CI pipeline must detect mistakes in databricks.yml without creating or changing anything. Which command fits?
+= databricks bundle validate
+- databricks bundle deploy --force, which skips the resources
+- databricks bundle destroy, followed by a new deployment
+- databricks bundle run, which only reads the configuration
+! validate comprueba la configuración y no despliega nada.
+@ 2026-12-24
+
+? Which command creates or updates the resources of a bundle in the prod target?
+= databricks bundle deploy -t prod
+- databricks bundle validate -t prod
+- databricks bundle run prod, which deploys before it runs
+- databricks bundle init prod, which connects to the workspace
+! deploy sube el código y crea o actualiza los recursos del target indicado.
+@ 2026-12-24
+
+? A bundle was deployed yesterday. Today the engineer changes one task and deploys again. What happens in the workspace?
+= The existing job is updated
+- A second job with the same name is created next to the first one
+- The deployment fails, because the job already exists
+- The job is deleted and its run history is lost
+! El despliegue es repetible: actualiza lo que ya existe en vez de duplicarlo.
+@ 2026-12-24
+
+? The job in a bundle has the key daily_load and the name "Daily load (sales)". Which command starts it in dev?
+= databricks bundle run -t dev daily_load
+- databricks bundle run -t dev "Daily load (sales)"
+- databricks bundle deploy -t dev --start daily_load
+- databricks bundle validate -t dev --run daily_load
+! bundle run usa la clave del recurso en el YAML, no el nombre que se ve en la interfaz.
+@ 2026-12-24
+
+? A GitHub Actions workflow deploys a bundle to production. How should it authenticate?
+= As a service principal, with OAuth or workload identity federation
+- With the password of the workspace admin stored in databricks.yml
+- With the personal access token of the engineer who wrote the workflow
+- Without credentials, because the CLI trusts every GitHub runner
+! La automatización usa un service principal; nunca contraseñas en el código ni el token de una persona.
+@ 2026-12-24
+
+? A temporary target is no longer needed. Which command removes the jobs and pipelines that the bundle deployed there?
+= databricks bundle destroy -t temp
+- databricks bundle validate -t temp --delete
+- databricks bundle run -t temp cleanup, included in each bundle
+- databricks bundle deploy -t temp with an empty variables section
+! destroy elimina los recursos que ese bundle desplegó en el target. Conviene usarlo con cuidado.
+@ 2026-12-24
+
+? An engineer starts a bundle from scratch and wants a ready-made project structure. Which command helps?
+= databricks bundle init
+- databricks bundle deploy, which writes the missing files
+- databricks bundle destroy, which resets the current folder
+- databricks bundle validate, which offers a list of templates
+! init crea un proyecto a partir de una plantilla, con databricks.yml y carpetas de ejemplo.
+@ 2026-12-24

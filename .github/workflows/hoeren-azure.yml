@@ -33,7 +33,7 @@ jobs:
           mkdir -p salida .github/logs
           if [ -z "$AZURE_SPEECH_KEY" ]; then echo "Falta el secreto AZURE_SPEECH_KEY: no se graba nada ($(date -u))" | tee .github/logs/azure-log.txt; exit 0; fi
           [ "$(tr -d ' \n' < .github/azure_modo.txt)" = piloto ] && P=--piloto || P=
-          timeout 150m python3 hoeren_azure.py salida $P 2>&1 | tee .github/logs/azure-log.txt || true
+          timeout 150m python3 hoeren_azure.py salida $P --max-car 2900000 2>&1 | tee .github/logs/azure-log.txt || true
       - name: Guardar en la rama
         if: always()
         run: |

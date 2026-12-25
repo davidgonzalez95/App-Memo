@@ -715,7 +715,7 @@
 = Delta Live Tables, the former name of Lakeflow Spark Declarative Pipelines
 - A library to read Delta tables from outside Databricks
 - The Python API of Lakeflow Jobs
-- A package to create Databricks Asset Bundles
+- A package to create Declarative Automation Bundles
 ! Delta Live Tables (DLT) es el nombre antiguo de Lakeflow Spark Declarative Pipelines. Hoy se escribe from pyspark import pipelines as dp y @dp.table.
 @ 2026-12-01
 

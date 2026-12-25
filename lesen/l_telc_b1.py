@@ -53,7 +53,7 @@ Inzwischen bekommt Martina Kraus regelmäßig Anfragen von Hoteliers aus ganz De
   [("Im Hotel Lindenhof …",["hat mehr als die Hälfte des Personals eine Behinderung.","arbeiten nur Menschen mit Behinderung.","gibt es keine Rezeption."],"Más de la mitad, no todos."),
    ("Die Mitarbeiter mit Behinderung …",["werden genauso bezahlt wie in anderen Hotels.","bekommen weniger Geld als in einer Werkstatt.","werden von der Stadt bezahlt."],"Contrato normal y salario de convenio. La ciudad solo ayudó al principio con la reforma."),
    ("Im Vergleich zu anderen Hotels …",["kostet das Personal mehr.","sind die Zimmer teurer.","ist der Service langsamer für die Gäste."],"Más personal por turno; los clientes no lo notan."),
-   ("Viele Gäste …",["wissen bei der Buchung nicht, dass das Hotel besonders ist.","kommen nur wegen des sozialen Konzepts.","schreiben negative Bewertungen."],"Algunos lo descubren al hacer el check-in; otros sí lo buscan, pero no todos."),
+   ("Viele Gäste …",["wissen bei der Buchung nicht, dass das Hotel besonders ist.","kommen nur wegen des sozialen Konzepts in dieses Hotel.","schreiben negative Bewertungen."],"Algunos lo descubren al hacer el check-in; otros sí lo buscan, pero no todos."),
    ("Anderen Hoteliers empfiehlt Frau Kraus, …",["geduldig zu sein.","zuerst Geld von der Stadt zu beantragen.","nur wenige Mitarbeiter einzustellen."],"«Man muss sich Zeit nehmen».")]),
  (["Hundeschule Pfote: Welpenkurse samstags 10 Uhr, Gruppen bis 6 Hunde.",
    "Wohnung zu vermieten: 3 Zimmer, Balkon, 2. Stock, ab sofort, keine Haustiere.",
@@ -106,11 +106,11 @@ Für den Bauern Matthias Steiner hat das System einen großen Vorteil: Er weiß 
 Ganz ohne Einkaufen geht es bei den Brenners aber nicht. Kaffee, Reis, Öl und Seife kaufen sie in einem kleinen Bioladen im Nachbarort. Und die Kinder dürfen sich auf Geburtstagsfeiern bei Freunden Chips und Gummibärchen nehmen, so viel sie wollen. „Ich will keine Regeln machen, die meine Kinder nicht verstehen“, sagt Andrea Brenner.
 
 Die Zahl der Solawi-Höfe in Deutschland ist in den letzten zehn Jahren stark gestiegen. Allerdings gibt es auch Familien, die nach einem Jahr wieder aussteigen – meistens, weil ihnen die Auswahl zu klein ist."""),
-  [("Die Mitglieder der Solawi …",["bezahlen regelmäßig Geld und bekommen dafür Lebensmittel.","arbeiten jede Woche auf dem Bauernhof.","kaufen ihr Gemüse im Supermarkt."],"Pago mensual fijo a cambio de parte de la cosecha."),
+  [("Die Mitglieder der Solawi …",["bezahlen regelmäßig Geld und bekommen dafür Lebensmittel.","arbeiten jede Woche mindestens einen ganzen Tag auf dem Bauernhof.","kaufen ihr Gemüse im Supermarkt."],"Pago mensual fijo a cambio de parte de la cosecha."),
    ("Für Andrea Brenner war es am Anfang schwierig, …",["dass es im Winter wenig Auswahl gab.","dass das Gemüse so teuer war.","dass ihre Kinder kein Gemüse essen wollten."],"Semanas de col y nabos, sin tomates."),
-   ("Der Monatsbeitrag …",["kann für Menschen mit wenig Geld niedriger sein.","ist für alle Mitglieder gleich.","wird jeden Monat neu festgelegt."],"Quien gana poco paga menos; se fija una vez al año."),
-   ("Für den Bauern ist es ein Vorteil, dass …",["er bei einer schlechten Ernte nicht allein das Risiko trägt.","er mehr Gemüse verkaufen kann als früher.","er nicht mehr vom Wetter abhängig ist."],"Si llueve, el riesgo lo comparten todos. El tiempo sigue influyendo en la cosecha."),
-   ("Die Kinder der Familie Brenner …",["dürfen bei Freunden auch Süßigkeiten essen.","essen gar keine Süßigkeiten.","kaufen selbst im Bioladen ein."],"En cumpleaños pueden coger patatas fritas y gominolas.")]),
+   ("Der Monatsbeitrag …",["kann für Menschen mit wenig Geld niedriger sein.","ist für alle Mitglieder in jedem Jahr gleich hoch.","wird jeden Monat neu festgelegt."],"Quien gana poco paga menos; se fija una vez al año."),
+   ("Für den Bauern ist es ein Vorteil, dass …",["er bei einer schlechten Ernte nicht allein das Risiko trägt.","er auf dem Markt viel mehr Gemüse verkaufen kann als früher.","er nicht mehr vom Wetter abhängig ist."],"Si llueve, el riesgo lo comparten todos. El tiempo sigue influyendo en la cosecha."),
+   ("Die Kinder der Familie Brenner …",["dürfen bei Freunden auch Süßigkeiten essen.","essen gar keine Süßigkeiten.","kaufen ihre Lebensmittel selbst im Bioladen ein."],"En cumpleaños pueden coger patatas fritas y gominolas.")]),
  (["Yoga im Park: jeden Sonntag 9 Uhr, kostenlos, bei Regen in der Turnhalle.",
    "Gitarrenkurs für Senioren, vormittags, Leihgitarren vorhanden.",
    "Nachhilfe Deutsch für Kinder mit Migrationshintergrund, Klasse 1–4, kostenlos.",
@@ -158,9 +158,9 @@ Schon am selben Abend meldete sich Tarek, ein 24-jähriger Student, der zwei Hä
 Geld nimmt bei „Nachbarschaft Plus“ niemand. Die Plattform finanziert sich über Spenden und über Werbung von Geschäften aus der Umgebung. Kritiker bemängeln, dass Menschen ohne Internet ausgeschlossen sind – gerade ältere, die Hilfe besonders nötig hätten. Die Betreiber haben deshalb in einigen Städten Telefonnummern eingerichtet, bei denen man Anfragen auch mündlich stellen kann.
 
 Inzwischen ist Giselas Hand längst wieder gesund. Den Kontakt zu ihren neuen Bekannten hat sie aber behalten. Mit Tarek spielt sie jeden Freitag Schach, und Johannas Kinder kommen nach der Schule manchmal zum Kuchenessen. „Eigentlich sollte ich dem Eis dankbar sein“, meint sie."""),
-  [("Nach ihrem Unfall …",["hatte Gisela niemanden in der Nähe, der ihr helfen konnte.","zog Gisela zu ihrer Tochter nach Hamburg.","musste Gisela lange im Krankenhaus bleiben."],"Su hija vive lejos y apenas tiene amigos en el barrio."),
+  [("Nach ihrem Unfall …",["hatte Gisela niemanden in der Nähe, der ihr helfen konnte.","zog Gisela für einige Monate zu ihrer Tochter nach Hamburg.","musste Gisela lange im Krankenhaus bleiben."],"Su hija vive lejos y apenas tiene amigos en el barrio."),
    ("Die Anfrage bei der Plattform …",["hat Giselas Tochter geschrieben.","hat Gisela selbst geschrieben.","hat ein Nachbar für sie geschrieben."],"Gisela no tiene smartphone; lo hizo su hija desde Hamburgo."),
-   ("Tarek …",["hat für Gisela eingekauft.","hat für Gisela gekocht.","ist Giselas Enkel."],"Hizo la compra y bajó la basura; cocinaba Johanna."),
+   ("Tarek …",["hat für Gisela eingekauft.","hat für Gisela gekocht.","ist der älteste Enkel von Gisela."],"Hizo la compra y bajó la basura; cocinaba Johanna."),
    ("Kritisiert wird an der Plattform, dass …",["Menschen ohne Internet sie schwer nutzen können.","man für die Hilfe bezahlen muss.","zu viel Werbung gezeigt wird."],"Excluye a quien no tiene internet; la publicidad la financia, pero no se critica."),
    ("Heute …",["trifft Gisela ihre Helfer weiterhin.","braucht Gisela immer noch Hilfe beim Einkaufen.","arbeitet Gisela selbst für die Plattform."],"Juega al ajedrez con Tarek y los niños de Johanna vienen a merendar.")]),
  (["Zahnarztpraxis Dr. Weiß: Angstpatienten willkommen, Behandlung auch unter Narkose.",
@@ -323,7 +323,7 @@ Auch für Familie Hofmann ist die Erfahrung wertvoll. „Unsere Kinder haben gel
 
 Nach dem Au-pair-Jahr möchte Valentina in Deutschland bleiben und eine Ausbildung als Erzieherin beginnen. Die Hofmanns haben ihr versprochen, bei der Suche zu helfen."""),
   [("Als Valentina nach Deutschland kam, …",["hatte sie Probleme, die Leute zu verstehen.","sprach sie schon fließend Deutsch.","hatte sie noch nie Deutsch gelernt."],"Había hecho un curso, pero no entendía casi nada en el día a día."),
-   ("Zu Valentinas Aufgaben gehört es, …",["den Kindern bei den Schulaufgaben zu helfen.","jeden Tag für die Familie zu kochen.","die Wohnung sauber zu machen."],"Cocinar y limpiar no son tarea suya."),
+   ("Zu Valentinas Aufgaben gehört es, …",["den Kindern bei den Schulaufgaben zu helfen.","jeden Tag für die ganze Familie warmes Essen zu kochen.","die Wohnung sauber zu machen."],"Cocinar y limpiar no son tarea suya."),
    ("Den Deutschkurs …",["bezahlt die Familie teilweise.","bezahlt Valentina ganz allein.","besucht Valentina jeden Tag."],"La familia paga una parte; va dos veces por semana."),
    ("Gegen ihr Heimweh hat geholfen, dass …",["sie andere Au-pairs kennengelernt hat.","die Familie sie auf Ausflüge mitgenommen hat.","sie nach Kolumbien geflogen ist."],"Las amigas del Sprachcafé; los fines de semana se quedaba sola."),
    ("Nach dem Au-pair-Jahr …",["möchte Valentina in Deutschland eine Ausbildung machen.","geht Valentina nach Kolumbien zurück.","arbeitet Valentina weiter bei den Hofmanns."],"Quiere formarse como educadora infantil.")]),
@@ -376,7 +376,7 @@ Hilfe bekam Lena erst, als eine Sozialarbeiterin an ihrer Schule merkte, dass et
 Heute studiert Lena Soziale Arbeit. Sie wohnt in einer WG in der Nähe ihrer Eltern und besucht sie mehrmals pro Woche. In ihrer Freizeit engagiert sie sich in einem Verein, der Schulen über das Thema informiert. Ihr Ziel: Lehrer sollen die Warnsignale früher erkennen – zum Beispiel, wenn ein Kind oft müde ist oder Hausaufgaben vergisst.
 
 Politiker fordern inzwischen mehr Beratungsangebote. Bisher gibt es nur in wenigen Städten spezielle Anlaufstellen für pflegende Kinder."""),
-  [("Als ihre Mutter krank wurde, …",["musste Lena viele Aufgaben im Haushalt übernehmen.","hörte ihr Vater auf zu arbeiten.","zog Lena zu ihren Großeltern."],"El padre seguía en ruta varios días."),
+  [("Als ihre Mutter krank wurde, …",["musste Lena viele Aufgaben im Haushalt übernehmen.","hörte ihr Vater auf zu arbeiten.","zog Lena für ein Jahr zu ihren Großeltern in die Stadt."],"El padre seguía en ruta varios días."),
    ("Viele Young Carers erzählen niemandem von ihrer Situation, weil …",["sie fürchten, dass die Familie getrennt wird.","sie keine Zeit dafür haben.","ihre Eltern es verbieten."],"Miedo a que la oficina de menores separe a la familia, o vergüenza."),
    ("In der Schule …",["hatte Lena Konzentrationsprobleme.","war Lena eine der besten Schülerinnen.","hat Lena das Abitur nicht gemacht."],"Lo aprobó al segundo intento."),
    ("Die Sozialarbeiterin …",["hat Lena mit einem Pflegedienst in Kontakt gebracht.","hat Lenas Mutter gepflegt.","hat eine Gruppe für junge Pflegende gegründet."],"Organizó el contacto; el grupo lo encontró Lena."),
@@ -431,7 +431,7 @@ Probleme gibt es trotzdem. Morgens sind die Stationen am Bahnhof oft leer, abend
 
 Trotz allem ist die Stadt zufrieden. Im nächsten Jahr sollen 30 neue Stationen dazukommen, vor allem in den Stadtteilen am Rand. Außerdem plant man, auch Lastenräder anzubieten, mit denen Familien Einkäufe oder Kinder transportieren können."""),
   [("Als das Leihsystem eingeführt wurde, …",["glaubten viele, dass es nicht nötig sei.","gab es in Münster kaum Fahrräder.","waren alle Einwohner begeistert."],"Muchos lo veían superfluo porque todos tienen bici."),
-   ("Die Leihräder werden besonders oft …",["von Menschen benutzt, die mit dem Zug zur Arbeit kommen.","von Familien mit Kindern benutzt.","für lange Ausflüge benutzt."],"Sobre todo pendulares desde la estación."),
+   ("Die Leihräder werden besonders oft …",["von Menschen benutzt, die mit dem Zug zur Arbeit kommen.","von Familien mit Kindern benutzt.","am Wochenende für lange Ausflüge in die Umgebung benutzt."],"Sobre todo pendulares desde la estación."),
    ("Wer ein Monatsabo hat, …",["kann unbegrenzt fahren.","fährt die erste halbe Stunde gratis.","zahlt pro Fahrt einen Euro."],"10 € y viajes ilimitados; la media hora gratis es para todos."),
    ("Mitarbeiter der Stadtwerke …",["bringen Räder dorthin, wo sie fehlen.","reparieren nachts kaputte Räder.","kontrollieren die Fahrer am Bahnhof."],"Redistribuyen las bicis varias veces al día."),
    ("In Zukunft …",["soll es auch Räder für den Transport geben.","wird das System teurer.","fallen Stationen in der Innenstadt weg."],"Bicicletas de carga para familias.")]),
@@ -482,7 +482,7 @@ Nach etwa drei Wochen änderte sich etwas. Jonas schlief besser, weil er abends 
 Nicht alle in seiner Umgebung fanden das Experiment gut. Seine Mutter machte sich Sorgen, weil sie ihn unterwegs nicht mehr über Messenger erreichen konnte. Und eine Lehrerin ärgerte sich, als Jonas eine Hausaufgabe nicht abgab, die nur in der Schul-App angekündigt worden war. Seitdem schaut er einmal pro Tag am Computer seiner Eltern nach.
 
 Sein Abitur hat Jonas mit einem Schnitt von 1,7 bestanden – besser, als er selbst erwartet hatte. Ob das am Handyverzicht lag, kann er nicht sicher sagen. Inzwischen benutzt er wieder ein Smartphone, allerdings mit festen Regeln: keine sozialen Netzwerke unter der Woche und nach 22 Uhr Flugmodus."""),
-  [("Jonas hat sein Smartphone weggelegt, weil …",["er zu viel Zeit damit verbracht hat.","seine Eltern es verlangt haben.","es kaputt war."],"Cuatro horas al día en el año de selectividad."),
+  [("Jonas hat sein Smartphone weggelegt, weil …",["er zu viel Zeit damit verbracht hat.","seine Eltern es nach einem Streit verlangt haben.","es kaputt war."],"Cuatro horas al día en el año de selectividad."),
    ("Am Anfang war für Jonas schwierig, dass …",["er Verabredungen seiner Klasse nicht erfahren hat.","er niemanden mehr anrufen konnte.","seine Freunde ihn auslachten."],"No se enteraba de las quedadas para estudiar; sí podía llamar y mandar SMS."),
    ("Nach einigen Wochen …",["schlief Jonas besser.","wollte Jonas aufgeben.","lernte Jonas Gitarre."],"Volvió a tocar la guitarra: ya sabía."),
    ("Probleme gab es, weil …",["eine Aufgabe nur in einer App stand.","Jonas seine Mutter nicht mehr anrief.","die Schule Tastenhandys verbietet."],"Una tarea anunciada solo en la app escolar."),
@@ -492,7 +492,7 @@ Sein Abitur hat Jonas mit einem Schnitt von 1,7 bestanden – besser, als er sel
    "Malerarbeiten vom Fachmann, kurzfristig, Festpreis.",
    "Babysitterkurs für Jugendliche ab 14, mit Zertifikat.",
    "Rentnerin bietet Englisch-Nachhilfe, 12 € pro Stunde.",
-   "Hundefriseur: Waschen, Schneiden, Krallen kürzen.",
+   "Hundefriseur: Waschen, Schneiden, Krallen kürzen. Auch für ängstliche Tiere. Ein Termin dauert etwa eine Stunde.",
    "Konzert im Dom: Bachs Weihnachtsoratorium, Karten ab 15 €.",
    "Mietwagen ab 29 € pro Tag, auch Transporter.",
    "Saunalandschaft mit Damensauna dienstags.",
@@ -540,7 +540,7 @@ Urlaub machen die Grubers fast nie. „Die Kühe müssen jeden Tag gemolken werd
    ("Sie hat angefangen, auf dem Hof zu arbeiten, weil …",["ihr Schwiegervater krank wurde.","sie in der Stadt keine Arbeit fand.","ihr Mann es von ihr verlangt hat."],"Tuvo que ayudar cuando enfermó el suegro."),
    ("Mit dem Verkauf von Milch …",["verdienen die Grubers nicht genug.","verdienen die Grubers sehr gut.","haben die Grubers aufgehört."],"Cobran menos de lo que cuesta producirla."),
    ("Beim Verkauf ihres Käses …",["nutzt Theresa ihre Kenntnisse aus dem früheren Beruf.","hilft ihr ein Nachbar.","verkauft sie nur an Feriengäste."],"Diseñó etiquetas y web; vende en tienda y online."),
-   ("In den Urlaub fahren die Grubers selten, weil …",["die Tiere jeden Tag versorgt werden müssen.","sie kein Geld dafür haben.","sie Ferienwohnungen vermieten."],"Hay que ordeñar cada día.")]),
+   ("In den Urlaub fahren die Grubers selten, weil …",["die Tiere jeden Tag versorgt werden müssen.","sie kein Geld dafür haben.","sie im Sommer selbst Ferienwohnungen auf dem Hof vermieten."],"Hay que ordeñar cada día.")]),
  (["Akkordeon-Orchester sucht neue Mitglieder, auch Anfänger.",
    "Unfallchirurgie: Termine für Sportverletzungen am selben Tag.",
    "Eltern-Kind-Café mit Krabbelecke, täglich 9–17 Uhr.",
@@ -591,7 +591,7 @@ Die Lehrkräfte an Abendgymnasien wissen, dass ihre Schüler müde sind, wenn si
 
 Anke will auf jeden Fall durchhalten. „Wenn ich mit 50 meine erste Vorlesung besuche, bin ich zwar die Älteste im Saal“, sagt sie. „Aber vielleicht auch die Motivierteste.“"""),
   [("Ankes Kinder …",["haben am Anfang nicht geglaubt, dass sie es ernst meint.","haben ihr vorgeschlagen, das Abitur nachzumachen.","waren dagegen, dass sie studiert."],"Se rieron al principio; ahora la ayudan."),
-   ("Als junge Frau hat Anke kein Abitur gemacht, weil …",["ihre Eltern es nicht für nötig hielten.","sie schlechte Noten hatte.","sie früh Kinder bekam."],"«Ein Mädchen braucht kein Abitur»."),
+   ("Als junge Frau hat Anke kein Abitur gemacht, weil …",["ihre Eltern es nicht für nötig hielten.","sie schlechte Noten hatte.","sie schon sehr früh heiratete und Kinder bekam."],"«Ein Mädchen braucht kein Abitur»."),
    ("Um Zeit zum Lernen zu haben, …",["arbeitet Anke weniger als früher.","hat Anke ihre Arbeit aufgegeben.","lernt Anke nur am Wochenende."],"Trabaja media jornada."),
    ("Am Abendgymnasium …",["sind die Prüfungen genauso schwer wie an anderen Gymnasien.","bekommen Berufstätige leichtere Prüfungen.","schaffen fast alle das Abitur."],"Sin rebajas; casi un tercio abandona."),
    ("In der Schule …",["hat Anke in manchen Fächern sehr gute Noten.","hat Anke vor allem Probleme in Deutsch.","ist Anke die Älteste in der Klasse."],"Sobresalientes en alemán y biología; hay compañeros de hasta 58.")]),
@@ -645,10 +645,10 @@ Ganz ohne Probleme läuft es aber nicht. Die Züge haben häufig Verspätung, we
 
 Die Bahnunternehmen versprechen Besserung. Bis 2030 sollen mehrere Hundert neue Wagen bestellt werden. Verkehrsexperten fordern zudem, dass die Länder die Gebühren für die Nutzung der Gleise senken – so könnten auch die Ticketpreise sinken."""),
   [("Die Deutsche Bahn hat ihre Nachtzüge eingestellt, weil …",["sie damit nicht genug verdient hat.","die Züge zu alt waren.","niemand mehr mit dem Zug fahren wollte."],"Daban muy poco beneficio."),
-   ("Die modernen Nachtzüge …",["haben auch Angebote für Personen, die allein reisen.","fahren nur innerhalb Österreichs.","haben keine Duschen."],"Cápsulas para viajeros solos."),
+   ("Die modernen Nachtzüge …",["haben auch Angebote für Personen, die allein reisen.","fahren nur innerhalb Österreichs.","haben nur in der teuersten Klasse Duschen und größere Betten."],"Cápsulas para viajeros solos."),
    ("Ein Vorteil des Nachtzugs ist, dass man …",["kein Hotel für die Nacht braucht.","schneller ist als mit dem Flugzeug.","immer weniger bezahlt als für einen Flug."],"Te ahorras una noche de hotel. No es más rápido."),
    ("Die Verspätungen entstehen unter anderem, weil …",["in den einzelnen Ländern unterschiedliche Vorschriften gelten.","zu viele Menschen mitfahren.","die Fahrgäste zu spät einsteigen."],"Pasan por varios países con normas distintas."),
-   ("Experten meinen, dass die Tickets billiger werden könnten, wenn …",["die Gebühren für die Gleise niedriger wären.","mehr neue Wagen gekauft würden.","weniger Menschen fliegen würden."],"Reducir las tasas por uso de vías.")]),
+   ("Experten meinen, dass die Tickets billiger werden könnten, wenn …",["die Gebühren für die Gleise niedriger wären.","die Bahnen in Europa mehr neue Wagen kaufen würden.","weniger Menschen fliegen würden."],"Reducir las tasas por uso de vías.")]),
  (["Repair-Café: Elektrogeräte, Kleidung, Fahrräder, jeden 1. Samstag.",
    "Weinprobe mit Käse, Freitag 19 Uhr, Anmeldung nötig.",
    "Tanzkurs für Kinder (4–6 Jahre): Ballett, Mittwochnachmittag.",
@@ -697,10 +697,10 @@ Sorgen macht ihm, dass es seinen Bienen schlechter geht als früher. Eine Milbe 
 
 Seit einigen Jahren gibt Karl-Heinz sein Wissen an Schulklassen weiter. Die Kinder dürfen in Schutzanzügen die Waben aus den Kästen holen und probieren frischen Honig. Zwei seiner früheren Besucher, inzwischen erwachsen, haben selbst mit der Imkerei begonnen. „Das ist für mich der schönste Lohn“, sagt er."""),
   [("Karl-Heinz Wolf …",["hat früher bei der Post gearbeitet.","hat Biologie studiert.","ist von Beruf Imker."],"Antiguo cartero."),
-   ("Die ersten Bienen …",["bekam er von einem Nachbarn geschenkt.","hat er auf dem Markt gekauft.","hat er von seinem Vater geerbt."],"Un vecino que se mudaba se las regaló."),
+   ("Die ersten Bienen …",["bekam er von einem Nachbarn geschenkt.","hat er auf dem Markt gekauft.","hat er vor vielen Jahren von seinem Vater geerbt."],"Un vecino que se mudaba se las regaló."),
    ("Mit dem Verkauf des Honigs …",["verdient Karl-Heinz fast nichts.","verdient Karl-Heinz sehr gut.","finanziert Karl-Heinz seine Rente."],"Tras gastos queda casi nada."),
-   ("Im letzten Winter …",["sind viele seiner Bienenvölker gestorben.","hat er neue Bienenkästen gekauft.","gab es mehr Blumen als sonst."],"Perdió casi un tercio."),
-   ("Besonders freut Karl-Heinz, dass …",["manche Kinder später selbst Imker geworden sind.","die Kinder seinen Honig kaufen.","Schulen ihn dafür bezahlen."],"Dos antiguos visitantes empezaron con la apicultura.")]),
+   ("Im letzten Winter …",["sind viele seiner Bienenvölker gestorben.","hat er neue Bienenkästen gekauft.","gab es im Garten viel mehr Blumen als sonst."],"Perdió casi un tercio."),
+   ("Besonders freut Karl-Heinz, dass …",["manche Kinder später selbst Imker geworden sind.","die Kinder seinen Honig kaufen.","Schulen ihn seit einigen Jahren für seine Besuche bezahlen."],"Dos antiguos visitantes empezaron con la apicultura.")]),
  (["Chorgemeinschaft Harmonie: Probe montags, keine Notenkenntnisse nötig.",
    "Flohmarkt im Hof: jeder kann mitmachen, keine Gebühr.",
    "Kurs „Gebärdensprache für Anfänger“, 8 Abende.",
@@ -751,7 +751,7 @@ Studien zeigen, dass Hunde im Büro das Arbeitsklima verbessern können. Die Mit
 
 Allerdings gibt es auch kritische Stimmen. Kunden haben sich schon beschwert, als ein Hund während einer Besprechung auf den Tisch springen wollte. Seitdem sind Hunde in den Besprechungsräumen verboten. Und nicht jeder Arbeitsplatz eignet sich: In Krankenhäusern, Restaurants oder Labors ist das aus hygienischen Gründen undenkbar."""),
   [("In der Agentur „Blickfang“ …",["bringen mehrere Mitarbeitende ihre Hunde mit.","haben alle Mitarbeitenden einen Hund.","gibt es einen Hund, der der Firma gehört."],"Ocho de treinta."),
-   ("Die Kollegin mit der Allergie …",["arbeitet in einem Raum ohne Hunde.","hat gekündigt.","war gegen die neue Regel."],"Tiene un despacho sin animales."),
+   ("Die Kollegin mit der Allergie …",["arbeitet in einem Raum ohne Hunde.","hat wegen der Hunde in der Firma gekündigt.","war gegen die neue Regel."],"Tiene un despacho sin animales."),
    ("Ein Hund darf nicht mehr ins Büro kommen, wenn …",["er sich ständig laut verhält.","er nicht mit den Besitzern spazieren geht.","er zu groß ist."],"Si ladra siempre o es agresivo."),
    ("Positiv ist, dass …",["die Mitarbeitenden mehr miteinander reden.","die Mitarbeitenden länger arbeiten.","weniger Kunden kommen."],"Hablan más entre sí y menos estrés."),
    ("Nach der Beschwerde von Kunden …",["dürfen Hunde nicht mehr in die Besprechungsräume.","wurden alle Hunde verboten.","müssen Hunde an der Leine bleiben."],"Prohibidos en salas de reuniones.")]),
@@ -802,11 +802,11 @@ Für Inken Hansen ist das ganz normal. Die 38-Jährige ist auf Hooge aufgewachse
 Das Leben auf der Hallig hat seinen Preis. Lebensmittel kommen mit der Fähre und sind teurer als auf dem Festland. Wer zum Arzt muss, braucht für den Weg oft einen ganzen Tag. Im Notfall kommt ein Hubschrauber. Im Winter fährt die Fähre manchmal tagelang nicht.
 
 Trotzdem möchte Inken nirgendwo anders leben. Im Sommer besuchen bis zu 100.000 Tagesgäste die Hallig, und viele Familien vermieten Ferienwohnungen. Im Winter wird es dann sehr still. „Das ist die Zeit, in der wir uns gegenseitig besuchen und zusammen feiern“, sagt sie. „Hier kennt jeder jeden, und wenn jemand Hilfe braucht, sind alle da.“"""),
-  [("Bei „Landunter“ …",["sind nur die Häuser auf den Hügeln noch über dem Wasser.","müssen alle Bewohner die Insel verlassen.","fährt keine Fähre mehr zur Hallig."],"Solo sobresalen las Warften."),
-   ("Inken Hansen …",["ist nach ihrem Studium auf die Hallig zurückgekommen.","kam als Touristin auf die Hallig.","hat auf der Hallig studiert."],"Creció allí, estudió en Kiel y volvió."),
+  [("Bei „Landunter“ …",["sind nur die Häuser auf den Hügeln noch über dem Wasser.","müssen alle Bewohner mit dem Schiff die Insel verlassen.","fährt keine Fähre mehr zur Hallig."],"Solo sobresalen las Warften."),
+   ("Inken Hansen …",["ist nach ihrem Studium auf die Hallig zurückgekommen.","kam vor vielen Jahren als Touristin zum ersten Mal auf die Hallig.","hat auf der Hallig studiert."],"Creció allí, estudió en Kiel y volvió."),
    ("In der Halligschule …",["lernen Kinder verschiedener Klassen zusammen.","gibt es für jede Klasse einen Raum.","unterrichten mehrere Lehrerinnen."],"Siete alumnos de 1.º a 9.º en un aula."),
    ("Jugendliche ab der 10. Klasse …",["leben während der Woche auf dem Festland.","fahren jeden Tag mit der Fähre zur Schule.","lernen online zu Hause."],"Internado en Husum entre semana."),
-   ("Im Winter …",["treffen sich die Bewohner oft gegenseitig.","kommen besonders viele Touristen.","verlassen viele Familien die Hallig."],"Se visitan y celebran juntos.")]),
+   ("Im Winter …",["treffen sich die Bewohner oft gegenseitig.","kommen besonders viele Touristen auf die Insel.","verlassen viele Familien die Hallig."],"Se visitan y celebran juntos.")]),
  (["Fahrlehrer mit Geduld: auch für ängstliche Fahrschüler.",
    "Sprachschule: Japanisch-Intensivkurs im August.",
    "Babyfotografie: Fotos von Neugeborenen im Studio oder bei Ihnen.",
@@ -856,10 +856,10 @@ Geholfen hat Nadia schließlich ein Programm der Agentur für Arbeit für „Ber
 Zum Programm gehörte auch ein Praktikum von sechs Wochen. Nadia machte es bei einem mittelständischen Unternehmen für Medizintechnik. Am Ende bot man ihr eine feste Stelle an: 25 Stunden pro Woche, mit flexiblen Arbeitszeiten. Wenn ein Kind krank ist, kann sie von zu Hause arbeiten.
 
 Heute, ein Jahr später, ist Nadia für die Organisation von Messen zuständig. Ihr Mann hat seine Arbeitszeit ebenfalls etwas reduziert, damit die Familie mehr Zeit zusammen hat. „Am Anfang war es chaotisch“, gibt Nadia zu. „Aber die Kinder sind stolz auf mich.“ Ihr Rat an andere Frauen: nicht zu lange warten und Unterstützung annehmen."""),
-  [("Nach ihrer Familienpause …",["bekam Nadia auf ihre Bewerbungen meist keine Reaktion.","fand Nadia sofort eine neue Stelle.","bekam Nadia viele Absagen."],"Ni siquiera respuestas negativas: silencio."),
-   ("Arbeitgeber zweifeln oft, ob Frauen nach einer langen Pause …",["die neuesten Computerkenntnisse haben.","Vollzeit arbeiten wollen.","gut mit Kollegen auskommen."],"Si están al día, sobre todo en informática."),
-   ("Im Programm der Agentur für Arbeit …",["übte Nadia auch, wie man sich bei einem Gespräch präsentiert.","arbeitete Nadia sechs Monate in einer Firma.","lernte Nadia, wie man Kinder betreut."],"Practicaron entrevistas; las prácticas fueron de seis semanas."),
-   ("Bei ihrer neuen Stelle …",["kann Nadia manchmal von zu Hause aus arbeiten.","arbeitet Nadia Vollzeit.","muss Nadia oft auf Reisen gehen."],"Si un hijo está enfermo, teletrabaja; 25 horas."),
+  [("Nach ihrer Familienpause …",["bekam Nadia auf ihre Bewerbungen meist keine Reaktion.","fand Nadia sofort eine neue Stelle.","bekam Nadia sofort viele Einladungen zu Gesprächen."],"Ni siquiera respuestas negativas: silencio."),
+   ("Arbeitgeber zweifeln oft, ob Frauen nach einer langen Pause …",["die neuesten Computerkenntnisse haben.","Vollzeit arbeiten wollen.","im Büro gut mit jüngeren Kollegen auskommen."],"Si están al día, sobre todo en informática."),
+   ("Im Programm der Agentur für Arbeit …",["übte Nadia auch, wie man sich bei einem Gespräch präsentiert.","arbeitete Nadia sechs Monate lang ohne Lohn in einer großen Firma.","lernte Nadia, wie man Kinder betreut."],"Practicaron entrevistas; las prácticas fueron de seis semanas."),
+   ("Bei ihrer neuen Stelle …",["kann Nadia manchmal von zu Hause aus arbeiten.","arbeitet Nadia Vollzeit.","muss Nadia mehrmals im Monat auf Reisen gehen."],"Si un hijo está enfermo, teletrabaja; 25 horas."),
    ("Nadias Mann …",["arbeitet jetzt etwas weniger.","hat seine Stelle aufgegeben.","kümmert sich allein um die Kinder."],"Redujo algo su jornada.")]),
  (["Brautkleider aus zweiter Hand, Anprobe nach Termin.",
    "Mathe-Vorkurs für Studienanfänger, 2 Wochen im September.",
@@ -908,7 +908,7 @@ Dabei hatte sie eigentlich einen ganz anderen Beruf. Nach dem Abitur machte sie 
 Heute verkauft Melanie etwa 15 Torten pro Woche. Eine Hochzeitstorte kostet bei ihr zwischen 400 und 1.500 Euro. Für eine besonders aufwendige Torte braucht sie bis zu 30 Stunden. „Viele Kunden denken, der Preis sei zu hoch“, sagt sie. „Aber wenn ich die Arbeitszeit rechne, verdiene ich kaum mehr als in meinem alten Job.“
 
 Ihre Kenntnisse aus der Buchhaltung helfen ihr bei der Arbeit. Sie macht ihre Steuererklärung selbst und kalkuliert jeden Auftrag genau. Inzwischen hat sie eine Angestellte, die ihr beim Dekorieren hilft. Ihr nächster Plan: Kurse für Hobbybäckerinnen anzubieten. Die ersten Termine sind schon ausgebucht."""),
-  [("Bevor sie sich selbstständig gemacht hat, …",["arbeitete Melanie in einem ganz anderen Bereich.","war Melanie Konditorin in einer Bäckerei.","verkaufte Melanie Torten in einem Café."],"Trabajaba en contabilidad."),
+  [("Bevor sie sich selbstständig gemacht hat, …",["arbeitete Melanie in einem ganz anderen Bereich.","war Melanie Konditorin in einer Bäckerei.","verkaufte Melanie Torten in einem Café in der Innenstadt."],"Trabajaba en contabilidad."),
    ("Mehr Kunden bekam sie, als …",["sie Bilder ihrer Torten online zeigte.","sie einen Wettbewerb gewann.","ihre Kollegen sie weiterempfahlen."],"Al publicar fotos en internet."),
    ("Melanie hat ihre Stelle gekündigt, …",["nachdem sie eine Ausbildung als Konditorin abgeschlossen hatte.","weil sie zu wenig verdiente.","bevor sie Kurse besuchte."],"Primero el título por las tardes, luego la renuncia."),
    ("Über ihre Preise sagt Melanie, dass …",["sie im Verhältnis zur Arbeit nicht hoch sind.","sie viel mehr verdient als früher.","sie die Preise bald senken will."],"Por horas, gana casi lo mismo que antes."),
@@ -964,9 +964,9 @@ Finanziell hat sich die Entscheidung gelohnt. Versicherung, Steuer, Reparaturen 
 Nicht alles ist einfach. Im Winter, wenn es dunkel und glatt ist, wird das Radfahren unangenehm. Und als die Tochter einmal nachts hohes Fieber hatte, war das Carsharing-Auto gerade gebucht. Ein Nachbar fuhr sie dann ins Krankenhaus.
 
 Ein neues Auto wollen die Maiers trotzdem nicht kaufen. Inzwischen haben sich drei weitere Familien im Dorf dem Carsharing angeschlossen."""),
-  [("Die Nachbarn …",["konnten die Entscheidung der Familie nicht verstehen.","haben die Idee unterstützt.","haben auch ihr Auto verkauft."],"Los tomaron por locos; más tarde algunos se unieron al carsharing, pero no vendieron su coche."),
+  [("Die Nachbarn …",["konnten die Entscheidung der Familie nicht verstehen.","haben die Idee unterstützt.","haben kurze Zeit später auch ihr eigenes Auto verkauft."],"Los tomaron por locos; más tarde algunos se unieron al carsharing, pero no vendieron su coche."),
    ("Für längere Strecken …",["teilen sich die Maiers ein Auto mit anderen Familien.","nehmen die Maiers den Bus.","leihen die Maiers sich das Auto der Nachbarn."],"Carsharing del pueblo."),
-   ("Seit sie kein Auto mehr haben, …",["planen die Maiers ihre Einkäufe genauer.","kaufen die Maiers öfter ein.","machen die Maiers mehr Ausflüge."],"Una compra grande a la semana."),
+   ("Seit sie kein Auto mehr haben, …",["planen die Maiers ihre Einkäufe genauer.","kaufen die Maiers öfter in kleinen Läden ein.","machen die Maiers mehr Ausflüge."],"Una compra grande a la semana."),
    ("Heute gibt die Familie für Mobilität …",["ungefähr 200 Euro im Monat aus.","mehr Geld aus als früher.","gar nichts mehr aus."],"La mitad de 400."),
    ("Als die Tochter krank war, …",["half ein Nachbar mit seinem Auto.","fuhr die Familie mit dem Lastenrad ins Krankenhaus.","kam ein Krankenwagen."],"El carsharing estaba reservado.")]),
  (["Gartenhilfe: Hecke schneiden, Laub entfernen, Rasen mähen.",
@@ -1018,9 +1018,9 @@ Nicht alle Geräte lassen sich retten. Bei vielen modernen Produkten sind die Te
 Inzwischen hat Rudolf Unterstützung bekommen. Zwei jüngere Männer aus der Nachbarschaft lernen bei ihm, wie man Geräte repariert. Einer von ihnen, ein 19-jähriger Schüler, will nach dem Abitur eine Ausbildung als Elektroniker machen. „Wenn ich irgendwann aufhöre, soll es weitergehen“, sagt Rudolf."""),
   [("Rudolf Brenner …",["hat früher als Elektromeister gearbeitet.","verkauft gebrauchte Elektrogeräte.","ist noch berufstätig."],"Antiguo maestro electricista, ya jubilado."),
    ("Auf die Idee kam Rudolf, als …",["er ein Gerät seiner Enkelin repariert hat.","er einen Zettel im Supermarkt gesehen hat.","seine Nachbarn ihn darum gebeten haben."],"El secador de su nieta. El papel lo colgó él."),
-   ("Die Spenden …",["bekommt eine Organisation, die Bedürftigen hilft.","benutzt Rudolf für Ersatzteile.","sind Pflicht für alle Kunden."],"Van a la Tafel; los repuestos los paga el cliente."),
+   ("Die Spenden …",["bekommt eine Organisation, die Bedürftigen hilft.","benutzt Rudolf für neue Ersatzteile und Werkzeug.","sind Pflicht für alle Kunden."],"Van a la Tafel; los repuestos los paga el cliente."),
    ("Manche modernen Geräte sind schwer zu reparieren, weil …",["man sie kaum öffnen kann.","es keine Werkzeuge dafür gibt.","sie zu klein sind."],"Piezas pegadas en lugar de atornilladas."),
-   ("Der 19-jährige Schüler …",["möchte einen technischen Beruf lernen.","übernimmt bald die Werkstatt.","repariert nur Föhne."],"Quiere formarse como electrónico.")]),
+   ("Der 19-jährige Schüler …",["möchte einen technischen Beruf lernen.","übernimmt schon im nächsten Jahr die Werkstatt.","repariert nur Föhne."],"Quiere formarse como electrónico.")]),
  (["Fahrsicherheitstraining für Motorradfahrer, Saisonstart.",
    "Wohnungsbesichtigung: 2 Zimmer, Neubau, Aufzug, Samstag 11 Uhr.",
    "Kinderturnen-Geburtstag: wir feiern mit Ihrem Kind in der Halle.",

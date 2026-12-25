@@ -525,7 +525,7 @@ public class MainActivity extends Activity {
             c.addView(av);
             UI.margen(av, this, 0, 14, 0, 0);
         }
-        TextView info = UI.texto(this, "Se aprueba con un " + tipo.aprobado + " % en cada módulo", 13, UI.GRIS);
+        TextView info = UI.texto(this, Examen.modular(tipo.id, nivel) ? "Se aprueba con un " + tipo.aprobado + " % en cada módulo" : "Se aprueba por el conjunto de las partes, no módulo a módulo", 13, UI.GRIS);
         c.addView(info);
         UI.margen(info, this, 0, 14, 0, 4);
         if (Plataforma.ancho(this)) modulosAnchos(c, tipo, nivel, nv);
@@ -3241,7 +3241,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.43", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.48", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
