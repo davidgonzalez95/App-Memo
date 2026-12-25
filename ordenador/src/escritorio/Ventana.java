@@ -106,11 +106,13 @@ public final class Ventana extends JComponent {
     static boolean unica() { try { candado = new java.io.RandomAccessFile(new File(DATOS, "abierto"), "rw").getChannel().tryLock(); return candado != null; } catch (Exception e) { return false; } }
     public static void main(String[] ar) throws Exception {
         String ap = System.getenv("APPDATA"); DATOS = new File(System.getProperty("memo.datos", ap != null ? ap + "/Memo" : System.getProperty("user.home") + "/.memo")); DATOS.mkdirs(); PROGRAMA = new File(System.getProperty("memo.programa", "."));
+        if (Acceso.cambia()) return;
         javax.imageio.ImageIO.setUseCache(false);
         Thread.setDefaultUncaughtExceptionHandler((t, x) -> android.util.Log.e("Memo", t.getName(), x));
         boolean sola = unica(); for (int k = 0; !sola && k < 20; k++) { Thread.sleep(200); sola = unica(); } // puede estar acabando de subir lo de antes
         if (!sola) { JOptionPane.showMessageDialog(null, "Memo ya está abierto.", "Memo", JOptionPane.INFORMATION_MESSAGE); return; }
         Runtime.getRuntime().addShutdownHook(new Thread(Preferencias::guardaTodo));
+        Acceso.prepara();
         // Mientras Java prepara la ventana, se va cargando la base de datos.
         new Thread(() -> { try { android.database.sqlite.SQLiteDatabase.create(null).close(); } catch (Throwable x) { /* se verá al abrir la colección */ } }, "prepara").start();
         SwingUtilities.invokeLater(() -> {
@@ -118,7 +120,7 @@ public final class Ventana extends JComponent {
             marco.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE); marco.addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { cierra(); } @Override public void windowActivated(WindowEvent e) { if (arriba() != null) Teclado.despierta(arriba()); } }); marco.setContentPane(V); marco.getContentPane().setBackground(new Color(0x2F5EA8)); marco.setMinimumSize(new Dimension(420, 560));
             Preferencias p = Preferencias.de("ventana"); Rectangle s = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds(); int w = Math.min(p.getInt("w", Math.max(1060, Math.min(1500, s.width * 9 / 10))), s.width), h = Math.min(p.getInt("h", Math.max(820, Math.min(960, s.height * 9 / 10))), s.height); marco.setSize(w, h); Rectangle r = new Rectangle(p.getInt("x", -99999), p.getInt("y", 0), w, h); boolean cabe = false; for (GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) { Rectangle q = d.getDefaultConfiguration().getBounds().intersection(r); cabe |= q.width > 200 && q.height > 200; } if (cabe) marco.setLocation(r.x, r.y); else marco.setLocation(s.x + (s.width - w) / 2, s.y + (s.height - h) / 2);
             if (p.getBoolean("max", false)) marco.setExtendedState(Frame.MAXIMIZED_BOTH); marco.setVisible(true); double e = marco.getGraphicsConfiguration().getDefaultTransform().getScaleX(); mide((int) Math.ceil(V.getWidth() * e), (int) Math.ceil(V.getHeight() * e), (float) e); recuerda();
-            Intent i = new Intent(null, com.memo.tarjetas.MainActivity.class); lanza(i, null, 0); if (ar.length > 0 && new File(ar[0]).isFile()) Teclado.archivo(arriba(), Uri.fromFile(new File(ar[0]).getAbsoluteFile())); V.requestFocusInWindow();
+            Intent i = new Intent(null, com.memo.tarjetas.MainActivity.class); lanza(i, null, 0); Teclado.audios(arriba(), PROGRAMA); if (ar.length > 0 && new File(ar[0]).isFile()) Teclado.archivo(arriba(), Uri.fromFile(new File(ar[0]).getAbsoluteFile())); V.requestFocusInWindow();
         });
     }
 }

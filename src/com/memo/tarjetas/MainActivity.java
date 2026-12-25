@@ -1814,10 +1814,13 @@ public class MainActivity extends Activity {
     View vacio() {
         ScrollView sv = new ScrollView(this);
         LinearLayout c = pagina(sv, UI.APP, cabeceraInicio());
-        TextView h = UI.negrita(this, Plataforma.ORDENADOR ? "Trae tus tarjetas del móvil" : "Trae tus tarjetas de AnkiDroid", 26, UI.TINTA);
+        final boolean conectado = Plataforma.ORDENADOR && Nube.disponible() && Nube.conectada(this);
+        if (Plataforma.ORDENADOR && Plataforma.ancho(this)) { int g = UI.dp(this, margenTabla()); c.setPadding(g, c.getPaddingTop(), g, c.getPaddingBottom()); }
+        TextView h = UI.negrita(this, conectado ? "Faltan las tarjetas del móvil" : Plataforma.ORDENADOR ? "Trae tus tarjetas del móvil" : "Trae tus tarjetas de AnkiDroid", 26, UI.TINTA);
         c.addView(h);
         UI.margen(h, this, 0, 28, 0, 0);
-        TextView p = UI.texto(this, "Se importan tus mazos tal cual: tarjetas, progreso, estadísticas, audio e imágenes.", 15, UI.GRIS);
+        String correo = conectado ? Nube.cuenta(this).optString("correo") : "";
+        TextView p = UI.texto(this, conectado ? "Este ordenador ya está conectado" + (correo.isEmpty() ? "" : " con " + correo) + ", pero en esa cuenta aún no hay tarjetas." : "Se importan tus mazos tal cual: tarjetas, progreso, estadísticas, audio e imágenes.", 15, UI.GRIS);
         c.addView(p);
         UI.margen(p, this, 0, 8, 0, 0);
         LinearLayout pasos = tarjeta(c);
@@ -1825,6 +1828,7 @@ public class MainActivity extends Activity {
         pasos.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
         String[] ps = {"En AnkiDroid: Mazos › ⋮ › Exportar colección.", "Marca \"Incluir multimedia\" y \"Compatibilidad con versiones antiguas\".", "Aquí: Importar y elige el archivo .colpkg o .apkg."};
         if (Plataforma.ORDENADOR) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Sincronizar, y entra con tu cuenta de Google.", "Aquí: pulsa Entrar con Google y usa la misma cuenta. Llegará todo: tarjetas, progreso, fotos y audios.", "Si prefieres un archivo, suéltalo encima de esta ventana o pulsa Importar. También valen los de Anki."};
+        if (conectado) ps = new String[]{"En Memo del móvil: Ajustes › Datos y copias › Sincronizar.", "Entra allí con la misma cuenta de Google y marca la casilla de Drive.", "Cuando el móvil diga que tus tarjetas ya están en la nube, pulsa aquí Sincronizar ahora."};
         for (int i = 0; i < ps.length; i++) {
             if (i > 0) pasos.addView(UI.linea(this));
             LinearLayout f = UI.fila(this);
@@ -1840,7 +1844,7 @@ public class MainActivity extends Activity {
         }
         // En el ordenador, lo primero es entrar con la cuenta; en el móvil, importar (y la nube si ya se usaba en otro aparato).
         final boolean nubeAntes = Plataforma.ORDENADOR && Nube.disponible();
-        TextView b = UI.boton(this, "Importar", !nubeAntes), m = UI.boton(this, "Entrar con Google", nubeAntes);
+        TextView b = UI.boton(this, "Importar", !nubeAntes), m = UI.boton(this, conectado ? "Sincronizar ahora" : "Entrar con Google", nubeAntes);
         b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { eligeArchivo(); } });
         m.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { nube.sincroniza(); } });
         TextView[] bs = !Nube.disponible() ? new TextView[]{b} : nubeAntes ? new TextView[]{m, b} : new TextView[]{b, m};
@@ -3243,7 +3247,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.49", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.50", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

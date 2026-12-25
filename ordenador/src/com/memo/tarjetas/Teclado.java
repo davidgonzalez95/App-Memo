@@ -139,6 +139,18 @@ public final class Teclado {
         else Toast.makeText(a, "Memo abre archivos .apkg y .colpkg.", Toast.LENGTH_SHORT).show();
     }
 
+    /** Los audios grabados de los Hören que vengan junto al programa (hoeren/*.zip): se guardan con los datos al abrir y el paquete se borra. */
+    public static void audios(final Activity a, final java.io.File programa) {
+        new Thread(() -> {
+            java.io.File[] fs = new java.io.File(programa, "hoeren").listFiles((d, n) -> n.endsWith(".zip"));
+            if (fs == null || fs.length == 0) return;
+            java.util.Arrays.sort(fs);
+            for (java.io.File f : fs) try { if (Hoeren.importa(a, Uri.fromFile(f), null) > 0) f.delete(); } catch (Throwable e) { android.util.Log.e("Memo", "audios " + f.getName(), e); }
+            new java.io.File(programa, "hoeren").delete();   // solo si ha quedado vacía
+            a.runOnUiThread(() -> { if (!UI.viva(a)) return; Toast.makeText(a, "Listas las voces grabadas de los Hören", Toast.LENGTH_LONG).show(); if (a instanceof MainActivity && !((MainActivity) a).enEntrada && ((MainActivity) a).pantalla == 2) ((MainActivity) a).pinta(); });
+        }, "audios").start();
+    }
+
     /** La ventana vuelve a estar delante: puede haber algo nuevo del móvil. */
     public static void despierta(Activity a) { if (a instanceof MainActivity) ((MainActivity) a).nube.vuelve(); }
 
