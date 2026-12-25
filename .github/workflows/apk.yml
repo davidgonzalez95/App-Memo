@@ -17,7 +17,13 @@ jobs:
           KS_PASS: ${{ secrets.MEMO_KS_PASS }}
           MEMO_FIRMA: ${{ runner.temp }}/firma
         run: |
+          # Al pegarlos en GitHub se cuelan a veces espacios o saltos de línea: se quitan.
+          KS_B64=$(printf '%s' "$KS_B64" | tr -d '[:space:]'); KS_PASS=$(printf '%s' "$KS_PASS" | tr -d '[:space:]')
+          for s in KS_B64:MEMO_KEYSTORE_B64 KS_PASS:MEMO_KS_PASS; do
+            v=${s%%:*}; [ -n "${!v}" ] || { echo "::error::Falta el secreto ${s#*:} (Settings > Secrets and variables > Actions)"; exit 1; }
+          done
           mkdir -p "$MEMO_FIRMA" && printf '%s' "$KS_B64" | base64 -d > "$MEMO_FIRMA/memo2.keystore"
+          keytool -list -keystore "$MEMO_FIRMA/memo2.keystore" -storepass:env KS_PASS >/dev/null 2>&1 || { echo "::error::La llave o la contraseña de los secretos no es correcta: vuelve a pegarlas"; exit 1; }
           ./build.sh
       - name: Versión
         run: echo "V=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)" >> $GITHUB_ENV
