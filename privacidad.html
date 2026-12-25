@@ -19,7 +19,7 @@
 <p>Entrar con Google es opcional y solo sirve para sincronizar tus aparatos. Memo usa estos datos de tu cuenta:</p>
 <ul>
 <li><strong>Tu correo</strong>, para enseñarte en la app con qué cuenta estás conectado. Se guarda solo en tu aparato.</li>
-<li><strong>Los archivos que Memo crea en tu Google Drive</strong>: tus tarjetas, tu progreso, los textos que escribes en los exámenes, tus ajustes de estudio, fotos y audios. Memo los crea, los lee, los actualiza y los borra para que tus aparatos coincidan.</li>
+<li><strong>Los archivos que Memo crea en tu Google Drive</strong>: tus tarjetas, tu progreso, los textos que escribes en los exámenes, tus ajustes de estudio, fotos y audios. Memo los crea, los lee, los actualiza y los borra para que tus aparatos coincidan. Están en una carpeta llamada «Memo (no borrar)».</li>
 </ul>
 <p>Memo no puede ver ni cambiar ningún otro archivo de tu Drive. El permiso de acceso que da Google se guarda solo en tu aparato, y los datos viajan cifrados (HTTPS) directamente entre tu aparato y Google.</p>
 <p>Memo no vende los datos de tu cuenta de Google, no los comparte con nadie, no los usa para publicidad y no los usa para entrenar modelos de inteligencia artificial.</p>
@@ -31,7 +31,7 @@
 <li><strong>Traducciones:</strong> la palabra o frase que quieres traducir se envía a Google Translate o, si falla, a MyMemory.</li>
 <li><strong>Artículos, plurales y formas de las palabras:</strong> la palabra se consulta en Wiktionary.</li>
 <li><strong>Fotos para las tarjetas:</strong> la palabra o el tema se busca en Wikipedia, Wikidata, Wikimedia Commons y Openverse.</li>
-<li><strong>Corrección de textos de examen:</strong> solo si pones tu propia clave de Gemini. El texto que has escrito y el enunciado se envían a Google Gemini y se tratan según las condiciones de esa clave. No escribas datos personales en esos textos. La clave se guarda solo en tu aparato.</li>
+<li><strong>Corrección de textos de examen:</strong> solo si pones tu propia clave de Gemini. El texto que has escrito y el enunciado se envían a Google Gemini y se tratan según las condiciones de esa clave. No escribas datos personales en esos textos. La clave se guarda solo en tu aparato: no va a tu Drive.</li>
 </ul>
 <p>A estos servicios no se les envía tu correo ni los archivos de tu Drive.</p>
 
@@ -44,8 +44,8 @@
 
 <h2>Cuánto se guardan y cómo borrarlos</h2>
 <ul>
-<li><strong>Dejar de sincronizar:</strong> en Memo, Ajustes › Datos y copias › Sincronizar › «Dejar de sincronizar aquí». Se borran de ese aparato el correo y el permiso. Los archivos de tu Drive se quedan hasta que tú los borres.</li>
-<li><strong>Borrar lo que hay en Drive:</strong> puedes borrar los archivos de Memo desde tu Google Drive cuando quieras.</li>
+<li><strong>Dejar de sincronizar:</strong> en Memo, Ajustes › Datos y copias › Sincronizar › «Dejar de sincronizar aquí». Se borran de ese aparato el correo y el permiso, y Memo pide a Google que lo anule. Los archivos de tu Drive se quedan hasta que tú los borres.</li>
+<li><strong>Borrar lo que hay en Drive:</strong> deja de sincronizar en todos tus aparatos y borra la carpeta «Memo (no borrar)» de tu Google Drive. Vacía también la papelera de Drive para que desaparezca del todo.</li>
 <li><strong>Quitar el permiso:</strong> en <a href="https://myaccount.google.com/connections">las conexiones de tu cuenta de Google</a>, elige Memo y elimina el acceso.</li>
 <li><strong>Borrar lo que hay en el aparato:</strong> en Android, borra los datos de la app o desinstálala. En Windows, borra también la carpeta <code>%APPDATA%\Memo</code>.</li>
 </ul>
