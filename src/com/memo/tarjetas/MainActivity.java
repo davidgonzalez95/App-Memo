@@ -817,9 +817,9 @@ public class MainActivity extends Activity {
             }
         }
         lista.addView(UI.linea(this));
-        int hoy = Temario.nuevasHoy(s, col.inicioDia());
-        TextView t = UI.texto(this, hoy > 0 ? "Hoy has visto " + hoy + (hoy == 1 ? " tarjeta nueva" : " tarjetas nuevas") + " de teoría."
-                : "Hoy aún no has repasado la teoría. Toca un mazo para empezar.", 12.5f, UI.GRIS);
+        int[] hoy = Temario.hechoHoy(this, -1, -1);
+        TextView t = UI.texto(this, hoy[0] == 0 ? "Hoy aún no has estudiado. Toca un mazo para empezar."
+                : "Hoy: " + hoy[0] + (hoy[0] == 1 ? " tarjeta" : " tarjetas") + " en " + Math.max(1, Math.round(hoy[2] / 60000.0)) + " min.", 12.5f, UI.GRIS);
         c.addView(t);
         UI.margen(t, this, 0, 16, 0, 0);
     }
@@ -3282,7 +3282,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.53", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.54", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -9,7 +9,7 @@ public class ImageView extends View {
         if (ajusta && dw > 0 && dh > 0) { boolean fw = MeasureSpec.getMode(we) != MeasureSpec.EXACTLY, fh = MeasureSpec.getMode(he) != MeasureSpec.EXACTLY; float r = dw / (float) dh; if (fw) { int nw = Math.round((h - pv) * r) + ph; if (!fh) w = resolveSize(nw, we); else if (nw <= w) w = nw; } if (fh) h = Math.min(h, Math.round((w - ph) / r) + pv); if (!fw && fh) h = resolveSize(Math.round((w - ph) / r) + pv, he); }
         setMeasuredDimension(w, h);
     }
-    @Override protected boolean recortaSola() { return d instanceof BitmapDrawable; }
+    @Override protected boolean recortaSola() { return d instanceof BitmapDrawable && getBackground() == null; }
     @Override protected void onDraw(Canvas c) {
         if (d == null) return; int x = getPaddingLeft(), y = getPaddingTop(), w = getWidth() - x - getPaddingRight(), h = getHeight() - y - getPaddingBottom(), dw = d.getIntrinsicWidth(), dh = d.getIntrinsicHeight(); if (w <= 0 || h <= 0) return; float fw = w, fh = h;
         if (dw > 0 && dh > 0 && e != ScaleType.FIT_XY) { float s = e == ScaleType.CENTER_CROP ? Math.max(w / (float) dw, h / (float) dh) : Math.min(w / (float) dw, h / (float) dh); if (e == ScaleType.CENTER_INSIDE) s = Math.min(1, s); if (e == ScaleType.CENTER) s = 1; fw = dw * s; fh = dh * s; }

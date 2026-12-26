@@ -19,6 +19,7 @@ public class ObjectAnimator extends ValueAnimator {
             case "scaleY": o.setScaleY(x); break;
             case "rotation": o.setRotation(x); break;
             case "rotationY": o.setRotationY(x); break;
+            case "elevation": o.setElevation(x); break;
             default: throw new IllegalArgumentException(n);
         }
     }
@@ -31,6 +32,7 @@ public class ObjectAnimator extends ValueAnimator {
             case "scaleY": return o.getScaleY();
             case "rotation": return o.getRotation();
             case "rotationY": return o.getRotationY();
+            case "elevation": return o.getElevation();
         }
         throw new IllegalArgumentException(n);
     }

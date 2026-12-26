@@ -95,8 +95,25 @@ public class TemarioActivity extends Activity {
             tDeshacer = UI.icono(this, "deshacer");
             tDeshacer.setContentDescription("Deshacer");
             tDeshacer.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { deshacer(); } });
+            // La misma cabecera que al estudiar un mazo de vocabulario: nombre en negrita, tres contadores, deshacer y menú.
+            cab.removeView(derecha);
+            titulo.setTextSize(16 * UI.ESCALA);
+            titulo.setTextColor(UI.TINTA);
+            titulo.setTypeface(titulo.getTypeface(), Typeface.BOLD);
+            int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
+            for (int i = 0; i < 3; i++) {
+                cuentas[i] = UI.negrita(this, "", 14, cs[i]);
+                cuentas[i].setPadding(UI.dp(this, 5), UI.dp(this, 2), UI.dp(this, 5), UI.dp(this, 2));
+                cab.addView(cuentas[i]);
+            }
             cab.addView(tDeshacer);
-            UI.margen(tDeshacer, this, 6, 0, 0, 0);
+            TextView menu = UI.texto(this, "⋯", 22, UI.TINTA);
+            menu.setGravity(Gravity.CENTER);
+            menu.setContentDescription("Más opciones");
+            UI.pulsable(menu);
+            menu.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { menu(); } });
+            cab.addView(menu, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
+            UI.cargaSonidos(this);
             cab.setPadding(UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6), UI.dp(this, 6));
         }
         raiz.addView(cab);
@@ -110,16 +127,18 @@ public class TemarioActivity extends Activity {
             }
         };
         fb.addView(barra, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, UI.dp(this, 2)));
-        raiz.addView(fb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
+        if (modo.equals("tarjetas")) raiz.addView(UI.linea(this));
+        else raiz.addView(fb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 2)));
         scroll = new ScrollView(this);
         contenido = modo.equals("examen") ? UI.columna(this) : Plataforma.tope(this, 760);
         contenido.setPadding(UI.dp(this, ancha ? 48 : 20), ancha ? modo.equals("examen") || modo.equals("test") ? UI.dp(this, 32) : getResources().getDisplayMetrics().heightPixels / 10 : UI.dp(this, 14), UI.dp(this, ancha ? 48 : 20), UI.dp(this, 28));
         scroll.addView(contenido, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         scroll.setFillViewport(true);
         raiz.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        pie = Plataforma.tope(this, modo.equals("examen") ? 1100 : 720);
-        pie.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, 14));
-        raiz.addView(UI.linea(this));
+        boolean anchaTarj = ancha && modo.equals("tarjetas");   // en el ordenador, la barra de `StudyActivity`
+        pie = Plataforma.tope(this, modo.equals("examen") ? 1100 : anchaTarj ? 640 : 720);
+        pie.setPadding(UI.dp(this, 16), UI.dp(this, 10), UI.dp(this, 16), UI.dp(this, anchaTarj ? 24 : 14));
+        if (!anchaTarj) raiz.addView(UI.linea(this));
         raiz.addView(pie);
         setContentView(raiz);
 
@@ -173,6 +192,8 @@ public class TemarioActivity extends Activity {
     boolean vuelta;
     String nombreMazo;
     View tDeshacer;
+    final TextView[] cuentas = new TextView[3];   // nuevas, aprendiendo y repasos: subrayada la del tipo de la tarjeta en pantalla
+    int sesion;             // respuestas desde que se abrió el mazo
     String cartaVuelve;     // la que está en pantalla o se acaba de deshacer: hasta responderla sale ella, no la primera de la cola
     String cartaVista;      // la tarjeta en pantalla y desde cuándo (para el tiempo de cada repaso)
     long cartaDesde;
@@ -192,11 +213,107 @@ public class TemarioActivity extends Activity {
         else {
             String cid = Temario.deshace(this, col, srs, cartas);
             if (cid == null) { android.widget.Toast.makeText(this, "No hay nada que deshacer", android.widget.Toast.LENGTH_SHORT).show(); return; }
+            sesion = Math.max(0, sesion - 1);
             cartaVuelve = cid;
             cartaVista = null;
         }
         tarjeta();
         arriba();
+    }
+
+    void deshacerTodo() {
+        int n = 0;
+        for (String cid; (cid = Temario.deshace(this, col, srs, cartas)) != null; n++) cartaVuelve = cid;
+        if (n == 0) return;
+        sesion = 0;
+        cartaVista = null;
+        vuelta = false;
+        tarjeta();
+        arriba();
+        android.widget.Toast.makeText(this, n == 1 ? "Deshecha 1 respuesta" : "Deshechas " + n + " respuestas", android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    /** ⋯ mientras se estudia, como en el vocabulario (sin foto, audio ni edición, que estas tarjetas no tienen). */
+    void menu() {
+        Hoja h = new Hoja(this, null);
+        if (vuelta) h.opcion("Volver a la pregunta", null, new Runnable() { @Override public void run() { deshacer(); } });
+        final int n = Temario.cuantas(col, cartas);
+        h.opcion("Deshacer la última", n == 0 ? "—" : null, new Runnable() { @Override public void run() { vuelta = false; deshacer(); } });
+        if (n > 1) h.opcion("Deshacer todo lo de hoy", n + " respuestas", new Runnable() { @Override public void run() {
+            Hoja.confirma(TemarioActivity.this, "¿Deshacer las " + n + " respuestas de hoy?", "Esas tarjetas vuelven a estar como antes de responderlas.", "Deshacer", false, new Runnable() {
+                @Override public void run() { deshacerTodo(); }
+            });
+        } });
+        for (final Temario.Carta x : cartas) if (x.cid.equals(cartaVuelve))
+            h.opcion("Ver el día entero", null, new Runnable() { @Override public void run() { abreDia(TemarioActivity.this, x.d, null); } });
+        h.muestra();
+    }
+
+    /** Fin del mazo: la misma pantalla que `StudyActivity.fin`. */
+    void fin(int pad, int hijo) {
+        contenido.setOnClickListener(null);
+        contenido.setClickable(false);
+        contenido.setGravity(Gravity.CENTER);
+        contenido.setClipChildren(false);
+        contenido.setClipToPadding(false);
+        boolean anima = sesion > 0;
+        List<View> textos = new ArrayList<>();
+        FrameLayout dibujo = (FrameLayout) StudyActivity.mazoCerrando(this, anima, textos);
+        contenido.addView(dibujo);
+        TextView t = UI.negrita(this, "Hecho por hoy", 26, UI.TINTA);
+        int[] hoy = Temario.hechoHoy(this, pad, hijo);
+        TextView s = UI.texto(this, cartas.isEmpty() ? "Este mazo aún no tiene tarjetas de los días que ya han pasado."
+                : hoy[0] == 0 ? "Este mazo no tiene tarjetas pendientes ahora."
+                : "Hoy has hecho " + hoy[0] + (hoy[0] == 1 ? " tarjeta" : " tarjetas") + " de este mazo."
+                + (hoy[1] > hoy[0] ? "\nCon las repetidas, " + hoy[1] + " respuestas." : ""), 15, UI.GRIS);
+        textos.add(t);
+        textos.add(s);
+        long prox = Long.MAX_VALUE, ahora = System.currentTimeMillis(), finDia = col.inicioDia() + 86400000L;
+        int vuelven = 0;
+        for (Temario.Carta x : cartas) {
+            org.json.JSONArray v = srs.optJSONArray(x.cid);
+            int tp = Temario.tipo(v);
+            if (tp != 1 && tp != 3) continue;
+            long d = v.optLong(1);
+            if (d > ahora && d < finDia) { prox = Math.min(prox, d); vuelven++; }
+        }
+        if (vuelven > 0) {
+            String cuando = Col.etiqueta((prox - ahora) / 1000);
+            textos.add(UI.texto(this, vuelven == 1 ? "Una tarjeta en aprendizaje vuelve en " + cuando + "."
+                    : vuelven + " tarjetas en aprendizaje vuelven hoy; la primera, en " + cuando + ".", 14, UI.GRIS));
+        }
+        int[] arriba = {26, 8, 6};
+        for (int i = 0; i < textos.size(); i++) {
+            TextView x = (TextView) textos.get(i);
+            x.setGravity(Gravity.CENTER);
+            contenido.addView(x);
+            UI.margen(x, this, 0, arriba[i], 0, 0);
+            if (anima) { x.setAlpha(0f); x.setTranslationY(UI.dp(this, 8)); }
+        }
+        pie.removeAllViews();
+        final int[] sig = Temario.siguienteMazo(this, col.aj, srs, pad, hijo);
+        if (sig != null) {
+            StudyActivity.saltito(this, dibujo, (anima ? 1950 : 300) + 2000);
+            final String nom = Temario.HIJOS[sig[0]][sig[1]];
+            alPie("Siguiente: " + nom + " (" + sig[2] + ")", true, new Runnable() { @Override public void run() {
+                startActivity(new android.content.Intent(TemarioActivity.this, TemarioActivity.class).putExtra("modo", "tarjetas")
+                        .putExtra("pad", sig[0]).putExtra("hijo", sig[1]).putExtra("titulo", nom));
+                overridePendingTransition(0, 0);
+                finish();
+            } });
+        }
+        alPie("Volver a los mazos", sig == null, new Runnable() { @Override public void run() { finish(); } });
+        if (Temario.ultima(col, cartas) >= 0) alPie("Deshacer la última", false, new Runnable() { @Override public void run() { deshacer(); } });
+    }
+
+    void alPie(String texto, boolean principal, final Runnable al) {
+        TextView b = UI.boton(this, texto, principal);
+        b.setSingleLine(true);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { al.run(); } });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (pie.getChildCount() > 0) lp.topMargin = UI.dp(this, 8);
+        pie.addView(b, lp);
     }
 
     void tarjeta() {
@@ -208,71 +325,25 @@ public class TemarioActivity extends Activity {
         int[] tp = Temario.topes(this, col.aj, srs, pad, hijo);
         List<Temario.Carta> q = Temario.cola(this, srs, Temario.disponibles(this, col.aj, srs, pad, hijo), tp, col.aj.entero("ordenCola", 1));
         int[] k = Temario.cuentas(this, col.aj, srs, pad, hijo);
-        SpannableStringBuilder sb = new SpannableStringBuilder();
-        int[] cs = {UI.AZUL, UI.ROJO, UI.VERDE};
-        for (int i = 0; i < 3; i++) {
-            if (i > 0) sb.append("  ");
-            int a = sb.length();
-            sb.append(String.valueOf(k[i]));
-            sb.setSpan(new android.text.style.ForegroundColorSpan(cs[i]), a, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        derecha.setText(sb);
+        for (int i = 0; i < 3; i++) cuentas[i].setText(String.valueOf(k[i]));
+        subraya(-1);
         Temario.Carta vuelve = null;
         for (Temario.Carta x : cartas) if (x.cid.equals(cartaVuelve)) vuelve = x;
         if (q.isEmpty() && vuelve == null) {
-            progreso(1, UI.VERDE);
-            TextView t = UI.texto(this, "Nada pendiente por hoy", 20, UI.TINTA);
-            t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            contenido.addView(t);
-            UI.margen(t, this, 0, 24, 0, 0);
-            TextView e = UI.texto(this, cartas.isEmpty() ? "Este mazo aún no tiene tarjetas de los días que ya han pasado."
-                    : "Has hecho todas las tarjetas de teoría que tocaban. Mañana salen las nuevas y vuelven las que toque repasar.", 15, UI.GRIS);
-            contenido.addView(e);
-            UI.margen(e, this, 0, 8, 0, 0);
-            // Como en un mazo de vocabulario: si alguna se está aprendiendo, cuándo vuelve.
-            long prox = Long.MAX_VALUE, ahora = System.currentTimeMillis(), finDia = col.inicioDia() + 86400000L;
-            for (Temario.Carta x : cartas) {
-                org.json.JSONArray v = srs.optJSONArray(x.cid);
-                int tp2 = Temario.tipo(v);
-                if (tp2 == 1 || tp2 == 3) { long d = v.optLong(1); if (d > ahora && d < finDia) prox = Math.min(prox, d); }
-            }
-            if (prox != Long.MAX_VALUE) {
-                TextView pr = UI.texto(this, "La siguiente tarjeta en aprendizaje vuelve en " + Col.etiqueta((prox - ahora) / 1000) + ".", 14, UI.GRIS);
-                contenido.addView(pr);
-                UI.margen(pr, this, 0, 8, 0, 0);
-            }
-            final int[] sig = Temario.siguienteMazo(this, col.aj, srs, pad, hijo);
-            TextView v = boton("Volver", false, 0);
-            v.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) { finish(); } });
-            if (sig == null) { ponPie(v); return; }
-            // Como al terminar un mazo de vocabulario: el siguiente con tarjetas para hoy.
-            final String nom = Temario.HIJOS[sig[0]][sig[1]];
-            TextView sb2 = boton("Siguiente: " + nom + " (" + sig[2] + ")", true, 0);
-            sb2.setSingleLine(true);
-            sb2.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            sb2.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
-                startActivity(new android.content.Intent(TemarioActivity.this, TemarioActivity.class).putExtra("modo", "tarjetas")
-                        .putExtra("pad", sig[0]).putExtra("hijo", sig[1]).putExtra("titulo", nom));
-                overridePendingTransition(0, 0);
-                finish();
-            } });
-            pie.removeAllViews();
-            pie.addView(sb2, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            pie.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            UI.margen(v, this, 0, 8, 0, 0);
-            v.getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+            fin(pad, hijo);
             return;
         }
-        progreso(0, UI.VERDE);
         final Temario.Carta c = vuelve != null ? vuelve : q.get(0);
         cartaVuelve = c.cid;   // al enseñar la respuesta, la cola puede haber cambiado
+        int tipo = Temario.tipo(srs.optJSONArray(c.cid));
+        subraya(tipo == 0 ? 0 : tipo == 2 ? 2 : 1);
+        contenido.setGravity(Gravity.TOP);
         if (!c.cid.equals(cartaVista)) { cartaVista = c.cid; cartaDesde = System.currentTimeMillis(); }
         final int color = Temario.legible(Temario.color(c.d));
         // Cara: el título del tema, grande y centrado, y la fecha del día en su color.
         LinearLayout cara = UI.columna(this);
         cara.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView pr = UI.texto(this, c.q, g(26), UI.TINTA);
-        pr.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        TextView pr = UI.negrita(this, c.q, ancha ? 34 : 22, UI.TINTA);   // la letra de la palabra en el vocabulario
         pr.setGravity(Gravity.CENTER);
         cara.addView(pr);
         TextView fd = UI.texto(this, Temario.rango(c.d).toLowerCase(new Locale("es", "ES")), 13, color);
@@ -280,7 +351,7 @@ public class TemarioActivity extends Activity {
         cara.addView(fd);
         UI.margen(fd, this, 0, 8, 0, 0);
         contenido.addView(cara, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        UI.margen(cara, this, 0, 26, 0, 0);
+        UI.margen(cara, this, 0, 12, 0, 0);   // con los 14 de `contenido`, los 26 del vocabulario
         LinearLayout der = contenido;
         if (vuelta) {
             View l = UI.linea(this);
@@ -339,46 +410,61 @@ public class TemarioActivity extends Activity {
             UI.pulsable(dia);
             dia.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { abreDia(TemarioActivity.this, c.d, null); } });
             der.addView(dia);
-            LinearLayout fila = UI.fila(this);
-            // Los mismos botones que al estudiar un mazo de vocabulario: intervalo arriba, nombre debajo, y los
-            // intervalos de Ajustes (pasos de aprendizaje, al fallar, graduar, fácil), calculados con `Col.calcula`.
-            String[] nom = {"Otra vez", "Difícil", "Bien", "Fácil"};
-            int[] colores = {UI.ROJO, UI.GRIS, UI.VERDE, UI.AZUL};
-            int[] fondos = {UI.ROJO_SUAVE, UI.PIEDRA, UI.VERDE_SUAVE, UI.AZUL_SUAVE};
-            for (int i = 0; i < 4; i++) {
-                final int bt = i;
-                Col.Paso p = Temario.paso(col, srs, c, i);
-                LinearLayout b = UI.columna(this);
-                b.setGravity(Gravity.CENTER);
-                b.setBackground(UI.redondo(fondos[i], 13, this));
-                b.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 10));
-                TextView iv = UI.texto(this, Col.etiqueta(p.segundos), 12.5f, colores[i]);
-                iv.setGravity(Gravity.CENTER);
-                b.addView(iv);
-                TextView n = UI.negrita(this, nom[i], 14.5f, colores[i] == UI.GRIS ? UI.TINTA : colores[i]);
-                n.setGravity(Gravity.CENTER);
-                b.addView(n);
-                UI.pulsable(b);
-                b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-                    Temario.responde(TemarioActivity.this, col, srs, c, bt, System.currentTimeMillis() - cartaDesde);
-                    vuelta = false;
-                    cartaVuelve = null;
-                    tarjeta();
-                    arriba();
-                } });
-                LinearLayout.LayoutParams lp = UI.lpPeso(1);
-                if (i > 0) lp.leftMargin = UI.dp(this, 8);
-                fila.addView(b, lp);
-            }
-            pie.removeAllViews();
-            pie.addView(fila, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            contenido.setOnClickListener(null);
-        } else {
-            TextView m = boton("Mostrar respuesta", false, 0);
-            View.OnClickListener ver = new View.OnClickListener() { @Override public void onClick(View v) { vuelta = true; tarjeta(); } };
-            m.setOnClickListener(ver);
-            contenido.setOnClickListener(ver);
-            ponPie(m);
+        }
+        LinearLayout fila = UI.fila(this);
+        // Los mismos botones que al estudiar un mazo de vocabulario: intervalo arriba, nombre debajo, y los
+        // intervalos de Ajustes (pasos de aprendizaje, al fallar, graduar, fácil), calculados con `Col.calcula`.
+        String[] nom = {"Otra vez", "Difícil", "Bien", "Fácil"};
+        int[] colores = {UI.ROJO, UI.GRIS, UI.VERDE, UI.AZUL};
+        int[] fondos = {UI.ROJO_SUAVE, UI.PIEDRA, UI.VERDE_SUAVE, UI.AZUL_SUAVE};
+        for (int i = 0; i < 4; i++) {
+            final int bt = i;
+            Col.Paso p = Temario.paso(col, srs, c, i);
+            LinearLayout b = UI.columna(this);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(UI.redondo(fondos[i], 13, this));
+            b.setPadding(0, UI.dp(this, 10), 0, UI.dp(this, 10));
+            TextView iv = UI.texto(this, Col.etiqueta(p.segundos), 12.5f, colores[i]);
+            iv.setGravity(Gravity.CENTER);
+            b.addView(iv);
+            TextView n = UI.negrita(this, nom[i], 14.5f, colores[i] == UI.GRIS ? UI.TINTA : colores[i]);
+            n.setGravity(Gravity.CENTER);
+            b.addView(n);
+            UI.pulsable(b);
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                Temario.responde(TemarioActivity.this, col, srs, c, bt, System.currentTimeMillis() - cartaDesde);
+                sesion++;
+                vuelta = false;
+                cartaVuelve = null;
+                tarjeta();
+                arriba();
+            } });
+            LinearLayout.LayoutParams lp = UI.lpPeso(1);
+            if (i > 0) lp.leftMargin = UI.dp(this, 8);
+            fila.addView(b, lp);
+        }
+        View.OnClickListener gira = new View.OnClickListener() { @Override public void onClick(View v) { vuelta = !vuelta; tarjeta(); if (!vuelta) arriba(); } };
+        contenido.setOnClickListener(gira);
+        // La barra mide lo mismo en las dos caras (como `StudyActivity.altoAbajo`), para que nada salte al girar.
+        TextView m = UI.boton(this, "Mostrar respuesta", true);
+        m.setOnClickListener(gira);
+        int alto = Math.max(altoNatural(m), altoNatural(fila));
+        pie.removeAllViews();
+        pie.addView(vuelta ? fila : m, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, alto));
+    }
+
+    int altoNatural(View v) {
+        int w = getResources().getDisplayMetrics().widthPixels - UI.dp(this, 32);
+        if (ancha) w = Math.min(w, UI.dp(this, 640 - 32));
+        v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        return v.getMeasuredHeight();
+    }
+
+    /** Subraya el contador de la tarjeta en pantalla (0 nueva, 1 aprendiendo, 2 repaso; -1 ninguno). */
+    void subraya(int cual) {
+        for (int i = 0; i < 3; i++) {
+            int f = cuentas[i].getPaintFlags();
+            cuentas[i].setPaintFlags(i == cual ? f | android.graphics.Paint.UNDERLINE_TEXT_FLAG : f & ~android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         }
     }
 

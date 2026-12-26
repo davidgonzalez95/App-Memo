@@ -989,14 +989,6 @@ public class Temario {
         return k.getTimeInMillis();
     }
 
-    /** Tarjetas de teoría vistas por primera vez desde `ini` (el inicio del día de estudio). */
-    public static int nuevasHoy(JSONObject s, long ini) {
-        int n = 0;
-        java.util.Iterator<String> it = s.keys();
-        while (it.hasNext()) { JSONArray v = s.optJSONArray(it.next()); if (v != null && v.optLong(2) >= ini) n++; }
-        return n;
-    }
-
     /** Nuevas y repasos al día de un mazo de teoría (hijo -1 = el mazo padre). Sin valor propio, el general de Ajustes, como en Mazos. */
     public static int limite(Ajustes aj, int pad, int hijo, boolean nuevas) {
         return aj.entero((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, nuevas ? aj.nuevasDia() : aj.repasosDia());
@@ -1006,40 +998,60 @@ public class Temario {
         aj.pon((nuevas ? "temLimN_" : "temLimR_") + pad + "_" + hijo, Math.max(0, v));
     }
 
-    // Repasos hechos hoy por tarjeta (cid → cuántos), leídos del historial; se releen solo si el archivo cambia.
-    private static java.util.Map<String, Integer> repasosHoy;
-    private static String repasosDe;
+    // Lo respondido hoy por tarjeta (cid → {repasos, respuestas, ms}), leído del historial; se relee solo si el archivo cambia.
+    private static java.util.Map<String, int[]> logHoy;
+    private static String logDe;
 
-    private static synchronized java.util.Map<String, Integer> repasosHoy(Context c, long ini) {
+    private static synchronized java.util.Map<String, int[]> logHoy(Context c, long ini) {
         java.io.File f = new java.io.File(c.getFilesDir(), "temario_log.txt");
         String de = ini + "|" + f.length() + "|" + f.lastModified();
-        if (de.equals(repasosDe)) return repasosHoy;
-        java.util.Map<String, Integer> m = new java.util.HashMap<>();
+        if (de.equals(logDe)) return logHoy;
+        java.util.Map<String, int[]> m = new java.util.HashMap<>();
         if (f.exists()) try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8"))) {
             for (String l; (l = r.readLine()) != null; ) {
                 String[] x = l.split("\\|");
-                if (x.length < 7 || !x[3].equals("1")) continue;
-                try { if (Long.parseLong(x[0]) < ini) continue; } catch (NumberFormatException e) { continue; }
-                Integer n = m.get(x[1]);
-                m.put(x[1], n == null ? 1 : n + 1);
+                if (x.length < 7) continue;
+                try {
+                    if (Long.parseLong(x[0]) < ini) continue;
+                    int ms = Integer.parseInt(x[6]);
+                    int[] n = m.get(x[1]);
+                    if (n == null) m.put(x[1], n = new int[3]);
+                    if (x[3].equals("1")) n[0]++;
+                    n[1]++;
+                    n[2] += ms;
+                } catch (NumberFormatException e) { /* línea dañada */ }
             }
         } catch (java.io.IOException e) { /* sin historial no se descuenta nada */ }
-        repasosHoy = m;
-        repasosDe = de;
+        logHoy = m;
+        logDe = de;
         return m;
+    }
+
+    /** Lo hecho hoy en un mazo de teoría (pad -1 = en todos), como `Col.hechoHoy`: {tarjetas distintas, respuestas, ms}. */
+    public static int[] hechoHoy(Context c, int pad, int hijo) {
+        java.util.Map<String, int[]> hoy = logHoy(c, Col.get(c).inicioDia());
+        int[] r = new int[3];
+        for (int p = 0; p < MAZOS.length; p++) {
+            if (pad >= 0 && p != pad) continue;
+            for (Carta k : cartasMazo(c, p, hijo)) {
+                int[] x = hoy.get(k.cid);
+                if (x != null) { r[0]++; r[1] += x[1]; r[2] += x[2]; }
+            }
+        }
+        return r;
     }
 
     /** {nuevas, repasos} que aún caben hoy en el mazo. Cada mazo descuenta solo lo hecho con sus tarjetas de su propio
      *  límite, como `Col.cuentaNodo`: lo que se hace en un submazo no gasta el cupo de otro. */
     public static int[] topes(Context c, Ajustes aj, JSONObject s, int pad, int hijo) {
         long ini = Col.get(c).inicioDia();
-        java.util.Map<String, Integer> rep = repasosHoy(c, ini);
+        java.util.Map<String, int[]> rep = logHoy(c, ini);
         int n = limite(aj, pad, hijo, true), r = limite(aj, pad, hijo, false);
         for (Carta k : cartasMazo(c, pad, hijo)) {
             JSONArray v = s.optJSONArray(k.cid);
             if (v != null && v.optLong(2) >= ini) n--;
-            Integer x = rep.get(k.cid);
-            if (x != null) r -= x;
+            int[] x = rep.get(k.cid);
+            if (x != null) r -= x[0];
         }
         return new int[]{Math.max(0, n), Math.max(0, r)};
     }
@@ -1222,6 +1234,16 @@ public class Temario {
         for (Carta k : l) ids.add(k.cid);
         for (int i = PILA.size() - 1; i >= 0; i--) if (ids.contains(PILA.get(i)[0])) return i;
         return -1;
+    }
+
+    /** Cuántas respuestas de hoy de este mazo se pueden deshacer. */
+    static int cuantas(Col col, List<Carta> l) {
+        limpiaPila(col);
+        java.util.Set<String> ids = new HashSet<>();
+        for (Carta k : l) ids.add(k.cid);
+        int n = 0;
+        for (String[] x : PILA) if (ids.contains(x[0])) n++;
+        return n;
     }
 
     /** Quita la última respuesta: la tarjeta vuelve a estar como antes y el repaso deja de contar. Devuelve su cid. */

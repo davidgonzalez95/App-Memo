@@ -84,7 +84,8 @@ public final class Teclado {
             if (k == KeyEvent.VK_ENTER || k == KeyEvent.VK_SPACE) {
                 if (pie.isEmpty()) return false;
                 // Con los cuatro botones de repaso, «Bien»; si no, el principal, que es el último («Siguiente», «Mostrar respuesta»…).
-                View b = pie.size() == 4 ? pie.get(2) : pie.get(pie.size() - 1);
+                // Al terminar un mazo de teoría el principal va arriba, como en el vocabulario.
+                View b = pie.size() == 4 ? pie.get(2) : tem && "tarjetas".equals(((TemarioActivity) a).modo) ? pie.get(0) : pie.get(pie.size() - 1);
                 if (b instanceof TextView && ((TextView) b).getText().toString().startsWith("Entregar")) return true; // entregar, solo con el ratón
                 b.performClick();
                 return true;
