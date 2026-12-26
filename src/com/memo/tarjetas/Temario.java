@@ -1208,7 +1208,7 @@ public class Temario {
             limpiaPila(col);
             PILA.add(new String[]{k.cid, v == null ? null : v.toString(), anota(c, k.cid, boton, v, p, ms)});
             long ini = v == null ? System.currentTimeMillis() : v.optLong(2);
-            long vence = p.queue == 1 ? p.due * 1000L : col.inicioDia() + (p.due - col.hoyCol()) * 86400000L;
+            long vence = p.queue == 1 ? p.due * 1000L : col.inicioDia((int) (col.hoyCol() - p.due));
             JSONArray n = new JSONArray();
             n.put(p.type == 1 ? 0 : p.ivl);
             n.put(vence);

@@ -182,7 +182,55 @@ public class ExamenActivity extends Activity {
                 });
             }
         });
+        String antes = b == null ? null : b.getString("examen");
+        try { if (antes != null) { recupera(new org.json.JSONObject(antes)); return; } } catch (org.json.JSONException e) { pos = 0; resultados.clear(); }
         abre();
+    }
+
+    /** Lo contestado hasta ahora, por si el sistema cierra la pantalla y la vuelve a crear (falta de memoria, cambio de tema). */
+    @Override protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        if (m == null || resp == null) return;
+        try {
+            org.json.JSONObject j = new org.json.JSONObject().put("pos", pos).put("fin", fin).put("visto", visto).put("entregado", entregado).put("guardado", guardado).put("oidas", new org.json.JSONObject(oidas));
+            org.json.JSONArray notas = new org.json.JSONArray(), teile = new org.json.JSONArray();
+            for (int[] r : resultados) notas.put(r[0]);
+            for (int ti = 0; ti < resp.length; ti++) {
+                org.json.JSONObject t = new org.json.JSONObject();
+                org.json.JSONArray r = new org.json.JSONArray(), tx = new org.json.JSONArray(), rv = new org.json.JSONArray();
+                for (int k = 0; k < resp[ti].length; k++) { r.put(resp[ti][k]); tx.put(respTxt[ti][k] == null ? "" : respTxt[ti][k]); }
+                if (revisado[ti] != null) for (boolean x : revisado[ti]) rv.put(x);
+                teile.put(t.put("r", r).put("t", tx).put("v", rv).put("c", corregido[ti]));
+            }
+            b.putString("examen", j.put("notas", notas).put("teile", teile).toString());
+        } catch (org.json.JSONException e) { /* sin guardar */ }
+    }
+
+    void recupera(org.json.JSONObject j) throws org.json.JSONException {
+        org.json.JSONArray notas = j.getJSONArray("notas"), teile = j.getJSONArray("teile");
+        for (int i = 0; i < notas.length(); i++) resultados.add(new int[]{notas.getInt(i)});
+        pos = j.getInt("pos");
+        abre();
+        if (m == null) return;
+        for (int ti = 0; ti < resp.length; ti++) {
+            org.json.JSONObject t = teile.getJSONObject(ti);
+            for (int k = 0; k < resp[ti].length; k++) {
+                resp[ti][k] = t.getJSONArray("r").getInt(k);
+                String x = t.getJSONArray("t").getString(k);
+                if (!x.isEmpty()) respTxt[ti][k] = x;
+            }
+            if (revisado[ti] != null) for (int k = 0; k < revisado[ti].length; k++) revisado[ti][k] = t.getJSONArray("v").getBoolean(k);
+            corregido[ti] = t.optJSONObject("c");
+        }
+        org.json.JSONObject o = j.getJSONObject("oidas");
+        for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) { String k = it.next(); oidas.put(k, o.getInt(k)); }
+        fin = j.getLong("fin");
+        visto = j.getInt("visto");
+        entregado = j.getBoolean("entregado");
+        guardado = j.getBoolean("guardado");
+        tReloj.removeCallbacks(reloj);
+        if (entregado) tReloj.setText(""); else reloj.run();
+        pinta();
     }
 
     // ------------------------------------------------------------------ módulo

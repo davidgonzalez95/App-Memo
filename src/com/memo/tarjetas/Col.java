@@ -231,10 +231,7 @@ public class Col {
 
     // ---------------- Tiempo ----------------
 
-    public int hoy() {
-        long ahora = System.currentTimeMillis() / 1000;
-        return (int) ((ahora - crt) / 86400);
-    }
+    public int hoy() { return hoyCol(); }
 
     /** Inicio del dia de estudio actual (segun la hora de corte), en ms. */
     public long inicioDia() {
@@ -263,9 +260,16 @@ public class Col {
 
     public int diaEstudio(long ms) { return diaEstudio(ms, java.util.TimeZone.getDefault(), aj.horaCorte()); }
 
-    /** Dia de la coleccion para cards.due de repaso. Anki lo cuenta desde crt. */
-    public int hoyCol() {
-        return (int) ((System.currentTimeMillis() / 1000 - crt) / 86400);
+    /** Día de la colección para cards.due de repaso. Cambia a la hora de corte, como `inicioDia`: contado en segundos
+     *  desde crt (como hasta la 4.54) se adelantaba o atrasaba una hora con el horario de verano, o las que hubiera si
+     *  se cambia la hora de corte. */
+    public int hoyCol() { return diaEstudio(System.currentTimeMillis()) - diaCrt(crt); }
+
+    /** Día de estudio en que empezó la colección (el 0 de cards.due). crt es la hora de corte de ese día en el sitio
+     *  donde se creó; vista desde otra zona horaria puede caer en la noche anterior. */
+    static int diaCrt(long crt) {
+        long local = crt * 1000 + java.util.TimeZone.getDefault().getOffset(crt * 1000);
+        return (int) (local / 86400000L) + (local % 86400000L > 12 * 3600000L ? 1 : 0);
     }
 
     // ---------------- Mazos y contadores ----------------
@@ -274,6 +278,20 @@ public class Col {
         List<Long> r = new ArrayList<>();
         junta(d, r);
         return r;
+    }
+
+    /** Los mazos de este árbol a los que hoy aún les toca (nuevas o repasos): el límite de cada submazo vale también al
+     *  estudiar el mazo de arriba. */
+    private void conCupo(Deck d, boolean nuevas, List<Long> r) {
+        if ((nuevas ? d.n : d.r) <= 0) return;
+        if (d.id > 0) r.add(d.id);
+        for (Deck h : d.hijos) conCupo(h, nuevas, r);
+    }
+
+    private String conCupo(Deck d, boolean nuevas) {
+        List<Long> r = new ArrayList<>();
+        conCupo(d, nuevas, r);
+        return " AND did IN " + enLista(r);
     }
 
     private void junta(Deck d, List<Long> r) {
@@ -420,7 +438,8 @@ public class Col {
 
     // ---------------- Cartas ----------------
 
-    public Card carta(long id) {
+    public synchronized Card carta(long id) {
+        if (db == null) return null;
         Cursor c = db.rawQuery("SELECT id,nid,did,ord,type,queue,due,ivl,factor,reps,lapses,left,flags,odid,mod FROM cards WHERE id=" + id, null);
         Card k = null;
         if (c.moveToFirst()) k = lee(c);
@@ -471,7 +490,7 @@ public class Col {
     }
 
     private Card siguiente0(Deck d, String base, long saltar, long ahora, int hoy) {
-        String sel = base + " AND id<>" + saltar, libre = " AND NOT " + espera();
+        String sel = base + " AND id<>" + saltar, libre = " AND NOT " + espera(), cupoN = conCupo(d, true), cupoR = conCupo(d, false);
         // 1. Aprendiendo con la hora cumplida.
         Card k = una(sel + " AND queue=1 AND due<=" + ahora + " ORDER BY due LIMIT 1");
         if (k != null) return k;
@@ -481,8 +500,8 @@ public class Col {
             // Rojas también las de aprendizaje de más de un día (queue 3).
             k = una(sel + " AND queue=3 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
-            String nuevas = sel + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1";
-            String repaso = sel + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1";
+            String nuevas = sel + cupoN + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1";
+            String repaso = sel + cupoR + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1";
             String[] cola = orden == 1 ? new String[]{nuevas, repaso} : new String[]{repaso, nuevas};
             boolean[] hay = orden == 1 ? new boolean[]{d.n > 0, d.r > 0} : new boolean[]{d.r > 0, d.n > 0};
             for (int i = 0; i < 2; i++) {
@@ -494,15 +513,15 @@ public class Col {
         // 2. Alternar repasos y nuevas segun lo que quede.
         boolean tocaNueva = d.n > 0 && (d.r == 0 || (d.n * 3 >= d.r && System.currentTimeMillis() % 3 == 0));
         if (!tocaNueva && d.r > 0) {
-            k = una(sel + " AND ((queue=2 AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + "))" + libre + " ORDER BY due, " + azar() + " LIMIT 1");
+            k = una(sel + " AND ((queue=2" + cupoR + " AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + "))" + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         if (d.n > 0) {
-            k = una(sel + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1");
+            k = una(sel + cupoN + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1");
             if (k != null) return k;
         }
         if (d.r > 0) {
-            k = una(sel + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
+            k = una(sel + cupoR + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         }
@@ -541,14 +560,17 @@ public class Col {
         return k;
     }
 
-    public String[] campos(long nid) {
+    // Con candado, como todo lo que lee la base: los hilos de las fotos preguntan mientras la nube puede estar cambiándola.
+    public synchronized String[] campos(long nid) {
+        if (db == null) return new String[]{""};
         Cursor c = db.rawQuery("SELECT flds FROM notes WHERE id=" + nid, null);
         String f = c.moveToFirst() ? c.getString(0) : "";
         c.close();
         return f.split("\u001f", -1);
     }
 
-    public long modeloDe(long nid) {
+    public synchronized long modeloDe(long nid) {
+        if (db == null) return 0;
         Cursor c = db.rawQuery("SELECT mid FROM notes WHERE id=" + nid, null);
         long m = c.moveToFirst() ? c.getLong(0) : 0;
         c.close();
@@ -848,7 +870,7 @@ public class Col {
     }
 
     public synchronized void entierra(Card k) {
-        db.execSQL("UPDATE cards SET queue=-3, usn=-1 WHERE id=" + k.id);
+        db.execSQL("UPDATE cards SET queue=-3, mod=" + System.currentTimeMillis() / 1000 + ", usn=-1 WHERE id=" + k.id);
     }
 
     public synchronized void suspende(Card k) {
@@ -869,9 +891,20 @@ public class Col {
         }
         long dia = inicioDia();
         if (aj.ultimoDesentierro() == dia) return;
-        db.execSQL("UPDATE cards SET queue=type WHERE queue IN (-2,-3) AND type IN (0,2)");
-        db.execSQL("UPDATE cards SET queue=CASE WHEN due<100000000 THEN 3 ELSE 1 END WHERE queue IN (-2,-3) AND type IN (1,3)");
+        db.execSQL("UPDATE cards SET queue=" + SU_COLA + " WHERE queue IN (-2,-3)");
         aj.desenterrado(dia);
+    }
+
+    private static final String SU_COLA = "CASE WHEN type IN (0,2) THEN type WHEN due<100000000 THEN 3 ELSE 1 END";
+
+    /** Las que otro aparato (o una copia) apartó un día anterior al que empieza en «ini» y aún no ha devuelto: si llegan
+     *  después de haber desenterrado las de aquí, se quedarían fuera hasta mañana. Las apartadas hoy siguen apartadas. */
+    static void sueltaViejas(File f, long ini) {
+        SQLiteDatabase db = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
+        try {
+            db.execSQL("UPDATE cards SET queue=" + SU_COLA + " WHERE (queue=-3 AND mod<" + ini / 1000 + ") OR (queue=-2 AND nid NOT IN"
+                    + " (SELECT c.nid FROM cards c JOIN revlog r ON r.cid=c.id WHERE r.id>=" + ini + "))");
+        } finally { db.close(); }
     }
 
     /** Mazos sin empezar y sin nada que estudiar (0 nuevas al dia o todo nuevas). */

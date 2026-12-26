@@ -92,7 +92,7 @@ public class Importa {
 
         av.paso("Guardando…");
         Col col = Col.get(ctx);
-        File destino = Col.fichero(ctx);
+        Col.sueltaViejas(base, col.inicioDia());
         if (sustituir || col.vacia()) {
             compruebaColeccion(base);   // antes de tocar la tuya
             boolean habia = !col.vacia();
@@ -106,7 +106,7 @@ public class Importa {
             base.delete();
             try { Correcciones.aplica(col); } catch (Exception x) { /* nada */ }
             if (col.vacia()) throw new Exception("No he podido abrir la colección importada.");
-            ajustesDeAnki(col);
+            // Los ajustes de estudio no se tocan: son los tuyos, no los del mazo que se añade.
             String fotos = fotosActualizadas > 0 ? " Fotos actualizadas en " + fotosActualizadas + " tarjetas que ya tenías." : "";
             if (nuevas[0] == 0 && nuevas[1] == 0)
                 return "Ya tenías todas esas tarjetas: no se ha añadido nada nuevo. Copiados " + media + " archivos de audio e imagen." + fotos;
@@ -124,7 +124,7 @@ public class Importa {
             File otra = new File(ctx.getCacheDir(), "import_otra.anki2");
             try {
                 Nube.duplica(base, otra);
-                Junta j = Junta.mezcla(yo.col, otra, null, false, false);
+                Junta j = Junta.mezcla(yo.col, otra, null, false, false, col.inicioDia());
                 if (Nube.aplica(ctx, yo.col, Progreso.junta(yo.pro, pro, null, false), yo.sello) == null) continue;   // algo ha cambiado a la vez
                 base.delete();
                 return "Juntado con lo que ya tenías: " + j.notasDelOtro + " notas nuevas, " + j.repasosDelOtro + " repasos que faltaban y " + media
@@ -204,6 +204,12 @@ public class Importa {
 
     /** Añade un mazo exportado a la coleccion que ya hay, sin pisar lo que existe (salvo las fotos de Memo, ver actualizaFotos). */
     private static int[] mezcla(Col col, File base) throws Exception {
+        // Los días de repaso se cuentan desde que se creó cada colección: primero se pasan a los de esta.
+        Junta.iguala(base, Junta.crt(base), col.crt);
+        synchronized (col) { return mezclaCon(col, base); }
+    }
+
+    private static int[] mezclaCon(Col col, File base) throws Exception {
         SQLiteDatabase db = col.db;
         int n0 = cuenta(db, "SELECT count() FROM notes"), c0 = cuenta(db, "SELECT count() FROM cards");
         db.execSQL("ATTACH DATABASE '" + base.getPath().replace("'", "''") + "' AS imp");
@@ -218,6 +224,14 @@ public class Importa {
                 c.moveToFirst();
                 JSONObject d = new JSONObject(c.getString(0)), m = new JSONObject(c.getString(1)), cf = new JSONObject(c.getString(2));
                 c.close();
+                // Un mazo que ya existe con ese nombre pero con otro id (creado por separado): sus tarjetas van al que ya hay.
+                for (Iterator<String> it = dI.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    Col.Deck ya = d.has(k) ? null : porNombre(col, dI.getJSONObject(k).optString("name"));
+                    if (ya == null) continue;
+                    db.execSQL("UPDATE imp.cards SET did=" + ya.id + " WHERE did=" + Long.parseLong(k));
+                    it.remove();
+                }
                 junta(d, dI); junta(m, mI); junta(cf, cI);
                 android.content.ContentValues v = new android.content.ContentValues();
                 v.put("decks", d.toString()); v.put("models", m.toString()); v.put("dconf", cf.toString());
@@ -238,6 +252,11 @@ public class Importa {
         }
         col.carga();
         return new int[]{cuenta(db, "SELECT count() FROM notes") - n0, cuenta(db, "SELECT count() FROM cards") - c0};
+    }
+
+    private static Col.Deck porNombre(Col col, String nombre) {
+        for (Col.Deck d : col.mazos.values()) if (d.id > 0 && d.name.equalsIgnoreCase(nombre)) return d;
+        return null;
     }
 
     /** Copia las opciones del mazo de AnkiDroid (pasos, limites) a los ajustes de la app. */

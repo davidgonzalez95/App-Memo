@@ -174,6 +174,10 @@ public class StudyActivity extends Activity {
     void contadores() {
         if (vistaNid != 0) return;
         col.cuenta();
+        pintaContadores();
+    }
+
+    void pintaContadores() {
         tN.setText(String.valueOf(mazo.n));
         tL.setText(String.valueOf(mazo.l));
         tR.setText(String.valueOf(mazo.r));
@@ -187,13 +191,16 @@ public class StudyActivity extends Activity {
     }
 
     int vistas;
+    long dia;   // el día de estudio en el que se está
     void siguiente(long saltar) {
+        dia = col.inicioDia();
+        col.desentierra();   // solo hace algo si ha empezado otro día con el mazo abierto
         carta = col.siguiente(mazo, saltar);
         leido = null;
         altoCid = -1; fotoCid = 0; fotoYCid = 0;
         if (vistas++ % 15 == 0 && mazo != null) { java.util.List<Long> px = col.proximas(mazo, 25); if (carta != null) px.remove(Long.valueOf(carta.nid)); Imagenes.adelanta(this, px); }
         respuesta = false;
-        contadores();
+        pintaContadores();   // `Col.siguiente` acaba de contar
         if (carta == null) { fin(); return; }
         inicio = System.currentTimeMillis();
         pinta();
@@ -745,6 +752,7 @@ public class StudyActivity extends Activity {
 
     void para() {
         if (tts != null && ttsListo) tts.stop();
+        pendienteVoz.clear();   // la voz aún no había arrancado: no leer luego la palabra de una tarjeta que ya ha pasado
         if (mp != null) { try { mp.stop(); mp.release(); } catch (Exception e) { /* nada */ } mp = null; }
     }
 
@@ -994,7 +1002,6 @@ public class StudyActivity extends Activity {
             textos.add(p);
         }
         if (anima) for (View x : textos) { x.setAlpha(0f); x.setTranslationY(UI.dp(this, 8)); }
-        col.cuenta();
         final Col.Deck sig = col.siguienteMazo(mazo);
         // Saltito de la carta blanca 2 s después de la animación, si quedan otros mazos por hacer.
         if (sig != null) saltito(this, cartas, (anima ? 1950 : 300) + 2000);
@@ -1187,6 +1194,15 @@ public class StudyActivity extends Activity {
             }
         }
         return 0;
+    }
+
+    /** Al volver a Memo con el mazo abierto: si es otro día, la cola se hace de nuevo; en la pantalla del final, sale la
+     *  tarjeta en aprendizaje que ya haya cumplido su hora. */
+    @Override protected void onResume() {
+        super.onResume();
+        if (vistaNid != 0 || mazo == null || tN == null || isFinishing()) return;
+        if (dia != col.inicioDia()) { hechas = 0; siguiente(0); }
+        else if (carta == null && col.siguiente(mazo, 0) != null) siguiente(0);
     }
 
     @Override protected void onDestroy() {

@@ -58,6 +58,7 @@ public class TemarioActivity extends Activity {
         UI.barras(this);
         col = Col.get(this);
         modo = getIntent().getStringExtra("modo");
+        antes = b == null ? null : b.getString("examen");
         if (modo == null) { finish(); return; }
 
         ancha = Plataforma.ancho(this);
@@ -848,8 +849,45 @@ public class TemarioActivity extends Activity {
         java.util.Arrays.fill(resp, -1);
         rev = new boolean[qs.size()];
         fin = System.currentTimeMillis() + 90 * 60000L;
+        recupera();
         reloj.post(tic);
         pregunta();
+    }
+
+    /** Lo contestado en el examen, por si el sistema cierra la pantalla y la vuelve a crear (falta de memoria, cambio de tema). */
+    String antes;
+
+    @Override protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        if (!"examen".equals(modo) || entregado || resp == null) return;
+        StringBuilder s = new StringBuilder().append(fin).append('|').append(pq).append('|');
+        for (int i = 0; i < resp.length; i++) s.append(i > 0 ? "," : "").append(rev[i] ? "*" : "").append(resp[i]);
+        b.putString("examen", s.toString());
+    }
+
+    void recupera() {
+        if (antes == null) return;
+        String[] x = antes.split("\\|"), r = x[2].split(",");
+        antes = null;
+        if (r.length != resp.length) return;
+        fin = Long.parseLong(x[0]);
+        pq = Integer.parseInt(x[1]);
+        for (int i = 0; i < r.length; i++) { rev[i] = r[i].startsWith("*"); resp[i] = Integer.parseInt(rev[i] ? r[i].substring(1) : r[i]); }
+    }
+
+    /** Si ha empezado otro día con el mazo de teoría abierto, o en la pantalla del final ya vuelve alguna, se mira otra vez qué toca. */
+    long dia;
+    @Override protected void onResume() {
+        super.onResume();
+        if (!"tarjetas".equals(modo) || srs == null || isFinishing()) return;
+        boolean otro = dia != 0 && dia != col.inicioDia();
+        dia = col.inicioDia();
+        int pad = getIntent().getIntExtra("pad", 0), hijo = getIntent().getIntExtra("hijo", -1);
+        if (otro) {
+            cartas = Temario.cartasMazo(this, pad, hijo);   // y las del día que empieza
+            sesion = 0; vuelta = false; cartaVuelve = null;
+            tarjeta();
+        } else if (cartaVuelve == null && !Temario.cola(this, srs, Temario.disponibles(this, col.aj, srs, pad, hijo), Temario.topes(this, col.aj, srs, pad, hijo), col.aj.entero("ordenCola", 1)).isEmpty()) tarjeta();
     }
 
     @Override protected void onDestroy() {
@@ -1190,6 +1228,7 @@ public class TemarioActivity extends Activity {
     }
 
     void corrige() {
+        if (entregado) return;   // se acabó el tiempo con «¿Entregar?» en pantalla: solo cuenta una vez
         entregado = true;
         if (cabPrueba != null) cabPrueba.setVisibility(View.GONE);
         reloj.removeCallbacks(tic);

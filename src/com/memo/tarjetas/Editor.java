@@ -67,8 +67,13 @@ public class Editor {
         TextView g = UI.boton(a, "Guardar", true);
         g.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                for (int i = 0; i < es.size() && i < campos.length; i++) campos[i] = aHtml(es.get(i).getText().toString(), campos[i]);
-                col.guardaCampos(nid, campos);
+                // Sobre la nota como está ahora: mientras se escribía, Memo puede haberle puesto la foto.
+                String[] ya = col.campos(nid);
+                for (int i = 0; i < es.size() && i < campos.length && i < ya.length; i++) {
+                    String t = es.get(i).getText().toString();
+                    if (!t.trim().equals(aTexto(campos[i]))) ya[i] = aHtml(t, ya[i]);
+                }
+                col.guardaCampos(nid, ya);
                 h.cierra();
                 hecho.run();
             }

@@ -73,6 +73,7 @@ public class Imagenes {
         final TextView estado = UI.texto(a, "Buscando…", 14, UI.GRIS);
         rejilla.addView(estado);
         if (q.isEmpty()) { estado.setText("Escribe una palabra."); return; }
+        if (hilos.isShutdown()) return;
         hilos.execute(new Runnable() {
             @Override public void run() {
                 final List<String[]> fotos = new ArrayList<>();
@@ -108,6 +109,7 @@ public class Imagenes {
                 final String err = error;
                 a.runOnUiThread(new Runnable() {
                     @Override public void run() {
+                        if (hilos.isShutdown() || estado.getParent() != rejilla) return;   // hoja cerrada o ya se busca otra palabra
                         if (err != null) { estado.setText(err); return; }
                         if (fotos.isEmpty()) { estado.setText("No hay fotos para \"" + q + "\". Prueba con otra palabra."); return; }
                         rejilla.removeView(estado);
@@ -745,7 +747,8 @@ public class Imagenes {
         Red.POOL.execute(new Runnable() {
             @Override public void run() {
                 if (Red.enPausa() || !UI.viva(a)) { intentadas.remove(nid); return; }
-                final boolean ok = ponAuto(a, nid);
+                boolean ok = false;
+                try { ok = ponAuto(a, nid); } catch (Exception e) { /* sin foto: la tarjeta sigue igual */ }
                 if (!ok && Red.enPausa()) intentadas.remove(nid);
                 if (ok) a.runOnUiThread(new Runnable() { @Override public void run() { if (UI.viva(a)) hecho.listo(); } });
             }
