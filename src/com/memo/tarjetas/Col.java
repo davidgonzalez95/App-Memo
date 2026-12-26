@@ -295,6 +295,30 @@ public class Col {
         return v;
     }
 
+    /** Condición SQL sobre la tarjeta «k»: hoy no toca porque sale (o ya ha salido) su hermana, la otra dirección de la
+     *  misma nota. Al responder una, la otra se aparta hasta mañana; si se contaran las dos, el contador bajaría de dos
+     *  en dos. De cada nota se cuenta y se enseña solo una: antes la que está en aprendizaje, luego la de repaso y
+     *  luego la nueva; a igualdad, la que vence antes. */
+    private String espera() {
+        if (!aj.si("separarHermanas", true)) return "0";
+        String toca = " AND h.due<=" + hoyCol(), antes = "(h.due<k.due OR (h.due=k.due AND h.id<k.id))";
+        return "(k.queue IN (0,2,3) AND EXISTS (SELECT 1 FROM cards h WHERE h.nid=k.nid AND h.id<>k.id AND (h.queue=1"
+                + " OR h.id IN (SELECT cid FROM revlog WHERE id>=" + inicioDia() + " AND ease>0)"
+                + " OR (h.did=k.did AND ((h.queue=3" + toca + " AND (k.queue<>3 OR " + antes + "))"
+                + " OR (h.queue=2" + toca + " AND (k.queue=0 OR (k.queue=2 AND " + antes + ")))"
+                + " OR (h.queue=0 AND k.queue=0 AND (h.due<k.due OR (h.due=k.due AND (h.ord<k.ord OR (h.ord=k.ord AND h.id<k.id))))))))))";
+    }
+
+    /** Lo hecho hoy en un mazo y sus submazos: {tarjetas distintas, respuestas}. Sale del historial, así que no se
+     *  pierde al salir del mazo y volver. */
+    public synchronized int[] hechoHoy(Deck d) {
+        Cursor c = db.rawQuery("SELECT count(DISTINCT cid), count() FROM revlog WHERE id>=" + inicioDia()
+                + " AND ease>0 AND cid IN (SELECT id FROM cards WHERE did IN " + enLista(idsSubarbol(d)) + ")", null);
+        int[] r = c.moveToFirst() ? new int[]{c.getInt(0), c.getInt(1)} : new int[2];
+        c.close();
+        return r;
+    }
+
     /** Calcula n/l/r de todos los mazos con los limites diarios. */
     public synchronized void cuenta() {
         if (db == null) return;
@@ -311,11 +335,12 @@ public class Col {
         }
         c.close();
         Map<Long, int[]> crudo = new HashMap<>();
+        String libre = " AND NOT " + espera();
         c = db.rawQuery("SELECT did, " +
-                "sum(queue=0), " +
-                "sum((queue=1 AND due<=" + ahora + ") OR (queue=3 AND due<=" + hoy + ")), " +
-                "sum(queue=2 AND due<=" + hoy + "), count() FROM cards GROUP BY did", null);
-        while (c.moveToNext()) crudo.put(c.getLong(0), new int[]{c.getInt(1), c.getInt(2), c.getInt(3), c.getInt(4)});
+                "sum(queue=0" + libre + "), " +
+                "sum((queue=1 AND due<=" + ahora + ") OR (queue=3 AND due<=" + hoy + libre + ")), " +
+                "sum(queue=2 AND due<=" + hoy + libre + "), count(), sum(queue=0) FROM cards k GROUP BY did", null);
+        while (c.moveToNext()) crudo.put(c.getLong(0), new int[]{c.getInt(1), c.getInt(2), c.getInt(3), c.getInt(4), c.getInt(5)});
         c.close();
         for (Deck d : raices) cuentaNodo(d, crudo, nuevasHoy, repHoy);
     }
@@ -324,7 +349,7 @@ public class Col {
         int[] propio = crudo.get(d.id);
         int n = propio == null ? 0 : propio[0], l = propio == null ? 0 : propio[1], r = propio == null ? 0 : propio[2];
         int tot = propio == null ? 0 : propio[3];
-        int nt = n;
+        int nt = propio == null ? 0 : propio[4];
         d.propias = tot;
         int hechasN = nh.containsKey(d.id) ? nh.get(d.id) : 0, hechasR = rh.containsKey(d.id) ? rh.get(d.id) : 0;
         for (Deck h : d.hijos) {
@@ -418,7 +443,7 @@ public class Col {
         String ids = enLista(idsSubarbol(d));
         long ahora = System.currentTimeMillis() / 1000;
         int hoy = hoyCol();
-        String base = "SELECT id,nid,did,ord,type,queue,due,ivl,factor,reps,lapses,left,flags,odid,mod FROM cards WHERE did IN " + ids;
+        String base = "SELECT id,nid,did,ord,type,queue,due,ivl,factor,reps,lapses,left,flags,odid,mod FROM cards k WHERE did IN " + ids;
         // Nunca dos tarjetas de la misma nota seguidas (ES→DE y DE→ES de «Erfolg»): primero se busca sin las
         // hermanas de las últimas notas vistas; solo si no queda otra cosa, se aceptan.
         if (!recientes.isEmpty()) {
@@ -446,7 +471,7 @@ public class Col {
     }
 
     private Card siguiente0(Deck d, String base, long saltar, long ahora, int hoy) {
-        String sel = base + " AND id<>" + saltar;
+        String sel = base + " AND id<>" + saltar, libre = " AND NOT " + espera();
         // 1. Aprendiendo con la hora cumplida.
         Card k = una(sel + " AND queue=1 AND due<=" + ahora + " ORDER BY due LIMIT 1");
         if (k != null) return k;
@@ -454,10 +479,10 @@ public class Col {
         int orden = aj.entero("ordenCola", 1);
         if (orden != 0) {
             // Rojas también las de aprendizaje de más de un día (queue 3).
-            k = una(sel + " AND queue=3 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1");
+            k = una(sel + " AND queue=3 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
-            String nuevas = sel + " AND queue=0 ORDER BY due, ord LIMIT 1";
-            String repaso = sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1";
+            String nuevas = sel + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1";
+            String repaso = sel + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1";
             String[] cola = orden == 1 ? new String[]{nuevas, repaso} : new String[]{repaso, nuevas};
             boolean[] hay = orden == 1 ? new boolean[]{d.n > 0, d.r > 0} : new boolean[]{d.r > 0, d.n > 0};
             for (int i = 0; i < 2; i++) {
@@ -469,18 +494,21 @@ public class Col {
         // 2. Alternar repasos y nuevas segun lo que quede.
         boolean tocaNueva = d.n > 0 && (d.r == 0 || (d.n * 3 >= d.r && System.currentTimeMillis() % 3 == 0));
         if (!tocaNueva && d.r > 0) {
-            k = una(sel + " AND ((queue=2 AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + ")) ORDER BY due, " + azar() + " LIMIT 1");
+            k = una(sel + " AND ((queue=2 AND due<=" + hoy + ") OR (queue=3 AND due<=" + hoy + "))" + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         if (d.n > 0) {
-            k = una(sel + " AND queue=0 ORDER BY due, ord LIMIT 1");
+            k = una(sel + " AND queue=0" + libre + " ORDER BY due, ord LIMIT 1");
             if (k != null) return k;
         }
         if (d.r > 0) {
-            k = una(sel + " AND queue=2 AND due<=" + hoy + " ORDER BY due, " + azar() + " LIMIT 1");
+            k = una(sel + " AND queue=2 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
             if (k != null) return k;
         }
         }
+        // Rojas de aprendizaje de más de un día que queden sin repasos detrás (orden mezclado).
+        k = una(sel + " AND queue=3 AND due<=" + hoy + libre + " ORDER BY due, " + azar() + " LIMIT 1");
+        if (k != null) return k;
         // 3. Aprendiendo que vence en menos de 20 minutos: mejor que acabar.
         k = una(sel + " AND queue=1 AND due<=" + (ahora + 20 * 60) + " ORDER BY due LIMIT 1");
         if (k != null) return k;

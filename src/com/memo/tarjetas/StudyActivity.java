@@ -974,15 +974,20 @@ public class StudyActivity extends Activity {
         contenido.addView(t);
         UI.margen(t, this, 0, 26, 0, 0);
         textos.add(t);
-        TextView s = UI.texto(this, hechas == 0 ? "Este mazo no tiene tarjetas pendientes ahora."
-                : "Has repasado " + hechas + (hechas == 1 ? " tarjeta." : " tarjetas."), 15, UI.GRIS);
+        // Todo lo de hoy en este mazo, aunque se haya salido y vuelto a entrar; las repetidas (falladas) se dicen aparte.
+        int[] hoy = col.hechoHoy(mazo);
+        TextView s = UI.texto(this, hoy[0] == 0 ? "Este mazo no tiene tarjetas pendientes ahora."
+                : "Hoy has hecho " + hoy[0] + (hoy[0] == 1 ? " tarjeta" : " tarjetas") + " de este mazo."
+                + (hoy[1] > hoy[0] ? "\nCon las repetidas, " + hoy[1] + " respuestas." : ""), 15, UI.GRIS);
         s.setGravity(Gravity.CENTER);
         contenido.addView(s);
         UI.margen(s, this, 0, 8, 0, 0);
         textos.add(s);
         int prox = proximaAprendiendo();
         if (prox > 0) {
-            TextView p = UI.texto(this, "La siguiente tarjeta en aprendizaje vuelve en " + Col.etiqueta(prox) + ".", 14, UI.GRIS);
+            int vuelven = aprendiendoHoy();
+            TextView p = UI.texto(this, vuelven <= 1 ? "Una tarjeta en aprendizaje vuelve en " + Col.etiqueta(prox) + "."
+                    : vuelven + " tarjetas en aprendizaje vuelven hoy; la primera, en " + Col.etiqueta(prox) + ".", 14, UI.GRIS);
             p.setGravity(Gravity.CENTER);
             contenido.addView(p);
             UI.margen(p, this, 0, 6, 0, 0);
@@ -1167,6 +1172,12 @@ public class StudyActivity extends Activity {
     }
 
     void botonesSiHay() { if (carta != null) contenido.setGravity(Gravity.CENTER_HORIZONTAL); }
+
+    int aprendiendoHoy() {
+        try (android.database.Cursor c = col.db.rawQuery("SELECT count() FROM cards WHERE queue=1 AND did IN " + Col.enLista(col.idsSubarbol(mazo)), null)) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        }
+    }
 
     int proximaAprendiendo() {
         try (android.database.Cursor c = col.db.rawQuery("SELECT min(due) FROM cards WHERE queue=1 AND did IN " + Col.enLista(col.idsSubarbol(mazo)), null)) {
