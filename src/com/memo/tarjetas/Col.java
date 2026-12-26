@@ -855,7 +855,7 @@ public class Col {
         db.execSQL("UPDATE cards SET queue=-1, usn=-1 WHERE id=" + k.id);
     }
 
-    /** Las enterradas vuelven al dia siguiente. */
+    /** Las enterradas vuelven al dia siguiente, a su cola (due en días = aprendizaje de más de un día). */
     public synchronized void desentierra() {
         if (db == null) return;
         // La 4.33 dejó de apartar las hermanas y devolvió las apartadas el mismo día; David prefiere que esperen
@@ -870,7 +870,7 @@ public class Col {
         long dia = inicioDia();
         if (aj.ultimoDesentierro() == dia) return;
         db.execSQL("UPDATE cards SET queue=type WHERE queue IN (-2,-3) AND type IN (0,2)");
-        db.execSQL("UPDATE cards SET queue=1 WHERE queue IN (-2,-3) AND type IN (1,3)");
+        db.execSQL("UPDATE cards SET queue=CASE WHEN due<100000000 THEN 3 ELSE 1 END WHERE queue IN (-2,-3) AND type IN (1,3)");
         aj.desenterrado(dia);
     }
 

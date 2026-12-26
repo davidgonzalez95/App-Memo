@@ -2480,7 +2480,7 @@ public class MainActivity extends Activity {
 
     /** "Hoy: 52 tarjetas en 14 min", como el pie de AnkiDroid. */
     String hoyEstudiado() {
-        try (Cursor k = col.db.rawQuery("SELECT count(), sum(time) FROM revlog WHERE id>=" + col.inicioDia() + " AND type<4 AND ease>0", null)) {
+        try (Cursor k = col.db.rawQuery("SELECT count(DISTINCT cid), sum(time) FROM revlog WHERE id>=" + col.inicioDia() + " AND type<4 AND ease>0", null)) {
             if (k.moveToFirst()) {
                 int n = k.getInt(0);
                 long ms = k.getLong(1);
