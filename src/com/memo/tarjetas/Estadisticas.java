@@ -240,26 +240,47 @@ public class Estadisticas {
 
     static String n0(float v) { return String.format(new Locale("es", "ES"), "%,d", Math.round(v)); }
 
-    /** Debajo de la grafica: al tocar una barra se ve que hay en ella. */
+    /** Debajo de la grafica: al tocar una barra se ve que hay en ella. Cada parte va en su fila, con los números en columna;
+     *  salen todas, también las que están a cero, para que el recuadro no cambie de alto de una barra a otra. */
     void tocable(LinearLayout s, final Graficos.Barras b, final String[] seg, final Titulo t, final String unidad) {
-        final TextView det = UI.texto(c, "Toca una barra para ver el detalle.", 13 * z, UI.GRIS);
+        final LinearLayout det = UI.columna(c);
         det.setBackground(UI.redondo(UI.PIEDRA, 10, c));
         det.setPadding(UI.dp(c, 11), UI.dp(c, 9), UI.dp(c, 11), UI.dp(c, 9));
+        final TextView tit = UI.texto(c, "Toca una barra para ver el detalle.", 13 * z, UI.GRIS);
+        pon(det, tit, 0);
+        final LinearLayout filas = UI.columna(c);
+        pon(det, filas, 0);
         b.oyente = new Graficos.Barras.Oyente() {
             @Override public void toca(int i) {
                 float[] v = b.datos[i];
                 float tot = 0;
                 for (float x : v) tot += x;
-                StringBuilder sb = new StringBuilder("<b>" + t.de(i) + "</b> · " + n0(tot) + " " + unidad);
-                if (seg != null && v.length > 1) {
-                    sb.append("<br>");
-                    for (int j = 0; j < v.length && j < seg.length; j++) if (v[j] > 0) sb.append(seg[j]).append(" <b>").append(n0(v[j])).append("</b>&nbsp;&nbsp;&nbsp;");
-                }
-                det.setTextColor(UI.TINTA);
-                det.setText(android.text.Html.fromHtml(sb.toString()));
+                tit.setTextColor(UI.TINTA);
+                tit.setText(android.text.Html.fromHtml("<b>" + t.de(i) + "</b> · " + n0(tot) + " " + unidad));
+                filas.removeAllViews();
+                if (seg == null || v.length < 2) return;
+                for (int j = 0; j < v.length && j < seg.length; j++) pon(filas, parte(b.colores[j], seg[j], n0(v[j])), j == 0 ? 6 : 4);
             }
         };
         pon(s, det, 6);
+    }
+
+    /** Una fila del detalle: color de la gráfica, nombre y número. */
+    LinearLayout parte(int color, String nombre, String valor) {
+        LinearLayout f = UI.fila(c);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        View punto = new View(c);
+        punto.setBackground(UI.redondo(color, 2, c));
+        f.addView(punto, new LinearLayout.LayoutParams(UI.dp(c, 10), UI.dp(c, 10)));
+        TextView n = UI.texto(c, nombre, 13 * z, UI.TINTA);
+        n.setSingleLine(true);
+        f.addView(n, new LinearLayout.LayoutParams(UI.dp(c, 134 * z), ViewGroup.LayoutParams.WRAP_CONTENT));
+        UI.margen(n, c, 10, 0, 0, 0);
+        TextView v = UI.negrita(c, valor, 13 * z, UI.TINTA);
+        v.setSingleLine(true);
+        v.setGravity(Gravity.END);
+        f.addView(v, new LinearLayout.LayoutParams(UI.dp(c, 48 * z), ViewGroup.LayoutParams.WRAP_CONTENT));
+        return f;
     }
 
     Titulo futuro(final int grupo) {
