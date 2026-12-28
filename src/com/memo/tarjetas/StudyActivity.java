@@ -174,6 +174,10 @@ public class StudyActivity extends Activity {
     void contadores() {
         if (vistaNid != 0) return;
         col.cuenta();
+        pintaContadores();
+    }
+
+    void pintaContadores() {
         tN.setText(String.valueOf(mazo.n));
         tL.setText(String.valueOf(mazo.l));
         tR.setText(String.valueOf(mazo.r));
@@ -187,13 +191,16 @@ public class StudyActivity extends Activity {
     }
 
     int vistas;
+    long dia;   // el día de estudio en el que se está
     void siguiente(long saltar) {
+        dia = col.inicioDia();
+        col.desentierra();   // solo hace algo si ha empezado otro día con el mazo abierto
         carta = col.siguiente(mazo, saltar);
         leido = null;
         altoCid = -1; fotoCid = 0; fotoYCid = 0;
         if (vistas++ % 15 == 0 && mazo != null) { java.util.List<Long> px = col.proximas(mazo, 25); if (carta != null) px.remove(Long.valueOf(carta.nid)); Imagenes.adelanta(this, px); }
         respuesta = false;
-        contadores();
+        pintaContadores();   // `Col.siguiente` acaba de contar
         if (carta == null) { fin(); return; }
         inicio = System.currentTimeMillis();
         pinta();
@@ -745,6 +752,7 @@ public class StudyActivity extends Activity {
 
     void para() {
         if (tts != null && ttsListo) tts.stop();
+        pendienteVoz.clear();   // la voz aún no había arrancado: no leer luego la palabra de una tarjeta que ya ha pasado
         if (mp != null) { try { mp.stop(); mp.release(); } catch (Exception e) { /* nada */ } mp = null; }
     }
 
@@ -967,32 +975,36 @@ public class StudyActivity extends Activity {
         // Al saltar, las cartas salen por encima de su hueco: el contenedor no debe recortarlas.
         contenido.setClipChildren(false);
         contenido.setClipToPadding(false);
-        final FrameLayout cartas = (FrameLayout) mazoCerrando(anima, textos);
+        final FrameLayout cartas = (FrameLayout) mazoCerrando(this, anima, textos);
         contenido.addView(cartas);
         TextView t = UI.negrita(this, "Hecho por hoy", 26, UI.TINTA);
         t.setGravity(Gravity.CENTER);
         contenido.addView(t);
         UI.margen(t, this, 0, 26, 0, 0);
         textos.add(t);
-        TextView s = UI.texto(this, hechas == 0 ? "Este mazo no tiene tarjetas pendientes ahora."
-                : "Has repasado " + hechas + (hechas == 1 ? " tarjeta." : " tarjetas."), 15, UI.GRIS);
+        // Todo lo de hoy en este mazo, aunque se haya salido y vuelto a entrar; las repetidas (falladas) se dicen aparte.
+        int[] hoy = col.hechoHoy(mazo);
+        TextView s = UI.texto(this, hoy[0] == 0 ? "Este mazo no tiene tarjetas pendientes ahora."
+                : "Hoy has hecho " + hoy[0] + (hoy[0] == 1 ? " tarjeta" : " tarjetas") + " de este mazo."
+                + (hoy[1] > hoy[0] ? "\nCon las repetidas, " + hoy[1] + " respuestas." : ""), 15, UI.GRIS);
         s.setGravity(Gravity.CENTER);
         contenido.addView(s);
         UI.margen(s, this, 0, 8, 0, 0);
         textos.add(s);
         int prox = proximaAprendiendo();
         if (prox > 0) {
-            TextView p = UI.texto(this, "La siguiente tarjeta en aprendizaje vuelve en " + Col.etiqueta(prox) + ".", 14, UI.GRIS);
+            int vuelven = aprendiendoHoy();
+            TextView p = UI.texto(this, vuelven <= 1 ? "Una tarjeta en aprendizaje vuelve en " + Col.etiqueta(prox) + "."
+                    : vuelven + " tarjetas en aprendizaje vuelven hoy; la primera, en " + Col.etiqueta(prox) + ".", 14, UI.GRIS);
             p.setGravity(Gravity.CENTER);
             contenido.addView(p);
             UI.margen(p, this, 0, 6, 0, 0);
             textos.add(p);
         }
         if (anima) for (View x : textos) { x.setAlpha(0f); x.setTranslationY(UI.dp(this, 8)); }
-        col.cuenta();
         final Col.Deck sig = col.siguienteMazo(mazo);
         // Saltito de la carta blanca 2 s después de la animación, si quedan otros mazos por hacer.
-        if (sig != null) saltito(cartas, (anima ? 1950 : 300) + 2000);
+        if (sig != null) saltito(this, cartas, (anima ? 1950 : 300) + 2000);
         if (sig != null) {
             final int pend = sig.n + sig.l + sig.r;
             TextView sb = UI.boton(this, "Siguiente: " + col.nombre(sig) + " (" + pend + ")", true);
@@ -1022,19 +1034,19 @@ public class StudyActivity extends Activity {
 
     /** Las cartas dan dos botecitos para recordar que quedan mazos: primero la blanca y, un instante
      *  después, las verdes asoman por debajo. Una sola vez; si ya has salido, nada. */
-    void saltito(final FrameLayout cartas, long espera) {
+    static void saltito(final Activity a, final FrameLayout cartas, long espera) {
         if (cartas == null || cartas.getChildCount() < 3) return;
         cartas.postDelayed(new Runnable() { @Override public void run() {
-            if (isFinishing() || !cartas.isAttachedToWindow()) return;
+            if (a.isFinishing() || !cartas.isAttachedToWindow()) return;
             // Un toque cada vez que la carta blanca vuelve a tocar el suelo (a 410 y 820 ms), lanzado
             // 50 ms antes por lo que tarda el móvil en hacerlo sonar.
-            final Runnable t1 = UI.sonido(StudyActivity.this, "sonido_toque"), t2 = UI.sonido(StudyActivity.this, "sonido_toque");
+            final Runnable t1 = UI.sonido(a, "sonido_toque"), t2 = UI.sonido(a, "sonido_toque");
             if (t1 != null) { cartas.postDelayed(t1, 410 - MainActivity.RETRASO_SONIDO); cartas.postDelayed(t2, 820 - MainActivity.RETRASO_SONIDO); }
             for (int i = 0; i < 3; i++) {
                 View c = cartas.getChildAt(i);
                 // Las verdes se quitaron al cerrar el mazo: vuelven, justo detrás de la blanca.
                 c.setVisibility(View.VISIBLE);
-                float alto = UI.dp(StudyActivity.this, i == 2 ? 36 : 30);
+                float alto = UI.dp(a, i == 2 ? 36 : 30);
                 android.animation.ObjectAnimator s = android.animation.ObjectAnimator.ofFloat(c, "translationY", 0f, -alto, 0f, -alto * 0.42f, 0f);
                 s.setDuration(820);
                 s.setStartDelay(i == 2 ? 0 : (i == 1 ? 80 : 160));
@@ -1055,21 +1067,21 @@ public class StudyActivity extends Activity {
      * Las cartas del logo. Al acabar el día: empiezan abiertas en abanico, se cierran en un mazo
      * y la carta de la m da una vuelta; después aparecen los textos.
      */
-    View mazoCerrando(boolean anima, final java.util.List<View> textos) {
-        final FrameLayout fl = new FrameLayout(this);
-        int w = UI.dp(this, 96), h = Math.round(w * 600f / 460f);
+    static View mazoCerrando(final Activity a, boolean anima, final java.util.List<View> textos) {
+        final FrameLayout fl = new FrameLayout(a);
+        int w = UI.dp(a, 96), h = Math.round(w * 600f / 460f);
         final float radio = w * 60f / 460f;
         String[] nombres = {"carta_madura", "carta_joven", "carta_m"};
         float[] ang = {-22f, -8f, 8f}, dx = {-0.07f, 0f, 0.07f}, dy = {0.07f, 0.045f, 0f};
         final java.util.List<android.animation.Animator> l = new java.util.ArrayList<android.animation.Animator>();
         for (int i = 0; i < 3; i++) {
-            ImageView v = new ImageView(this);
-            v.setImageResource(getResources().getIdentifier(nombres[i], "drawable", getPackageName()));
+            ImageView v = new ImageView(a);
+            v.setImageResource(a.getResources().getIdentifier(nombres[i], "drawable", a.getPackageName()));
             v.setScaleType(ImageView.ScaleType.FIT_XY);
             v.setOutlineProvider(new android.view.ViewOutlineProvider() {
                 @Override public void getOutline(View x, android.graphics.Outline o) { o.setRoundRect(0, 0, x.getWidth(), x.getHeight(), radio); }
             });
-            v.setElevation(UI.dp(this, 4));
+            v.setElevation(UI.dp(a, 4));
             fl.addView(v, new FrameLayout.LayoutParams(w, h, Gravity.CENTER));
             if (!anima) continue;
             v.setLayerType(View.LAYER_TYPE_HARDWARE, null);
@@ -1089,7 +1101,7 @@ public class StudyActivity extends Activity {
             l.add(cierra);
             // Clic en el instante en que las cartas se juntan.
             // Clic corto justo en el fotograma en que las cartas se juntan.
-            if (i == 2) UI.alAcabar(cierra, UI.sonido(this, "sonido_cierra"));
+            if (i == 2) UI.alAcabar(cierra, UI.sonido(a, "sonido_cierra"));
             if (i < 2) {
                 // Las verdes se quitan de golpe en cuanto el mazo queda cerrado (están justo detrás de la
                 // blanca, así que no se nota) y antes de que la blanca pierda la sombra y gire.
@@ -1102,20 +1114,20 @@ public class StudyActivity extends Activity {
                 final ImageView blanca = v;
                 v.setBackgroundColor(0xFFFFFFFF);
                 v.setClipToOutline(true);
-                v.setCameraDistance(10000 * getResources().getDisplayMetrics().density);
+                v.setCameraDistance(10000 * a.getResources().getDisplayMetrics().density);
                 // La sombra de Android no sigue los giros en 3D y hace cosas raras: se quita durante la vuelta
                 // y vuelve al final. En los temas claros, un borde fino hace que la carta se siga viendo sin sombra.
                 if (!UI.oscuro) {
                     android.graphics.drawable.GradientDrawable borde = new android.graphics.drawable.GradientDrawable();
                     borde.setCornerRadius(radio);
-                    borde.setStroke(Math.max(1, UI.dp(this, 1)), UI.BORDE);
+                    borde.setStroke(Math.max(1, UI.dp(a, 1)), UI.BORDE);
                     v.setForeground(borde);
                 }
-                android.animation.ObjectAnimator sinSombra = android.animation.ObjectAnimator.ofFloat(v, "elevation", UI.dp(this, 4), 0f);
+                android.animation.ObjectAnimator sinSombra = android.animation.ObjectAnimator.ofFloat(v, "elevation", UI.dp(a, 4), 0f);
                 sinSombra.setDuration(140);
                 sinSombra.setStartDelay(800);
                 l.add(sinSombra);
-                android.animation.ObjectAnimator conSombra = android.animation.ObjectAnimator.ofFloat(v, "elevation", 0f, UI.dp(this, 4));
+                android.animation.ObjectAnimator conSombra = android.animation.ObjectAnimator.ofFloat(v, "elevation", 0f, UI.dp(a, 4));
                 conSombra.setDuration(220);
                 conSombra.setStartDelay(1700);
                 l.add(conSombra);
@@ -1128,7 +1140,7 @@ public class StudyActivity extends Activity {
                 // De espaldas (entre 90° y 270°) se ve el dorso blanco, no la m al revés.
                 final android.graphics.drawable.Drawable cara = v.getDrawable();
                 gira.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
-                    @Override public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                    @Override public void onAnimationUpdate(android.animation.ValueAnimator an) {
                         float r = blanca.getRotationY() % 360f;
                         boolean dorso = r > 90f && r < 270f;
                         if (dorso && blanca.getDrawable() != null) blanca.setImageDrawable(null);
@@ -1136,8 +1148,8 @@ public class StudyActivity extends Activity {
                     }
                 });
                 gira.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-                UI.alEmpezar(gira, UI.sonido(this, "sonido_giro"));
-                UI.alAcabar(gira, UI.sonido(this, "sonido_toque"));
+                UI.alEmpezar(gira, UI.sonido(a, "sonido_giro"));
+                UI.alAcabar(gira, UI.sonido(a, "sonido_toque"));
                 l.add(gira);
             }
         }
@@ -1147,7 +1159,7 @@ public class StudyActivity extends Activity {
                     for (int k = 0; k < textos.size(); k++) {
                         android.animation.ObjectAnimator ap = android.animation.ObjectAnimator.ofPropertyValuesHolder(textos.get(k),
                                 android.animation.PropertyValuesHolder.ofFloat("alpha", 0f, 1f),
-                                android.animation.PropertyValuesHolder.ofFloat("translationY", UI.dp(StudyActivity.this, 8), 0f));
+                                android.animation.PropertyValuesHolder.ofFloat("translationY", UI.dp(a, 8), 0f));
                         ap.setDuration(360);
                         ap.setStartDelay(1520 + 90 * k);
                         ap.setInterpolator(new android.view.animation.DecelerateInterpolator());
@@ -1168,6 +1180,12 @@ public class StudyActivity extends Activity {
 
     void botonesSiHay() { if (carta != null) contenido.setGravity(Gravity.CENTER_HORIZONTAL); }
 
+    int aprendiendoHoy() {
+        try (android.database.Cursor c = col.db.rawQuery("SELECT count() FROM cards WHERE queue=1 AND did IN " + Col.enLista(col.idsSubarbol(mazo)), null)) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        }
+    }
+
     int proximaAprendiendo() {
         try (android.database.Cursor c = col.db.rawQuery("SELECT min(due) FROM cards WHERE queue=1 AND did IN " + Col.enLista(col.idsSubarbol(mazo)), null)) {
             if (c.moveToFirst() && !c.isNull(0)) {
@@ -1176,6 +1194,15 @@ public class StudyActivity extends Activity {
             }
         }
         return 0;
+    }
+
+    /** Al volver a Memo con el mazo abierto: si es otro día, la cola se hace de nuevo; en la pantalla del final, sale la
+     *  tarjeta en aprendizaje que ya haya cumplido su hora. */
+    @Override protected void onResume() {
+        super.onResume();
+        if (vistaNid != 0 || mazo == null || tN == null || isFinishing()) return;
+        if (dia != col.inicioDia()) { hechas = 0; siguiente(0); }
+        else if (carta == null && col.siguiente(mazo, 0) != null) siguiente(0);
     }
 
     @Override protected void onDestroy() {

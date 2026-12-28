@@ -14,10 +14,10 @@ public class Ajustes {
     public int[] pasosAprender() { return pasos(p.getString("pasos", "1 10")); }
     public int[] pasosReaprender() { return pasos(p.getString("pasosRe", "10")); }
     public String pasosTexto() { return p.getString("pasos", "1 10"); }
-    public int intervaloGraduar() { return p.getInt("graduar", 1); }
-    public int intervaloFacil() { return p.getInt("facil", 4); }
+    public int intervaloGraduar() { return Math.max(1, p.getInt("graduar", 1)); }
+    public int intervaloFacil() { return Math.max(1, p.getInt("facil", 4)); }
     public int facilidadInicial() { return 2500; }
-    public int horaCorte() { return p.getInt("corte", 4); }
+    public int horaCorte() { return Math.max(0, Math.min(23, p.getInt("corte", 4))); }
     public boolean audioAuto() { return p.getBoolean("audioAuto", true); }
     public boolean vozMovil() { return p.getBoolean("voz", true); }
     public boolean pluralesEnteros() { return p.getBoolean("plurales", true); }

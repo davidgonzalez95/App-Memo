@@ -126,7 +126,7 @@ public class MainActivity extends Activity {
         if (b == null) entrada(marco);
         // Abrir un .apkg desde otra app (Archivos, Drive...).
         Intent i = getIntent();
-        if (i != null) {
+        if (i != null && b == null) {   // al recrear la pantalla (cambio de tema) no se vuelve a preguntar
             Uri u = i.getData();
             if (u == null && Intent.ACTION_SEND.equals(i.getAction())) u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM);
             if (u != null && (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_SEND.equals(i.getAction()))) preguntaImportar(u);
@@ -817,9 +817,9 @@ public class MainActivity extends Activity {
             }
         }
         lista.addView(UI.linea(this));
-        int hoy = Temario.nuevasHoy(s, col.inicioDia());
-        TextView t = UI.texto(this, hoy > 0 ? "Hoy has visto " + hoy + (hoy == 1 ? " tarjeta nueva" : " tarjetas nuevas") + " de teoría."
-                : "Hoy aún no has repasado la teoría. Toca un mazo para empezar.", 12.5f, UI.GRIS);
+        int[] hoy = Temario.hechoHoy(this, -1, -1);
+        TextView t = UI.texto(this, hoy[0] == 0 ? "Hoy aún no has estudiado. Toca un mazo para empezar."
+                : "Hoy: " + hoy[0] + (hoy[0] == 1 ? " tarjeta" : " tarjetas") + " en " + Math.max(1, Math.round(hoy[2] / 60000.0)) + " min.", 12.5f, UI.GRIS);
         c.addView(t);
         UI.margen(t, this, 0, 16, 0, 0);
     }
@@ -2480,7 +2480,7 @@ public class MainActivity extends Activity {
 
     /** "Hoy: 52 tarjetas en 14 min", como el pie de AnkiDroid. */
     String hoyEstudiado() {
-        try (Cursor k = col.db.rawQuery("SELECT count(), sum(time) FROM revlog WHERE id>=" + col.inicioDia() + " AND type<4 AND ease>0", null)) {
+        try (Cursor k = col.db.rawQuery("SELECT count(DISTINCT cid), sum(time) FROM revlog WHERE id>=" + col.inicioDia() + " AND type<4 AND ease>0", null)) {
             if (k.moveToFirst()) {
                 int n = k.getInt(0);
                 long ms = k.getLong(1);
@@ -2762,7 +2762,7 @@ public class MainActivity extends Activity {
         });
     }
     final Runnable buscaLuego = new Runnable() { @Override public void run() { busca(); } };
-    /** Notas que cumplen la búsqueda: {nid, mid, did, suspendida, ivl} y sus campos. */
+    /** Notas que cumplen la búsqueda: {nid, mid, did, suspendida, ivl, tipo (0 = nueva)} y sus campos. */
     java.util.List<long[]> filas = new java.util.ArrayList<>();
     java.util.List<String> filasFlds = new java.util.ArrayList<>();
     int mostradas = 0, generacion = 0;
@@ -2781,7 +2781,7 @@ public class MainActivity extends Activity {
         // 4.13: la búsqueda ya no mira el HTML crudo (LIKE sobre flds daba «img», «div»… y no ignoraba tildes):
         // se compara con el texto limpio de cada nota (Ficha.texto), que se prepara al abrir la app.
         final String[] palabras = Texto.buscable(busqueda).isEmpty() ? new String[0] : Texto.buscable(busqueda).split(" ");
-        final String sql = "SELECT n.id, n.mid, min(c.did), max(c.queue=-1), max(c.ivl), n.flds FROM notes n JOIN cards c ON c.nid=n.id WHERE " + w
+        final String sql = "SELECT n.id, n.mid, min(c.did), max(c.queue=-1), max(c.ivl), n.flds, max(c.type) FROM notes n JOIN cards c ON c.nid=n.id WHERE " + w
                 + " GROUP BY n.id ORDER BY n.id DESC";
         final int gen = ++generacion;
         final String filtro = tipoFiltro;
@@ -2801,7 +2801,7 @@ public class MainActivity extends Activity {
                         String g = fi.grupo;
                         cg.put(g, cg.containsKey(g) ? cg.get(g) + 1 : 1);
                         if (filtro != null && !filtro.equals(g)) continue;
-                        fs.add(new long[]{k.getLong(0), k.getLong(1), k.getLong(2), k.getLong(3), k.getLong(4)});
+                        fs.add(new long[]{k.getLong(0), k.getLong(1), k.getLong(2), k.getLong(3), k.getLong(4), k.getLong(6)});
                         ff.add(flds);
                         if (!adelanto && fs.size() == 80) {
                             // Las primeras 80 se enseñan ya; el resto (y la cuenta) llegan al terminar.
@@ -2923,8 +2923,8 @@ public class MainActivity extends Activity {
         t.addView(b);
         LinearLayout l3 = UI.fila(this);
         Col.Deck d = col.mazos.get(r[2]);
-        String est = r[3] == 1 ? "suspendida" : r[4] >= 21 ? "madura" : r[4] > 0 ? "aprendiendo" : "nueva";
-        int ce = r[3] == 1 ? UI.NARANJA : r[4] >= 21 ? UI.VERDE : r[4] > 0 ? UI.ROJO : UI.AZUL;
+        String est = r[3] == 1 ? "suspendida" : r[4] >= 21 ? "madura" : r[4] > 0 || r[5] > 0 ? "aprendiendo" : "nueva";
+        int ce = r[3] == 1 ? UI.NARANJA : r[4] >= 21 ? UI.VERDE : r[4] > 0 || r[5] > 0 ? UI.ROJO : UI.AZUL;
         TextView et = UI.texto(this, "● " + est, 11.5f, ce);
         l3.addView(et);
         String meta = (fi.tipo != null ? fi.tipo : "") + (d != null ? (fi.tipo != null ? " · " : "") + col.nombre(d) : "");
@@ -3282,7 +3282,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.52", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.56", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

@@ -515,7 +515,7 @@ class Nube {
                             duplica(e.col, ot);
                             boolean hay = desciende && baseCol(c).isFile();
                             if (hay) duplica(baseCol(c), bt);
-                            Junta j = Junta.mezcla(junta, ot, hay ? bt : null, true, recupera);
+                            Junta j = Junta.mezcla(junta, ot, hay ? bt : null, true, recupera, col.inicioDia());
                             if (!recupera && j.borradasAlli > 20) {
                                 if (pregunta == null) throw new Luego();
                                 av.paso("Esperando tu respuesta…");
@@ -531,7 +531,7 @@ class Nube {
                         if (!junta.renameTo(x)) throw new IOException("No he podido guardar lo juntado.");
                         if (nueva != yo.col) nueva.delete();
                         nueva = x;
-                    } else if (nueva == null) nueva = e.col;
+                    } else if (nueva == null && e.col != null) { nueva = e.col; Col.sueltaViejas(nueva, col.inicioDia()); }
                     pro = Progreso.junta(pro, e.pro, desciende ? new JSONObject(Progreso.texto(basePro(c))) : null, true);
                     linaje.addAll(e.orden);
                     linaje.add(e.uid);

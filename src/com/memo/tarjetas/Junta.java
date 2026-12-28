@@ -27,12 +27,13 @@ class Junta {
     static class Distintas extends Exception { Distintas(String m) { super(m); } }
 
     /** El resultado queda en «aqui». «otro» y «base» son copias temporales y también se tocan (se igualan los días). */
-    static Junta mezcla(File aqui, File otro, File base, boolean mandaOtro, boolean recupera) throws Exception {
+    static Junta mezcla(File aqui, File otro, File base, boolean mandaOtro, boolean recupera, long inicioDia) throws Exception {
         Junta r = new Junta();
         long crtA = crt(aqui), crtO = crt(otro), crt = mandaOtro ? crtO : crtA;
         iguala(aqui, crtA, crt);
         iguala(otro, crtO, crt);
         if (base != null) iguala(base, crt(base), crt);
+        Col.sueltaViejas(otro, inicioDia);
         SQLiteDatabase db = SQLiteDatabase.openDatabase(aqui.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
         try {
             if (esNueva(db, "main") != 0) throw new Distintas("La colección de aquí usa otro formato de Anki y no se puede juntar.");
@@ -200,9 +201,9 @@ class Junta {
     }
 
     /** Anki cuenta los días desde que se creó la colección: para juntar dos hay que contarlos desde la misma fecha. */
-    private static void iguala(File f, long tiene, long quiere) {
+    static void iguala(File f, long tiene, long quiere) {
         if (tiene == quiere) return;
-        long ahora = System.currentTimeMillis() / 1000, d = (ahora - quiere) / 86400 - (ahora - tiene) / 86400;
+        int d = Col.diaCrt(tiene) - Col.diaCrt(quiere);
         SQLiteDatabase db = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
         try {
             db.beginTransaction();

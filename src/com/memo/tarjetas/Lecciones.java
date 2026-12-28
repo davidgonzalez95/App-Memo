@@ -109,7 +109,7 @@ public class Lecciones {
         aj.pon("gramVeces_" + id, aj.entero("gramVeces_" + id, 0) + 1);
         // Historial para Progreso › Gramática: "díaEpoch|id|bien|total" por línea (los últimos 2000).
         String h = aj.texto("gramHist", "");
-        String linea = (System.currentTimeMillis() / 86400000L) + "|" + id + "|" + bien + "|" + total;
+        String linea = hoy() + "|" + id + "|" + bien + "|" + total;
         h = h.isEmpty() ? linea : h + "\n" + linea;
         String[] ls = h.split("\n");
         if (ls.length > 2000) h = android.text.TextUtils.join("\n", java.util.Arrays.copyOfRange(ls, ls.length - 2000, ls.length));
@@ -126,7 +126,7 @@ public class Lecciones {
     /** Línea de historial sin tocar la mejor nota (práctica mezclada de varios temas). */
     public static void anotaHist(Ajustes aj, String id, int bien, int total) {
         String h = aj.texto("gramHist", "");
-        String linea = (System.currentTimeMillis() / 86400000L) + "|" + id + "|" + bien + "|" + total;
+        String linea = hoy() + "|" + id + "|" + bien + "|" + total;
         h = h.isEmpty() ? linea : h + "\n" + linea;
         String[] ls = h.split("\n");
         if (ls.length > 2000) h = android.text.TextUtils.join("\n", java.util.Arrays.copyOfRange(ls, ls.length - 2000, ls.length));
