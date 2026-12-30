@@ -1,11 +1,13 @@
 # toPandas() de 500 millones de filas reinicia el driver
-+ **Agregar en Spark y escribir una tabla**. Más workers no sirve: es el driver.
++ Intentas meter todos los datos en una sola máquina. **Agrupa en Spark** y escribe el resultado en una tabla.
++ Más workers no ayuda, porque el que se queda sin memoria es el driver.
 
 # Event log: «Instances unavailable»
-+ Otro **tipo de instancia** u otra **zona**.
++ La nube no tiene ahora ese tipo de máquina. Prueba **otro tipo** u **otra zona**.
 
 # Executors perdidos, «exceeding memory limits», en un join
-+ **Más particiones de shuffle y arreglar el skew**, no un driver mayor.
++ A los workers no les cabe su trozo de datos. **Más particiones**, y mira si hay skew.
++ Un driver mayor no ayuda.
 
 # DROP TABLE de una tabla con LOCATION
-+ Es external: los ficheros **siguen en el almacenamiento**.
++ Tener LOCATION significa que es **external**. Los ficheros **siguen** en tu bucket: solo se borra el nombre de la tabla.

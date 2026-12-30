@@ -1,24 +1,48 @@
 # ¿Cómo llegan los parámetros a cada tipo de tarea?
-> 2
++ ~ Notebook
++ Se leen con `dbutils.widgets.get`.
++ ~ Python script y wheel
++ Como al lanzar un programa: `sys.argv` o `argparse`.
++ ~ JAR
++ En `args`, dentro del `main`.
++ ~ SQL
++ Como parámetros de la consulta.
++ ~ dbt
++ Escritos en los propios comandos dbt.
 
 # Las cuatro variantes de la tarea SQL
-> 3
-+ Todas necesitan un **SQL warehouse** (pro o serverless), no un cluster.
++ Una tarea SQL puede hacer cuatro cosas:
++ ~ Query | ejecutar una consulta guardada
++ ~ File | ejecutar un fichero .sql
++ ~ Dashboard | actualizar un dashboard
++ ~ Alert | comprobar una alerta
++ Todas corren en un **SQL warehouse**.
 
 # Tarea dbt: qué se rellena y dónde corre su SQL
-> 4
-+ Varios comandos (dbt run, dbt test) van en **una sola tarea**, en la lista **commands**.
++ dbt es una herramienta que transforma datos con SQL. En la tarea pones los comandos, en orden:
++ $ dbt deps
++ $ dbt run
++ $ dbt test
++ Todos van en **una sola** tarea. El SQL lo ejecuta el **SQL warehouse** que elijas.
 
 # Tarea Python wheel: package_name y entry_point
-> 6
-+ El .whl se adjunta como librería; **named_parameters** llegan como **--clave=valor**.
++ Un wheel (.whl) es código Python **empaquetado**, listo para instalar.
++ ~ package_name | el nombre del paquete
++ ~ entry_point | la función por la que empieza
++ Los parámetros llegan como `--fecha=2027-01-18`.
 
 # Tarea JAR
-+ Código Java o Scala compilado: **main_class_name** + el .jar en **libraries**.
-+ Los parámetros llegan como los **args** del main.
++ Un .jar es código **Java o Scala** ya compilado.
++ ~ libraries | dónde está el .jar
++ ~ main_class_name | la clase por la que empieza
++ Los parámetros llegan al `main`, en `args`.
 
 # ¿Wheel o Python script?
-> 5 8
++ ~ Python script
++ Un fichero .py suelto. Para algo sencillo.
++ ~ Wheel
++ Código empaquetado con un número de versión. Mejor si lo usan **varios jobs**: todos instalan lo mismo.
 
 # ¿dbutils.widgets.get en un script, wheel o JAR?
-> a9:0 7
++ **No**, solo en notebooks.
++ En los demás, los parámetros llegan como al lanzar un programa en la terminal. En Python se leen con `sys.argv` o `argparse`.

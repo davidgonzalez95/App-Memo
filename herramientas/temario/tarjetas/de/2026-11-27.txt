@@ -1,19 +1,41 @@
 # Wo? Wohin? Woher? por tipo de lugar
-> 2
++ | | Estoy | Voy | Vengo
++ | médico, persona | **beim** Arzt | **zum** Arzt | **vom** Arzt
++ | casa | **zu** Hause | **nach** Hause | **von zu** Hause
++ | ciudad, país | **in** Berlin | **nach** Berlin | **aus** Berlin
++ | edificio | **im** Kino | **ins** Kino | **aus dem** Kino
++ | mar | **am** Meer | **ans** Meer | **vom** Meer
++ | sitio abierto | **auf dem** Markt | **auf den** Markt | **vom** Markt
++ = Ich bin **beim** Arzt. | Estoy en el médico.
++ Los países con artículo van como un edificio: **in der** Schweiz, **in die** Schweiz, **aus der** Schweiz.
 
 # zu, bei, von, aus, nach: ¿qué caso?
-+ Siempre **dativo**.
-+ **nach** con ciudades y países sin artículo y nach Hause; **zu** con personas y sitios: zu Anna, zum Arzt.
++ Las cinco van **siempre con dativo**.
++ ~ «Voy a…»: ¿nach o zu?
++ Ciudades y países sin artículo → **nach**.
++ = Ich fahre **nach** Berlin. | Voy a Berlín.
++ Personas y muchos sitios → **zu**.
++ = Ich gehe **zum** Arzt. | Voy al médico.
 
 # in, an, auf: ¿qué caso?
-+ **Wo?** → dativo: Ich bin **im** Kino.
-+ **Wohin?** → acusativo: Ich gehe **ins** Kino.
++ Depende de si estás o vas.
++ Estás ahí (Wo?) → **dativo**.
++ = Ich bin **im** Kino. | Estoy en el cine.
++ Vas ahí (Wohin?) → **acusativo**.
++ = Ich gehe **ins** Kino. | Voy al cine.
 
 # aus o von
-+ **aus** = salir de dentro: aus dem Haus, aus Spanien.
-+ **von** = de una persona o un sitio abierto: vom Arzt, vom Markt.
++ Sales **de dentro** de un sitio, o eres de allí → **aus**.
++ = Er kommt **aus dem** Haus. | Sale de la casa.
++ = Sie kommt **aus** Spanien. | Es de España.
++ Vienes de una **persona** o de un sitio **abierto** → **von**.
++ = Ich komme **vom** Arzt. | Vengo del médico.
++ = Ich komme **vom** Markt. | Vengo del mercado.
 
 # Casa: zu Hause / nach Hause
-+ ~ Wo? | **zu Hause**
-+ ~ Wohin? | **nach Hause**
-+ ~ Woher? | **von zu Hause**
++ ~ Estoy en casa
++ = Ich bin **zu Hause**. | Estoy en casa.
++ ~ Voy a casa
++ = Ich gehe **nach Hause**. | Me voy a casa.
++ ~ Vengo de casa
++ = Ich komme **von zu Hause**. | Vengo de casa.

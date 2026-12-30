@@ -1,16 +1,30 @@
 # OOM en el driver
-> 1
-+ Por **traer demasiados datos** al driver: **collect()**, **toPandas()**, broadcast enorme.
++ OOM es quedarse **sin memoria**. El driver se queda sin ella cuando le traes **todos los datos** a él solo.
++ ~ Mal
++ $ filas = df.collect()
++ $ pdf = df.toPandas()
++ ~ Bien
++ $ (df.groupBy("dia").count()
++ $    .write.saveAsTable("por_dia"))
++ $ df.limit(20).toPandas()
++ Deja que trabajen los workers y trae solo una muestra.
 
 # OOM en un executor
-> 3
-+ Una task con una **partición que no cabe** en memoria (ni con spill).
++ A un worker le toca un trozo de datos que **no le cabe en la memoria**. En el error sale:
++ $ ExecutorLostFailure ...
++ $ exceeding memory limits
++ Haz trozos más pequeños. Si solo falla una task, sospecha de skew.
 
 # Driver frente a executor
-> 4
++ ~ Driver
++ Le has traído demasiados datos con `collect()` o `toPandas()`. **El notebook entero** se reinicia. Arreglo: no traerlos.
++ ~ Executor
++ Un trozo es demasiado grande. **Falla una task**, se reintenta y vuelve a fallar. Arreglo: más particiones o arreglar el skew.
 
 # ¿Driver más grande para un OOM de executor?
-+ **No**: cada OOM se arregla en su sitio. Y si solo falla una task, sospecha de **skew**.
++ **No.** El driver y los executors son máquinas distintas: agrandar uno no ayuda al otro.
++ Arregla el que falla.
 
 # toPandas() reinicia el driver: ¿más workers?
-> a9:0
++ **No.** toPandas() lleva todos los datos al **driver**, así que da igual cuántos workers tengas.
++ Agrupa antes para traer menos, o escribe el resultado en una tabla.

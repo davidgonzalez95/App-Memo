@@ -1,16 +1,34 @@
 # Jerarquía de Unity Catalog
-> 1
-+ Metastore → **catálogo** → **esquema** → tabla, vista, volumen, función.
++ Unity Catalog ordena los datos como un archivador, de fuera a dentro:
++ ~ Metastore | el archivador (uno por región)
++ ~ Catálogo | el cajón
++ ~ Esquema | la carpeta
++ ~ Tabla | la hoja
++ Dentro de un esquema también hay vistas, volúmenes y funciones.
++ ~ Una tabla se nombra con sus tres partes
++ `ventas.silver.pedidos` → catálogo, esquema, tabla.
 
 # Metastore: ¿cuántos y para quién?
-> 2
-+ Los permisos viven en el metastore: **no** se repiten en cada workspace.
++ **Uno por región.** Todos los workspaces de esa región se conectan a él.
++ Así todos ven las mismas tablas con los mismos permisos: das el permiso **una vez**, no en cada workspace.
 
 # Nombres de tres partes y USE
-> 5
++ El nombre completo es **catálogo.esquema.tabla**.
++ $ SELECT * FROM ventas.silver.pedidos;
++ Con `USE` fijas el catálogo y el esquema, y luego basta con el nombre de la tabla.
++ $ USE CATALOG ventas;
++ $ USE SCHEMA silver;
++ $ SELECT * FROM pedidos;
++ Las dos consultas leen lo mismo.
 
 # ¿Qué aporta UC además de ordenar?
-> 7
++ ~ Permisos
++ Quién puede ver o cambiar cada cosa (GRANT y REVOKE).
++ ~ Auditoría
++ Un registro de quién ha entrado en qué.
++ ~ Linaje
++ De qué tablas sale cada tabla y cada columna.
 
 # ¿Qué es hive_metastore?
-> 8
++ El sistema **antiguo** de Databricks para guardar tablas, anterior a Unity Catalog.
++ Cada workspace tenía el suyo, así que las tablas y los permisos no se compartían. Unity Catalog lo sustituye.

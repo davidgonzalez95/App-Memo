@@ -1,27 +1,39 @@
 # Owner
-+ Quien crea el objeto: tiene **todos los privilegios** y puede darlos sin ningún GRANT.
++ El **dueño** de un objeto. Al principio es quien lo crea.
++ Puede hacer de todo con él y dar permisos a otros, sin que nadie se los dé a él.
 
 # Alguien se va y es owner de tablas
-> 1
-+ **ALTER … OWNER TO** un grupo. Un **metastore admin** puede cambiar el owner de cualquier objeto.
++ Pasa la propiedad a otro, mejor a un **grupo**, para que no vuelva a pasar.
++ $ ALTER TABLE ventas.gold.resumen
++ $ OWNER TO `equipo_datos`;
++ Si ya no está, puede hacerlo un administrador del metastore.
 
 # MANAGE
-+ Gestionar los permisos de un objeto (dar y quitar) **sin ser su owner**.
++ Deja **dar y quitar permisos** sobre un objeto, sin ser su dueño.
++ Útil para quien administra los accesos pero no es el dueño de las tablas.
 
 # DENY en Hive metastore y en Unity Catalog
-> 3
++ **DENY** significa «prohibir».
++ ~ Hive metastore (antiguo)
++ Existe, y gana a cualquier permiso.
++ ~ Unity Catalog
++ **No existe**. No hace falta: si no le das permiso a alguien, ya no puede entrar.
 
 # Bloquear una tabla en Unity Catalog
-> a9:0
-+ O dar el permiso **más abajo** (solo a los esquemas que sí deben ver), o una **política ABAC**.
++ DENY no existe. Tienes dos opciones:
++ ~ No dar el permiso, o quitarlo
++ Con REVOKE, en el sitio donde lo diste.
++ ~ Darlo más abajo
++ En vez de dar permiso sobre todo el esquema, dalo solo en las tablas que sí deben ver.
 
 # Al transferir la ownership
-+ ALTER TABLE/SCHEMA/CATALOG … **OWNER TO**. Los GRANT que había **siguen igual**; el antiguo owner **pierde** sus privilegios de owner.
-+ Owner puede ser un usuario, un service principal o un grupo.
++ Los permisos que ya tenían los demás **siguen igual**.
++ El dueño anterior **pierde** los suyos de dueño. Si aún necesita leer la tabla, dale SELECT.
 
 # Tabla nueva en un esquema ajeno: ¿quién es owner?
-+ **Quien la crea**, no el owner del esquema. Y el owner de una **vista** lee las tablas de debajo con sus privilegios: si pierde SELECT, la vista falla para todos.
++ **Quien crea la tabla**, no el dueño del esquema.
++ Con las vistas, cuidado: leen las tablas con los permisos del **dueño de la vista**. Si él pierde el acceso, la vista deja de funcionar para todos.
 
 # MANAGE no es leer
-+ MANAGE da y quita permisos (también los que dieron otros), pero **no da SELECT** ni convierte en owner.
-+ En Hive metastore, el DENY gana aunque esté en la base de datos y haya GRANT en la tabla.
++ Con MANAGE puedes dar permisos, pero **no puedes leer** la tabla si no tienes SELECT.
++ Y tampoco te convierte en el dueño.

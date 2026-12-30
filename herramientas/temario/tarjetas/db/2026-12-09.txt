@@ -1,31 +1,55 @@
 # Qué es el DAG de un job
-+ Tareas unidas por **depends_on** (flechas), **sin ciclos**.
-+ Las que no dependen entre sí corren **en paralelo**. Para repetir, la tarea For each.
++ Es el **mapa de tareas**: qué va antes y qué va después.
++ $ limpiar  →  unir  →  informe
++ Se dibuja con **depends_on**. Las tareas que no dependen entre sí corren **a la vez**.
++ No puede haber círculos: si A espera a B, B no puede esperar a A.
 
 # Run if
-> 3
-+ Por defecto **All succeeded**: si falla una anterior, la tarea se salta (upstream failed).
++ Decide si una tarea corre según **cómo acabaron las anteriores**.
++ Ejemplo: de tres tareas anteriores, **una falla** y dos van bien.
++ | Run if | ¿Corre?
++ | All succeeded (por defecto) | no
++ | At least one succeeded | sí
++ | None failed | no
++ | All done | sí
++ | At least one failed | sí
++ | All failed | no
 
 # Tarea de aviso solo si algo falla
-+ Run if **At least one failed**.
++ Ponle **Run if: At least one failed**.
++ Con «All done» avisaría siempre, también cuando todo va bien.
 
 # Task values
-+ dbutils.jobs.taskValues.**set**(key=..., value=...) y **get**(taskKey=..., key=..., default=...).
-+ En parámetros: **{{tasks.contar.values.n_filas}}**.
-+ Solo datos pequeños (contadores, fechas, rutas), no tablas.
++ Una tarea deja un **dato pequeño** y otra lo recoge.
++ ~ La primera lo deja
++ $ dbutils.jobs.taskValues.set(
++ $   key="n_filas", value=250)
++ ~ La otra lo lee
++ $ dbutils.jobs.taskValues.get(
++ $   taskKey="contar", key="n_filas")
++ Sirve para números, fechas o rutas. No para tablas.
 
 # Tiempo de un DAG con ramas en paralelo
-+ Cuenta el camino **más lento**, no la suma: A 10 → (B 20 ‖ C 30) → D 5 = **45 min**.
-+ Sin depends_on, todas arrancan **a la vez**; el orden en el YAML no cuenta.
++ Cuenta el **camino más lento**, no la suma de todo.
++ A tarda 10 min. Luego corren a la vez B (20) y C (30). Al final, D (5).
++ 10 + **30** + 5 = **45 min**. B no suma porque acaba mientras C sigue.
 
 # taskValues.get: default frente a debugValue
-+ **default**: dentro del job, si la tarea no dejó esa clave.
-+ **debugValue**: al ejecutar el notebook a mano, fuera de un job (sin él, da error).
++ Los dos son valores de repuesto, para momentos distintos.
++ ~ default
++ El job está corriendo, pero la otra tarea **no dejó** ese dato.
++ ~ debugValue
++ Estás probando el notebook **a mano**, fuera del job. Sin él, da error.
 
 # Repair run frente a Run now
-> 10
-+ Run now empieza **todo desde cero**, también lo que ya había salido bien.
++ Un job de 5 tareas falla en la cuarta.
++ ~ Repair run
++ Repite **solo** la que falló y las que dependen de ella.
++ ~ Run now
++ Empieza de cero y repite las cinco.
 
 # Run if frente a If/else
-+ **Run if** mira cómo acabaron las anteriores (bien o mal).
-+ **If/else** compara valores (task values, parámetros) y elige rama.
++ ~ Run if
++ Mira si las tareas anteriores **acabaron bien o mal**.
++ ~ If/else
++ Compara un **valor**, por ejemplo «¿hay más de 100 filas?», y elige un camino.

@@ -2,12 +2,19 @@
 > 4
 
 # collect_list frente a collect_set
-+ **collect_list**: junta las filas en una lista **con repetidos**.
-+ **collect_set**: sin repetidos.
-+ Las dos **ignoran los NULL** y no garantizan el orden.
++ Las dos juntan varias filas en una lista.
++ Un cliente compró pan, leche y pan:
++ ~ collect_list | [pan, leche, pan]
++ ~ collect_set | [pan, leche]
++ Las dos se saltan los NULL, y el orden no está garantizado.
 
 # Filtrar por un elemento sin explotar
-+ filter(F.**array_contains**("tags", "urgente")): más barato que explode + filter + volver a agrupar.
++ ¿Qué pedidos llevan la etiqueta «urgente»? Pregúntalo directamente a la lista:
++ $ df.filter(
++ $   F.array_contains("tags", "urgente"))
++ Es más barato que hacer explode, filtrar y volver a juntar.
 
 # size de un array vacío y de uno NULL
-+ Vacío → **0**. NULL → **NULL** (o -1 en configuraciones antiguas).
++ ~ Lista vacía | 0
++ ~ NULL | NULL (o -1 en configuraciones antiguas)
++ No es lo mismo «una lista sin nada» que «no hay lista».

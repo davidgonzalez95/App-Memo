@@ -1,19 +1,40 @@
 # Eventos de notificación de un job
-> 2
++ ~ on_start
++ Empieza.
++ ~ on_success
++ Acaba bien.
++ ~ on_failure
++ Acaba mal: falla o se pasa del timeout.
++ ~ on_duration_warning…
++ Lleva más tiempo del que pusiste como límite. **Sigue corriendo.**
++ ~ on_streaming_backlog…
++ Un stream va demasiado retrasado.
 
 # Umbral de duración frente a timeout
-> 3
-+ Duración (**health**, RUN_DURATION_SECONDS) = **solo aviso**; timeout = **cancela** y el run acaba Timed out.
++ Un job suele tardar 20 min. Umbral: 30 min. Timeout: 2 horas.
++ ~ Tarda 45 min
++ A los 30 llega el **aviso**. El job sigue y acaba bien.
++ ~ Se queda colgado
++ A las 2 horas el **timeout** lo corta. Acaba como Timed out y llega el aviso de fallo.
 
 # ¿Quién crea los destinos de Slack, Teams o PagerDuty?
-> 4
++ El **administrador** del workspace, una sola vez. Después cada job elige el destino de una lista.
++ Así nadie tiene que copiar la dirección secreta de Slack en su job. El **email** sí lo puedes escribir tú.
 
 # Avisar del retraso de un stream
-> 5
-+ Evento **on_streaming_backlog_exceeded**.
++ **Backlog** es lo que un stream tiene **pendiente** de procesar. Si crece, va con retraso.
++ Pones un límite y, si se pasa, avisa. Se puede medir en:
++ ~ tiempo | segundos de retraso
++ ~ cantidad | filas, ficheros o bytes
++ El evento se llama:
++ $ on_streaming_backlog_exceeded
 
 # No recibir un aviso por cada reintento
-> 7
++ Activa **alert_on_last_attempt**: solo avisa si falla el **último** intento.
++ Si el segundo intento sale bien, no te llega nada.
 
 # Notificación del job frente a alerta de SQL
-> 8
++ ~ Notificación del job
++ Habla del **job**: ha fallado, ha tardado mucho.
++ ~ Alerta de SQL
++ Habla de los **datos**: «hay más de 100 pedidos sin cliente». Puede ir como una tarea SQL del job.

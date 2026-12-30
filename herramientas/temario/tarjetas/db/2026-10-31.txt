@@ -1,14 +1,31 @@
 # Filtrar en la base de datos (pushdown)
-> 1
-+ **query** manda el SELECT a la BD y solo vuelven esas filas.
-+ query **no va con partitionColumn**: usa dbtable = "(SELECT …) AS t".
++ Es mejor que filtre la base de datos y te mande solo lo que necesitas, en vez de traerlo todo y filtrar después.
++ $ .option("query",
++ $   "SELECT id, total FROM pedidos "
++ $   "WHERE fecha >= '2026-10-01'")
++ **query** no se puede usar con partitionColumn. Para leer en paralelo, pon la consulta en **dbtable**, entre paréntesis y con nombre.
 
 # Escribir en una base de datos por JDBC
-> 3
++ Igual que leer, pero con `write` y diciendo qué hacer con lo que ya hay.
++ $ (resumen.write.format("jdbc")
++ $   .option("url", url)
++ $   .option("dbtable", "public.resumen")
++ $   .option("user", "escritor")
++ $   .option("password", pwd)
++ $   .mode("append")
++ $   .save())
++ **append** añade filas. **overwrite** sustituye lo que había.
 
 # Carga incremental con marca de agua
-> 5
-+ Cada ejecución lee solo **WHERE actualizado > máximo ya cargado** (coalesce para el primer día).
++ Traer solo lo que ha cambiado desde la última vez.
++ 1. Mira la fecha más reciente que ya tienes en tu tabla: esa es la **marca de agua**.
++ $ SELECT max(actualizado)
++ $ FROM bronze.pedidos;
++ 2. Pide a la base de datos solo lo posterior.
++ $ SELECT * FROM public.pedidos
++ $ WHERE actualizado > '2026-10-30';
++ 3. Añádelo a tu tabla con append.
 
 # ¿Ve la marca de agua las filas borradas en origen?
-+ **No**. Para detectar borrados hace falta **CDC** (2.7).
++ **No.** Solo encuentra filas con fecha nueva. Una fila borrada ya no está, así que nadie te avisa y en tu tabla sigue.
++ Para enterarte de los borrados necesitas **CDC**, la lista de cambios de la base de datos.

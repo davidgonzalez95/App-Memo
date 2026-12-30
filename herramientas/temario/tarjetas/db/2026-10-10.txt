@@ -1,17 +1,31 @@
 # Control plane frente a compute plane
-> 1 2
-+ Oficina (control plane, de Databricks) · cocina (compute plane, las máquinas).
++ Databricks se reparte en dos sitios. Piensa en un restaurante.
++ ~ Control plane: la oficina
++ Organiza el trabajo. Aquí están la web, los notebooks guardados y lo que lanza los jobs. Lo lleva Databricks en **su** cuenta.
++ ~ Compute plane: la cocina
++ Aquí están las máquinas que procesan los datos.
++ En el modo **clásico**, las máquinas están en **tu** cuenta de AWS, Azure o GCP. En **serverless**, en la de Databricks.
 
 # ¿Dónde viven los datos de las tablas?
-> 3
-+ Nunca en el control plane: en el almacenamiento de **tu** nube.
++ En el almacenamiento de **tu nube**, no en Databricks.
++ ~ AWS | S3
++ ~ Azure | ADLS
++ ~ Google | GCS
++ Databricks los lee y los escribe ahí. El control plane guarda los notebooks y la configuración, no tus tablas.
 
 # Serverless: ¿en qué cuenta están las máquinas?
-+ En la cuenta de **Databricks**; en el clásico, en **tu** cuenta de AWS, Azure o GCP.
-> 8
++ ~ Serverless | cuenta de Databricks
++ ~ Clásico | tu cuenta de AWS, Azure o GCP
++ Serverless arranca en segundos porque Databricks tiene máquinas ya encendidas, esperando. En clásico hay que pedirlas y esperar unos minutos.
 
 # ¿Qué es un workspace?
-> 5
++ Es tu **entorno de trabajo** en Databricks: la página web donde entras y todo lo que hay dentro.
++ ~ Qué hay dentro
++ Carpetas, notebooks, jobs, clusters y usuarios.
++ ~ Cada workspace tiene su dirección
++ `empresa.cloud.databricks.com`
++ ~ Puede haber varios
++ Una empresa suele tener uno para probar (**dev**) y otro para lo que ya funciona de verdad (**prod**), en la misma cuenta de Databricks.
 
 # Ana pulsa Run: ¿qué pasa en cada plano?
 > 6

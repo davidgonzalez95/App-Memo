@@ -1,11 +1,34 @@
 # Cuatro preguntas para elegir compute
-> 1 2 3 4
++ ~ 1. ¿Alguien escribe y prueba, o es un job programado?
++ Probar: serverless o all-purpose. Job: job compute o serverless.
++ ~ 2. ¿Es solo SQL o dashboards?
++ SQL warehouse.
++ ~ 3. ¿Necesita Scala, R, init scripts o GPU?
++ Clásico: serverless no los tiene.
++ ~ 4. ¿Es corto o irregular?
++ Serverless, porque arranca en segundos y pagas solo ese rato.
 
 # Tabla de decisión
-> 6
++ ~ Explorar datos en un notebook
++ Serverless o all-purpose.
++ ~ Un ETL cada noche
++ Job compute o serverless de jobs. Es más barato.
++ ~ Dashboards y consultas de analistas
++ SQL warehouse serverless. Arranca rápido y crece si entra más gente.
++ ~ Entrenar un modelo con GPU
++ Un cluster clásico, porque hay que elegir la máquina.
++ ~ Librería de Scala o init script
++ Un cluster clásico, porque serverless no lo admite.
 
 # Dashboards de BI sobre un all-purpose
-> a12:0
++ Funciona, pero no es lo indicado. Para dashboards y consultas de analistas se usa un **SQL warehouse**: está hecho para SQL y aguanta a muchos usuarios a la vez.
 
 # job_cluster_key o nada en una tarea
-> 11
++ En la definición de un job, esa línea dice dónde corre la tarea.
++ ~ Con job_cluster_key
++ Usa el job cluster que tiene ese nombre.
++ $ - task_key: etl
++ $   job_cluster_key: principal
++ ~ Sin nada
++ Corre en **serverless**.
++ $ - task_key: informe

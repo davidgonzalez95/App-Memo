@@ -1,19 +1,44 @@
 # Tipos de compute
-> 1
++ ~ All-purpose
++ Para trabajar a mano en notebooks, entre varios. Lo enciendes tú y se apaga si nadie lo usa.
++ ~ Job compute
++ Para un job programado. Se crea al empezar y se borra al acabar.
++ ~ SQL warehouse
++ Para consultas SQL, dashboards y herramientas como Power BI.
++ ~ Serverless
++ Lo mismo en notebooks y jobs, pero sin elegir máquinas. Arranca en segundos.
 
 # Driver frente a workers
-+ **Driver**: el jefe; reparte el trabajo y junta resultados.
-+ **Workers** (executors): procesan trozos de los datos.
++ Un cluster es un equipo de máquinas.
++ ~ Driver: el jefe
++ Reparte el trabajo y junta los resultados.
++ ~ Workers: el equipo
++ Cada uno procesa un trozo de los datos, todos a la vez.
++ Hay **un** driver y uno o varios workers.
 
 # autoscale y autotermination
-> 2
-+ **autoscale**: de 2 a 8 workers según la carga · **autotermination_minutes**: se apaga tras 30 min sin uso.
++ Dos ajustes para no pagar de más.
++ ~ autoscale
++ El cluster crece o se encoge según el trabajo.
++ $ "autoscale": {
++ $   "min_workers": 2,
++ $   "max_workers": 8
++ $ }
++ ~ autotermination_minutes
++ Se apaga solo si nadie lo usa durante esos minutos.
++ $ "autotermination_minutes": 30
 
 # Modo de acceso: Standard o Dedicated
-> 4 5
++ Dice **quién** puede usar el cluster.
++ ~ Standard (antes shared)
++ Lo comparten **varios** usuarios, cada uno aislado de los demás.
++ ~ Dedicated (antes single user)
++ Es de **un** usuario o de un grupo. Permite cosas que Standard no, como R o algunas funciones de bajo nivel.
 
 # ¿Qué es Photon?
-> 6
++ Un **motor** más rápido para ejecutar SQL y DataFrames. Está escrito en C++ y procesa muchos valores a la vez.
++ No cambias tu código: lo activas en el cluster y las consultas que lo admiten van más rápidas.
 
 # Job nocturno en un all-purpose encendido
-> a7:0
++ Es un gasto inútil: pagas la tarifa cara de **all-purpose** y además se queda encendido después.
++ Mejor **job compute**: se crea cuando empieza el job, cuesta menos y se borra al acabar.

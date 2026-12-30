@@ -1,17 +1,34 @@
 # Subir un CSV del portátil: dos caminos
-> 1 2
-+ Para cargas **puntuales y pequeñas**: un fichero de referencia, una prueba.
++ Sirven para un fichero **pequeño y puntual**.
++ ~ 1. Crear una tabla desde la web
++ New → Add or upload data → Create or modify table. Databricks adivina las columnas, las revisas y crea la tabla.
++ ~ 2. Subirlo a un volumen
++ Catalog → tu volumen → Upload. Luego lo lees con código.
 
 # Leer un CSV con cabecera y tipos
-> 3
-+ Sin **header** la 1.ª fila es un dato más; sin **inferSchema** todo sale como string.
++ $ df = (spark.read
++ $   .option("header", True)
++ $   .option("inferSchema", True)
++ $   .csv(ruta))
++ ~ header
++ La primera fila son los nombres de las columnas. Sin él, sería una fila de datos más.
++ ~ inferSchema
++ Adivina los tipos (número, texto…). Sin él, todo sale como texto.
 
 # read_files en SQL
-> 4
++ Lee ficheros desde SQL y deja crear una tabla con ellos.
++ $ CREATE TABLE ventas.bronze.tarifas AS
++ $ SELECT * FROM read_files(
++ $   '/Volumes/ventas/raw/tarifas.csv',
++ $   format => 'csv',
++ $   header => true);
 
 # Conectores estándar frente a gestionados
-> 6
-+ Estándar = los configuras tú con código (**Auto Loader, COPY INTO, Kafka, SFTP**). Gestionados = asistente para Salesforce, Workday…
++ ~ Estándar: los montas tú con código
++ Para ficheros en la nube, Kafka o SFTP. Por ejemplo, **Auto Loader** o **COPY INTO**.
++ ~ Gestionados: los monta un asistente
++ Para programas de empresa como **Salesforce**, **Workday** o **SQL Server**. Eliges las tablas y Databricks se encarga del resto.
 
 # Un CSV nuevo cada día que se sube a mano
-+ No escala: deja los ficheros en un **volumen o bucket** e ingesta con **Auto Loader**.
++ Subirlo a mano cada día no tiene sentido.
++ Haz que los ficheros lleguen a un **volumen o bucket** y que **Auto Loader** cargue solo los nuevos.

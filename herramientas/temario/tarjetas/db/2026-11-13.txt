@@ -1,15 +1,31 @@
 # inner, left y left_anti
-> 2
++ Pedidos: 101 de Ana, 102 de Luis y 103 de un cliente que **no existe**.
++ ~ inner: solo los que tienen pareja
++ Salen 101 y 102. El 103 desaparece.
++ ~ left: todos los de la izquierda
++ Salen los tres. El 103, con el cliente en NULL.
++ ~ left_anti: solo los que no tienen pareja
++ Sale solo el 103.
 
 # join sin tipo
-+ Es **inner**: los pedidos sin cliente desaparecen del resultado.
++ Si no dices el tipo, es **inner**: los pedidos sin cliente desaparecen sin avisar.
++ $ pedidos.join(clientes, "id")
++ Para no perderlos:
++ $ pedidos.join(clientes, "id", "left")
 
 # Importa el orden en un left join
-+ **left** conserva todas las filas de la tabla de la izquierda (la que va antes de .join).
-+ Un NULL tras el left = **no encontró pareja**, no un dato vacío en origen.
++ **left** conserva todas las filas de la tabla que va **antes** de `.join`.
++ $ pedidos.join(clientes, "id", "left")
++ Aquí salen todos los pedidos. Al revés, saldrían todos los clientes.
++ Un NULL en las columnas del cliente suele significar que ese pedido **no encontró pareja**.
 
 # ¿Más filas que la izquierda tras un left?
-+ La tabla de la derecha tiene la **clave repetida**: cada fila casa con todas sus parejas.
++ Sí, si en la tabla de la derecha la clave está **repetida**.
++ Ejemplo: Ana aparece dos veces en clientes. Cada pedido de Ana sale dos veces.
++ Quita los repetidos de la derecha antes de unir.
 
 # Encontrar huérfanos
-+ **left_anti**: solo las filas de la izquierda sin pareja (pedidos cuyo cliente no existe).
++ Huérfano: un pedido cuyo cliente no existe. Se encuentran con **left_anti**.
++ $ pedidos.join(clientes, "id",
++ $              "left_anti")
++ Devuelve solo los pedidos sin pareja.

@@ -1,21 +1,57 @@
 # Secret scope desde la CLI
-> 1
++ Un **scope** es una caja de contraseñas. Se crea desde la terminal:
++ ~ 1. Crear la caja
++ $ databricks secrets create-scope bd
++ ~ 2. Guardar una contraseña
++ $ databricks secrets put-secret bd pg_pwd
++ ~ 3. Dejar que un grupo la lea
++ $ databricks secrets put-acl bd \
++ $   ingenieros READ
 
 # Permisos de un secret scope
-> 2
++ Cada uno incluye el anterior:
++ ~ READ
++ Leer los secretos.
++ ~ WRITE
++ Además, crearlos y borrarlos.
++ ~ MANAGE
++ Además, decidir quién entra y borrar el scope.
 
 # Leer secretos en un notebook
-> 3
-+ **list** enseña solo las claves, nunca los valores.
++ ~ Ver qué hay (solo los nombres)
++ $ dbutils.secrets.list("bd")
++ ~ Usar uno
++ $ pwd = dbutils.secrets.get(
++ $   scope="bd", key="pg_pwd")
++ Si haces `print(pwd)`, sale [REDACTED].
 
 # ¿La redacción [REDACTED] protege el secreto?
-> 4
++ **No del todo.** Solo evita que se vea sin querer.
++ Quien puede leer el secreto puede sacarlo, por ejemplo imprimiéndolo letra a letra.
++ Lo que protege de verdad es **a quién das READ** en el scope.
 
 # Secreto en la configuración del cluster
-+ **{{secrets/scope/clave}}** en la Spark config o en una variable de entorno: el valor no queda escrito.
++ No escribas la contraseña: pon una referencia y Databricks la rellena al arrancar.
++ $ {{secrets/bd/pg_pwd}}
++ Es decir, secrets / caja / nombre.
 
 # Buenas prácticas de acceso
-> 8
++ ~ Jobs de producción
++ Con un **service principal**, no con la cuenta de una persona.
++ ~ Permisos
++ A **grupos**, no a cada persona.
++ ~ Contraseñas
++ En un **secret scope**, no en el código.
++ ~ Buckets
++ Con una **external location**, no con claves en el notebook.
++ ~ Dueño de las tablas
++ Un **grupo**, no una persona.
 
 # Service principal en GRANT y en run_as
-> 9
++ ~ Darle permisos
++ Se le llama por su **application ID**, no por su nombre.
++ $ GRANT SELECT ON TABLE t
++ $ TO `<application-id>`;
++ ~ Que un job corra como él
++ Necesitas el rol **Service Principal User** sobre él.
++ Dale solo lo que necesite: por ejemplo, leer bronze y escribir en silver.

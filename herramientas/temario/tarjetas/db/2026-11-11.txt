@@ -1,11 +1,24 @@
 # dropna y fillna
-+ **dropna(subset=["id"])**: quita solo si falta la clave. dropna() a secas borra si falta cualquiera.
-+ **fillna**: rellena según el tipo (fillna(0) solo toca numéricas).
++ ~ dropna: quita filas con huecos
++ $ df.dropna(subset=["id"])
++ Quita la fila solo si falta el id. Sin subset, la quita si falta **cualquier** columna.
++ ~ fillna: rellena los huecos
++ $ df.fillna(0)
++ Con un número rellena solo las columnas de números; con un texto, solo las de texto.
 
 # coalesce y when/otherwise
-+ **coalesce(a, b, c)** = primer valor no nulo.
-+ **when(...).otherwise(...)** = CASE WHEN. Sin otherwise → NULL.
++ ~ coalesce: el primero que no sea NULL
++ $ F.coalesce("movil", "fijo")
++ Da el móvil y, si no hay, el fijo.
++ ~ when / otherwise: si… si no…
++ $ (F.when(F.col("total") > 100, "alto")
++ $   .otherwise("bajo"))
++ Es el CASE WHEN de SQL. Sin otherwise, los demás quedan en NULL.
 
 # NULL en un filtro
-+ WHERE pais **!=** 'ES' también pierde los NULL.
-+ Para conservarlos: OR pais **IS NULL**. Nunca == None.
++ NULL significa «no se sabe», así que Spark no puede decir si es distinto de ES. Esa fila **se pierde**.
++ $ WHERE pais != 'ES'
++ Para conservar las filas sin país:
++ $ WHERE pais != 'ES'
++ $    OR pais IS NULL
++ En PySpark, `.isNull()`. Nunca `== None`.

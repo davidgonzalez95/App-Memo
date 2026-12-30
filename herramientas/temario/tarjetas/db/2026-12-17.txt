@@ -1,15 +1,26 @@
 # ¿Qué es una Git folder?
-+ Carpeta del workspace **enlazada a un repo remoto** (GitHub, GitLab, Azure DevOps, Bitbucket). Antes se llamaba **Databricks Repos**.
++ Una carpeta de Databricks **conectada a un repositorio Git** (GitHub, GitLab, Azure DevOps…).
++ Desde ella traes el código, lo cambias y lo subes. Antes se llamaba **Databricks Repos**.
 
 # Flujo en una Git folder
-> 1
++ ~ 1. Clonar
++ Create → Git folder, y pegas la dirección del repositorio.
++ ~ 2. Crear una rama
++ Tu copia de trabajo, para no tocar main.
++ ~ 3. Editar
++ Cambias tus notebooks y ficheros.
++ ~ 4. Commit & Push
++ Guardas los cambios con un mensaje y los subes.
++ ~ 5. Pull
++ Traes lo que han subido los demás.
 
 # Credencial Git
-+ Cada usuario guarda un **token personal** de su proveedor en **Settings → Linked accounts**: Databricks actúa en Git como él.
++ Es la contraseña con la que Databricks entra en tu GitHub **en tu nombre**. Suele ser un token personal.
++ Cada usuario pone la suya en **Settings → Linked accounts**.
 
 # Dos ingenieros se pisan los cambios
-> a7:0
-+ La rama activa es **de la carpeta**: cambiarla cambia lo que ve todo el que la abra.
++ Trabajan en **la misma** Git folder. La rama es de la carpeta: si uno la cambia, cambia para los dos.
++ Solución: cada uno clona **su propia** Git folder y trabaja en su rama.
 
 # ¿Cómo guarda Git los notebooks?
-+ Como ficheros de código (**.py, .sql**), legibles en el proveedor, no como binarios.
++ Como ficheros de **código normales** (.py o .sql). En GitHub puedes leerlos y ver qué línea ha cambiado.

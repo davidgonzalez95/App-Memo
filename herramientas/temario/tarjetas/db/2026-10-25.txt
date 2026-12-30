@@ -1,13 +1,29 @@
 # Los cuatro modos de schemaEvolutionMode
-> 1
++ Dicen qué hace Auto Loader si llega una **columna nueva**.
++ ~ addNewColumns (por defecto)
++ Se para con un error, pero apunta la columna. Al **reiniciarlo**, sigue con ella.
++ ~ rescue
++ No cambia las columnas. Lo nuevo va a `_rescued_data`.
++ ~ failOnNewColumns
++ Se para y no sigue hasta que alguien lo arregle a mano.
++ ~ none
++ Ignora la columna nueva, sin avisar.
 
 # addNewColumns: el stream falló con una columna nueva
-> 3
-+ Es lo **esperado**: guarda el esquema nuevo y al reiniciarse sigue. Por eso el job lleva **reintentos**.
++ **Es lo esperado**, no una avería.
++ 1. Llega un fichero con la columna nueva `canal`.
++ 2. El stream se para, pero ya ha guardado `canal` en su esquema.
++ 3. Al arrancar otra vez, carga el fichero con la columna.
++ Por eso se ponen **reintentos** en el job: se arregla solo. Las filas de antes quedan con canal = NULL.
 
 # La tabla destino también tiene que aceptar la columna
-+ En el writeStream: .option(**"mergeSchema", "true"**).
++ Auto Loader ya conoce la columna, pero la **tabla** donde escribes no la tiene. Dale permiso para añadirla:
++ $ .writeStream
++ $ .option("mergeSchema", "true")
 
 # rescue frente a none
-+ **rescue**: no cambia el esquema y lo nuevo va a **_rescued_data**.
-+ **none**: ignora la columna nueva; ni falla ni la rescata.
++ Los dos siguen sin pararse ante una columna nueva. La diferencia es qué pasa con ese dato:
++ ~ rescue
++ Lo **guarda** en la columna `_rescued_data`.
++ ~ none
++ Lo **pierde**: no lo guarda en ningún sitio.

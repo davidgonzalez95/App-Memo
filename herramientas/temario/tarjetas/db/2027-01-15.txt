@@ -1,8 +1,26 @@
 # Chuleta S7 · Gobernanza
-> 1
++ ~ Managed y external
++ Managed: DROP borra los datos, con 7 días para recuperarlos. External: los ficheros siguen.
++ ~ Privilegios
++ Todo cerrado por defecto. Para leer: USE CATALOG, USE SCHEMA y SELECT. Lo que das arriba baja a lo de dentro. DENY no existe en Unity Catalog.
++ ~ Máscaras y filtros
++ SET MASK tapa el valor de una columna. SET ROW FILTER esconde filas.
++ ~ ABAC
++ Una política para todo lo que lleve una etiqueta, también en tablas futuras.
 
 # Qué herramienta para cada necesidad
-> 4
++ ~ Que un grupo lea un esquema entero
++ GRANT SELECT ON SCHEMA.
++ ~ Que alguien no vea un objeto
++ No darle permiso, o quitárselo con REVOKE.
++ ~ Ocultar el valor de una columna
++ Column mask.
++ ~ Que cada uno vea solo sus filas
++ Row filter.
++ ~ Lo mismo en cientos de tablas
++ Una política ABAC con etiquetas.
++ ~ Que los ficheros sobrevivan al DROP
++ Una tabla external.
 + GRANT **da** acceso; máscaras y filtros lo **recortan**.
 
 # Pesos del examen
@@ -13,4 +31,4 @@
 + ~ S5 | 10 %
 + ~ S6 | 10 %
 + ~ S7 | 15 %
-+ **S2 y S3** suman casi la mitad.
++ **S2 y S3** suman casi la mitad: empieza por ahí.

@@ -1,30 +1,60 @@
 # ¿Por qué ABAC?
-+ Máscaras y filtros se ponen **tabla a tabla**; ABAC lo hace **por etiquetas** y cubre también las **tablas futuras**.
++ Las máscaras y los filtros se ponen **tabla por tabla**. Con 500 tablas es imposible no olvidarse de alguna.
++ Con ABAC pones una **etiqueta** a lo delicado (por ejemplo, `pii`) y **una sola regla**: «lo que lleve esta etiqueta, se tapa». Vale también para las tablas nuevas que la lleven.
 
 # Paso 1: etiquetar
-> 1
-+ Con **governed tags**: valores permitidos y quién puede asignarlas.
++ $ ALTER TABLE ventas.silver.clientes
++ $ ALTER COLUMN email
++ $ SET TAGS ('pii' = 'email');
++ Las etiquetas para ABAC son **governed tags**: el administrador decide qué valores valen y quién puede ponerlas.
 
 # Paso 2: política de máscara
-> 3
-+ En todo el catálogo, a todos menos rrhh: máscara en las columnas con pii = email.
++ $ CREATE POLICY ocultar_pii
++ $ ON CATALOG ventas
++ $ COLUMN MASK ventas.seg.ocultar_email
++ $ TO `account users` EXCEPT `rrhh`
++ $ FOR TABLES
++ $ MATCH COLUMNS
++ $   has_tag_value('pii', 'email') AS c
++ $ ON COLUMN c;
++ En cristiano: en todo el catálogo ventas, tapa las columnas con la etiqueta pii = email a todos, menos a rrhh.
 
 # Política de filtro de filas
-> 5
-+ **WHEN** elige tablas por etiqueta; **MATCH COLUMNS** elige columnas.
++ Igual que la de máscara, pero esconde filas.
++ $ CREATE POLICY solo_no_eu
++ $ ON SCHEMA ventas.silver
++ $ ROW FILTER ventas.seg.no_eu
++ $ TO `analistas`
++ $ FOR TABLES
++ $ WHEN has_tag_value('nivel', 'alto')
++ $ MATCH COLUMNS has_tag('region') AS r
++ $ USING COLUMNS (r);
++ ~ WHEN
++ En qué tablas se aplica: las que llevan esa etiqueta.
++ ~ MATCH COLUMNS
++ Qué columna mira la función para decidir.
 
 # Por tabla frente a ABAC
-> 6
-+ Crear una política exige **MANAGE** u **ownership** del catálogo o esquema.
++ ~ Por tabla
++ La pones en cada una. En una tabla nueva hay que **acordarse**.
++ ~ ABAC
++ La pones una vez, en el catálogo o en el esquema. Las tablas nuevas quedan protegidas **si llevan la etiqueta**.
 
 # has_tag frente a has_tag_value
-+ **has_tag('pii')**: cualquier valor. **has_tag_value('pii', 'email')**: solo ese valor.
-+ Máscara: **ON COLUMN c**. Filtro: **USING COLUMNS (r)**. Sin WHEN, mira **todas** las tablas de su ámbito.
++ ~ has_tag('pii')
++ Tiene la etiqueta pii, con **cualquier** valor.
++ ~ has_tag_value('pii', 'email')
++ Tiene la etiqueta pii **y** su valor es email.
 
 # Qué protege una política ABAC
-+ Solo columnas **con la etiqueta** y dentro de su **ámbito** (catálogo o esquema). Sin etiqueta, sin protección; UNSET TAGS la saca.
-+ **No da permisos**: siguen haciendo falta los GRANT. Usa funciones SQL normales, las mismas de SET MASK.
++ Solo las columnas que **llevan la etiqueta** y están en su catálogo o esquema. Si se te olvida etiquetar, no protege.
++ Tampoco da acceso a nadie: los GRANT siguen haciendo falta.
 
 # Etiquetar y borrar políticas
-+ Etiquetar pide **APPLY TAG**. Tabla: ALTER TABLE t **SET TAGS** ('sensibilidad' = 'alta'). Una governed tag rechaza valores no permitidos.
-+ Borrar: **DROP POLICY** nombre **ON CATALOG** x.
++ ~ Etiquetar una tabla
++ Necesitas el permiso **APPLY TAG**.
++ $ ALTER TABLE clientes
++ $ SET TAGS ('sensibilidad' = 'alta');
++ ~ Borrar una política
++ $ DROP POLICY ocultar_pii
++ $ ON CATALOG ventas;

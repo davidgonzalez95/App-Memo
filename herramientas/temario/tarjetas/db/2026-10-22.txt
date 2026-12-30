@@ -1,13 +1,27 @@
 # ¿Qué hace COPY INTO?
-> 1
-+ Carga ficheros de una ruta a una tabla Delta y **recuerda** cuáles ya cargó.
++ Carga los ficheros de una carpeta en una tabla Delta y **recuerda** cuáles ya cargó.
++ $ COPY INTO ventas.bronze.pedidos
++ $ FROM '/Volumes/ventas/raw/pedidos/'
++ $ FILEFORMAT = CSV
++ $ FORMAT_OPTIONS ('header' = 'true');
++ Si lo lanzas mañana, solo carga los ficheros nuevos.
 
 # COPY INTO ejecutado dos veces
-> 3
-+ Es **idempotente**: la 2.ª vez carga 0 filas. Un reintento del job **no duplica**.
++ La segunda vez carga **0 filas**: ya sabe que esos ficheros están cargados.
++ | Vez | Hay en la carpeta | Carga
++ | 1.ª | p1, p2 | p1, p2
++ | 2.ª | p1, p2 | nada
++ | 3.ª | p1, p2, p3 | solo p3
++ Por eso, si un job se reintenta, **no duplica** datos. A eso se le llama ser **idempotente**.
 
 # Tabla vacía y sin columnas
-+ CREATE TABLE IF NOT EXISTS t; + COPY_OPTIONS (**'mergeSchema' = 'true'**): el primer COPY INTO pone el esquema.
++ Puedes crear la tabla sin decir sus columnas y que las ponga la primera carga.
++ $ CREATE TABLE IF NOT EXISTS t;
++ $ COPY INTO t
++ $ FROM '/Volumes/ventas/raw/pedidos/'
++ $ FILEFORMAT = CSV
++ $ COPY_OPTIONS ('mergeSchema' = 'true');
++ Sin **mergeSchema** falla, porque la tabla no tiene columnas.
 
 # Partes de la orden
 + ~ FROM | la carpeta
@@ -17,5 +31,5 @@
 + Tipos: CSV, JSON, PARQUET, AVRO, ORC, TEXT o BINARYFILE.
 
 # ¿Dónde guarda COPY INTO su estado?
-> 6
-+ Desde S3, ADLS o GCS, la ruta debe estar en una **external location** de UC.
++ En la **propia tabla** de destino. No hay ninguna carpeta de checkpoint que crear ni cuidar.
++ Auto Loader sí usa una carpeta de checkpoint.

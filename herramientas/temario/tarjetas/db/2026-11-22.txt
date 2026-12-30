@@ -1,8 +1,10 @@
 # Ids en la columna del nombre tras unir
-+ union empareja por posición: usa **unionByName**.
++ **union** junta por posición, y las columnas estaban en otro orden. Usa **unionByName**, que junta por nombre.
 
 # Filas de un cross join
-+ 4 × 25 = **100** (se multiplica, no se suma).
++ Se **multiplican**: 4 filas × 25 filas = **100**.
 
 # withColumn sobre una columna STRING existente
-+ withColumn("price", col("price").cast("double")) **reemplaza** price por la versión double.
++ La **sustituye**: price pasa de texto a double.
++ $ df.withColumn("price",
++ $     F.col("price").cast("double"))

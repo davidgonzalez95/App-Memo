@@ -1,16 +1,28 @@
 # Cluster que no arranca
-> 1
-+ Se mira en la pestaña **Event log** del cluster.
++ Mira la pestaña **Event log** del cluster. El mensaje te dice la causa.
++ ~ Instances unavailable / quota exceeded
++ La nube no tiene esas máquinas o has llegado a tu límite. Prueba otro tipo de máquina u otra zona, o pide más cuota.
++ ~ Init script failure
++ Falló el script de arranque. Mira sus logs.
++ ~ Policy violation
++ El cluster no cumple las normas del administrador. Ajusta la configuración.
 
 # Dos formas de instalar librerías
-> 3
++ ~ En el cluster (pestaña Libraries)
++ La tienen **todos** los notebooks que usan ese cluster.
++ ~ En el notebook
++ La tiene **solo ese** notebook.
++ $ %pip install requests==2.31.0
 
 # %pip install
-+ Solo para **ese notebook**; **reinicia Python** (se pierde lo definido): ponlo en la primera celda.
++ Instala una librería **solo para ese notebook**.
++ Después Python puede reiniciarse, y se pierden las variables que tenías. Por eso va en la **primera celda**.
 
 # Conflicto de librerías
-+ Dos piezas piden **versiones distintas** del mismo paquete, o la tuya choca con la de Databricks Runtime.
-+ **Fija versiones** (paquete==x.y.z).
++ Dos librerías necesitan **versiones distintas** de una tercera. O la que instalas choca con la que trae Databricks.
++ Escribe siempre la versión exacta:
++ $ %pip install pandas==2.2.2
 
 # Otra versión para un solo notebook en un cluster compartido
-> a8:0
++ `%pip install` dentro de ese notebook. A los demás no les afecta.
++ Si la instalas en el cluster, cambia para todos.

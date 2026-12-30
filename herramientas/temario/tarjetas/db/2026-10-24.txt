@@ -1,19 +1,42 @@
 # ¿Qué es Auto Loader por dentro?
-> 0 1
-+ Structured Streaming con **format("cloudFiles")**: siempre con **readStream**, nunca spark.read.
++ Es un **stream** de Spark que vigila una carpeta y carga cada fichero nuevo **una sola vez**. Se reconoce por el formato `cloudFiles`.
++ $ (spark.readStream
++ $   .format("cloudFiles")
++ $   .option("cloudFiles.format", "json")
++ $   .option(
++ $     "cloudFiles.schemaLocation", esq)
++ $   .load(carpeta)
++ $   .writeStream
++ $   .option("checkpointLocation", chk)
++ $   .trigger(availableNow=True)
++ $   .toTable("ventas.bronze.pedidos"))
++ Siempre con `readStream`. Con `spark.read` no es Auto Loader.
 
 # ¿Para qué sirve schemaLocation?
-> 2
-+ Es **obligatorio** para inferir: ahí se guarda y versiona el esquema.
++ Es la carpeta donde Auto Loader **guarda las columnas** que ha descubierto.
++ 1. La primera vez mira una muestra de los ficheros y deduce columnas y tipos.
++ 2. Los guarda en schemaLocation.
++ 3. Las siguientes veces usa lo guardado, sin volver a adivinar.
++ Si quieres que deduzca el esquema, es **obligatorio**.
 
 # En JSON todas las columnas salen como string
-> 3
-+ Es lo normal: activa **cloudFiles.inferColumnTypes** o usa schema hints.
++ Es lo normal: Auto Loader no se arriesga con los tipos y lo deja todo como texto.
++ Para que deduzca los tipos:
++ $ .option("cloudFiles.inferColumnTypes",
++ $         "true")
++ | | Sin la opción | Con la opción
++ | id | string | bigint
++ | total | string | double
 
 # Schema hints
-> 5
-+ Corrige **una columna** sin escribir el esquema entero; el resto se sigue infiriendo.
++ Le dices el tipo de **alguna columna** y el resto lo deduce él.
++ $ .option("cloudFiles.schemaHints",
++ $         "total DECIMAL(10,2)")
++ Útil cuando casi todo sale bien y solo falla una columna.
 
 # Un dato que no encaja en el esquema
-> 6
-+ Va a **_rescued_data** en vez de perderse.
++ No se pierde: va a la columna **_rescued_data**.
++ Ejemplo: total debería ser un número y llega `{"total": "veinte"}`.
++ | Columna | Queda
++ | total | NULL
++ | _rescued_data | {"total":"veinte"}

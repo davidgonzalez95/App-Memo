@@ -1,17 +1,30 @@
 # Streaming table frente a vista materializada
-> 4
++ ~ Streaming table
++ Lee **solo lo nuevo**, cada fila una vez. La fuente solo puede añadir filas. Típica de bronze y silver.
++ ~ Vista materializada
++ Da el resultado **completo y al día**. Vale cualquier fuente. Típica de gold: sumas y joins.
 
 # Streaming table (ST)
-+ Tabla Delta que procesa **solo lo nuevo, una vez**, con checkpoint.
-+ CREATE OR REFRESH STREAMING TABLE ... AS SELECT * FROM **STREAM** read_files(...)
++ Una tabla que carga **solo lo nuevo** y no repite lo que ya procesó.
++ $ CREATE OR REFRESH STREAMING TABLE pedidos
++ $ AS SELECT * FROM STREAM read_files(
++ $   '/Volumes/ventas/raw/pedidos/');
++ La palabra **STREAM** es la que hace que lea solo lo nuevo. Se usa sobre todo en bronze y silver.
 
 # Se modifican o borran filas en la fuente de una ST
-+ La lectura en streaming **falla**: la fuente debe ser solo añadir filas. Para eso, **MV**.
++ La streaming table **falla**: solo sabe leer fuentes donde se **añaden** filas.
++ Si en la fuente se cambian o se borran filas, usa una **vista materializada**.
 
 # Lakeflow Spark Declarative Pipelines
-+ Antes **Delta Live Tables (DLT)**. Declaras qué tablas quieres; el motor decide el orden, checkpoints y cómputo.
-+ Python: from pyspark import pipelines as dp · **@dp.table** (ST) · **@dp.materialized_view** (MV).
++ Antes se llamaba **Delta Live Tables (DLT)**. Tú dices **qué tablas** quieres y Databricks decide en qué orden calcularlas y con qué máquinas.
++ ~ Streaming table
++ $ @dp.table
++ ~ Vista materializada
++ $ @dp.materialized_view
 
 # Triggered frente a continuous
-+ **Triggered**: procesa lo pendiente y se para.
-+ **Continuous**: siempre encendido, menos latencia, más coste.
++ Son las dos formas de ejecutar un pipeline.
++ ~ Triggered
++ Procesa lo pendiente y **se para**. Más barato.
++ ~ Continuous
++ Está **siempre encendido**. Los datos llegan antes, pero cuesta más.

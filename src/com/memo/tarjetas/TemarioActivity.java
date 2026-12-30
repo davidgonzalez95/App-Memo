@@ -358,54 +358,66 @@ public class TemarioActivity extends Activity {
             View l = UI.linea(this);
             contenido.addView(l);
             UI.margen(l, this, 0, ancha ? 32 : 20, 0, ancha ? 10 : 0);
-            // Las líneas «| a | b | c» del texto extra forman una tabla, que va debajo de la caja de la respuesta.
-            java.util.List<String> textos = new java.util.ArrayList<>();
-            org.json.JSONArray filasX = new org.json.JSONArray();
-            for (String x : c.x) {
-                if (x.startsWith("|")) {
-                    org.json.JSONArray fi = new org.json.JSONArray();
-                    String[] celdas = x.substring(1).split("\\|", -1);
-                    for (int ci = 0; ci < celdas.length; ci++) if (ci < celdas.length - 1 || !celdas[ci].trim().isEmpty()) fi.put(celdas[ci].trim());
-                    filasX.put(fi);
-                } else textos.add(x);
-            }
-            if (!textos.isEmpty()) {
-                // La respuesta corta, directamente sobre el fondo de la tarjeta, sin caja de color: así se lee mejor.
+            // La respuesta, directamente sobre el fondo de la tarjeta, sin caja de color: así se lee mejor.
+            // Cada línea dice qué es por su primer signo: «~» lista o titulillo, «=» ejemplo y traducción,
+            // «|» fila de tabla, «$» código; las demás son párrafos. Salen en el orden en que están escritas.
+            if (c.x.length > 0) {
+                java.util.List<String> textos = java.util.Arrays.asList(c.x);
                 LinearLayout tx = UI.columna(this);
+                boolean trasRotulo = false;
                 for (int i = 0; i < textos.size(); i++) {
                     String x = textos.get(i);
-                    if (x.startsWith("~")) {   // lista «~ palabra | significado» o titulillo «~ Rótulo»
-                        int j = i;
+                    char t = x.isEmpty() ? ' ' : x.charAt(0);
+                    int j = i + 1;
+                    View v;
+                    int arriba;
+                    boolean rotulo = t == '~' && !x.contains("|");
+                    if (rotulo) {
+                        v = UI.texto(this, "", g(14), UI.GRIS);
+                        ((TextView) v).setText(Temario.negritas(x.substring(1).trim(), color));
+                        arriba = 20;
+                    } else if (t == '~') {
                         while (j < textos.size() && textos.get(j).startsWith("~") && textos.get(j).contains("|")) j++;
-                        if (j == i) {
-                            TextView r = UI.texto(this, x.substring(1).trim(), g(14), UI.GRIS);
-                            tx.addView(r);
-                            if (i > 0) UI.margen(r, this, 0, 18, 0, 0);
-                            continue;
+                        v = Temario.listaDoble(this, textos.subList(i, j), textos, g(18), color);
+                        arriba = 10;
+                    } else if (t == '|') {
+                        org.json.JSONArray filas = new org.json.JSONArray();
+                        for (j = i; j < textos.size() && textos.get(j).startsWith("|"); j++) {
+                            org.json.JSONArray fi = new org.json.JSONArray();
+                            for (String ce : textos.get(j).substring(1).split("\\|", -1)) fi.put(ce.trim().replace("**", "\u0001").replace("`", "\u0003"));
+                            filas.put(fi);
                         }
-                        View lista = Temario.listaDoble(this, textos.subList(i, j), textos, g(18), color);
-                        tx.addView(lista, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                        if (i > 0) UI.margen(lista, this, 0, 4, 0, 0);
-                        i = j - 1;
-                        continue;
+                        Temario.acento = color;
+                        try { v = Temario.tabla(this, filas); } finally { Temario.acento = 0; }
+                        arriba = 14;
+                    } else if (t == '$') {
+                        StringBuilder cod = new StringBuilder();
+                        for (j = i; j < textos.size() && textos.get(j).startsWith("$"); j++) {
+                            String ln = textos.get(j).substring(1);
+                            cod.append(j > i ? "\n" : "").append(ln.startsWith(" ") ? ln.substring(1) : ln);
+                        }
+                        Temario.acento = color;
+                        try { v = Temario.codigo(this, cod.toString()); } finally { Temario.acento = 0; }
+                        arriba = 12;
+                    } else if (t == '=') {
+                        v = Temario.ejemplo(this, x, g(17.5f), color);
+                        arriba = 10;
+                    } else {
+                        TextView p = UI.texto(this, "", g(18), UI.TINTA);
+                        p.setText(Temario.negritas(x, color));
+                        p.setLineSpacing(UI.dp(this, 4), 1.1f);
+                        v = p;
+                        arriba = 16;
                     }
-                    TextView p = UI.texto(this, "", g(18), UI.TINTA);
-                    p.setText(Temario.negritas(x, color));
-                    p.setLineSpacing(UI.dp(this, 4), 1.1f);
-                    tx.addView(p);
-                    boolean trasRotulo = i > 0 && textos.get(i - 1).startsWith("~") && !textos.get(i - 1).contains("|");
-                    if (i > 0) UI.margen(p, this, 0, trasRotulo ? 4 : 14, 0, 0);
+                    tx.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    if (i > 0) UI.margen(v, this, 0, trasRotulo ? 5 : arriba, 0, 0);
+                    trasRotulo = rotulo;
+                    i = j - 1;
                 }
                 der.addView(tx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 UI.margen(tx, this, 0, 18, 0, 0);
             }
-            if (filasX.length() > 0) {
-                Temario.acento = color;
-                View tb = Temario.tabla(this, filasX);
-                der.addView(tb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                UI.margen(tb, this, 0, 12, 0, 0);
-            }
-            Temario.pinta(this, der, Temario.reverso(c), color);
+            Temario.pintaTarjeta(this, der, Temario.reverso(c), color, g(18));
             TextView dia = UI.texto(this, "Ver el día entero ›", 14, color);
             dia.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 4));
             UI.pulsable(dia);

@@ -1,14 +1,35 @@
 # Las cuatro opciones de la lectura JDBC en paralelo
-> 1
-+ **partitionColumn** + **lowerBound** + **upperBound** + **numPartitions**: van siempre juntas.
++ Van **siempre juntas**. Le dicen a Spark cómo trocear la tabla para leerla con varias consultas a la vez.
++ ~ partitionColumn
++ La columna por la que se trocea, por ejemplo `id`.
++ ~ lowerBound y upperBound
++ El valor menor y el mayor de esa columna.
++ ~ numPartitions
++ En cuántos trozos.
++ $ .option("partitionColumn", "id")
++ $ .option("lowerBound", "1")
++ $ .option("upperBound", "1000000")
++ $ .option("numPartitions", "4")
 
 # ¿Cómo reparte Spark los rangos?
-> 3
-+ Paso (stride) = (upperBound − lowerBound) / numPartitions. Una consulta por rango, cada una en una task.
++ Divide el rango entre el número de trozos: 1.000.000 / 4 = 250.000. Cada trozo es una consulta.
++ | Trozo | Pide
++ | 1 | id < 250001 (y los NULL)
++ | 2 | de 250001 a 500000
++ | 3 | de 500001 a 750000
++ | 4 | id >= 750001
++ El primero no tiene límite por abajo ni el último por arriba.
 
 # ¿Se pierden las filas con id > upperBound?
-> 5
-+ **No**: los bounds no filtran, solo calculan los cortes. La última partición no tiene tope y se lo lleva todo (**skew**).
++ **No.** Los límites no filtran, solo sirven para trocear. El último trozo se lleva todo lo que sobra.
++ Ejemplo: upperBound es 1 millón, pero hay 3 millones de filas.
++ | Trozo | Filas
++ | 1, 2 y 3 | 250.000 cada uno
++ | 4 | **2.250.000**
++ No falta nada, pero el último tarda mucho más.
 
 # ¿Qué valores poner en lowerBound y upperBound?
-+ El **mínimo y el máximo reales** de la columna: SELECT min(id), max(id) antes de leer.
++ El **mínimo y el máximo reales** de la columna. Pregúntalos antes de leer:
++ $ SELECT min(id), max(id)
++ $ FROM public.pedidos;
++ Así los trozos salen parecidos.

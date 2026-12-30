@@ -1,14 +1,27 @@
 # El DataFrame no cambia tras withColumn
-+ Es **inmutable**: cada operación devuelve uno nuevo. Hay que asignar: **df = df.withColumn(...)**.
++ Un DataFrame nunca se modifica: cada operación devuelve uno **nuevo**. Si no lo guardas, se pierde.
++ ~ Mal
++ $ df.withColumn("iva", F.col("total") * 0.21)
++ ~ Bien
++ $ df = df.withColumn("iva",
++ $         F.col("total") * 0.21)
 
 # Métodos de columnas
 > 2
 
 # withColumn con un nombre que ya existe
-+ **Reemplaza** la columna; no crea una segunda.
++ **Sustituye** la columna. No crea otra igual.
++ $ df.withColumn("total",
++ $     F.col("total").cast("double"))
++ Aquí total pasa a ser un número con decimales.
 
 # drop o rename con un nombre mal escrito
-+ **No avisan**: no dan error ni hacen nada. Revisa **df.columns**.
++ No dan error: simplemente **no hacen nada**. Por eso el fallo no se nota.
++ $ df.drop("emial")   # no quita nada
++ Compruébalo con `df.columns`.
 
 # alias
-+ Pone nombre a una columna calculada. Sin él, Spark inventa uno como round(total, 1).
++ Pone nombre a una columna calculada.
++ $ df.select(
++ $   F.round("total", 1).alias("total_red"))
++ Sin alias, la columna se llamaría `round(total, 1)`.

@@ -1,15 +1,40 @@
 # Leer la tabla como estaba antes
-> 1 5
-+ **VERSION AS OF** n o **TIMESTAMP AS OF** 'fecha'; no cambia la tabla.
++ Delta guarda las versiones anteriores. Puedes leer una **por su número** o **por su fecha**.
++ ~ Por número de versión
++ $ SELECT count(*) FROM ventas
++ $ VERSION AS OF 1;
++ ~ Por fecha
++ $ SELECT count(*) FROM ventas
++ $ TIMESTAMP AS OF '2026-10-02';
++ ~ ¿Qué versiones hay?
++ $ DESCRIBE HISTORY ventas;
++ | Versión | Qué pasó | Filas
++ | 2 | DELETE | 900
++ | 1 | WRITE | 1500
++ | 0 | CREATE TABLE | 0
++ Leer una versión vieja **no cambia** la tabla: solo la miras.
 
 # Deshacer un borrado por error
-> 3 9
++ $ RESTORE TABLE ventas
++ $ TO VERSION AS OF 1;
++ La tabla vuelve a estar como en la versión 1.
++ No se borra nada del historial: `RESTORE` crea una **versión nueva** (la 3) igual que la 1. Las versiones 1 y 2 siguen ahí.
 
 # VACUUM: qué borra y qué cuesta
-> 6 7
++ **Qué borra:** los ficheros que la versión actual ya no usa y que tienen más de **7 días**.
++ $ VACUUM ventas;
++ **Qué ganas:** espacio en el almacenamiento.
++ **Qué pierdes:** ya no puedes leer las versiones viejas que usaban esos ficheros.
++ Para cambiar el plazo: `RETAIN 168 HOURS` (168 horas son 7 días).
 
 # Tras VACUUM, leer la versión de hace 20 días
-> a12:0
++ **Falla.** VACUUM ya borró los ficheros que usaba esa versión, porque tenían más de 7 días.
++ El número de versión todavía puede salir en el historial, pero sus datos ya no están.
 
 # ¿Basta con el log para leer una versión?
-> 11 10
++ **No.** Hacen falta dos cosas:
++ ~ El apunte en el log
++ Dice qué ficheros formaban esa versión. Se guarda 30 días.
++ ~ Los ficheros
++ Tienen los datos. VACUUM los borra a partir de los 7 días.
++ Por eso una versión puede salir en `DESCRIBE HISTORY` y no poder leerse.

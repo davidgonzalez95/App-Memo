@@ -2,17 +2,31 @@
 > 3
 
 # La media sale más alta de lo esperado
-+ **avg ignora los NULL**: 10, NULL, 30 → 20, no 13,33.
-+ Si los NULL deben contar como 0, **fillna(0)** antes.
++ **avg** se salta los NULL: ni los suma ni los cuenta.
++ 10, NULL y 30 → 40 / 2 = **20**.
++ Si un NULL debe valer 0, rellénalo antes:
++ 10, 0 y 30 → 40 / 3 = **13,33**.
++ $ df.fillna(0, subset=["total"])
 
 # Usuarios distintos en miles de millones de filas
-+ **approx_count_distinct**: aproximado (~5 % de error) y mucho más rápido.
-+ countDistinct es exacto pero mueve muchos datos (shuffle grande).
++ **approx_count_distinct**: da un número aproximado (se equivoca en torno a un 5 %), pero mucho más rápido.
++ $ df.select(
++ $   F.approx_count_distinct("user_id"))
++ countDistinct es exacto, pero tiene que mover muchísimos datos.
 
 # WHERE frente a HAVING
-+ **WHERE** filtra filas antes de agrupar; **HAVING**, grupos después.
-+ En PySpark, HAVING = un filter después del agg.
++ ~ WHERE: filtra filas, antes de agrupar
++ ~ HAVING: filtra grupos, después
++ $ SELECT tienda, sum(total) AS t
++ $ FROM ventas
++ $ WHERE anio = 2026
++ $ GROUP BY tienda
++ $ HAVING sum(total) > 1000;
++ En PySpark, HAVING es un `.filter` después del `.agg`.
 
 # describe() frente a summary()
-+ describe(): count, mean, stddev, min y max.
-+ **summary()**: lo mismo más los percentiles **25 %, 50 % y 75 %**.
++ Los dos dan un resumen de cada columna.
++ ~ describe()
++ Cuántos hay, media, desviación, mínimo y máximo.
++ ~ summary()
++ Lo mismo y además los **percentiles** 25, 50 y 75 %. El 50 % es la mediana.

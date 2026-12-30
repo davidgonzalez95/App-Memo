@@ -1,15 +1,44 @@
 # Objetos dentro de un esquema
-> 1
++ ~ Tabla
++ Datos en filas y columnas.
++ ~ Vista
++ Una consulta guardada con un nombre. No guarda datos.
++ ~ Volumen
++ Una carpeta para **ficheros**: CSV, imágenes, PDF. Su ruta es `/Volumes/ventas/raw/ficheros`.
++ ~ Función
++ Un cálculo que reutilizas, por ejemplo `limpiar_email(email)`.
++ ~ Modelo
++ Un modelo de machine learning registrado.
 
 # PDFs e imágenes con permisos de UC
-> 2 3
-+ Un **volumen**, no una tabla. Ruta: /Volumes/cat/esq/vol/...
++ Se guardan en un **volumen**: una carpeta para ficheros que **no son tablas**, protegida con los permisos de Unity Catalog.
++ ~ Su ruta
++ `/Volumes/catálogo/esquema/volumen/`
++ ~ Leer un fichero
++ $ ruta = "/Volumes/ventas/raw/ficheros/"
++ $ df = (spark.read
++ $       .option("header", True)
++ $       .csv(ruta + "pedidos_01.csv"))
++ ~ Ver qué hay dentro
++ $ dbutils.fs.ls(ruta)
 
 # ¿Una vista guarda datos?
-> 5 6
++ **No.** Guarda la **consulta**. Cada vez que lees la vista, la consulta se ejecuta otra vez sobre los datos de ese momento.
++ $ CREATE VIEW ventas.silver.v_pedidos_eu AS
++ $ SELECT id, total
++ $ FROM ventas.silver.pedidos
++ $ WHERE region = 'EU';
++ Si mañana entran pedidos nuevos, la vista los enseña sin tocar nada.
 
 # Leer en SQL los ficheros de un volumen
-> 4
++ Con **read_files**: le das la carpeta y el formato, y lo lees como si fuera una tabla.
++ $ SELECT * FROM read_files(
++ $   '/Volumes/ventas/raw/ficheros/',
++ $   format => 'csv');
 
 # Storage credential y external location
-> 8 9
++ Sirven para que Unity Catalog llegue a un bucket tuyo.
++ ~ Storage credential: la llave
++ La identidad con la que se entra en el bucket.
++ ~ External location: la puerta
++ Una ruta concreta (`s3://empresa/raw/`) más la llave que la abre. Los permisos se dan sobre la puerta.

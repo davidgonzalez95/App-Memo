@@ -1,28 +1,49 @@
 # Parámetros de job
-> 1 2
-+ Se leen en el notebook con **dbutils.widgets.get("nombre")**.
++ Valores que puedes cambiar al lanzar el job, sin tocar el código.
++ ~ Se definen en el job
++ $ parameters:
++ $   - name: entorno
++ $     default: dev
++ ~ Se leen en el notebook
++ $ entorno = dbutils.widgets.get("entorno")
 
 # Parámetros de job frente a base_parameters
-+ **Parámetros de job**: los ven todas las tareas · **base_parameters**: solo esa tarea.
++ ~ Parámetros de job
++ Los ven **todas** las tareas.
++ ~ base_parameters
++ Solo los ve **esa** tarea.
 
 # {{…}} dynamic value references
-+ Se rellenan **al arrancar** el run: {{job.run_id}}, **{{job.start_time.iso_date}}**, {{job.parameters.x}}, {{tasks.contar.values.n}}.
++ Son huecos que Databricks **rellena al arrancar** el job.
++ ~ La fecha de inicio
++ $ {{job.start_time.iso_date}}
++ ~ El número de la ejecución
++ $ {{job.run_id}}
++ ~ Un parámetro del job
++ $ {{job.parameters.entorno}}
++ ~ Un dato que dejó otra tarea
++ $ {{tasks.contar.values.n_filas}}
 
 # Recargar un día sin tocar el código
-> a7:0
-+ **Run now with different parameters** con otra fecha.
++ 1. El job tiene un parámetro `fecha`.
++ 2. Pulsas **Run now with different parameters** y escribes el día que quieres.
++ No hay que copiar el job ni cambiar el notebook.
 
 # Enunciado → trigger o ajuste
 > 5
 
 # Mismo nombre en parámetro de job y de tarea
-+ **Gana el del job**. Mejor no repetir nombres.
++ **Gana el del job.** Para no liarte, ponles nombres distintos.
 
 # Parámetros en el notebook son texto
-+ dbutils.widgets.get devuelve **texto**: "500". Para sumar, **int(...)**.
-+ Otras referencias: **{{job.name}}**, {{job.run_id}}: se rellenan al arrancar cada ejecución.
++ Siempre llegan como **texto**, aunque escribas un número.
++ $ n = dbutils.widgets.get("limite")
++ $ # "500"
++ $ n = int(n)
++ $ # 500
 
 # Parámetro de job frente a task value
-+ **Parámetro**: se sabe al arrancar (por defecto o Run now with different parameters, solo para esa ejecución).
-+ **Task value**: lo deja una tarea mientras el job corre.
-+ Recargar varios días en una ejecución: **For each** con las fechas y day = {{input}}.
++ ~ Parámetro
++ Se sabe **antes** de arrancar. Por ejemplo, la fecha que quieres cargar.
++ ~ Task value
++ Se sabe **durante** el job, porque lo calcula una tarea. Por ejemplo, cuántas filas ha leído.

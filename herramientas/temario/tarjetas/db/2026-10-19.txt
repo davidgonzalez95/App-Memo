@@ -1,8 +1,11 @@
 # ETL nocturno de 2 horas al menor coste
-+ **Job compute** creado para cada run, no un all-purpose encendido ni un SQL warehouse.
++ **Job compute.** Se crea para esa ejecución, cuesta menos por hora y se borra al acabar.
++ Un all-purpose es más caro y se quedaría encendido. Un SQL warehouse solo sirve para SQL.
 
 # Librería Scala con init script
-+ **Compute clásico** (job compute): serverless no admite Scala ni init scripts propios.
++ **Compute clásico**, por ejemplo job compute.
++ Serverless no admite Scala ni init scripts propios.
 
 # Varios workspaces con las mismas tablas y permisos
-+ Asignarles **el mismo metastore** de Unity Catalog de esa región.
++ Conéctalos **al mismo metastore** de Unity Catalog.
++ Hay uno por región, y todos los workspaces conectados ven las mismas tablas con los mismos permisos. No hay que copiar nada.

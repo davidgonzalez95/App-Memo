@@ -2,12 +2,19 @@
 > 1
 
 # Upstream failed
-+ **No es un error de esa tarea**: falló otra de la que depende, más arriba en el DAG.
++ Significa «falló **algo anterior**». Esta tarea ni siquiera llegó a empezar.
++ No busques el error aquí: sube por el DAG hasta la primera tarea que pone **Failed**.
 
 # Repair run
-> 3
-+ Repite **las fallidas y sus dependientes**; reutiliza las que acabaron bien. Se pueden cambiar parámetros.
++ Repite **solo lo que falló y lo que dependía de ello**. Lo que ya salió bien no se toca.
++ | Tarea | Antes | Repair run
++ | ingesta | bien | no se repite
++ | limpiar | **falló** | se repite
++ | agregar | no corrió | corre
++ | informe | no corrió | corre
 
 # Avisos de un job
-+ Al empezar, acabar bien, fallar, pasar el **umbral de duración** o con retraso en streaming.
-+ A **email, Slack, Teams, PagerDuty o webhook** (una URL que recibe el aviso).
++ ~ Cuándo
++ Al empezar, al acabar bien, al fallar o si tarda más de lo normal.
++ ~ Dónde
++ Email, Slack, Teams, PagerDuty o un webhook (una dirección web que recibe el aviso).

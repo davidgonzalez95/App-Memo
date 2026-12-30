@@ -1,11 +1,13 @@
 # Ficheros que deben sobrevivir al DROP
-+ Tabla **external** con **LOCATION**.
++ Una tabla **external**, creada con LOCATION. Al borrarla solo desaparece su nombre.
 
 # Mínimo para SELECT en una tabla
-+ **USE CATALOG, USE SCHEMA y SELECT**. Y los permisos, mejor a **grupos**.
++ Tres permisos: **USE CATALOG**, **USE SCHEMA** y **SELECT**. Mejor darlos a un grupo que a cada persona.
 
 # Creó la tabla y nadie le dio permisos: ¿puede dar SELECT?
-+ **Sí**: el **owner** tiene todos los privilegios sobre su objeto.
++ **Sí.** Quien crea la tabla es su **dueño** (owner), y el dueño puede hacer de todo y dar permisos.
 
 # Cláusula ABAC que elige las columnas etiquetadas
-+ **MATCH COLUMNS has_tag('pii') AS c** (y luego ON COLUMN c).
++ $ MATCH COLUMNS has_tag('pii') AS c
++ $ ON COLUMN c
++ Busca las columnas con la etiqueta pii, las llama **c** y pone la máscara en c.

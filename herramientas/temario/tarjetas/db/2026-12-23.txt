@@ -1,14 +1,25 @@
 # mode: development frente a production
-> 3
++ ~ development: para probar
++ Pone **[dev ana]** delante del nombre del job y deja los horarios **en pausa**.
++ ~ production: para lo de verdad
++ El job se llama por su nombre, corre a sus horas y se comprueba que estás en la rama correcta.
 
 # ¿Por qué cinco ingenieros no se pisan en dev?
-+ El prefijo **[dev usuario]** separa sus jobs, y los **triggers pausados** evitan que se lancen solos.
++ Con `mode: development`, cada uno tiene **su propia copia** del job: `[dev ana] carga`, `[dev luis] carga`…
++ Y como los horarios están en pausa, ninguna se lanza sola.
 
 # run_as en prod
-+ El job corre como un **service principal** («usuario robot»): no falla si quien lo desplegó se va.
++ Dice **con qué identidad** corre el job. En producción se usa un **service principal**: un usuario que no es una persona.
++ Así el job sigue funcionando aunque quien lo creó se vaya de la empresa.
 
 # git.branch en production
-+ Rechaza el despliegue si no estás en esa rama (salvo **--force**).
++ Es la rama desde la que se permite desplegar, normalmente **main**.
++ Si estás en otra, el despliegue se para. Solo se salta con `--force`.
 
 # Flujo típico de CI/CD
-> 5 6 7
++ ~ 1. dev
++ Ana despliega desde su rama y prueba.
++ ~ 2. test
++ Abre una pull request. Se despliega solo en test y se pasan las pruebas.
++ ~ 3. prod
++ Se aprueba y se junta con main. Se despliega solo en prod.

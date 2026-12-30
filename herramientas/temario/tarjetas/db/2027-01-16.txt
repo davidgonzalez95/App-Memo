@@ -1,11 +1,13 @@
 # Todos ven la tabla, solo RR. HH. el email completo
-+ **Column mask** con **is_account_group_member**, no una copia de la tabla.
++ Una **column mask** en la columna email: la función mira si el usuario es de RR. HH.
++ No hagas una copia de la tabla sin el email: tendrías que mantener las dos.
 
 # Cada responsable ve solo su región
-+ **Row filter**: función que devuelve **BOOLEAN**.
++ Un **row filter**: una función que dice, fila a fila, si se ve o no (true o false).
 
 # Enmascarar columnas etiquetadas en cientos de tablas, también nuevas
-+ **Política ABAC** en el catálogo que casa con la etiqueta.
++ Una **política ABAC** en el catálogo. Se escribe una vez y se aplica a todo lo que lleve la etiqueta.
++ Con máscaras normales habría que ir tabla por tabla.
 
 # Máscara y dashboard
-+ El usuario fuera del grupo ve **el valor enmascarado**: los dashboards no se saltan la máscara.
++ El dashboard **también** enseña el valor tapado. La máscara está en la tabla, así que se aplica entres por donde entres.

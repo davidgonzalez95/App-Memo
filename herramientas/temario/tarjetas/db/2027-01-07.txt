@@ -1,32 +1,60 @@
 # Las tres llaves para leer una tabla
-> 1
-+ **USE CATALOG + USE SCHEMA + SELECT**. Sin las dos primeras el SELECT falla.
++ Es como entrar en un edificio, en una planta y en un despacho.
++ ~ USE CATALOG | entrar en el catálogo
++ ~ USE SCHEMA | entrar en el esquema
++ ~ SELECT | leer la tabla
++ $ GRANT USE CATALOG
++ $ ON CATALOG ventas TO `analistas`;
++ $ GRANT USE SCHEMA
++ $ ON SCHEMA ventas.gold TO `analistas`;
++ $ GRANT SELECT
++ $ ON TABLE ventas.gold.resumen
++ $ TO `analistas`;
++ Si falta una de las tres, no se puede leer.
 
 # Herencia de privilegios
-> 3
-+ Baja a todo lo de dentro, **también a lo que se cree después**.
++ Un permiso **baja** a todo lo que hay dentro.
++ $ GRANT SELECT
++ $ ON SCHEMA ventas.gold TO `analistas`;
++ Con esto leen todas las tablas de gold, **también las que se creen mañana**.
 
 # GRANT y REVOKE
-> 5
-+ GRANT … **TO**, REVOKE … **FROM**.
++ ~ Dar un permiso: TO
++ $ GRANT SELECT ON TABLE t TO `analistas`;
++ ~ Quitarlo: FROM
++ $ REVOKE SELECT ON TABLE t FROM `analistas`;
++ ~ Ver quién lo tiene
++ $ SHOW GRANTS ON TABLE t;
 
 # REVOKE de un SELECT heredado
-+ Revocarlo en la tabla **no lo quita**: solo quita lo dado **en ese nivel**.
++ Diste SELECT en el **esquema**. Quitarlo en una **tabla** no hace nada: el permiso sigue llegando desde arriba.
++ Quítalo donde lo diste, en el esquema, y dalo solo en las tablas que quieras.
 
 # Privilegios frecuentes
 > 7
 + En Unity Catalog todo está **cerrado por defecto**. Mejor dar permisos a **grupos**.
 
 # ¿Puede pasar su SELECT a otro?
-+ No: en Unity Catalog **no hay WITH GRANT OPTION**. Dan permisos el **owner**, quien tenga **MANAGE** y un **metastore admin**.
++ **No.** Tener un permiso no te deja repartirlo.
++ Lo pueden dar el **dueño** del objeto (owner), quien tenga **MANAGE** y el administrador del metastore.
 
 # Leer y crear vistas
-+ Leer: **SELECT en la vista** (+ USE CATALOG y USE SCHEMA); no hace falta SELECT en las tablas de debajo.
-+ Crear vistas: **CREATE TABLE** en el esquema.
++ ~ Leer una vista
++ SELECT **en la vista**, y poder entrar en su catálogo y su esquema. No hace falta permiso en las tablas de debajo.
++ ~ Crear una vista
++ **CREATE TABLE** en el esquema.
 
 # EXECUTE, READ VOLUME, BROWSE, CREATE CATALOG
-+ **EXECUTE**: usar una función. **READ VOLUME / WRITE VOLUME**: ficheros de un volumen. **BROWSE**: ver metadatos sin leer datos. **CREATE CATALOG**: en el metastore.
++ ~ EXECUTE | usar una función
++ ~ READ VOLUME | leer ficheros de un volumen
++ ~ WRITE VOLUME | subirlos y borrarlos
++ ~ BROWSE | ver que algo existe, sin leer sus datos
++ ~ CREATE CATALOG | crear catálogos
 
 # A quién se da un GRANT
-+ Grupos **de la cuenta** (no los locales del workspace), usuarios por su email y service principals por su **application ID**, entre comillas invertidas.
-+ Varios privilegios con comas: GRANT SELECT, MODIFY ON TABLE t TO `g`. Fuera del grupo pierdes lo del grupo; lo dado a ti directamente sigue.
++ Mejor a **grupos** que a personas. Y grupos de la **cuenta**, no los de un solo workspace.
++ ~ Grupo | `analistas`
++ ~ Persona | su email
++ ~ Service principal | su application ID
++ Se escriben entre comillas invertidas.
++ Si alguien sale del grupo, pierde lo del grupo, pero no lo que se le dio a su nombre.

@@ -1,8 +1,16 @@
 # Primer valor que no sea NULL, y si no, un texto
-+ F.**coalesce**("email", "phone", **F.lit("none")**): el texto fijo va con lit.
++ Con **coalesce**. El texto fijo va dentro de **F.lit**, porque sin él Spark buscaría una columna con ese nombre.
++ $ F.coalesce("email", "phone",
++ $            F.lit("none"))
 
 # Contar filas tras un inner join
-+ 10 pedidos, 3 sin cliente, claves únicas en clientes → **7**: los sin pareja desaparecen.
++ Un inner join solo deja las filas **con pareja**.
++ Hay 10 pedidos y 3 no tienen cliente. Quedan **7**.
++ Vale si cada cliente está una sola vez. Si hay clientes repetidos, saldrían más.
 
 # fillna(0) no toca las columnas de texto
-+ fillna solo rellena las columnas **del mismo tipo que el valor**. Para texto: fillna("x") o un diccionario.
++ 0 es un número, así que solo rellena columnas **de números**. Para las de texto, dale un texto:
++ $ df.fillna("sin dato")
++ O cada columna con lo suyo:
++ $ df.fillna({"total": 0,
++ $            "pais": "ES"})

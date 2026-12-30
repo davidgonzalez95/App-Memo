@@ -1,15 +1,28 @@
 # Juntar por varias claves
-+ Lista de nombres: v.join(o, **["tienda", "fecha"]**).
-+ Con menos claves de las necesarias, las filas **se multiplican**.
++ Pasa una lista con los nombres.
++ $ v.join(o, ["tienda", "fecha"])
++ Si unes solo por tienda, cada venta se junta con **todas** las fechas de esa tienda y las filas se multiplican.
 
 # Claves con nombres distintos
-+ Expresión con **&** y cada condición entre **paréntesis**: (p.id_cli == c.id) & (p.pais == c.pais).
-+ and / or de Python dan error.
++ Escribe la condición, con cada parte entre **paréntesis** y unidas con **&**.
++ $ p.join(c,
++ $   (p.id_cli == c.id) &
++ $   (p.pais == c.pais))
++ Con `and` da error.
 
 # AMBIGUOUS_REFERENCE tras un join
-> 4
-+ Arreglo: unir por nombre ("id"), elegir v.id o quitar una con **.drop(o.id)**.
++ Hay **dos columnas con el mismo nombre** y Spark no sabe cuál quieres. Pasa al unir con `v.id == o.id`.
++ Tres arreglos:
++ ~ Unir por el nombre: queda una sola
++ $ v.join(o, "id")
++ ~ Quitar una de las dos
++ $ v.join(o, v.id == o.id).drop(o.id)
++ ~ Decir de qué tabla la quieres
++ $ .select(v.id)
 
 # USING en SQL
-+ JOIN ... **USING (tienda, fecha)** = pasar el nombre en PySpark: una sola copia de la clave.
-+ Con ON ... salen dos copias.
++ Une por columnas que se llaman igual en las dos tablas y deja **una sola copia**.
++ $ SELECT * FROM ventas
++ $ JOIN objetivos
++ $ USING (tienda, fecha);
++ Con `ON v.tienda = o.tienda` salen las dos copias.

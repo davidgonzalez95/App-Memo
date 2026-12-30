@@ -1,15 +1,25 @@
 # Spark es perezoso
-+ filter, join o withColumn solo apuntan la receta; nada corre hasta una **acción** (count, show, write).
-+ Cada acción repite la receta entera desde la fuente.
++ filter, join o withColumn **no hacen nada** todavía: Spark solo apunta la receta.
++ Empieza a trabajar con una **acción**: `count()`, `show()` o escribir la tabla.
++ Y cada acción repite **toda la receta** desde el principio.
 
 # cache()
-> 2
-+ Solo marca: guarda al llegar la **primera acción**. Compensa solo si se **reutiliza**; al acabar, **unpersist()**.
-+ persist() deja elegir dónde (memoria, disco o ambos). En serverless no hay caché de DataFrames.
++ Guarda el resultado en memoria para no calcularlo dos veces.
++ $ df.cache()
++ $ df.count()      # calcula y guarda
++ $ df.show()       # ya lo lee de memoria
++ $ df.unpersist()  # libera la memoria
++ Solo vale la pena si vas a usar df **varias veces**. En serverless no está disponible.
 
 # Cambiar el umbral de broadcast
-+ spark.conf.set("**spark.sql.autoBroadcastJoinThreshold**", 50 * 1024 * 1024). **-1** lo desactiva.
++ Por defecto Spark copia tablas de hasta 10 MB. Para subirlo a 50 MB:
++ $ limite = 50 * 1024 * 1024
++ $ spark.conf.set(
++ $   "spark.sql."
++ $   "autoBroadcastJoinThreshold",
++ $   limite)
++ Con **-1** lo desactivas.
 
 # Medir si un ajuste mejoró
-+ Misma consulta y mismos datos, antes y después, frente a una **baseline**.
-+ En la Spark UI: duración, shuffle read/write, **spill** a disco y tipo de join.
++ Mide **antes y después** con la misma consulta y los mismos datos. La medida de antes es la **baseline**.
++ En la Spark UI mira cuánto tarda, cuántos datos mueve (shuffle) y si escribe en disco por falta de memoria (**spill**).

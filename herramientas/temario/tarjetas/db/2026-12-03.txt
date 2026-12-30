@@ -1,31 +1,49 @@
 # Tipos de tarea de un job
-> 2
++ ~ Notebook, Python script o wheel
++ Tu código. En serverless o en un cluster.
++ ~ SQL
++ Una consulta, un fichero .sql, un dashboard o una alerta. En un **SQL warehouse**.
++ ~ dbt
++ Un proyecto dbt. Su SQL también corre en un SQL warehouse.
++ ~ Pipeline
++ Un pipeline entero, con las máquinas del pipeline.
++ ~ Run Job
++ **Otro job** entero, con las máquinas de ese job.
 
 # Tarea SQL
-+ Necesita un **SQL warehouse**, no un cluster.
++ Ejecuta una consulta, un fichero .sql, un dashboard o una alerta.
++ Corre en un **SQL warehouse**, no en un cluster normal.
 
 # Ejecutar un pipeline como paso del job
-+ Tarea de tipo **Pipeline**, no un notebook que lo llame.
++ Añade al job una tarea de tipo **Pipeline** y elige el pipeline.
++ No hace falta un notebook que lo llame: la tarea lo lanza y espera a que acabe.
 
 # Run Job
-+ Reutiliza **otro job entero** como un paso: evita copiar sus tareas.
++ Un tipo de tarea que lanza **otro job entero**.
++ Si varios jobs necesitan los mismos pasos, los pones en un job aparte y los demás lo llaman, sin copiar tareas.
 
 # Job cluster frente a all-purpose
-+ **Job cluster**: se crea para el job y se borra al acabar; más barato.
-+ All-purpose: el interactivo de los notebooks. En producción, job cluster o **serverless**.
++ ~ Job cluster
++ Se crea para el job y se borra al acabar. **Más barato**, para producción.
++ ~ All-purpose
++ El que usas al trabajar en notebooks. Se queda encendido y cuesta más.
 
 # Parámetros de una tarea Python script
-+ La lista **parameters** llega como argumentos de línea de comandos: se leen con **sys.argv** o argparse.
-+ dbutils.widgets.get es para notebooks.
++ Llegan como una lista de textos, igual que al lanzar un programa en la terminal.
++ $ import sys
++ $ fecha = sys.argv[1]
++ `dbutils.widgets.get` es para **notebooks**, aquí no sirve.
 
 # Tarea Pipeline frente a notebook que lanza el pipeline por la API
-+ La tarea **Pipeline espera** a que acabe la actualización: lo siguiente lee datos ya cargados.
-+ Un notebook que solo la lanza termina antes y lo siguiente puede leer datos viejos.
++ ~ Tarea Pipeline
++ **Espera** a que el pipeline acabe. La tarea siguiente lee datos ya cargados.
++ ~ Notebook que solo lo lanza
++ Termina enseguida, con el pipeline aún en marcha. La siguiente puede leer datos **viejos**.
 
 # Run Job: si el otro job falla
-+ La tarea Run Job **falla** también (refleja cómo acabó el otro job).
-+ Con **job_parameters** le pasa valores a los parámetros del otro job.
++ La tarea también **falla**, y las que dependen de ella no corren.
++ Puedes pasarle valores al otro job con `job_parameters`.
 
 # ¿Un job cluster se comparte entre jobs?
-+ No: lo comparten las **tareas de su job**, no otros jobs. Se borra al acabar la ejecución.
-+ Cada tarea elige su cómputo: en un mismo job puede haber job cluster, serverless y SQL warehouse.
++ **No.** Lo comparten las tareas de **su** job, y se borra al acabar.
++ Dentro de un mismo job, cada tarea puede usar algo distinto: una el job cluster, otra serverless y otra un SQL warehouse.

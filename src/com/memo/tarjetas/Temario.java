@@ -5,7 +5,6 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.style.BackgroundColorSpan;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.text.style.TypefaceSpan;
@@ -166,6 +165,7 @@ public class Temario {
     // ---------------- Texto con marcas ----------------
 
     public static CharSequence rico(Context c, String x) {
+        x = parejas(x);
         SpannableStringBuilder sb = new SpannableStringBuilder();
         int bIni = -1, iIni = -1, cIni = -1;
         for (int k = 0; k < x.length(); k++) {
@@ -177,20 +177,27 @@ public class Temario {
                 if (iIni < 0) iIni = sb.length();
                 else { if (sb.length() > iIni) sb.setSpan(new StyleSpan(Typeface.ITALIC), iIni, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); iIni = -1; }
             } else if (ch == '\u0003') {
-                if (cIni < 0) { cIni = sb.length(); sb.append('\u2009'); }
+                if (cIni < 0) cIni = sb.length();
                 else {
-                    sb.append('\u2009');
-                    if (sb.length() > cIni) {
-                        sb.setSpan(new TypefaceSpan("monospace"), cIni, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        sb.setSpan(new BackgroundColorSpan(UI.PIEDRA), cIni, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        sb.setSpan(new ForegroundColorSpan(UI.VERDE), cIni, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    }
+                    if (sb.length() > cIni) mono(sb, cIni, acento());
                     cIni = -1;
                 }
             } else sb.append(ch);
         }
         return sb;
     }
+
+    /** Código dentro de una frase: letra de máquina en su color, sin fondo (al partirse la línea, el fondo quedaba cortado). */
+    static void mono(SpannableStringBuilder sb, int ini, int color) {
+        sb.setSpan(new TypefaceSpan("monospace"), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new android.text.style.RelativeSizeSpan(0.92f), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new ForegroundColorSpan(color), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+
+    static final java.util.regex.Pattern PAREJA = java.util.regex.Pattern.compile("(?<=^|[·,(] )([^\\s·,()]{1,11}) → ([^\\s·,()]{1,11})(?=$| ·|[,.)])");
+
+    /** «du → dich» no se parte entre dos líneas. */
+    static String parejas(String x) { return x.indexOf('→') < 0 ? x : PAREJA.matcher(x).replaceAll("$1\u00A0→\u00A0$2"); }
 
     /** ¿Todo el texto en negrita? Entonces es un titulillo. */
     static boolean todoNegrita(String x) {
@@ -202,11 +209,19 @@ public class Temario {
     /** Pinta los bloques de un día (o de sus soluciones) en la columna. */
     /** Color del día que se está pintando (titulillos, cajas, código); por defecto el verde de Memo. */
     static int acento = 0;
+    /** Letra de los párrafos y listas: 15,5 en la hoja del día; en las tarjetas, la de la respuesta. */
+    static float letra = 15.5f;
     static int acento() { return acento != 0 ? acento : UI.VERDE; }
 
     public static void pinta(Activity a, LinearLayout caja, JSONArray bl, int color) {
         acento = color;
         try { pinta(a, caja, bl); } finally { acento = 0; }
+    }
+
+    /** Los bloques del día en el reverso de una tarjeta, con la letra de la respuesta. */
+    static void pintaTarjeta(Activity a, LinearLayout caja, JSONArray bl, int color, float sp) {
+        letra = sp;
+        try { pinta(a, caja, bl, color); } finally { letra = 15.5f; }
     }
 
     public static void pinta(Activity a, LinearLayout caja, JSONArray bl) {
@@ -225,13 +240,13 @@ public class Temario {
                 v = tv;
                 arriba = primero ? 14 : 26;
             } else if (t.equals("p")) {
-                TextView tv = UI.texto(a, "", 15.5f, UI.TINTA);
+                TextView tv = UI.texto(a, "", letra, UI.TINTA);
                 tv.setText(rico(a, x));
                 tv.setLineSpacing(UI.dp(a, 5), 1.1f);
                 v = tv;
             } else if (t.equals("li")) {
                 v = punto(a, x);
-                arriba = 6;
+                arriba = letra > 15.5f ? primero ? 18 : 12 : 6;
             } else if (t.equals("tabla")) {
                 v = tabla(a, o.optJSONArray("filas"));
                 arriba = 14;
@@ -287,17 +302,54 @@ public class Temario {
         if (negrita) resto = resto.substring(2);
         LinearLayout f = UI.fila(a);
         f.setGravity(Gravity.TOP);
-        TextView mk = UI.texto(a, marca.equals("•") ? "\u2022" : marca, 15.5f, marca.equals("•") ? acento() : UI.GRIS);
+        TextView mk = UI.texto(a, marca.equals("•") ? "\u2022" : marca, letra, marca.equals("•") ? acento() : UI.GRIS);
         if (marca.length() > 1) mk.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         f.addView(mk, new LinearLayout.LayoutParams(UI.dp(a, marca.length() > 2 ? 30 : 24), ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView tv = UI.texto(a, "", 15.5f, UI.TINTA);
+        TextView tv = UI.texto(a, "", letra, UI.TINTA);
         tv.setText(rico(a, resto));
         tv.setLineSpacing(UI.dp(a, 4), 1.1f);
         f.addView(tv, UI.lpPeso(1f));
         return f;
     }
 
-    /** Código sin deslizar de lado: la letra se encoge (12,5 → 9 sp) hasta que cabe la línea más larga; si aún no cabe, parte las líneas. */
+    /**
+     * Las líneas de código que no caben en `max` letras: el comentario del final baja a su propia línea, sin los
+     * espacios que lo alineaban, y lo que siga sin caber se parte por un espacio, con sangría (y con su «--» o «#»
+     * si es un comentario). Así no salta un «--» a un lado y su texto al otro.
+     */
+    static String encaja(String x, int max) {
+        StringBuilder r = new StringBuilder();
+        for (String l : x.split("\n", -1)) {
+            if (l.length() > max) {
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("^(\\s*)(\\S.*?)\\s+((?:--|#|→|←) .*)$").matcher(l);
+                if (m.find() && !m.group(2).startsWith("--") && !m.group(2).startsWith("#")) {
+                    parte(r, m.group(1) + m.group(2), max);
+                    l = m.group(1) + m.group(3);
+                }
+            }
+            parte(r, l, max);
+        }
+        return r.length() > 0 ? r.substring(0, r.length() - 1) : "";
+    }
+
+    private static void parte(StringBuilder r, String l, int max) {
+        int s = 0;
+        while (s < l.length() && l.charAt(s) == ' ') s++;
+        String t = l.substring(s), marca = t.startsWith("-- ") ? "-- " : t.startsWith("# ") ? "# " : "";
+        String sangria = l.substring(0, Math.min(s, max / 3)) + (marca.isEmpty() ? "    " : marca);
+        while (l.length() > max) {
+            int c = l.lastIndexOf(' ', max);
+            int ini = 0;
+            while (ini < l.length() && l.charAt(ini) == ' ') ini++;
+            if (c <= ini + marca.length()) break;   // una palabra más larga que la línea: la parte el propio texto
+            r.append(l.substring(0, c).replaceAll("\\s+$", "")).append('\n');
+            l = sangria + l.substring(c + 1).trim();
+        }
+        r.append(l).append('\n');
+    }
+
+    /** Código sin deslizar de lado: la letra se encoge (12,5 → 11 sp) hasta que cabe la línea más larga; si aún no cabe, se parten las líneas (`encaja`).
+     *  Los dibujos con líneas y las tablas en comentarios no se pueden partir: ahí la letra baja lo que haga falta, hasta 9. */
     static View codigo(Activity a, String x) {
         LinearLayout f = UI.fila(a);
         f.setBackground(UI.redondo(UI.PAPEL, 10, a));
@@ -314,7 +366,10 @@ public class Temario {
         float ancho = 0;
         for (String l : x.split("\n")) ancho = Math.max(ancho, pt.measureText(l));
         if (ancho > libre) {
-            float sp = Math.max(9f, 12.5f * libre / ancho);
+            boolean dibujo = x.indexOf('│') >= 0 || x.indexOf('├') >= 0 || x.indexOf('─') >= 0 || x.contains(" | ");
+            float sp = Math.max(dibujo ? 9f : 11f, 12.5f * libre / ancho * 0.995f);
+            pt.setTextSize(tv.getPaint().getTextSize() * sp / 12.5f);
+            tv.setText(encaja(x, Math.max(12, (int) (libre / pt.measureText("0")))));
             tv.setTextSize(sp * UI.ESCALA);
         }
         f.addView(tv, UI.lpPeso(1f));
@@ -446,12 +501,15 @@ public class Temario {
         float[][] mide(float k) {
             float[] min = new float[nc], nat = new float[nc];
             android.text.TextPaint p = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            p.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            Typeface tf = Typeface.create("sans-serif-medium", Typeface.BOLD);
             for (int i = 0; i < filas.size(); i++) {
                 p.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, tam.sp(i) * k, getResources().getDisplayMetrics()));
                 TextView[] f = filas.get(i);
                 for (int j = 0; j < nc; j++) {
                     String x = f[j].getText().toString();
+                    // Las letras de máquina (nombres de código) son más anchas.
+                    CharSequence cs = f[j].getText();
+                    p.setTypeface(cs instanceof Spanned && ((Spanned) cs).getSpans(0, cs.length(), TypefaceSpan.class).length > 0 ? Typeface.MONOSPACE : tf);
                     float pad = f[j].getPaddingLeft() + f[j].getPaddingRight() + 1;
                     for (String w : x.split("\\s+")) min[j] = Math.max(min[j], p.measureText(w) + pad);
                     nat[j] = Math.max(nat[j], p.measureText(x) + pad);
@@ -900,21 +958,50 @@ public class Temario {
         return r;
     }
 
-    /** Texto con **negrita** de las tarjetas. */
+    /** Texto con **negrita** y `código` de las tarjetas. */
     public static CharSequence negritas(String x, int color) {
         SpannableStringBuilder sb = new SpannableStringBuilder();
+        x = parejas(x);
         // Guion que no se separa de su terminación al partir la línea (-em, -er).
         x = x.replaceAll("(^|[\\s*(])-(?=\\p{L})", "$1\u2011");
         String[] p = x.split("\\*\\*", -1);
         for (int i = 0; i < p.length; i++) {
             int ini = sb.length();
-            sb.append(p[i]);
+            String[] q = p[i].split("`", -1);
+            for (int k = 0; k < q.length; k++) {
+                int m = sb.length();
+                sb.append(q[k]);
+                if (k % 2 == 1 && sb.length() > m) mono(sb, m, color != 0 ? color : acento());
+            }
             if (i % 2 == 1) {
                 sb.setSpan(new StyleSpan(Typeface.BOLD), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 if (color != 0) sb.setSpan(new ForegroundColorSpan(color), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
         return sb;
+    }
+
+    /** Un ejemplo de una tarjeta («= frase | traducción»): la frase y, debajo y en gris, lo que significa, con una raya fina a la izquierda. */
+    static View ejemplo(Activity a, String x, float sp, int color) {
+        String[] p = x.substring(1).split("\\|", 2);
+        LinearLayout f = UI.fila(a);
+        View raya = new View(a);
+        raya.setBackgroundColor(mezcla(color, UI.BLANCO, 0.55f));
+        f.addView(raya, new LinearLayout.LayoutParams(UI.dp(a, 2), ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout c = UI.columna(a);
+        c.setPadding(UI.dp(a, 12), 0, 0, 0);
+        TextView t = UI.texto(a, "", sp, UI.TINTA);
+        t.setText(negritas(p[0].trim(), color));
+        t.setLineSpacing(UI.dp(a, 2), 1.05f);
+        c.addView(t);
+        if (p.length > 1 && !p[1].trim().isEmpty()) {
+            TextView s = UI.texto(a, "", sp * 0.86f, UI.GRIS);
+            s.setText(negritas(p[1].trim(), UI.GRIS));
+            c.addView(s);
+            UI.margen(s, a, 0, 2, 0, 0);
+        }
+        f.addView(c, UI.lpPeso(1));
+        return f;
     }
 
     /** Lista de dos columnas de una tarjeta («~ palabra | significado»): la palabra en negrita y su color, el significado al lado, una fila por palabra.
@@ -929,8 +1016,24 @@ public class Temario {
         // La primera columna mide lo que su palabra más larga; si pasa del 60 % del ancho, se encoge su letra para no partir palabras.
         float tope = Plataforma.anchoHoja(a) * 0.6f - UI.dp(a, 16), spIzq = ancho > tope ? sp * tope / ancho * 0.98f : sp;
         int w = (int) Math.ceil(Math.min(ancho, tope)) + UI.dp(a, 18);
+        // Si las palabras ocupan casi media pantalla y algún significado no cabe al lado en una línea, va debajo de su palabra.
+        float hoja = Plataforma.anchoHoja(a) - UI.dp(a, 48);
+        boolean debajo = false;
+        if (ancho > hoja * 0.42f) for (String x : todas) if (x.startsWith("~") && x.contains("|")) {
+            m.setTypeface(Typeface.DEFAULT);
+            if (m.getPaint().measureText(x.substring(x.indexOf('|') + 1).trim().replaceAll("[*`]", "")) > hoja - w) debajo = true;
+        }
         for (String x : filas) {
             String[] p = x.substring(1).split("\\|", 2);
+            if (debajo) {
+                TextView t = UI.texto(a, p[0].trim(), sp, color), s = UI.texto(a, "", sp, UI.TINTA);
+                t.setTypeface(tf);
+                s.setText(negritas(p[1].trim(), color));
+                caja.addView(t);
+                if (caja.getChildCount() > 1) UI.margen(t, a, 0, 10, 0, 0);
+                caja.addView(s);
+                continue;
+            }
             TextView t = UI.texto(a, p[0].trim(), spIzq, color);
             t.setTypeface(tf);
             TextView s = UI.texto(a, "", sp, UI.TINTA);

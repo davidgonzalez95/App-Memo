@@ -1,23 +1,48 @@
 # Las cuatro opciones de cómputo de una tarea
-> 2
++ ~ Job cluster
++ Se crea para el job y se borra al acabar. En el código: `job_cluster_key`.
++ ~ Serverless
++ No se pone ningún cluster. Arranca en segundos.
++ ~ All-purpose
++ Un cluster que ya existe: `existing_cluster_id`. Para probar; en producción sale más caro.
++ ~ SQL warehouse
++ Para tareas SQL y dbt: `warehouse_id`.
 
 # Compartir un job cluster entre tareas
-> 3
-+ Se define una vez en **job_clusters** y cada tarea lo nombra con **job_cluster_key**.
++ Lo defines una vez con un nombre y cada tarea dice ese nombre.
++ $ job_clusters:
++ $   - job_cluster_key: etl
++ $     new_cluster: ...
++ $ tasks:
++ $   - task_key: limpiar
++ $     job_cluster_key: etl
++ $   - task_key: unir
++ $     job_cluster_key: etl
++ Se enciende una vez, lo usan las dos y se borra al acabar.
 
 # Librerías en serverless para jobs
-+ Scripts y wheels en serverless llevan sus librerías en un **entorno** (**environments** + **environment_key**), no en las libraries de un cluster.
++ En serverless no hay un cluster donde instalarlas. Para scripts y wheels se ponen en un **entorno** (`environments`), y la tarea lo nombra con `environment_key`.
 
 # ¿Qué es una política de cómputo?
-> 4
-+ Sin permiso para crear clusters libres, solo se pueden crear con políticas en las que tienes **CAN USE**.
++ Las **normas** que pone el administrador para crear clusters: qué máquinas, cuántos workers, qué etiquetas.
++ Si no puedes crear clusters libremente, solo puedes crearlos con una política sobre la que tengas **CAN USE**.
 
 # Leer una política: fixed, allowlist, range
-> 5 6
++ ~ fixed: un valor obligatorio
++ $ "cluster_type":
++ $   {"type": "fixed", "value": "job"}
++ ~ allowlist: elige uno de la lista
++ $ "node_type_id":
++ $   {"type": "allowlist",
++ $    "values": ["i3.xlarge", "i3.2xlarge"]}
++ ~ range: hasta un máximo
++ $ "autoscale.max_workers":
++ $   {"type": "range", "maxValue": 10}
 
 # ¿Un job cluster lo usan otros jobs o un notebook?
-> 7
++ **No.** Es solo de su job: lo comparten sus tareas y se borra al acabar.
++ Tampoco puedes conectar tu notebook a él para trabajar.
 
 # All-purpose para un job de producción
-> 8
-+ Mejor job cluster o serverless.
++ Funciona, pero cuesta más por hora y **no se apaga** al acabar el job.
++ Mejor un job cluster o serverless.
