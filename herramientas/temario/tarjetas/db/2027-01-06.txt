@@ -51,7 +51,8 @@
 + Se puede poner en el catálogo o en el esquema. Si está en los dos, manda el **esquema**.
 
 # Privilegios de una external location
-+ ~ READ FILES | leer ficheros por su ruta
-+ ~ WRITE FILES | escribirlos
-+ ~ CREATE EXTERNAL TABLE | crear tablas ahí
++ | Privilegio | Permite
++ | **READ FILES** | leer ficheros por su ruta
++ | **WRITE FILES** | escribirlos
++ | **CREATE EXTERNAL TABLE** | crear tablas ahí
 + Quien solo consulta una tabla no necesita nada de esto: le basta el permiso **sobre la tabla**.

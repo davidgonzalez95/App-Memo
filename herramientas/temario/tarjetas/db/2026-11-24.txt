@@ -25,6 +25,7 @@
 
 # rank frente a row_number
 + Cambia lo que hacen si hay **empate**. Con notas 10, 10 y 8:
-+ ~ rank | 1, 1, 3
-+ ~ row_number | 1, 2, 3
++ | Función | Resultado
++ | **rank** | 1, 1, 3
++ | **row_number** | 1, 2, 3
 + Para quedarte con **una sola** fila, row_number: con rank podrían salir dos con el 1.

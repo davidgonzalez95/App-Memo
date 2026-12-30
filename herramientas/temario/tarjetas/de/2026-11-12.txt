@@ -1,7 +1,9 @@
 # Presente de müssen, dürfen y sollen
-+ ~ müssen | tener que
-+ ~ dürfen | poder, tener permiso
-+ ~ sollen | deber, porque alguien lo dice
++ | Verbo | Significado
++ | **müssen** | tener que
++ | **dürfen** | poder, tener permiso
++ | **sollen** | deber, porque alguien lo dice
++ ~ Formas
 + | | müssen | dürfen | sollen
 + | ich | muss | darf | soll
 + | du | muss**t** | darf**st** | soll**st**

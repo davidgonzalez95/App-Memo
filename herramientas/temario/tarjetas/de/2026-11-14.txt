@@ -1,13 +1,14 @@
 # Las nueve preposiciones de dos casos
-+ ~ in | en, dentro de
-+ ~ an | junto a, pegado a
-+ ~ auf | encima, tocando
-+ ~ über | encima, sin tocar
-+ ~ unter | debajo de
-+ ~ vor | delante de
-+ ~ hinter | detrás de
-+ ~ neben | al lado de
-+ ~ zwischen | entre
++ | Preposición | Significado
++ | **in** | en, dentro de
++ | **an** | junto a, pegado a
++ | **auf** | encima, tocando
++ | **über** | encima, sin tocar
++ | **unter** | debajo de
++ | **vor** | delante de
++ | **hinter** | detrás de
++ | **neben** | al lado de
++ | **zwischen** | entre
 + Estás ahí (**Wo?**) → dativo. Vas ahí (**Wohin?**) → acusativo.
 + = Ich bin **in der** Küche. | Estoy en la cocina.
 + = Ich gehe **in die** Küche. | Voy a la cocina.
@@ -24,12 +25,11 @@
 
 # im, am, ins, ans
 + Son dos palabras juntas.
-+ ~ Dativo: estás ahí
-+ ~ im | in + dem
-+ ~ am | an + dem
-+ ~ Acusativo: vas ahí
-+ ~ ins | in + das
-+ ~ ans | an + das
++ | Forma | Viene de | Caso
++ | **im** | in + dem | dativo: estás ahí
++ | **am** | an + dem | dativo: estás ahí
++ | **ins** | in + das | acusativo: vas ahí
++ | **ans** | an + das | acusativo: vas ahí
 + ~ Ejemplos
 + = Ich bin **am** Meer. | Estoy en el mar.
 + = Ich fahre **ans** Meer. | Voy al mar.

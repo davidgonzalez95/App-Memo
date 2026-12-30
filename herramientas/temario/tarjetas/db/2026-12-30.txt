@@ -10,8 +10,9 @@
 
 # Más particiones de shuffle
 + Con más trozos, cada uno es más pequeño y cabe en memoria.
-+ ~ 2 TB en 200 trozos | 10 GB cada uno
-+ ~ 2 TB en 2000 trozos | 1 GB cada uno
++ | Reparto | Tamaño
++ | **2 TB en 200 trozos** | 10 GB cada uno
++ | **2 TB en 2000 trozos** | 1 GB cada uno
 + $ spark.conf.set(
 + $   "spark.sql.shuffle.partitions",
 + $   "2000")

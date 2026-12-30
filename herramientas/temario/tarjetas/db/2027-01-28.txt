@@ -41,8 +41,9 @@
 # Workspace bindings
 + Dicen **desde qué workspaces** se puede usar un catálogo.
 + Ejemplo: el catálogo prod solo se usa desde el workspace de prod, y desde dev solo se puede leer.
-+ ~ Permisos (GRANT) | quién
-+ ~ Bindings | desde dónde
++ | Qué es | Qué decide
++ | **Permisos (GRANT)** | quién
++ | **Bindings** | desde dónde
 + Hacen falta los dos.
 
 # Mismo usuario, distinto workspace

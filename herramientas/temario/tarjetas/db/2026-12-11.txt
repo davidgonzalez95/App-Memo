@@ -28,12 +28,13 @@
 + Puedes poner reintentos para que cada vuelta lo intente otra vez.
 
 # Operadores de If/else
-+ ~ EQUAL_TO | igual
-+ ~ NOT_EQUAL | distinto
-+ ~ GREATER_THAN | mayor
-+ ~ GREATER_THAN_OR_EQUAL | mayor o igual
-+ ~ LESS_THAN | menor
-+ ~ LESS_THAN_OR_EQUAL | menor o igual
++ | Operador | Significado
++ | **EQUAL_TO** | igual
++ | **NOT_EQUAL** | distinto
++ | **GREATER_THAN** | mayor
++ | **GREATER_THAN_OR_EQUAL** | mayor o igual
++ | **LESS_THAN** | menor
++ | **LESS_THAN_OR_EQUAL** | menor o igual
 + Trampa: «al menos 100» incluye el 100, así que es **mayor o igual**.
 
 # For each con objetos en inputs

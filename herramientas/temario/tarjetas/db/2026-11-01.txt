@@ -8,9 +8,10 @@
 # Datos para conectar Power BI o Excel
 + 1. Instala en el ordenador el **Databricks ODBC Driver**.
 + 2. Copia los datos del SQL warehouse, en su pestaña Connection details:
-+ ~ Server hostname | la dirección
-+ ~ Port | 443
-+ ~ HTTP path | qué warehouse
++ | Dato | Qué es
++ | **Server hostname** | la dirección
++ | **Port** | 443
++ | **HTTP path** | qué warehouse
 
 # Autenticación por ODBC
 + Dos formas de decir quién eres:

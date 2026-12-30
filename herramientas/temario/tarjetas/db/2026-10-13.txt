@@ -1,9 +1,10 @@
 # Jerarquía de Unity Catalog
 + Unity Catalog ordena los datos como un archivador, de fuera a dentro:
-+ ~ Metastore | el archivador (uno por región)
-+ ~ Catálogo | el cajón
-+ ~ Esquema | la carpeta
-+ ~ Tabla | la hoja
++ | Nivel | Como si fuera
++ | **Metastore** | el archivador (uno por región)
++ | **Catálogo** | el cajón
++ | **Esquema** | la carpeta
++ | **Tabla** | la hoja
 + Dentro de un esquema también hay vistas, volúmenes y funciones.
 + ~ Una tabla se nombra con sus tres partes
 + `ventas.silver.pedidos` → catálogo, esquema, tabla.

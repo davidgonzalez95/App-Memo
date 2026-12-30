@@ -12,10 +12,11 @@
 
 # Las cuatro variantes de la tarea SQL
 + Una tarea SQL puede hacer cuatro cosas:
-+ ~ Query | ejecutar una consulta guardada
-+ ~ File | ejecutar un fichero .sql
-+ ~ Dashboard | actualizar un dashboard
-+ ~ Alert | comprobar una alerta
++ | Tipo | Qué hace
++ | **Query** | ejecutar una consulta guardada
++ | **File** | ejecutar un fichero .sql
++ | **Dashboard** | actualizar un dashboard
++ | **Alert** | comprobar una alerta
 + Todas corren en un **SQL warehouse**.
 
 # Tarea dbt: qué se rellena y dónde corre su SQL
@@ -27,14 +28,16 @@
 
 # Tarea Python wheel: package_name y entry_point
 + Un wheel (.whl) es código Python **empaquetado**, listo para instalar.
-+ ~ package_name | el nombre del paquete
-+ ~ entry_point | la función por la que empieza
++ | Campo | Qué es
++ | **package_name** | el nombre del paquete
++ | **entry_point** | la función por la que empieza
 + Los parámetros llegan como `--fecha=2027-01-18`.
 
 # Tarea JAR
 + Un .jar es código **Java o Scala** ya compilado.
-+ ~ libraries | dónde está el .jar
-+ ~ main_class_name | la clase por la que empieza
++ | Campo | Qué es
++ | **libraries** | dónde está el .jar
++ | **main_class_name** | la clase por la que empieza
 + Los parámetros llegan al `main`, en `args`.
 
 # ¿Wheel o Python script?

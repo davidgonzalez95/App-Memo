@@ -24,10 +24,11 @@
 + Sin **mergeSchema** falla, porque la tabla no tiene columnas.
 
 # Partes de la orden
-+ ~ FROM | la carpeta
-+ ~ FILEFORMAT | el tipo de fichero
-+ ~ FORMAT_OPTIONS | cómo leer
-+ ~ COPY_OPTIONS | cómo cargar
++ | Parte | Qué indica
++ | **FROM** | la carpeta
++ | **FILEFORMAT** | el tipo de fichero
++ | **FORMAT_OPTIONS** | cómo leer
++ | **COPY_OPTIONS** | cómo cargar
 + Tipos: CSV, JSON, PARQUET, AVRO, ORC, TEXT o BINARYFILE.
 
 # ¿Dónde guarda COPY INTO su estado?

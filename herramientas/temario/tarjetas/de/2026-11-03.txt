@@ -1,8 +1,10 @@
 # Imperativo: du, ihr, Sie
 + Es la forma para pedir o mandar.
-+ ~ du | a un amigo: Komm!
-+ ~ ihr | a varios amigos: Kommt!
-+ ~ Sie | de usted: Kommen Sie!
++ | Persona | A quién
++ | **du** | a un amigo: Komm!
++ | **ihr** | a varios amigos: Kommt!
++ | **Sie** | de usted: Kommen Sie!
++ ~ Formas
 + | | du | ihr | Sie
 + | kommen | Komm! | Komm**t**! | Komm**en Sie**!
 + | nehmen | N**imm**! | Nehm**t**! | Nehm**en Sie**!

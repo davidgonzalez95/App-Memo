@@ -443,7 +443,10 @@ public class Temario {
         LinearLayout caja = UI.columna(a);
         caja.setBackground(UI.redondo(suave(ac), 14, a));
         caja.setPadding(UI.dp(a, 8), UI.dp(a, 4), UI.dp(a, 8), UI.dp(a, 6));
-        Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return f == 0 ? 13f : 14.5f; } });
+        // Las tablas de dos columnas de una tarjeta (palabra y significado) tienen sitio para una letra mayor.
+        final boolean lista = enTarjeta && nc == 2;
+        Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return lista ? (f == 0 ? 14f : 17f) : f == 0 ? 13f : 14.5f; } });
+        tl.lista = lista;
         int raya = mezcla(ac, suave(ac), 0.86f);
         for (int i = 0; i < nf; i++) {
             if (i > 1) tl.raya(raya, Math.max(1, UI.dp(a, 1)));
@@ -511,6 +514,7 @@ public class Temario {
         final Tam tam;
         final List<TextView[]> filas = new ArrayList<>();
         int anchoHecho = -1;
+        boolean lista;       // tabla de dos columnas de una tarjeta
         float escala = 1f;   // letra mayor con una sola hoja (ordenador)
 
         Rejilla(Context c, int nc, Tam tam) {
@@ -565,6 +569,8 @@ public class Temario {
                 float[] min = m[0], nat = m[1], an = new float[nc];
                 float sMin = suma(min), sNat = suma(nat);
                 if (sNat <= w) for (int j = 0; j < nc; j++) an[j] = nat[j] + (w - sNat) * nat[j] / sNat;
+                // Palabra y significado: la palabra, entera en una línea si no pasa de media tabla.
+                else if (lista && nat[0] <= w * 0.5f && min[1] <= w - nat[0]) { an[0] = nat[0]; an[1] = w - nat[0]; }
                 else if (sMin >= w) for (int j = 0; j < nc; j++) an[j] = w * min[j] / sMin;
                 else for (int j = 0; j < nc; j++) an[j] = min[j] + (w - sMin) * (nat[j] - min[j]) / (sNat - sMin);
                 for (int i = 0; i < filas.size(); i++)

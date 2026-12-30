@@ -30,8 +30,9 @@
 
 # min_retry_interval_millis
 + Va en **milisegundos**, y `timeout_seconds`, en **segundos**. Es fácil confundirse.
-+ ~ Esperar 5 minutos | 300000
-+ ~ Timeout de 45 minutos | 2700
++ | Quieres | Escribes
++ | **Esperar 5 minutos** | 300000
++ | **Timeout de 45 minutos** | 2700
 + Si pones 300 de espera, son 0,3 segundos.
 
 # Tiempo máximo con timeout y reintentos

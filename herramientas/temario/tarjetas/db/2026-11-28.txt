@@ -6,8 +6,9 @@
 
 # count de una columna con NULL
 + Hay 1.000 filas y en 120 falta el email.
-+ ~ count("email") | 880
-+ ~ count("*") | 1.000
++ | Orden | Resultado
++ | **count("email")** | 880
++ | **count("*")** | 1.000
 + Con el nombre de una columna, solo cuenta donde hay dato.
 
 # De 200 ficheros pequeños a 8

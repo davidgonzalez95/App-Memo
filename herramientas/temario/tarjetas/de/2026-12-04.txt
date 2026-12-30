@@ -3,13 +3,14 @@
 + = Ich gebe **meinem Bruder** das Buch. | Le doy el libro a mi hermano.
 + = Er zeigt **dem Kind** den Weg. | Le enseña el camino al niño.
 + ~ Verbos que funcionan así
-+ ~ geben | dar
-+ ~ schenken | regalar
-+ ~ schicken | enviar
-+ ~ zeigen | enseñar, mostrar
-+ ~ erklären | explicar
-+ ~ bringen | traer, llevar
-+ ~ leihen | prestar
++ | Verbo | Significado
++ | **geben** | dar
++ | **schenken** | regalar
++ | **schicken** | enviar
++ | **zeigen** | enseñar, mostrar
++ | **erklären** | explicar
++ | **bringen** | traer, llevar
++ | **leihen** | prestar
 
 # Los artículos: persona y cosa
 + | | Persona (dativo) | Cosa (acusativo)

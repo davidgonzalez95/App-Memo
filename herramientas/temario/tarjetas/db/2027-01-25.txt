@@ -16,9 +16,10 @@
 + Vale la misma en Spark, en SQL y en Python normal.
 
 # Leer o subir ficheros de un volumen: ¿qué privilegio?
-+ ~ READ VOLUME | ver y leer ficheros
-+ ~ WRITE VOLUME | subir, cambiar y borrar
-+ ~ CREATE VOLUME | crear volúmenes en el esquema
++ | Privilegio | Permite
++ | **READ VOLUME** | ver y leer ficheros
++ | **WRITE VOLUME** | subir, cambiar y borrar
++ | **CREATE VOLUME** | crear volúmenes en el esquema
 + $ GRANT READ VOLUME
 + $ ON VOLUME ventas.raw.ficheros
 + $ TO `analistas`;

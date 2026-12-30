@@ -8,14 +8,16 @@
 
 # ¿Dónde viven los datos de las tablas?
 + En el almacenamiento de **tu nube**, no en Databricks.
-+ ~ AWS | S3
-+ ~ Azure | ADLS
-+ ~ Google | GCS
++ | Nube | Almacenamiento
++ | **AWS** | S3
++ | **Azure** | ADLS
++ | **Google** | GCS
 + Databricks los lee y los escribe ahí. El control plane guarda los notebooks y la configuración, no tus tablas.
 
 # Serverless: ¿en qué cuenta están las máquinas?
-+ ~ Serverless | cuenta de Databricks
-+ ~ Clásico | tu cuenta de AWS, Azure o GCP
++ | Tipo | Dónde están
++ | **Serverless** | cuenta de Databricks
++ | **Clásico** | tu cuenta de AWS, Azure o GCP
 + Serverless arranca en segundos porque Databricks tiene máquinas ya encendidas, esperando. En clásico hay que pedirlas y esperar unos minutos.
 
 # ¿Qué es un workspace?

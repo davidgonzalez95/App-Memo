@@ -9,13 +9,15 @@
 
 # La hora
 + Hablando:
-+ ~ 7:30 | halb acht
-+ ~ 8:15 | Viertel nach acht
-+ ~ 8:45 | Viertel vor neun
-+ ~ 9:20 | zwanzig nach neun
-+ ~ 9:25 | fünf vor halb zehn
++ | Hora | Se dice
++ | **7:30** | halb acht
++ | **8:15** | Viertel nach acht
++ | **8:45** | Viertel vor neun
++ | **9:20** | zwanzig nach neun
++ | **9:25** | fünf vor halb zehn
 + En anuncios y horarios, los números seguidos:
-+ ~ 19:45 | neunzehn Uhr fünfundvierzig
++ | Hora | Se dice
++ | **19:45** | neunzehn Uhr fünfundvierzig
 + **nach** = y · **vor** = menos.
 
 # halb

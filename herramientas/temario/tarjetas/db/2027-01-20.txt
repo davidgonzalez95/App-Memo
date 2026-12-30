@@ -24,8 +24,9 @@
 # Avisar del retraso de un stream
 + **Backlog** es lo que un stream tiene **pendiente** de procesar. Si crece, va con retraso.
 + Pones un límite y, si se pasa, avisa. Se puede medir en:
-+ ~ tiempo | segundos de retraso
-+ ~ cantidad | filas, ficheros o bytes
++ | Se mide en | Unidad
++ | **tiempo** | segundos de retraso
++ | **cantidad** | filas, ficheros o bytes
 + El evento se llama:
 + $ on_streaming_backlog_exceeded
 
