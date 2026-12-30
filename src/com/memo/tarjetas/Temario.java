@@ -444,15 +444,19 @@ public class Temario {
         caja.setBackground(UI.redondo(suave(ac), 14, a));
         caja.setPadding(UI.dp(a, 8), UI.dp(a, 4), UI.dp(a, 8), UI.dp(a, 6));
         // Las tablas de dos columnas de una tarjeta (palabra y significado) tienen sitio para una letra mayor.
-        final boolean lista = enTarjeta && nc == 2;
+        // También las que llevan un dibujo por fila («[in]», ver DibujoLugar).
+        boolean dibujos = false;
+        for (int j = 0; j < nc && nf > 1; j++) dibujos |= DibujoLugar.es(cel[1][j]);
+        final boolean lista = enTarjeta && (nc == 2 || dibujos);
         Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return lista ? (f == 0 ? 14f : 17f) : f == 0 ? 13f : 14.5f; } });
-        tl.lista = lista;
+        tl.lista = lista && nc == 2;
         int raya = mezcla(ac, suave(ac), 0.86f);
         for (int i = 0; i < nf; i++) {
             if (i > 1) tl.raya(raya, Math.max(1, UI.dp(a, 1)));
             TextView[] fila = new TextView[nc];
             for (int j = 0; j < nc; j++) {
                 String x = cel[i][j];
+                if (i > 0 && DibujoLugar.es(x)) { fila[j] = new DibujoLugar(a, x.substring(1, x.length() - 1), ac); continue; }
                 TextView tv = UI.texto(a, "", i == 0 ? 13 : 14.5f, i == 0 ? ac : UI.TINTA);
                 if (i == 0) {
                     tv.setText(plano(x));
@@ -533,6 +537,7 @@ public class Temario {
         void fila(TextView[] f) {
             LinearLayout r = new LinearLayout(getContext());
             r.setOrientation(HORIZONTAL);
+            for (TextView t : f) if (t instanceof DibujoLugar) r.setGravity(Gravity.CENTER_VERTICAL);
             for (TextView t : f) r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT));
             filas.add(f);
             addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -584,6 +589,103 @@ public class Temario {
         }
 
         static float suma(float[] v) { float s = 0; for (float x : v) s += x; return s; }
+    }
+
+    /** Celda con el dibujo de una preposición de lugar: una caja y una pelota dentro, encima, detrás… Con los colores del tema. */
+    static class DibujoLugar extends TextView {
+        static final List<String> CUALES = java.util.Arrays.asList("[in]", "[an]", "[auf]", "[über]", "[unter]", "[vor]", "[hinter]", "[neben]", "[zwischen]");
+        static boolean es(String x) { return CUALES.contains(x); }
+
+        final String cual;
+        final int ac;
+        final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        DibujoLugar(Context c, String cual, int ac) {
+            super(c);
+            this.cual = cual;
+            this.ac = ac;
+            setPadding(UI.dp(c, 30), 0, UI.dp(c, 30), 0);   // el ancho del dibujo, para el reparto de columnas
+            setMinimumHeight(UI.dp(c, 48));
+            setContentDescription(cual);
+        }
+
+        /** Cara de la caja, con su borde. */
+        void cara(android.graphics.Canvas k, float mezcla, float... xy) {
+            android.graphics.Path q = new android.graphics.Path();
+            q.moveTo(xy[0], xy[1]);
+            for (int i = 2; i < xy.length; i += 2) q.lineTo(xy[i], xy[i + 1]);
+            q.close();
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(mezcla(UI.GRIS, suave(ac), mezcla));
+            k.drawPath(q, p);
+            borde();
+            k.drawPath(q, p);
+        }
+
+        void borde() {
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(1.2f);
+            p.setColor(UI.GRIS);
+        }
+
+        /** Caja con la esquina de arriba a la izquierda de su frente en (x, y). */
+        void caja(android.graphics.Canvas k, float x, float y, float w, float h, float d) {
+            cara(k, 0.55f, x, y, x + d, y - d, x + w + d, y - d, x + w, y);
+            cara(k, 0.85f, x + w, y, x + w + d, y - d, x + w + d, y + h - d, x + w, y + h);
+            cara(k, 0.70f, x, y, x + w, y, x + w, y + h, x, y + h);
+        }
+
+        void bola(android.graphics.Canvas k, float x, float y) {
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(ac);
+            k.drawCircle(x, y, 5.5f, p);
+        }
+
+        @Override protected void onDraw(android.graphics.Canvas k) {
+            float e = getResources().getDisplayMetrics().density;
+            k.save();
+            k.translate((getWidth() - 60 * e) / 2, (getHeight() - 44 * e) / 2);
+            k.scale(e, e);   // desde aquí, un lienzo de 60 × 44
+            if (cual.equals("in")) {
+                // Caja abierta por arriba: la pared de atrás, la pelota y las líneas de delante.
+                cara(k, 0.85f, 22, 14, 44, 14, 44, 30, 22, 30);
+                cara(k, 0.70f, 16, 20, 22, 14, 22, 30, 16, 36);
+                cara(k, 0.70f, 38, 20, 44, 14, 44, 30, 38, 36);
+                cara(k, 0.55f, 16, 36, 22, 30, 44, 30, 38, 36);
+                bola(k, 29, 28);
+                borde();
+                k.drawRect(16, 20, 38, 36, p);
+            } else if (cual.equals("an")) {
+                caja(k, 10, 20, 22, 16, 6);
+                bola(k, 44.2f, 28);
+            } else if (cual.equals("neben")) {
+                caja(k, 4, 20, 22, 16, 6);
+                bola(k, 48, 30.5f);
+            } else if (cual.equals("auf")) {
+                caja(k, 16, 22, 22, 16, 6);
+                bola(k, 30, 13.5f);
+            } else if (cual.equals("über")) {
+                caja(k, 16, 25, 22, 14, 6);
+                bola(k, 30, 7);
+            } else if (cual.equals("unter")) {
+                borde();
+                k.drawLine(16, 18, 16, 38, p);
+                k.drawLine(44, 18, 44, 38, p);
+                cara(k, 0.70f, 13, 12, 47, 12, 47, 18, 13, 18);
+                bola(k, 30, 32.5f);
+            } else if (cual.equals("vor")) {
+                caja(k, 18, 14, 22, 16, 6);
+                bola(k, 25, 33);
+            } else if (cual.equals("hinter")) {
+                bola(k, 33, 12);
+                caja(k, 16, 20, 22, 16, 6);
+            } else {
+                caja(k, 5, 18, 11, 18, 5);
+                caja(k, 40, 18, 11, 18, 5);
+                bola(k, 30.5f, 30.5f);
+            }
+            k.restore();
+        }
     }
 
     static boolean palabra(String c) { return c.matches("[A-Za-zÄÖÜäöüß]+"); }
