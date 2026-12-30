@@ -26,5 +26,7 @@
 + $ df = spark.createDataFrame(filas)
 
 # Código 429 y volumen grande
-+ **429** = demasiadas peticiones. Espera un poco y vuelve a intentarlo.
++ | Código | Significa | Qué hacer
++ | **200** | todo bien | procesar los datos
++ | **429** | demasiadas peticiones | esperar y repetir
 + Todo esto corre en una sola máquina, el **driver**. Si son muchísimos datos, mejor que la API deje ficheros y los cargue **Auto Loader**.

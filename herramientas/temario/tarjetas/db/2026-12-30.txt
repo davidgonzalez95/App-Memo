@@ -6,6 +6,9 @@
 # Spill
 + El trozo de datos **no cabe en la memoria** y Spark lo va dejando en el disco. Funciona, pero mucho más lento.
 + Lo ves en la Spark UI: **Spill (Disk)** es mayor que 0.
++ | Task | Tarda | Spill (Disk)
++ | 12 | 9 min | **6 GB**
++ | 13 | 8 min | **5 GB**
 + Suele significar que los trozos son demasiado grandes.
 
 # Más particiones de shuffle
@@ -18,15 +21,12 @@
 + $   "2000")
 
 # Cómo se arregla el spill
-+ ~ 1. Más particiones
-+ Trozos más pequeños.
-+ ~ 2. Menos datos
-+ Filtra filas y quédate solo con las columnas que usas, **antes** del join o el groupBy.
-+ ~ 3. Más memoria
-+ Workers con más memoria por núcleo.
++ | Arreglo | Cómo
++ | **1. Más particiones** | Trozos más pequeños
++ | **2. Menos datos** | Filtra filas y quédate solo con las columnas que usas, **antes** del join o el groupBy
++ | **3. Más memoria** | Workers con más memoria por núcleo
 
 # Spill en todas las tasks o en una sola
-+ ~ En casi todas
-+ Los trozos son grandes en general. Pon más particiones o más memoria.
-+ ~ En una sola
-+ Es **skew**: un trozo gigante. Más particiones no lo arreglan.
++ | Dónde | Causa y arreglo
++ | **En casi todas** | Los trozos son grandes en general. Pon más particiones o más memoria.
++ | **En una sola** | Es **skew**: un trozo gigante. Más particiones no lo arreglan.

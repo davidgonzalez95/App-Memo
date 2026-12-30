@@ -6,6 +6,7 @@ Formato de cada tarjeta:
   + texto extra del reverso (**negrita**); una línea por párrafo
   + = frase | traducción     ejemplo: la frase y, debajo en gris, lo que significa. Toda frase en alemán va así
   + $ código     las líneas «$» seguidas forman un bloque de código (máximo unas 42 letras por línea: es lo que cabe en el móvil)
+  + | a // aclaración | b     en una celda, « // » pone lo que sigue debajo, en gris
   + | a | b      las líneas «|» seguidas forman una tabla; la primera es la cabecera (pocas columnas y celdas cortas)
   + ~ palabra | significado     lista de dos columnas, una fila por línea; «+ ~ Rótulo» pone un titulillo encima
   Dentro del texto, `código` sale en letra de máquina. Lo que lleva «+» sale en el orden en que está escrito; los bloques «>», al final.

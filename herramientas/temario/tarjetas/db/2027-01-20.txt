@@ -1,21 +1,16 @@
 # Eventos de notificación de un job
-+ ~ on_start
-+ Empieza.
-+ ~ on_success
-+ Acaba bien.
-+ ~ on_failure
-+ Acaba mal: falla o se pasa del timeout.
-+ ~ on_duration_warning…
-+ Lleva más tiempo del que pusiste como límite. **Sigue corriendo.**
-+ ~ on_streaming_backlog…
-+ Un stream va demasiado retrasado.
++ | Evento | Avisa cuando
++ | **on_start** | Empieza
++ | **on_success** | Acaba bien
++ | **on_failure** | Acaba mal: falla o se pasa del timeout
++ | **on_duration_warning…** | Lleva más tiempo del que pusiste como límite. **Sigue corriendo.**
++ | **on_streaming_backlog…** | Un stream va demasiado retrasado
 
 # Umbral de duración frente a timeout
 + Un job suele tardar 20 min. Umbral: 30 min. Timeout: 2 horas.
-+ ~ Tarda 45 min
-+ A los 30 llega el **aviso**. El job sigue y acaba bien.
-+ ~ Se queda colgado
-+ A las 2 horas el **timeout** lo corta. Acaba como Timed out y llega el aviso de fallo.
++ | Caso | Qué pasa
++ | **Tarda 45 min** | A los 30 llega el **aviso**. El job sigue y acaba bien.
++ | **Se queda colgado** | A las 2 horas el **timeout** lo corta. Acaba como Timed out y llega el aviso de fallo.
 
 # ¿Quién crea los destinos de Slack, Teams o PagerDuty?
 + El **administrador** del workspace, una sola vez. Después cada job elige el destino de una lista.
@@ -35,7 +30,6 @@
 + Si el segundo intento sale bien, no te llega nada.
 
 # Notificación del job frente a alerta de SQL
-+ ~ Notificación del job
-+ Habla del **job**: ha fallado, ha tardado mucho.
-+ ~ Alerta de SQL
-+ Habla de los **datos**: «hay más de 100 pedidos sin cliente». Puede ir como una tarea SQL del job.
++ | Aviso | De qué habla
++ | **Notificación del job** | Habla del **job**: ha fallado, ha tardado mucho
++ | **Alerta de SQL** | Habla de los **datos**: «hay más de 100 pedidos sin cliente». Puede ir como una tarea SQL del job.

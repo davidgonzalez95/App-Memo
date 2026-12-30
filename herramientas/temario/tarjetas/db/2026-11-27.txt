@@ -5,9 +5,12 @@
 
 # cache()
 + Guarda el resultado en memoria para no calcularlo dos veces.
++ | | Sin cache | Con cache
++ | 1.ª vez | lee los datos | los lee y los guarda
++ | 2.ª y 3.ª | vuelve a leerlos | los lee de memoria
 + $ df.cache()
 + $ df.count()      # calcula y guarda
-+ $ df.show()       # ya lo lee de memoria
++ $ df.show()       # lee de memoria
 + $ df.unpersist()  # libera la memoria
 + Solo vale la pena si vas a usar df **varias veces**. En serverless no está disponible.
 

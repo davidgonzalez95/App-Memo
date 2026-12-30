@@ -1,14 +1,10 @@
 # ¿Cómo llegan los parámetros a cada tipo de tarea?
-+ ~ Notebook
-+ Se leen con `dbutils.widgets.get`.
-+ ~ Python script y wheel
-+ Como al lanzar un programa: `sys.argv` o `argparse`.
-+ ~ JAR
-+ En `args`, dentro del `main`.
-+ ~ SQL
-+ Como parámetros de la consulta.
-+ ~ dbt
-+ Escritos en los propios comandos dbt.
++ | Tarea | Cómo llegan
++ | **Notebook** | Se leen con `dbutils.widgets.get`
++ | **Python script y wheel** | Como al lanzar un programa: `sys.argv` o `argparse`
++ | **JAR** | En `args`, dentro del `main`
++ | **SQL** | Como parámetros de la consulta
++ | **dbt** | Escritos en los propios comandos dbt
 
 # Las cuatro variantes de la tarea SQL
 + Una tarea SQL puede hacer cuatro cosas:
@@ -41,10 +37,9 @@
 + Los parámetros llegan al `main`, en `args`.
 
 # ¿Wheel o Python script?
-+ ~ Python script
-+ Un fichero .py suelto. Para algo sencillo.
-+ ~ Wheel
-+ Código empaquetado con un número de versión. Mejor si lo usan **varios jobs**: todos instalan lo mismo.
++ | Tipo | Qué es
++ | **Python script** | Un fichero .py suelto. Para algo sencillo.
++ | **Wheel** | Código empaquetado con un número de versión. Mejor si lo usan **varios jobs**: todos instalan lo mismo.
 
 # ¿dbutils.widgets.get en un script, wheel o JAR?
 + **No**, solo en notebooks.

@@ -22,14 +22,11 @@
 + Están en el catálogo **system**. Un administrador las activa y te da permiso, como en cualquier otra tabla: USE CATALOG, USE SCHEMA y SELECT.
 
 # SHOW GRANTS, audit, DESCRIBE HISTORY o linaje
-+ ~ ¿Quién puede leer la tabla?
-+ `SHOW GRANTS`
-+ ~ ¿Quién la ha leído?
-+ `system.access.audit`
-+ ~ ¿Qué cambios ha tenido?
-+ `DESCRIBE HISTORY`
-+ ~ ¿De dónde sale y quién la usa?
-+ La pestaña **Lineage**
++ | Pregunta | Dónde se mira
++ | **¿Quién puede leer la tabla?** | `SHOW GRANTS`
++ | **¿Quién la ha leído?** | `system.access.audit`
++ | **¿Qué cambios ha tenido?** | `DESCRIBE HISTORY`
++ | **¿De dónde sale y quién la usa?** | La pestaña **Lineage**
 
 # DESCRIBE HISTORY para saber quién leyó
 + **No sirve.** DESCRIBE HISTORY solo apunta los **cambios** de la tabla (INSERT, UPDATE, DELETE…).

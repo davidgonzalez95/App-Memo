@@ -10,12 +10,10 @@
 
 # Permisos de un secret scope
 + Cada uno incluye el anterior:
-+ ~ READ
-+ Leer los secretos.
-+ ~ WRITE
-+ Además, crearlos y borrarlos.
-+ ~ MANAGE
-+ Además, decidir quién entra y borrar el scope.
++ | Permiso | Permite
++ | **READ** | Leer los secretos
++ | **WRITE** | Además, crearlos y borrarlos
++ | **MANAGE** | Además, decidir quién entra y borrar el scope
 
 # Leer secretos en un notebook
 + ~ Ver qué hay (solo los nombres)
@@ -36,16 +34,12 @@
 + Es decir, secrets / caja / nombre.
 
 # Buenas prácticas de acceso
-+ ~ Jobs de producción
-+ Con un **service principal**, no con la cuenta de una persona.
-+ ~ Permisos
-+ A **grupos**, no a cada persona.
-+ ~ Contraseñas
-+ En un **secret scope**, no en el código.
-+ ~ Buckets
-+ Con una **external location**, no con claves en el notebook.
-+ ~ Dueño de las tablas
-+ Un **grupo**, no una persona.
++ | Situación | Qué usar
++ | **Jobs de producción** | Con un **service principal**, no con la cuenta de una persona
++ | **Permisos** | A **grupos**, no a cada persona
++ | **Contraseñas** | En un **secret scope**, no en el código
++ | **Buckets** | Con una **external location**, no con claves en el notebook
++ | **Dueño de las tablas** | Un **grupo**, no una persona
 
 # Service principal en GRANT y en run_as
 + ~ Darle permisos

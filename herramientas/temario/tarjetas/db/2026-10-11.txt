@@ -1,9 +1,8 @@
 # ¿De qué está hecha una tabla Delta?
 + De dos cosas, en la misma carpeta:
-+ ~ Ficheros Parquet
-+ Los datos.
-+ ~ Carpeta _delta_log
-+ El diario: apunta qué ficheros se añaden y cuáles se quitan. Cada apunte es una **versión** nueva de la tabla.
++ | Parte | Qué guarda
++ | **Ficheros Parquet** | Los datos
++ | **Carpeta _delta_log** | El diario: apunta qué ficheros se añaden y cuáles se quitan. Cada apunte es una **versión** nueva de la tabla.
 + $ ventas/
 + $   part-0001.parquet
 + $   part-0002.parquet
@@ -21,14 +20,11 @@
 
 # ACID en Delta
 + Cuatro garantías cada vez que se escribe en una tabla:
-+ ~ A · Atomicidad
-+ O se guarda todo, o nada. Si el job falla a mitad, nadie ve medio cambio.
-+ ~ C · Consistencia
-+ Se respetan las reglas de la tabla: tipos de columna y constraints.
-+ ~ I · Aislamiento
-+ Los cambios de unos no se mezclan con los de otros. Quien lee ve siempre una versión completa.
-+ ~ D · Durabilidad
-+ Lo guardado, guardado queda.
++ | Letra | Qué garantiza
++ | **A · Atomicidad** | O se guarda todo, o nada. Si el job falla a mitad, nadie ve medio cambio.
++ | **C · Consistencia** | Se respetan las reglas de la tabla: tipos de columna y constraints
++ | **I · Aislamiento** | Los cambios de unos no se mezclan con los de otros. Quien lee ve siempre una versión completa.
++ | **D · Durabilidad** | Lo guardado, guardado queda
 
 # ¿Qué hace un UPDATE por dentro?
 + Un fichero Parquet **no se puede editar**. Por eso, al cambiar una fila:
@@ -47,9 +43,8 @@
 
 # Dos escrituras chocan
 + Dos jobs cambian **los mismos datos de la misma tabla a la vez**. Delta no los hace esperar: deja trabajar a los dos y lo comprueba al final.
-+ ~ 1. El primero que acaba
-+ Apunta su cambio en el diario. Ya está guardado.
-+ ~ 2. El segundo
-+ Delta ve que los datos que leyó han cambiado. Su escritura **falla** con un error de conflicto y hay que **volver a lanzarla**.
++ | Job | Qué pasa
++ | **1. El primero que acaba** | Apunta su cambio en el diario. Ya está guardado.
++ | **2. El segundo** | Delta ve que los datos que leyó han cambiado. Su escritura **falla** con un error de conflicto y hay que **volver a lanzarla**.
 + La tabla nunca queda a medias. Si los dos solo **añaden** filas, no chocan.
 + En inglés se llama **optimistic concurrency**: se confía en que no habrá choque y se comprueba antes de guardar.

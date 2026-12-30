@@ -1,9 +1,8 @@
 # JDBC frente a ODBC
 + En el examen, mira **quién lee de quién**.
-+ ~ JDBC
-+ Databricks lee de una base de datos de fuera.
-+ ~ ODBC
-+ Un programa de fuera (Power BI, Excel) lee de Databricks.
++ | | JDBC | ODBC
++ | Quién lee | Databricks | un programa de fuera: Power BI, Excel
++ | De dónde | de una base de datos de fuera | de Databricks
 
 # Datos para conectar Power BI o Excel
 + 1. Instala en el ordenador el **Databricks ODBC Driver**.
@@ -15,7 +14,6 @@
 
 # Autenticación por ODBC
 + Dos formas de decir quién eres:
-+ ~ OAuth
-+ Inicias sesión con tu cuenta, como en la web.
-+ ~ Token personal
-+ Una contraseña larga que genera Databricks. En ese caso el usuario es la palabra `token` y la contraseña, el token.
++ | Forma | Cómo es
++ | **OAuth** | Inicias sesión con tu cuenta, como en la web
++ | **Token personal** | Una contraseña larga que genera Databricks. En ese caso el usuario es la palabra `token` y la contraseña, el token.

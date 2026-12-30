@@ -1,11 +1,9 @@
 # inner, left y left_anti
 + Pedidos: 101 de Ana, 102 de Luis y 103 de un cliente que **no existe**.
-+ ~ inner: solo los que tienen pareja
-+ Salen 101 y 102. El 103 desaparece.
-+ ~ left: todos los de la izquierda
-+ Salen los tres. El 103, con el cliente en NULL.
-+ ~ left_anti: solo los que no tienen pareja
-+ Sale solo el 103.
++ | Tipo | Filas que salen
++ | **inner** // solo los que tienen pareja | Salen 101 y 102. El 103 desaparece.
++ | **left** // todos los de la izquierda | Salen los tres. El 103, con el cliente en NULL.
++ | **left_anti** // solo los que no tienen pareja | Sale solo el 103
 
 # join sin tipo
 + Si no dices el tipo, es **inner**: los pedidos sin cliente desaparecen sin avisar.

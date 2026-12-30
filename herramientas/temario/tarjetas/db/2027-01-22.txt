@@ -1,34 +1,30 @@
 # git_branch, git_tag o git_commit
-+ ~ git_branch: main
-+ Lo **último** que haya en main cada vez que arranca.
-+ ~ git_tag: v1.4
-+ Siempre **esa versión**, hasta que cambies la etiqueta en el job.
-+ ~ git_commit: 3f9a2c1
-+ Exactamente **ese commit**. Para repetir una ejecución antigua.
++ | Referencia | Qué código corre
++ | **git_branch** // main | Lo **último** que haya en main cada vez que arranca
++ | **git_tag** // v1.4 | Siempre **esa versión**, hasta que cambies la etiqueta en el job
++ | **git_commit** // 3f9a2c1 | Exactamente **ese commit**. Para repetir una ejecución antigua.
 
 # Merge a main a mitad de un run: ¿qué código usa?
 + El **de antes** del merge. Al arrancar, el job se queda con un commit y todas sus tareas usan ese.
 + Lo nuevo entra en la **siguiente** ejecución.
 
 # Ruta de una Git folder frente a git_source
-+ ~ Ruta de una Git folder
-+ El job usa lo que haya **en esa carpeta en ese momento**. Si alguien cambia de rama o edita algo, le afecta. Para desarrollo.
-+ ~ git_source
-+ El job usa lo que está **subido al repositorio**. Nadie lo cambia sin querer. Para producción.
++ | | Git folder | git_source
++ | Qué código usa | lo que haya **en esa carpeta en ese momento** | lo que está **subido al repositorio**
++ | Si alguien la edita o cambia de rama | le afecta | no le afecta
++ | Para | desarrollo | producción
 
 # source: GIT frente a WORKSPACE
 + Dice de dónde saca cada tarea su fichero.
-+ ~ GIT
-+ Del repositorio. La ruta empieza en la raíz del repo: `etl/limpiar`.
-+ ~ WORKSPACE
-+ Del workspace: `/Workspace/etl/limpiar`.
++ | Valor | De dónde lo saca
++ | **GIT** | Del repositorio. La ruta empieza en la raíz del repo: `etl/limpiar`.
++ | **WORKSPACE** | Del workspace: `/Workspace/etl/limpiar`
 + Si el job tiene git_source y no pones nada, usa GIT.
 
 # Qué necesita y qué no puede una tarea que lee de Git
-+ ~ Necesita
-+ Una **credencial Git** de la identidad con la que corre el job. Sin ella falla al empezar.
-+ ~ No puede
-+ Escribir ficheros en el workspace. Lo que quieras guardar, a un **volumen** o a una **tabla**.
++ | Tarea | Qué
++ | **Necesita** | Una **credencial Git** de la identidad con la que corre el job. Sin ella falla al empezar.
++ | **No puede** | Escribir ficheros en el workspace. Lo que quieras guardar, a un **volumen** o a una **tabla**.
 
 # Bundles y git_source
 + Con un bundle **no hace falta** git_source. Cada `deploy` sube el código al workspace, y las tareas lo leen de ahí.

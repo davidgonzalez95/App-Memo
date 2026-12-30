@@ -23,12 +23,10 @@
 + Las dos consultas leen lo mismo.
 
 # ¿Qué aporta UC además de ordenar?
-+ ~ Permisos
-+ Quién puede ver o cambiar cada cosa (GRANT y REVOKE).
-+ ~ Auditoría
-+ Un registro de quién ha entrado en qué.
-+ ~ Linaje
-+ De qué tablas sale cada tabla y cada columna.
++ | Función | Qué es
++ | **Permisos** | Quién puede ver o cambiar cada cosa (GRANT y REVOKE)
++ | **Auditoría** | Un registro de quién ha entrado en qué
++ | **Linaje** | De qué tablas sale cada tabla y cada columna
 
 # ¿Qué es hive_metastore?
 + El sistema **antiguo** de Databricks para guardar tablas, anterior a Unity Catalog.

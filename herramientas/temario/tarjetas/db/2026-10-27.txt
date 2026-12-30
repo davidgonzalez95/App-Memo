@@ -10,12 +10,10 @@
 
 # Gateway de ingesta y CDC
 + Solo hace falta con **bases de datos**, como SQL Server.
-+ ~ CDC (change data capture)
-+ La lista de cambios de la base de datos: qué se inserta, qué se modifica y qué se borra.
-+ ~ Gateway
-+ Está siempre encendido leyendo esa lista.
-+ ~ Pipeline
-+ Aplica los cambios a tu tabla. Si borran un cliente en SQL Server, desaparece también en Databricks.
++ | Pieza | Qué es
++ | **CDC (change data capture)** | La lista de cambios de la base de datos: qué se inserta, qué se modifica y qué se borra
++ | **Gateway** | Está siempre encendido leyendo esa lista
++ | **Pipeline** | Aplica los cambios a tu tabla. Si borran un cliente en SQL Server, desaparece también en Databricks.
 
 # Salesforce a diario con el mínimo mantenimiento
 + Un **conector gestionado** de Lakeflow Connect.

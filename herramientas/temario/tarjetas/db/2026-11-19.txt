@@ -7,18 +7,20 @@
 + $         F.col("total") * 0.21)
 
 # Métodos de columnas
-+ ~ Quedarse solo con unas columnas
++ | Método | Qué hace
++ | **select** | se queda solo con unas columnas
++ | **withColumn** | añade una, o la cambia si ya existe
++ | **withColumns** | añade varias a la vez, con un diccionario
++ | **withColumnRenamed** | le cambia el nombre
++ | **drop** | la quita
++ | **selectExpr** | como select, con el cálculo en SQL
++ ~ Ejemplos
 + $ df.select("id", "total")
-+ ~ Añadir una, o cambiarla si ya existe
 + $ df.withColumn("iva",
 + $     F.col("total") * 0.21)
-+ ~ Cambiarle el nombre
 + $ df.withColumnRenamed("cust", "cliente")
-+ ~ Quitarla
 + $ df.drop("notas")
-+ ~ Escribir el cálculo en SQL
 + $ df.selectExpr("total * 0.21 AS iva")
-+ **withColumns**, en plural, añade varias a la vez con un diccionario.
 
 # withColumn con un nombre que ya existe
 + **Sustituye** la columna. No crea otra igual.

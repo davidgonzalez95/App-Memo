@@ -1,9 +1,8 @@
 # ¿Dónde se aprueba el merge a main?
 + En **GitHub** (o el proveedor que uses), con una **pull request**: pides que revisen tus cambios antes de juntarlos con main.
-+ ~ En Databricks
-+ Clonar, crear ramas, commit, push y pull.
-+ ~ En GitHub
-+ Abrir la pull request, revisarla y aprobarla.
++ | Dónde | Qué se hace
++ | **En Databricks** | Clonar, crear ramas, commit, push y pull
++ | **En GitHub** | Abrir la pull request, revisarla y aprobarla
 
 # Conflicto de Git
 + Ana y Luis cambian **la misma línea** en ramas distintas. Al juntarlas, Git no sabe cuál vale y te enseña las dos:

@@ -1,13 +1,10 @@
 # Los cuatro modos de schemaEvolutionMode
 + Dicen qué hace Auto Loader si llega una **columna nueva**.
-+ ~ addNewColumns (por defecto)
-+ Se para con un error, pero apunta la columna. Al **reiniciarlo**, sigue con ella.
-+ ~ rescue
-+ No cambia las columnas. Lo nuevo va a `_rescued_data`.
-+ ~ failOnNewColumns
-+ Se para y no sigue hasta que alguien lo arregle a mano.
-+ ~ none
-+ Ignora la columna nueva, sin avisar.
++ | Modo | Qué hace
++ | **addNewColumns** // por defecto | Se para con un error, pero apunta la columna. Al **reiniciarlo**, sigue con ella.
++ | **rescue** | No cambia las columnas. Lo nuevo va a `_rescued_data`.
++ | **failOnNewColumns** | Se para y no sigue hasta que alguien lo arregle a mano
++ | **none** | Ignora la columna nueva, sin avisar
 
 # addNewColumns: el stream falló con una columna nueva
 + **Es lo esperado**, no una avería.
@@ -23,7 +20,6 @@
 
 # rescue frente a none
 + Los dos siguen sin pararse ante una columna nueva. La diferencia es qué pasa con ese dato:
-+ ~ rescue
-+ Lo **guarda** en la columna `_rescued_data`.
-+ ~ none
-+ Lo **pierde**: no lo guarda en ningún sitio.
++ | Modo | Qué hace con el dato
++ | **rescue** | Lo **guarda** en la columna `_rescued_data`
++ | **none** | Lo **pierde**: no lo guarda en ningún sitio

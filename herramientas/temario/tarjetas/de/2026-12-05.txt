@@ -1,12 +1,9 @@
 # Orden con persona y cosa
-+ ~ Dos sustantivos: persona y cosa
-+ = Ich gebe **meinem Bruder** das Buch. | Le doy el libro a mi hermano.
-+ ~ La persona es un pronombre: va delante
-+ = Ich gebe **ihm** das Buch. | Le doy el libro.
-+ ~ La cosa es un pronombre: va delante
-+ = Ich gebe **es** meinem Bruder. | Se lo doy a mi hermano.
-+ ~ Dos pronombres: cosa y persona
-+ = Ich gebe **es ihm**. | Se lo doy.
++ | Qué hay | Ejemplo
++ | **Dos sustantivos** // persona + cosa | Ich gebe **meinem Bruder** das Buch. // Le doy el libro a mi hermano.
++ | **La persona es pronombre** // va delante | Ich gebe **ihm** das Buch. // Le doy el libro.
++ | **La cosa es pronombre** // va delante | Ich gebe **es** meinem Bruder. // Se lo doy a mi hermano.
++ | **Dos pronombres** // cosa + persona | Ich gebe **es ihm**. // Se lo doy.
 
 # Regla corta del orden
 + 1. La palabra corta (es, ihm, ihn…) va **antes** que el sustantivo.

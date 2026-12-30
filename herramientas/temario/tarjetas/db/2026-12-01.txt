@@ -1,8 +1,8 @@
 # Streaming table frente a vista materializada
-+ ~ Streaming table
-+ Lee **solo lo nuevo**, cada fila una vez. La fuente solo puede añadir filas. Típica de bronze y silver.
-+ ~ Vista materializada
-+ Da el resultado **completo y al día**. Vale cualquier fuente. Típica de gold: sumas y joins.
++ | | Streaming table | Vista materializada
++ | Lee | **solo lo nuevo**, cada fila una vez | lo necesario para dar el resultado **completo y al día**
++ | Fuente | solo puede añadir filas | cualquiera
++ | Típica de | bronze y silver | gold: sumas y joins
 
 # Streaming table (ST)
 + Una tabla que carga **solo lo nuevo** y no repite lo que ya procesó.
@@ -24,7 +24,6 @@
 
 # Triggered frente a continuous
 + Son las dos formas de ejecutar un pipeline.
-+ ~ Triggered
-+ Procesa lo pendiente y **se para**. Más barato.
-+ ~ Continuous
-+ Está **siempre encendido**. Los datos llegan antes, pero cuesta más.
++ | Forma | Qué hace
++ | **Triggered** | Procesa lo pendiente y **se para**. Más barato.
++ | **Continuous** | Está **siempre encendido**. Los datos llegan antes, pero cuesta más.

@@ -1,8 +1,9 @@
 # mode: development frente a production
-+ ~ development: para probar
-+ Pone **[dev ana]** delante del nombre del job y deja los horarios **en pausa**.
-+ ~ production: para lo de verdad
-+ El job se llama por su nombre, corre a sus horas y se comprueba que estás en la rama correcta.
++ | | development | production
++ | Para | probar | lo de verdad
++ | Nombre del job | [dev ana] carga_diaria | carga_diaria
++ | Horarios | **en pausa** | corren a su hora
++ | Rama de Git | cualquiera | comprueba que es la correcta
 
 # ¿Por qué cinco ingenieros no se pisan en dev?
 + Con `mode: development`, cada uno tiene **su propia copia** del job: `[dev ana] carga`, `[dev luis] carga`…
@@ -17,9 +18,7 @@
 + Si estás en otra, el despliegue se para. Solo se salta con `--force`.
 
 # Flujo típico de CI/CD
-+ ~ 1. dev
-+ Ana despliega desde su rama y prueba.
-+ ~ 2. test
-+ Abre una pull request. Se despliega solo en test y se pasan las pruebas.
-+ ~ 3. prod
-+ Se aprueba y se junta con main. Se despliega solo en prod.
++ | Entorno | Qué pasa
++ | **1. dev** | Ana despliega desde su rama y prueba
++ | **2. test** | Abre una pull request. Se despliega solo en test y se pasan las pruebas.
++ | **3. prod** | Se aprueba y se junta con main. Se despliega solo en prod.

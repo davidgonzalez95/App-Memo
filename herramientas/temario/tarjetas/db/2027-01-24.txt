@@ -4,10 +4,9 @@
 + Si el pipeline falla, la tarea falla y las siguientes no corren.
 
 # Refresh frente a full refresh
-+ ~ Refresh: lo normal
-+ Procesa **solo lo nuevo**.
-+ ~ Full refresh: empezar de cero
-+ **Borra** lo que hay en la tabla y vuelve a leer toda la fuente. Se usa si cambiaste la lógica o había datos malos.
++ | | Refresh | Full refresh
++ | Qué hace | procesa **solo lo nuevo** | **borra** la tabla y vuelve a leer toda la fuente
++ | Cuándo | lo normal | cambiaste la lógica o había datos malos
 
 # Peligro del full refresh
 + Borra la tabla y la rellena con lo que la fuente **aún conserve**.

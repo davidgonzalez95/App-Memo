@@ -1,10 +1,8 @@
 # distinct, dropDuplicates y row_number
-+ ~ distinct()
-+ Quita las filas **iguales en todo**.
-+ ~ dropDuplicates(["email"])
-+ Deja una fila por email, **una cualquiera**.
-+ ~ row_number() con una ventana
-+ Deja una fila por email, **la que tú elijas**, por ejemplo la más reciente.
++ | Orden | Qué hace
++ | **distinct()** | Quita las filas **iguales en todo**
++ | **dropDuplicates(["email"])** | Deja una fila por email, **una cualquiera**
++ | **row_number() con una ventana** | Deja una fila por email, **la que tú elijas**, por ejemplo la más reciente
 
 # Quedarse con la versión más reciente de cada cliente
 + 1. Numera las filas de cada cliente, de la más nueva a la más vieja.

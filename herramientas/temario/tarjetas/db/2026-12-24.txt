@@ -1,13 +1,10 @@
 # Comandos del bundle
 + Siempre detrás de `databricks bundle`:
-+ ~ validate
-+ Busca errores. No cambia nada en el workspace.
-+ ~ deploy
-+ Sube los ficheros y crea o actualiza los jobs.
-+ ~ run
-+ Lanza un job que ya está desplegado.
-+ ~ destroy
-+ Borra lo que desplegó ese bundle.
++ | Comando | Qué hace
++ | **validate** | Busca errores. No cambia nada en el workspace.
++ | **deploy** | Sube los ficheros y crea o actualiza los jobs
++ | **run** | Lanza un job que ya está desplegado
++ | **destroy** | Borra lo que desplegó ese bundle
 
 # Comprobar el yml en CI sin cambiar nada
 + $ databricks bundle validate

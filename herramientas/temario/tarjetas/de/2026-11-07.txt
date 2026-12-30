@@ -1,20 +1,13 @@
 # Preposiciones de tiempo
-+ ~ um: la hora
-+ = **um** 8 Uhr | a las 8
-+ ~ am: el día, la fecha, la parte del día
-+ = **am** Montag, **am** Abend | el lunes, por la tarde
-+ ~ im: el mes, la estación
-+ = **im** Januar, **im** Sommer | en enero, en verano
-+ ~ in: dentro de un tiempo
-+ = **in** zwei Tagen | dentro de dos días
-+ ~ vor: hace, o antes de
-+ = **vor** zwei Jahren, **vor** dem Essen | hace dos años, antes de comer
-+ ~ nach: después de
-+ = **nach** dem Kurs | después del curso
-+ ~ von … bis: de … a
-+ = **von** 9 **bis** 17 Uhr | de 9 a 17 h
-+ ~ ab: a partir de
-+ = **ab** Montag | a partir del lunes
++ | Preposición | Ejemplo
++ | **um** // la hora | **um** 8 Uhr // a las 8
++ | **am** // día, fecha, parte del día | **am** Montag, **am** Abend // el lunes, por la tarde
++ | **im** // mes, estación | **im** Januar, **im** Sommer // en enero, en verano
++ | **in** // dentro de un tiempo | **in** zwei Tagen // dentro de dos días
++ | **vor** // hace, o antes de | **vor** zwei Jahren, **vor** dem Essen // hace dos años, antes de comer
++ | **nach** // después de | **nach** dem Kurs // después del curso
++ | **von … bis** // de … a | **von** 9 **bis** 17 Uhr // de 9 a 17 h
++ | **ab** // a partir de | **ab** Montag // a partir del lunes
 + Ojo: por la noche es **in der** Nacht.
 
 # vor o in + tiempo

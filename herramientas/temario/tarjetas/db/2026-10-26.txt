@@ -1,9 +1,8 @@
 # Directory listing frente a file notification
 + Son dos formas de enterarse de que hay ficheros nuevos. Piensa en un buzón.
-+ ~ Directory listing (por defecto)
-+ Vas al buzón y miras **todo** lo que hay cada vez. No hay que configurar nada.
-+ ~ File notification
-+ El cartero te **avisa** de cada carta. La nube pone un aviso en una cola por cada fichero, y Auto Loader solo lee los avisos.
++ | Método | Cómo se entera
++ | **Directory listing** // por defecto | Vas al buzón y miras **todo** lo que hay cada vez. No hay que configurar nada.
++ | **File notification** | El cartero te **avisa** de cada carta. La nube pone un aviso en una cola por cada fichero, y Auto Loader solo lee los avisos.
 
 # Cómo se activa file notification
 + $ .option("cloudFiles.useNotifications",
@@ -12,10 +11,9 @@
 
 # 2 millones de ficheros y 500 nuevos al día
 + **File notification.**
-+ ~ Directory listing
-+ Lee 2.000.500 nombres para encontrar 500. Cuanto más llena la carpeta, más lento y caro.
-+ ~ File notification
-+ Lee solo 500 avisos.
++ | Método | Cada ejecución
++ | **Directory listing** | Lee 2.000.500 nombres para encontrar 500. Cuanto más llena la carpeta, más lento y caro.
++ | **File notification** | Lee solo 500 avisos
 
 # File events gestionados
 + Lo mismo que file notification, pero Databricks prepara los avisos por ti. No tienes que crear colas.

@@ -3,16 +3,12 @@
 + Desde ella traes el código, lo cambias y lo subes. Antes se llamaba **Databricks Repos**.
 
 # Flujo en una Git folder
-+ ~ 1. Clonar
-+ Create → Git folder, y pegas la dirección del repositorio.
-+ ~ 2. Crear una rama
-+ Tu copia de trabajo, para no tocar main.
-+ ~ 3. Editar
-+ Cambias tus notebooks y ficheros.
-+ ~ 4. Commit & Push
-+ Guardas los cambios con un mensaje y los subes.
-+ ~ 5. Pull
-+ Traes lo que han subido los demás.
++ | Paso | Qué haces
++ | **1. Clonar** | Create → Git folder, y pegas la dirección del repositorio
++ | **2. Crear una rama** | Tu copia de trabajo, para no tocar main
++ | **3. Editar** | Cambias tus notebooks y ficheros
++ | **4. Commit & Push** | Guardas los cambios con un mensaje y los subes
++ | **5. Pull** | Traes lo que han subido los demás
 
 # Credencial Git
 + Es la contraseña con la que Databricks entra en tu GitHub **en tu nombre**. Suele ser un token personal.

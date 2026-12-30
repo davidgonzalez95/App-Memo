@@ -1,10 +1,9 @@
 # If/else
 + Compara dos valores y el job sigue por un camino o por otro.
 + Ejemplo: ¿hay filas nuevas?
-+ ~ Sí (true)
-+ Corre la tarea «cargar».
-+ ~ No (false)
-+ Corre la tarea «avisar».
++ | Respuesta | Qué corre
++ | **Sí (true)** | Corre la tarea «cargar»
++ | **No (false)** | Corre la tarea «avisar»
 + Cada tarea dice a qué camino pertenece con `outcome: "true"` o `"false"`.
 
 # La rama no elegida
@@ -12,12 +11,10 @@
 
 # For each
 + Repite **la misma tarea** con cada elemento de una lista.
-+ ~ inputs
-+ La lista: `["ES", "FR", "IT"]`.
-+ ~ {{input}}
-+ El elemento que toca en cada vuelta.
-+ ~ concurrency
-+ Cuántas vueltas corren a la vez.
++ | Campo | Qué es
++ | **inputs** | La lista: `["ES", "FR", "IT"]`
++ | **{{input}}** | El elemento que toca en cada vuelta
++ | **concurrency** | Cuántas vueltas corren a la vez
 
 # El mismo notebook para 20 países
 + Una sola tarea **For each** con la lista de países. No 20 tareas copiadas.

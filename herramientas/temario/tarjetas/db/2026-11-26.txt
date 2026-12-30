@@ -1,10 +1,10 @@
 # Dos números de particiones
 + Una partición es un trozo de los datos. Cuántos hay depende del momento.
-+ ~ Al leer ficheros
-+ Trozos de unos **128 MB**. Lo cambias con:
++ | Momento | Trozos
++ | **Al leer ficheros** | de unos 128 MB cada uno
++ | **Después de un join o un groupBy** | 200 por defecto
++ ~ Se cambian con
 + $ spark.sql.files.maxPartitionBytes
-+ ~ Después de un join o un groupBy
-+ **200** trozos por defecto. Lo cambias con:
 + $ spark.sql.shuffle.partitions
 
 # AQE
@@ -16,10 +16,9 @@
 
 # repartition frente a coalesce
 + Cambian en cuántos trozos están los datos.
-+ ~ repartition(n)
-+ Sube o baja. Reparte de nuevo por la red, así que es **lento**, pero los trozos quedan iguales.
-+ ~ coalesce(n)
-+ Solo **baja**. Junta trozos vecinos sin repartir de nuevo: **rápido**, pero pueden quedar desiguales.
++ | Orden | Qué hace
++ | **repartition(n)** | Sube o baja. Reparte de nuevo por la red, así que es **lento**, pero los trozos quedan iguales.
++ | **coalesce(n)** | Solo **baja**. Junta trozos vecinos sin repartir de nuevo: **rápido**, pero pueden quedar desiguales.
 
 # Menos ficheros de salida
 + Spark escribe un fichero por trozo: con 200 trozos salen 200 ficheros pequeños. Júntalos antes de escribir:

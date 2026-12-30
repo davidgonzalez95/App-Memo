@@ -18,10 +18,11 @@
 + Se borra solo el nombre de la tabla. **Los ficheros siguen** en tu bucket.
 
 # Tabla managed y external
-+ ~ Managed: la normal
-+ Unity Catalog elige dónde van los ficheros. DROP TABLE **borra los datos**. Formato Delta o Iceberg.
-+ ~ External
-+ Tú pones LOCATION. DROP TABLE **no toca los ficheros**. Admite también Parquet, CSV, JSON… Úsala si otros sistemas leen esos ficheros o si ya existían.
++ | | Managed | External
++ | Dónde está | lo elige Unity Catalog | lo dices tú con LOCATION
++ | DROP TABLE | **borra los datos** | **no toca** los ficheros
++ | Formatos | Delta o Iceberg | también Parquet, CSV, JSON…
++ | Cuándo | normalmente | otros sistemas leen esos ficheros, o ya existían
 
 # External location
 + Una **carpeta de tu nube** registrada en Unity Catalog, junto con la llave para entrar (storage credential).

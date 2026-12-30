@@ -1,14 +1,12 @@
 # Objetos dentro de un esquema
-+ ~ Tabla
-+ Datos en filas y columnas.
-+ ~ Vista
-+ Una consulta guardada con un nombre. No guarda datos.
-+ ~ Volumen
-+ Una carpeta para **ficheros**: CSV, imágenes, PDF. Su ruta es `/Volumes/ventas/raw/ficheros`.
-+ ~ Función
-+ Un cálculo que reutilizas, por ejemplo `limpiar_email(email)`.
-+ ~ Modelo
-+ Un modelo de machine learning registrado.
++ | Objeto | Qué es
++ | **Tabla** | Datos en filas y columnas
++ | **Vista** | Una consulta guardada con un nombre. No guarda datos.
++ | **Volumen** | Una carpeta para **ficheros**: CSV, imágenes, PDF
++ | **Función** | Un cálculo que reutilizas, por ejemplo limpiar un email
++ | **Modelo** | Un modelo de machine learning registrado
++ ~ Ruta de un volumen
++ $ /Volumes/ventas/raw/ficheros
 
 # PDFs e imágenes con permisos de UC
 + Se guardan en un **volumen**: una carpeta para ficheros que **no son tablas**, protegida con los permisos de Unity Catalog.
@@ -38,7 +36,6 @@
 
 # Storage credential y external location
 + Sirven para que Unity Catalog llegue a un bucket tuyo.
-+ ~ Storage credential: la llave
-+ La identidad con la que se entra en el bucket.
-+ ~ External location: la puerta
-+ Una ruta concreta (`s3://empresa/raw/`) más la llave que la abre. Los permisos se dan sobre la puerta.
++ | Pieza | Qué es
++ | **Storage credential** // la llave | La identidad con la que se entra en el bucket
++ | **External location** // la puerta | Una ruta concreta (`s3://empresa/raw/`) más la llave que la abre. Los permisos se dan sobre la puerta.

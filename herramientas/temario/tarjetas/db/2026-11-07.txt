@@ -1,11 +1,9 @@
 # JSON guardado como texto
 + Una columna `raw` tiene texto como `{"total": "25"}`. Tres formas de leerlo:
-+ ~ raw:total
-+ La más rápida de escribir, en SQL. Devuelve texto; para un número, `raw:total::double`.
-+ ~ from_json(raw, esquema)
-+ Lo convierte en columnas de verdad. Tienes que decir el esquema.
-+ ~ parse_json(raw)
-+ Lo guarda como tipo **VARIANT**: se interpreta una sola vez y las consultas van más rápidas.
++ | Forma | Qué hace
++ | **raw:total** | La más rápida de escribir, en SQL. Devuelve texto; para un número, `raw:total::double`.
++ | **from_json(raw, esquema)** | Lo convierte en columnas de verdad. Tienes que decir el esquema.
++ | **parse_json(raw)** | Lo guarda como tipo **VARIANT**: se interpreta una sola vez y las consultas van más rápidas
 
 # _rescued_data
 + Una columna que añade Auto Loader. Guarda, en JSON, los datos que **no encajan** en el esquema.

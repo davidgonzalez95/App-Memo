@@ -7,12 +7,14 @@
 
 # Participio regular e irregular
 + ~ Regular: ge- + raíz + -t
-+ = machen → **ge**mach**t** | hecho
-+ = kaufen → **ge**kauf**t** | comprado
++ | Infinitivo | Participio
++ | **machen** // hacer | **ge**mach**t** // hecho
++ | **kaufen** // comprar | **ge**kauf**t** // comprado
 + ~ Irregular: ge- + raíz + -en
-+ = sehen → **ge**seh**en** | visto
-+ = trinken → **ge**trunk**en** | bebido
-+ = schreiben → **ge**schrieb**en** | escrito
++ | Infinitivo | Participio
++ | **sehen** // ver | **ge**seh**en** // visto
++ | **trinken** // beber | **ge**trunk**en** // bebido
++ | **schreiben** // escribir | **ge**schrieb**en** // escrito
 + En los irregulares a veces cambia la vocal: hay que aprenderlos.
 
 # Participio de un separable
@@ -24,21 +26,21 @@
 # ¿Cuándo va el participio sin ge-?
 + En dos grupos de verbos:
 + ~ Los que acaban en -ieren
-+ = telefonieren → telefoniert | hablado por teléfono
++ | Infinitivo | Participio
++ | **telefonieren** // hablar por teléfono | telefoniert // hablado por teléfono
 + ~ Los que empiezan por be-, ver-, er-
-+ = bezahlen → bezahlt | pagado
-+ = verstehen → verstanden | entendido
-+ = erklären → erklärt | explicado
++ | Infinitivo | Participio
++ | **bezahlen** // pagar | bezahlt // pagado
++ | **verstehen** // entender | verstanden // entendido
++ | **erklären** // explicar | erklärt // explicado
 
 # ¿Perfekt con sein o con haben?
 + La mayoría lleva **haben**. Llevan **sein**:
-+ ~ Ir de un sitio a otro
-+ = Ich **bin** nach Hause gegangen. | Me he ido a casa.
-+ ~ Pasar de un estado a otro
-+ = Ich **bin** um 7 aufgestanden. | Me he levantado a las 7.
-+ ~ bleiben (quedarse) y passieren (pasar)
-+ = Ich **bin** zu Hause geblieben. | Me he quedado en casa.
-+ = Was **ist** passiert? | ¿Qué ha pasado?
++ | Cuándo | Ejemplo
++ | **Ir de un sitio a otro** | Ich **bin** nach Hause gegangen. // Me he ido a casa.
++ | **Pasar de un estado a otro** | Ich **bin** um 7 aufgestanden. // Me he levantado a las 7.
++ | **bleiben** // quedarse | Ich **bin** zu Hause geblieben. // Me he quedado en casa.
++ | **passieren** // pasar | Was **ist** passiert? // ¿Qué ha pasado?
 
 # war y hatte
 + Son el pasado de sein y haben. Se usan mucho más que «ich bin gewesen» o «ich habe gehabt».

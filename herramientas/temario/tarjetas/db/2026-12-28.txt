@@ -22,7 +22,6 @@
 + | informe | no corrió | **corre**
 
 # Avisos de un job
-+ ~ Cuándo
-+ Al empezar, al acabar bien, al fallar o si tarda más de lo normal.
-+ ~ Dónde
-+ Email, Slack, Teams, PagerDuty o un webhook (una dirección web que recibe el aviso).
++ | Aviso | Opciones
++ | **Cuándo** | Al empezar, al acabar bien, al fallar o si tarda más de lo normal
++ | **Dónde** | Email, Slack, Teams, PagerDuty o un webhook (una dirección web que recibe el aviso)

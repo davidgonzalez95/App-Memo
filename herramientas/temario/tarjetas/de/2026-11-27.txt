@@ -33,9 +33,7 @@
 + = Ich komme **vom** Markt. | Vengo del mercado.
 
 # Casa: zu Hause / nach Hause
-+ ~ Estoy en casa
-+ = Ich bin **zu Hause**. | Estoy en casa.
-+ ~ Voy a casa
-+ = Ich gehe **nach Hause**. | Me voy a casa.
-+ ~ Vengo de casa
-+ = Ich komme **von zu Hause**. | Vengo de casa.
++ | Alemán | Ejemplo
++ | **zu Hause** // en casa | Ich bin **zu Hause**. // Estoy en casa.
++ | **nach Hause** // a casa | Ich gehe **nach Hause**. // Me voy a casa.
++ | **von zu Hause** // de casa | Ich komme **von zu Hause**. // Vengo de casa.

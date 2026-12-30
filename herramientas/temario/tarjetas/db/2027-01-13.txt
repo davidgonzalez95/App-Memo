@@ -29,22 +29,19 @@
 + $ WHEN has_tag_value('nivel', 'alto')
 + $ MATCH COLUMNS has_tag('region') AS r
 + $ USING COLUMNS (r);
-+ ~ WHEN
-+ En qué tablas se aplica: las que llevan esa etiqueta.
-+ ~ MATCH COLUMNS
-+ Qué columna mira la función para decidir.
++ | Parte | Qué dice
++ | **WHEN** | En qué tablas se aplica: las que llevan esa etiqueta
++ | **MATCH COLUMNS** | Qué columna mira la función para decidir
 
 # Por tabla frente a ABAC
-+ ~ Por tabla
-+ La pones en cada una. En una tabla nueva hay que **acordarse**.
-+ ~ ABAC
-+ La pones una vez, en el catálogo o en el esquema. Las tablas nuevas quedan protegidas **si llevan la etiqueta**.
++ | | Por tabla | ABAC
++ | Se pone | en cada tabla | una vez, en el catálogo o en el esquema
++ | Tabla nueva | hay que **acordarse** | protegida sola **si lleva la etiqueta**
 
 # has_tag frente a has_tag_value
-+ ~ has_tag('pii')
-+ Tiene la etiqueta pii, con **cualquier** valor.
-+ ~ has_tag_value('pii', 'email')
-+ Tiene la etiqueta pii **y** su valor es email.
++ | Función | Se cumple si
++ | **has_tag('pii')** | Tiene la etiqueta pii, con **cualquier** valor
++ | **has_tag_value('pii', 'email')** | Tiene la etiqueta pii **y** su valor es email
 
 # Qué protege una política ABAC
 + Solo las columnas que **llevan la etiqueta** y están en su catálogo o esquema. Si se te olvida etiquetar, no protege.

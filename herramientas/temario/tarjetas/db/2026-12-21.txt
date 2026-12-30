@@ -22,7 +22,12 @@
 + Es un hueco que se rellena con el valor de la variable **x** al desplegar.
 + $ catalogo: ${var.catalogo}
 + $ # en dev: dev_ventas
-+ Hay otros ya hechos, como `${bundle.target}`: el entorno donde despliegas (dev, prod).
++ Hay otros ya hechos:
++ | Escribes | Sale
++ | **${bundle.target}** | el entorno: dev o prod
++ | **${bundle.name}** | el nombre del proyecto
++ ~ El email de quien despliega
++ $ ${workspace.current_user.userName}
 
 # Variable sin default
 + Es **obligatoria**. Si nadie le da un valor, el despliegue falla.

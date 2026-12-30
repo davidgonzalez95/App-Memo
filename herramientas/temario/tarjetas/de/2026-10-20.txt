@@ -1,8 +1,8 @@
 # doch
 + Te preguntan con **nicht** o **kein** y quieres decir que sí: contesta **doch**, no ja.
-+ = Isst du kein Fleisch? – **Doch**, gern. | ¿No comes carne? – Sí, me gusta.
-+ Si es verdad que no, contesta **nein**.
-+ = Isst du kein Fleisch? – **Nein**, nie. | ¿No comes carne? – No, nunca.
++ | Pregunta | Sí | No
++ | Isst du Fleisch? // ¿Comes carne? | **Ja**, gern. | **Nein**, nie.
++ | Isst du **kein** Fleisch? // ¿No comes carne? | **Doch**, gern. | **Nein**, nie.
 
 # doch para animar
 + **doch** dentro de una orden la hace más amable: invita o anima, no manda. En español se parece a «venga» o «anda».
@@ -11,9 +11,7 @@
 + Aquí doch no significa «sí».
 
 # ja, nein, doch
-+ ~ Te preguntan sin nicht ni kein
-+ = Kommst du? – **Ja**. | ¿Vienes? – Sí.
-+ = Kommst du? – **Nein**. | ¿Vienes? – No.
-+ ~ Te preguntan con nicht o kein
-+ = Kommst du nicht? – **Doch**. | ¿No vienes? – Sí, sí voy.
-+ = Kommst du nicht? – **Nein**. | ¿No vienes? – No, no voy.
++ | Te preguntan | Sí | No
++ | **Kommst du?** // ¿Vienes? | Ja. | Nein.
++ | **Kommst du nicht?** // ¿No vienes? | **Doch.** | Nein.
++ Si la pregunta lleva **nicht** o **kein**, el «sí» es **doch**.

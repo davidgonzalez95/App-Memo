@@ -1,10 +1,11 @@
 # Volumen managed frente a external
 + Igual que con las tablas: cambia quién manda en los ficheros.
++ | | Managed | External
++ | Dónde están | lo elige Unity Catalog | en la ruta que das
++ | DROP VOLUME | **borra los ficheros** | los ficheros **siguen**
 + ~ Managed
-+ Unity Catalog elige dónde van. **DROP VOLUME borra los ficheros.**
 + $ CREATE VOLUME ventas.raw.ficheros;
 + ~ External
-+ Tú das la ruta. Al borrarlo, los ficheros **siguen** en tu bucket.
 + $ CREATE EXTERNAL VOLUME ventas.raw.ext
 + $ LOCATION 's3://empresa/ficheros';
 
@@ -27,10 +28,9 @@
 
 # Crear un volumen external
 + Necesitas **dos** permisos:
-+ ~ CREATE VOLUME
-+ En el esquema donde lo creas.
-+ ~ CREATE EXTERNAL VOLUME
-+ En la external location donde está la ruta.
++ | Permiso | Dónde
++ | **CREATE VOLUME** | En el esquema donde lo creas
++ | **CREATE EXTERNAL VOLUME** | En la external location donde está la ruta
 
 # ¿Para qué se usa un volumen?
 + Para guardar **ficheros**:

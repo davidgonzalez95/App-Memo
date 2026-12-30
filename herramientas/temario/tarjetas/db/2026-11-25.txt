@@ -22,8 +22,9 @@
 + countDistinct es exacto, pero tiene que mover muchísimos datos.
 
 # WHERE frente a HAVING
-+ ~ WHERE: filtra filas, antes de agrupar
-+ ~ HAVING: filtra grupos, después
++ | | Filtra | Cuándo
++ | WHERE | **filas** | antes de agrupar
++ | HAVING | **grupos** | después de agrupar
 + $ SELECT tienda, sum(total) AS t
 + $ FROM ventas
 + $ WHERE anio = 2026
@@ -33,7 +34,6 @@
 
 # describe() frente a summary()
 + Los dos dan un resumen de cada columna.
-+ ~ describe()
-+ Cuántos hay, media, desviación, mínimo y máximo.
-+ ~ summary()
-+ Lo mismo y además los **percentiles** 25, 50 y 75 %. El 50 % es la mediana.
++ | Orden | Qué da
++ | **describe()** | Cuántos hay, media, desviación, mínimo y máximo
++ | **summary()** | Lo mismo y además los **percentiles** 25, 50 y 75 %. El 50 % es la mediana.

@@ -11,7 +11,10 @@
 + Con `and` da error.
 
 # AMBIGUOUS_REFERENCE tras un join
-+ Hay **dos columnas con el mismo nombre** y Spark no sabe cuál quieres. Pasa al unir con `v.id == o.id`.
++ Hay **dos columnas con el mismo nombre** y Spark no sabe cuál quieres.
++ | Unes con | Columnas id
++ | **"id"** | una sola
++ | **v.id == o.id** | dos: de ahí el error
 + Tres arreglos:
 + ~ Unir por el nombre: queda una sola
 + $ v.join(o, "id")

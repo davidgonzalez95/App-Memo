@@ -1,16 +1,15 @@
 # Delta Sharing frente a Lakehouse Federation
 + Ninguno de los dos copia los datos. Van en sentidos contrarios.
-+ ~ Delta Sharing: tú das
-+ Otra empresa lee **tus** tablas.
-+ ~ Lakehouse Federation: tú lees
-+ Consultas desde Databricks una base de datos **de fuera**, como PostgreSQL.
++ | Herramienta | Para qué
++ | **Delta Sharing** // tú das | Otra empresa lee **tus** tablas
++ | **Lakehouse Federation** // tú lees | Consultas desde Databricks una base de datos **de fuera**, como PostgreSQL
 
 # Delta Sharing: Databricks-to-Databricks u open sharing
 + Depende de si quien recibe usa Databricks.
-+ ~ Databricks-to-Databricks
-+ También tiene Databricks. Te da el **identificador** de su metastore y ve tus tablas como un catálogo más.
-+ ~ Open sharing
-+ Usa otra cosa: pandas, Power BI… Descarga un **fichero con credenciales** y lee con eso.
++ | | Databricks-to-Databricks | Open sharing
++ | Recibe | otro Databricks | pandas, Power BI…
++ | Se identifica con | el **identificador** de su metastore | un **fichero con credenciales**
++ | Ve las tablas | como un catálogo más | leyendo con ese fichero
 
 # Pasos de Delta Sharing (proveedor y destinatario)
 + ~ 1. Haces un paquete con tablas (share)
@@ -46,12 +45,10 @@
 + Solo se puede **leer**. La contraseña, en un secret.
 
 # Sharing, Federation o copiar
-+ ~ Dar datos a un socio, sin copiarlos
-+ Delta Sharing.
-+ ~ Consultar de vez en cuando una base de fuera
-+ Lakehouse Federation. Tampoco copia.
-+ ~ Usar esos datos a diario en procesos pesados
-+ Cópialos, con Lakeflow Connect o JDBC.
++ | Necesidad | Herramienta
++ | **Dar datos a un socio, sin copiarlos** | Delta Sharing
++ | **Consultar de vez en cuando una base de fuera** | Lakehouse Federation. Tampoco copia.
++ | **Usar esos datos a diario en procesos pesados** | Cópialos, con Lakeflow Connect o JDBC
 
 # Compartir con un socio dando SELECT en la tabla
 + **No se puede**: GRANT en la tabla es para usuarios de tu cuenta.

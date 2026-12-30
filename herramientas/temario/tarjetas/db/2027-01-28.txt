@@ -1,8 +1,7 @@
 # Storage credential y external location: qué es cada una
-+ ~ Storage credential: la llave
-+ La identidad con la que Unity Catalog entra en el bucket.
-+ ~ External location: la puerta
-+ Una **ruta** concreta, más la llave que la abre. Los permisos se dan sobre la puerta.
++ | Pieza | Qué es
++ | **Storage credential** // la llave | La identidad con la que Unity Catalog entra en el bucket
++ | **External location** // la puerta | Una **ruta** concreta, más la llave que la abre. Los permisos se dan sobre la puerta.
 
 # Crear una external location
 + 1. Un administrador crea antes la credencial (la llave).
@@ -16,16 +15,12 @@
 + $ TO `ingenieros`;
 
 # Privilegios de una external location
-+ ~ READ FILES
-+ Leer ficheros por su ruta.
-+ ~ WRITE FILES
-+ Escribirlos.
-+ ~ CREATE EXTERNAL TABLE
-+ Crear tablas external ahí.
-+ ~ CREATE EXTERNAL VOLUME
-+ Crear volúmenes external ahí.
-+ ~ CREATE MANAGED STORAGE
-+ Usarla como el sitio donde un catálogo o esquema guarda sus tablas managed.
++ | Privilegio | Permite
++ | **READ FILES** | Leer ficheros por su ruta
++ | **WRITE FILES** | Escribirlos
++ | **CREATE EXTERNAL TABLE** | Crear tablas external ahí
++ | **CREATE EXTERNAL VOLUME** | Crear volúmenes external ahí
++ | **CREATE MANAGED STORAGE** | Usarla como el sitio donde un catálogo o esquema guarda sus tablas managed
 
 # Leer ficheros por ruta y MANAGED LOCATION de un catálogo
 + ~ Leer ficheros por su ruta

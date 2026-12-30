@@ -1,19 +1,15 @@
 # Tipos de compute
-+ ~ All-purpose
-+ Para trabajar a mano en notebooks, entre varios. Lo enciendes tú y se apaga si nadie lo usa.
-+ ~ Job compute
-+ Para un job programado. Se crea al empezar y se borra al acabar.
-+ ~ SQL warehouse
-+ Para consultas SQL, dashboards y herramientas como Power BI.
-+ ~ Serverless
-+ Lo mismo en notebooks y jobs, pero sin elegir máquinas. Arranca en segundos.
++ | Tipo | Para qué
++ | **All-purpose** | Para trabajar a mano en notebooks, entre varios. Lo enciendes tú y se apaga si nadie lo usa.
++ | **Job compute** | Para un job programado. Se crea al empezar y se borra al acabar.
++ | **SQL warehouse** | Para consultas SQL, dashboards y herramientas como Power BI
++ | **Serverless** | Lo mismo en notebooks y jobs, pero sin elegir máquinas. Arranca en segundos.
 
 # Driver frente a workers
 + Un cluster es un equipo de máquinas.
-+ ~ Driver: el jefe
-+ Reparte el trabajo y junta los resultados.
-+ ~ Workers: el equipo
-+ Cada uno procesa un trozo de los datos, todos a la vez.
++ | Máquina | Qué hace
++ | **Driver** // el jefe | Reparte el trabajo y junta los resultados
++ | **Workers** // el equipo | Cada uno procesa un trozo de los datos, todos a la vez
 + Hay **un** driver y uno o varios workers.
 
 # autoscale y autotermination
@@ -30,10 +26,9 @@
 
 # Modo de acceso: Standard o Dedicated
 + Dice **quién** puede usar el cluster.
-+ ~ Standard (antes shared)
-+ Lo comparten **varios** usuarios, cada uno aislado de los demás.
-+ ~ Dedicated (antes single user)
-+ Es de **un** usuario o de un grupo. Permite cosas que Standard no, como R o algunas funciones de bajo nivel.
++ | Modo | Quién lo usa
++ | **Standard (antes shared)** | Lo comparten **varios** usuarios, cada uno aislado de los demás
++ | **Dedicated (antes single user)** | Es de **un** usuario o de un grupo. Permite cosas que Standard no, como R o algunas funciones de bajo nivel.
 
 # ¿Qué es Photon?
 + Un **motor** más rápido para ejecutar SQL y DataFrames. Está escrito en C++ y procesa muchos valores a la vez.

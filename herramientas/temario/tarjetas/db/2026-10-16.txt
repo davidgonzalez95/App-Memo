@@ -1,36 +1,28 @@
 # ¿Qué es una DBU y cuántas facturas hay?
 + La **DBU** (Databricks Unit) es la unidad con la que cobra Databricks. Cuantas más máquinas y más tiempo, más DBU.
-+ ~ Clásico: dos facturas
-+ Las DBU, a Databricks. Las máquinas, a tu nube (AWS, Azure o GCP).
-+ ~ Serverless: una factura
-+ Solo DBU, con las máquinas ya incluidas.
++ | Tipo | Qué pagas
++ | **Clásico** // dos facturas | Las DBU, a Databricks. Las máquinas, a tu nube (AWS, Azure o GCP).
++ | **Serverless** // una factura | Solo DBU, con las máquinas ya incluidas
 
 # ¿Qué compute cobra más por DBU?
 + La **DBU** es la unidad con la que cobra Databricks.
-+ ~ All-purpose
-+ El más caro. El mismo job cuesta casi **4 veces más** aquí que en job compute.
-+ ~ Job compute
-+ Más barato: es el indicado para lo programado.
-+ ~ Serverless
-+ La DBU es más cara, pero **ya incluye las máquinas**. En los clásicos, las máquinas te las cobra aparte tu nube.
++ | Compute | Precio
++ | **All-purpose** | El más caro. El mismo job cuesta casi **4 veces más** aquí que en job compute.
++ | **Job compute** | Más barato: es el indicado para lo programado
++ | **Serverless** | La DBU es más cara, pero **ya incluye las máquinas**. En los clásicos, las máquinas te las cobra aparte tu nube.
 
 # Tres formas de ahorrar
-+ ~ Autotermination
-+ Que el cluster se apague solo. Lo que más dinero tira es un all-purpose olvidado encendido.
-+ ~ Autoscaling
-+ Tener 8 workers solo en el momento de más trabajo, no todo el día.
-+ ~ Spot instances
-+ Máquinas que le sobran a la nube, mucho más baratas. Te las pueden quitar en cualquier momento, así que se usan para los **workers**, no para el driver.
++ | Forma | Qué hace
++ | **Autotermination** | Que el cluster se apague solo. Lo que más dinero tira es un all-purpose olvidado encendido.
++ | **Autoscaling** | Tener 8 workers solo en el momento de más trabajo, no todo el día
++ | **Spot instances** | Máquinas que le sobran a la nube, mucho más baratas. Te las pueden quitar en cualquier momento, así que se usan para los **workers**, no para el driver.
 
 # Límites de cada compute
-+ ~ Serverless
-+ Solo Python y SQL, no Scala ni R. No puedes elegir máquina ni poner init scripts.
-+ ~ Standard (shared)
-+ Lo comparten varios y están aislados entre sí. Por eso algunas funciones de bajo nivel no van.
-+ ~ SQL warehouse
-+ Solo SQL.
-+ ~ Job compute
-+ No sirve para trabajar a mano en un notebook.
++ | Compute | Límite
++ | **Serverless** | Solo Python y SQL, no Scala ni R. No puedes elegir máquina ni poner init scripts.
++ | **Standard (shared)** | Lo comparten varios y están aislados entre sí. Por eso algunas funciones de bajo nivel no van.
++ | **SQL warehouse** | Solo SQL
++ | **Job compute** | No sirve para trabajar a mano en un notebook
 
 # Notebook con Scala e init script
 + **Serverless no vale.** Solo admite Python y SQL, y no deja usar init scripts (los que se ejecutan al arrancar cada máquina).

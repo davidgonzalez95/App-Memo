@@ -19,10 +19,9 @@
 
 # Qué necesita la identidad de Run as
 + Dos tipos de permiso:
-+ ~ Sobre los datos
-+ Leer y escribir las tablas que usa el job: USE CATALOG, USE SCHEMA, SELECT, MODIFY.
-+ ~ Sobre el cómputo
-+ Poder usar el SQL warehouse o la política de clusters del job.
++ | Permiso | Para qué
++ | **Sobre los datos** | Leer y escribir las tablas que usa el job: USE CATALOG, USE SCHEMA, SELECT, MODIFY
++ | **Sobre el cómputo** | Poder usar el SQL warehouse o la política de clusters del job
 
 # ¿Por qué un service principal en producción?
 + Es una identidad que **no es una persona**: no se va de la empresa ni cambia de equipo.

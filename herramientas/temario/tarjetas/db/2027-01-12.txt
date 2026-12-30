@@ -18,11 +18,10 @@
 + | 3 | EU | **sí** | **sí** | no
 
 # Column mask frente a row filter
-+ ~ Column mask
-+ Tapa un **valor**. La fila sigue ahí: `ana@…` se ve con asteriscos.
-+ ~ Row filter
-+ Esconde la **fila entera**. Para ese usuario no existe.
-+ La función de la máscara devuelve un valor; la del filtro, true o false.
++ | | Column mask | Row filter
++ | Qué tapa | un **valor**: el email sale con asteriscos | la **fila entera**: para ese usuario no existe
++ | Su función devuelve | un valor | true o false
++ | Se pone con | SET MASK | SET ROW FILTER
 
 # Row filter y count o joins
 + Para ese usuario, las filas ocultas **no existen**: tampoco salen en un count ni en un join.

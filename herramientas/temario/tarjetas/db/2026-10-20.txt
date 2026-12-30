@@ -1,11 +1,9 @@
 # Batch, streaming e incremental
 + Piensa en cómo recoges el correo.
-+ ~ Batch: vaciar y releer todo el buzón cada día
-+ Procesa **todos** los datos en cada ejecución.
-+ ~ Streaming: el cartero te da cada carta al llegar
-+ Procesa **sin parar**, en segundos.
-+ ~ Incremental: solo las cartas nuevas desde ayer
-+ Cada ejecución procesa **solo lo nuevo**. Recuerda por dónde iba con un checkpoint.
++ | Patrón | Qué hace
++ | **Batch** // vaciar y releer todo el buzón cada día | Procesa **todos** los datos en cada ejecución
++ | **Streaming** // el cartero te da cada carta al llegar | Procesa **sin parar**, en segundos
++ | **Incremental** // solo las cartas nuevas desde ayer | Cada ejecución procesa **solo lo nuevo**. Recuerda por dónde iba con un checkpoint.
 
 # ¿Qué es el checkpoint?
 + Un **marcapáginas**: una carpeta donde Spark apunta qué ficheros ya ha procesado. La siguiente ejecución sigue desde ahí.

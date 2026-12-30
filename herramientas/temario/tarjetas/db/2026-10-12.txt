@@ -33,8 +33,7 @@
 
 # ¿Basta con el log para leer una versión?
 + **No.** Hacen falta dos cosas:
-+ ~ El apunte en el log
-+ Dice qué ficheros formaban esa versión. Se guarda 30 días.
-+ ~ Los ficheros
-+ Tienen los datos. VACUUM los borra a partir de los 7 días.
++ | Hace falta | Para qué
++ | **El apunte en el log** | Dice qué ficheros formaban esa versión. Se guarda 30 días.
++ | **Los ficheros** | Tienen los datos. VACUUM los borra a partir de los 7 días.
 + Por eso una versión puede salir en `DESCRIBE HISTORY` y no poder leerse.

@@ -1,19 +1,17 @@
 # Subir un CSV del portátil: dos caminos
 + Sirven para un fichero **pequeño y puntual**.
-+ ~ 1. Crear una tabla desde la web
-+ New → Add or upload data → Create or modify table. Databricks adivina las columnas, las revisas y crea la tabla.
-+ ~ 2. Subirlo a un volumen
-+ Catalog → tu volumen → Upload. Luego lo lees con código.
++ | Camino | Cómo
++ | **1. Crear una tabla desde la web** | New → Add or upload data → Create or modify table. Databricks adivina las columnas, las revisas y crea la tabla.
++ | **2. Subirlo a un volumen** | Catalog → tu volumen → Upload. Luego lo lees con código.
 
 # Leer un CSV con cabecera y tipos
 + $ df = (spark.read
 + $   .option("header", True)
 + $   .option("inferSchema", True)
 + $   .csv(ruta))
-+ ~ header
-+ La primera fila son los nombres de las columnas. Sin él, sería una fila de datos más.
-+ ~ inferSchema
-+ Adivina los tipos (número, texto…). Sin él, todo sale como texto.
++ | Opción | Qué hace
++ | **header** | La primera fila son los nombres de las columnas. Sin él, sería una fila de datos más.
++ | **inferSchema** | Adivina los tipos (número, texto…). Sin él, todo sale como texto.
 
 # read_files en SQL
 + Lee ficheros desde SQL y deja crear una tabla con ellos.
@@ -24,10 +22,11 @@
 + $   header => true);
 
 # Conectores estándar frente a gestionados
-+ ~ Estándar: los montas tú con código
-+ Para ficheros en la nube, Kafka o SFTP. Por ejemplo, **Auto Loader** o **COPY INTO**.
-+ ~ Gestionados: los monta un asistente
-+ Para programas de empresa como **Salesforce**, **Workday** o **SQL Server**. Eliges las tablas y Databricks se encarga del resto.
++ | | Estándar | Gestionados
++ | Los monta | tú, con código | un asistente
++ | Leen de | ficheros en la nube, Kafka, SFTP | Salesforce, Workday, SQL Server
++ | Ejemplo | Auto Loader, COPY INTO | Lakeflow Connect
++ En los gestionados eliges las tablas y Databricks se encarga del resto.
 
 # Un CSV nuevo cada día que se sube a mano
 + Subirlo a mano cada día no tiene sentido.

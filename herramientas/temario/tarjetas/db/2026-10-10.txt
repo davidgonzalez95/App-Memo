@@ -1,9 +1,8 @@
 # Control plane frente a compute plane
 + Databricks se reparte en dos sitios. Piensa en un restaurante.
-+ ~ Control plane: la oficina
-+ Organiza el trabajo. Aquí están la web, los notebooks guardados y lo que lanza los jobs. Lo lleva Databricks en **su** cuenta.
-+ ~ Compute plane: la cocina
-+ Aquí están las máquinas que procesan los datos.
++ | Sitio | Qué hace
++ | **Control plane** // la oficina | Organiza el trabajo. Aquí están la web, los notebooks guardados y lo que lanza los jobs. Lo lleva Databricks en **su** cuenta.
++ | **Compute plane** // la cocina | Aquí están las máquinas que procesan los datos
 + En el modo **clásico**, las máquinas están en **tu** cuenta de AWS, Azure o GCP. En **serverless**, en la de Databricks.
 
 # ¿Dónde viven los datos de las tablas?
@@ -22,19 +21,15 @@
 
 # ¿Qué es un workspace?
 + Es tu **entorno de trabajo** en Databricks: la página web donde entras y todo lo que hay dentro.
-+ ~ Qué hay dentro
-+ Carpetas, notebooks, jobs, clusters y usuarios.
-+ ~ Cada workspace tiene su dirección
-+ `empresa.cloud.databricks.com`
-+ ~ Puede haber varios
-+ Una empresa suele tener uno para probar (**dev**) y otro para lo que ya funciona de verdad (**prod**), en la misma cuenta de Databricks.
++ | Pregunta | Respuesta
++ | **Qué hay dentro** | Carpetas, notebooks, jobs, clusters y usuarios
++ | **Cuántos hay** | Una empresa suele tener uno para probar (**dev**) y otro para lo que ya funciona de verdad (**prod**), en la misma cuenta
++ Cada uno tiene su dirección:
++ $ empresa.cloud.databricks.com
 
 # Ana pulsa Run: ¿qué pasa en cada plano?
-+ ~ 1. El navegador manda la orden
-+ La recibe el **control plane**.
-+ ~ 2. Hace falta un cluster
-+ El control plane se lo pide al **compute plane**.
-+ ~ 3. El cluster lee los datos
-+ El **compute plane** los lee de tu S3 y hace los cálculos.
-+ ~ 4. Ana ve el resultado
-+ El **control plane** se lo enseña en el notebook.
++ | Paso | Dónde pasa
++ | **1. El navegador manda la orden** | La recibe el **control plane**
++ | **2. Hace falta un cluster** | El control plane se lo pide al **compute plane**
++ | **3. El cluster lee los datos** | El **compute plane** los lee de tu S3 y hace los cálculos
++ | **4. Ana ve el resultado** | El **control plane** se lo enseña en el notebook

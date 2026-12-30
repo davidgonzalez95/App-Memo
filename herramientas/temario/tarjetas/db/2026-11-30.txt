@@ -1,24 +1,21 @@
 # Vista, vista temporal y vista materializada
-+ ~ Vista
-+ No guarda datos: repite la consulta cada vez. Se queda en Unity Catalog hasta que la borres.
-+ ~ Vista temporal
-+ Tampoco guarda datos. Solo existe en **tu sesión**: al cerrarla, desaparece.
-+ ~ Vista materializada
-+ **Sí guarda el resultado**, por eso responde rápido. Se queda en Unity Catalog hasta que la borres.
++ | | ¿Guarda datos? | Dura
++ | Vista | no: repite la consulta cada vez | hasta que la borres
++ | Vista temporal | no | lo que dure **tu sesión**
++ | Vista materializada | **sí, el resultado**: por eso responde rápido | hasta que la borres
++ La vista y la materializada están en Unity Catalog. La temporal, no.
 
 # Vista normal
 + Guarda la **consulta**, no los datos.
-+ ~ A favor
-+ Siempre enseña los datos de ahora.
-+ ~ En contra
-+ Cada vez que la abres se calcula todo otra vez. Si la consulta es pesada, tarda.
++ | Punto | Por qué
++ | **A favor** | Siempre enseña los datos de ahora
++ | **En contra** | Cada vez que la abres se calcula todo otra vez. Si la consulta es pesada, tarda.
 
 # Vista materializada (MV)
 + Guarda el **resultado** ya calculado.
-+ ~ A favor
-+ Se lee muy rápido.
-+ ~ En contra
-+ Enseña los datos de la **última actualización**, no los de ahora.
++ | Punto | Por qué
++ | **A favor** | Se lee muy rápido
++ | **En contra** | Enseña los datos de la **última actualización**, no los de ahora
 + $ REFRESH MATERIALIZED VIEW ventas_dia;
 + También se puede actualizar sola, con un horario.
 

@@ -1,12 +1,9 @@
 # Las cuatro opciones de cómputo de una tarea
-+ ~ Job cluster
-+ Se crea para el job y se borra al acabar. En el código: `job_cluster_key`.
-+ ~ Serverless
-+ No se pone ningún cluster. Arranca en segundos.
-+ ~ All-purpose
-+ Un cluster que ya existe: `existing_cluster_id`. Para probar; en producción sale más caro.
-+ ~ SQL warehouse
-+ Para tareas SQL y dbt: `warehouse_id`.
++ | Opción | Cómo es
++ | **Job cluster** | Se crea para el job y se borra al acabar. En el código: `job_cluster_key`.
++ | **Serverless** | No se pone ningún cluster. Arranca en segundos.
++ | **All-purpose** | Un cluster que ya existe: `existing_cluster_id`. Para probar; en producción sale más caro.
++ | **SQL warehouse** | Para tareas SQL y dbt: `warehouse_id`
 
 # Compartir un job cluster entre tareas
 + Lo defines una vez con un nombre y cada tarea dice ese nombre.

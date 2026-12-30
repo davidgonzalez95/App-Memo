@@ -1,13 +1,10 @@
 # mode() al escribir
 + Dice qué hacer si la tabla **ya existe**.
-+ ~ errorifexists: el normal
-+ Da error y no escribe nada.
-+ ~ append
-+ Añade las filas nuevas a las que hay.
-+ ~ overwrite
-+ Sustituye lo que hay.
-+ ~ ignore
-+ No hace nada, y tampoco da error.
++ | Modo | Si la tabla ya existe
++ | **errorifexists** // el normal | Da error y no escribe nada
++ | **append** | Añade las filas nuevas a las que hay
++ | **overwrite** | Sustituye lo que hay
++ | **ignore** | No hace nada, y tampoco da error
 + $ (df.write.mode("append")
 + $   .saveAsTable("ventas"))
 

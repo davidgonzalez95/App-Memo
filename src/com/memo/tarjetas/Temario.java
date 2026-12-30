@@ -427,6 +427,14 @@ public class Temario {
             JSONArray fi = filas.optJSONArray(i);
             cel[i][j] = j < fi.length() ? fi.optString(j) : "";
         }
+        // En una tarjeta, «palabra // traducción»: la segunda parte va debajo, en gris y más pequeña.
+        String[][] sub = new String[nf][nc];
+        int largo = 0;
+        if (enTarjeta) for (int i = 0; i < nf; i++) for (int j = 0; j < nc; j++) {
+            int q = cel[i][j].indexOf(" // ");
+            if (q >= 0) { sub[i][j] = cel[i][j].substring(q + 4); cel[i][j] = cel[i][j].substring(0, q); largo = 99; }
+            if (i > 0) largo = Math.max(largo, cel[i][j].length());
+        }
         int[][] fin = terminaciones(cel);
         // En una tarjeta: ¿hay algo resaltado? Las marcas puestas a mano mandan sobre las terminaciones automáticas.
         boolean marcada = false, resaltada = false;
@@ -448,7 +456,8 @@ public class Temario {
         boolean dibujos = false;
         for (int j = 0; j < nc && nf > 1; j++) dibujos |= DibujoLugar.es(cel[1][j]);
         final boolean lista = enTarjeta && (nc == 2 || dibujos);
-        Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return lista ? (f == 0 ? 14f : 17f) : f == 0 ? 13f : 14.5f; } });
+        final float grande = largo > 44 ? 16f : 17f;   // con frases, algo menor que con palabras sueltas
+        Rejilla tl = new Rejilla(a, nc, new Tam() { @Override public float sp(int f) { return lista ? (f == 0 ? 14f : grande) : f == 0 ? 13f : 14.5f; } });
         tl.lista = lista && nc == 2;
         int raya = mezcla(ac, suave(ac), 0.86f);
         for (int i = 0; i < nf; i++) {
@@ -471,9 +480,19 @@ public class Temario {
                     tv.setText(sb);
                 } else tv.setText(rico(a, x));
                 if (enTarjeta && i > 0) {
-                    if (j == 0) { if (!resaltada) tv.setTextColor(ac); }
+                    if (j == 0) { if (!resaltada || todoNegrita(x)) tv.setTextColor(ac); else if (x.indexOf('\u0001') >= 0) tv.setText(enColor(rico(a, x), ac)); }
                     else if (x.length() > 2 && x.charAt(0) == '\u0001' && x.indexOf('\u0001', 1) == x.length() - 1) tv.setTextColor(ac);
                     else if (x.indexOf('\u0001') >= 0) tv.setText(enColor(rico(a, x), ac));
+                }
+                if (sub[i][j] != null) {
+                    SpannableStringBuilder sb = new SpannableStringBuilder(tv.getText()).append("\n");
+                    int q = sb.length();
+                    sb.append(plano(sub[i][j]));
+                    // Letra normal aunque la celda vaya en negrita.
+                    if (i == 0 || todoNegrita(x)) { sb.setSpan(new StyleSpan(Typeface.BOLD), 0, q, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); tv.setTypeface(Typeface.DEFAULT); }
+                    sb.setSpan(new android.text.style.RelativeSizeSpan(0.88f), q, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    sb.setSpan(new ForegroundColorSpan(UI.GRIS), q, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    tv.setText(sb);
                 }
                 tv.setPadding(UI.dp(a, 5), UI.dp(a, 8), UI.dp(a, 5), UI.dp(a, 8));
                 fila[j] = tv;
@@ -558,7 +577,7 @@ public class Temario {
                     p.setTypeface(cs instanceof Spanned && ((Spanned) cs).getSpans(0, cs.length(), TypefaceSpan.class).length > 0 ? Typeface.MONOSPACE : tf);
                     float pad = f[j].getPaddingLeft() + f[j].getPaddingRight() + 1;
                     for (String w : x.split("\\s+")) min[j] = Math.max(min[j], p.measureText(w) + pad);
-                    nat[j] = Math.max(nat[j], p.measureText(x) + pad);
+                    for (String l : x.split("\n")) nat[j] = Math.max(nat[j], p.measureText(l) + pad);
                 }
             }
             return new float[][]{min, nat};
@@ -576,6 +595,8 @@ public class Temario {
                 if (sNat <= w) for (int j = 0; j < nc; j++) an[j] = nat[j] + (w - sNat) * nat[j] / sNat;
                 // Palabra y significado: la palabra, entera en una línea si no pasa de media tabla.
                 else if (lista && nat[0] <= w * 0.5f && min[1] <= w - nat[0]) { an[0] = nat[0]; an[1] = w - nat[0]; }
+                // Si no, hasta un 42 % para la palabra y su aclaración, y el resto para el texto.
+                else if (lista && Math.max(min[0], w * 0.42f) + min[1] <= w && nat[0] > w * 0.42f && nat[1] > w * 0.58f) { an[0] = Math.max(min[0], w * 0.42f); an[1] = w - an[0]; }
                 else if (sMin >= w) for (int j = 0; j < nc; j++) an[j] = w * min[j] / sMin;
                 else for (int j = 0; j < nc; j++) an[j] = min[j] + (w - sMin) * (nat[j] - min[j]) / (sNat - sMin);
                 for (int i = 0; i < filas.size(); i++)

@@ -9,12 +9,10 @@
 
 # Si falla B tras sus reintentos
 + D depende de B. C no.
-+ ~ C
-+ Sigue y acaba bien.
-+ ~ D
-+ No corre. Queda como **Upstream failed**: falló algo de lo que dependía.
-+ ~ El job
-+ Acaba como **Failed**.
++ | Parte | Qué le pasa
++ | **C** | Sigue y acaba bien
++ | **D** | No corre. Queda como **Upstream failed**: falló algo de lo que dependía.
++ | **El job** | Acaba como **Failed**
 
 # Error de código: ¿reintentar?
 + **No sirve**: fallará igual todas las veces.
@@ -41,7 +39,6 @@
 + Son 3 intentos y 2 esperas.
 
 # Fallos pasajeros frente a fallos de código
-+ ~ Reintentar sirve
-+ La API estaba caída, se cortó la red, la nube te quitó la máquina.
-+ ~ Reintentar no sirve
-+ Hay una errata, cambió el nombre de una columna, la tabla no existe. Hay que arreglarlo y hacer Repair run.
++ | ¿Sirve? | Cuándo
++ | **Reintentar sirve** | La API estaba caída, se cortó la red, la nube te quitó la máquina
++ | **Reintentar no sirve** | Hay una errata, cambió el nombre de una columna, la tabla no existe. Hay que arreglarlo y hacer Repair run.

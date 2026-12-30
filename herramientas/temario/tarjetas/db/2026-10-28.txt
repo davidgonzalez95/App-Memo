@@ -9,12 +9,14 @@
 
 # La URL de JDBC
 + Es la dirección de la base de datos: **jdbc:tipo://servidor:puerto/base**.
-+ ~ PostgreSQL
-+ `jdbc:postgresql://host:5432/db`
-+ ~ MySQL
-+ `jdbc:mysql://host:3306/db`
-+ ~ SQL Server
-+ `jdbc:sqlserver://host:1433;database=db`
++ | Base de datos | Tipo | Puerto
++ | **PostgreSQL** | postgresql | 5432
++ | **MySQL** | mysql | 3306
++ | **SQL Server** | sqlserver | 1433
++ ~ Ejemplos
++ $ jdbc:postgresql://host:5432/db
++ $ jdbc:mysql://host:3306/db
++ $ jdbc:sqlserver://host:1433;database=db
 
 # ¿Dónde va la contraseña?
 + En un **secret**, nunca escrita en el notebook.

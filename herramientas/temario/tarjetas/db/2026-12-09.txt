@@ -36,20 +36,17 @@
 
 # taskValues.get: default frente a debugValue
 + Los dos son valores de repuesto, para momentos distintos.
-+ ~ default
-+ El job está corriendo, pero la otra tarea **no dejó** ese dato.
-+ ~ debugValue
-+ Estás probando el notebook **a mano**, fuera del job. Sin él, da error.
++ | Valor | Se usa cuando
++ | **default** | El job está corriendo, pero la otra tarea **no dejó** ese dato
++ | **debugValue** | Estás probando el notebook **a mano**, fuera del job. Sin él, da error.
 
 # Repair run frente a Run now
 + Un job de 5 tareas falla en la cuarta.
-+ ~ Repair run
-+ Repite **solo** la que falló y las que dependen de ella.
-+ ~ Run now
-+ Empieza de cero y repite las cinco.
++ | Orden | Qué repite
++ | **Repair run** | Repite **solo** la que falló y las que dependen de ella
++ | **Run now** | Empieza de cero y repite las cinco
 
 # Run if frente a If/else
-+ ~ Run if
-+ Mira si las tareas anteriores **acabaron bien o mal**.
-+ ~ If/else
-+ Compara un **valor**, por ejemplo «¿hay más de 100 filas?», y elige un camino.
++ | Opción | Qué mira
++ | **Run if** | Mira si las tareas anteriores **acabaron bien o mal**
++ | **If/else** | Compara un **valor**, por ejemplo «¿hay más de 100 filas?», y elige un camino

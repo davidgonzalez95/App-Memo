@@ -9,17 +9,17 @@
 + Si se te olvida, todo acaba en la columna `_corrupt_record`.
 
 # Modos ante una línea rota
-+ ~ PERMISSIVE: el normal
-+ La carga con nulos y guarda el texto original en `_corrupt_record`.
-+ ~ DROPMALFORMED
-+ La tira sin avisar.
-+ ~ FAILFAST
-+ Se para toda la lectura con un error.
++ | Modo | Qué hace con la línea
++ | **PERMISSIVE** // el normal | La carga con nulos y guarda el texto original en `_corrupt_record`
++ | **DROPMALFORMED** | La tira sin avisar
++ | **FAILFAST** | Se para toda la lectura con un error
 
 # STRUCT frente a MAP
 + Los dos guardan varios datos en una sola columna.
-+ ~ STRUCT: siempre los mismos campos
-+ Como una ficha: todos los clientes tienen nombre y ciudad. Se lee con punto: `cliente.nombre`.
-+ ~ MAP: claves que cambian
-+ Un producto tiene color y talla; otro, voltaje. Se lee con corchetes: `atributos['color']`.
-+ Al leer JSON, Spark crea **STRUCT** solo. El **MAP** hay que pedirlo en el esquema (`MapType`).
++ | | STRUCT | MAP
++ | Campos | siempre los mismos | cambian en cada fila
++ | Ejemplo | un cliente: nombre y ciudad | un producto: color y talla; otro, voltaje
++ | Se lee con | punto | corchetes
++ | Al leer JSON | Spark lo crea solo | hay que pedirlo en el esquema (MapType)
++ $ cliente.nombre       # STRUCT
++ $ atributos['color']   # MAP

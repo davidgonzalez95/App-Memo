@@ -1,16 +1,13 @@
 # Funciones de arrays y de juntar filas
 + Un array es una lista dentro de una columna.
-+ ~ size(a)
-+ Cuántos elementos tiene.
-+ ~ array_contains(a, x)
-+ Si x está en la lista: true o false.
-+ ~ array_distinct(a)
-+ La misma lista, sin repetidos.
++ | Función | Qué hace
++ | **size(a)** | Cuántos elementos tiene
++ | **array_contains(a, x)** | Si x está en la lista: true o false
++ | **array_distinct(a)** | La misma lista, sin repetidos
 + Estas dos hacen lo contrario de explode, **juntan filas** en una lista:
-+ ~ collect_list(c)
-+ Con repetidos.
-+ ~ collect_set(c)
-+ Sin repetidos.
++ | Función | Qué hace
++ | **collect_list(c)** | Con repetidos
++ | **collect_set(c)** | Sin repetidos
 
 # collect_list frente a collect_set
 + Las dos juntan varias filas en una lista.

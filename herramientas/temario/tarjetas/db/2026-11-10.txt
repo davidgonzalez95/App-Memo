@@ -1,16 +1,14 @@
 # Bronze y silver
-+ ~ Bronze
-+ Los datos **tal como llegan**, con errores y casi todo como texto. No se tocan.
-+ ~ Silver
-+ Los mismos datos **limpios**: con sus tipos, sin duplicados ni filas malas.
++ | Capa | Qué tiene
++ | **Bronze** | Los datos **tal como llegan**, con errores y casi todo como texto. No se tocan.
++ | **Silver** | Los mismos datos **limpios**: con sus tipos, sin duplicados ni filas malas
 + Si te equivocas al limpiar, puedes rehacer silver desde bronze.
 
 # CAST y try_cast
 + Convierten un valor a otro tipo. Cambia qué pasa si no se puede.
-+ ~ CAST('N/A' AS INT)
-+ Da **error** y para la carga.
-+ ~ try_cast('N/A' AS INT)
-+ Devuelve **NULL** y la carga sigue.
++ | Orden | Si no se puede
++ | **CAST('N/A' AS INT)** | Da **error** y para la carga
++ | **try_cast('N/A' AS INT)** | Devuelve **NULL** y la carga sigue
 
 # to_date con patrón
 + Convierte un texto en fecha. Si no viene como 2026-11-03, tienes que decir en qué orden está.

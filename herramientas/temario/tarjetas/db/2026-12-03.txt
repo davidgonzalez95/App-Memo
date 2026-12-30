@@ -1,14 +1,10 @@
 # Tipos de tarea de un job
-+ ~ Notebook, Python script o wheel
-+ Tu código. En serverless o en un cluster.
-+ ~ SQL
-+ Una consulta, un fichero .sql, un dashboard o una alerta. En un **SQL warehouse**.
-+ ~ dbt
-+ Un proyecto dbt. Su SQL también corre en un SQL warehouse.
-+ ~ Pipeline
-+ Un pipeline entero, con las máquinas del pipeline.
-+ ~ Run Job
-+ **Otro job** entero, con las máquinas de ese job.
++ | Tarea | Qué ejecuta
++ | **Notebook, Python script o wheel** | Tu código. En serverless o en un cluster.
++ | **SQL** | Una consulta, un fichero .sql, un dashboard o una alerta. En un **SQL warehouse**.
++ | **dbt** | Un proyecto dbt. Su SQL también corre en un SQL warehouse.
++ | **Pipeline** | Un pipeline entero, con las máquinas del pipeline
++ | **Run Job** | **Otro job** entero, con las máquinas de ese job
 
 # Tarea SQL
 + Ejecuta una consulta, un fichero .sql, un dashboard o una alerta.
@@ -23,10 +19,9 @@
 + Si varios jobs necesitan los mismos pasos, los pones en un job aparte y los demás lo llaman, sin copiar tareas.
 
 # Job cluster frente a all-purpose
-+ ~ Job cluster
-+ Se crea para el job y se borra al acabar. **Más barato**, para producción.
-+ ~ All-purpose
-+ El que usas al trabajar en notebooks. Se queda encendido y cuesta más.
++ | Cluster | Cómo es
++ | **Job cluster** | Se crea para el job y se borra al acabar. **Más barato**, para producción.
++ | **All-purpose** | El que usas al trabajar en notebooks. Se queda encendido y cuesta más.
 
 # Parámetros de una tarea Python script
 + Llegan como una lista de textos, igual que al lanzar un programa en la terminal.
@@ -35,10 +30,9 @@
 + `dbutils.widgets.get` es para **notebooks**, aquí no sirve.
 
 # Tarea Pipeline frente a notebook que lanza el pipeline por la API
-+ ~ Tarea Pipeline
-+ **Espera** a que el pipeline acabe. La tarea siguiente lee datos ya cargados.
-+ ~ Notebook que solo lo lanza
-+ Termina enseguida, con el pipeline aún en marcha. La siguiente puede leer datos **viejos**.
++ | Tarea | Qué hace
++ | **Tarea Pipeline** | **Espera** a que el pipeline acabe. La tarea siguiente lee datos ya cargados.
++ | **Notebook que solo lo lanza** | Termina enseguida, con el pipeline aún en marcha. La siguiente puede leer datos **viejos**.
 
 # Run Job: si el otro job falla
 + La tarea también **falla**, y las que dependen de ella no corren.

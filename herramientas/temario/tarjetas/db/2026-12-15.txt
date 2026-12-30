@@ -1,8 +1,10 @@
 # Por tiempo frente a por datos
-+ ~ Por tiempo (programado)
-+ Arranca a una hora fija, **haya datos o no**. Si llegan tarde, procesa lo que haya. Para informes a una hora concreta.
-+ ~ Por datos (file arrival, table update)
-+ Arranca **cuando llega algo nuevo**. Si no llega nada, no gasta. Para fuentes que no tienen hora fija.
++ | | Por tiempo | Por datos
++ | Arranca | a una hora fija | cuando llega algo nuevo
++ | Si no llega nada | corre igual y gasta | no corre
++ | Si llega tarde | procesa lo que haya | espera
++ | Sirve para | informes a una hora concreta | fuentes sin hora fija
++ Por tiempo es el trigger programado. Por datos, file arrival y table update.
 
 # Fichero que llega a horas variables
 + Trigger **file arrival**: el job arranca cuando llega el fichero.
@@ -13,12 +15,10 @@
 + Con una hora fija tendrías que adivinar cuándo acaba A.
 
 # Pistas del enunciado
-+ ~ «cada día a las 7», «antes de la reunión»
-+ Programado.
-+ ~ «en cuanto llegue», «a horas variables»
-+ Por datos: file arrival o table update.
-+ ~ «siempre lo antes posible, aunque cueste más»
-+ Continuo.
++ | Si lees | Trigger
++ | **«cada día a las 7», «antes de la reunión»** | Programado
++ | **«en cuanto llegue», «a horas variables»** | Por datos: file arrival o table update
++ | **«siempre lo antes posible, aunque cueste más»** | Continuo
 
 # Dependencias dentro del mismo job
 + Con **depends_on**, no con triggers.

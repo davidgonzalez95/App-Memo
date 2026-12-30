@@ -11,12 +11,18 @@
 
 # ¿Cuándo cambia la vocal?
 + En algunos verbos cambia la vocal, pero **solo con du y con er / sie / es**.
-+ ~ e → i o ie
-+ = ich spreche, du spr**i**chst, er spr**i**cht | hablo, hablas, habla
-+ = ich sehe, du s**ie**hst, er s**ie**ht | veo, ves, ve
-+ ~ a → ä
-+ = ich fahre, du f**ä**hrst, er f**ä**hrt | voy, vas, va (en vehículo)
-+ Con ihr no cambia: ihr sprecht, ihr fahrt.
++ | | sprechen // e → i | sehen // e → ie | fahren // a → ä
++ | ich | spreche | sehe | fahre
++ | du | spr**i**chst | s**ie**hst | f**ä**hrst
++ | er / sie / es | spr**i**cht | s**ie**ht | f**ä**hrt
++ | wir | sprechen | sehen | fahren
++ | ihr | sprecht | seht | fahrt
++ | sie / Sie | sprechen | sehen | fahren
++ ~ Significan
++ | Verbo | Significado
++ | **sprechen** | hablar
++ | **sehen** | ver
++ | **fahren** | ir en vehículo
 
 # sein y haben en presente
 + Son irregulares: hay que saberlos de memoria.

@@ -10,7 +10,6 @@
 + Nunca con el token personal de alguien.
 
 # Job cada día más lento / aviso sin cancelar
-+ ~ ¿Qué tarea es la lenta?
-+ La **vista de matriz**, en Runs.
-+ ~ ¿Cómo me entero la próxima vez?
-+ Un **umbral de duración**. Avisa y no corta el job; el timeout sí lo cortaría.
++ | Pregunta | Dónde
++ | **¿Qué tarea es la lenta?** | La **vista de matriz**, en Runs
++ | **¿Cómo me entero la próxima vez?** | Un **umbral de duración**. Avisa y no corta el job; el timeout sí lo cortaría.

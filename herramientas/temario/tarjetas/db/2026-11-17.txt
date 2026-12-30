@@ -1,8 +1,8 @@
 # Sort-merge join frente a broadcast join
-+ ~ Sort-merge: dos tablas grandes
-+ Se mueven filas de **las dos** tablas por la red para que coincidan las claves. Eso es un **shuffle**, y es lento.
-+ ~ Broadcast: una tabla pequeña
-+ La pequeña se **copia entera** a cada máquina. La grande no se mueve, y va mucho más rápido.
++ | | Sort-merge | Broadcast
++ | Cuándo | dos tablas grandes | una tabla pequeña
++ | Qué se mueve | filas de las dos tablas, por la red | solo la pequeña, copiada entera a cada máquina
++ | Velocidad | lento, por el shuffle | mucho más rápido
 + En `explain()` se ven como `SortMergeJoin` y `BroadcastHashJoin`.
 
 # Forzar el broadcast

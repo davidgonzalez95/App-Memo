@@ -14,17 +14,16 @@
 
 # DENY en Hive metastore y en Unity Catalog
 + **DENY** significa «prohibir».
-+ ~ Hive metastore (antiguo)
-+ Existe, y gana a cualquier permiso.
-+ ~ Unity Catalog
-+ **No existe**. No hace falta: si no le das permiso a alguien, ya no puede entrar.
++ | | Hive metastore (antiguo) | Unity Catalog
++ | ¿Existe DENY? | sí | **no**
++ | Cómo se impide | DENY gana a cualquier permiso | no dando el permiso, o quitándolo con REVOKE
++ En Unity Catalog no hace falta: si no le das permiso a alguien, ya no puede entrar.
 
 # Bloquear una tabla en Unity Catalog
 + DENY no existe. Tienes dos opciones:
-+ ~ No dar el permiso, o quitarlo
-+ Con REVOKE, en el sitio donde lo diste.
-+ ~ Darlo más abajo
-+ En vez de dar permiso sobre todo el esquema, dalo solo en las tablas que sí deben ver.
++ | Opción | Cómo
++ | **No dar el permiso, o quitarlo** | Con REVOKE, en el sitio donde lo diste
++ | **Darlo más abajo** | En vez de dar permiso sobre todo el esquema, dalo solo en las tablas que sí deben ver
 
 # Al transferir la ownership
 + Los permisos que ya tenían los demás **siguen igual**.

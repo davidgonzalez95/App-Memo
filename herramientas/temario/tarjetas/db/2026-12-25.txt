@@ -16,10 +16,9 @@
 + $ FROM system.lakeflow.job_run_timeline;
 
 # Aviso si un run tarda más de 25 min
-+ ~ Umbral de duración (duration threshold)
-+ **Avisa**, y el job sigue.
-+ ~ Timeout
-+ **Corta** el job.
++ | Opción | Qué hace
++ | **Umbral de duración (duration threshold)** | **Avisa**, y el job sigue
++ | **Timeout** | **Corta** el job
 + Si solo quieres enterarte, el umbral.
 
 # Job que acaba bien pero tarda el triple

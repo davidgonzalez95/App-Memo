@@ -1,11 +1,9 @@
 # Tres reacciones de una expectation
 + Una expectation es una regla de calidad, por ejemplo «el id no puede faltar». Tú eliges qué pasa con las filas malas.
-+ ~ Nada especial (warn)
-+ Entran igual, y se cuenta cuántas son.
-+ ~ ON VIOLATION DROP ROW
-+ Esas filas se quitan y lo demás sigue.
-+ ~ ON VIOLATION FAIL UPDATE
-+ Se para todo.
++ | Escribes | Filas malas
++ | **Nada especial (warn)** | Entran igual, y se cuenta cuántas son
++ | **ON VIOLATION DROP ROW** | Esas filas se quitan y lo demás sigue
++ | **ON VIOLATION FAIL UPDATE** | Se para todo
 + $ CONSTRAINT id_ok
 + $ EXPECT (id IS NOT NULL)
 + $ ON VIOLATION DROP ROW
@@ -20,12 +18,10 @@
 
 # Expectations en Python
 + Son reglas de calidad. Cambia lo que pasa con la fila que no cumple:
-+ ~ @dp.expect
-+ La **deja** pasar y lo apunta.
-+ ~ @dp.expect_or_drop
-+ **Quita** la fila.
-+ ~ @dp.expect_or_fail
-+ **Para** la actualización.
++ | Escribes | Fila mala
++ | **@dp.expect** | La **deja** pasar y lo apunta
++ | **@dp.expect_or_drop** | **Quita** la fila
++ | **@dp.expect_or_fail** | **Para** la actualización
 
 # Constraints de Delta fuera de un pipeline
 + Son reglas puestas en la propia **tabla**.

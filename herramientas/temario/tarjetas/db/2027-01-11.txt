@@ -14,10 +14,9 @@
 
 # is_account_group_member('rrhh')
 + Pregunta si **quien está consultando** pertenece a ese grupo. Devuelve sí o no.
-+ ~ Lucía, que es de rrhh
-+ Ve `lucia@gmail.com`
-+ ~ Marcos, que es analista
-+ Ve asteriscos en vez del email.
++ | Quién consulta | Qué ve
++ | **Lucía, que es de rrhh** | Ve `lucia@gmail.com`
++ | **Marcos, que es analista** | Ve asteriscos en vez del email
 + La misma consulta da resultados distintos según quién la lance.
 
 # Quitar una máscara

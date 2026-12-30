@@ -1,11 +1,9 @@
 # Las cuatro opciones de la lectura JDBC en paralelo
 + Van **siempre juntas**. Le dicen a Spark cómo trocear la tabla para leerla con varias consultas a la vez.
-+ ~ partitionColumn
-+ La columna por la que se trocea, por ejemplo `id`.
-+ ~ lowerBound y upperBound
-+ El valor menor y el mayor de esa columna.
-+ ~ numPartitions
-+ En cuántos trozos.
++ | Opción | Qué es
++ | **partitionColumn** | La columna por la que se trocea, por ejemplo `id`
++ | **lowerBound y upperBound** | El valor menor y el mayor de esa columna
++ | **numPartitions** | En cuántos trozos
 + $ .option("partitionColumn", "id")
 + $ .option("lowerBound", "1")
 + $ .option("upperBound", "1000000")

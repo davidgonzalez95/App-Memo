@@ -1,10 +1,9 @@
 # explode y explode_outer
 + Convierten una lista en **una fila por elemento**.
 + Pedido 1 con [A, B] y pedido 2 con la lista vacía:
-+ ~ explode
-+ Salen (1, A) y (1, B). El pedido 2 **desaparece**.
-+ ~ explode_outer
-+ Salen (1, A), (1, B) y (2, NULL). **No pierde** el pedido 2.
++ | Función | Filas que salen
++ | **explode** | Salen (1, A) y (1, B). El pedido 2 **desaparece**.
++ | **explode_outer** | Salen (1, A), (1, B) y (2, NULL). **No pierde** el pedido 2.
 + **posexplode** añade además la posición: 0, 1, 2…
 
 # Abrir el struct tras explotar

@@ -19,13 +19,11 @@
 + $ ALTER TABLE ventas CLUSTER BY AUTO;
 
 # Particionado, Z-order y Liquid
-+ Tres maneras de ordenar los datos para leer menos. La diferencia está en **cambiar de columna** más tarde:
-+ ~ Particionado
-+ Hay que reescribir la tabla.
-+ ~ Z-order
-+ Hay que volver a ordenar todo, y OPTIMIZE cuesta mucho.
-+ ~ Liquid Clustering
-+ Basta un ALTER, sin reescribir. OPTIMIZE solo toca lo nuevo.
++ Tres maneras de ordenar los datos para leer menos.
++ | | Cambiar de columna | OPTIMIZE
++ | Particionado | reescribir la tabla | –
++ | Z-order | volver a ordenar todo | cuesta mucho
++ | Liquid Clustering | **un ALTER, sin reescribir** | solo toca lo nuevo
 + Liquid **no se combina** con las otras dos en la misma tabla.
 
 # Predictive optimization

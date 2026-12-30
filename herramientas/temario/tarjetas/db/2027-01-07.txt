@@ -44,10 +44,9 @@
 + Lo pueden dar el **dueño** del objeto (owner), quien tenga **MANAGE** y el administrador del metastore.
 
 # Leer y crear vistas
-+ ~ Leer una vista
-+ SELECT **en la vista**, y poder entrar en su catálogo y su esquema. No hace falta permiso en las tablas de debajo.
-+ ~ Crear una vista
-+ **CREATE TABLE** en el esquema.
++ | Quieres | Permiso
++ | **Leer una vista** | SELECT **en la vista**, y poder entrar en su catálogo y su esquema. No hace falta permiso en las tablas de debajo.
++ | **Crear una vista** | **CREATE TABLE** en el esquema
 
 # EXECUTE, READ VOLUME, BROWSE, CREATE CATALOG
 + | Privilegio | Permite

@@ -1,11 +1,9 @@
 # Cluster que no arranca
 + Mira la pestaña **Event log** del cluster. El mensaje te dice la causa.
-+ ~ Instances unavailable / quota exceeded
-+ La nube no tiene esas máquinas o has llegado a tu límite. Prueba otro tipo de máquina u otra zona, o pide más cuota.
-+ ~ Init script failure
-+ Falló el script de arranque. Mira sus logs.
-+ ~ Policy violation
-+ El cluster no cumple las normas del administrador. Ajusta la configuración.
++ | Mensaje | Causa y arreglo
++ | **Instances unavailable / quota exceeded** | La nube no tiene esas máquinas o has llegado a tu límite. Prueba otro tipo de máquina u otra zona, o pide más cuota.
++ | **Init script failure** | Falló el script de arranque. Mira sus logs.
++ | **Policy violation** | El cluster no cumple las normas del administrador. Ajusta la configuración.
 
 # Dos formas de instalar librerías
 + ~ En el cluster (pestaña Libraries)

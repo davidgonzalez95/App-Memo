@@ -1,12 +1,10 @@
 # man, jemand, niemand en cada caso
-+ ~ man: se, uno (nadie en concreto)
-+ = Hier darf **man** nicht parken. | Aquí no se puede aparcar.
-+ ~ jemand: alguien
-+ = Hat **jemand** meinen Schlüssel gesehen? | ¿Alguien ha visto mi llave?
-+ ~ niemand: nadie
-+ = Ich habe **niemanden** gesehen. | No he visto a nadie.
-+ ~ etwas y nichts: algo y nada (no cambian)
-+ = Ist **etwas** passiert? – Nein, **nichts**. | ¿Ha pasado algo? – No, nada.
++ | Palabra | Ejemplo
++ | **man** // se, uno (nadie en concreto) | Hier darf **man** nicht parken. // Aquí no se puede aparcar.
++ | **jemand** // alguien | Hat **jemand** meinen Schlüssel gesehen? // ¿Alguien ha visto mi llave?
++ | **niemand** // nadie | Ich habe **niemanden** gesehen. // No he visto a nadie.
++ | **etwas** // algo (no cambia) | Ist **etwas** passiert? // ¿Ha pasado algo?
++ | **nichts** // nada (no cambia) | Nein, **nichts**. // No, nada.
 + El verbo va siempre como con **er**.
 + | | Acusativo | Dativo
 + | man | ein**en** | ein**em**
