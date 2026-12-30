@@ -9,9 +9,9 @@
 + Repite **solo lo que falló y lo que dependía de ello**. Lo que ya salió bien no se toca.
 + | Tarea | Antes | Repair run
 + | ingesta | bien | no se repite
-+ | limpiar | **falló** | se repite
-+ | agregar | no corrió | corre
-+ | informe | no corrió | corre
++ | limpiar | **falló** | **se repite**
++ | agregar | no corrió | **corre**
++ | informe | no corrió | **corre**
 
 # Avisos de un job
 + ~ Cuándo

@@ -16,14 +16,14 @@
 
 # Pronombres en acusativo y dativo
 + | | lo, la, me… | le, me…
-+ | ich | mich | mir
-+ | du | dich | dir
-+ | er | **ihn** | **ihm**
-+ | sie (ella) | **sie** | **ihr**
-+ | es | es | ihm
-+ | wir | uns | uns
-+ | ihr | euch | euch
-+ | sie / Sie | sie / Sie | ihnen / Ihnen
++ | ich | mich | **mir**
++ | du | dich | **dir**
++ | er | ihn | **ihm**
++ | sie (ella) | sie | **ihr**
++ | es | es | **ihm**
++ | wir | uns | **uns**
++ | ihr | euch | **euch**
++ | sie / Sie | sie / Sie | **ihnen / Ihnen**
 + = Ich sehe **ihn**. – Ich helfe **ihm**. | Lo veo. – Le ayudo.
 
 # Se lo doy a mi hermano

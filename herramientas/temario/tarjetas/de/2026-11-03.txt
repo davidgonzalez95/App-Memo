@@ -3,7 +3,12 @@
 + ~ du | a un amigo: Komm!
 + ~ ihr | a varios amigos: Kommt!
 + ~ Sie | de usted: Kommen Sie!
-> 1
++ | | du | ihr | Sie
++ | kommen | Komm! | Komm**t**! | Komm**en Sie**!
++ | nehmen | N**imm**! | Nehm**t**! | Nehm**en Sie**!
++ | fahren | Fahr! | Fahr**t**! | Fahr**en Sie**!
++ | anrufen | Ruf an! | Ruf**t** an! | Ruf**en Sie** an!
++ | sein | **Sei**! | **Seid**! | **Seien Sie**!
 
 # Imperativo con du
 + Coge la forma de du y quítale **du** y **-st**.

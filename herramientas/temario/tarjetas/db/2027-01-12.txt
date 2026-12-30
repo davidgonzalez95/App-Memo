@@ -13,9 +13,9 @@
 
 # Quién ve qué filas
 + | Pedido | Región | Admin | Grupo eu | Grupo us
-+ | 1 | EU | sí | sí | no
-+ | 2 | US | sí | no | sí
-+ | 3 | EU | sí | sí | no
++ | 1 | EU | **sí** | **sí** | no
++ | 2 | US | **sí** | no | **sí**
++ | 3 | EU | **sí** | **sí** | no
 
 # Column mask frente a row filter
 + ~ Column mask

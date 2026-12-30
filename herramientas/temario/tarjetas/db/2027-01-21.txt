@@ -1,5 +1,9 @@
 # Permisos de un job: qué puede hacer cada uno
-> 1
++ | | Ver | Lanzar y parar | Editar y borrar
++ | CAN VIEW | **sí** | no | no
++ | CAN MANAGE RUN | **sí** | **sí** | no
++ | CAN MANAGE | **sí** | **sí** | **sí**
++ | IS OWNER | **sí** | **sí** | **sí**
 
 # ¿Quién puede ser owner de un job?
 + **Uno solo**: una persona o un service principal. **Nunca un grupo.**

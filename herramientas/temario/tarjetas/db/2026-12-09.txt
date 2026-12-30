@@ -9,10 +9,10 @@
 + Ejemplo: de tres tareas anteriores, **una falla** y dos van bien.
 + | Run if | ¿Corre?
 + | All succeeded (por defecto) | no
-+ | At least one succeeded | sí
++ | At least one succeeded | **sí**
 + | None failed | no
-+ | All done | sí
-+ | At least one failed | sí
++ | All done | **sí**
++ | At least one failed | **sí**
 + | All failed | no
 
 # Tarea de aviso solo si algo falla

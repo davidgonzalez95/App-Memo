@@ -5,12 +5,12 @@
 + Es el horario del job, escrito en 6 campos. Usa el formato **Quartz**, que empieza por los **segundos**.
 + $ 0 30 7 ? * MON-FRI
 + | Campo | Valor
-+ | segundos | 0
-+ | minutos | 30
-+ | hora | 7
-+ | día del mes | ? (da igual)
-+ | mes | * (todos)
-+ | día de la semana | MON-FRI
++ | segundos | **0**
++ | minutos | **30**
++ | hora | **7**
++ | día del mes | **? (da igual)**
++ | mes | **todos** (*)
++ | día de la semana | **MON-FRI**
 + Es decir: a las 7:30 de lunes a viernes. Pon también la **zona horaria**.
 
 # Ajustes de file arrival

@@ -4,7 +4,7 @@
 + | Trozo | Filas
 + | 1 | 100
 + | 2 y 3 | 0
-+ | 4 | 100.000
++ | 4 | **100.000**
 + Usa una columna con valores bien repartidos y pon los límites reales.
 
 # numPartitions = 500 contra producción

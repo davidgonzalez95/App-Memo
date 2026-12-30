@@ -9,9 +9,9 @@
 # COPY INTO ejecutado dos veces
 + La segunda vez carga **0 filas**: ya sabe que esos ficheros están cargados.
 + | Vez | Hay en la carpeta | Carga
-+ | 1.ª | p1, p2 | p1, p2
-+ | 2.ª | p1, p2 | nada
-+ | 3.ª | p1, p2, p3 | solo p3
++ | 1.ª | p1, p2 | **p1, p2**
++ | 2.ª | p1, p2 | **nada**
++ | 3.ª | p1, p2, p3 | **solo p3**
 + Por eso, si un job se reintenta, **no duplica** datos. A eso se le llama ser **idempotente**.
 
 # Tabla vacía y sin columnas

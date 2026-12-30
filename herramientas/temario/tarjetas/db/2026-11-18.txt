@@ -6,9 +6,9 @@
 # union de PySpark frente a UNION de SQL
 + Los dos ponen las filas de una tabla debajo de la otra. La diferencia son los repetidos.
 + | | Repetidos
-+ | SQL `UNION` | los quita
-+ | SQL `UNION ALL` | los deja
-+ | PySpark `union()` | los deja
++ | SQL `UNION` | **los quita**
++ | SQL `UNION ALL` | **los deja**
++ | PySpark `union()` | **los deja**
 + Para quitarlos en PySpark: `df1.union(df2).distinct()`.
 
 # Mismas columnas en distinto orden

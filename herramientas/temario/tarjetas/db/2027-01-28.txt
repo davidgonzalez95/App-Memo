@@ -48,8 +48,8 @@
 # Mismo usuario, distinto workspace
 + Ana tiene permiso para leer y escribir en el catálogo prod. Lo que puede hacer depende de **dónde esté**:
 + | Entra desde | Leer | Escribir
-+ | ws-prod | sí | sí
-+ | ws-dev (solo lectura) | sí | no
++ | ws-prod | **sí** | **sí**
++ | ws-dev (solo lectura) | **sí** | no
 + | ws-analitica (sin enlace) | no | no
 
 # Desde dev no se debe escribir en prod

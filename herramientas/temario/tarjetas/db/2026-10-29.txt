@@ -14,10 +14,10 @@
 # ¿Cómo reparte Spark los rangos?
 + Divide el rango entre el número de trozos: 1.000.000 / 4 = 250.000. Cada trozo es una consulta.
 + | Trozo | Pide
-+ | 1 | id < 250001 (y los NULL)
-+ | 2 | de 250001 a 500000
-+ | 3 | de 500001 a 750000
-+ | 4 | id >= 750001
++ | 1 | **id < 250001 (y los NULL)**
++ | 2 | **de 250001 a 500000**
++ | 3 | **de 500001 a 750000**
++ | 4 | **id >= 750001**
 + El primero no tiene límite por abajo ni el último por arriba.
 
 # ¿Se pierden las filas con id > upperBound?

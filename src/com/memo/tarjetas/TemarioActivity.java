@@ -387,8 +387,7 @@ public class TemarioActivity extends Activity {
                             for (String ce : textos.get(j).substring(1).split("\\|", -1)) fi.put(ce.trim().replace("**", "\u0001").replace("`", "\u0003"));
                             filas.put(fi);
                         }
-                        Temario.acento = color;
-                        try { v = Temario.tabla(this, filas); } finally { Temario.acento = 0; }
+                        v = Temario.tablaTarjeta(this, filas);
                         arriba = 14;
                     } else if (t == '$') {
                         StringBuilder cod = new StringBuilder();

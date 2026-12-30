@@ -2,7 +2,13 @@
 + ~ müssen | tener que
 + ~ dürfen | poder, tener permiso
 + ~ sollen | deber, porque alguien lo dice
-> 2
++ | | müssen | dürfen | sollen
++ | ich | muss | darf | soll
++ | du | muss**t** | darf**st** | soll**st**
++ | er / sie / es | muss | darf | soll
++ | wir | müss**en** | dürf**en** | soll**en**
++ | ihr | müss**t** | dürf**t** | soll**t**
++ | sie / Sie | müss**en** | dürf**en** | soll**en**
 
 # muss nicht frente a darf nicht
 + **muss nicht** = no hace falta. Puedes hacerlo o no.

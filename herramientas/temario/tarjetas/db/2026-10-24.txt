@@ -25,8 +25,8 @@
 + $ .option("cloudFiles.inferColumnTypes",
 + $         "true")
 + | | Sin la opción | Con la opción
-+ | id | string | bigint
-+ | total | string | double
++ | id | string | **bigint**
++ | total | string | **double**
 
 # Schema hints
 + Le dices el tipo de **alguna columna** y el resto lo deduce él.
@@ -38,5 +38,5 @@
 + No se pierde: va a la columna **_rescued_data**.
 + Ejemplo: total debería ser un número y llega `{"total": "veinte"}`.
 + | Columna | Queda
-+ | total | NULL
-+ | _rescued_data | {"total":"veinte"}
++ | total | **NULL**
++ | _rescued_data | **{"total":"veinte"}**

@@ -10,9 +10,9 @@
 # ¿Qué es el checkpoint?
 + Un **marcapáginas**: una carpeta donde Spark apunta qué ficheros ya ha procesado. La siguiente ejecución sigue desde ahí.
 + | Día | Hay | Procesa
-+ | Lunes | a, b | a, b
-+ | Martes | a, b, c | solo c
-+ | Miércoles | a, b, c, d, e | d, e
++ | Lunes | a, b | **a, b**
++ | Martes | a, b, c | **solo c**
++ | Miércoles | a, b, c, d, e | **d, e**
 + Si borras el checkpoint, lo olvida y vuelve a empezar desde el principio.
 
 # Sin trigger frente a availableNow=True

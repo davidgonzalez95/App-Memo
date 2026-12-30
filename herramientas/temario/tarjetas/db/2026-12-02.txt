@@ -13,10 +13,10 @@
 # Traza con cuatro filas
 + Tres reglas: el id no puede faltar (**DROP ROW**), el importe no puede ser negativo (**warn**) y la fecha no puede faltar (**FAIL UPDATE**).
 + | id | importe | fecha | Qué pasa
-+ | 1 | 10 | sí | entra
-+ | NULL | 5 | sí | se quita
-+ | 3 | -2 | sí | entra, y se cuenta el fallo
-+ | 4 | 7 | NULL | se para todo
++ | 1 | 10 | sí | **entra**
++ | NULL | 5 | sí | **se quita**
++ | 3 | -2 | sí | **entra, y se cuenta el fallo**
++ | 4 | 7 | NULL | **se para todo**
 
 # Expectations en Python
 + Son reglas de calidad. Cambia lo que pasa con la fila que no cumple:

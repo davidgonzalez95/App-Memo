@@ -12,7 +12,14 @@
 + = Ich besuche mein**en** Bruder. | Visito a mi hermano.
 + Con die y das, igual que siempre.
 + = Ich besuche mein**e** Schwester. | Visito a mi hermana.
-> 4
++ | Dueño | der | die | das | plural
++ | ich | mein**en** | mein**e** | mein | mein**e**
++ | du | dein**en** | dein**e** | dein | dein**e**
++ | er / es | sein**en** | sein**e** | sein | sein**e**
++ | sie (ella) | ihr**en** | ihr**e** | ihr | ihr**e**
++ | wir | unser**en** | unser**e** | unser | unser**e**
++ | ihr | eur**en** | eur**e** | euer | eur**e**
++ | sie / Sie | ihr**en** | ihr**e** | ihr | ihr**e**
 
 # sein o ihr
 + En español los dos son «su». En alemán depende de quién es el dueño.

@@ -248,7 +248,7 @@ public class Temario {
                 v = punto(a, x);
                 arriba = letra > 15.5f ? primero ? 18 : 12 : 6;
             } else if (t.equals("tabla")) {
-                v = tabla(a, o.optJSONArray("filas"));
+                v = letra > 15.5f ? tablaTarjeta(a, o.optJSONArray("filas")) : tabla(a, o.optJSONArray("filas"));
                 arriba = 14;
             } else if (t.equals("codigo")) {
                 v = codigo(a, x);
@@ -428,6 +428,17 @@ public class Temario {
             cel[i][j] = j < fi.length() ? fi.optString(j) : "";
         }
         int[][] fin = terminaciones(cel);
+        // En una tarjeta: ¿hay algo resaltado? Las marcas puestas a mano mandan sobre las terminaciones automáticas.
+        boolean marcada = false, resaltada = false;
+        if (enTarjeta) {
+            for (int i = 1; i < nf; i++) for (int j = 1; j < nc; j++) {
+                if (cel[i][j].indexOf('\u0001') >= 0) marcada = true;
+                if (cel[i][j].indexOf('\u0003') >= 0 || fin[i][j] > 0) resaltada = true;
+            }
+            if (marcada) fin = new int[nf][nc];
+            resaltada |= marcada;
+            for (int i = 1; i < nf; i++) if (cel[i][0].indexOf('\u0003') >= 0) resaltada = true;
+        }
         int ac = acento();
         LinearLayout caja = UI.columna(a);
         caja.setBackground(UI.redondo(suave(ac), 14, a));
@@ -452,6 +463,11 @@ public class Temario {
                     sb.setSpan(new StyleSpan(Typeface.BOLD), fin[i][j], x.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     tv.setText(sb);
                 } else tv.setText(rico(a, x));
+                if (enTarjeta && i > 0) {
+                    if (j == 0) { if (!resaltada) tv.setTextColor(ac); }
+                    else if (x.length() > 2 && x.charAt(0) == '\u0001' && x.indexOf('\u0001', 1) == x.length() - 1) tv.setTextColor(ac);
+                    else if (x.indexOf('\u0001') >= 0) tv.setText(enColor(rico(a, x), ac));
+                }
                 tv.setPadding(UI.dp(a, 5), UI.dp(a, 8), UI.dp(a, 5), UI.dp(a, 8));
                 fila[j] = tv;
             }
@@ -460,6 +476,27 @@ public class Temario {
         }
         caja.addView(tl, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return caja;
+    }
+
+    /** Las negritas, además, en color. */
+    static CharSequence enColor(CharSequence x, int color) {
+        SpannableStringBuilder sb = new SpannableStringBuilder(x);
+        for (StyleSpan s : sb.getSpans(0, sb.length(), StyleSpan.class))
+            if (s.getStyle() == Typeface.BOLD) sb.setSpan(new ForegroundColorSpan(color), sb.getSpanStart(s), sb.getSpanEnd(s), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return sb;
+    }
+
+    static boolean enTarjeta;
+
+    /**
+     * La tabla de una tarjeta. Todas llevan el azul de la de sein y haben, sea cual sea el color del día (4.58), y
+     * lo que hay que aprender (las negritas y las terminaciones) va en azul. Si no hay nada resaltado, la primera columna.
+     */
+    static View tablaTarjeta(Activity a, JSONArray filas) {
+        int antes = acento;
+        acento = legible(claro(android.graphics.Color.parseColor("#3A72D8")));
+        enTarjeta = true;
+        try { return tabla(a, filas); } finally { acento = antes; enTarjeta = false; }
     }
 
     interface Tam { float sp(int fila); }
