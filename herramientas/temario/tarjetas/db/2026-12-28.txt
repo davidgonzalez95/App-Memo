@@ -1,5 +1,13 @@
 # Estados de un run o tarea
-> 1
++ | Estado | Qué ha pasado
++ | Queued, Pending | espera su turno o las máquinas
++ | Running | está corriendo
++ | Succeeded | acabó **bien**
++ | Failed | **falló** el código o los datos
++ | Timed out | tardó más del **timeout**
++ | Canceled | alguien lo **paró**
++ | Upstream failed | falló una tarea **anterior**
++ | Skipped | se **saltó**: ya había otra ejecución en marcha
 
 # Upstream failed
 + Significa «falló **algo anterior**». Esta tarea ni siquiera llegó a empezar.

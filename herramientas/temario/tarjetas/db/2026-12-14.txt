@@ -1,5 +1,13 @@
 # Cuatro triggers de un job
-> 4
++ Un trigger es lo que hace arrancar el job.
++ ~ Programado
++ Llega su hora.
++ ~ Continuo
++ Acaba una ejecución y empieza otra: siempre hay una en marcha.
++ ~ File arrival
++ Aparecen **ficheros nuevos** en un volumen o en una external location.
++ ~ Table update
++ Cambia **una tabla** de Unity Catalog.
 
 # Cron de Databricks
 + Es el horario del job, escrito en 6 campos. Usa el formato **Quartz**, que empieza por los **segundos**.

@@ -1,5 +1,13 @@
 # Tabla de decisión de ingesta
-> 1
++ | De dónde vienen | Qué usar
++ | Miles de ficheros, con SQL | **COPY INTO**
++ | Millones de ficheros o columnas que cambian | **Auto Loader**
++ | Salesforce, Workday, SQL Server | **Conector gestionado**
++ | Otra base de datos | **JDBC**
++ | Una API REST | **requests**
++ | Kafka, Kinesis, Pub/Sub | **readStream**
++ | Un CSV suelto del portátil | **Subirlo** por la web
++ Al revés, si es Power BI quien lee de Databricks: **ODBC** contra un SQL warehouse.
 
 # Analista SQL, 30 CSV al día, el job a veces se reintenta
 + **COPY INTO.** Es SQL, son pocos ficheros y no carga dos veces el mismo, así que un reintento no duplica.

@@ -1,5 +1,12 @@
 # Cómo trata cada función los NULL
-> 3
++ Cuatro ventas: 10, 20, 30 y NULL.
++ | Función | Da | Por qué
++ | count("*") | **4** | cuenta filas
++ | count("total") | **3** | se salta el NULL
++ | sum("total") | **60** | se salta el NULL
++ | avg("total") | **20** | 60 / 3, no 60 / 4
++ | countDistinct("total") | **3** | se salta el NULL
++ Solo `count("*")` tiene en cuenta las filas vacías.
 
 # La media sale más alta de lo esperado
 + **avg** se salta los NULL: ni los suma ni los cuenta.

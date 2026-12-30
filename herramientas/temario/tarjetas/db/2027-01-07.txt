@@ -31,8 +31,12 @@
 + Quítalo donde lo diste, en el esquema, y dalo solo en las tablas que quieras.
 
 # Privilegios frecuentes
-> 7
 + En Unity Catalog todo está **cerrado por defecto**. Mejor dar permisos a **grupos**.
++ | Privilegio | Deja
++ | SELECT | **leer** la tabla
++ | MODIFY | **cambiar** filas: insertar, actualizar y borrar
++ | CREATE TABLE | **crear** tablas en un esquema
++ | ALL PRIVILEGES | **todo** lo que se puede dar sobre ese objeto
 
 # ¿Puede pasar su SELECT a otro?
 + **No.** Tener un permiso no te deja repartirlo.

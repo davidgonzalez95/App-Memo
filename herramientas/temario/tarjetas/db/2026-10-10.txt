@@ -28,4 +28,11 @@
 + Una empresa suele tener uno para probar (**dev**) y otro para lo que ya funciona de verdad (**prod**), en la misma cuenta de Databricks.
 
 # Ana pulsa Run: ¿qué pasa en cada plano?
-> 6
++ ~ 1. El navegador manda la orden
++ La recibe el **control plane**.
++ ~ 2. Hace falta un cluster
++ El control plane se lo pide al **compute plane**.
++ ~ 3. El cluster lee los datos
++ El **compute plane** los lee de tu S3 y hace los cálculos.
++ ~ 4. Ana ve el resultado
++ El **control plane** se lo enseña en el notebook.
