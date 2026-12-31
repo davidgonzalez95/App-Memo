@@ -240,6 +240,7 @@ class Nube {
                 boolean calma = h.n == 429 || h.n >= 500 || (h.n == 403 && h.cuerpo.contains("ateLimitExceeded"));
                 if (!calma || vez >= 4) throw h;
             } catch (IOException e) { if (vez >= 2) throw e; }
+            dice("Google Drive no responde. Probando otra vez…");
             Thread.sleep((1000L << vez) + new java.util.Random().nextInt(500));
         }
     }
@@ -275,18 +276,18 @@ class Nube {
         return carpetaDrive;
     }
 
-    private static void baja(Context c, final String id, final File f) throws Exception {
+    private static void baja(Context c, final String id, final File f, final String que) throws Exception {
         insiste(c, new Intento<Void>() { @Override public Void haz(String a) throws Exception {
             HttpURLConnection h = abre("GET", DRIVE + "/drive/v3/files/" + id + "?alt=media", a);
             try {
                 comprueba(h);
-                try (InputStream i = h.getInputStream(); OutputStream o = new FileOutputStream(f)) { Importa.copia(i, o); }
+                try (InputStream i = h.getInputStream(); OutputStream o = new FileOutputStream(f)) { pasa(i, o, que, 0); }
                 return null;
             } finally { h.disconnect(); }
         } });
     }
 
-    private static String sube(Context c, final String nombre, final File f) throws Exception {
+    private static String sube(Context c, final String nombre, final File f, final String que, final boolean cuenta) throws Exception {
         final byte[] meta = new JSONObject().put("name", nombre).put("parents", new JSONArray().put(carpetaDrive(c))).toString().getBytes("UTF-8");
         return insiste(c, new Intento<String>() { @Override public String haz(String a) throws Exception {
             HttpURLConnection h = abre("POST", DRIVE + "/upload/drive/v3/files?uploadType=resumable&fields=id", a);
@@ -307,7 +308,7 @@ class Nube {
                 h.setReadTimeout(120000);
                 h.setRequestProperty("Content-Type", "application/octet-stream");
                 h.setFixedLengthStreamingMode(f.length());
-                try (InputStream i = new FileInputStream(f); OutputStream o = h.getOutputStream()) { Importa.copia(i, o); }
+                try (InputStream i = new FileInputStream(f); OutputStream o = h.getOutputStream()) { pasa(i, o, que, cuenta ? f.length() : 0); }
                 comprueba(h);
                 try (InputStream i = h.getInputStream()) { return new JSONObject(new String(Importa.lee(i), "UTF-8")).getString("id"); }
             } finally { h.disconnect(); }
@@ -433,18 +434,73 @@ class Nube {
         }
     }
 
+    // ---------------- Contar por dónde va ----------------
+
+    private static volatile Avance habla;      // quien ha empezado la sincronización en marcha
+    private static volatile String ultimo;     // lo último que ha dicho; null si no hay ninguna en marcha
+    private static final List<Avance> MIRAN = new java.util.concurrent.CopyOnWriteArrayList<>();   // han pedido otra y esperan a que acabe esta
+    /** Ya solo queda subir: la colección no se vuelve a tocar en esta vuelta y se puede seguir usando Memo. */
+    static volatile boolean soloSube;
+    private static long empieza;
+    private static String etapa;
+    private static StringBuilder tiempos;
+
+    /** También se llama con el mismo texto mientras pasan datos: así la ventana sabe que no se ha parado. */
+    private static void dice(String que) {
+        ultimo = que;
+        Avance a = habla;
+        if (a != null) a.paso(que);
+        for (Avance m : MIRAN) m.paso(que);
+        String e = que.replaceAll("[\\d.,]+( de [\\d.,]+)?( MB)?", "").trim();
+        if (tiempos != null && !e.equals(etapa)) { etapa = e; tiempos.append(String.format(java.util.Locale.ROOT, " | %.1f %s", (System.currentTimeMillis() - empieza) / 1000.0, e)); }
+    }
+
+    /** Cuánto ha tardado cada parte de las últimas sincronizaciones: cache/tiempos_nube.txt. */
+    private static void apuntaTiempos(Context c, String fin) {
+        if (tiempos == null) return;
+        String s = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(new java.util.Date(empieza)) + tiempos
+                + String.format(java.util.Locale.ROOT, " | %.1f %s%n", (System.currentTimeMillis() - empieza) / 1000.0, fin);
+        tiempos = null;
+        File f = new File(c.getCacheDir(), "tiempos_nube.txt");
+        try (OutputStream o = new FileOutputStream(f, f.length() < 50000)) { o.write(s.getBytes("UTF-8")); } catch (IOException e) { /* da igual */ }
+    }
+
+    private static String mb(long n) { return String.format(new java.util.Locale("es", "ES"), "%.1f", n / 1048576.0); }
+
+    /** Copia contando por dónde va. total = 0: se repite el texto tal cual. */
+    private static void pasa(InputStream in, OutputStream out, String que, long total) throws IOException {
+        byte[] b = new byte[65536];
+        long va = 0, dicho = 0;
+        int n;
+        while ((n = in.read(b)) > 0) {
+            out.write(b, 0, n);
+            va += n;
+            if (va - dicho >= 262144) { dicho = va; dice(total > 0 ? que + " " + mb(va) + " de " + mb(total) + " MB" : que); }
+        }
+    }
+
     private static final Object TURNO = new Object();
 
     /** Sincroniza de una vez (nunca dos a la vez). permiso y pregunta pueden ser null: entonces no se espera a nadie. */
     static Resultado sincroniza(Context c, boolean conMedia, Pregunta pregunta, Permiso permiso, Avance av) throws Exception {
+        // Si ya hay una en marcha (la que empieza sola), se enseña por dónde va mientras se espera.
+        String va = ultimo;
+        MIRAN.add(av);
+        if (va != null) av.paso(va);
         synchronized (TURNO) {
+            MIRAN.remove(av);
+            habla = av;
+            empieza = System.currentTimeMillis();
+            etapa = null;
+            tiempos = new StringBuilder();
+            String fin = "fallo";
             try {
                 for (int vez = 0; vez < 4; vez++) {
-                    Resultado r = una(c, conMedia, pregunta, permiso, av);
-                    if (r != null) { anota(c, "cuando", System.currentTimeMillis(), "error", null); return r; }
+                    Resultado r = una(c, conMedia, pregunta, permiso);
+                    if (r != null) { anota(c, "cuando", System.currentTimeMillis(), "error", null); fin = "fin"; return r; }
                 }
                 throw new Luego();
-            } catch (Luego e) { throw e; }
+            } catch (Luego e) { fin = "para luego"; throw e; }
             catch (Exception e) {
                 android.util.Log.e("Memo", "nube", e);
                 Fallo f = e instanceof Fallo ? (Fallo) e
@@ -454,16 +510,22 @@ class Nube {
                         : new Fallo("No se ha podido sincronizar: " + (e.getMessage() == null ? e.toString() : e.getMessage()));
                 if (conectada(c)) anota(c, "error", f.getMessage());
                 throw f;
+            } finally {
+                habla = null;
+                ultimo = null;
+                soloSube = false;
+                apuntaTiempos(c, fin);
             }
         }
     }
 
     /** null si hay que repetir porque algo ha cambiado a la vez. */
-    private static Resultado una(Context c, boolean conMedia, Pregunta pregunta, Permiso permiso, Avance av) throws Exception {
+    private static Resultado una(Context c, boolean conMedia, Pregunta pregunta, Permiso permiso) throws Exception {
+        soloSube = false;
         Resultado r = new Resultado();
         JSONObject cu = cuenta(c);
         if (!cu.has("permiso")) throw new Fallo("Entra primero con tu cuenta de Google.", true);
-        av.paso("Mirando la nube…");
+        dice("Mirando la nube…");
         Map<String, String> nube = lista(c);
         String base = cu.optString("base");
         if (!basePro(c).isFile()) base = "";
@@ -480,8 +542,8 @@ class Nube {
             for (Iterator<String> it = otros.iterator(); it.hasNext(); ) { String n = it.next(); if (linaje.contains(n.substring(2))) { viejos.add(n); it.remove(); } }
             List<Estado> es = new ArrayList<>();
             for (String n : otros) {
-                av.paso("Trayendo lo de la nube…");
-                try { baja(c, nube.get(n), tmp); } catch (Http h) { if (h.n == 404) return null; throw h; }   // lo acaban de juntar en otro aparato
+                dice("Trayendo lo de la nube…");
+                try { baja(c, nube.get(n), tmp, "Trayendo lo de la nube…"); } catch (Http h) { if (h.n == 404) return null; throw h; }   // lo acaban de juntar en otro aparato
                 Estado e = abreEstado(c, n.substring(2), tmp);
                 if (e.col != null) { File f = new File(cache, "nube_otro_" + es.size() + ".anki2"); f.delete(); if (!e.col.renameTo(f)) throw new IOException("No he podido guardar lo de la nube."); e.col = f; }
                 es.add(e);
@@ -491,7 +553,10 @@ class Nube {
 
             // Lo que hay en la nube se trae antes que las tarjetas, para que no lleguen sin su foto. Lo de aquí se sube después
             // (abajo): la primera vez son muchos minutos, y así las tarjetas ya están en la nube desde el principio.
-            medios(c, nube, conMedia, false, r, av);
+            Map<String, long[]> aqui = new HashMap<>();   // se mira una sola vez: son decenas de miles de archivos
+            junta(aqui, "m/", Col.carpetaMedia(c));
+            junta(aqui, "h/", Hoeren.carpeta(c));
+            medios(c, nube, conMedia, false, r, aqui);
 
             Col col = Col.get(c);
             if (!col.vacia()) col.desentierra();
@@ -504,7 +569,7 @@ class Nube {
             boolean sube = !igual || falta;
 
             if (!es.isEmpty()) {
-                av.paso("Juntando el progreso…");
+                dice("Juntando el progreso…");
                 boolean vacio = yo.col == null && base.isEmpty();
                 for (Estado e : es) {
                     boolean desciende = !base.isEmpty() && e.linaje.contains(base);
@@ -518,7 +583,7 @@ class Nube {
                             Junta j = Junta.mezcla(junta, ot, hay ? bt : null, true, recupera, col.inicioDia());
                             if (!recupera && j.borradasAlli > 20) {
                                 if (pregunta == null) throw new Luego();
-                                av.paso("Esperando tu respuesta…");
+                                dice("Esperando tu respuesta…");
                                 if (!pregunta.borrar(j.borradasAlli)) { recupera = true; continue; }
                             }
                             r.repasos += j.repasosDelOtro;
@@ -545,7 +610,7 @@ class Nube {
                 }
                 r.primera = vacio && nueva != null;
                 if (permiso != null && !permiso.ahora()) throw new Luego();
-                av.paso("Guardando aquí…");
+                dice("Guardando aquí…");
                 File g = null;
                 if (nueva != null) { g = new File(cache, "nube_pon.anki2"); duplica(nueva, g); }
                 sello = aplica(c, g, pro, yo.sello);
@@ -555,7 +620,8 @@ class Nube {
             }
 
             if (sube) {
-                av.paso("Guardando en la nube…");
+                soloSube = true;
+                dice("Guardando en la nube…");
                 if (!base.isEmpty()) linaje.add(base);
                 uid = uid();
                 List<String> l = new ArrayList<>(linaje);
@@ -568,12 +634,13 @@ class Nube {
                     z.write(pro.toString().getBytes("UTF-8"));
                     z.closeEntry();
                     if (nueva != null) {
+                        File g = new File(cache, "nube_ligera.anki2");
                         z.putNextEntry(new ZipEntry("coleccion.anki2"));
-                        try (InputStream i = new FileInputStream(nueva)) { Importa.copia(i, z); }
+                        try (InputStream i = new FileInputStream(aligera(nueva, g) ? g : nueva)) { Importa.copia(i, z); }
                         z.closeEntry();
                     }
                 }
-                sube(c, "e-" + uid, tmp);
+                sube(c, "e-" + uid, tmp, "Guardando en la nube…", true);
                 if (!base.isEmpty()) viejos.add("e-" + base);
                 r.subido = true;
             } else if (!uid.equals(base) && !base.isEmpty()) viejos.add("e-" + base);
@@ -594,13 +661,29 @@ class Nube {
             for (String n : new HashSet<>(viejos)) if (nube.containsKey(n)) borra(c, nube.get(n));
             r.vacia = nueva == null;
             r.correo = cu.optString("correo");
-            medios(c, nube, conMedia, true, r, av);
+            medios(c, nube, conMedia, true, r, aqui);
             return r;
         } finally {
             if (yo != null && yo.col != null) yo.col.delete();
             File[] fs = cache.listFiles();
             if (fs != null) for (File f : fs) if (f.getName().startsWith("nube_")) f.delete();
         }
+    }
+
+    /** Una copia sin los índices, que son casi la mitad del archivo y se rehacen al abrir la colección (Col.indices). */
+    private static boolean aligera(File de, File a) {
+        try {
+            duplica(de, a);
+            android.database.sqlite.SQLiteDatabase db = android.database.sqlite.SQLiteDatabase.openDatabase(a.getPath(), null, android.database.sqlite.SQLiteDatabase.OPEN_READWRITE);
+            try {
+                List<String> is = new ArrayList<>();
+                try (android.database.Cursor k = db.rawQuery("SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL", null)) { while (k.moveToNext()) is.add(k.getString(0)); }
+                for (String i : is) if (Col.esIndice(i)) db.execSQL("DROP INDEX \"" + i + "\"");
+                db.execSQL("VACUUM");
+            } finally { db.close(); }
+            Importa.compruebaColeccion(a);
+            return cuentaNotas(a) == cuentaNotas(de);
+        } catch (Exception e) { android.util.Log.e("Memo", "aligerar", e); return false; }   // se manda entera, como antes
     }
 
     private static List<String> nombres(List<Estado> es) { List<String> r = new ArrayList<>(); for (Estado e : es) r.add("e-" + e.uid); return r; }
@@ -623,13 +706,22 @@ class Nube {
         return n.charAt(0) == 'm' ? new File(Col.carpetaMedia(c), n.substring(2)) : n.charAt(0) == 'h' ? new File(Hoeren.carpeta(c), n.substring(2)) : null;
     }
 
-    private static void junta(Map<String, long[]> r, String p, File dir) {
-        File[] fs = dir.listFiles();
-        if (fs != null) for (File f : fs) if (f.isFile() && f.length() > 0 && nombreSano(f.getName()) && !f.getName().endsWith(".tmp")) r.put(p + f.getName(), new long[]{f.length(), f.lastModified()});
+    private static void junta(final Map<String, long[]> r, final String p, File dir) {
+        // Windows da el tamaño y la fecha con la propia lista; preguntarlos archivo por archivo son tres consultas por cada uno.
+        try {
+            java.nio.file.Files.walkFileTree(dir.toPath(), java.util.EnumSet.noneOf(java.nio.file.FileVisitOption.class), 1, new java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
+                @Override public java.nio.file.FileVisitResult visitFile(java.nio.file.Path f, java.nio.file.attribute.BasicFileAttributes a) {
+                    String n = f.getFileName().toString();
+                    if (a.isRegularFile() && a.size() > 0 && nombreSano(n) && !n.endsWith(".tmp")) r.put(p + n, new long[]{a.size(), a.lastModifiedTime().toMillis()});
+                    return java.nio.file.FileVisitResult.CONTINUE;
+                }
+                @Override public java.nio.file.FileVisitResult visitFileFailed(java.nio.file.Path f, IOException e) { return java.nio.file.FileVisitResult.CONTINUE; }
+            });
+        } catch (IOException e) { /* no hay carpeta */ }
     }
 
     /** sube = false: trae lo que falta aquí. sube = true: lleva lo que falta en la nube. */
-    private static void medios(Context c, Map<String, String> nube, boolean conMedia, boolean sube, Resultado r, Avance av) throws Exception {
+    private static void medios(Context c, Map<String, String> nube, boolean conMedia, boolean sube, Resultado r, Map<String, long[]> aqui) throws Exception {
         JSONObject sabidos;   // uid del paquete → {archivo: [tamaño, fecha]}
         try { sabidos = fPaquetes(c).isFile() ? new JSONObject(Progreso.texto(fPaquetes(c))) : new JSONObject(); } catch (Exception e) { sabidos = new JSONObject(); }
         File tmp = new File(c.getCacheDir(), "nube_paquete");
@@ -640,12 +732,12 @@ class Nube {
             if (!nube.containsKey("p-" + u + ".zip")) continue;
             uids.add(u);
             if (sabidos.has(u)) continue;
-            baja(c, nube.get(n), tmp);
+            baja(c, nube.get(n), tmp, "Mirando las fotos y los audios de la nube…");
             sabidos.put(u, new JSONObject(Progreso.texto(tmp)));
             nuevo = true;
         }
         if (nuevo) Progreso.escribe(fPaquetes(c), sabidos.toString());
-        Map<String, long[]> alli = new HashMap<>(), aqui = new HashMap<>();   // lo último de cada archivo en la nube, y en qué paquete
+        Map<String, long[]> alli = new HashMap<>();   // lo último de cada archivo en la nube, y en qué paquete
         Map<String, String> donde = new HashMap<>();
         for (String u : uids) {
             JSONObject p = sabidos.getJSONObject(u);
@@ -656,8 +748,6 @@ class Nube {
                 if (w == null || v[1] > w[1]) { alli.put(n, v); donde.put(n, u); }
             }
         }
-        junta(aqui, "m/", Col.carpetaMedia(c));
-        junta(aqui, "h/", Hoeren.carpeta(c));
 
         Map<String, List<String>> trae = new java.util.TreeMap<>();
         int faltan = 0;
@@ -678,8 +768,9 @@ class Nube {
         if (!conMedia) { r.pendientes = true; return; }
 
         if (!sube) for (Map.Entry<String, List<String>> e : trae.entrySet()) {
-            av.paso("Trayendo fotos y audios… " + r.archivosAqui + " de " + faltan);
-            baja(c, nube.get("p-" + e.getKey() + ".zip"), tmp);
+            String que = "Trayendo fotos y audios… " + r.archivosAqui + " de " + faltan;
+            dice(que);
+            baja(c, nube.get("p-" + e.getKey() + ".zip"), tmp, que);
             try (ZipFile z = new ZipFile(tmp)) {
                 for (String n : e.getValue()) {
                     ZipEntry x = z.getEntry(n);
@@ -690,15 +781,18 @@ class Nube {
                         f.delete();
                         if (!t.renameTo(f)) { t.delete(); continue; }   // un nombre que este sistema no admite
                         f.setLastModified(alli.get(n)[1]);
-                        r.archivosAqui++;
+                        aqui.put(n, new long[]{f.length(), f.lastModified()});
+                        if (++r.archivosAqui % 50 == 0) dice("Trayendo fotos y audios… " + r.archivosAqui + " de " + faltan);
                     } catch (IOException q) { t.delete(); throw q; }
                 }
             }
         }
         if (!sube) return;
+        soloSube = true;
         Collections.sort(lleva);
         for (int i = 0; i < lleva.size(); ) {
-            av.paso("Tus tarjetas ya están en la nube. Subiendo fotos y audios… " + i + " de " + lleva.size());
+            String que = "Tus tarjetas ya están en la nube. Subiendo fotos y audios… " + i + " de " + lleva.size();
+            dice(que);
             JSONObject ind = new JSONObject();
             long peso = 0;
             try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(tmp), 65536))) {
@@ -720,9 +814,9 @@ class Nube {
             }
             if (ind.length() == 0) continue;
             String u = uid();
-            sube(c, "p-" + u + ".zip", tmp);
+            sube(c, "p-" + u + ".zip", tmp, que, false);
             Progreso.escribe(tmp, ind.toString());
-            sube(c, "p-" + u + ".json", tmp);
+            sube(c, "p-" + u + ".json", tmp, que, false);
             sabidos.put(u, ind);
             Progreso.escribe(fPaquetes(c), sabidos.toString());
             r.archivosAlli += ind.length();

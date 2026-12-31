@@ -93,11 +93,22 @@ public class Col {
         try {
             db = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READWRITE);
             carga();
+            indices();
             try { Correcciones.aplica(this); } catch (Exception e) { /* nada */ }
         } catch (Exception e) {
             if (db != null) try { db.close(); } catch (Exception x) { /* nada */ }
             db = null;
         }
+    }
+
+    private static final String[][] INDICES = {{"ix_notes_usn", "notes(usn)"}, {"ix_cards_usn", "cards(usn)"}, {"ix_revlog_usn", "revlog(usn)"}, {"ix_cards_nid", "cards(nid)"},
+            {"ix_cards_sched", "cards(did, queue, due)"}, {"ix_revlog_cid", "revlog(cid)"}, {"ix_notes_csum", "notes(csum)"}};
+
+    static boolean esIndice(String n) { for (String[] i : INDICES) if (i[0].equals(n)) return true; return false; }
+
+    /** Los índices de Anki, si faltan: por la nube la colección viaja sin ellos (Nube.aligera). */
+    private void indices() {
+        for (String[] i : INDICES) try { db.execSQL("CREATE INDEX IF NOT EXISTS " + i[0] + " ON " + i[1]); } catch (Exception e) { /* otro formato de Anki */ }
     }
 
     public synchronized void cierra() {
