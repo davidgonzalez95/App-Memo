@@ -1,11 +1,26 @@
 # PATTERN y force
-> 1 2 3
-+ Recargar un fichero corregido → COPY_OPTIONS (**'force' = 'true'**); sin él, COPY INTO lo salta.
++ ~ PATTERN: solo algunos ficheros
++ $ PATTERN = '2026-10-*.csv'
++ Carga solo los ficheros cuyo nombre encaja.
++ ~ force: cargar otra vez lo ya cargado
++ $ COPY_OPTIONS ('force' = 'true')
++ Se usa si un fichero se corrigió y hay que recargarlo. Ojo: si las filas viejas siguen en la tabla, quedan **duplicadas**.
 
 # Transformar al cargar
-> 4
-+ **_metadata.file_name** = fichero de origen de cada fila.
++ En vez de la carpeta, pon un `SELECT` en el FROM.
++ $ COPY INTO ventas.bronze.pedidos
++ $ FROM (
++ $   SELECT id::INT,
++ $     _metadata.file_name AS fichero
++ $   FROM '/Volumes/ventas/raw/pedidos/')
++ $ FILEFORMAT = CSV
++ $ FORMAT_OPTIONS ('header' = 'true');
++ `id::INT` convierte id a número. `_metadata.file_name` dice de qué fichero salió cada fila.
 
 # COPY INTO frente a Auto Loader
-> 6
-+ COPY INTO = **miles** de ficheros y SQL · Auto Loader = **millones** y streaming.
++ | | COPY INTO | Auto Loader
++ | Ficheros | miles | millones
++ | Lenguaje | SQL | Python o SQL
++ | Recuerda en | la tabla | un checkpoint
++ | Si cambian las columnas | limitado | se adapta
++ | Ideal para | cargas sencillas | ingesta grande y continua

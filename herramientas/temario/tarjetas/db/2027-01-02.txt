@@ -1,11 +1,17 @@
 # Rehacer solo la tarea que falló
-+ **Repair run**, no Run now.
++ **Repair run**: repite la que falló y las que dependen de ella.
++ Run now lo repetiría todo desde el principio.
 
 # 199 tasks en 3 s y una en 14 min
-+ **Data skew** en la clave del groupBy o del join.
++ Es **data skew**: una clave tiene muchísimas más filas que las demás, y todas van al mismo trozo.
++ Pasa en un groupBy o en un join.
 
 # ¿Qué separa dos stages?
-+ Un **shuffle** entre executors (no cada acción: cada acción es un job).
++ Un **shuffle**: el momento en que los datos viajan de una máquina a otra.
++ No lo confundas con el job: cada **acción** (count, write) lanza un job.
 
 # Spill (Disk) en casi todas las tasks
-+ Subir **spark.sql.shuffle.partitions**.
++ Los trozos no caben en memoria. Haz más, y serán más pequeños:
++ $ spark.conf.set(
++ $   "spark.sql.shuffle.partitions",
++ $   "2000")

@@ -1,15 +1,26 @@
 # ¿Qué es una baseline?
-+ **Lo normal**: lo que suele tardar o procesar un job. Compárala con varias ejecuciones, no con una.
++ **Lo normal**: cuánto suele tardar un job o cuántas filas suele cargar.
++ Sirve para darte cuenta de que algo va mal. Sácala de varias ejecuciones, no de una sola.
 
 # ¿Qué tarea se alargó?
-> 1
-+ **Vista de matriz** en la pestaña **Runs**: una columna por run, una fila por tarea.
++ Mira la **vista de matriz**, en la pestaña Runs del job. Compara cada tarea día a día.
++ | Tarea | día 15 | día 16 | día 17
++ | limpiar | 4 min | 4 min | 5 min
++ | unir | 6 min | 7 min | **31 min**
++ | agregar | 3 min | 3 min | 3 min
++ La culpable es **unir**.
 
 # Historial en SQL
-+ System table **system.lakeflow.job_run_timeline**.
++ Cada ejecución de cada job queda apuntada en una tabla del sistema, y puedes consultarla:
++ $ SELECT *
++ $ FROM system.lakeflow.job_run_timeline;
 
 # Aviso si un run tarda más de 25 min
-+ **Duration threshold**: avisa sin cancelar. El **timeout** sí lo cancela.
++ | Opción | Qué hace
++ | **Umbral de duración (duration threshold)** | **Avisa**, y el job sigue
++ | **Timeout** | **Corta** el job
++ Si solo quieres enterarte, el umbral.
 
 # Job que acaba bien pero tarda el triple
-+ También es un problema: se mira en el **historial de runs**, no en los logs de un solo run.
++ También es un problema, aunque salga en verde: hoy tarda el triple y mañana quizá no acabe a tiempo.
++ Se ve comparando con otros días en el **historial**, no en los logs de una sola ejecución.

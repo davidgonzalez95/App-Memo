@@ -1,16 +1,22 @@
 # Una task tarda mucho más que las demás
-> 2
-+ Bounds mal puestos o columna **desigual** (huecos o datos amontonados). Mejor un id uniforme.
++ Los trozos no son iguales: casi todas las filas cayeron en uno.
++ Ejemplo: hay ids del 1 al 100 y del 900.001 al 1.000.000, sin nada en medio.
++ | Trozo | Filas
++ | 1 | 100
++ | 2 y 3 | 0
++ | 4 | **100.000**
++ Usa una columna con valores bien repartidos y pon los límites reales.
 
 # numPartitions = 500 contra producción
-+ Son **500 conexiones a la vez**: puede tumbar la base de datos. El límite lo pone la BD, no el cluster.
-+ También limita las conexiones simultáneas **al escribir**.
++ Peligro: abre **500 conexiones a la vez** a la base de datos y puede tumbarla.
++ El límite lo pone lo que aguante la base de datos, no el tamaño de tu cluster. Al escribir pasa lo mismo.
 
 # ¿Qué columna sirve como partitionColumn?
-+ **Numérica, de fecha o timestamp**. Un texto (email) no vale.
-+ Los **NULL** van a la primera partición (OR id IS NULL).
-+ Si falta una de las 4 opciones: **IllegalArgumentException** (todas o ninguna).
++ Una de **números o fechas**, con valores bien repartidos. Un texto, como el email, no sirve.
++ Las filas con NULL no se pierden: van al primer trozo.
++ Si pones una de las cuatro opciones y te falta otra, da error.
 
 # fetchsize
-> 10
-+ Filas que trae cada viaje por la red. Algunos drivers traen muy pocas (Oracle, **10**): subirlo = menos viajes.
++ Cuántas filas trae cada viaje entre la base de datos y Spark.
++ $ .option("fetchsize", "10000")
++ Algunas bases de datos traen muy pocas (Oracle, 10). Con un número mayor hay **menos viajes** y va más rápido.

@@ -1,11 +1,15 @@
 # Cambiar la columna de ordenación sin reescribir 5 TB
-+ **Liquid Clustering**, cambiando claves con **ALTER TABLE … CLUSTER BY**.
++ Con **Liquid Clustering**:
++ $ ALTER TABLE ventas
++ $ CLUSTER BY (fecha);
++ Con particiones o con Z-order habría que reescribir la tabla entera.
 
 # OPTIMIZE y VACUUM automáticos
-+ **Predictive optimization** (solo tablas managed). No es AQE.
++ **Predictive optimization**. Databricks decide cuándo hacerlos. Solo en tablas **managed**.
++ No es AQE: AQE mejora las consultas, no el mantenimiento de las tablas.
 
 # Liquid Clustering con particiones
-+ **No se puede combinar** con particionado ni con ZORDER en la misma tabla.
++ **No se pueden usar juntos** en la misma tabla. Tampoco con Z-order. Hay que elegir uno.
 
 # Avisar a una herramienta que solo acepta HTTP
-+ Notificación por **webhook**. Desplegar a prod: **bundle deploy -t prod**.
++ Con un **webhook**: el job manda el aviso a una dirección web de esa herramienta.

@@ -1,16 +1,28 @@
 # orderBy y los NULL
-+ Ascendente por defecto, y los NULL salen **primero**.
-+ Para mandarlos al final: F.col("x").**asc_nulls_last()**.
++ Ordena de menor a mayor, y los NULL salen **los primeros**. Para mandarlos al final:
++ $ df.orderBy(
++ $   F.col("total").asc_nulls_last())
 
 # limit(n) sin orderBy
-+ Devuelve n filas **cualquiera**, no "las primeras".
++ Devuelve n filas **cualquiera**. Puede dar otras distintas cada vez.
++ Para las 10 ventas más altas, ordena antes:
++ $ (df.orderBy(F.desc("total"))
++ $    .limit(10))
 
 # Cambiar el esquema de una tabla Delta
-> 6
++ | Cambio | ¿Reescribe los datos?
++ | **Añadir una columna** // ADD COLUMNS | No reescribe los datos. En las filas viejas sale NULL.
++ | **Renombrar o quitar** // RENAME, DROP COLUMN | Tampoco reescribe, pero antes hay que activar **column mapping**, modo `name`
++ | **Cambiar el tipo, de INT a STRING** | Hay que **reescribir** la tabla entera, por ejemplo con un CTAS
 
 # RENAME COLUMN falla por column mapping
-+ Antes: SET TBLPROPERTIES ('**delta.columnMapping.mode**' = '**name**').
-+ Column mapping separa el nombre que ves del nombre físico en los Parquet.
++ Para cambiar el nombre sin reescribir los ficheros, Delta necesita una lista de equivalencias: el nombre que ves y el que hay en el fichero. Se activa así:
++ $ ALTER TABLE ventas SET TBLPROPERTIES (
++ $   'delta.columnMapping.mode' = 'name');
++ Después ya funciona `RENAME COLUMN`.
 
 # Cambiar el tipo de una columna
-+ Hay que **reescribir** la tabla, p. ej. con CTAS (CREATE OR REPLACE TABLE ... AS SELECT).
++ Por ejemplo, de número a texto. Los ficheros guardan el tipo, así que hay que **reescribir la tabla**.
++ $ CREATE OR REPLACE TABLE ventas AS
++ $ SELECT id::STRING, total
++ $ FROM ventas;

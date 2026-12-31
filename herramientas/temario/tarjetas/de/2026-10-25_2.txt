@@ -1,22 +1,42 @@
 # Presente: terminaciones regulares
-+ Raíz (**wohn-**) + la terminación de cada persona:
-+ | Persona | Terminación | wohnen
-+ | ich | -e | wohne
-+ | du | -st | wohnst
-+ | er / sie / es | -t | wohnt
-+ | wir | -en | wohnen
-+ | ihr | -t | wohnt
-+ | sie / Sie | -en | wohnen
++ Quita **-en** al infinitivo (wohnen → wohn-) y pon la terminación de cada persona.
++ | Persona | Terminación | wohnen (vivir)
++ | ich | **-e** | wohn**e**
++ | du | **-st** | wohn**st**
++ | er / sie / es | **-t** | wohn**t**
++ | wir | **-en** | wohn**en**
++ | ihr | **-t** | wohn**t**
++ | sie / Sie | **-en** | wohn**en**
++ = Ich wohn**e** in Madrid. | Vivo en Madrid.
 
 # ¿Cuándo cambia la vocal?
-+ Solo con **du** y **er/sie/es**:
-+ ~ e → i, ie | spricht, sieht
-+ ~ a → ä | fährt, schläft
-+ Con ihr no: ihr sprecht, ihr fahrt.
++ En algunos verbos cambia la vocal, pero **solo con du y con er / sie / es**.
++ | | sprechen // e → i | sehen // e → ie | fahren // a → ä
++ | ich | spreche | sehe | fahre
++ | du | spr**i**chst | s**ie**hst | f**ä**hrst
++ | er / sie / es | spr**i**cht | s**ie**ht | f**ä**hrt
++ | wir | sprechen | sehen | fahren
++ | ihr | sprecht | seht | fahrt
++ | sie / Sie | sprechen | sehen | fahren
++ ~ Significan
++ | Verbo | Significado
++ | **sprechen** | hablar
++ | **sehen** | ver
++ | **fahren** | ir en vehículo
 
 # sein y haben en presente
-> 1
-+ Totalmente irregulares: se aprenden de memoria (columnas **sein** y **haben**).
++ Son irregulares: hay que saberlos de memoria.
++ | Persona | sein (ser, estar) | haben (tener)
++ | ich | **bin** | hab**e**
++ | du | **bist** | ha**st**
++ | er / sie / es | **ist** | ha**t**
++ | wir | **sind** | hab**en**
++ | ihr | **seid** | hab**t**
++ | sie / Sie | **sind** | hab**en**
++ = Ich **bin** müde und **habe** Hunger. | Estoy cansado y tengo hambre.
 
 # La vocal cambiada en el Hören
-> a9:0
++ Si oyes la vocal cambiada, no hablan de «yo»: hablan de «tú» o de otra persona.
++ = Ich **fahre** nach Berlin. | Yo voy a Berlín.
++ = Er **fährt** nach Berlin. | Él va a Berlín.
++ Otras parejas: ich lese / er **liest**, ich nehme / er **nimmt**.

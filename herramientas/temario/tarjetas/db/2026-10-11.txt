@@ -1,20 +1,50 @@
 # ¿De qué está hecha una tabla Delta?
-> 1
-+ Ficheros **Parquet** + la carpeta **_delta_log** (el diario). Cada cambio = una versión.
++ De dos cosas, en la misma carpeta:
++ | Parte | Qué guarda
++ | **Ficheros Parquet** | Los datos
++ | **Carpeta _delta_log** | El diario: apunta qué ficheros se añaden y cuáles se quitan. Cada apunte es una **versión** nueva de la tabla.
++ $ ventas/
++ $   part-0001.parquet
++ $   part-0002.parquet
++ $   part-0003.parquet
++ $   _delta_log/
++ $     ...000.json  (v0: crea la tabla)
++ $     ...001.json  (v1: añade part-0003)
++ $     ...002.json  (v2: quita part-0001)
++ Con la v2, la tabla son los ficheros 0002 y 0003.
 
 # ¿Cómo se lee una tabla Delta?
-+ Se lee el log y se abren **solo los ficheros vigentes**.
-+ Cada **10 versiones**, un **checkpoint** (resumen en Parquet) para no releer cientos de JSON.
++ 1. Spark mira el diario (`_delta_log`) y ve qué ficheros forman la versión actual.
++ 2. Abre **solo esos ficheros**.
++ Para no releer cientos de apuntes, de vez en cuando se guarda un resumen de todo el diario: el **checkpoint**. Se lee el último resumen y los apuntes posteriores.
 
 # ACID en Delta
-> 3
++ Cuatro garantías cada vez que se escribe en una tabla:
++ | Letra | Qué garantiza
++ | **A · Atomicidad** | O se guarda todo, o nada. Si el job falla a mitad, nadie ve medio cambio.
++ | **C · Consistencia** | Se respetan las reglas de la tabla: tipos de columna y constraints
++ | **I · Aislamiento** | Los cambios de unos no se mezclan con los de otros. Quien lee ve siempre una versión completa.
++ | **D · Durabilidad** | Lo guardado, guardado queda
 
 # ¿Qué hace un UPDATE por dentro?
-> 4 6
++ Un fichero Parquet **no se puede editar**. Por eso, al cambiar una fila:
++ 1. Se escribe un **fichero nuevo** con la fila ya cambiada.
++ 2. El diario apunta que el fichero viejo ya no cuenta.
++ $ UPDATE ventas SET total = 35
++ $ WHERE id = 4;
++ $ -- escribe part-0005 (con 35)
++ $ -- y retira part-0004
++ Con `DELETE` pasa lo mismo. El fichero viejo sigue en el disco hasta que se hace **VACUUM**.
 
 # Un job falla a mitad de escribir
-> a8:0
-+ Sin entrada en el log, el cambio **no existe**: los lectores ven la última versión confirmada.
++ Los lectores **no ven nada raro**: siguen viendo la versión anterior, completa.
++ El apunte en el diario se hace **al final**. Si el job se cae antes, no hay apunte, y sin apunte ese cambio no existe para nadie.
++ Trampa del examen: «los lectores verán datos a medias» es falso.
 
 # Dos escrituras chocan
-> 7
++ Dos jobs cambian **los mismos datos de la misma tabla a la vez**. Delta no los hace esperar: deja trabajar a los dos y lo comprueba al final.
++ | Job | Qué pasa
++ | **1. El primero que acaba** | Apunta su cambio en el diario. Ya está guardado.
++ | **2. El segundo** | Delta ve que los datos que leyó han cambiado. Su escritura **falla** con un error de conflicto y hay que **volver a lanzarla**.
++ La tabla nunca queda a medias. Si los dos solo **añaden** filas, no chocan.
++ En inglés se llama **optimistic concurrency**: se confía en que no habrá choque y se comprueba antes de guardar.

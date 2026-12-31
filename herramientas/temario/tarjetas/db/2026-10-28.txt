@@ -1,18 +1,41 @@
 # Leer una tabla por JDBC
-> 1
-+ **format("jdbc")** + **url** + **dbtable** + **user** + **password**.
++ JDBC es la forma de conectarse a una base de datos externa. Hay que decir dónde está, qué tabla y con qué usuario.
++ $ df = (spark.read.format("jdbc")
++ $   .option("url", url)
++ $   .option("dbtable", "public.pedidos")
++ $   .option("user", "lector")
++ $   .option("password", pwd)
++ $   .load())
 
 # La URL de JDBC
-> 3
-+ jdbc: + tipo de base de datos + //servidor:puerto/base.
++ Es la dirección de la base de datos: **jdbc:tipo://servidor:puerto/base**.
++ | Base de datos | Tipo | Puerto
++ | **PostgreSQL** | postgresql | 5432
++ | **MySQL** | mysql | 3306
++ | **SQL Server** | sqlserver | 1433
++ ~ Ejemplos
++ $ jdbc:postgresql://host:5432/db
++ $ jdbc:mysql://host:3306/db
++ $ jdbc:sqlserver://host:1433;database=db
 
 # ¿Dónde va la contraseña?
-+ Nunca escrita en el notebook: en un **secret**, con **dbutils.secrets.get**. Al imprimirla sale [REDACTED].
++ En un **secret**, nunca escrita en el notebook.
++ $ pwd = dbutils.secrets.get(
++ $   scope="bd", key="pg_pwd")
++ Si intentas imprimirla, sale [REDACTED].
 
 # ¿Cuántas consultas lanza por defecto?
-> 4 5
-+ **Una** sola conexión y 1 partición: una task trabaja y el resto del cluster espera.
++ **Una sola.** Una máquina trae toda la tabla y el resto del cluster espera sin hacer nada.
++ $ df.rdd.getNumPartitions()
++ $ # 1
++ Con un millón de filas vale. Con 500 millones hay que leer en paralelo (partitionColumn, lowerBound, upperBound y numPartitions).
 
 # dbtable o query
-+ dbtable puede ser una tabla o una **subconsulta con alias**; también existe la opción **query**.
-+ El driver JDBC de las bases de datos comunes viene en Databricks Runtime.
++ Dos formas de decir qué quieres leer.
++ ~ dbtable: una tabla, o una consulta con paréntesis y nombre
++ $ .option("dbtable",
++ $   "(SELECT id FROM pedidos) AS t")
++ ~ query: la consulta tal cual
++ $ .option("query",
++ $   "SELECT id FROM pedidos")
++ Se usa una u otra, nunca las dos.

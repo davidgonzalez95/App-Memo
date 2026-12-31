@@ -1,20 +1,38 @@
 # Tres reacciones de una expectation
-+ Sin ON VIOLATION (**warn**): la fila entra y el fallo se cuenta en las métricas.
-+ **ON VIOLATION DROP ROW**: quita la fila y sigue.
-+ **ON VIOLATION FAIL UPDATE**: para la actualización entera.
++ Una expectation es una regla de calidad, por ejemplo «el id no puede faltar». Tú eliges qué pasa con las filas malas.
++ | Escribes | Filas malas
++ | **Nada especial (warn)** | Entran igual, y se cuenta cuántas son
++ | **ON VIOLATION DROP ROW** | Esas filas se quitan y lo demás sigue
++ | **ON VIOLATION FAIL UPDATE** | Se para todo
++ $ CONSTRAINT id_ok
++ $ EXPECT (id IS NOT NULL)
++ $ ON VIOLATION DROP ROW
 
 # Traza con cuatro filas
-> 3
++ Tres reglas: el id no puede faltar (**DROP ROW**), el importe no puede ser negativo (**warn**) y la fecha no puede faltar (**FAIL UPDATE**).
++ | id | importe | fecha | Qué pasa
++ | 1 | 10 | sí | **entra**
++ | NULL | 5 | sí | **se quita**
++ | 3 | -2 | sí | **entra, y se cuenta el fallo**
++ | 4 | 7 | NULL | **se para todo**
 
 # Expectations en Python
-+ ~ @dp.expect | avisa y deja la fila (warn)
-+ ~ @dp.expect_or_drop | quita la fila
-+ ~ @dp.expect_or_fail | detiene la actualización
++ Son reglas de calidad. Cambia lo que pasa con la fila que no cumple:
++ | Escribes | Fila mala
++ | **@dp.expect** | La **deja** pasar y lo apunta
++ | **@dp.expect_or_drop** | **Quita** la fila
++ | **@dp.expect_or_fail** | **Para** la actualización
 
 # Constraints de Delta fuera de un pipeline
-+ ALTER COLUMN id **SET NOT NULL** · ADD CONSTRAINT imp_ok **CHECK** (importe >= 0).
-+ Si una sola fila incumple, **se rechaza toda la escritura**.
-+ ADD CONSTRAINT falla si la tabla ya tiene filas que la incumplen.
++ Son reglas puestas en la propia **tabla**.
++ $ ALTER TABLE ventas
++ $ ALTER COLUMN id SET NOT NULL;
++ $ ALTER TABLE ventas
++ $ ADD CONSTRAINT imp_ok
++ $ CHECK (importe >= 0);
++ Si **una sola** fila no cumple, se rechaza **toda** la escritura.
++ Y si la tabla ya tiene filas malas, no te deja añadir la regla.
 
 # Cargar las filas malas pero saber cuántas hay
-+ Expectation **sin ON VIOLATION**, no DROP ROW.
++ Una expectation **sin** ON VIOLATION. Las filas entran y el pipeline cuenta los fallos.
++ DROP ROW las quitaría.

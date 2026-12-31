@@ -1,11 +1,15 @@
 # Revisar databricks.yml en cada PR sin tocar nada
-+ **databricks bundle validate**.
++ $ databricks bundle validate
++ Comprueba el fichero sin crear ni cambiar nada en el workspace.
 
 # num_workers 2 arriba y 8 en prod
-+ Con -t prod: **8**, el override del target gana.
++ Al desplegar en prod son **8**. Lo que pone el target gana a lo común.
 
 # GitHub Actions desplegando a prod
-+ **OAuth de un service principal** (client ID y secret).
++ Con un **service principal** y OAuth: un client ID y un secret guardados en GitHub.
++ Nunca con el token personal de alguien.
 
 # Job cada día más lento / aviso sin cancelar
-+ Tarea más lenta: **vista de matriz** de Runs. Aviso: **duration warning threshold** (no timeout).
++ | Pregunta | Dónde
++ | **¿Qué tarea es la lenta?** | La **vista de matriz**, en Runs
++ | **¿Cómo me entero la próxima vez?** | Un **umbral de duración**. Avisa y no corta el job; el timeout sí lo cortaría.

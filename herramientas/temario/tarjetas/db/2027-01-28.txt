@@ -1,22 +1,53 @@
 # Storage credential y external location: qué es cada una
-+ **Storage credential**: la identidad de nube con la que UC entra al bucket (rol IAM, managed identity, cuenta de servicio). La llave.
-+ **External location**: una **URL** + esa credencial, registrada en UC. La puerta: los permisos se dan sobre ella.
++ | Pieza | Qué es
++ | **Storage credential** // la llave | La identidad con la que Unity Catalog entra en el bucket
++ | **External location** // la puerta | Una **ruta** concreta, más la llave que la abre. Los permisos se dan sobre la puerta.
 
 # Crear una external location
-> 1
++ 1. Un administrador crea antes la credencial (la llave).
++ 2. Tú registras la ruta con esa llave.
++ $ CREATE EXTERNAL LOCATION raw_loc
++ $ URL 's3://acme-raw/landing'
++ $ WITH (STORAGE CREDENTIAL cred_raw);
++ 3. Das permiso a quien la necesite.
++ $ GRANT READ FILES
++ $ ON EXTERNAL LOCATION raw_loc
++ $ TO `ingenieros`;
 
 # Privilegios de una external location
-> 3
++ | Privilegio | Permite
++ | **READ FILES** | Leer ficheros por su ruta
++ | **WRITE FILES** | Escribirlos
++ | **CREATE EXTERNAL TABLE** | Crear tablas external ahí
++ | **CREATE EXTERNAL VOLUME** | Crear volúmenes external ahí
++ | **CREATE MANAGED STORAGE** | Usarla como el sitio donde un catálogo o esquema guarda sus tablas managed
 
 # Leer ficheros por ruta y MANAGED LOCATION de un catálogo
-> 4 5
++ ~ Leer ficheros por su ruta
++ Necesitas **READ FILES** en la external location que contiene esa ruta.
++ $ SELECT * FROM read_files(
++ $   's3://acme-raw/landing/',
++ $   format => 'csv');
++ ~ Elegir el bucket de un catálogo
++ Necesitas **CREATE MANAGED STORAGE** en la external location, y CREATE CATALOG en el metastore.
++ $ CREATE CATALOG finanzas
++ $ MANAGED LOCATION 's3://acme-fin/';
 
 # Workspace bindings
-+ Catálogo **aislado (ISOLATED)** y enlazado a ciertos workspaces: solo se usa desde ellos. Cada enlace: **lectura y escritura** o **solo lectura**.
-+ Privilegios = **quién**; binding = **desde dónde**. Hacen falta los dos.
++ Dicen **desde qué workspaces** se puede usar un catálogo.
++ Ejemplo: el catálogo prod solo se usa desde el workspace de prod, y desde dev solo se puede leer.
++ | Qué es | Qué decide
++ | **Permisos (GRANT)** | quién
++ | **Bindings** | desde dónde
++ Hacen falta los dos.
 
 # Mismo usuario, distinto workspace
-> 7
++ Ana tiene permiso para leer y escribir en el catálogo prod. Lo que puede hacer depende de **dónde esté**:
++ | Entra desde | Leer | Escribir
++ | ws-prod | **sí** | **sí**
++ | ws-dev (solo lectura) | **sí** | no
++ | ws-analitica (sin enlace) | no | no
 
 # Desde dev no se debe escribir en prod
-> a10:0
++ Con un **workspace binding**: el workspace de dev se enlaza al catálogo prod en solo lectura, o no se enlaza.
++ Con GRANT no basta: las mismas personas trabajan en los dos sitios, así que el permiso las seguiría a dev.

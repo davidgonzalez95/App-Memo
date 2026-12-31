@@ -1,15 +1,34 @@
 # Job, stage y task
-> 1 2 3
++ Así reparte Spark el trabajo, de más grande a más pequeño.
++ | Pieza | Qué es
++ | **Job** | Lo que lanza cada acción, como `count()` o escribir una tabla
++ | **Stage** | Un tramo del job. Se corta cada vez que hay que mover datos entre máquinas (**shuffle**).
++ | **Task** | El trabajo de **un trozo** de los datos
 
 # Ejemplo: groupBy y escribir
-> 4
++ $ df = spark.table("ventas")
++ $ r = df.groupBy("tienda").count()
++ $ r.write.saveAsTable("ventas_tienda")
++ Las dos primeras líneas no hacen nada todavía. **write** es la acción, y lanza un job con dos tramos:
++ | Tramo | Qué hace
++ | **Stage 0** | Leer la tabla
++ | **Stage 1** | Contar. Para eso hay que juntar antes las filas de cada tienda: ese es el shuffle.
 
 # Detectar data skew
-> 6
-+ **Max ≫ mediana** en Summary Metrics del stage: una clave con muchas más filas.
++ **Skew** es que un trozo tiene muchísimos más datos que los demás.
++ En la Spark UI, abre el stage y compara la mediana con el máximo:
++ | | Mediana | Máximo
++ | Duración | 3 s | **14 min**
++ | Datos | 5 MB | **9 GB**
++ Si el máximo es enorme al lado de la mediana, hay skew.
 
 # ¿Más workers arreglan el skew?
-+ **No**: la task gigante la sigue haciendo **un solo núcleo**.
++ **No.** El trozo gigante lo procesa un solo núcleo, y los workers nuevos se quedan sin nada que hacer.
++ Hay que **repartir** ese trozo.
 
 # Arreglos del skew
-> 8 9 10 11
++ | Arreglo | Cómo ayuda
++ | **AQE** | Viene activado: parte en varios el trozo enorme de un join
++ | **Broadcast** | Si la otra tabla es pequeña, cópiala entera y no hay que mover la grande
++ | **Quitar los NULL antes del join** | Muchas veces el trozo gigante son filas sin clave
++ | **Salting** | Añadir un número al azar a la clave, para repartirla en varios trozos

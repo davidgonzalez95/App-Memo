@@ -1,14 +1,29 @@
 # Comandos del bundle
-> 4
++ Siempre detrás de `databricks bundle`:
++ | Comando | Qué hace
++ | **validate** | Busca errores. No cambia nada en el workspace.
++ | **deploy** | Sube los ficheros y crea o actualiza los jobs
++ | **run** | Lanza un job que ya está desplegado
++ | **destroy** | Borra lo que desplegó ese bundle
 
 # Comprobar el yml en CI sin cambiar nada
-+ **databricks bundle validate**: detecta un ${var.x} sin valor antes de desplegar.
++ $ databricks bundle validate
++ Mira si el fichero está bien escrito y si falta el valor de alguna variable. **No crea ni cambia nada**.
 
 # Autenticarse en CI
-+ **Service principal con OAuth** (DATABRICKS_CLIENT_ID y DATABRICKS_CLIENT_SECRET), nunca el token personal de alguien. En local: **databricks auth login**.
++ CI es el robot que despliega por ti, así que no usa la cuenta de una persona: usa un **service principal** con OAuth.
++ $ DATABRICKS_CLIENT_ID
++ $ DATABRICKS_CLIENT_SECRET
++ En tu ordenador entras con tu cuenta:
++ $ databricks auth login
 
 # ¿Qué nombre usa bundle run?
-+ La **clave del recurso** en resources.jobs (carga_diaria), no el nombre de la UI.
++ El que tiene el job **dentro del yml**, no el que ves en la web.
++ $ resources:
++ $   jobs:
++ $     carga_diaria:        # este
++ $       name: Carga diaria
++ $ databricks bundle run carga_diaria
 
 # deploy dos veces
-+ Es repetible: si el job ya existe, **lo actualiza**, no crea otro.
++ No crea dos jobs. La segunda vez **actualiza** el que ya existe.

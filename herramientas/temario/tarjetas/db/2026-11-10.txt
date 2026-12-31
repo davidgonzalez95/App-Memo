@@ -1,11 +1,17 @@
 # Bronze y silver
-+ **Bronze**: tal cual llega, casi todo texto, no se toca ni se borra.
-+ **Silver**: lo mismo limpio y con tipos. Si hay un error, se regenera desde bronze.
++ | Capa | Qué tiene
++ | **Bronze** | Los datos **tal como llegan**, con errores y casi todo como texto. No se tocan.
++ | **Silver** | Los mismos datos **limpios**: con sus tipos, sin duplicados ni filas malas
++ Si te equivocas al limpiar, puedes rehacer silver desde bronze.
 
 # CAST y try_cast
-+ **CAST**("N/A" AS INT) falla con ANSI (lo normal en Databricks SQL).
-+ **try_cast** devuelve **NULL** y la carga sigue.
++ Convierten un valor a otro tipo. Cambia qué pasa si no se puede.
++ | Orden | Si no se puede
++ | **CAST('N/A' AS INT)** | Da **error** y para la carga
++ | **try_cast('N/A' AS INT)** | Devuelve **NULL** y la carga sigue
 
 # to_date con patrón
-+ Sin patrón espera **yyyy-MM-dd**.
-+ 03/11/2026 → to_date(fecha, '**dd/MM/yyyy**') · MM = mes, mm = minutos.
++ Convierte un texto en fecha. Si no viene como 2026-11-03, tienes que decir en qué orden está.
++ $ to_date('03/11/2026', 'dd/MM/yyyy')
++ $ -- 2026-11-03
++ Ojo: **MM** es el mes y **mm**, los minutos.

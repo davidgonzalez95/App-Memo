@@ -1,8 +1,13 @@
 # Procesar cada fichero nuevo una sola vez
-+ **Streaming table** con STREAM read_files. Una MV o una vista recalculan todo.
++ Una **streaming table** que lee con `STREAM read_files`. Recuerda qué ficheros ya leyó.
++ Una vista los volvería a leer todos.
 
 # Quitar filas inválidas sin parar el pipeline
-+ EXPECT (...) **ON VIOLATION DROP ROW**. FAIL UPDATE pararía todo; un CHECK rechazaría la escritura entera.
++ $ EXPECT (total >= 0)
++ $ ON VIOLATION DROP ROW
++ Quita las filas malas y sigue.
++ **FAIL UPDATE** pararía todo, y un **CHECK** en la tabla rechazaría la escritura entera.
 
 # Vista temporal invisible para un compañero
-+ Existe solo en **la sesión que la creó**.
++ Una vista temporal solo existe en **la sesión que la creó**. Tu compañero tiene otra sesión.
++ Para compartirla, crea una vista normal.

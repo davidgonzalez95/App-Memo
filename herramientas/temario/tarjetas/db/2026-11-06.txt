@@ -1,11 +1,20 @@
 # explode y explode_outer
-> 3
-+ **explode** pierde arrays vacíos y NULL · **explode_outer** los conserva con NULL.
++ Convierten una lista en **una fila por elemento**.
++ Pedido 1 con [A, B] y pedido 2 con la lista vacía:
++ | Función | Filas que salen
++ | **explode** | Salen (1, A) y (1, B). El pedido 2 **desaparece**.
++ | **explode_outer** | Salen (1, A), (1, B) y (2, NULL). **No pierde** el pedido 2.
++ **posexplode** añade además la posición: 0, 1, 2…
 
 # Abrir el struct tras explotar
-+ PySpark: .select("id", "**it.sku**", "**it.uds**")
-+ SQL: **LATERAL VIEW OUTER** explode(p.items) t AS it
-+ **inline**(items) = explode + abrir el struct en un paso.
++ Al explotar, cada fila tiene un struct (`it`) con sus campos. Sácalos con punto:
++ $ df.select("id",
++ $     F.explode("items").alias("it")
++ $   ).select("id", "it.sku", "it.uds")
++ En SQL, **inline** hace las dos cosas a la vez:
++ $ SELECT id, inline(items)
++ $ FROM pedidos;
 
 # count() después de explode
-+ Ya no cuenta pedidos: cuenta **líneas** (explotar multiplica filas).
++ Ya no cuenta pedidos, cuenta **productos**. Un pedido con 3 productos se ha convertido en 3 filas.
++ Para contar pedidos: `countDistinct("id")`.

@@ -1,8 +1,13 @@
 # Valores inválidos a NULL sin que falle la carga
-+ **try_cast**(amount AS DECIMAL(10,2)). CAST falla con ANSI.
++ **try_cast**: si no puede convertir el valor, pone NULL y sigue.
++ $ try_cast(amount AS DECIMAL(10,2))
++ CAST a secas da error y para la carga.
 
 # dropna() borra casi todo
-+ Quita la fila si falta **cualquier** columna. Para la clave: **dropna(subset=["order_id"])**.
++ Sin decir columnas, quita la fila si falta **cualquier** dato, aunque sea uno sin importancia. Dile cuál importa:
++ $ df.dropna(subset=["order_id"])
 
 # != 'ES' pierde filas
-+ Los NULL nunca cumplen la condición: añade **OR country IS NULL**.
++ Pierde las filas con país NULL: Spark no sabe si son distintas de ES y las descarta. Añádelas a mano:
++ $ WHERE country != 'ES'
++ $    OR country IS NULL

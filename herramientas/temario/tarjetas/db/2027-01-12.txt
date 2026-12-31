@@ -1,23 +1,45 @@
 # Row filter
-> 1
-+ Función que devuelve **BOOLEAN** (true = la fila se ve) + **SET ROW FILTER … ON (col)**.
++ Todos consultan la misma tabla, pero cada uno ve **solo sus filas**.
++ ~ 1. Una función dice si la fila se ve
++ $ CREATE FUNCTION por_region(region STRING)
++ $ RETURNS BOOLEAN
++ $ RETURN region = 'EU'
++ $   AND is_account_group_member('eu');
++ ~ 2. Se pone en la tabla
++ $ ALTER TABLE pedidos
++ $ SET ROW FILTER por_region
++ $ ON (region);
++ **true** = se ve. **false** = no se ve.
 
 # Quién ve qué filas
-> 3 4
++ | Pedido | Región | Admin | Grupo eu | Grupo us
++ | 1 | EU | **sí** | **sí** | no
++ | 2 | US | **sí** | no | **sí**
++ | 3 | EU | **sí** | **sí** | no
 
 # Column mask frente a row filter
-> 6
++ | | Column mask | Row filter
++ | Qué tapa | un **valor**: el email sale con asteriscos | la **fila entera**: para ese usuario no existe
++ | Su función devuelve | un valor | true o false
++ | Se pone con | SET MASK | SET ROW FILTER
 
 # Row filter y count o joins
-+ Las filas ocultas **no existen** para ese usuario: tampoco cuentan en count, agregaciones ni joins.
-+ No sustituye a GRANT: **recorta** lo concedido. Se quita con **DROP ROW FILTER**.
++ Para ese usuario, las filas ocultas **no existen**: tampoco salen en un count ni en un join.
++ El filtro no da permiso: antes hace falta el GRANT.
++ Se quita con:
++ $ ALTER TABLE pedidos DROP ROW FILTER;
 
 # Row filter al crear la tabla
-+ CREATE TABLE … **WITH ROW FILTER f ON (region)**. **Uno solo por tabla**: varias condiciones van en la misma función. ON pasa las columnas **por orden**.
++ $ CREATE TABLE pedidos (
++ $   id INT, region STRING)
++ $ WITH ROW FILTER por_region
++ $ ON (region);
++ Solo cabe **uno por tabla**. Si hay varias condiciones, van todas en la misma función.
 
 # Quien no encaja en ninguna rama
-+ Ve **0 filas**, sin error. Ojo con el service principal de un job: si no está en los grupos, lee 0 filas. El filtro se aplica **también al owner**.
++ Ve **0 filas**, y no sale ningún error.
++ Cuidado con los jobs: si su service principal no está en ningún grupo, leerá una tabla vacía. El filtro también afecta al **dueño** de la tabla.
 
 # Muchas regiones y grupos que cambian
-+ La función consulta una **tabla de correspondencias** (región → grupo): se cambian filas, no la función.
-+ Filtro y máscaras pueden ir **a la vez** en la misma tabla.
++ No los escribas dentro de la función. Haz una **tabla** con dos columnas, región y grupo, y que la función la consulte.
++ Cuando algo cambie, cambias una fila y no la función.

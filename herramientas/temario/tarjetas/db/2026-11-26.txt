@@ -1,13 +1,25 @@
 # Dos números de particiones
-> 3
++ Una partición es un trozo de los datos. Cuántos hay depende del momento.
++ | Momento | Trozos
++ | **Al leer ficheros** | de unos 128 MB cada uno
++ | **Después de un join o un groupBy** | 200 por defecto
++ ~ Se cambian con
++ $ spark.sql.files.maxPartitionBytes
++ $ spark.sql.shuffle.partitions
 
 # AQE
-+ Adaptive Query Execution, **activo por defecto**: mira los datos reales tras cada shuffle.
-+ Junta particiones pequeñas, pasa un join a broadcast y parte las de una clave muy repetida (skew).
++ Adaptive Query Execution: Spark **corrige el plan mientras trabaja**, con los tamaños reales. Viene activado.
++ Hace tres cosas:
++ ~ 1. Junta trozos demasiado pequeños
++ ~ 2. Pasa un join a broadcast si una tabla quedó pequeña
++ ~ 3. Parte un trozo gigante en varios
 
 # repartition frente a coalesce
-+ **repartition(n)**: shuffle completo, sube o baja, particiones parejas.
-+ **coalesce(n)**: solo **baja**, junta vecinas, sin shuffle completo.
++ Cambian en cuántos trozos están los datos.
++ | Orden | Qué hace
++ | **repartition(n)** | Sube o baja. Reparte de nuevo por la red, así que es **lento**, pero los trozos quedan iguales.
++ | **coalesce(n)** | Solo **baja**. Junta trozos vecinos sin repartir de nuevo: **rápido**, pero pueden quedar desiguales.
 
 # Menos ficheros de salida
-+ Ficheros que escribe un write = número de particiones. De 200 a 8 sin shuffle: **coalesce(8)**.
++ Spark escribe un fichero por trozo: con 200 trozos salen 200 ficheros pequeños. Júntalos antes de escribir:
++ $ df.coalesce(8).write.saveAsTable("t")

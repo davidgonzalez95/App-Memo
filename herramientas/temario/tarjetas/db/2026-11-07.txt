@@ -1,10 +1,16 @@
 # JSON guardado como texto
-+ **raw:campo** (SQL) → lee sin esquema, devuelve **string** (::double para número).
-+ **from_json**(col, esquema) → struct de verdad.
-+ **VARIANT** con parse_json → se parsea una vez, consultas más rápidas.
++ Una columna `raw` tiene texto como `{"total": "25"}`. Tres formas de leerlo:
++ | Forma | Qué hace
++ | **raw:total** | La más rápida de escribir, en SQL. Devuelve texto; para un número, `raw:total::double`.
++ | **from_json(raw, esquema)** | Lo convierte en columnas de verdad. Tienes que decir el esquema.
++ | **parse_json(raw)** | Lo guarda como tipo **VARIANT**: se interpreta una sola vez y las consultas van más rápidas
 
 # _rescued_data
-+ Con Auto Loader, lo que **no encaja en el esquema** no se pierde: va a esta columna en JSON.
++ Una columna que añade Auto Loader. Guarda, en JSON, los datos que **no encajan** en el esquema.
++ Si está vacía (NULL), la fila llegó bien. Si tiene algo, revísala: había una columna nueva o un tipo equivocado.
 
 # to_json
-+ Al revés que from_json: **struct → texto JSON**.
++ Lo contrario de from_json: convierte un struct en **texto JSON**.
++ $ SELECT to_json(cliente) FROM pedidos;
++ $ -- {"nombre":"Ana","ciudad":"Vigo"}
++ Útil para mandar datos a otro sistema.

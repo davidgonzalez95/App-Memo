@@ -1,20 +1,29 @@
 # Permisos de un job: qué puede hacer cada uno
-> 1
++ | | Ver | Lanzar y parar | Editar y borrar
++ | CAN VIEW | **sí** | no | no
++ | CAN MANAGE RUN | **sí** | **sí** | no
++ | CAN MANAGE | **sí** | **sí** | **sí**
++ | IS OWNER | **sí** | **sí** | **sí**
 
 # ¿Quién puede ser owner de un job?
-> 2
++ **Uno solo**: una persona o un service principal. **Nunca un grupo.**
++ Los demás permisos (ver, lanzar, editar) sí se pueden dar a grupos.
 
 # ¿Con qué identidad corre un run lanzado por otro?
-> 5
-+ Siempre con la de **Run as**, no con la de quien pulsa Run now.
++ Con la que diga **Run as**, no con la de quien pulsa el botón.
++ Ejemplo: Luis pulsa Run now en un job que corre como un service principal. Los permisos que cuentan son los del **service principal**. Los de Luis dan igual.
 
 # Poner Run as a un service principal
-> 3
-+ En un bundle: **run_as: service_principal_name** con su application ID.
++ Por defecto, el job corre con la identidad de su dueño. Lo cambias en **Run as**.
++ Para elegir un service principal necesitas el rol **Service Principal User** sobre él.
 
 # Qué necesita la identidad de Run as
-> 7 8
++ Dos tipos de permiso:
++ | Permiso | Para qué
++ | **Sobre los datos** | Leer y escribir las tablas que usa el job: USE CATALOG, USE SCHEMA, SELECT, MODIFY
++ | **Sobre el cómputo** | Poder usar el SQL warehouse o la política de clusters del job
 
 # ¿Por qué un service principal en producción?
-> 6
-+ El job no se rompe si se borra el usuario de quien lo creó.
++ Es una identidad que **no es una persona**: no se va de la empresa ni cambia de equipo.
++ Si el job corriera con la cuenta de Ana y Ana se va, el job deja de funcionar.
++ Y puedes darle solo los permisos que necesita.

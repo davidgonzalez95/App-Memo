@@ -1,30 +1,59 @@
 # Managed frente a external
-> 1
++ Se diferencian en **quién manda en los ficheros**.
++ ~ Managed: Unity Catalog
++ Tú no dices dónde se guardan.
++ $ CREATE TABLE ventas.silver.pedidos
++ $ (id INT, total DOUBLE);
++ ~ External: tú
++ Dices la ruta con LOCATION.
++ $ CREATE TABLE ventas.bronze.pedidos
++ $ (id INT, total DOUBLE)
++ $ LOCATION 's3://empresa/pedidos';
 
 # DROP TABLE
-+ **Managed**: borra metadatos y, en **7 días**, los ficheros (**UNDROP TABLE** la recupera en ese plazo).
-+ **External**: borra solo los **metadatos**; los ficheros quedan.
++ ~ Managed
++ Se borra la tabla **y sus datos**. Tienes **7 días** para arrepentirte:
++ $ UNDROP TABLE ventas.silver.pedidos;
++ ~ External
++ Se borra solo el nombre de la tabla. **Los ficheros siguen** en tu bucket.
 
 # Tabla managed y external
-> 3
++ | | Managed | External
++ | Dónde está | lo elige Unity Catalog | lo dices tú con LOCATION
++ | DROP TABLE | **borra los datos** | **no toca** los ficheros
++ | Formatos | Delta o Iceberg | también Parquet, CSV, JSON…
++ | Cuándo | normalmente | otros sistemas leen esos ficheros, o ya existían
 
 # External location
-+ Ruta de la nube registrada en Unity Catalog con una **storage credential**: UC controla quién crea tablas ahí.
++ Una **carpeta de tu nube** registrada en Unity Catalog, junto con la llave para entrar (storage credential).
++ Así Unity Catalog controla quién puede leer o crear tablas ahí.
 
 # Los ficheros siguen en S3 tras DROP TABLE
-> a4:0
++ La tabla era **external**: DROP solo quita su nombre de Unity Catalog.
++ Con una managed, los ficheros se habrían borrado.
 
 # ¿Managed o external? Cómo saberlo
-+ **DESCRIBE TABLE EXTENDED**: la fila **Type** dice MANAGED o EXTERNAL, y **Location**, la ruta.
++ $ DESCRIBE TABLE EXTENDED
++ $ ventas.silver.pedidos;
++ Busca la fila **Type**: pone MANAGED o EXTERNAL. La fila **Location** dice dónde están los ficheros.
 
 # Recuperar una tabla managed borrada
-+ **SHOW TABLES DROPPED IN esquema** lista las que aún se pueden recuperar (7 días).
-+ **UNDROP TABLE nombre** o, si hay varias borradas con ese nombre, **UNDROP TABLE WITH ID '…'**. Si ya existe otra tabla con ese nombre, renómbrala antes.
++ Tienes **7 días**.
++ ~ 1. Mira qué se puede recuperar
++ $ SHOW TABLES DROPPED IN ventas.silver;
++ ~ 2. Recupérala
++ $ UNDROP TABLE ventas.silver.pedidos;
++ Si ya has creado otra con el mismo nombre, cámbiale antes el nombre a esa.
 
 # Tus datos en tu bucket sin usar external
-+ **MANAGED LOCATION** en el catálogo o el esquema: las tablas siguen siendo managed. Gana la más cercana: **esquema > catálogo > metastore**.
-+ CSV, JSON o Parquet que ya existen sí piden external: managed es **Delta (o Iceberg)**.
++ Dile a Unity Catalog en qué bucket guardar las tablas managed:
++ $ CREATE CATALOG finanzas
++ $ MANAGED LOCATION 's3://acme-fin/';
++ Se puede poner en el catálogo o en el esquema. Si está en los dos, manda el **esquema**.
 
 # Privilegios de una external location
-+ **CREATE EXTERNAL TABLE**: crear tablas ahí. **READ FILES** / **WRITE FILES**: leer o escribir ficheros por ruta. Una sola location cubre **todas sus subcarpetas**.
-+ Quien solo consulta la tabla necesita los permisos **de la tabla**, no los de la location.
++ | Privilegio | Permite
++ | **READ FILES** | leer ficheros por su ruta
++ | **WRITE FILES** | escribirlos
++ | **CREATE EXTERNAL TABLE** | crear tablas ahí
++ Quien solo consulta una tabla no necesita nada de esto: le basta el permiso **sobre la tabla**.

@@ -1,15 +1,40 @@
 # Las nueve preposiciones de dos casos
-> 1 3
++ | Preposición | | Significado
++ | **in** | [in] | en, dentro de
++ | **an** | [an] | junto a, pegado a
++ | **auf** | [auf] | encima, tocando
++ | **über** | [über] | encima, sin tocar
++ | **unter** | [unter] | debajo de
++ | **vor** | [vor] | delante de
++ | **hinter** | [hinter] | detrás de
++ | **neben** | [neben] | al lado de
++ | **zwischen** | [zwischen] | entre
++ Estás ahí (**Wo?**) → dativo. Vas ahí (**Wohin?**) → acusativo.
++ = Ich bin **in der** Küche. | Estoy en la cocina.
++ = Ich gehe **in die** Küche. | Voy a la cocina.
 
 # ¿Dativo o acusativo?
-> 5
++ Pregúntate si algo **cambia de sitio**.
++ | | Dativo | Acusativo
++ | Pregunta | Wo? // ya está ahí | Wohin? // va a un sitio nuevo
++ | Verbos | sein, wohnen, warten, liegen, stehen | gehen, fahren, legen, stellen
++ | Ejemplo | Ich bin **im** Kino. // Estoy en el cine. | Ich gehe **ins** Kino. // Voy al cine.
++ Ojo: moverse **dentro** del mismo sitio es dativo.
++ = Ich laufe **im** Park. | Corro por el parque.
 
 # im, am, ins, ans
-+ ~ im | in + dem
-+ ~ am | an + dem
-+ ~ ins | in + das
-+ ~ ans | an + das
++ Son dos palabras juntas.
++ | Forma | Viene de | Caso
++ | **im** | in + dem | dativo: estás ahí
++ | **am** | an + dem | dativo: estás ahí
++ | **ins** | in + das | acusativo: vas ahí
++ | **ans** | an + das | acusativo: vas ahí
++ ~ Ejemplos
++ = Ich bin **am** Meer. | Estoy en el mar.
++ = Ich fahre **ans** Meer. | Voy al mar.
 
 # auf o über
-+ **auf**: encima, tocando: Das Buch liegt **auf** dem Tisch.
-+ **über**: encima sin tocar: Die Lampe hängt **über** dem Tisch.
++ **auf**: encima y **tocando**.
++ = Das Buch liegt **auf** dem Tisch. | El libro está en la mesa.
++ **über**: encima, pero **sin tocar**.
++ = Die Lampe hängt **über** dem Tisch. | La lámpara cuelga sobre la mesa.

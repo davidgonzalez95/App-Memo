@@ -1,16 +1,31 @@
 # Data skipping
-+ Agrupar filas parecidas en los mismos ficheros para **saltarse ficheros** al filtrar.
++ Saltarse los ficheros que no hacen falta.
++ Si las filas de cada tienda están juntas en los mismos ficheros, al buscar la tienda 5 Spark abre **solo esos** y no los demás.
++ Z-order y Liquid Clustering sirven para ordenar los datos así.
 
 # Z-order
-> 1
++ La forma **antigua** de juntar filas parecidas.
++ $ OPTIMIZE ventas ZORDER BY (tienda);
++ Hay que repetirlo cuando llegan datos nuevos, y para cambiar de columna hay que reescribirlo todo.
 
 # Liquid Clustering
-> 3
++ La forma **nueva**. Dices por qué columnas agrupar:
++ $ CREATE TABLE ventas (id INT, tienda INT)
++ $ CLUSTER BY (tienda);
++ Puedes cambiarlas cuando quieras, sin reescribir lo que ya hay:
++ $ ALTER TABLE ventas
++ $ CLUSTER BY (id);
++ O dejar que elija Databricks:
++ $ ALTER TABLE ventas CLUSTER BY AUTO;
 
 # Particionado, Z-order y Liquid
-> 4
-+ Liquid **no se combina** con particionado ni con ZORDER en la misma tabla.
++ Tres maneras de ordenar los datos para leer menos.
++ | | Cambiar de columna | OPTIMIZE
++ | Particionado | reescribir la tabla | –
++ | Z-order | volver a ordenar todo | cuesta mucho
++ | Liquid Clustering | **un ALTER, sin reescribir** | solo toca lo nuevo
++ Liquid **no se combina** con las otras dos en la misma tabla.
 
 # Predictive optimization
-> 6
-+ Databricks decide solo cuándo hacer **OPTIMIZE, VACUUM y ANALYZE**. Solo en tablas **managed** de Unity Catalog.
++ Databricks hace el **mantenimiento** de las tablas por ti: decide cuándo lanzar OPTIMIZE, VACUUM y ANALYZE.
++ Solo funciona con tablas **managed** de Unity Catalog.

@@ -1,14 +1,25 @@
 # Sort-merge join frente a broadcast join
-> 4
++ | | Sort-merge | Broadcast
++ | Cuándo | dos tablas grandes | una tabla pequeña
++ | Qué se mueve | filas de las dos tablas, por la red | solo la pequeña, copiada entera a cada máquina
++ | Velocidad | lento, por el shuffle | mucho más rápido
++ En `explain()` se ven como `SortMergeJoin` y `BroadcastHashJoin`.
 
 # Forzar el broadcast
-+ PySpark: ventas.join(**broadcast(tiendas)**, "id_tienda").
-+ SQL: /*+ **BROADCAST(t)** */.
++ Le dices a Spark qué tabla es la pequeña.
++ ~ PySpark
++ $ ventas.join(broadcast(tiendas),
++ $             "id_tienda")
++ ~ SQL
++ $ SELECT /*+ BROADCAST(t) */ *
++ $ FROM ventas v
++ $ JOIN tiendas t
++ $ USING (id_tienda);
 
 # ¿Cuándo hace broadcast Spark solo?
-+ Si la tabla pesa menos de **spark.sql.autoBroadcastJoinThreshold** (**10 MB** por defecto).
-+ **AQE** puede pasar a broadcast en plena ejecución si una tabla quedó pequeña tras filtrar.
++ Cuando calcula que una tabla pesa menos de **10 MB**. Ese límite es el ajuste **autoBroadcastJoinThreshold**.
++ También puede cambiar de idea a mitad: si tras filtrar una tabla queda pequeña, **AQE** pasa a broadcast.
 
 # Límites del broadcast
-+ La copia tiene que **caber en la memoria** de cada executor.
-+ En un left join, solo se puede hacer broadcast de la tabla de la **derecha**.
++ La copia tiene que **caber en la memoria** de cada máquina. Si es demasiado grande, falla.
++ En un **left join** solo se puede copiar la tabla de la **derecha**.

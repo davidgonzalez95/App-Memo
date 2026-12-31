@@ -1,19 +1,27 @@
 # Qué hace la tarea Pipeline en un job
-> 2
-+ Lanza **una actualización** y **espera a que acabe**; usa el **cómputo del pipeline**, no un cluster del job.
++ Lanza el pipeline y **espera a que acabe**. La tarea siguiente ya encuentra las tablas al día.
++ Usa las máquinas **del pipeline**, no las del job.
++ Si el pipeline falla, la tarea falla y las siguientes no corren.
 
 # Refresh frente a full refresh
-> 3
++ | | Refresh | Full refresh
++ | Qué hace | procesa **solo lo nuevo** | **borra** la tabla y vuelve a leer toda la fuente
++ | Cuándo | lo normal | cambiaste la lógica o había datos malos
 
 # Peligro del full refresh
-> 4
-+ Se blinda con **pipelines.reset.allowed = false**.
++ Borra la tabla y la rellena con lo que la fuente **aún conserve**.
++ Si Kafka solo guarda 7 días, recuperas 7 días. **Lo anterior se pierde.**
++ Para que nadie pueda hacerlo en una tabla:
++ $ pipelines.reset.allowed = false
 
 # full_refresh: true en la tarea programada
-> 6
++ Mala idea: borraría y recargaría todo **cada vez** que corre el job.
++ Si lo necesitas un día, lánzalo a mano desde la página del pipeline.
 
 # Pipeline y runs a la vez
-> 7
++ Un pipeline solo puede hacer **una actualización a la vez**.
++ Por eso un job con una tarea Pipeline va de uno en uno, aunque subas `max_concurrent_runs`.
 
 # Schedule desde la página del pipeline
-> 8
++ Al ponerle un horario, Databricks crea por debajo **un job** con una sola tarea.
++ Si necesitas más pasos antes o después, crea tú el job y añade una tarea Pipeline.

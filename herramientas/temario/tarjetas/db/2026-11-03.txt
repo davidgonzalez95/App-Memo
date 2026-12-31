@@ -1,10 +1,28 @@
 # Las cinco pistas del enunciado
-> 1
++ Al leer la pregunta, busca esto:
++ | Pista | Frases del enunciado
++ | **Origen** // ¿de dónde vienen los datos? | «S3», «Salesforce», «una API»
++ | **Volumen** // ¿cuántos son? | «Millones de ficheros», «50 al día»
++ | **Frecuencia** // ¿cada cuánto? | «Casi en tiempo real», «diario», «una vez»
++ | **Copiar o no** | «Sin duplicar los datos» quiere decir consultarlos donde están
++ | **Mantenimiento** // ¿quién lo lleva? | «Mínimo esfuerzo», «solo saben SQL»
 
 # Del origen sale la familia
-> 3
-+ Auto Loader **no lee** Salesforce ni PostgreSQL: mira primero el origen.
++ Lo primero es de dónde vienen los datos.
++ | Origen | Herramienta
++ | **Ficheros en la nube** | Auto Loader o COPY INTO
++ | **Salesforce, Workday, SQL Server…** | Conector gestionado
++ | **Otra base de datos** | JDBC
++ | **Una API REST** | requests en un notebook
++ Trampa: Auto Loader solo lee **ficheros**. No lee Salesforce ni PostgreSQL.
 
 # 2 millones de JSON al día, esquema cambiante, cada hora y barato
-> 9
-+ Auto Loader + **addNewColumns** + **file notification** + **availableNow**.
++ **Auto Loader**, y cada pista pide una opción:
++ | Pista | Opción
++ | **2 millones de ficheros** | File notification
++ | **Las columnas cambian** | addNewColumns, que ya viene por defecto
++ | **Cada hora y barato** | availableNow, dentro de un job
++ ~ En el código
++ $ .option("cloudFiles.useNotifications",
++ $         "true")
++ $ .trigger(availableNow=True)

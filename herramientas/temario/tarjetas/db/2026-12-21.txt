@@ -1,16 +1,38 @@
 # ¿Qué es un bundle?
-+ Carpeta del repo Git con el **código** y un **databricks.yml** que describe en texto jobs, pipelines y clusters.
-+ Antes **Databricks Asset Bundles (DABs)**; ahora Declarative Automation Bundles.
++ Tu proyecto entero **escrito en ficheros**: el código y un `databricks.yml` que describe los jobs, los pipelines y los clusters.
++ Con eso puedes crear lo mismo en otro workspace con una sola orden, sin montar nada a mano en la web.
++ Antes se llamaba **Databricks Asset Bundles (DABs)**.
 
 # databricks.yml básico
-> 1
++ Tiene tres partes:
++ ~ bundle: el nombre del proyecto
++ $ bundle:
++ $   name: ventas_etl
++ ~ variables: lo que cambia según dónde lo pongas
++ $ variables:
++ $   catalogo:
++ $     default: dev_ventas
++ ~ resources: lo que se crea
++ $ resources:
++ $   jobs:
++ $     carga_diaria:
++ $       name: carga_diaria
 
 # ${var.x}
-+ Referencia a una variable: **al desplegar** se sustituye por su valor.
-> 3
++ Es un hueco que se rellena con el valor de la variable **x** al desplegar.
++ $ catalogo: ${var.catalogo}
++ $ # en dev: dev_ventas
++ Hay otros ya hechos:
++ | Escribes | Sale
++ | **${bundle.target}** | el entorno: dev o prod
++ | **${bundle.name}** | el nombre del proyecto
++ ~ El email de quien despliega
++ $ ${workspace.current_user.userName}
 
 # Variable sin default
-+ Es **obligatoria**: si nadie le da valor, el despliegue **falla**.
++ Es **obligatoria**. Si nadie le da un valor, el despliegue falla.
++ Va bien para algo que no quieres que se te olvide.
 
 # Mismo job en dev y prod con otro catálogo
-> a7:0
++ Un solo **bundle** con una variable `catalogo`. En dev vale `dev_ventas` y en prod, `prod_ventas`.
++ Copiar el job a mano es peor: tendrías que cambiar los dos cada vez.

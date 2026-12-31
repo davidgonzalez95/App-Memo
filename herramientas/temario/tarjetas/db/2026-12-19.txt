@@ -1,11 +1,12 @@
 # Tarea que ejecuta una consulta SQL guardada
-+ Necesita un **SQL warehouse**, no un cluster.
++ Necesita un **SQL warehouse**. Las tareas SQL no corren en un cluster normal.
 
 # Avisar solo si alguna tarea falla
-+ Run if **At least one failed** (no «All done», que corre siempre).
++ En la tarea de aviso, **Run if: At least one failed**.
++ «All done» correría siempre, también si todo va bien.
 
 # max_retries: 2 y falla siempre
-+ Corre **3 veces**: 1 intento + 2 reintentos.
++ Corre **3 veces**: la primera y 2 reintentos.
 
 # Mismo notebook para 25 tiendas
-+ Tarea **For each**, no 25 tareas. Para una API inestable: **reintentos con intervalo**.
++ Una tarea **For each** con la lista de tiendas, no 25 tareas iguales.

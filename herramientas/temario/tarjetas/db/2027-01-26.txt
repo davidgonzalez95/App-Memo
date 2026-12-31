@@ -1,20 +1,33 @@
 # Linaje: qué guarda y dónde se ve
-> 2
-+ Pestaña **Lineage** de Catalog Explorer o system tables **system.access.table_lineage** y **column_lineage**.
++ El **árbol genealógico** de una tabla: de qué tablas sale y cuáles salen de ella.
++ $ bronze.pedidos → silver.pedidos
++ $                → gold.resumen
++ Llega hasta las **columnas**, y también enseña qué notebooks, jobs y dashboards la usan.
++ Se apunta solo, y se ve en la pestaña **Lineage** de Catalog Explorer. Se guarda un año.
 
 # Antes de borrar o renombrar una columna
-+ Mira el **linaje de columnas** hacia delante: qué tablas, notebooks y dashboards la usan.
-+ Solo ves los detalles de los objetos sobre los que **tienes permiso**.
++ Mira en su **linaje** quién la usa: qué tablas, notebooks y dashboards dejarían de funcionar.
++ Solo verás los detalles de lo que tengas permiso para ver.
 
 # ¿Quién leyó una tabla o cambió un permiso?
-> 6
-+ **system.access.audit**: quién, cuándo, workspace, IP, acción (action_name) y resultado.
++ Está en **system.access.audit**, el registro de todo lo que hace cada usuario.
++ $ SELECT event_time,
++ $        user_identity.email,
++ $        action_name
++ $ FROM system.access.audit
++ $ WHERE action_name = 'updatePermissions';
++ Aquí sale quién ha cambiado permisos y cuándo.
 
 # Acceso a las system tables
-+ Viven en el catálogo **system**. Un admin las activa y da **USE CATALOG, USE SCHEMA y SELECT** como en cualquier tabla.
++ Están en el catálogo **system**. Un administrador las activa y te da permiso, como en cualquier otra tabla: USE CATALOG, USE SCHEMA y SELECT.
 
 # SHOW GRANTS, audit, DESCRIBE HISTORY o linaje
-> 7
++ | Pregunta | Dónde se mira
++ | **¿Quién puede leer la tabla?** | `SHOW GRANTS`
++ | **¿Quién la ha leído?** | `system.access.audit`
++ | **¿Qué cambios ha tenido?** | `DESCRIBE HISTORY`
++ | **¿De dónde sale y quién la usa?** | La pestaña **Lineage**
 
 # DESCRIBE HISTORY para saber quién leyó
-> a10:0
++ **No sirve.** DESCRIBE HISTORY solo apunta los **cambios** de la tabla (INSERT, UPDATE, DELETE…).
++ Las lecturas están en `system.access.audit`.

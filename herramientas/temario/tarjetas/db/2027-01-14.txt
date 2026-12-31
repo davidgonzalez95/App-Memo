@@ -1,8 +1,23 @@
 # Chuleta S5 · CI/CD
-> 1
++ | Tema | Lo esencial
++ | **Git Folders** | Una carpeta enlazada a un repositorio. Una por persona y cada uno en su rama. El pull request y el merge se hacen en GitHub o similar.
++ | **Bundles** | El proyecto escrito como texto en `databricks.yml`. Los **targets** (dev, prod) cambian lo que haga falta.
++ | **Quién gana en las variables** | Primero `--var`, después `BUNDLE_VAR_…`, después el target y al final el valor por defecto
++ | **Modos de despliegue** | development pone `[dev usuario]` delante del nombre y pausa los horarios. production corre con un service principal.
++ | **Comandos** | validate, deploy, run, destroy
 
 # Chuleta S6 · Troubleshooting
-> 4
++ | Tema | Lo esencial
++ | **Historial** | Mira la pestaña Runs y compara con lo que tarda normalmente (**baseline**)
++ | **Repair run** | Repite solo las tareas que fallaron y las que dependen de ellas
++ | **Spark UI** | Una task mucho más lenta que las demás: **skew**. Spill a disco: trozos demasiado grandes.
++ | **Orden de los datos** | Liquid Clustering cambia de columna sin reescribir. Predictive optimization, solo en tablas managed.
++ | **Fallos** | No arranca: mira el Event log. Driver sin memoria: `collect()`. Executor sin memoria: un trozo muy grande.
 
 # Síntoma → causa
-> 6
++ | Síntoma | Causa
++ | **Una task tarda 100 veces más** | Skew: una clave con demasiadas filas
++ | **Spill (Disk) en todas las tasks** | Hay pocas particiones y son muy grandes
++ | **El driver se reinicia con toPandas()** | Le has traído demasiados datos
++ | **Executor lost, memory limits** | Un trozo no le cabe en memoria a un worker
++ | **Acaba bien, pero cada vez tarda más** | Compara con las ejecuciones anteriores (baseline) para ver qué ha crecido

@@ -1,24 +1,55 @@
 # Delta Sharing frente a Lakehouse Federation
-> 0
-+ Sharing = **das** tus datos · Federation = **lees** una base de datos externa. Ninguno copia los datos.
++ Ninguno de los dos copia los datos. Van en sentidos contrarios.
++ | Herramienta | Para qué
++ | **Delta Sharing** // tú das | Otra empresa lee **tus** tablas
++ | **Lakehouse Federation** // tú lees | Consultas desde Databricks una base de datos **de fuera**, como PostgreSQL
 
 # Delta Sharing: Databricks-to-Databricks u open sharing
-> 2
++ Depende de si quien recibe usa Databricks.
++ | | Databricks-to-Databricks | Open sharing
++ | Recibe | otro Databricks | pandas, Power BI…
++ | Se identifica con | el **identificador** de su metastore | un **fichero con credenciales**
++ | Ve las tablas | como un catálogo más | leyendo con ese fichero
 
 # Pasos de Delta Sharing (proveedor y destinatario)
-> 3
-+ El destinatario Databricks crea un **catálogo USING SHARE** y es **solo lectura**.
++ ~ 1. Haces un paquete con tablas (share)
++ $ CREATE SHARE ventas_socios;
++ $ ALTER SHARE ventas_socios
++ $ ADD TABLE ventas.gold.diario;
++ ~ 2. Das de alta a quien lo recibe (recipient)
++ $ CREATE RECIPIENT acme USING ID '...';
++ ~ 3. Le das permiso
++ $ GRANT SELECT ON SHARE ventas_socios
++ $ TO RECIPIENT acme;
++ ~ 4. Él lo monta como un catálogo
++ $ CREATE CATALOG de_ventas
++ $ USING SHARE proveedor.ventas_socios;
++ Solo puede **leer**.
 
 # ALTER SHARE … WITH HISTORY
-+ Comparte el historial: el destinatario puede hacer **time travel** y leer **en streaming**.
-+ Destinatario en otra región o nube → **costes de egress** para el proveedor.
++ Compartes también las **versiones anteriores** de la tabla.
++ Con eso, quien la recibe puede ver cómo estaba antes (time travel) y leerla en streaming.
++ Ojo: si está en otra región o en otra nube, la salida de datos la pagas **tú**.
 
 # Lakehouse Federation: qué se crea
-> 6
-+ **Connection** (cómo llegar y credenciales) + **foreign catalog**. Se gobierna con GRANT, linaje y auditoría; **solo lectura**.
++ ~ 1. Connection
++ Dónde está la base de datos y con qué usuario se entra.
++ $ CREATE CONNECTION pg TYPE postgresql
++ $ OPTIONS (host '...', port '5432',
++ $   user '...', password '...');
++ ~ 2. Foreign catalog
++ Sus tablas aparecen como un catálogo más.
++ $ CREATE FOREIGN CATALOG tienda
++ $ USING CONNECTION pg
++ $ OPTIONS (database 'tienda');
++ Solo se puede **leer**. La contraseña, en un secret.
 
 # Sharing, Federation o copiar
-> 7
++ | Necesidad | Herramienta
++ | **Dar datos a un socio, sin copiarlos** | Delta Sharing
++ | **Consultar de vez en cuando una base de fuera** | Lakehouse Federation. Tampoco copia.
++ | **Usar esos datos a diario en procesos pesados** | Cópialos, con Lakeflow Connect o JDBC
 
 # Compartir con un socio dando SELECT en la tabla
-> a9:0
++ **No se puede**: GRANT en la tabla es para usuarios de tu cuenta.
++ Para alguien de fuera se crea un **share** y un **recipient**, y se le da permiso sobre el share.

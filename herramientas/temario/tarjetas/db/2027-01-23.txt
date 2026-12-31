@@ -1,20 +1,38 @@
 # Llega un run y el anterior sigue en marcha
-> 3
-+ Sin cola: **Skipped**. Con cola: **Queued** hasta que haya sitio.
++ Depende de si el job tiene **cola**.
++ | | Sin cola | Con cola
++ | Estado | **Skipped** (se salta) | **Queued** (espera)
++ | Qué pasa | esa ejecución no corre nunca | corre cuando acaba la anterior
 
 # max_concurrent_runs y la cola
-> 4
++ | Ajuste | Qué es
++ | **max_concurrent_runs** | Cuántas ejecuciones del mismo job pueden ir **a la vez**. Por defecto, 1.
++ | **Cola** | Las que no caben esperan su turno, **hasta 48 horas**
++ Sube el número solo si no se molestan entre ellas, por ejemplo si cada una carga un día distinto.
 
 # UI de runs frente a system tables
-+ **Jobs & Pipelines → Runs**: todos los jobs, pero solo **60 días**.
-+ **system.lakeflow**: más de un año, con SQL.
++ | Dónde | Cómo es
++ | **La web (Jobs & Pipelines → Runs)** | Cómoda, pero solo guarda **60 días**
++ | **Las tablas system.lakeflow** | Más de un año, y puedes consultarlas con SQL
 
 # Las system tables de jobs
-> 6
++ Están en `system.lakeflow`:
++ | Tabla | Qué guarda
++ | **jobs** | Cómo es cada job. Una fila nueva por cada cambio.
++ | **job_tasks** | Las tareas de cada job
++ | **job_run_timeline** | Cada ejecución: cuándo empezó, cuándo acabó y cómo
++ | **job_task_run_timeline** | Cada tarea de cada ejecución
++ El **coste** está en otra: `system.billing.usage`.
 
 # Nombre actual de un job en system.lakeflow.jobs
-> 8
-+ Patrón: **ROW_NUMBER() OVER (PARTITION BY workspace_id, job_id ORDER BY change_time DESC)** y quedarse con rn = 1.
++ Esa tabla guarda una fila **por cada cambio** del job, así que el mismo job sale varias veces. Quédate con la más reciente:
++ $ SELECT * FROM system.lakeflow.jobs
++ $ QUALIFY ROW_NUMBER() OVER (
++ $   PARTITION BY workspace_id, job_id
++ $   ORDER BY change_time DESC) = 1;
 
 # Runs largos en job_run_timeline
-> 9
++ Una ejecución de más de una hora ocupa **varias filas** con el mismo `run_id`.
++ | Quieres saber | Mira
++ | **Cuánto duró** | Del primer `period_start_time` al último `period_end_time`
++ | **Cómo acabó** | `result_state` solo está en la última fila. En las demás es NULL.

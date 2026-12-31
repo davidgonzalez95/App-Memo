@@ -1,23 +1,34 @@
 # Por tiempo frente a por datos
-> 1
++ | | Por tiempo | Por datos
++ | Arranca | a una hora fija | cuando llega algo nuevo
++ | Si no llega nada | corre igual y gasta | no corre
++ | Si llega tarde | procesa lo que haya | espera
++ | Sirve para | informes a una hora concreta | fuentes sin hora fija
++ Por tiempo es el trigger programado. Por datos, file arrival y table update.
 
 # Fichero que llega a horas variables
-+ **File arrival**: corre al llegar. Un cron temprano procesa incompleto; uno tardío espera horas.
++ Trigger **file arrival**: el job arranca cuando llega el fichero.
++ Con una hora fija siempre pierdes: si es temprano, el fichero aún no está; si es tarde, esperas para nada.
 
 # El job de B debe correr cuando A actualiza su tabla
-+ Trigger **table update** sobre esa tabla, sin horarios que adivinar.
++ Trigger **table update** sobre esa tabla. Cada vez que A la actualiza, arranca el job de B.
++ Con una hora fija tendrías que adivinar cuándo acaba A.
 
 # Pistas del enunciado
-+ "cada día a las 7", "antes de la reunión", "fin de mes" → **programado**.
-+ "en cuanto llegue", "a horas variables", "sin procesar si no hay nada" → **por datos**.
-+ Latencia baja siempre, aceptando pagar cómputo → **continuo**.
++ | Si lees | Trigger
++ | **«cada día a las 7», «antes de la reunión»** | Programado
++ | **«en cuanto llegue», «a horas variables»** | Por datos: file arrival o table update
++ | **«siempre lo antes posible, aunque cueste más»** | Continuo
 
 # Dependencias dentro del mismo job
-+ Con el **DAG** (depends_on), no con triggers.
++ Con **depends_on**, no con triggers.
++ Los triggers son para arrancar el job. Dentro, cada tarea espera a las anteriores.
 
 # ¿Programado vale para ficheros?
-+ Sí, si llegan en una **ventana conocida** y hay margen (llega 1:00–1:30, cron 3:00, informe a las 7:00).
-+ Si el negocio pide una hora fija con lo que haya llegado, o debe correr aunque no haya datos (informe con ceros), también **programado**.
++ **Sí**, si sabes a qué hora llegan.
++ Ejemplo: el fichero llega entre la 1:00 y la 1:30. Un job a las 3:00 va seguro.
++ También si el informe tiene que salir a su hora **aunque no haya datos nuevos**.
 
 # Notebook que vigila una carpeta en bucle
-+ Mal: paga un cluster todo el día. Mejor un job con **file arrival** sobre ese volumen.
++ Mala idea: el cluster está encendido todo el día sin hacer casi nada.
++ Mejor un job con trigger **file arrival**, que solo arranca cuando llega algo.

@@ -1,21 +1,44 @@
 # Volumen managed frente a external
-> 3
-+ Igual que las tablas: en el **managed** manda UC y **DROP VOLUME borra los ficheros**; en el **external** solo se quita el registro.
++ Igual que con las tablas: cambia quién manda en los ficheros.
++ | | Managed | External
++ | Dónde están | lo elige Unity Catalog | en la ruta que das
++ | DROP VOLUME | **borra los ficheros** | los ficheros **siguen**
++ ~ Managed
++ $ CREATE VOLUME ventas.raw.ficheros;
++ ~ External
++ $ CREATE EXTERNAL VOLUME ventas.raw.ext
++ $ LOCATION 's3://empresa/ficheros';
 
 # Ruta de un fichero en un volumen
-+ **/Volumes/<catálogo>/<esquema>/<volumen>/<carpetas>/<fichero>**
-+ La misma en Spark, SQL (read_files, LIST), dbutils.fs, Python normal y %sh.
++ Siempre empieza igual:
++ $ /Volumes/catálogo/esquema/volumen/...
++ Por ejemplo:
++ $ /Volumes/ventas/raw/ficheros/p1.csv
++ Vale la misma en Spark, en SQL y en Python normal.
 
 # Leer o subir ficheros de un volumen: ¿qué privilegio?
-> 7
-+ Además de **USE CATALOG + USE SCHEMA**. MODIFY es de tablas, no de volúmenes.
++ | Privilegio | Permite
++ | **READ VOLUME** | ver y leer ficheros
++ | **WRITE VOLUME** | subir, cambiar y borrar
++ | **CREATE VOLUME** | crear volúmenes en el esquema
++ $ GRANT READ VOLUME
++ $ ON VOLUME ventas.raw.ficheros
++ $ TO `analistas`;
++ También hacen falta USE CATALOG y USE SCHEMA. **MODIFY** es de tablas, aquí no sirve.
 
 # Crear un volumen external
-+ **CREATE VOLUME** en el esquema y **CREATE EXTERNAL VOLUME** en la external location donde cae la ruta.
++ Necesitas **dos** permisos:
++ | Permiso | Dónde
++ | **CREATE VOLUME** | En el esquema donde lo creas
++ | **CREATE EXTERNAL VOLUME** | En la external location donde está la ruta
 
 # ¿Para qué se usa un volumen?
-> 8
-+ Ficheros que no son tablas. **No** puede ser la ubicación de una tabla.
++ Para guardar **ficheros**:
++ ~ Los que llegan de fuera y luego carga Auto Loader o COPY INTO
++ ~ Librerías e init scripts
++ ~ El checkpoint de un stream
++ ~ Imágenes o audios para machine learning
++ No sirve para guardar dentro una **tabla**.
 
 # DROP VOLUME y los ficheros siguen en S3
-> a10:0
++ El volumen era **external**: solo se borra su nombre en Unity Catalog. Con uno managed, los ficheros se habrían borrado.

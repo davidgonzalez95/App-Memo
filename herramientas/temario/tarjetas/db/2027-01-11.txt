@@ -1,25 +1,47 @@
 # Column mask
-+ Todos ven la tabla, pero **el valor de una columna** solo algunos. Dos pasos: **función SQL** + **ALTER COLUMN … SET MASK**.
-> 1
++ Todos ven la tabla, pero el valor de **una columna** solo lo ven algunos.
++ ~ 1. Una función decide qué enseñar
++ $ CREATE FUNCTION ocultar_email(email STRING)
++ $ RETURNS STRING
++ $ RETURN CASE
++ $   WHEN is_account_group_member('rrhh')
++ $   THEN email
++ $   ELSE '***' END;
++ ~ 2. Se pone en la columna
++ $ ALTER TABLE clientes
++ $ ALTER COLUMN email
++ $ SET MASK ocultar_email;
 
 # is_account_group_member('rrhh')
-+ **true** si quien consulta está en el grupo. La máscara se evalúa **en cada consulta**, con el usuario que la lanza.
-> 3
++ Pregunta si **quien está consultando** pertenece a ese grupo. Devuelve sí o no.
++ | Quién consulta | Qué ve
++ | **Lucía, que es de rrhh** | Ve `lucia@gmail.com`
++ | **Marcos, que es analista** | Ve asteriscos en vez del email
++ La misma consulta da resultados distintos según quién la lance.
 
 # Quitar una máscara
-> 5
++ $ ALTER TABLE ventas.silver.clientes
++ $ ALTER COLUMN email DROP MASK;
++ La tabla y los datos no cambian: solo deja de taparse esa columna.
 
 # ¿Dónde se aplica la máscara?
-+ **Siempre**: notebooks, SQL warehouse y dashboards. No hace falta una vista aparte.
-+ La función devuelve **el mismo tipo** que la columna. La ponen el **owner** o quien tenga **MANAGE**.
++ **En todas partes**: notebooks, SQL y dashboards. Nadie se la salta por entrar desde otro sitio.
++ La función tiene que devolver el **mismo tipo** que la columna. La puede poner el dueño o quien tenga MANAGE.
 
 # Máscara que mira otra columna
-+ **SET MASK f USING COLUMNS (pais)**: la función recibe primero la columna enmascarada y luego las de USING COLUMNS.
++ Ejemplo: tapar el email según el país.
++ $ ALTER TABLE clientes
++ $ ALTER COLUMN email
++ $ SET MASK f USING COLUMNS (pais);
++ La función recibe primero el **email** y después el **país**.
 
 # Máscara al crear la tabla
-+ CREATE TABLE t (ssn STRING **MASK** f). **Una sola máscara por columna**; varias columnas pueden usar la misma función (un SET MASK en cada una).
-+ La máscara cambia valores, **no quita filas**.
++ Se escribe junto a la columna:
++ $ CREATE TABLE clientes (
++ $   id INT,
++ $   email STRING MASK ocultar_email);
++ Cada columna admite **una sola** máscara, pero la misma función sirve para varias.
 
 # Copiar una tabla con máscara
-+ CTAS guarda **lo que ve** quien la lanza, y la copia **no lleva máscara**. Para contar o unir sin ver el email: máscara con **sha2(email, 256)**.
-+ En un job, la máscara se evalúa con su **service principal**.
++ Se copia **lo que ve** quien la copia. Si ve asteriscos, copia asteriscos.
++ Y la copia **no lleva la máscara**: si alguien de rrhh hace la copia, el email queda a la vista.

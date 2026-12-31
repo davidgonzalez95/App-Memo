@@ -1,11 +1,25 @@
 # multiLine
-> 1
-+ Por defecto Spark espera **un objeto JSON por línea** (JSON Lines).
-+ Si el fichero es un array o un objeto en varias líneas sin multiLine → todo en **_corrupt_record**.
++ Spark espera **un registro JSON por línea**.
++ $ {"id": 1, "total": 20}
++ $ {"id": 2, "total": 30}
++ Si cada registro ocupa varias líneas, o todo el fichero es una lista, hay que avisarle:
++ $ (spark.read
++ $   .option("multiLine", True)
++ $   .json(ruta))
++ Si se te olvida, todo acaba en la columna `_corrupt_record`.
 
 # Modos ante una línea rota
-> 3
++ | Modo | Qué hace con la línea
++ | **PERMISSIVE** // el normal | La carga con nulos y guarda el texto original en `_corrupt_record`
++ | **DROPMALFORMED** | La tira sin avisar
++ | **FAILFAST** | Se para toda la lectura con un error
 
 # STRUCT frente a MAP
-> 5
-+ STRUCT: campos fijos, **cliente.nombre** · MAP: claves variables, **atributos['color']**, declarado con MapType.
++ Los dos guardan varios datos en una sola columna.
++ | | STRUCT | MAP
++ | Campos | siempre los mismos | cambian en cada fila
++ | Ejemplo | un cliente: nombre y ciudad | un producto: color y talla; otro, voltaje
++ | Se lee con | punto | corchetes
++ | Al leer JSON | Spark lo crea solo | hay que pedirlo en el esquema (MapType)
++ $ cliente.nombre       # STRUCT
++ $ atributos['color']   # MAP

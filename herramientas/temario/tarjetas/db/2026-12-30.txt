@@ -1,17 +1,32 @@
 # Shuffle
-+ Mover filas **entre executors por la red** para juntar las de la misma clave (groupBy, join, distinct, orderBy).
-+ En la Spark UI: **Shuffle Write / Shuffle Read**. En explain(): nodo **Exchange**.
++ Mover filas **de una máquina a otra** por la red, para juntar las que tienen la misma clave.
++ Lo provocan groupBy, join, distinct y orderBy. Suele ser lo más lento de una consulta.
++ En la Spark UI aparece como **Shuffle Read** y **Shuffle Write**.
 
 # Spill
-> 1
-+ La task **no cabe en memoria** y escribe trozos en el disco local: funciona, pero lento. Spill (Disk) > 0 = particiones demasiado grandes.
++ El trozo de datos **no cabe en la memoria** y Spark lo va dejando en el disco. Funciona, pero mucho más lento.
++ Lo ves en la Spark UI: **Spill (Disk)** es mayor que 0.
++ | Task | Tarda | Spill (Disk)
++ | 12 | 9 min | **6 GB**
++ | 13 | 8 min | **5 GB**
++ Suele significar que los trozos son demasiado grandes.
 
 # Más particiones de shuffle
-> 3
++ Con más trozos, cada uno es más pequeño y cabe en memoria.
++ | Reparto | Tamaño
++ | **2 TB en 200 trozos** | 10 GB cada uno
++ | **2 TB en 2000 trozos** | 1 GB cada uno
++ $ spark.conf.set(
++ $   "spark.sql.shuffle.partitions",
++ $   "2000")
 
 # Cómo se arregla el spill
-> 5 6 7
++ | Arreglo | Cómo
++ | **1. Más particiones** | Trozos más pequeños
++ | **2. Menos datos** | Filtra filas y quédate solo con las columnas que usas, **antes** del join o el groupBy
++ | **3. Más memoria** | Workers con más memoria por núcleo
 
 # Spill en todas las tasks o en una sola
-+ **En casi todas**: particiones grandes → más particiones o más memoria.
-+ **En una sola**: es **skew**.
++ | Dónde | Causa y arreglo
++ | **En casi todas** | Los trozos son grandes en general. Pon más particiones o más memoria.
++ | **En una sola** | Es **skew**: un trozo gigante. Más particiones no lo arreglan.

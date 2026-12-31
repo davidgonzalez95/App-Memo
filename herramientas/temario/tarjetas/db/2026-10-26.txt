@@ -1,15 +1,25 @@
 # Directory listing frente a file notification
-> 1 2
-+ Listing = mirar todo el buzón (**por defecto**) · notification = un aviso por cada carta.
++ Son dos formas de enterarse de que hay ficheros nuevos. Piensa en un buzón.
++ | Método | Cómo se entera
++ | **Directory listing** // por defecto | Vas al buzón y miras **todo** lo que hay cada vez. No hay que configurar nada.
++ | **File notification** | El cartero te **avisa** de cada carta. La nube pone un aviso en una cola por cada fichero, y Auto Loader solo lee los avisos.
 
 # Cómo se activa file notification
-> 3
-+ **cloudFiles.useNotifications = true**. Auto Loader crea el servicio de avisos y la cola en tu nube.
++ $ .option("cloudFiles.useNotifications",
++ $         "true")
++ Auto Loader crea en tu nube el servicio de avisos y la cola. Para eso necesita **permisos** en tu nube.
 
 # 2 millones de ficheros y 500 nuevos al día
-> 5 6
-+ Listing crece con el tamaño de la carpeta; notification solo con lo nuevo.
++ **File notification.**
++ | Método | Cada ejecución
++ | **Directory listing** | Lee 2.000.500 nombres para encontrar 500. Cuanto más llena la carpeta, más lento y caro.
++ | **File notification** | Lee solo 500 avisos
 
 # File events gestionados
-> 7
-+ Carpeta con millones de ficheros que tarda en listar → **notificaciones**, no más workers.
++ Lo mismo que file notification, pero Databricks prepara los avisos por ti. No tienes que crear colas.
++ Se activa en la **external location** de Unity Catalog y se usa con:
++ $ .option(
++ $   "cloudFiles."
++ $   "useManagedFileEvents",
++ $   "true")
++ Si listar una carpeta enorme tarda mucho, la solución son los avisos, no más workers.

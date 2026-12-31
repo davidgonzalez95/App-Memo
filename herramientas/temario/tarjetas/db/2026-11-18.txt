@@ -1,13 +1,22 @@
 # Cross join
-+ Cada fila con todas las de la otra: filas = **n × m** (2 tallas × 3 colores = 6).
++ Junta cada fila con **todas** las de la otra tabla. El número de filas se multiplica.
++ 2 tallas y 3 colores son 6 combinaciones.
++ Con tablas grandes es peligroso: 1.000 × 1.000 es un millón.
 
 # union de PySpark frente a UNION de SQL
-> 5
-+ PySpark union() = **UNION ALL**: para quitar repetidos, añade **.distinct()**.
++ Los dos ponen las filas de una tabla debajo de la otra. La diferencia son los repetidos.
++ | | Repetidos
++ | SQL `UNION` | **los quita**
++ | SQL `UNION ALL` | **los deja**
++ | PySpark `union()` | **los deja**
++ Para quitarlos en PySpark: `df1.union(df2).distinct()`.
 
 # Mismas columnas en distinto orden
-+ union empareja por **posición** y mezcla valores sin avisar.
-+ **unionByName** empareja por nombre.
++ **union** no mira los nombres: junta la primera columna con la primera, la segunda con la segunda. Si el orden cambia, mezcla datos **sin avisar**.
++ Usa **unionByName**, que mira los nombres.
++ $ df1.unionByName(df2)
 
 # Una tabla tiene una columna que la otra no
-+ unionByName(otro, **allowMissingColumns=True**): rellena con NULL.
++ $ df1.unionByName(df2,
++ $     allowMissingColumns=True)
++ La columna que falta se rellena con NULL. Sin esa opción, da error.

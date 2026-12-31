@@ -1,16 +1,28 @@
 # Vista, vista temporal y vista materializada
-> 2
++ | | ¿Guarda datos? | Dura
++ | Vista | no: repite la consulta cada vez | hasta que la borres
++ | Vista temporal | no | lo que dure **tu sesión**
++ | Vista materializada | **sí, el resultado**: por eso responde rápido | hasta que la borres
++ La vista y la materializada están en Unity Catalog. La temporal, no.
 
 # Vista normal
-+ Guarda la **consulta**, no los datos: siempre muestra el dato actual, pero cada consulta paga el cálculo entero.
++ Guarda la **consulta**, no los datos.
++ | Punto | Por qué
++ | **A favor** | Siempre enseña los datos de ahora
++ | **En contra** | Cada vez que la abres se calcula todo otra vez. Si la consulta es pesada, tarda.
 
 # Vista materializada (MV)
-+ Guarda el **resultado**: se lee rápido y muestra los datos del **último refresco**.
-+ Se refresca con **REFRESH**, con **SCHEDULE** o desde un pipeline; Databricks intenta hacerlo incremental.
++ Guarda el **resultado** ya calculado.
++ | Punto | Por qué
++ | **A favor** | Se lee muy rápido
++ | **En contra** | Enseña los datos de la **última actualización**, no los de ahora
++ $ REFRESH MATERIALIZED VIEW ventas_dia;
++ También se puede actualizar sola, con un horario.
 
 # La vista temporal no se ve desde otro notebook
-+ Vive solo en **la sesión que la creó**. En PySpark: df.createOrReplaceTempView("tmp").
-+ createOrReplaceGlobalTempView la comparte en el mismo cluster, en el esquema **global_temp**.
++ Es lo normal: solo existe en **la sesión** que la creó, y al cerrarla desaparece.
++ $ df.createOrReplaceTempView("tmp")
++ Si otros la necesitan, crea una vista normal en Unity Catalog.
 
 # Dashboard lento, valen datos de hace una hora
-+ **Vista materializada** refrescada cada hora.
++ Una **vista materializada** que se actualiza cada hora. El dashboard lee el resultado ya hecho.

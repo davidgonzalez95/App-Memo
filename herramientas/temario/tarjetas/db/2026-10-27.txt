@@ -1,13 +1,20 @@
 # ¿Qué son los conectores gestionados?
-+ Traen datos de **Salesforce, Workday, ServiceNow, SQL Server…** a Delta **sin código**: eliges fuente, tablas y destino, y Databricks lo mantiene.
++ Traen datos de programas de empresa (**Salesforce, Workday, ServiceNow, SQL Server**) a tablas Delta **sin escribir código**.
++ Tú eliges la fuente, las tablas y el destino. Databricks lo monta, lo ejecuta y lo mantiene.
 
 # Qué monta el asistente
-> 1
-+ Corre en **serverless** y escribe **streaming tables** en Unity Catalog.
++ Un **pipeline de ingesta** que corre en serverless.
++ 1. La primera vez copia todo.
++ 2. Después trae solo los cambios.
++ El resultado son **streaming tables** en Unity Catalog, por ejemplo `ventas.bronze.sf_account`.
 
 # Gateway de ingesta y CDC
-> 3 5
-+ Solo para **bases de datos**: el gateway corre cerca de la BD y lee sus cambios.
++ Solo hace falta con **bases de datos**, como SQL Server.
++ | Pieza | Qué es
++ | **CDC (change data capture)** | La lista de cambios de la base de datos: qué se inserta, qué se modifica y qué se borra
++ | **Gateway** | Está siempre encendido leyendo esa lista
++ | **Pipeline** | Aplica los cambios a tu tabla. Si borran un cliente en SQL Server, desaparece también en Databricks.
 
 # Salesforce a diario con el mínimo mantenimiento
-+ Conector gestionado de **Lakeflow Connect**, no un notebook con la API REST.
++ Un **conector gestionado** de Lakeflow Connect.
++ Un notebook que llame a la API de Salesforce también funcionaría, pero tendrías que mantenerlo tú.

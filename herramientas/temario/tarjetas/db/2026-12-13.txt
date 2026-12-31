@@ -1,11 +1,19 @@
 # Hint para copiar la tabla pequeña a cada executor
-+ /*+ **BROADCAST(d)** */.
++ $ SELECT /*+ BROADCAST(d) */ *
++ $ FROM ventas v
++ $ JOIN dim_tienda d
++ $ USING (id_tienda);
++ **d** es el nombre corto (alias) de la tabla pequeña.
 
 # Unir filas cuando una tabla tiene una columna de más
-+ df1.unionByName(df2, **allowMissingColumns=True**): email NULL en las filas de df1.
++ $ df1.unionByName(df2,
++ $     allowMissingColumns=True)
++ A df1 le falta email, así que en sus filas queda NULL.
 
 # df.drop("emial") con errata
-+ **No borra nada y no da error**.
++ **No pasa nada**: ni borra la columna ni da error, porque «emial» no existe.
++ Por eso conviene mirar `df.columns` después.
 
 # La MV enseña datos de ayer
-+ Muestra los datos de su **último refresco**; si se refresca de noche, a mediodía no tiene lo de hoy.
++ Es normal. Una vista materializada enseña lo de su **última actualización**. Si se actualiza de noche, a mediodía aún no tiene lo de hoy.
++ Actualízala más a menudo, o usa una vista normal.

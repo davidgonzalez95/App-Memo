@@ -1,13 +1,30 @@
 # Funciones de arrays y de juntar filas
-> 4
++ Un array es una lista dentro de una columna.
++ | Función | Qué hace
++ | **size(a)** | Cuántos elementos tiene
++ | **array_contains(a, x)** | Si x está en la lista: true o false
++ | **array_distinct(a)** | La misma lista, sin repetidos
++ Estas dos hacen lo contrario de explode, **juntan filas** en una lista:
++ | Función | Qué hace
++ | **collect_list(c)** | Con repetidos
++ | **collect_set(c)** | Sin repetidos
 
 # collect_list frente a collect_set
-+ **collect_list**: junta las filas en una lista **con repetidos**.
-+ **collect_set**: sin repetidos.
-+ Las dos **ignoran los NULL** y no garantizan el orden.
++ Las dos juntan varias filas en una lista.
++ Un cliente compró pan, leche y pan:
++ | Función | Resultado
++ | **collect_list** | [pan, leche, pan]
++ | **collect_set** | [pan, leche]
++ Las dos se saltan los NULL, y el orden no está garantizado.
 
 # Filtrar por un elemento sin explotar
-+ filter(F.**array_contains**("tags", "urgente")): más barato que explode + filter + volver a agrupar.
++ ¿Qué pedidos llevan la etiqueta «urgente»? Pregúntalo directamente a la lista:
++ $ df.filter(
++ $   F.array_contains("tags", "urgente"))
++ Es más barato que hacer explode, filtrar y volver a juntar.
 
 # size de un array vacío y de uno NULL
-+ Vacío → **0**. NULL → **NULL** (o -1 en configuraciones antiguas).
++ | Valor | Resultado de size
++ | **Lista vacía** | 0
++ | **NULL** | NULL (o -1 en configuraciones antiguas)
++ No es lo mismo «una lista sin nada» que «no hay lista».

@@ -1,16 +1,41 @@
 # ¿Qué es un target?
-+ Un destino de despliegue: **un workspace y unos valores**. Puede sobrescribir (override) variables y recursos.
-> 1
++ Un **destino** donde desplegar: a qué workspace va y con qué valores.
++ $ targets:
++ $   dev:
++ $     default: true
++ $     variables:
++ $       catalogo: dev_ventas
++ $   prod:
++ $     variables:
++ $       catalogo: prod_ventas
++ Eliges uno al desplegar:
++ $ databricks bundle deploy -t prod
 
 # Común frente a target
-+ Se fusionan: **lo que define el target gana**, lo demás se hereda.
-> 3
++ Lo que escribes fuera de los targets vale para todos. Si un target dice otra cosa, **gana el target**.
++ Ejemplo: fuera pone 2 workers y prod pone 8.
++ | | dev | prod
++ | workers | 2 | **8**
++ | catálogo | dev_ventas | prod_ventas
 
 # Prioridad de una variable
-> 5 6 7 8
++ Si el valor está en varios sitios, gana el primero de esta lista:
++ ~ 1. Lo que escribes al desplegar
++ $ --var="catalogo=pruebas"
++ ~ 2. La variable de entorno
++ $ BUNDLE_VAR_catalogo=pruebas
++ ~ 3. El valor del target
++ ~ 4. El default
 
 # default: true en un target
-+ Es el que se usa si no pasas **-t**.
++ Es el destino que se usa si **no dices ninguno**.
++ Suele ponerse en dev. Así, si se te olvida `-t`, no tocas producción.
 
 # Prod necesita más workers
-> a10:0
++ Cámbialo **solo en el target prod**. Lo demás se queda igual.
++ $ targets:
++ $   prod:
++ $     resources:
++ $       jobs:
++ $         carga_diaria: ...
++ No hace falta otro bundle.

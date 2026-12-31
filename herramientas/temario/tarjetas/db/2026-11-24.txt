@@ -1,13 +1,29 @@
 # distinct, dropDuplicates y row_number
-> 6
++ | Orden | Qué hace
++ | **distinct()** | Quita las filas **iguales en todo**
++ | **dropDuplicates(["email"])** | Deja una fila por email, **una cualquiera**
++ | **row_number() con una ventana** | Deja una fila por email, **la que tú elijas**, por ejemplo la más reciente
 
 # Quedarse con la versión más reciente de cada cliente
-+ Ventana por clave ordenada por fecha **descendente**, **row_number()** y filtrar **rn = 1**.
-+ dropDuplicates(["email"]) se queda con una cualquiera.
++ 1. Numera las filas de cada cliente, de la más nueva a la más vieja.
++ 2. Quédate con la número 1.
++ $ w = (Window.partitionBy("email")
++ $      .orderBy(F.desc("fecha_alta")))
++ $ (df.withColumn("rn",
++ $      F.row_number().over(w))
++ $    .filter("rn = 1"))
++ dropDuplicates dejaría una cualquiera, no la más reciente.
 
 # QUALIFY
-+ Filtra por el resultado de una ventana, como HAVING por un agregado.
-+ QUALIFY ROW_NUMBER() OVER (PARTITION BY email ORDER BY fecha_alta DESC) = 1
++ En SQL, filtra por el resultado de una ventana sin necesidad de una subconsulta. Aquí deja la fila más reciente de cada email:
++ $ SELECT * FROM clientes
++ $ QUALIFY ROW_NUMBER() OVER (
++ $   PARTITION BY email
++ $   ORDER BY fecha_alta DESC) = 1;
 
 # rank frente a row_number
-+ **rank()** repite en empates (1, 1, 3). **row_number()** nunca repite: garantiza una fila.
++ Cambia lo que hacen si hay **empate**. Con notas 10, 10 y 8:
++ | Función | Resultado
++ | **rank** | 1, 1, 3
++ | **row_number** | 1, 2, 3
++ Para quedarte con **una sola** fila, row_number: con rank podrían salir dos con el 1.
