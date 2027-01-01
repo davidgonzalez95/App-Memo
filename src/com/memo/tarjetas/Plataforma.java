@@ -35,6 +35,14 @@ final class Plataforma {
     static View lector(Context c, LinearLayout hojas) { return null; }
     static int hojaDe(LinearLayout hojas, View v) { return v.getTop(); }
 
+    /** Los archivos de una carpeta: nombre → {tamaño, fecha}. */
+    static java.util.Map<String, long[]> archivos(java.io.File dir) {
+        java.util.Map<String, long[]> r = new java.util.HashMap<>();
+        java.io.File[] fs = dir.listFiles();
+        if (fs != null) for (java.io.File f : fs) if (f.isFile()) r.put(f.getName(), new long[]{f.length(), f.lastModified()});
+        return r;
+    }
+
     private static int abiertas = -1;
     /** Pantallas de estudio o de examen que siguen vivas aunque Memo no esté delante: no se les cambia la colección por debajo. */
     static volatile int aMedias = 0;

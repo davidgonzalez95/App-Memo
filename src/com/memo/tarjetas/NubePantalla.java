@@ -20,9 +20,20 @@ class NubePantalla {
 
     final MainActivity a;
     private boolean delante, enMarcha;
+    private boolean aMano;   // la que se ha pedido con «Sincronizar», también cuando ya sigue sin ventana
     private long ultima;
-    private Hoja marcha;
-    private TextView estado;
+    private volatile Hoja marcha;   // también la miran los hilos de la sincronización
+    private TextView estado, nota;
+    private long avanza;   // cuándo se supo algo por última vez
+    private static final String NOTA = "La primera vez puede tardar varios minutos si hay muchas fotos y audios. No cierres Memo.";
+
+    /** Con la ventana de sincronizar abierta, avisa si lleva un rato sin moverse. */
+    private final Runnable vigila = new Runnable() { @Override public void run() {
+        if (marcha == null || nota == null) return;
+        long s = (System.currentTimeMillis() - avanza) / 1000;
+        nota.setText(s < 20 ? NOTA : "Lleva " + s + " segundos sin avanzar. Memo lo sigue intentando y, si no puede, te lo dirá.");
+        a.hueco.postDelayed(this, 1000);
+    } };
 
     NubePantalla(MainActivity a) { this.a = a; }
 
@@ -47,8 +58,11 @@ class NubePantalla {
     /** ¿Se puede poner lo nuevo sin molestar? No si se está estudiando, hay una hoja abierta o tarjetas elegidas. */
     private boolean libre() { return delante && UI.viva(a) && !a.enEntrada && a.hasWindowFocus() && a.seleccion == null && marcha == null; }
 
+    /** Ha pulsado «Sincronizar» con esta ya en marcha: mira la ventana y no toca nada, así que se puede terminar. */
+    private boolean esperando() { return delante && UI.viva(a) && marcha != null; }
+
     private void automatica() {
-        if (enMarcha || !delante || !Nube.conectada(a)) return;
+        if (enMarcha || aMano || !delante || !Nube.conectada(a)) return;
         long falta = ultima + 15000 - System.currentTimeMillis();
         if (falta > 0) { cita(falta); return; }
         if (!libre()) { cita(a.enEntrada ? 1500 : 20000); return; }
@@ -61,7 +75,7 @@ class NubePantalla {
             try {
                 cambio = Nube.sincroniza(c, wifi, new Nube.Pregunta() {
                     @Override public boolean borrar(int n) throws Exception { if (!libre()) throw new Nube.Luego(); return pregunta(n); }
-                }, new Nube.Permiso() { @Override public boolean ahora() { return libre(); } }, new Nube.Avance() { @Override public void paso(String que) { } }).cambio;
+                }, new Nube.Permiso() { @Override public boolean ahora() { return libre() || esperando(); } }, new Nube.Avance() { @Override public void paso(String que) { } }).cambio;
             } catch (Nube.Luego e) { luego = true; }
             catch (Throwable e) { /* apuntado: se ve en Ajustes */ }
             final boolean fc = cambio, fl = luego;
@@ -80,7 +94,7 @@ class NubePantalla {
         return m == null || !m.isActiveNetworkMetered();
     }
 
-    boolean ocupada() { return enMarcha; }
+    boolean ocupada() { return enMarcha || aMano; }
 
     // ---------------- En Ajustes ----------------
 
@@ -160,6 +174,8 @@ class NubePantalla {
     void sincroniza() {
         if (marcha != null) return;
         if (!Nube.conectada(a)) { entra(); return; }
+        if (aMano) { dilo("Ya se está guardando en la nube. Puedes seguir usando Memo."); return; }
+        aMano = true;
         marcha = new Hoja(a, "Sincronizando");
         estado = UI.texto(a, "Empezando…", 14.5f, UI.GRIS);
         marcha.anade(estado);
@@ -167,7 +183,9 @@ class NubePantalla {
         pb.setIndeterminate(true);
         pb.setIndeterminateTintList(ColorStateList.valueOf(UI.VERDE));
         ancho(marcha, pb, 12);
-        texto(marcha, "La primera vez puede tardar varios minutos si hay muchas fotos y audios. No cierres Memo.", 8);
+        nota = texto(marcha, NOTA, 8);
+        avanza = System.currentTimeMillis();
+        a.hueco.postDelayed(vigila, 1000);
         marcha.d.setCancelable(false);
         marcha.muestra();
         a.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -176,29 +194,51 @@ class NubePantalla {
         new Thread(new Runnable() { @Override public void run() {
             Nube.Resultado r = null;
             Nube.Fallo x = null;
+            boolean lg = false;
             try {
-                r = Nube.sincroniza(c, wifi, new Nube.Pregunta() { @Override public boolean borrar(int n) throws Exception { return pregunta(n); } }, null,
-                        new Nube.Avance() { @Override public void paso(final String que) { ui(new Runnable() { @Override public void run() { if (estado != null) estado.setText(que); } }); } });
+                r = Nube.sincroniza(c, wifi, new Nube.Pregunta() { @Override public boolean borrar(int n) throws Exception { if (marcha == null && !libre()) throw new Nube.Luego(); return pregunta(n); } },
+                        new Nube.Permiso() { @Override public boolean ahora() { return marcha != null || libre(); } },
+                        new Nube.Avance() { @Override public void paso(final String que) { ui(new Runnable() { @Override public void run() { avanza = System.currentTimeMillis(); if (estado != null && !que.contentEquals(estado.getText())) estado.setText(que); if (Nube.soloSube) suelta(); } }); } });
             } catch (Nube.Fallo f) { x = f; }
-            catch (Nube.Luego f) { x = new Nube.Fallo("Algo ha cambiado mientras se sincronizaba (por ejemplo, se estaban bajando fotos). Prueba otra vez en un momento."); }
+            catch (Nube.Luego f) { lg = true; x = new Nube.Fallo("Algo ha cambiado mientras se sincronizaba (por ejemplo, se estaban bajando fotos). Prueba otra vez en un momento."); }
             catch (Throwable f) { android.util.Log.e("Memo", "nube", f); x = new Nube.Fallo("No se ha podido sincronizar."); }
+            final boolean luego = lg;
             final Nube.Resultado fr = r;
             final Nube.Fallo fx = x;
             a.runOnUiThread(new Runnable() { @Override public void run() {
                 a.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                if (marcha != null) marcha.cierra();
-                marcha = null;
-                estado = null;
+                boolean ventana = marcha != null;
+                cierraMarcha();
+                aMano = false;
                 ultima = System.currentTimeMillis();
                 if (!UI.viva(a)) return;
-                recarga();
-                cita(CADA);
-                if (fx == null) aviso("Sincronizado", fr.texto(), false);
+                if (delante) { if (ventana || fr != null && fr.cambio) recarga(); else a.pintaNavegacion(); }
+                cita(luego && !ventana ? 30000 : CADA);
+                if (!ventana && luego) return;   // se está estudiando: se termina sola al volver
+                if (fx == null) { if (ventana) aviso("Sincronizado", fr.texto(), false); else dilo("Sincronizado: todo guardado en la nube"); }
+                else if (!ventana && !libre()) dilo(fx.getMessage());   // sin tapar lo que se esté estudiando
                 else if (fx.entrar) Hoja.confirma(a, "Hay que volver a entrar", fx.getMessage(), "Entrar con Google", false, new Runnable() { @Override public void run() { entra(); } });
                 else aviso("No se ha podido sincronizar", fx.getMessage(), true);
             } });
         } }, "memo-nube").start();
     }
+
+    private void cierraMarcha() {
+        a.hueco.removeCallbacks(vigila);
+        if (marcha != null) marcha.cierra();
+        marcha = null;
+        estado = nota = null;
+    }
+
+    /** Lo de los otros aparatos ya está aquí y solo queda subir lo de este: se quita la ventana y se sigue por detrás. */
+    private void suelta() {
+        if (marcha == null) return;
+        cierraMarcha();
+        recarga();   // vuelve a pintar también las pestañas, con «Sincronizando…»
+        dilo("Guardando en la nube. Puedes seguir usando Memo.");
+    }
+
+    private void dilo(String s) { android.widget.Toast.makeText(a, s, android.widget.Toast.LENGTH_LONG).show(); }
 
     /** Se pregunta desde el hilo de la sincronización, que espera la respuesta. */
     private boolean pregunta(final int n) throws Exception {
@@ -235,7 +275,7 @@ class NubePantalla {
         h.muestra();
     }
 
-    private void texto(Hoja h, String s, int arriba) { TextView t = UI.texto(a, s, 14, UI.GRIS); h.anade(t); UI.margen(t, a, 0, arriba, 0, 0); }
+    private TextView texto(Hoja h, String s, int arriba) { TextView t = UI.texto(a, s, 14, UI.GRIS); h.anade(t); UI.margen(t, a, 0, arriba, 0, 0); return t; }
 
     private void ancho(Hoja h, View v, int arriba) {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

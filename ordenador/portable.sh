@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 VERSION=$(sed -n 's/^VERSION=//p' ordenador/construye.sh); O=$PWD/out/ordenador; T=$O/portable; D=$T/Memo
-Z=$O/MEMO_MemoPortable_v${VERSION}_$(date +%Y%m%d).zip
+Z="$O/Memo v${VERSION}.zip"
 rm -rf "$T" "$Z"; mkdir -p "$D" "$T/clases"
 cp -r "$O"/Memo/{app,voces,ocr,licencias} "$D/"
 rm -f "$D/licencias/java.txt" "$D/app/arranque.jsa"
