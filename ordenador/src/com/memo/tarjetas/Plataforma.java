@@ -17,6 +17,21 @@ final class Plataforma {
     /** La pantalla ocupa toda la ventana (las demás van en una columna centrada). */
     static void ventanaEntera(Activity a) { a.getWindow().completo = true; }
 
+    /** Los archivos de una carpeta: nombre → {tamaño, fecha}. Windows lo da todo con la propia lista; preguntarlo archivo por archivo son tres consultas por cada uno. */
+    static java.util.Map<String, long[]> archivos(java.io.File dir) {
+        final java.util.Map<String, long[]> r = new java.util.HashMap<>();
+        try {
+            java.nio.file.Files.walkFileTree(dir.toPath(), java.util.EnumSet.noneOf(java.nio.file.FileVisitOption.class), 1, new java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
+                @Override public java.nio.file.FileVisitResult visitFile(java.nio.file.Path f, java.nio.file.attribute.BasicFileAttributes a) {
+                    if (a.isRegularFile()) r.put(f.getFileName().toString(), new long[]{a.size(), a.lastModifiedTime().toMillis()});
+                    return java.nio.file.FileVisitResult.CONTINUE;
+                }
+                @Override public java.nio.file.FileVisitResult visitFileFailed(java.nio.file.Path f, java.io.IOException e) { return java.nio.file.FileVisitResult.CONTINUE; }
+            });
+        } catch (java.io.IOException e) { /* no hay carpeta */ }
+        return r;
+    }
+
     /** Ancho de una hoja (diálogo). */
     static int anchoHoja(Activity a) { return escritorio.Ventana.anchoHoja(); }
 

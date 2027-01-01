@@ -706,18 +706,9 @@ class Nube {
         return n.charAt(0) == 'm' ? new File(Col.carpetaMedia(c), n.substring(2)) : n.charAt(0) == 'h' ? new File(Hoeren.carpeta(c), n.substring(2)) : null;
     }
 
-    private static void junta(final Map<String, long[]> r, final String p, File dir) {
-        // Windows da el tamaño y la fecha con la propia lista; preguntarlos archivo por archivo son tres consultas por cada uno.
-        try {
-            java.nio.file.Files.walkFileTree(dir.toPath(), java.util.EnumSet.noneOf(java.nio.file.FileVisitOption.class), 1, new java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
-                @Override public java.nio.file.FileVisitResult visitFile(java.nio.file.Path f, java.nio.file.attribute.BasicFileAttributes a) {
-                    String n = f.getFileName().toString();
-                    if (a.isRegularFile() && a.size() > 0 && nombreSano(n) && !n.endsWith(".tmp")) r.put(p + n, new long[]{a.size(), a.lastModifiedTime().toMillis()});
-                    return java.nio.file.FileVisitResult.CONTINUE;
-                }
-                @Override public java.nio.file.FileVisitResult visitFileFailed(java.nio.file.Path f, IOException e) { return java.nio.file.FileVisitResult.CONTINUE; }
-            });
-        } catch (IOException e) { /* no hay carpeta */ }
+    private static void junta(Map<String, long[]> r, String p, File dir) {
+        for (Map.Entry<String, long[]> e : Plataforma.archivos(dir).entrySet())
+            if (e.getValue()[0] > 0 && nombreSano(e.getKey()) && !e.getKey().endsWith(".tmp")) r.put(p + e.getKey(), e.getValue());
     }
 
     /** sube = false: trae lo que falta aquí. sube = true: lleva lo que falta en la nube. */
