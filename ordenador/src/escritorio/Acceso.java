@@ -1,6 +1,6 @@
 package escritorio;
 
-import java.io.*; import java.lang.invoke.MethodHandle; import java.lang.reflect.Method; import java.nio.ByteBuffer; import java.nio.charset.StandardCharsets; import java.nio.file.Files;
+import java.io.*; import java.lang.invoke.MethodHandle; import java.nio.ByteBuffer; import java.nio.charset.StandardCharsets; import java.nio.file.Files;
 /**
  * Para que Windows trate la versión en .jar como un programa llamado Memo y no como Java: un nombre propio para la ventana y un acceso
  * directo con ese mismo nombre en el menú Inicio. Con las dos cosas, el icono de la barra de tareas se puede anclar y vuelve a abrir Memo.
@@ -16,27 +16,47 @@ final class Acceso {
             if (!new File(dir, "app/opciones.txt").isFile() || !jw.isFile()) return;
             nombre(NOMBRE);
             String datos = System.getenv("APPDATA"); if (datos == null) return;
-            byte[] b = enlace(jw.getCanonicalPath(), "@app/opciones.txt", dir.getPath(), new File(dir, "Memo.ico").getPath());
-            File menu = new File(datos, "Microsoft\\Windows\\Start Menu\\Programs"), f = new File(menu, "Memo.lnk");
-            if (menu.isDirectory() && !(f.isFile() && java.util.Arrays.equals(Files.readAllBytes(f.toPath()), b))) Files.write(f.toPath(), b);
+            // El acceso abre Memo.jar y no javaw: con javaw, Windows creía que todos los .jar que se abren son de Memo y los ponía en su lista del clic derecho.
+            File jar = new File(dir, "Memo.jar"); boolean hay = jar.isFile();
+            byte[] b = enlace(hay ? jar.getPath() : jw.getCanonicalPath(), hay ? "" : "@app/opciones.txt", dir.getPath(), new File(dir, "Memo.ico").getPath());
+            File menu = new File(datos, "Microsoft\\Windows\\Start Menu\\Programs"); if (menu.isDirectory()) escribe(new File(menu, "Memo.lnk"), b);
+            // Si ya estaba anclado, la barra tiene su propia copia del acceso directo.
+            File[] barra = new File(datos, "Microsoft\\Internet Explorer\\Quick Launch\\User Pinned\\TaskBar").listFiles((d, n) -> n.endsWith(".lnk"));
+            if (barra != null) for (File f : barra) if (new String(Files.readAllBytes(f.toPath()), StandardCharsets.ISO_8859_1).contains(new String(NOMBRE.getBytes(StandardCharsets.UTF_16LE), StandardCharsets.ISO_8859_1))) escribe(f, b);
+            Thread t = new Thread(() -> { try { vacia(); } catch (Throwable e) { android.util.Log.e("Memo", "lista de la barra", e); } }, "barra"); t.setDaemon(true); t.start();
         } catch (Throwable e) { android.util.Log.e("Memo", "acceso", e); }
     }
+    private static void escribe(File f, byte[] b) throws IOException { if (!(f.isFile() && java.util.Arrays.equals(Files.readAllBytes(f.toPath()), b))) Files.write(f.toPath(), b); }
     /** ¿Hay una versión nueva esperando (app/nueva.jar)? La pone Memo.jar, que vuelve a abrir Memo: con el programa en marcha no se puede. */
     static boolean cambia() {
         File m = new File(Ventana.PROGRAMA, "Memo.jar"); if (System.getenv("MEMO_ABRE") != null || !m.isFile() || !new File(Ventana.PROGRAMA, "app/nueva.jar").isFile()) return false;
         try { new ProcessBuilder(new File(System.getProperty("java.home"), "bin/java" + (Sistema.WINDOWS ? "w.exe" : "")).getPath(), "-jar", m.getCanonicalPath()).start(); return true; } catch (IOException e) { android.util.Log.e("Memo", "versión nueva", e); return false; }
     }
-    /** SetCurrentProcessExplicitAppUserModelID, con la API de Java para llamar a Windows. Por reflexión, porque en Java 21 aún era provisional. */
-    private static void nombre(String s) throws Throwable {
-        String p = "java.lang.foreign."; Class<?> arena = Class.forName(p + "Arena"), linker = Class.forName(p + "Linker"), seg = Class.forName(p + "MemorySegment"), look = Class.forName(p + "SymbolLookup"), dis = Class.forName(p + "MemoryLayout"), fd = Class.forName(p + "FunctionDescriptor"), op = Class.forName(p + "Linker$Option"), vl = Class.forName(p + "ValueLayout");
-        Object a = arena.getMethod("global").invoke(null), l = look.getMethod("libraryLookup", String.class, arena).invoke(null, "shell32", a);
-        Object f = ((java.util.Optional<?>) look.getMethod("find", String.class).invoke(l, "SetCurrentProcessExplicitAppUserModelID")).get();
-        Object de = java.lang.reflect.Array.newInstance(dis, 1); java.lang.reflect.Array.set(de, 0, vl.getField("ADDRESS").get(null));
+    private static void nombre(String s) throws Throwable { bien("AppUserModelID", dll("shell32", "SetCurrentProcessExplicitAppUserModelID", texto(s))); }
+    /** Borra lo que Windows haya apuntado en la lista del clic derecho de Memo (IApplicationDestinations). */
+    private static void vacia() throws Throwable {
+        int co = dll("ole32", "CoInitializeEx", 0, 2);
+        try { long d = objeto("86C14003-4D6B-4EF3-A7B4-0506663B2E68", "12337D35-94C6-48A0-BCE7-6A9C69D4D600"); try { bien("SetAppID", metodo(d, 3, texto(NOMBRE))); metodo(d, 5); } finally { metodo(d, 2); } } // da error si no había nada apuntado
+        finally { if (co >= 0) dll("ole32", "CoUninitialize"); }
+    }
+    // --- llamar a Windows con la API de Java, por reflexión porque en Java 21 aún era provisional. Todo son números de 64 bits: las direcciones también.
+    private static final String FF = "java.lang.foreign.";
+    private static Class<?> c(String n) throws Exception { return Class.forName(FF + n); }
+    private static Object arena() throws Exception { return c("Arena").getMethod("global").invoke(null); }
+    private static void bien(String q, int r) throws IOException { if (r < 0) throw new IOException(q + " " + Integer.toHexString(r)); }
+    private static long reserva(byte[] b) throws Exception { Object t = c("Arena").getMethod("allocate", long.class, long.class).invoke(arena(), (long) b.length, 8L); ((ByteBuffer) c("MemorySegment").getMethod("asByteBuffer").invoke(t)).put(b); return (Long) c("MemorySegment").getMethod("address").invoke(t); }
+    private static long texto(String s) throws Exception { return reserva((s + "\0").getBytes(StandardCharsets.UTF_16LE)); }
+    private static long guid(String g) throws Exception { return reserva(new Sale().guid(g).toByteArray()); }
+    private static Object en(long dir) throws Exception { return c("MemorySegment").getMethod("ofAddress", long.class).invoke(null, dir); }
+    private static long lee(long dir) throws Exception { return ((ByteBuffer) c("MemorySegment").getMethod("asByteBuffer").invoke(c("MemorySegment").getMethod("reinterpret", long.class).invoke(en(dir), 8L))).order(java.nio.ByteOrder.LITTLE_ENDIAN).getLong(); }
+    private static long objeto(String clase, String tipo) throws Throwable { long r = reserva(new byte[8]); bien("CoCreateInstance", dll("ole32", "CoCreateInstance", guid(clase), 0, 1, guid(tipo), r)); return lee(r); }
+    private static int metodo(long o, int n, long... a) throws Throwable { long[] t = new long[a.length + 1]; t[0] = o; System.arraycopy(a, 0, t, 1, a.length); return llama(en(lee(lee(o) + 8L * n)), t); }
+    private static int dll(String d, String f, long... a) throws Throwable { Object l = c("SymbolLookup").getMethod("libraryLookup", String.class, c("Arena")).invoke(null, d, arena()); return llama(((java.util.Optional<?>) c("SymbolLookup").getMethod("find", String.class).invoke(l, f)).get(), a); }
+    private static int llama(Object f, long... a) throws Throwable {
+        Class<?> dis = c("MemoryLayout"), fd = c("FunctionDescriptor"), linker = c("Linker"), vl = c("ValueLayout"); Object de = java.lang.reflect.Array.newInstance(dis, a.length), op = java.lang.reflect.Array.newInstance(c("Linker$Option"), 0); Object[] v = new Object[a.length];
+        for (int i = 0; i < a.length; i++) { java.lang.reflect.Array.set(de, i, vl.getField("JAVA_LONG").get(null)); v[i] = a[i]; }
         Object d = fd.getMethod("of", dis, de.getClass()).invoke(null, vl.getField("JAVA_INT").get(null), de);
-        MethodHandle m = (MethodHandle) linker.getMethod("downcallHandle", seg, fd, java.lang.reflect.Array.newInstance(op, 0).getClass()).invoke(linker.getMethod("nativeLinker").invoke(null), f, d, java.lang.reflect.Array.newInstance(op, 0));
-        byte[] b = (s + "\0").getBytes(StandardCharsets.UTF_16LE); Method al = arena.getMethod("allocate", long.class, long.class);
-        Object t = al.invoke(a, (long) b.length, 2L); ((ByteBuffer) seg.getMethod("asByteBuffer").invoke(t)).put(b);
-        Object r = m.invokeWithArguments(t); if (!Integer.valueOf(0).equals(r)) throw new IOException("AppUserModelID " + r);
+        return (Integer) ((MethodHandle) linker.getMethod("downcallHandle", c("MemorySegment"), fd, op.getClass()).invoke(linker.getMethod("nativeLinker").invoke(null), f, d, op)).invokeWithArguments(v);
     }
     // --- el archivo .lnk
     private static final class Sale extends ByteArrayOutputStream {
