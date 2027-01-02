@@ -148,7 +148,7 @@ public class ProgresoExamen {
             if (nota >= Temario.APROBADO_DB) aprob++;
         }
         e.dato(m, "Hechos", hechos + " de " + ex.length());
-        e.dato(m, "Aprobados", aprob + " (se aprueba con " + Temario.APROBADO_DB + " %)");
+        e.dato(m, "Con " + Temario.APROBADO_DB + " % o más", String.valueOf(aprob));
         ultimos(a, e, l);
     }
 
@@ -194,7 +194,7 @@ public class ProgresoExamen {
 
     /** Cada intento en orden (los 30 últimos): altura = nota, verde si aprobó y rojo si no. */
     static void notas(Activity a, Estadisticas e, List<Intento> l, int aprobado) {
-        LinearLayout s = e.seccion("Notas", "Tus últimos intentos, del más antiguo al más reciente. Se aprueba con " + aprobado + " %.");
+        LinearLayout s = e.seccion("Notas", "Tus últimos intentos, del más antiguo al más reciente. " + (aprobado == Temario.APROBADO_DB ? "Meta: " : "Se aprueba con ") + aprobado + " %.");
         int n = Math.min(30, l.size());
         float[][] d = new float[n][2];
         String[] et = new String[n];

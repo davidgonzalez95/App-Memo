@@ -1271,7 +1271,7 @@ public class TemarioActivity extends Activity {
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         contenido.addView(t);
         UI.margen(t, this, 0, 8, 0, 0);
-        contenido.addView(UI.texto(this, pct >= Temario.APROBADO_DB ? "Aprobado (se aprueba con " + Temario.APROBADO_DB + " %)" : "Suspenso (se aprueba con " + Temario.APROBADO_DB + " %)", 14, UI.GRIS));
+        contenido.addView(UI.texto(this, (pct >= Temario.APROBADO_DB ? "Por encima" : "Por debajo") + " del " + Temario.APROBADO_DB + " % que Memo pone como meta. Databricks no publica la nota para aprobar.", 14, UI.GRIS));
         contenido.addView(rotulo("Por secciones del examen", UI.AZUL));
         for (int i = 0; i < 7; i++) {
             if (porS[i][1] == 0) continue;

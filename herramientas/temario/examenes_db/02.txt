@@ -1,359 +1,359 @@
-? A data engineer needs to explain to an auditor how Delta Lake guarantees that a failed write never leaves a table half-updated. Which component records every committed change to a Delta table?
-= The transaction log stored in the _delta_log folder
-- The Hive metastore partition list
-- The Spark UI event timeline
-- The checkpoint folder of the last streaming query
-! Cada escritura de Delta se confirma como una entrada en _delta_log: si no llega a confirmarse, para los lectores no existe. Eso da las transacciones ACID. El checkpoint de streaming es otra cosa (dónde va leyendo un stream).
-@ 2026-10-11
+? A cluster is shared by two teams. One team installs version 2.1 of a Python library on the cluster, and since then the notebooks of the other team fail with an ImportError, because they need version 1.8. Both teams must keep working on the same cluster this week. What is the quickest solution without affecting the other notebooks?
+= Install version 1.8 with %pip in the notebooks that need it
+- Uninstall version 2.1 from the cluster and restart it for both teams
+- Install both versions on the cluster, so that each notebook finds its own
+- Install version 1.8 with an init script that runs when the cluster starts
+! %pip instala la librería solo para ese notebook. Lo que se instala en el clúster o con un init script afecta a todos, y no caben dos versiones a la vez en el mismo entorno.
+@ 2027-01-04
 
-? An analyst wants to compare today's numbers with the content of the Delta table sales.orders exactly as it was at version 12, without changing the table. Which query does this?
-= SELECT * FROM sales.orders VERSION AS OF 12
-- RESTORE TABLE sales.orders TO VERSION AS OF 12
-- SELECT * FROM sales.orders WHERE _version = 12
-- DESCRIBE HISTORY sales.orders VERSION 12
-! Time travel con VERSION AS OF solo lee la versión antigua. RESTORE sí cambia la tabla (la devuelve a esa versión), y DESCRIBE HISTORY solo lista versiones.
-@ 2026-10-12
-
-? A team runs heavy SQL aggregations on large Delta tables and wants them to run faster without rewriting any code. Which Databricks feature speeds up these queries automatically when it is enabled on the compute?
-= Photon, the vectorized query engine
-- Auto Loader with file notifications
-- Delta Sharing
-- Git folders
-! Photon es un motor nativo que ejecuta SQL y DataFrames más rápido sin cambiar el código. Auto Loader es para ingerir ficheros, no para acelerar consultas.
-@ 2026-10-15
-
-? An Auto Loader stream reads CSV files with schema inference. The engineer wants all columns inferred, but amount must always be DECIMAL(10,2) even when the first files look like integers. Which option achieves this?
-= cloudFiles.schemaHints set to "amount DECIMAL(10,2)"
-- cloudFiles.inferColumnTypes set to false
-- cloudFiles.schemaEvolutionMode set to rescue
-- mergeSchema set to true on the writer
-! schemaHints fija el tipo de unas columnas y deja inferir el resto. Poner inferColumnTypes a false hace lo contrario: todo queda como texto.
-@ 2026-10-24
-
-? An Auto Loader stream with schema inference fails to start with an error asking for a location to store the inferred schema. Which option is missing?
-= cloudFiles.schemaLocation
-- checkpointLocation on readStream
-- cloudFiles.format
-- cloudFiles.maxFilesPerTrigger
-! Para inferir y evolucionar el esquema, Auto Loader necesita cloudFiles.schemaLocation, donde guarda el esquema y sus versiones. Muchas veces se usa la misma ruta que el checkpoint, pero la opción que pide es esta.
-@ 2026-10-24
-
-? A notebook must reuse helper functions defined in another notebook, so that the functions are available in the current notebook's Python session. Which command does this?
-= %run ./helpers
-- dbutils.notebook.run("./helpers", 60)
-- %pip install ./helpers
-- import helpers.ipynb
-! %run ejecuta el otro notebook dentro de la misma sesión: sus funciones y variables quedan disponibles. dbutils.notebook.run lo lanza aparte y solo devuelve un texto con dbutils.notebook.exit.
-@ s2
-
-? Files must be read in SQL from a Unity Catalog volume. Which path format points to the folder landing in the volume raw of the schema ingest in the catalog main?
-= /Volumes/main/ingest/raw/landing
-- /Volumes/raw/ingest/main/landing
-- dbfs:/main/ingest/raw/landing
-- /Workspace/main/ingest/raw/landing
-! Las rutas de volúmenes siguen el orden de Unity Catalog: /Volumes/<catálogo>/<esquema>/<volumen>/<carpeta>.
-@ 2026-10-14
-
-? An engineer develops PySpark code in a local IDE and wants to run it against a Databricks cluster, with the IDE's debugger and without copying code into notebooks. What should be used?
-= Databricks Connect
-- Lakeflow Connect
-- Delta Sharing
-- A notebook-scoped library installed with %pip
-! Databricks Connect conecta un IDE local (VS Code, PyCharm…) con el cómputo de Databricks. Lakeflow Connect, con nombre parecido, es para ingerir datos de fuentes externas.
-@ s2
-
-? A pipeline table has a column items of type ARRAY<STRUCT<sku STRING, qty INT>>. The engineer wants one row per element with sku and qty already as separate columns, in a single function call. Which SQL function does this?
-= inline(items)
-- explode(items)
-- flatten(items)
-- array_distinct(items)
-! inline explota el array y abre el struct en columnas en un paso. explode deja una sola columna struct que luego hay que abrir con punto.
-@ 2026-11-06
-
-? After exploding the items array of the orders table, an analyst runs count() to report the number of orders and gets 3 times more than expected. Why?
-= After explode each row is one item, so count() counts order lines, not orders
-- explode duplicates every row three times by design
-- count() also counts NULL arrays twice
-- explode removes the order_id column, so count() is wrong
-! Explotar multiplica filas: una por elemento. Para contar pedidos hay que contar antes de explotar o usar count(DISTINCT order_id).
-@ 2026-11-06
-
-? A bronze column payload contains JSON text such as {"device": {"id": 7}, "temp": "21.5"}. The query must return temp as a DOUBLE without defining a schema. Which expression is correct?
-= payload:temp::double
-- payload.temp::double
-- payload:temp
-- from_json(payload, 'temp DOUBLE')::double
-! El operador : devuelve texto; con ::double se convierte a número. payload.temp no funciona porque la columna es texto, no un struct.
+? A bronze table has a STRING column called payload with JSON text, for example {"order": {"id": 15, "items": [{"sku": "A1", "qty": 2}]}}. New fields appear in this JSON from time to time. A data engineer must fill a silver table with one typed row per item, with the columns order_id, sku and qty. Which sequence of steps produces this result?
+= Parse payload with from_json and a schema, explode order.items, then select the fields
+- Explode payload directly, parse each element with to_json, then select the fields
+- Parse payload with from_json and a schema, then select order.items.sku and order.items.qty
+- Split payload by commas, explode the result, then cast each piece to the right type
+! Primero el texto pasa a estructura con from_json y después explode saca una fila por elemento. Sin explode, order.items.sku devuelve un array por pedido. to_json hace lo contrario.
 @ 2026-11-07
 
-? A silver job must turn a struct column address back into a JSON string before sending it to an external API. Which function does this?
-= to_json(address)
-- from_json(address)
-- parse_json(address)
-- schema_of_json(address)
-! to_json convierte un struct en texto JSON; from_json hace el camino inverso y necesita un esquema.
-@ 2026-11-07
+? A sales department uses Salesforce, and the data team must copy 12 of its objects into Unity Catalog tables every hour. Only changed records should be read after the first load, and deletions in Salesforce should also be handled. The team has two engineers and does not want to write or maintain extraction code. Which option should they choose?
+= A managed connector from Lakeflow Connect for Salesforce
+- A notebook that calls the Salesforce REST API every hour
+- An Auto Loader stream over CSV reports exported from Salesforce
+- A JDBC read with partitionColumn, lowerBound and upperBound
+! Los conectores gestionados de Lakeflow Connect hacen la primera carga y luego solo los cambios, sin código. Las otras tres opciones obligan a mantener la extracción.
+@ 2026-10-27
 
-? A Delta table stores customers as strings like ' Ana ' and 'Ana'. A join with orders on the customer name misses many matches. Which transformation in the bronze-to-silver step fixes this?
-= Apply trim(customer) before writing silver
-- Cast customer to VARCHAR(100)
-- Use try_cast(customer AS STRING)
-- Apply upper(customer) only in the gold layer
-! trim quita los espacios a los lados; sin él, ' Ana ' y 'Ana' son valores distintos y no casan en el join.
-@ 2026-11-10
+? A change feed delivers several versions of the same order during the day. The bronze table has the columns order_id, status, updated_at and ingest_file. The silver table must contain only the latest version of each order, with all its columns. If two versions have the same updated_at, either of them is acceptable. Which approach gives the correct result?
+= Number the rows with ROW_NUMBER per order_id by updated_at descending, and keep number 1
+- Use dropDuplicates(["order_id"]) after sorting the DataFrame by updated_at descending
+- Group by order_id and take max(updated_at), max(status) and max(ingest_file)
+- Use SELECT DISTINCT with order_id, status, updated_at and ingest_file on the bronze table
+! dropDuplicates no garantiza cuál se queda, aunque se ordene antes. El max por columna mezclaría valores de versiones distintas. ROW_NUMBER conserva una fila entera y siempre la más nueva.
+@ 2026-11-24
 
-? A silver table needs a column contact that contains the email when present, otherwise the phone, otherwise the text 'none'. Which expression is correct?
-= coalesce(email, phone, 'none')
-- nvl(email, 'none')
-- when(email.isNull(), phone)
-- concat(email, phone, 'none')
-! coalesce devuelve el primer valor no nulo de izquierda a derecha. when sin otherwise deja NULL en los casos que no cumplen.
-@ 2026-11-11
-
-? A data quality check must list orders whose customer_id does not exist in the customers table. Which PySpark join returns only those orders?
-= orders.join(customers, "customer_id", "left_anti")
-- orders.join(customers, "customer_id", "left")
-- orders.join(customers, "customer_id", "inner")
-- customers.join(orders, "customer_id", "left_anti")
-! left_anti deja solo las filas de la izquierda sin pareja. Con customers a la izquierda daría los clientes sin pedidos, que es otra pregunta.
-@ 2026-11-13
-
-? Two DataFrames have the columns (id, name) and (name, id) respectively. After a.union(b), names appear in the id column. Which call fixes the result?
-= a.unionByName(b)
-- a.union(b).distinct()
-- a.unionAll(b)
-- a.crossJoin(b)
-! union empareja por posición y no avisa; unionByName empareja por nombre de columna. distinct solo quita repetidos.
-@ 2026-11-18
-
-? Daily sales and daily targets both have the columns store and date. The engineer joins them with sales.join(targets, "store") and gets far more rows than days per store. What is the fix?
-= Join on both keys: sales.join(targets, ["store", "date"])
-- Use a left join instead of an inner join
-- Add .distinct() after the join
-- Broadcast the targets table
-! Con menos claves de las necesarias cada venta casa con todos los objetivos de su tienda y las filas se multiplican. distinct no lo arregla, porque las filas combinadas no son iguales.
-@ 2026-11-16
-
-? A notebook runs df.withColumn("total", F.col("qty") * F.col("price")) and in the next cell df.select("total") fails because the column does not exist. What is the cause?
-= The result of withColumn was not assigned back to df
-- withColumn cannot multiply two columns
-- The column must be created with select instead
-- total is a reserved word in Spark
-! Los DataFrames no se modifican: cada operación devuelve uno nuevo. Hay que escribir df = df.withColumn(...).
-@ 2026-11-19
-
-? In the table sales, amount is NULL in some rows. Which pair of results is correct for SELECT count(*), count(amount) FROM sales when there are 10 rows and 3 of them have NULL amount?
-= 10 and 7
-- 10 and 10
-- 7 and 7
-- 7 and 10
-! count(*) cuenta todas las filas; count(columna) no cuenta las que tienen NULL en esa columna.
+? A product manager wants a dashboard tile with the number of different visitors per day over a table of 9 billion events. The exact query takes eight minutes, because it must shuffle all the visitor ids. The manager accepts an error of about 2 %, but wants the tile to refresh in seconds. Which aggregation should the engineer use?
+= approx_count_distinct(visitor_id) grouped by day
+- count(DISTINCT visitor_id) grouped by day
+- count(visitor_id) grouped by day, divided by two
+- size(collect_set(visitor_id)) grouped by day
+! approx_count_distinct guarda un resumen pequeño por grupo en vez de todos los ids, con un error cercano al 5 % por defecto que se puede ajustar con rsd. collect_set guardaría cada id en memoria.
 @ 2026-11-25
 
-? A job writes its result as 200 small files because of the default shuffle partitions. The engineer wants 8 output files and to avoid a full shuffle. Which call should be added before the write?
-= df.coalesce(8)
-- df.repartition(8)
-- spark.conf.set("spark.sql.files.maxPartitionBytes", "8")
-- df.cache()
-! coalesce solo junta particiones vecinas, sin shuffle completo; repartition(8) también da 8 ficheros pero reparte todas las filas de nuevo.
-@ 2026-11-26
-
-? JSON files land in a volume and must be loaded into bronze so that each file is processed exactly once. The table must also feed a silver step that only appends. Which object fits the bronze table?
-= A streaming table defined with STREAM read_files(...)
-- A materialized view over read_files(...)
-- A temporary view over the volume path
-- A standard view with SELECT * FROM json.`/Volumes/...`
-! La streaming table procesa solo lo nuevo, una vez, con su checkpoint. La vista materializada recalcula el resultado y no está pensada para ingerir ficheros de uno en uno.
-@ 2026-12-01
-
-? A table has a CHECK constraint amount >= 0. An INSERT of 1,000 rows contains one row with amount = -5. What happens?
-= The whole INSERT fails and no rows are written
-- 999 rows are written and the bad row is dropped
-- All rows are written and a warning is logged
-- The bad row is written with amount set to NULL
-! Una constraint de Delta rechaza la escritura entera si una sola fila incumple: la transacción no se aplica a medias. Quitar solo la fila mala es lo que hace una expectation con DROP ROW en un pipeline.
-@ 2026-12-02
-
-? A daily job must run a pipeline from Lakeflow Spark Declarative Pipelines as its first step and then a notebook. How should the pipeline step be added?
-= As a Pipeline task that references the pipeline
-- As a notebook task that contains the pipeline's source code
-- As a SQL task that runs REFRESH on each table
-- As a Run Job task pointing to the pipeline ID
-! Para ejecutar un pipeline como paso de un job se usa la tarea de tipo Pipeline. Run Job sirve para lanzar otro job, no un pipeline.
-@ 2026-12-03
-
-? A job has tasks A, B and C. B and C both depend only on A. A succeeds. How do B and C run?
-= In parallel, because they do not depend on each other
-- One after the other in alphabetical order
-- One after the other in the order they were created
-- Only B runs, because a task can have only one dependent
-! En el DAG, las tareas que no dependen entre sí se ejecutan a la vez.
-@ 2026-12-09
-
-? A task is configured with max_retries: 2. It fails on every attempt. How many times does it run in total before the task is marked Failed?
-= 3
-- 2
-- 1
-- 4
-! max_retries N da N+1 intentos: el original más los reintentos.
-@ 2026-12-10
-
-? A condition task checks whether {{tasks.count_rows.values.n}} is greater than 0. The value is 0, so the false branch runs. What happens to the task on the true branch?
-= It is excluded from the run and this is not a failure
-- It fails with Upstream failed
-- It runs anyway after the false branch
-- The whole job run is marked Failed
-! La rama no elegida de un If/else no se ejecuta y no cuenta como fallo.
-@ 2026-12-11
-
-? A job must start every weekday at 06:00 Madrid time. Which Quartz cron schedule is correct?
-= 0 0 6 ? * MON-FRI with timezone_id Europe/Madrid
-- 0 6 * * MON-FRI with timezone_id Europe/Madrid
-- 0 0 6 ? * MON-FRI without timezone_id
-- 6 0 0 ? * MON-FRI with timezone_id Europe/Madrid
-! El cron de Databricks es Quartz y empieza por los segundos: segundos, minutos, horas… Sin timezone_id se usa UTC, que no es la hora de Madrid. La segunda opción es el formato de cron de Linux, de 5 campos.
-@ 2026-12-14
-
-? A supplier drops one file per day in a Unity Catalog volume at a different time between 01:00 and 05:00. A job scheduled at 03:00 sometimes processes an incomplete day. What is the best change?
-= Replace the schedule with a file arrival trigger on the volume
-- Move the schedule to 05:30 every day
-- Use a continuous trigger so the job is always running
-- Add retries with a one-hour interval
-! Cuando los datos llegan a horas variables, el trigger por llegada de ficheros corre justo cuando están. Retrasar el cron funciona pero espera horas los días que llega pronto.
-@ 2026-12-15
-
-? A notebook task must load data for a specific day. The job should be re-run for 1 December without changing code or copying the job. What is the recommended setup?
-= A job parameter fecha read with dbutils.widgets.get, and Run now with different parameters
-- A hard-coded date in the notebook that is edited before each re-run
-- A second job with the date in its name
-- A task value set by the notebook itself
-! Con un parámetro de job se puede lanzar con otro valor sin tocar el código. Copiar el job o editar el notebook es justo lo que se quiere evitar.
-@ 2026-12-16
-
-? An engineer creates a Git folder and wants to clone a private GitHub repository. Before the first clone, what must the engineer configure?
-= Their Git credential, such as a personal access token, in the user settings (Linked accounts)
-- A cluster policy that allows Git access
-- A Unity Catalog storage credential for GitHub
-- A service principal with workspace admin rights
-! Cada usuario guarda su credencial de Git (normalmente un token personal) en Settings › Linked accounts; Databricks actúa en Git como ese usuario.
-@ 2026-12-17
-
-? Two engineers changed the same line of etl/clean.py on different branches. When merging, Git reports a conflict with <<<<<<< and >>>>>>> markers in the file. How is it resolved?
-= Edit the file to keep or combine the right lines, remove the markers and commit
-- Run Reset in the Git folder, which merges both versions automatically
-- Delete the file and pull it again from main
-- Push with force so the newest change wins
-! Un conflicto se resuelve a mano: elegir o combinar las líneas, quitar las marcas y hacer commit. Reset borra los cambios sin commit y no se puede deshacer.
-@ 2026-12-18
-
-? A bundle defines the variable catalog without a default. A team member runs databricks bundle deploy -t dev, and the dev target does not set the variable either. What happens?
-= The deployment fails because the variable has no value
-- The variable is replaced with an empty string
-- The job is deployed and fails only when it runs
-- Databricks uses the name of the target as the value
-! Una variable sin default es obligatoria: si nadie le da valor, el despliegue falla. Por eso conviene ejecutar validate antes.
-@ 2026-12-21
-
-? Five engineers deploy the same bundle to the same dev workspace. The jobs have a nightly schedule. What does mode: development in the dev target do to avoid problems?
-= It prefixes resource names with [dev <user>] and pauses schedules and triggers
-- It deploys only for the first engineer and rejects the rest
-- It runs each job once after deploying to check it
-- It forces all jobs to run as a service principal
-! En modo development cada uno tiene su copia con prefijo [dev usuario] y los horarios en pausa, así no se pisan ni gastan cómputo solos.
-@ 2026-12-23
-
-? A CI pipeline in GitHub Actions must deploy a bundle to production. How should the Databricks CLI authenticate?
-= With a service principal using OAuth, via DATABRICKS_CLIENT_ID and DATABRICKS_CLIENT_SECRET stored as secrets
-- With the personal access token of the team lead stored in the repository
-- With databricks auth login, which opens a browser in the CI runner
-- With no credentials, because bundles run as the workspace admin
-! En CI la identidad es un service principal con OAuth, nunca el token personal de alguien. auth login abre el navegador y sirve para el trabajo interactivo.
-@ 2026-12-24
-
-? A job usually takes 13–15 minutes. Yesterday it succeeded but took 39 minutes. In the Jobs UI, where can the engineer see which task caused the extra time?
-= In the matrix view of the job's runs, which shows the duration of each task per run
-- In the cluster's Event log
-- In DESCRIBE HISTORY of the output table
-- In the job's permissions page
-! La vista de matriz pone una columna por run y una fila por tarea: se ve qué tarea se alargó respecto a lo normal.
-@ 2026-12-25
-
-? A job run shows: ingest Succeeded, transform Failed, publish Upstream failed. After fixing the bug, the team wants to rerun without repeating ingest, which takes an hour. What should they do?
-= Use Repair run, which reruns transform and publish
-- Use Run now, which reuses the output of ingest automatically
-- Rerun only publish, because transform already ran once
-- Delete the run and wait for the next schedule
-! Repair run repite las tareas fallidas y las que dependen de ellas; reutiliza las que acabaron bien. Run now lo repetiría todo.
-@ 2026-12-28
-
-? In the Spark UI, a stage that aggregates 2 TB shows Spill (Disk) of several GB in almost every task, with similar durations across tasks. What is the most appropriate fix?
-= Increase spark.sql.shuffle.partitions (or let AQE size them) so each task handles less data
-- Apply salting to the grouping key
-- Use a bigger driver
-- Call cache() on the input DataFrame
-! Si casi todas las tasks derraman a disco y tardan parecido, las particiones son demasiado grandes. No es skew (no hay una sola task lenta), así que el salting no es lo indicado.
-@ 2026-12-30
-
-? A notebook fails at df.toPandas() on a 600-million-row table, and the message says the Spark driver stopped unexpectedly and is restarting. What is the right fix?
-= Aggregate or write the result to a table instead of bringing all rows to the driver
-- Add more worker nodes to the cluster
-- Increase spark.sql.shuffle.partitions
-- Enable Liquid Clustering on the table
-! toPandas trae todo al driver: es un OOM del driver. Más workers no ayudan, porque el problema no está en los executors.
-@ 2027-01-05
-
-? An external table is created with LOCATION 's3://acme-data/bronze/events'. What must exist in Unity Catalog so that the table can be created at that path?
-= An external location covering that path, backed by a storage credential
-- A managed storage location set on the metastore
-- A volume named events in the bronze schema
-- A Delta Sharing recipient for the bucket
-! Las tablas external tienen que estar dentro de una external location: una ruta registrada en Unity Catalog con su storage credential.
-@ 2027-01-06
-
-? A user has SELECT on the table main.sales.orders but gets a permission error when querying it. The user is not the owner of anything. What is the most likely cause?
-= The user is missing USE CATALOG on main or USE SCHEMA on main.sales
-- SELECT must also be granted on the catalog
-- The table needs a row filter before anyone can query it
-- The user needs MODIFY to read Delta tables
-! Para leer hacen falta las tres llaves: USE CATALOG, USE SCHEMA y SELECT. Con solo SELECT sobre la tabla no basta.
-@ 2027-01-07
-
-? The engineer who created several Unity Catalog tables is leaving the company. The team wants to keep full control of those tables without depending on any single person. What should be done?
-= Transfer ownership of the tables to a group with ALTER TABLE ... OWNER TO
-- Grant ALL PRIVILEGES on the tables to the engineer's manager
-- Drop and recreate the tables under a new name
-- Deny the leaving engineer access with DENY ALL
-! El owner tiene todos los privilegios. Pasar la propiedad a un grupo evita objetos huérfanos. DENY no existe en Unity Catalog.
-@ 2027-01-08
-
-? A column mask function is created for the column phone of type STRING. Which statement about the function is correct?
-= It must return a STRING, the same type as the masked column
-- It must return BOOLEAN to decide whether the value is shown
-- It must return NULL for every user except the owner
-- It can return any type, and Spark casts it automatically
-! La función de una máscara devuelve el mismo tipo que la columna. La que devuelve BOOLEAN es la del row filter.
+? The table hr.people.employees has the column salary. Members of the group hr_managers must see the real value. Everybody else must see NULL, but must still be able to query the other columns of the same table. The company does not want to keep a second copy of the data or change existing queries. Which solution should be used?
+= A column mask that returns salary if is_account_group_member('hr_managers'), else NULL
+- A row filter whose function returns TRUE only if is_account_group_member('hr_managers')
+- A REVOKE of SELECT on the column salary for all the groups other than hr_managers
+- A view without the column salary, with SELECT on it granted to all the other groups
+! La máscara cambia lo que se ve en una columna según quién pregunta, y las consultas siguen igual. El filtro de filas ocultaría filas enteras, y la vista obligaría a cambiar las consultas.
 @ 2027-01-11
 
-? A row filter shows each regional manager only the rows of their region. A manager of region EU runs SELECT count(*) FROM orders. What does the count include?
-= Only the rows that the filter shows to that manager
-- All rows of the table, because count ignores row filters
-- All rows, but with the hidden ones as NULL
-- Nothing: aggregations are blocked on filtered tables
-! Las filas ocultas no existen para ese usuario: tampoco cuentan en count, agregaciones ni joins.
-@ 2027-01-12
+? A bundle defines one job. In dev, the job must write to the catalog dev_sales and use a small cluster. In prod, it must write to the catalog prod_sales and use a cluster with eight workers. Everything else is the same, and the team wants a single definition of the job. How should the bundle be written?
+= Define the job once with variables, and set their values for each target in databricks.yml
+- Define the job twice, once per target, and delete the one that is not needed before deploying
+- Keep two branches in Git, each one with its own databricks.yml, and merge them every month
+- Define the job once with the prod values, and edit it in the dev workspace after each deploy
+! Un solo código y los valores que cambian, en variables u overrides de cada target. Dos copias o dos ramas acaban siendo distintas con el tiempo.
+@ 2026-12-22
 
-? Hundreds of tables in the catalog crm have email columns, and more tables are added each week. Security wants emails masked for everybody except the group privacy, with no per-table work. What is the recommended approach?
-= Tag the email columns with a governed tag and create an ABAC policy on the catalog that applies a mask to columns with that tag
-- Run ALTER TABLE ... ALTER COLUMN email SET MASK on every table every week
-- Create a view per table that hides the email column
-- REVOKE SELECT on all tables from everyone except privacy
-! Una política ABAC en el catálogo actúa sobre las columnas con la etiqueta, también en tablas futuras. Poner la máscara tabla a tabla deja huecos cuando alguien se olvida.
+? A company keeps one metastore for its European region. The analytics team must be able to create tables and volumes for its own projects, while the finance team must not see that those projects exist. Both teams use the same workspace, and the platform team does not want to manage permissions table by table. Which design fits best?
+= One catalog per team, with USE CATALOG and the create privileges granted to each team's group
+- One shared schema for both teams, with SELECT granted on every table to the right group
+- One metastore per team in the same region, with the workspace attached to both metastores
+- One catalog for both teams, with table names prefixed by team, and USE CATALOG granted to all users
+! El catálogo es la primera barrera de aislamiento y los permisos se heredan hacia abajo. Un workspace solo se une a un metastore, y lo normal es uno por región.
+@ 2026-10-13
+
+? A Lakeflow Job has the tasks ingest, validate, load_gold and cleanup. cleanup removes temporary files, and it must run at the end in every case, even if validate or load_gold fails. load_gold must run only when validate succeeds. An engineer sets cleanup to depend on load_gold. Which additional setting is needed for cleanup?
+= Set its Run if condition to All done
+- Set its Run if condition to All succeeded
+- Set its Run if condition to At least one failed
+- Set its number of retries to 3
+! All succeeded es lo normal y haría que cleanup no corriera tras un fallo. At least one failed solo correría cuando algo falla. All done corre siempre que lo anterior haya terminado.
+@ 2026-12-09
+
+? Four engineers work on the same bundle and deploy it to one shared dev workspace. After each deployment, they find that the job of a colleague has been replaced, and that the nightly schedules also start in dev. The team wants each person to have a separate copy and no automatic runs in dev. Which change solves both problems?
+= Set mode: development in the dev target
+- Set mode: production in the dev target
+- Add one target per engineer with its own host
+- Run databricks bundle destroy before each deploy
+! En modo development, los recursos llevan delante el nombre de quien despliega y los horarios y triggers quedan en pausa. El modo production hace lo contrario: comprueba que todo esté listo para funcionar solo.
+@ 2026-12-23
+
+? A notebook task calls a partner API and normally finishes in 6 minutes. About once a week the API stops answering, and the task hangs for hours until somebody cancels it by hand. When the task is started again, it always works. The engineer wants the job to recover without human help. Which configuration should be set on the task?
+= A timeout of about 15 minutes and at least one retry
+- A retry policy of 5 attempts and no timeout
+- A duration warning of 15 minutes and an email to the team
+- A timeout of 15 minutes and a Run if of All done
+! Mientras la tarea está colgada no ha fallado, así que los reintentos solos no saltan. El timeout la corta y el reintento la vuelve a lanzar. El aviso de duración solo informa.
+@ 2026-12-10
+
+? A nightly job failed after two hours. Its first task, which takes 100 minutes, succeeded, and the second one failed because of a missing permission. Three more tasks depend on the second one and were not run. The permission has now been granted. The team wants to finish the night's run as quickly as possible, without loading the same data again. What should they do?
+= Use Repair run, which runs the failed task and the ones that depend on it
+- Use Run now, which continues from the last task that succeeded
+- Clone the job, delete the first task, and start the copy by hand
+- Use Run now with different parameters, and then cancel the first task by hand
+! Repair run vuelve a ejecutar solo lo que falló y lo que se saltó, dentro de la misma ejecución. Run now empieza el job entero otra vez.
+@ 2026-12-28
+
+? A retail company has four types of work on Databricks: a nightly ETL job that runs for 50 minutes, exploratory notebooks shared by three engineers during the day, dashboards queried in short bursts by 40 analysts, and occasional model training on GPUs. Finance wants to lower the cost of the nightly ETL job, which now runs on the engineers' shared cluster. The job needs a custom Spark setting that serverless compute does not support. Which change meets these requirements?
+= Run the ETL job on a job cluster that is created for the run and ends with it
+- Run the ETL job on the serverless SQL warehouse that the analysts already use
+- Keep the shared all-purpose cluster and raise its auto-termination to 120 minutes
+- Move the ETL job to serverless jobs compute and drop the shared all-purpose cluster
+! El all-purpose cuesta más por DBU que el job compute. El job cluster nace y muere con la ejecución y admite configuración propia de Spark. Serverless quedaría bien, pero el enunciado dice que no admite ese ajuste.
+@ 2026-10-17
+
+? An external table, finance.raw.invoices, points to a folder in cloud storage that is registered as an external location. An engineer runs DROP TABLE on it by mistake. The files are also read by a tool outside Databricks. What is the situation after the command, and how can the table be recovered?
+= The files are still there, and the table can be created again over the same LOCATION
+- The files are deleted after seven days, and UNDROP TABLE is the only way to keep them
+- The files were deleted at once, and they must be loaded again from the source system
+- The files were moved to managed storage, and the table must be created again from there
+! En una tabla external, DROP borra solo el registro en Unity Catalog, no los archivos. En una managed, los archivos sí se acaban borrando. UNDROP también serviría aquí, pero no porque los archivos peligren.
+@ 2027-01-06
+
+? A query joins a fact table of 600 GB with a store table of 40 MB. The query plan shows a SortMergeJoin, and the stage spends most of its time in shuffle. The cluster uses the default value of 10 MB for spark.sql.autoBroadcastJoinThreshold, and each executor has plenty of free memory. The engineer wants to remove the shuffle of the large table in this query only. What should the engineer do?
+= Wrap the store DataFrame with broadcast() in the join
+- Wrap the fact DataFrame with broadcast() in the join
+- Repartition both DataFrames by the join key before the join
+- Raise spark.sql.shuffle.partitions for the whole session
+! La tabla pequeña supera el umbral de 10 MB y no se difunde sola. Con broadcast() se copia a cada executor y la grande no se mueve. Repartir las dos por la clave es, justo, otro shuffle.
+@ 2026-11-17
+
+? A team must load three sources into Unity Catalog: an on-premises SQL Server database with change tracking, CSV files that a partner drops in cloud storage at any time, and a small public REST API that returns 200 currency rates per day. The team prefers the option with the least maintenance for each source. Which combination should they choose?
+= Lakeflow Connect for SQL Server, Auto Loader for the CSV files, a scheduled notebook for the API
+- JDBC for SQL Server, COPY INTO for the CSV files, Auto Loader for the API
+- Lakeflow Connect for SQL Server, a JDBC read for the CSV files, a managed connector for the API
+- Auto Loader for SQL Server, Auto Loader for the CSV files, a scheduled notebook for the API
+! SQL Server tiene conector gestionado; los archivos que caen a cualquier hora son para Auto Loader; y una API pequeña y sin conector se resuelve con un notebook programado. Auto Loader solo lee archivos.
+@ 2026-11-04
+
+? A gold job of the finance team reads silver.orders and silver.refunds. These tables are written by two jobs of another team, which finish at different times each night, and sometimes two hours late. The gold job is scheduled at 04:00 and has used old data three times this month. The finance team cannot edit the other team's jobs. Which solution is the most reliable?
+= A table update trigger on both tables, set to start when all of them are updated
+- A table update trigger on both tables, set to start when any of them is updated
+- A later schedule for the gold job, at 07:00, with two retries
+- A Run Job task at the end of the gold job that starts both silver jobs
+! Lo que importa es que los datos estén listos, no la hora. Con «all» espera a las dos tablas; con «any» arrancaría con una sin actualizar. Retrasar la hora solo hace el fallo menos frecuente.
+@ 2026-12-15
+
+? A job must load 120 tables with the same notebook. The list of tables is stored in a control table and changes every week. The tables are independent, no more than 10 should be loaded at the same time, and a failure in one table must not require loading the others again. Which design should be used?
+= A For each task over the list, with concurrency 10, that runs the notebook with the table name
+- One notebook task that reads the list, loops over it in Python and loads the tables one after the other
+- 120 notebook tasks without dependencies, edited by hand each week from the control table
+- An If/else condition task that checks each table name and then starts the right notebook
+! For each recibe la lista, lanza el mismo notebook por elemento, limita cuántos van a la vez y permite reparar solo las iteraciones que fallaron. If/else elige entre dos caminos, no repite.
+@ 2026-12-11
+
+? A daily job aggregates web events by customer_id. Last week it took 18 minutes, and today it took 70. In the Spark UI, the slow stage has 200 tasks. The median task takes 25 seconds and reads 110 MB of shuffle data, while the longest one takes 48 minutes and reads 41 GB. The number of input rows is almost the same as last week. No task has failed, the cluster is the same, and CPU use is low on all workers except one. The team has learned that a new corporate customer now produces a large share of the events. Adaptive query execution is enabled, but its skew handling applies to joins. Which action addresses the cause?
+= Aggregate in two steps with a salted key, so that the large customer is split between tasks
+- Add more workers to the cluster, so that the 200 tasks can run at the same time
+- Increase the memory of the driver, so that the largest partition can be collected and aggregated
+- Reduce spark.sql.shuffle.partitions to 50, so that the data is shared more evenly
+! Una tarea con 41 GB frente a 110 MB de mediana es data skew: un solo cliente cae entero en una tarea. Más workers no la dividen. Con la sal se agrega por partes y luego se suman los resultados.
+@ 2026-12-29
+
+? A data engineer reads a PostgreSQL table in parallel with partitionColumn set to id, lowerBound 1, upperBound 1,000,000 and numPartitions 10. The source table has ids up to 5,000,000. A colleague is worried that rows with an id above 1,000,000 will be missing in the result. What actually happens?
+= All rows are read, but the last partition gets every id from about 900,000 upwards
+- Only the rows with an id up to 1,000,000 are read, and no error is shown
+- The read fails, because upperBound is lower than the maximum id of the table
+- All rows are read, and Spark adds new partitions until each one of them has the same size
+! Los límites solo sirven para calcular los cortes, no filtran. El problema real es el reparto: la última partición se lleva más de cuatro millones de filas.
+@ 2026-10-30
+
+? A new analyst belongs to the group marketing. The group has SELECT on the table prod.crm.campaigns. When the analyst queries the table, Unity Catalog returns a permission error. The analyst can see other catalogs, and the same query works for the owner of the table. The group should get only what it needs to read this table. Which privileges are missing?
+= USE CATALOG on prod and USE SCHEMA on prod.crm
+- USE CATALOG on prod and SELECT on prod.crm
+- MODIFY on prod.crm.campaigns and USE SCHEMA on prod.crm
+- ALL PRIVILEGES on prod.crm and BROWSE on prod
+! Para leer hacen falta tres cosas: USE CATALOG, USE SCHEMA y SELECT. Dar SELECT en el esquema abriría todas sus tablas, y seguiría faltando USE SCHEMA.
+@ 2027-01-07
+
+? A table of 5 TB is partitioned by event_date and is read by two groups: one filters by customer_id, and the other by device_type and event_date. Queries by customer_id are slow because they open files in every partition. New access patterns are expected next year, and the team does not want to rewrite the whole table each time the patterns change. What should the engineer recommend?
+= Use a table with Liquid Clustering on the filter columns
+- Add customer_id as a second partition column, below event_date
+- Keep the partitions and run OPTIMIZE with ZORDER BY on event_date
+- Keep the partitions and create one copy of the table for each group
+! Liquid Clustering sustituye a las particiones y a Z-order, y sus columnas se cambian sin reescribir lo que ya hay. Particionar por customer_id crearía muchísimos archivos pequeños.
+@ 2026-12-31
+
+? A pipeline in Lakeflow Spark Declarative Pipelines fills a silver table of payments. The team has three rules. Rows without payment_id must never reach silver. Rows with an unusual currency must be kept, but counted in the quality metrics. If a row has a negative balance, the whole update must stop, because it means that the source is corrupt. Which expectations match the three rules, in that order?
+= expect_or_drop, expect, expect_or_fail
+- expect_or_fail, expect_or_drop, expect
+- expect, expect_or_drop, expect_or_fail
+- expect_or_drop, expect_or_fail, expect
+! expect_or_drop descarta la fila, expect la deja pasar y solo la cuenta, y expect_or_fail para la actualización.
+@ 2026-12-02
+
+? A CI pipeline deploys a bundle each time a change is merged to main. Last week, a mistake in the indentation of databricks.yml was discovered only after the deployment to prod had started. The team wants the pipeline to find this kind of mistake early, before anything changes in a workspace. Which command should be added as the first step?
+= databricks bundle validate -t prod
+- databricks bundle deploy -t dev
+- databricks bundle run -t prod
+- databricks bundle summary -t dev
+! validate comprueba la configuración sin desplegar nada. deploy en dev ya cambia un workspace y, además, no comprueba los valores propios de prod.
+@ 2026-12-24
+
+? A silver DataFrame has the columns customer_id, email, phone and country. Rows without customer_id are useless and must be removed. A missing country must become 'UNKNOWN'. Missing emails and phones are normal and must stay as NULL, because a later report counts them. Which code meets all three requirements?
+= df.dropna(subset=["customer_id"]).fillna({"country": "UNKNOWN"})
+- df.dropna(how="any").fillna({"country": "UNKNOWN"})
+- df.fillna("UNKNOWN").dropna(subset=["customer_id"])
+- df.dropna(how="all").fillna("UNKNOWN", subset=["country", "customer_id"])
+! dropna con subset mira solo customer_id, y fillna con un diccionario toca solo country. how="any" borraría a quien no tenga email, y fillna("UNKNOWN") rellenaría también email, phone y customer_id.
+@ 2026-11-11
+
+? A gold report joins five silver tables and aggregates 300 million rows. About 60 analysts open it many times each morning through a SQL warehouse, and the silver tables change only once per night. The result must always match the silver data after the nightly load, and the team does not want to write its own refresh logic. Which object should the engineer create in Unity Catalog?
+= A materialized view over the silver tables, refreshed after the nightly load
+- A standard view over the silver tables, so that the results are always current
+- A temporary view created each morning by the first analyst who opens the report
+- A streaming table that reads the five silver tables with append-only streams
+! La vista materializada guarda el resultado y al refrescar recalcula lo que haga falta. La vista normal repetiría el join en cada apertura, y la temporal solo existe en su sesión.
+@ 2026-11-30
+
+? Two monthly files were loaded in two DataFrames. The first one has the columns id, amount and currency. The second one has the columns amount, id and channel, in that order. The engineer needs one DataFrame with all rows, where each value is in its own column, and where a column that is missing in one month contains NULL. Which code does this?
+= df1.unionByName(df2, allowMissingColumns=True)
+- df1.union(df2).dropDuplicates(["id"])
+- df1.join(df2, on=["id", "amount"], how="inner")
+- df1.unionByName(df2).fillna({"channel": None})
+! union une por posición y mezclaría id con amount. unionByName une por nombre, y allowMissingColumns pone NULL donde falta la columna; sin esa opción, da error.
+@ 2026-11-18
+
+? An analyst team that only works in SQL receives around 50 Parquet files per day in an S3 folder that is registered as an external location. The files must be added to an existing Unity Catalog table by a scheduled query. If the query is run twice by mistake, no row may be loaded twice. The team does not want to manage checkpoints. Which solution meets these requirements?
+= A COPY INTO statement that targets the table and reads from the folder
+- An INSERT INTO statement that selects all rows from read_files over the folder
+- An Auto Loader stream in Python with the availableNow trigger
+- A CREATE OR REPLACE TABLE statement that selects the files of the day
+! COPY INTO recuerda qué archivos ya cargó en esa tabla, así que repetirlo no duplica nada. Auto Loader también, pero pide código y un checkpoint. INSERT INTO cargaría otra vez los archivos.
+@ 2026-10-22
+
+? An engineer changes a notebook in a Databricks Git folder on the branch feature/tax. The company requires that another person reviews each change before it reaches main, and production jobs run only from main. The engineer has finished and tested the change in the workspace. What are the next steps?
+= Commit and push the branch, open a pull request in the Git provider, and merge it after review
+- Commit the change, switch the Git folder to main, and push main to the Git provider
+- Pull main into the Git folder, which sends the change to the reviewers automatically
+- Share the notebook with the reviewer and copy the code to the production folder after approval
+! Desde el Git folder se hace commit y push de la rama; la pull request y su revisión viven en el proveedor de Git. Pull trae cambios, no los envía.
+@ 2026-12-18
+
+? An engineer loads a PostgreSQL table of 400 million rows with spark.read.format("jdbc") into a Delta table. The cluster has 32 cores, but the Spark UI shows one single task that runs for three hours while the other cores are idle. The table has a numeric primary key called id with evenly distributed values between 1 and 400,000,000. Which change makes the read use the whole cluster?
+= Set partitionColumn to id, with lowerBound, upperBound and numPartitions
+- Set fetchsize to 400,000,000 so that all rows arrive in one round trip
+- Call repartition(32) on the DataFrame right after the JDBC read has finished
+- Raise spark.sql.shuffle.partitions to 400 before the JDBC read
+! Sin esas cuatro opciones, JDBC lee por una sola conexión y en una sola tarea. repartition reparte los datos después de haberlos leído, cuando el tiempo ya se ha perdido.
+@ 2026-10-29
+
+? A job has a first task, count_rows, that calculates how many new rows arrived. If the number is greater than zero, the tasks transform and publish must run. Otherwise, only a small task that writes a log entry must run. The engineer wants to see this decision in the job graph. How should it be built?
+= Set a task value in count_rows and read it in an If/else condition task with two branches
+- Set a job parameter in count_rows and read it at the start of every other notebook
+- Raise an exception in count_rows when the number is zero, and use retries in transform
+- Use a For each task over the number of rows, with transform as the nested task
+! count_rows publica el número con taskValues.set y la tarea If/else lo compara: una rama para verdadero y otra para falso, visibles en el grafo. Los parámetros del job no se cambian desde una tarea.
+@ 2026-12-11
+
+? A bundle deploys an ETL job to production. One task needs the password of an external database. The security team does not allow passwords in Git, in the bundle files, or in the output of the jobs. The password is different in dev and in prod, and it changes every 90 days. What should the engineer do?
+= Store the password in a secret scope per environment, and pass only the scope name as a variable
+- Store the password in a bundle variable, and give its value with --var in each deployment
+- Store the password in databricks.yml, and exclude the file with .gitignore in the repository
+- Store the password in a job parameter, and update its default value in the jobs UI every 90 days
+! El código lee el secreto con dbutils.secrets.get y el bundle solo lleva el nombre del scope de cada entorno. Un parámetro o una variable con la clave se ve en la configuración del job.
+@ 2027-01-29
+
+? During an audit, the security team asks who read the table prod.finance.salaries in the last 30 days and which dashboards depend on it. The account has Unity Catalog and system tables enabled, and the auditors can write SQL. They do not want to install anything. Where can they find both answers?
+= In the audit logs and lineage data of the system.access schema
+- In the transaction log of the table, with DESCRIBE HISTORY
+- In the information_schema of prod, in the table of privileges
+- In the run history of the jobs that write to the table
+! system.access.audit registra quién accedió y las tablas de linaje dicen qué depende de ella. DESCRIBE HISTORY solo enseña escrituras, y los privilegios dicen quién puede leer, no quién leyó.
+@ 2027-01-26
+
+? An aggregation over 2 TB of data runs with spark.sql.shuffle.partitions set to 200 and adaptive query execution disabled by a cluster policy. In the Spark UI, each of the 200 shuffle tasks handles about 10 GB, all tasks take a similar time, and most of them spill to disk. The team cannot change the size of the cluster. Which action should be tried first?
+= Raise spark.sql.shuffle.partitions so that each task handles much less data
+- Lower spark.sql.shuffle.partitions so that fewer tasks compete for memory
+- Add a salt to the grouping key, because one key holds most of the rows
+- Raise spark.sql.autoBroadcastJoinThreshold so that the aggregation avoids a shuffle
+! 2 TB entre 200 son 10 GB por tarea, demasiado. Con más particiones, cada una cabe en memoria. Las tareas duran parecido, así que no hay skew y la sal no arregla nada.
+@ 2026-11-26
+
+? An Auto Loader stream with schema inference writes to a bronze table and runs as a scheduled Lakeflow Job without retries. Last night the supplier added a field called discount_code to its JSON files. This morning the job shows as failed with an UnknownFieldException. Nobody has changed the code, and the team wants the new column in bronze. What should the engineer do?
+= Run the job again, because the new column was already added to the stored schema
+- Delete the checkpoint and the schema location, and then load all files again
+- Set cloudFiles.schemaEvolutionMode to rescue and read the field from _rescued_data
+- Add discount_code to the table with ALTER TABLE and set the evolution mode to none
+! Con addNewColumns, el modo por defecto, el stream falla a propósito una vez, guarda el esquema con la columna nueva y sigue al reiniciarlo. Por eso conviene poner reintentos en el job.
+@ 2026-10-25
+
+? A hospital group receives laboratory results from 30 clinics. Each clinic uploads its files to the same Unity Catalog volume when its own process ends, which can be at any time between 20:00 and 06:00. At the moment, a Lakeflow Job is scheduled every 10 minutes to look for new files. Most runs find nothing, but the cluster starts every time, and the bill is growing. Doctors want to see the results as soon as possible after the upload. Uploads from one clinic take a few minutes and contain many files, and the team prefers one run per upload. Which trigger should be configured?
+= A file arrival trigger on the volume, with a wait after the last change
+- A table update trigger on the bronze table that the job writes to
+- A continuous trigger, so that a new run starts when the last one ends
+- A scheduled trigger at 06:00, when all the clinics have finished
+! El trigger de llegada de archivos solo lanza el job cuando hay algo nuevo, y la espera tras el último cambio junta los archivos de una misma subida. Un trigger sobre la tabla que escribe el propio job no tiene sentido.
+@ 2026-12-14
+
+? An engineer converted an external Delta table to a managed one with ALTER TABLE ... SET MANAGED. Three days later, the owner of an external tool reports that the tool needs the table in its original location. The team wants the table to be external again, with the data that has been written since then. What should the engineer do?
+= Run ALTER TABLE ... UNSET MANAGED, which works within 14 days of the conversion
+- Run RESTORE TABLE to the version before the conversion, and then VACUUM the table
+- Run DROP TABLE, and then create an external table over the original location
+- Run ALTER TABLE ... SET LOCATION with the path of the original folder
+! UNSET MANAGED deshace la conversión durante 14 días y conserva lo escrito después. Al borrar la tabla y crearla de nuevo sobre la carpeta antigua, se perderían los datos de esos tres días.
+@ 2027-01-06
+
+? A notebook filters a table of 900 million rows, calls collect() on the result, and then loops over the rows in Python. It worked in tests with a small sample. In production, the cell fails and the message says that the driver ran out of memory. The executors show no errors. Which change is the best long-term solution?
+= Rewrite the loop as DataFrame operations and save a table
+- Replace collect() with toPandas() and keep the loop over the rows
+- Add more workers, so that the rows are spread over more executors
+- Call cache() on the filtered DataFrame before calling collect()
+! collect() lleva todas las filas al driver, y toPandas() hace lo mismo. Más workers no dan memoria al driver. Lo duradero es que el trabajo lo hagan los executors.
+@ 2027-01-05
+
+? A bank has 900 tables in the catalog retail, and new ones are created every week by different teams. Columns with personal data already carry the governed tag pii. Security wants all these columns masked for everybody except the group privacy_office, including the columns of future tables, without asking each team to do anything else than tagging. Which solution meets the requirement?
+= An ABAC column mask policy on the catalog for the columns tagged pii
+- A column mask set with ALTER TABLE on each table, added by a job every night
+- A row filter policy on each schema that matches the tables tagged with pii
+- A dynamic view for each table that hides the tagged columns from other groups
+! Una política ABAC en el catálogo llega a todas sus tablas, también a las futuras, y actúa por etiqueta. El job nocturno dejaría cada tabla nueva sin proteger hasta esa noche.
 @ 2027-01-13
 
-? A compliance officer asks where a gold table's data comes from, down to the upstream tables and the notebooks or jobs that wrote it. Which Unity Catalog capability answers this without extra setup?
-= Data lineage, captured automatically and shown in Catalog Explorer
-- DESCRIBE HISTORY on the gold table only
-- The Spark UI of the last run
-- SHOW GRANTS on the gold table
-! Unity Catalog guarda el linaje de forma automática (tablas, columnas, notebooks y jobs) y se ve en Catalog Explorer. DESCRIBE HISTORY solo dice qué operaciones cambiaron esa tabla.
-@ s7
+? A stream must load files from cloud storage as soon as possible during business hours, but the finance team now asks to lower the cost: it is enough if the data is at most four hours old. The engineer wants to keep the exactly-once guarantees and the existing code as far as possible. Which change should be made?
+= Use trigger(availableNow=True) and schedule the job every four hours
+- Use trigger(processingTime="4 hours") and keep the cluster always running
+- Replace readStream with read and schedule a full load every four hours
+- Delete the checkpoint after each run and schedule the job every four hours
+! availableNow procesa lo pendiente y se para, así que el cómputo solo se paga durante la carga, y el checkpoint evita duplicados. Con processingTime el clúster sigue encendido entre medias.
+@ 2026-10-20
+
+? A table of customer orders lives in Unity Catalog. An engineer finds that a job overwrote it with wrong data at 03:10 this morning. Since then, a second job has already appended 20,000 correct rows at 05:00. The engineer wants to inspect how the table looked just before the overwrite, without changing the current table or blocking the jobs that write to it. Which action should the engineer take?
+= Query the table with VERSION AS OF, using the version before the overwrite
+- Run RESTORE TABLE to the version before the overwrite, then query the table
+- Run VACUUM with a short retention so that only the old version stays readable
+- Run a DEEP CLONE of the current table and delete the rows loaded after 03:10
+! Time travel solo lee: no cambia la tabla. RESTORE la cambiaría y dejaría fuera las 20.000 filas de las 05:00. El número de versión sale de DESCRIBE HISTORY.
+@ 2026-10-12
+
+? A Lakeflow Job that loads the sales tables runs as the engineer who created it. When that engineer changed teams, the permissions were removed and the job failed for two nights. The platform team wants the job to keep working when people leave, with access only to the sales schema. What should they do?
+= Run the job as a service principal with privileges on the sales schema
+- Run the job as the workspace admin, who already has access to all the schemas
+- Give the sales privileges back to the engineer and add a comment in the job
+- Transfer the job to another engineer of the team each time that somebody leaves
+! Un service principal no es una persona, así que no cambia de equipo, y se le dan solo los permisos del esquema de ventas. Pasar el job a otra persona repite el problema.
+@ 2027-01-21
+
+? A logistics company receives about 3 million small JSON files per day in one cloud storage folder, and the folder already holds more than 200 million files. An Auto Loader stream loads them into a bronze table every 15 minutes. The stream works, but most of each run is now spent finding new files, and the storage account shows a high cost for list operations. The schema of the files is stable. Which change addresses the cause?
+= Switch the stream from directory listing to file notification mode
+- Increase cloudFiles.maxFilesPerTrigger so that each batch reads more files
+- Set cloudFiles.schemaEvolutionMode to none so that the schema is not checked
+- Replace the stream with a COPY INTO statement that runs every 15 minutes
+! El tiempo se va en listar la carpeta. Con notificaciones, la nube avisa de cada archivo nuevo y no hay que listar. COPY INTO también lista y se lleva peor con millones de archivos.
+@ 2026-10-26
+
+? An engineer joins orders (80 million rows) with customers (2 million rows) on customer_id using a left join. The result has 83 million rows, although the engineer expected exactly one row per order. The column customer_id is never NULL in orders. What is the most likely cause, and how can it be confirmed?
+= Some customer_id values are repeated in customers; group customers by it and look for count > 1
+- Some orders have no match in customers; count the rows with NULL in the customer columns
+- The left join became a cross join; look for BroadcastNestedLoopJoin in the query plan
+- Some orders are repeated in the orders table; compare its count(*) with the number of rows in the result
+! En un left join, una fila de la izquierda sale tantas veces como coincidencias tenga. Las que no tienen pareja salen una vez, con NULL. Si sobran filas, la clave se repite en la derecha.
+@ 2026-11-13
+
+? A bronze table stores the column order_ts as STRING. Most values look like 2026-11-03 14:05:00, but one shop sends 03/11/2026 14:05. The silver table needs a TIMESTAMP column. Rows with a format that nobody expects must not stop the load, and they must be easy to find later. The cluster runs with ANSI mode enabled. Which expression should be used?
+= coalesce(try_to_timestamp(order_ts), try_to_timestamp(order_ts, 'dd/MM/yyyy HH:mm'))
+- coalesce(to_timestamp(order_ts), to_timestamp(order_ts, 'dd/MM/yyyy HH:mm'))
+- CAST(regexp_replace(order_ts, '/', '-') AS TIMESTAMP)
+- coalesce(CAST(order_ts AS TIMESTAMP), current_timestamp())
+! Con ANSI, to_timestamp y CAST dan error si el valor no encaja. Las versiones try_ devuelven NULL, coalesce prueba el segundo formato, y lo que no se reconoce queda en NULL y se encuentra fácil.
+@ 2026-11-10

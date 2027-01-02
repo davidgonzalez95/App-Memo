@@ -1314,7 +1314,117 @@ public class ExamenActivity extends Activity {
         return sb.toString().trim();
     }
 
+    boolean pausado;                       // el audio de «sonando» está en pausa
+    View barraAudio;                       // barra y tiempo del audio que suena
+    TextView tiempoAudio;
+    final Runnable ticAudio = new Runnable() { @Override public void run() {
+        if (sonando == null || reproductor == null || pausado || barraAudio == null) return;
+        int ms = reproductor.getCurrentPosition();
+        tiempoAudio.setText(tiempos(sonando, ms));
+        barraAudio.invalidate();
+        barraAudio.postDelayed(this, 250);
+    } };
+
+    static String minutos(int ms) { return ms / 60000 + ":" + String.format(Locale.ROOT, "%02d", ms / 1000 % 60); }
+
+    String tiempos(String id, int ms) {
+        int d = Hoeren.dura(this, id);
+        return d <= 0 ? "" : ms < 0 ? minutos(d) : minutos(Math.min(ms, d)) + " / " + minutos(d);
+    }
+
+    /** El audio como en un reproductor: el mando, el nombre con las escuchas, el tiempo y por dónde va. En el ordenador, el botón de siempre. */
     View botonAudio(final Examen.Audio a) {
+        if (ancha) return botonAncho(a);
+        final int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0, quedan = a.veces - usadas;
+        final boolean mio = a.id.equals(sonando), graba = mio && reproductor != null, suena = mio && !pausado;
+        final boolean gastado = !entregado && quedan <= 0 && !mio;
+        final int dura = Hoeren.dura(this, a.id);
+        LinearLayout f = UI.fila(this);
+        f.setGravity(Gravity.CENTER_VERTICAL);
+        final int color = gastado ? UI.LINEA : UI.ACENTO, dentro = gastado ? UI.GRIS : UI.azul && !UI.suizo ? android.graphics.Color.parseColor("#0B2E1C") : android.graphics.Color.WHITE;
+        View mando = new View(this) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas c) {
+                float w = getWidth(), h = getHeight(), x = w / 2, y = h / 2, u = w / 44f;
+                p.setColor(color);
+                c.drawCircle(x, y, w / 2, p);
+                p.setColor(dentro);
+                if (suena && graba && !Plataforma.ORDENADOR) {          // pausa
+                    c.drawRect(x - 7 * u, y - 8 * u, x - 2.5f * u, y + 8 * u, p);
+                    c.drawRect(x + 2.5f * u, y - 8 * u, x + 7 * u, y + 8 * u, p);
+                } else if (suena) c.drawRect(x - 7 * u, y - 7 * u, x + 7 * u, y + 7 * u, p);   // parar
+                else {
+                    android.graphics.Path q = new android.graphics.Path();
+                    q.moveTo(x - 5.5f * u, y - 9 * u);
+                    q.lineTo(x + 9.5f * u, y);
+                    q.lineTo(x - 5.5f * u, y + 9 * u);
+                    q.close();
+                    c.drawPath(q, p);
+                }
+            }
+        };
+        f.addView(mando, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
+        LinearLayout c = UI.columna(this);
+        LinearLayout r = UI.fila(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        String nombre = a.titulo != null ? a.titulo : "Audio";
+        String est = mio && pausado ? "en pausa" : entregado ? "" : suena ? (a.veces == 1 ? "sonando" : "vez " + Math.max(1, usadas) + " de " + a.veces)
+                : gastado ? "oído" : usadas == 0 ? (a.veces == 1 ? "1 vez" : a.veces + " veces")
+                : quedan == 1 ? "queda 1 vez" : "quedan " + quedan + " veces";
+        TextView n = UI.texto(this, nombre, 15.5f, gastado ? UI.GRIS : UI.TINTA);
+        n.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        r.addView(n);
+        TextView e = UI.texto(this, est, 13, UI.GRIS);
+        r.addView(e, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        UI.margen(e, this, 10, 0, 8, 0);
+        TextView ti = UI.texto(this, tiempos(a.id, graba ? reproductor.getCurrentPosition() : -1), 13, UI.GRIS);
+        r.addView(ti);
+        c.addView(r, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        View barra = new View(this) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas cv) {
+                float w = getWidth(), g = UI.dp(ExamenActivity.this, 3), y = (getHeight() - g) / 2;
+                p.setColor(UI.LINEA);
+                cv.drawRoundRect(0, y, w, y + g, g / 2, g / 2, p);
+                if (!graba || reproductor == null || dura <= 0 || !a.id.equals(sonando)) return;
+                float x = w * Math.min(1f, reproductor.getCurrentPosition() / (float) dura);
+                p.setColor(UI.ACENTO);
+                cv.drawRoundRect(0, y, x, y + g, g / 2, g / 2, p);
+                if (entregado) cv.drawCircle(Math.max(g * 2, Math.min(w - g * 2, x)), getHeight() / 2f, g * 2, p);
+            }
+        };
+        c.addView(barra, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, UI.dp(this, 18)));
+        if (graba) { barraAudio = barra; tiempoAudio = ti; barra.removeCallbacks(ticAudio); if (!pausado) barra.postDelayed(ticAudio, 250); }
+        // Ya corregido se puede volver a un trozo tocando la barra; durante el examen, no.
+        if (graba && entregado && !Plataforma.ORDENADOR) barra.setOnTouchListener(new View.OnTouchListener() { @Override public boolean onTouch(View v, android.view.MotionEvent ev) {
+            if (ev.getAction() == android.view.MotionEvent.ACTION_UP && reproductor != null && v.getWidth() > 0) {
+                reproductor.seekTo((int) (Math.max(0, Math.min(1, ev.getX() / v.getWidth())) * reproductor.getDuration()));
+                v.invalidate();
+            }
+            return true;
+        } });
+        f.addView(c, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        UI.margen(c, this, 14, 4, 0, 0);
+        f.setContentDescription((suena ? (graba ? "Pausar " : "Parar ") : "Escuchar ") + nombre + (est.isEmpty() ? "" : ", " + est));
+        if (!gastado) {
+            UI.pulsable(f);
+            f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (!a.id.equals(sonando)) { escucha(a); return; }
+                if (reproductor == null || Plataforma.ORDENADOR) calla();
+                else if (pausado) { reproductor.start(); pausado = false; pantallaEncendida(true); }
+                else pausaAudio();
+                pintaSinSaltar();
+            } });
+        }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = UI.dp(this, 14);
+        f.setLayoutParams(lp);
+        return f;
+    }
+
+    void pausaAudio() { reproductor.pause(); pausado = true; pantallaEncendida(false); }
+
+    View botonAncho(final Examen.Audio a) {
         int usadas = oidas.containsKey(a.id) ? oidas.get(a.id) : 0;
         int quedan = a.veces - usadas;
         boolean suena = a.id.equals(sonando);
@@ -1404,11 +1514,11 @@ public class ExamenActivity extends Activity {
     void acabaAudio(final String id) {
         if (id == null || !id.startsWith("fin:")) return;
         runOnUiThread(new Runnable() { @Override public void run() {
-            if (id.substring(4).equals(sonando)) { sonando = null; pantallaEncendida(false); if (UI.viva(ExamenActivity.this)) pintaSinSaltar(); }
+            if (id.substring(4).equals(sonando)) { sonando = null; pausado = false; pantallaEncendida(false); if (UI.viva(ExamenActivity.this)) pintaSinSaltar(); }
         } });
     }
 
-    void calla() { sonando = null; suelta(); if (tts != null) tts.stop(); pantallaEncendida(false); }
+    void calla() { sonando = null; pausado = false; suelta(); if (tts != null) tts.stop(); pantallaEncendida(false); }
 
     /** Mientras suena un Hören la pantalla no se apaga: al apagarse, Android pausa la app y el audio se cortaba a mitad. */
     void pantallaEncendida(boolean si) {
@@ -1431,22 +1541,13 @@ public class ExamenActivity extends Activity {
         scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); if (ancha) scrollIzq.scrollTo(0, yi); marcaPestana(); } });
     }
 
-    /** Lo que se lee (textos y transcripción): suelto sobre la página, entre dos rayas y a todo el ancho, con sus títulos y listas. */
+    /** Lo que se lee (textos y transcripción): en su recuadro, con sus títulos, listas y huecos. */
     View hoja(String texto) {
-        LinearLayout c = UI.columna(this);
-        c.addView(UI.linea(this));
-        TextView t = UI.texto(this, "", 15.5f, UI.TINTA);
-        t.setLineSpacing(UI.dp(this, 3), 1.1f);
-        t.setTextIsSelectable(true);
+        TextView t = caja("");
+        t.setTextSize(15.5f * UI.ESCALA);
         FormatoExamen.pon(t, texto);
-        traducible(t);
-        t.setPadding(0, UI.dp(this, 14), 0, UI.dp(this, 16));
-        c.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        c.addView(UI.linea(this));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = UI.dp(this, 14);
-        c.setLayoutParams(lp);
-        return c;
+        ((LinearLayout.LayoutParams) t.getLayoutParams()).topMargin = UI.dp(this, 14);
+        return t;
     }
 
     TextView caja(String texto) {
@@ -1464,7 +1565,13 @@ public class ExamenActivity extends Activity {
         abajo.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    @Override protected void onPause() { super.onPause(); if (sonando != null) { calla(); pintaSinSaltar(); } }
+    @Override protected void onPause() {
+        super.onPause();
+        if (sonando == null) return;
+        if (reproductor != null && !Plataforma.ORDENADOR) { if (!pausado) pausaAudio(); }   // una llamada no gasta la escucha
+        else calla();
+        pintaSinSaltar();
+    }
 
     @Override protected void onDestroy() {
         suelta();

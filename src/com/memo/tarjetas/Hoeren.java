@@ -28,6 +28,40 @@ public class Hoeren {
         return f.isFile() && f.length() > 0 ? f : null;
     }
 
+    static final java.util.Map<String, Integer> duras = new java.util.HashMap<>();
+
+    /** Lo que dura el audio grabado, en milisegundos (0 si no está). Se lee de la última página del .ogg, sin abrir un reproductor. */
+    public static int dura(Context c, String id) {
+        File f = de(c, id);
+        if (f == null) return 0;
+        String k = id + "/" + f.length();
+        Integer v = duras.get(k);
+        if (v != null) return v;
+        int ms = 0;
+        try {
+            java.io.RandomAccessFile r = new java.io.RandomAccessFile(f, "r");
+            try {
+                byte[] a = new byte[(int) Math.min(64, r.length())], z = new byte[(int) Math.min(66000, r.length())];
+                r.readFully(a);
+                r.seek(r.length() - z.length);
+                r.readFully(z);
+                // Opus cuenta siempre a 48000; Vorbis lleva su frecuencia en la cabecera (byte 40).
+                long hz = a.length > 43 && new String(a, 28, 8, "ISO-8859-1").equals("OpusHead") ? 48000 : a.length > 43 ? numero(a, 40, 4) : 0;
+                for (int i = z.length - 14; i >= 0 && hz > 0; i--)
+                    if (z[i] == 'O' && z[i + 1] == 'g' && z[i + 2] == 'g' && z[i + 3] == 'S') { ms = (int) (numero(z, i + 6, 8) * 1000 / hz); break; }
+            } finally { r.close(); }
+        } catch (Exception e) { ms = 0; }
+        if (ms < 0) ms = 0;
+        duras.put(k, ms);
+        return ms;
+    }
+
+    private static long numero(byte[] b, int de, int n) {
+        long v = 0;
+        for (int i = n - 1; i >= 0; i--) v = v << 8 | (b[de + i] & 0xff);
+        return v;
+    }
+
     public static int cuantos(Context c) {
         String[] l = carpeta(c).list();
         int n = 0;

@@ -620,7 +620,7 @@ public class MainActivity extends Activity {
 
     /** Lo mismo en el ordenador, con el formato de los exámenes de alemán: el recuadro del examen y un número por modelo. */
     void examenesDbAnchos(LinearLayout c, org.json.JSONArray ex) {
-        TextView info = UI.texto(this, "Se aprueba con un " + Temario.APROBADO_DB + " %", 13, UI.GRIS);
+        TextView info = UI.texto(this, "Meta: " + Temario.APROBADO_DB + " %. Databricks no publica la nota para aprobar", 13, UI.GRIS);
         c.addView(info);
         UI.margen(info, this, 0, 14, 0, 4);
         int[] notas = new int[ex.length()];
@@ -3282,7 +3282,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.64", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.65", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;
