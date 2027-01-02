@@ -1,359 +1,359 @@
-? A job writing sensor readings to a Delta table crashes halfway through a write of 2 million rows. What do readers of the table see afterwards?
-= The previous version of the table, because the failed write was never committed
-- About half of the 2 million new rows
-- An error until someone runs REPAIR TABLE
-- The new rows marked with a NULL version
-! Delta da transacciones ACID: una escritura solo se ve cuando su commit entra en el log. Si falla a medias, no queda nada a medias.
-@ 2026-10-11
-
-? An energy company wants a quick copy of the large table meter_readings to test a new query, without copying the data files and paying for duplicated storage. Which command fits?
-= CREATE TABLE test.meter_readings SHALLOW CLONE prod.meter_readings
-- CREATE TABLE test.meter_readings DEEP CLONE prod.meter_readings
-- CREATE TABLE test.meter_readings AS SELECT * FROM prod.meter_readings
-- COPY INTO test.meter_readings FROM prod.meter_readings
-! SHALLOW CLONE copia solo los metadatos y apunta a los ficheros del original: es rápido y no duplica datos. DEEP CLONE y CTAS copian los ficheros.
-@ s1
-
-? An UPDATE statement works on the Delta table devices but fails on devices_csv, an external table defined over CSV files. Why?
-= UPDATE, DELETE and MERGE need a Delta table, because they rely on the transaction log
-- The CSV table needs MODIFY on the volume
-- UPDATE only works on managed tables
-- CSV tables must be optimized before an UPDATE
-! Delta guarda cambios como nuevas versiones en su log; por eso admite UPDATE, DELETE y MERGE. Sobre ficheros CSV sueltos no se pueden modificar filas así.
-@ 2026-10-11
-
-? After exploding the array readings, an analyst runs count() to know how many devices sent data, and the number is far too high. Which expression gives the number of devices?
-= countDistinct("device_id") on the exploded data, or count() before exploding
-- count() after explode, which already counts devices
-- size("readings") summed over all rows
-- explode_outer instead of explode
-! Explotar multiplica filas: después del explode un count() cuenta lecturas, no dispositivos.
-@ 2026-11-06
-
-? Sensor payloads are stored as VARIANT in the column v, created with parse_json. Which SQL returns the temperature as a number?
-= SELECT v:sensor.temp::double FROM silver.readings
-- SELECT v.sensor.temp FROM silver.readings
-- SELECT from_json(v).sensor.temp FROM silver.readings
-- SELECT get_json_object(v, 'sensor.temp') FROM silver.readings
-! En VARIANT se navega con : igual que en JSON de texto, y ::double convierte el resultado a número.
-@ 2026-11-07
-
-? A batch read of meter CSV files must continue when it meets corrupt records and keep those records as files in a separate location for later analysis. Which Databricks option does this?
-= badRecordsPath
-- mode FAILFAST
-- cloudFiles.includeExistingFiles
-- pathGlobFilter
-! badRecordsPath guarda los registros (y ficheros) que no se pueden leer en una ruta aparte y la carga sigue. FAILFAST pararía la lectura.
-@ s2
-
-? An Auto Loader stream uses schemaEvolutionMode rescue. A new field firmware appears in the device files. What happens?
-= The stream keeps running, the schema does not change, and firmware goes to _rescued_data
-- The stream fails and adds firmware to the schema on restart
-- The stream fails and never adds the column
-- The field is silently dropped
-! En modo rescue el esquema no cambia y el stream no se para: lo que no encaja va a _rescued_data. El que para y añade la columna es addNewColumns.
-@ 2026-10-25
-
-? An Auto Loader stream writes to bronze.readings with .option("checkpointLocation", "/Volumes/iot/chk/readings"). What does Spark keep in that location?
-= The progress of the stream, such as which files have already been processed
-- A backup copy of every row written to the table
-- The Delta transaction log of bronze.readings
-- The cluster configuration used by the stream
-! El checkpoint es el marcapáginas del stream: guarda por dónde va, para no repetir ficheros y continuar tras un reinicio.
-@ 2026-10-20
-
-? A utility ingests changes from an on-premises SQL Server with a Lakeflow Connect database connector. Which component runs close to the database to extract the changes?
-= An ingestion gateway
-- An external location
-- A Delta Sharing recipient
-- A file arrival trigger
-! Los conectores de bases de datos de Lakeflow Connect usan un ingestion gateway que lee los cambios de la base de datos y un pipeline de ingesta que los carga en Delta.
-@ 2026-10-27
-
-? A notebook must accept a parameter site with the default value MAD, both when run by hand and when a job passes a different value. Which code creates and reads it?
-= dbutils.widgets.text("site", "MAD") and then dbutils.widgets.get("site")
-- spark.conf.set("site", "MAD") and then spark.conf.get("site")
-- %run ./site MAD
-- os.environ["site"] = "MAD"
-! Los widgets son los parámetros del notebook: se crean con un valor por defecto y el job los rellena con base_parameters o parámetros del job.
-@ 2026-12-16
-
-? A SQL team wants COPY INTO to create the schema of a new table from the incoming JSON files, without writing the column list by hand. Which approach fits?
-= Create an empty table with CREATE TABLE IF NOT EXISTS and no columns, then COPY INTO with COPY_OPTIONS ('mergeSchema' = 'true')
-- Run COPY INTO into a table that does not exist yet
-- Use COPY_OPTIONS ('force' = 'true') on a table with one dummy column
-- Create a view over the folder and COPY INTO the view
-! COPY INTO puede cargar en una tabla vacía sin esquema y, con mergeSchema, toma las columnas de los ficheros.
-@ 2026-10-22
-
-? Meter files are CSV with a semicolon between values, such as 42;2026-12-01;3.7. Every row ends up in a single column. Which reader option fixes it?
-= sep set to ";"
-- multiLine set to true
-- header set to false
-- mode set to DROPMALFORMED
-! Por defecto el CSV se separa por comas. Con sep = ";" Spark parte bien las columnas.
-@ s2
-
-? A silver step must fill NULL values with 0 in the numeric column kwh and with 'UNKNOWN' in the text column site, in one call. Which code does this?
-= df.fillna({"kwh": 0, "site": "UNKNOWN"})
-- df.fillna(0).fillna(0, subset=["site"])
-- df.fillna("UNKNOWN")
-- df.dropna(subset=["kwh", "site"])
-! Con un diccionario cada columna recibe su propio valor, del tipo que le corresponde. fillna("UNKNOWN") solo tocaría columnas de texto.
-@ 2026-11-11
-
-? A job writes df.write.mode("ignore").saveAsTable("silver.devices"). The table already exists with yesterday's data. What happens today?
-= Nothing is written and no error is raised
-- Today's rows are appended
-- The table content is replaced
-- The write fails with a "table already exists" error
-! ignore no hace nada si la tabla existe. El defecto (errorifexists) daría error, append añadiría y overwrite sustituiría.
-@ 2026-11-12
-
-? After readings.join(devices, "device_id", "left"), some rows have NULL in model. What does this NULL most likely mean?
-= No device with that device_id was found in devices
-- The device exists but its model value is empty in the source
-- The join type was ignored and became inner
-- The broadcast of devices failed
-! Tras un left join, un NULL en las columnas de la derecha significa "no encontré pareja", no que el dato esté vacío en origen.
-@ 2026-11-13
-
-? readings.join(sites, "site_id").explain() shows SortMergeJoin and two Exchange nodes. What does this tell the engineer?
-= Both tables are shuffled by site_id; no broadcast join was used
-- sites was copied to every executor
-- The join will run on the driver only
-- The data was read from the Delta cache
-! SortMergeJoin con Exchange indica shuffle de las dos tablas. Si se hubiera hecho broadcast, el plan mostraría BroadcastHashJoin.
-@ 2026-11-17
-
-? This filter raises an error: df.filter(F.col("kwh") > 100 & F.col("site") == "MAD"). What is the fix?
-= Wrap each condition in parentheses: (F.col("kwh") > 100) & (F.col("site") == "MAD")
-- Replace & with the Python keyword and
-- Use two separate select calls
-- Replace F.col with strings, such as "kwh > 100"
-! En Python & se evalúa antes que > y ==, así que cada condición tiene que ir entre paréntesis. and de Python no funciona con columnas.
-@ 2026-11-20
-
-? A device row has alerts = ["low", "low", "offline"] and another has alerts = NULL. What does F.size("alerts") return for the first row?
-= 3
-- 2
-- 1
-- NULL
-! size cuenta los elementos de la lista, también los repetidos: 3. Para contar distintos habría que usar array_distinct primero.
-@ 2026-11-23
-
-? A groupBy on a column with 12 distinct values runs on a cluster with AQE disabled. How many partitions does the result of the shuffle have, and what would AQE change?
-= 200, the default of spark.sql.shuffle.partitions; AQE would merge the almost empty ones
-- 12, one per value; AQE would split them in two
-- 1, because groupBy always returns one partition
-- As many as the number of executors; AQE would not change anything
-! Tras un shuffle salen spark.sql.shuffle.partitions particiones (200 por defecto), casi vacías con 12 valores. AQE las junta en plena ejecución.
-@ 2026-11-26
-
-? A notebook defines df = spark.table("bronze.readings").filter("kwh > 0").withColumn("day", F.to_date("ts")). The cell finishes instantly. Why?
-= Transformations are lazy; nothing runs until an action like count, show or write
-- The table was cached automatically
-- Spark ran the filter on the driver only
-- The data was read from the previous run's checkpoint
-! Spark es perezoso: filter y withColumn solo apuntan la receta. El trabajo empieza con una acción.
-@ 2026-11-27
-
-? A Python cell runs df.createOrReplaceTempView("today_readings"). Which SQL can a %sql cell of the same notebook run?
-= SELECT * FROM today_readings
-- SELECT * FROM global_temp.today_readings
-- SELECT * FROM iot.default.today_readings
-- SELECT * FROM temp.today_readings
-! La vista temporal vive en la sesión del notebook y se consulta por su nombre. global_temp es para las vistas temporales globales.
-@ 2026-11-30
-
-? A pipeline uses CONSTRAINT valid_kwh EXPECT (kwh >= 0) without ON VIOLATION. Where can the team see how many rows violated it?
-= In the pipeline's data quality metrics, shown in the pipeline UI and recorded in the event log
-- In the Delta table's CHECK constraint list
-- In the Spark UI's Storage tab
-- Nowhere, because warn expectations are not recorded
-! Sin ON VIOLATION la fila entra y el fallo se cuenta en las métricas de calidad del pipeline (UI y event log).
+? A pipeline has CONSTRAINT valid_kwh EXPECT (kwh >= 0), without any further clause. The manager asks for the number of rows that broke the rule last night. The engineer also has to say whether these rows are in the target table. Which answer is correct?
+= The number is in the metrics of the pipeline, and the rows are in the table
+- The number is in the metrics of the pipeline, and the rows are not in the table
+- The number is in DESCRIBE HISTORY of the table, and the rows are in the table
+- There is no number, because a rule without ON VIOLATION is not checked
+! Sin ON VIOLATION, la regla solo avisa: escribe la fila y cuenta el fallo en el registro de eventos y en la interfaz del pipeline.
 @ 2026-12-02
 
-? A job must run an existing dbt project that transforms silver into gold. Which compute does the dbt task use?
-= A SQL warehouse
-- The driver of an all-purpose cluster only
-- A Lakeflow Connect ingestion gateway
-- No compute, because dbt runs inside the Jobs UI
-! La tarea dbt ejecuta el proyecto contra un SQL warehouse, igual que las tareas SQL.
-@ 2026-12-03
+? A cell defines a DataFrame with a filter and two withColumn calls, and it ends in less than one second, although the table has 5 TB. The next cell calls df.count() and needs six minutes. After that, a cell with df.write also needs six minutes. What does this show?
+= Transformations are only planned; each action runs the plan, and nothing was cached
+- The first cell calculated a sample, and count and write calculate the other rows
+- The first cell ran on the driver, and count and write run on the workers
+- Transformations run in the background, and count and write wait until they end
+! Spark no hace nada hasta una acción, y cada acción vuelve a ejecutar el plan desde el origen, salvo que el resultado esté en caché.
+@ 2026-11-27
 
-? An engineer wants task D to run after C, and then C to run again after D, repeating 5 times. Why can't this be built with dependencies?
-= A job's tasks form a DAG, which does not allow cycles; repetition is done with a For each task
-- Each task can only have one dependency
-- Dependencies only work between tasks of different types
-- Only notebook tasks can depend on each other
-! Un DAG no admite vueltas atrás. Para repetir una tarea sobre una lista se usa For each.
-@ 2026-12-09
-
-? A task calls a weather API that is down for a few minutes at a time. With max_retries: 3, the retries happen immediately and all fail. What should be added?
-= A minimum retry interval, such as 5 minutes between attempts
-- A larger timeout_seconds
-- A continuous trigger
-- A Run if condition of All done
-! El intervalo entre reintentos da tiempo a que el fallo pasajero se resuelva. El timeout corta una tarea colgada, no espera entre intentos.
-@ 2026-12-10
-
-? A For each task runs one iteration per wind farm. One iteration fails after its retries and the others succeed. What is the result of the For each task?
-= It ends as failed
-- It succeeds, because most iterations succeeded
-- It retries all iterations from the beginning
-- The failed iteration is silently skipped
-! Si falla una iteración, la tarea For each acaba en fallo. Cada iteración puede tener sus propios reintentos.
-@ 2026-12-11
-
-? A job has a table update trigger on iot.silver.readings and iot.silver.devices with condition ANY_UPDATED. Only readings is updated. What happens?
-= The job is triggered, because one of the listed tables changed
-- Nothing, because both tables must change
-- The job fails because devices was not updated
-- The job runs only after the next scheduled time
-! Con ANY_UPDATED basta con que cambie una de las tablas de la lista. Para esperar a todas está ALL_UPDATED.
-@ 2026-12-14
-
-? Inside one job, task aggregate must run only after task load finishes. An engineer proposes a table update trigger on the table that load writes. What is the better approach?
-= A dependency from aggregate to load in the job's DAG
-- A file arrival trigger on the table's folder
-- Two separate jobs with schedules ten minutes apart
-- A continuous trigger on the job
-! Dentro de un mismo job, el orden se resuelve con dependencias del DAG, no con triggers.
-@ 2026-12-15
-
-? A job parameter run_date has the default {{job.start_time.iso_date}}. A scheduled run starts at 23:59 on 16 December 2026 (in the time zone used for the start time). What does the notebook read with dbutils.widgets.get("run_date")?
-= 2026-12-16
-- 2026-12-17
-- {{job.start_time.iso_date}}
-- An empty string, because defaults cannot use references
-! {{job.start_time.iso_date}} se rellena con la fecha en que arranca la ejecución, en formato ISO.
-@ 2026-12-16
-
-? In a Databricks Git folder, an engineer selects two changed files, writes a message and clicks Commit & Push. What happens?
-= A commit is created on the current branch and uploaded to the remote repository
-- A pull request is opened and merged into main
-- The files are copied into every other Git folder of the team
-- The changes are saved in the workspace only, without Git
-! Commit & Push hace las dos cosas: crea el commit en la rama activa y lo sube al remoto. La PR se abre después en el proveedor Git.
-@ 2026-12-17
-
-? Two engineers changed the same line of etl/clean.py on different branches. Where can the merge conflict be resolved?
-= In the Git folder UI in Databricks or in the Git provider, by choosing the right lines and committing
-- Only by deleting one of the branches
-- In the job's repair run dialog
-- In Unity Catalog, by restoring an older table version
-! Merge, rebase y conflictos se pueden resolver en la Git folder o en el proveedor. Se eligen o combinan las líneas, se quitan las marcas y se hace commit.
-@ 2026-12-18
-
-? In databricks.yml, under which key are the jobs of a bundle described?
-= resources, for example resources.jobs.<job_key>
-- targets.jobs at the top level, outside resources
-- variables.jobs
-- bundle.jobs
-! Los recursos (jobs, pipelines…) se describen en resources. variables define huecos, bundle el nombre y targets los destinos.
-@ 2026-12-21
-
-? A production target has git.branch: main. During an incident, a lead must deploy from the branch hotfix/meter and accepts bypassing the branch check. Which flag allows this?
-= --force
-- --var
-- -t dev
-- --skip-validate
-! En modo production el despliegue se rechaza si no estás en la rama de git.branch, salvo que se use --force.
-@ 2026-12-23
-
-? An engineer wants to use the Databricks CLI from a laptop with their own identity, signing in through the browser. Which command sets this up?
-= databricks auth login --host <workspace URL>
-- databricks bundle validate --host <workspace URL>
-- export DATABRICKS_CLIENT_SECRET=<their password>
-- databricks bundle init --login
-! auth login abre el navegador y guarda un perfil. En CI no hay navegador: se usan variables de entorno con el service principal.
-@ 2026-12-24
-
-? In a job run, the task notify_empty shows the status Skipped while all other tasks succeeded. What is the most likely reason?
-= It is on the branch of an If/else task that was not chosen
-- It failed and its retries were used up
-- It ran longer than its timeout
-- The cluster could not start
-! Skipped = no se ejecutó, por ejemplo porque el If/else eligió la otra rama. No es un fallo.
-@ 2026-12-28
-
-? The Spark UI shows that the stage reading 20 Parquet partitions of readings has 20 tasks. What does one task correspond to?
-= One partition, processed by one core of an executor
-- One file of the Delta transaction log
-- One executor, processing all of its partitions at once
-- One action called in the notebook
-! Una task por partición; cada una la procesa un núcleo de un executor. Las acciones lanzan jobs, no tasks.
+? The Spark UI shows a read stage with 20 tasks, and each of them needs about two minutes. The cluster has 80 cores. The stage takes two minutes, and 60 cores do nothing during this time. Which explanation fits the picture?
+= There are only 20 partitions, and a partition is processed by one core
+- There are only 20 executors, and a stage uses one core of each of them
+- There are 80 partitions, and 60 of them were processed in an earlier job
+- There are 20 files, and a file must be read by the driver before the stage
+! Una tarea es una partición en un núcleo. Con 20 particiones no se pueden ocupar 80 núcleos; habría que repartir la lectura en más partes.
 @ 2026-12-29
 
-? In df.explain() for a groupBy, which plan node shows that a shuffle happens?
-= Exchange
-- BroadcastHashJoin
-- FileScan
-- Project
-! Exchange es el nodo del shuffle (mover filas entre executors). FileScan lee ficheros y Project elige columnas.
-@ 2026-12-30
+? A job writes the daily list of devices with df.write.mode("ignore").saveAsTable("silver.devices"). It has ended with success every night for a month, but the table still contains the data of the first night. The list is complete each day, and old rows are not needed. What should be changed?
+= The mode should be overwrite, because ignore does nothing if the table exists
+- The mode should be append, because ignore writes only rows that are new
+- The mode should be errorifexists, because ignore hides the errors of the source
+- The mode should stay, and REFRESH TABLE must be run after each write
+! ignore no escribe nada si la tabla ya existe, y no avisa. Como la lista llega completa cada día, toca sustituirla.
+@ 2026-11-12
 
-? A cluster fails to start and the Event log shows a policy violation. What should the engineer do?
-= Change the cluster configuration so it meets the cluster policy
-- Add a %pip install in the first cell
-- Increase spark.sql.shuffle.partitions
-- Grant USE CATALOG to the cluster owner
-! La configuración no cumple la cluster policy asignada; hay que ajustarse a ella (tamaños, tipos de máquina…).
-@ 2027-01-04
-
-? Which statement describes a storage credential in Unity Catalog?
-= It holds the cloud identity that Unity Catalog uses to access a storage location, and an external location uses it
-- It is the password a user types to read a managed table
-- It is a token stored in a notebook to read cloud files
-- It replaces GRANT statements on tables
-! La storage credential es la credencial con la que UC entra en el almacenamiento de la nube; la external location junta una ruta con esa credencial.
+? An admin wants to register a bucket in Unity Catalog. There are two steps. The first one creates an object that contains the cloud role that may read and write in the bucket. The second one creates an object with the path, which uses the first one. What are the names of these two objects, in this order?
+= Storage credential, external location
+- External location, storage credential
+- Service principal, managed volume
+- Connection, foreign catalog
+! La credencial dice con qué identidad de la nube se entra; la external location une esa credencial con una ruta. Connection y foreign catalog son para bases de datos externas.
 @ 2027-01-06
 
-? An admin runs GRANT USE CATALOG, USE SCHEMA, SELECT ON CATALOG iot TO `engineers`. What can the group read?
-= Every table in every schema of iot, including tables created later
-- Only tables that existed when the GRANT ran
-- Only the schema named default
-- Nothing until each table is granted one by one
-! Un privilegio dado en un nivel alto baja a todo lo que hay dentro, también a lo que se cree después.
-@ 2027-01-07
+? An engineer wants to test a new UPDATE on the table meter_readings, which has 14 TB. The test needs realistic data, but it will last only one afternoon, and nobody wants to pay for a second copy of the files. The production table must not change. Which statement creates the table for the test?
+= CREATE TABLE test.meter_readings SHALLOW CLONE prod.meter_readings
+- CREATE TABLE test.meter_readings DEEP CLONE prod.meter_readings
+- CREATE VIEW test.meter_readings AS SELECT * FROM prod.meter_readings
+- CREATE TABLE test.meter_readings LIKE prod.meter_readings
+! El clon superficial usa los archivos del original y solo escribe los suyos cuando se cambia algo. LIKE crea una tabla vacía, y una vista no se puede actualizar.
+@ s1
 
-? An engineer creates the table iot.gold.daily_kwh. Unless something changes it, who is its owner?
-= The engineer who created it
-- The metastore admin
-- The owner of the catalog iot
-- The group account users
-! El owner de un objeto es quien lo creó, salvo que se transfiera con ALTER ... OWNER TO.
+? A team has registered CSV files of an old system as the external table devices_csv. It now receives corrections each day, and the statement MERGE INTO devices_csv fails. The same statement works on the table devices. The old system no longer uses the files. What is the best solution for the team?
+= Copy the data into a Delta table with CTAS, and run the MERGE on this table
+- Grant MODIFY on the CSV table to the team, and run the same MERGE again
+- Add a primary key to the CSV table, because MERGE needs one to find the rows
+- Run OPTIMIZE on the CSV table, which converts the files before the MERGE
+! MERGE, UPDATE y DELETE necesitan el registro de transacciones de Delta. Un CSV no lo tiene, y ni los permisos ni OPTIMIZE lo cambian.
+@ 2026-10-11
+
+? A batch job reads meter files in CSV format. Corrupt records must not stop the job. The team does not want to see them in the DataFrame, not even in an additional column. Another department examines them each week, and it wants them as files in a folder, with the reason. Which option of the reader does this?
+= badRecordsPath, with the path of the folder
+- columnNameOfCorruptRecord, with the path of the folder
+- rescuedDataColumn, with the path of the folder
+- mode DROPMALFORMED, with the path of the folder
+! badRecordsPath aparta los registros malos a archivos con el motivo del error. Las otras columnas los dejan dentro del DataFrame, y DROPMALFORMED los pierde.
+@ s2
+
+? A utility company has a SQL Server in its own data center, which Databricks reaches through a private connection. Changes in five tables should arrive in Unity Catalog every hour. The team wants a managed connector in Lakeflow Connect. Besides the ingestion pipeline, which component is necessary for a database source like this one?
+= An ingestion gateway, which extracts the changes from the database
+- A Kafka cluster, which stores the changes until the pipeline starts
+- A Delta Share, which gives the pipeline access to the database
+- An Auto Loader stream, which reads the data files of the SQL Server
+! En los conectores de bases de datos, el gateway saca los cambios y los deja en una zona intermedia; el pipeline los lleva después a las tablas.
+@ 2026-10-27
+
+? A device has the array alerts with the values ["low", "low", "offline"]. A report should show 3 for this device and 0 for devices in which alerts is an empty array. Another team needs the number of different alerts, which is 2. Which pair of expressions gives the two results?
+= F.size("alerts"), and F.size(F.array_distinct("alerts"))
+- F.count("alerts"), and F.countDistinct("alerts")
+- F.length("alerts"), and F.length(F.array_distinct("alerts"))
+- F.size(F.array_distinct("alerts")), and F.size("alerts")
+! size cuenta los elementos del array, también los repetidos. count cuenta filas, y length es para textos.
+@ 2026-11-23
+
+? An engineer creates iot.gold.daily_kwh by hand and then leaves the company. The table is important, and a group of five people should be able to change its privileges and delete it if necessary. At the moment, only the admins can do this. What should an admin do?
+= ALTER TABLE iot.gold.daily_kwh OWNER TO the group of the five people
+- GRANT SELECT, MODIFY ON TABLE iot.gold.daily_kwh TO the group of the five people
+- GRANT USE SCHEMA ON SCHEMA iot.gold TO the group of the five people
+- ALTER TABLE iot.gold.daily_kwh RENAME TO the name of the group
+! Quien crea la tabla es su dueño. Pasarla a un grupo evita que dependa de una persona. SELECT y MODIFY no dejan dar permisos ni borrar la tabla.
 @ 2027-01-08
 
-? A column mask must show only the last 4 characters of meter_serial to everyone except the group field_ops. Which function body fits?
-= RETURN CASE WHEN is_account_group_member('field_ops') THEN meter_serial ELSE concat('****', right(meter_serial, 4)) END
-- RETURN is_account_group_member('field_ops')
-- RETURN CASE WHEN is_account_group_member('field_ops') THEN NULL ELSE meter_serial END
-- RETURN right(meter_serial, 4) > 0
-! La función de una máscara devuelve un valor del mismo tipo que la columna. La que devuelve BOOLEAN es la de un filtro de filas.
+? A test cluster has adaptive query execution turned off. A groupBy on a column with 12 values writes a result with 200 files, and 188 of them are empty or not written at all. Each shuffle has 200 partitions. The team cannot turn on AQE in this test. Which change gives a better number of partitions for this query?
+= Set spark.sql.shuffle.partitions to a low value, for example 12
+- Set spark.sql.files.maxPartitionBytes to a low value, for example 12 MB
+- Set spark.sql.autoBroadcastJoinThreshold to a low value, for example 12 MB
+- Set the number of workers of the cluster to a low value, for example 12
+! Ese ajuste manda en las particiones tras un shuffle, y vale 200 de normal. Con AQE, Spark juntaría solo las pequeñas.
+@ 2026-11-26
+
+? A silver step has to fill missing values: 0 in the numeric column kwh and the text UNKNOWN in the column site. Other columns, such as comment, must keep their NULL values. The first version, df.fillna("UNKNOWN"), changed comment too and left kwh as it was. Which call is right?
+= df.fillna({"kwh": 0, "site": "UNKNOWN"})
+- df.fillna(0).fillna("UNKNOWN")
+- df.fillna("UNKNOWN", subset=["kwh", "site"])
+- df.replace({"kwh": 0, "site": "UNKNOWN"})
+! El diccionario da un valor por columna y no toca las demás. Un texto no rellena columnas numéricas, así que con subset kwh seguiría en NULL.
+@ 2026-11-11
+
+? A table has one row per device, with an array column readings. An analyst explodes the array, then calculates the number of devices with df.count(), and gets 48 million in place of 20,000. The explode is necessary, because the same query also calculates the average reading. What should be used for the number of devices?
+= F.countDistinct("device_id") on the exploded DataFrame
+- F.count("device_id") on the exploded DataFrame
+- F.size("readings") on the exploded DataFrame
+- F.sum("device_id") on the exploded DataFrame
+! Después de explode hay una fila por lectura, y el dispositivo se repite. countDistinct cuenta cada uno una vez; count("device_id") daría otra vez 48 millones.
+@ 2026-11-06
+
+? An engineer tries to build this process as tasks of one job: A prepares the data, B sends it, and then A should run again until five regions are finished. The editor refuses the dependency from B back to A. The regions do not depend on each other. What is the right design?
+= A For each task over the five regions, which runs a job with A and B for each of them
+- A dependency from B to A, with the Run if condition At least one succeeded
+- A second trigger in the same job, which starts A each time when B ends
+- A retry policy for A with five retries, so that it is repeated for each region
+! Las tareas de un job no pueden formar un círculo. Para repetir está For each, y dentro puede ir una tarea Run Job con los dos pasos.
+@ 2026-12-09
+
+? The target prod of a bundle contains git: branch: main. During an incident, the team leader decides to deploy from the branch hotfix/meter. The deploy command stops with a message about the branch. The leader accepts the risk, and the YAML file should not be changed for this one time. What should be used?
+= databricks bundle deploy -t prod --force
+- databricks bundle deploy -t prod --auto-approve
+- databricks bundle validate -t prod
+- databricks bundle destroy -t prod
+! --force salta la comprobación de la rama esa vez. --auto-approve solo evita las preguntas de confirmación, y destroy borraría lo desplegado.
+@ 2026-12-23
+
+? An admin gives USE CATALOG, USE SCHEMA and SELECT on the catalog iot to the group engineers. One month later, another team creates the schema iot.water with new tables, and nobody gives any further privilege. The admin of the new schema asks who can read these tables. What is correct about engineers?
+= They can read them, because privileges on a catalog include future objects
+- They can read them only after the next login, because privileges are copied then
+- They cannot read them, because SELECT on a catalog covers only existing tables
+- They cannot read them, because a new schema blocks the privileges from above
+! Los permisos bajan del catálogo a todo lo que hay y a lo que se cree después. Si no se quiere eso, hay que darlos más abajo, esquema por esquema.
+@ 2027-01-07
+
+? Sensors of many manufacturers send JSON with different fields. The bronze table stores each message with parse_json in the column v of the type VARIANT. A report needs the temperature, which is at sensor.temp inside the message, as a number, and it should be NULL if a sensor does not send it. Which expression should be used?
+= v:sensor.temp::double
+- v.sensor.temp::double
+- from_json(v, 'sensor.temp DOUBLE')
+- parse_json(v.sensor.temp)
+! En un VARIANT se entra con dos puntos y se convierte con ::. Si el campo no está, sale NULL. El punto directo es para columnas STRUCT.
+@ 2026-11-07
+
+? A job processes the data of the day on which the run starts. The team uses datetime.today() in each of the four notebooks. If a run starts at 23:50, the last notebook already works with the next day. All the notebooks should receive the same date, and operators must be able to set another one. What is the best solution?
+= A job parameter run_date with the default value {{job.start_time.iso_date}}
+- A job parameter run_date with a fixed date, which somebody changes every day
+- A variable run_date in the first notebook, which the others read with %run
+- A tag run_date on the job, with the value {{job.start_time.iso_date}}
+! La hora de inicio del job es una para toda la ejecución, así que los cuatro reciben la misma fecha. Y al ser un parámetro, se puede cambiar al lanzarlo a mano.
+@ 2026-12-16
+
+? A column mask on meter_serial, a STRING, must show the full value to the group field_ops, and only the last four characters, after four stars, to everyone else. NULL values should stay NULL. Which body should the function with the parameter s have?
+= CASE WHEN is_account_group_member('field_ops') THEN s ELSE concat('****', right(s, 4)) END
+- CASE WHEN is_account_group_member('field_ops') THEN concat('****', right(s, 4)) ELSE s END
+- CASE WHEN is_account_group_member('field_ops') THEN s ELSE length(right(s, 4)) END
+- CASE WHEN is_account_group_member('field_ops') THEN TRUE ELSE right(s, 4) = s END
+! El grupo ve el valor y los demás, el final. concat con NULL da NULL, así que los vacíos siguen vacíos. La segunda opción está justo al revés.
 @ 2027-01-11
 
-? A row filter hides devices of other regions from the group east. A member of east joins readings with devices. What happens to readings of devices from other regions?
-= They find no match, because the hidden device rows do not exist for that user
-- They match normally, because joins ignore row filters
-- The join fails with a permission error
-- The hidden rows return with all columns NULL in devices
-! Las filas ocultas no existen para ese usuario: tampoco aparecen en joins ni en agregados.
-@ 2027-01-12
+? A notebook prepares a DataFrame in Python, and the next cells are written in SQL by an analyst. The data is needed only while the notebook is open, and no table should be created in Unity Catalog. Afterwards, no one has to delete anything. What should the engineer write at the end of the Python cell?
+= df.createOrReplaceTempView("today_readings")
+- df.write.saveAsTable("today_readings")
+- df.writeTo("today_readings").create()
+- df.cache().alias("today_readings")
+! La vista temporal se puede consultar desde %sql y desaparece con la sesión. alias solo da nombre dentro de una consulta, no crea nada para SQL.
+@ 2026-11-30
 
-? What makes a governed tag different from a free-form tag in Unity Catalog?
-= It is defined centrally with its allowed values and who can assign it, so ABAC policies can rely on it
-- It encrypts the column it is attached to
-- It can only be set on catalogs, not columns
-- It grants SELECT to everyone who sees it
-! Las governed tags son etiquetas oficiales: valores permitidos y quién puede ponerlas. Las políticas ABAC eligen tablas y columnas por ellas.
+? The line df.filter(F.col("kwh") > 100 & F.col("site") == "MAD") raises an error. A colleague changes & to the word and, and there is another error. Both columns exist, and both conditions work if they are used alone. How must the line be written?
+= df.filter((F.col("kwh") > 100) & (F.col("site") == "MAD"))
+- df.filter((F.col("kwh") > 100) and (F.col("site") == "MAD"))
+- df.filter((F.col("kwh") > 100) && (F.col("site") = "MAD"))
+- df.filter([F.col("kwh") > 100, F.col("site") == "MAD"])
+! En Python, & se calcula antes que > y ==, así que cada condición va entre paréntesis. La palabra and no funciona con columnas.
+@ 2026-11-20
+
+? One job has the tasks load and aggregate. aggregate has no dependency, and an engineer wants to start it with a table update trigger on the table that load writes. Both tasks should be in the same run, with a common list of results. Why is this plan wrong, and what should be done?
+= Triggers start whole jobs, not tasks; aggregate should depend on load
+- Triggers start only notebooks, not SQL; aggregate should be a notebook
+- Triggers work only once per day; aggregate should have its own schedule
+- Triggers need two different tables; load should write a second table
+! El trigger pone en marcha un job entero. El orden entre tareas del mismo job se marca con dependencias.
+@ 2026-12-15
+
+? The plan of readings.join(sites, "site_id") shows a SortMergeJoin with an Exchange on both sides. The table readings has 800 GB, and sites has 30 MB. The automatic limit for broadcast joins has its default value of 10 MB. The executors have a lot of free memory. What is the best improvement?
+= Use broadcast(sites) in the join, so that readings does not have to be shuffled
+- Use broadcast(readings) in the join, so that sites does not have to be shuffled
+- Use readings.repartition(1) before the join, so that there is only one Exchange
+- Use sites.coalesce(1) before the join, so that the Exchange of readings disappears
+! Con 30 MB no llega al tope automático, pero cabe de sobra en cada executor. El hint copia la tabla pequeña y la grande ya no se mueve.
+@ 2026-11-17
+
+? Two engineers changed the same line of clean.py in two branches. The first branch is already in main. The pull request of the second engineer shows a merge conflict. Both changes are correct, and the final line must contain both of them. What should the second engineer do?
+= Bring main into the own branch, write the line with both changes, commit and push
+- Delete the own branch, and ask the first engineer to write the second change too
+- Push again with force, so that the own version of the line replaces the one in main
+- Wait until Databricks merges the two versions of the line in the next job run
+! Git no puede decidir cómo queda la línea; lo decide una persona, en la interfaz de Databricks o en el proveedor de Git. Forzar perdería el cambio del otro.
+@ 2026-12-18
+
+? The analytics team has a dbt project in Git, which transforms silver tables into gold. It should run as one step of a Lakeflow Job, after a notebook task. The job should show the log of the project, and nobody wants to rewrite the models as notebooks. What should be configured for this step?
+= A dbt task with the Git repository, and a SQL warehouse for the models
+- A pipeline task with the Git repository, and a SQL warehouse for the models
+- A notebook task that copies the SQL text of each model into a cell
+- A SQL task of the type alert, with one alert for each dbt model
+! Lakeflow Jobs tiene una tarea dbt: toma el proyecto de Git y ejecuta los modelos en un SQL warehouse.
+@ 2026-12-03
+
+? A job writes two million sensor readings to a Delta table. After half of the files, the cluster is lost and the job ends with an error. A dashboard reads the same table during the write and afterwards. The team is worried about incomplete numbers, and wants to know if it must clean the table before the next attempt. What is correct?
+= The dashboard sees the previous version, and no cleaning is needed before the next attempt
+- The dashboard sees the first half of the rows, and RESTORE is needed before the next attempt
+- The dashboard sees an error until the table is repaired with a new DEEP CLONE
+- The dashboard sees the first half of the rows, and the next attempt adds only the second half
+! En Delta una escritura solo existe cuando se apunta en el log. Los archivos a medias no los lee nadie, y VACUUM los quitará más adelante.
+@ 2026-10-11
+
+? A company has tags that users write as they like: PII, pii, personal and Pii2. A new ABAC policy protects only the columns with the tag pii, so many columns are not protected. The security team wants to define the name and the allowed values once and decide who may set the tag. What should it use?
+= A governed tag, defined for the whole account
+- A table comment, checked by a job every night
+- A column mask, with the four names in its code
+- A table property, set when the table is created
+! Las governed tags tienen nombre y valores fijos y permisos para asignarlas, así que la política encuentra siempre lo que busca.
 @ 2027-01-13
 
-? A team must create external tables under an existing external location for iot-archive. Besides USE CATALOG and USE SCHEMA and CREATE TABLE on the schema, which privilege on the external location is needed?
-= CREATE EXTERNAL TABLE
-- READ VOLUME
-- MODIFY
-- MANAGE on the metastore
-! En una external location el privilegio CREATE EXTERNAL TABLE permite crear tablas externas en esa ruta.
+? An engineer compares two plans with explain(). Plan A reads a table, filters it and writes the result. Plan B contains a groupBy on the column site_id, and it has an additional line between two HashAggregate nodes. The engineer wants to find the step that moves data between the executors. Which node is it?
+= Exchange
+- FileScan
+- Project
+- WholeStageCodegen
+! Exchange es el shuffle: reparte las filas por la clave. El primer HashAggregate resume en cada partición y el segundo junta los resultados.
+@ 2026-12-30
+
+? In the list of tasks of a run, notify_empty has the status Skipped or Excluded, in grey. The run itself is marked as successful. A new operator wants to open an incident because one task did not run. In the graph, the task is behind an If/else task called has_rows. What is the correct reading?
+= The condition chose the other branch, so this is a normal result
+- The condition had an error, so the run must be repaired from has_rows
+- The cluster had no free worker, so the task will run in the next run
+- The task was paused by a user, so it must be activated in the settings
+! La rama que no se elige no se ejecuta, y eso no es un fallo. Solo habría que mirar si la condición da lo que debe.
+@ 2026-12-28
+
+? An engineer has a new laptop and wants to use the Databricks CLI with the personal account of the company. The security rules forbid long-lived tokens on laptops. The engineer can sign in to the workspace in the browser. Which command prepares the CLI?
+= databricks auth login --host <workspace URL>
+- databricks configure --token --host <workspace URL>
+- databricks secrets create-scope <workspace URL>
+- databricks bundle init --host <workspace URL>
+! auth login abre el navegador y usa OAuth, con credenciales de corta duración. configure --token guarda un token personal en el portátil.
+@ 2026-12-24
+
+? A new engineer reads the databricks.yml of a project. It contains the blocks bundle, variables, resources and targets. The task is to add a second job to the project, which should exist in dev and in prod with the same definition. Where should the definition of the job be written?
+= Under resources.jobs, with a new key for the job
+- Under targets.dev and targets.prod, with a full copy in each of them
+- Under variables, with the definition as the default value
+- Under bundle, next to the name of the project
+! Los recursos comunes van en resources, y cada target los hereda. En los targets se pone solo lo que cambia.
+@ 2026-12-21
+
+? A CSV file of a meter has lines such as 42;2026-12-01;3,7. An engineer reads it with header set to true and inferSchema set to true. The DataFrame has only one column, whose name contains all the names and two semicolons. Which option must be added to get three columns?
+= .option("sep", ";")
+- .option("quote", ";")
+- .option("lineSep", ";")
+- .option("multiLine", "true")
+! El separador normal es la coma. lineSep es lo que separa líneas, y quote, lo que rodea los textos. Con sep salen tres columnas; la coma decimal habrá que tratarla aparte.
+@ s2
+
+? A task calls a weather service that is sometimes down for four or five minutes. The task has three retries and no other setting. In the log, the first attempt and the three retries are finished within one minute, and all of them failed. The task itself needs only ten seconds. What should be configured?
+= A minimum interval of some minutes between the retries
+- A timeout of some minutes for the complete job
+- A larger number of workers for the cluster of the task
+- A Run if condition with the value All done for this task
+! Reintentar al instante no sirve si el servicio tarda minutos en volver. Con un intervalo mínimo, alguno de los intentos lo pillará funcionando.
+@ 2026-12-10
+
+? In a Git folder, an engineer has changed four notebooks. Only two of them are ready. These two must go to the remote branch feature/meter today, and the other two should stay as they are in the workspace. How can this be done in the Git dialog of Databricks?
+= Select only the two finished files, write a message, and use Commit & Push
+- Discard the two unfinished files, write a message, and use Commit & Push
+- Use Pull first, which sends the finished files, and then write a message
+- Use Reset, select the two finished files, and then write a message
+! En el diálogo se marca qué archivos entran en el commit; los demás siguen cambiados en la carpeta. Discard perdería el trabajo a medias.
+@ 2026-12-17
+
+? A SQL team wants to load JSON files every night with COPY INTO. The files have 70 fields, and nobody wants to write the list of columns by hand. The target table does not exist yet. Which sequence of steps gives a table with the right columns after the first load?
+= CREATE TABLE without columns, and then COPY INTO with mergeSchema in both groups of options
+- CREATE TABLE without columns, and then COPY INTO with force in the group of copy options
+- COPY INTO with a new table name, because the statement creates a table that does not exist
+- CREATE VIEW on the folder, and then COPY INTO with the name of the view as the target
+! Se crea la tabla vacía y sin columnas, y mergeSchema, en FORMAT_OPTIONS y COPY_OPTIONS, las saca de los archivos. COPY INTO no crea la tabla por su cuenta.
+@ 2026-10-22
+
+? An Auto Loader stream must never stop when a device sends new fields. The table must keep its columns, because other teams depend on them. The values of the new fields should not be lost, since the team decides once per month which of them are useful. Which value of cloudFiles.schemaEvolutionMode fits?
+= rescue
+- addNewColumns
+- failOnNewColumns
+- none
+! rescue no cambia el esquema ni para el stream, y guarda lo nuevo en _rescued_data. addNewColumns para el stream y añade columnas, y none ignora los campos nuevos.
+@ 2026-10-25
+
+? After readings.join(devices, "device_id", "left"), 3 % of the rows have NULL in the column model. The column model is declared as NOT NULL in the table devices. An engineer wants to delete these rows, but first has to explain where the NULL values come from. What is the explanation?
+= These readings have a device_id that does not exist in the table devices
+- These readings have a device_id that exists several times in devices
+- These devices have sent no reading, so the join adds them with NULL
+- These devices have lost their model, because a left join reads only the key
+! El left join conserva la lectura aunque no haya pareja, y rellena con NULL lo de la derecha. Conviene mirar por qué falta ese dispositivo antes de borrar.
+@ 2026-11-13
+
+? Two Auto Loader streams read different folders, /raw/gas and /raw/water, and write to two tables. An engineer copied the code of the first stream and forgot to change the option checkpointLocation in the second one. Why is this a problem, and what should be done?
+= The checkpoint holds the progress of one stream, so each stream needs its own folder
+- The checkpoint holds a copy of the data, so the folder will need twice as much storage
+- The checkpoint holds the password of the source, so the second stream cannot read /raw/water
+- The checkpoint holds the schema of both tables, so the two tables must have equal columns
+! El checkpoint apunta qué se ha procesado en un stream concreto. Compartido, los dos se pisan. Cada stream, su carpeta.
+@ 2026-10-20
+
+? A team must register Parquet files as external tables. The folder is part of an existing external location, and the files must stay where they are. The team already has USE CATALOG, USE SCHEMA and CREATE TABLE on the schema. CREATE TABLE ... LOCATION still fails with a message about missing privileges. Which privilege is needed, and on which object?
+= CREATE EXTERNAL TABLE on the external location
+- CREATE EXTERNAL LOCATION on the storage credential
+- WRITE VOLUME on the folder with the files
+- MODIFY on the schema of the new tables
+! Para una tabla external hacen falta dos cosas: CREATE TABLE en el esquema y CREATE EXTERNAL TABLE en la external location donde están los archivos.
 @ s7
+
+? A row filter on the table devices hides the devices of other regions from the group east. The table readings has no filter. A member of east runs a LEFT JOIN from readings to devices. What does this person see for the readings of devices from the region west?
+= The readings, with NULL in the columns of devices
+- The readings, with the real values in the columns of devices
+- No rows at all, because the filter is copied to the table readings
+- An error, because a protected table cannot be used in a join
+! Para esa persona, los dispositivos del oeste no existen: la lectura queda sin pareja. Si tampoco debe ver las lecturas, readings necesita su propio filtro.
+@ 2027-01-12
+
+? A cluster does not start. An engineer looks at the driver logs, but they are empty. The Event log of the cluster shows that the limit of vCPUs of the cloud account was exceeded in this region. Other small clusters start without problems. What are realistic solutions?
+= Ask for a higher quota, use fewer or other machines, or use serverless compute
+- Clear the cache of the notebook, detach it, and attach it to the same cluster again
+- Correct the syntax of the first cell, and start the cluster with Run all
+- Grant CAN MANAGE on the cluster to the engineer, and start it once more
+! El límite lo pone el proveedor de la nube, no el código ni los permisos. O se amplía, o se piden menos máquinas, o se usa serverless, que no gasta esa cuota.
+@ 2027-01-04
+
+? A For each task runs one iteration for each of 30 wind farms. Last night, the iteration for the farm 17 failed after its retries, and 29 succeeded. The next task, report, has the default Run if condition. The team asks what happened with report and how to continue in the cheapest way. What is correct?
+= report did not run; a repair run repeats the iteration of farm 17 and then starts report
+- report did not run; a repair run repeats all the 30 iterations and then starts report
+- report ran with 29 farms, because one failed iteration does not count as a failure
+- report ran with 29 farms, and a repair run adds the missing farm to its result
+! Con una iteración fallida, el For each acaba como fallido y lo que depende de él no corre. La reparación repite solo lo que falló.
+@ 2026-12-11
+
+? A job has a table update trigger on the tables readings and devices. readings changes every few minutes, and devices changes once per week. The job should run only when both tables have new data since the last run. At the moment, it runs all day. Which setting of the trigger is wrong?
+= The condition is "any table updated", and it should be "all tables updated"
+- The condition is "all tables updated", and it should be "any table updated"
+- The trigger reads two tables, and it should read a view that joins them
+- The trigger has no file path, and it should have the folder of the two tables
+! Con «any» basta que cambie readings. Con «all» espera a que haya novedades en las dos.
+@ 2026-12-14
+
+? A notebook is used in two ways. An engineer runs it by hand, mostly for the site MAD, and a job runs it for other sites and passes a parameter with the name site. The notebook must work in both cases without any change in the code. Which lines should be at the beginning?
+= dbutils.widgets.text("site", "MAD"), and then site = dbutils.widgets.get("site")
+- dbutils.widgets.get("site"), and then site = dbutils.widgets.text("site", "MAD")
+- dbutils.jobs.taskValues.set("site", "MAD"), and then site = dbutils.widgets.get("site")
+- spark.conf.set("site", "MAD"), and then site = spark.conf.get("site")
+! text crea el widget con su valor por defecto, y get lee el valor. Si el job pasa un parámetro con ese nombre, sustituye al valor por defecto.
+@ s2

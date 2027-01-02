@@ -1,359 +1,359 @@
-? Analysts at a retailer often forget to stop their all-purpose clusters, which keep running all night. Which setting stops a cluster after a period without activity?
-= Auto-termination
-- Autoscaling
-- A cluster pool
-- Photon
-! Auto-termination apaga el cluster tras X minutos sin uso. Autoscaling cambia el número de workers, pero no lo apaga.
-@ 2026-10-15
-
-? In PySpark, a data engineer must read version 12 of the Delta table retail.silver.orders into a DataFrame. Which code does this?
-= spark.read.option("versionAsOf", 12).table("retail.silver.orders")
-- spark.read.table("retail.silver.orders").filter("version = 12")
-- spark.read.option("timestampAsOf", 12).table("retail.silver.orders")
-- spark.table("retail.silver.orders@12").restore()
-! En PySpark el time travel se pide con la opción versionAsOf (o timestampAsOf con una fecha). No hay columna version en la tabla.
-@ 2026-10-12
-
-? Store managers want to ask questions about sales in plain English and get answers from governed tables, without writing SQL. Which Databricks feature is designed for this?
-= An AI/BI Genie space on the curated tables
-- A Lakeflow Job with a notebook task
-- A cluster policy
-- Delta Sharing
-! Genie (AI/BI) deja a usuarios de negocio preguntar en lenguaje natural sobre tablas preparadas, con los permisos de Unity Catalog.
-@ s1
-
-? An Auto Loader stream fails at start with an error that the file format must be specified. The code has spark.readStream.format("cloudFiles").load(path). What is missing?
-= .option("cloudFiles.format", "csv"), or the format of the files
-- .format("csv") instead of format("cloudFiles")
-- .option("header", "true")
-- .option("cloudFiles.schemaEvolutionMode", "none")
-! Con Auto Loader el formato va en format("cloudFiles") y el tipo de fichero en la opción cloudFiles.format.
-@ 2026-10-24
-
-? In a Python notebook, a %sql cell runs SELECT * FROM retail.gold.top_products. The next Python cell must use that result as a DataFrame without running the query again. What can it use?
-= The implicit DataFrame _sqldf
-- spark.table("%sql")
-- dbutils.notebook.exit()
-- The widget named sql
-! En notebooks de Python, el resultado de la última celda %sql queda disponible como el DataFrame _sqldf.
-@ s2
-
-? An engineer runs from_json(col("raw")) on a column of JSON text and gets an error. What is missing?
-= The schema argument, for example from_json(col("raw"), "sku STRING, qty INT")
-- An alias for the result
-- The option multiLine true
-- A call to explode before from_json
-! from_json necesita el esquema para convertir el texto en struct. Si no quieres definirlo, en SQL está el operador : o el tipo VARIANT.
-@ 2026-11-07
-
-? A team wants each new row appended to the Delta table bronze.orders to be processed once by a downstream stream. Which reader fits?
-= spark.readStream.table("bronze.orders")
-- spark.read.table("bronze.orders") in a loop
-- spark.readStream.format("cloudFiles").table("bronze.orders")
-- spark.read.format("delta").option("readChangeFeed", "false")
-! Una tabla Delta puede ser fuente de streaming: readStream.table procesa las filas nuevas que se añaden. Auto Loader (cloudFiles) es para ficheros, no tablas.
-@ 2026-12-01
-
-? A notebook runs stream_df.write.saveAsTable("silver.orders") on a DataFrame created with spark.readStream, and it fails. What is the correct way to write it?
-= stream_df.writeStream.option("checkpointLocation", chk).toTable("silver.orders")
-- stream_df.write.mode("append").saveAsTable("silver.orders")
-- stream_df.collect() and then insert the rows
-- stream_df.write.format("delta").start()
-! Un DataFrame de streaming se escribe con writeStream (con su checkpoint) y toTable; write es solo para lotes.
-@ 2026-10-20
-
-? Before configuring ingestion, an engineer wants to check which files are in the volume /Volumes/retail/raw/pos/ from a Python notebook. Which command lists them?
-= dbutils.fs.ls("/Volumes/retail/raw/pos/")
-- spark.table("/Volumes/retail/raw/pos/")
-- SHOW TABLES IN retail.raw.pos
-- dbutils.widgets.get("/Volumes/retail/raw/pos/")
-! dbutils.fs.ls (o %fs ls) lista los ficheros de una ruta, también de un volumen. SHOW TABLES lista tablas, no ficheros.
-@ 2026-10-14
-
-? A retailer receives point-of-sale files continuously from 4,000 stores, and the total will grow to hundreds of millions of files. The team wants scalable incremental ingestion in Python. Which option fits best?
-= Auto Loader
-- COPY INTO run every minute
-- spark.read over the whole folder each hour
-- Uploading the files in the UI
-! Auto Loader está pensado para millones de ficheros y para ir incorporando solo lo nuevo. COPY INTO va bien para miles de ficheros en SQL, no para este volumen.
-@ 2026-10-23
-
-? An engineer broke a notebook with yesterday's edits and the notebook is not in a Git folder. How can they get the earlier content back?
-= Open the notebook's version history and restore a previous version
-- Run RESTORE TABLE on the notebook
-- Use DESCRIBE HISTORY on the notebook path
-- Reattach the notebook to another cluster
-! Los notebooks guardan un historial de versiones que se puede consultar y restaurar. RESTORE y DESCRIBE HISTORY son para tablas Delta.
-@ s2
-
-? A table has an array column promos. The report needs one row per promo with its position, and orders with an empty or NULL promos array must still appear. Which function fits?
-= posexplode_outer(promos)
-- posexplode(promos)
-- explode(promos)
-- array_distinct(promos)
-! posexplode da la posición; la versión _outer, igual que explode_outer, conserva las filas con array vacío o NULL.
-@ 2026-11-06
-
-? A bronze table has some rows where every column is NULL because of empty lines in the source. Only those rows must be removed. Which call does this?
-= df.dropna(how="all")
-- df.dropna()
-- df.dropna(how="any")
-- df.fillna("")
-! how="all" quita la fila solo si todas las columnas son NULL. dropna() a secas (how="any") quita la fila si falta cualquier valor.
-@ 2026-11-11
-
-? A SQL-only team must build silver.customers from bronze.customers in one statement, replacing it on each run and keeping the table history. Which statement fits?
-= CREATE OR REPLACE TABLE silver.customers AS SELECT ... FROM bronze.customers
-- DROP TABLE silver.customers followed by CREATE TABLE silver.customers
-- INSERT INTO silver.customers SELECT ... FROM bronze.customers
-- CREATE VIEW silver.customers AS SELECT ... FROM bronze.customers
-! CTAS con CREATE OR REPLACE sustituye el contenido y guarda una versión nueva: el historial Delta sigue. INSERT duplicaría y borrar la tabla pierde el historial.
-@ 2026-11-12
-
-? orders has a column cust_ref and customers has a column id with the same meaning. Which code joins them, keeping every order?
-= orders.join(customers, orders.cust_ref == customers.id, "left")
-- orders.join(customers, "cust_ref", "left")
-- orders.join(customers, ["cust_ref", "id"], "left")
-- orders.join(customers, "id", "left")
-! Si las claves se llaman distinto en cada tabla, se une con una expresión. Con un nombre de columna, esa columna tiene que existir en las dos tablas.
-@ 2026-11-16
-
-? A retailer has 52 stores and needs a calendar of 365 days for each store, to show days with zero sales. stores.crossJoin(days) is used. How many rows does it return?
-= 18,980
-- 417
-- 365
-- 52
-! El cross join combina cada fila de una tabla con todas las de la otra: 52 × 365 = 18.980.
-@ 2026-11-18
-
-? A notebook runs df.select(F.round("price", 1)) and the output column is called round(price, 1). Downstream code expects the name price_r. What should be added?
-= .alias("price_r") on the expression
-- .withColumnRenamed("price", "price_r") before the select
-- .drop("round(price, 1)")
-- .cast("price_r")
-! alias pone nombre a una columna calculada; sin él Spark inventa uno como round(price, 1).
-@ 2026-11-19
-
-? Order lines (order_id, coupon) include rows where coupon is NULL. After groupBy("order_id").agg(F.collect_list("coupon")), what happens to the NULL coupons?
-= They are ignored and do not appear in the list
-- They appear as NULL elements in the list
-- The whole list becomes NULL
-- The aggregation fails
-! collect_list y collect_set ignoran los NULL. Además no garantizan el orden de los elementos.
-@ 2026-11-23
-
-? The table order_lines has duplicates by (order_id, line_no), and the other columns may differ slightly. Any one of the duplicates can be kept. Which call is the simplest?
-= df.dropDuplicates(["order_id", "line_no"])
-- df.distinct()
-- df.dropDuplicates()
-- df.groupBy("order_id").count()
-! dropDuplicates con una lista de columnas deja una fila por clave, cualquiera. distinct solo quita filas idénticas en todas las columnas.
-@ 2026-11-24
-
-? The coupon column has the values 'A', 'B', 'A', NULL and NULL. What does SELECT count(DISTINCT coupon) return?
-= 2
-- 3
-- 4
-- 5
-! count(DISTINCT …) ignora los NULL: los valores distintos son A y B.
-@ 2026-11-25
-
-? During a test, an engineer wants Spark to never broadcast automatically, to compare plans. Which setting does this?
-= spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
-- spark.conf.set("spark.sql.autoBroadcastJoinThreshold", 0.5)
-- spark.conf.set("spark.sql.shuffle.partitions", -1)
-- spark.conf.set("spark.sql.adaptive.enabled", "broadcast")
-! Con el umbral de broadcast a -1 Spark no hace broadcast automático. Por defecto vale 10 MB.
-@ 2026-11-27
-
-? A declarative pipeline must process new orders every hour and then stop, to keep costs low. Another pipeline must keep latency to seconds. Which modes fit?
-= Triggered for the hourly one, continuous for the low-latency one
-- Continuous for both
-- Triggered for both
-- Continuous for the hourly one, triggered for the low-latency one
-! Triggered procesa lo pendiente y se para; continuous está siempre encendido, con menos latencia y más coste.
-@ 2026-12-01
-
-? A job must refresh a Databricks SQL alert after loading data, as one of its steps. Which task type fits?
-= SQL task
-- Pipeline task
-- Python wheel task
-- Run Job task
-! La tarea SQL puede ejecutar una consulta, un fichero .sql, un dashboard o una alerta, y necesita un SQL warehouse.
-@ 2026-12-03
-
-? Task report reads dbutils.jobs.taskValues.get(taskKey="prices", key="n", default=0). In this run, task prices did not set the key n. What does report get?
-= 0
-- None, followed by an error at the end of the run
-- The value of n from the previous run
-- A random number
-! Si el valor no existe, get devuelve el default que le pases.
-@ 2026-12-09
-
-? A task has max_retries: 3. The original attempt fails, the first retry fails and the second retry succeeds. What is the final state of the task?
-= Succeeded, after 3 attempts in total
-- Failed, because a retry was needed
-- Succeeded, after 4 attempts in total
-- Upstream failed
-! Los reintentos paran en cuanto uno sale bien: aquí 3 intentos (original + 2) y la tarea acaba en Succeeded.
-@ 2026-12-10
-
-? A For each task must loop over the store list that task list_stores saved as the task value stores. How is inputs set?
-= inputs: "{{tasks.list_stores.values.stores}}"
-- inputs: "{{input}}"
-- inputs: "${var.stores}"
-- inputs: "{{job.parameters.list_stores}}"
-! For each recorre una lista fija o un task value. Dentro de la iteración, {{input}} es el elemento actual.
-@ 2026-12-11
-
-? A job has the schedule 0 30 7 ? * MON-FRI with timezone_id Europe/Madrid. When does it run?
-= At 7:30 Madrid time, Monday to Friday
-- At 0:30 every day
-- Every 30 minutes from 7:00 on weekdays
-- At 7:30 UTC on weekends
-! Cron Quartz: segundos 0, minuto 30, hora 7, cualquier día del mes (?), cualquier mes, de lunes a viernes. Con timezone_id, hora de Madrid.
-@ 2026-12-14
-
-? A store-sales job uses a schedule at 03:00, but on some days the source data arrives at 05:00. Which statement about time-based triggers explains the problem?
-= It runs at its time even if the data is not there yet
-- A scheduled job waits automatically until new data arrives in the source folder
-- A scheduled job never runs if the previous run failed
-- A scheduled job only runs when a table changes
-! Por tiempo, el job corre a su hora haya datos o no. Si los datos llegan tarde, procesa lo que haya. Por datos (file arrival, table update), espera a que lleguen.
-@ 2026-12-15
-
-? A weekly report must run every Monday at 8:00 Madrid time. Which trigger configuration fits?
-= A schedule with a Quartz cron for Monday at 8:00 and timezone_id Europe/Madrid
-- A file arrival trigger on the report folder
-- A table update trigger on the sales table
-- A continuous trigger with a pause on other days
-! Hora fija pedida = programado: cron Quartz más zona horaria. Sin timezone_id se usaría UTC.
-@ 2026-12-16
-
-? A team asks why engineers should create a branch instead of committing straight to main in their Git folders. What is the main reason?
-= A branch keeps work in progress apart from main until it is reviewed and merged
-- Branches make notebooks run faster
-- Commits to main are not allowed by Databricks
-- Branches are needed to attach a notebook to a cluster
-! Una rama es un borrador que no toca la receta oficial (main) hasta que se aprueba con una pull request.
-@ 2026-12-17
-
-? In databricks.yml, a variable store_catalog is defined. How is it referenced inside a job definition?
-= ${var.store_catalog}
-- {{var.store_catalog}}
-- $store_catalog
-- {{job.parameters.store_catalog}}
-! En los bundles las variables se usan con ${var.nombre}. Las llaves dobles {{…}} son referencias dinámicas de los jobs.
-@ 2026-12-21
-
-? A bundle must deploy to a different Databricks workspace for each target. Where is the workspace of a target set?
-= In targets.<name>.workspace.host
-- In variables.workspace with a default
-- In the name of the target, which must equal the workspace URL
-- In each job's task settings
-! Cada target lleva su workspace (host) y sus valores. Lo común se hereda y lo del target gana.
-@ 2026-12-22
-
-? Engineer luis deploys a bundle with the job key weekly_report to a target with mode: development. How is the deployed job named in the workspace?
-= With a prefix, such as [dev luis] weekly_report
-- weekly_report, exactly as in production
-- weekly_report_dev_1
-- luis/weekly_report, inside a folder
-! mode: development añade el prefijo [dev usuario] y pausa schedules y triggers, para que varios ingenieros no se pisen.
-@ 2026-12-23
-
-? A variable warehouse_id is referenced in a job but has no default and no target sets it. Which command shows the problem before anything is deployed?
-= databricks bundle validate
-- databricks bundle run
-- databricks bundle destroy
-- databricks bundle summary --apply
-! validate revisa el databricks.yml y las variables sin tocar el workspace, y avisa de un ${var.x} sin valor.
-@ 2026-12-24
-
-? The sales team wants a message in their Slack channel every time the nightly orders job fails. What should be configured?
-= A job notification on failure with a Slack destination
-- A table update trigger on the orders table
-- A duration warning threshold of zero minutes
-- A Run if condition of All done on every task
-! Las notificaciones de un job avisan al empezar, al acabar bien, al fallar o al pasar el umbral de duración, por email, Slack, Teams, PagerDuty o webhook.
-@ 2026-12-28
-
-? A join between sales and products is skewed by one popular product, and AQE is on with default settings. What can AQE do about it?
-= Split the oversized partitions of that key into smaller ones during the join
-- Remove the popular product from the result
-- Convert the join into a cross join
-- Increase the driver's memory automatically
-! Con spark.sql.adaptive.skewJoin.enabled (activo por defecto) AQE parte las particiones enormes en un join. Si no basta, salting o broadcast.
-@ 2026-12-29
-
-? A data engineer wants Databricks to run OPTIMIZE, VACUUM and ANALYZE automatically on all managed tables of the catalog retail. Which statement does this?
-= ALTER CATALOG retail ENABLE PREDICTIVE OPTIMIZATION
-- ALTER CATALOG retail CLUSTER BY AUTO
-- OPTIMIZE retail.* ZORDER BY AUTO
-- SET spark.databricks.optimize.all = true
-! Predictive optimization se activa por cuenta, catálogo o esquema y solo actúa sobre tablas managed. CLUSTER BY AUTO elige claves de clustering, es otra cosa.
-@ 2026-12-31
-
-? An analyst wants to look at a large table in a notebook. Which call avoids bringing every row to the driver?
-= display(df), which shows only a limited number of rows
-- df.collect()
-- df.toPandas()
-- list(df.toLocalIterator()) of the whole table
-! display y limit traen unas pocas filas; collect y toPandas lo traen todo al driver y pueden provocar un OOM.
-@ 2027-01-05
-
-? Why does a retailer register s3://retail-landing/ as an external location in Unity Catalog instead of letting users read the bucket with their own keys?
-= So Unity Catalog controls who can use that path
-- So the files are converted to Delta automatically
-- So the files are deleted when the tables are dropped
-- So the bucket can be used without any cloud credential at all
-! La external location registra la ruta con una storage credential y deja que Unity Catalog decida quién puede usarla, sin repartir claves.
+? A retailer has two volumes with product photos. One is a managed volume, and the other one is an external volume on the bucket retail-photos, which is also used by the web shop. An engineer wants to clean the catalog and runs DROP VOLUME for both of them. What happens to the photos?
+= The files of the managed volume are deleted; the files in retail-photos stay
+- The files of both volumes stay, because DROP VOLUME removes only the names
+- The files of both volumes are deleted, because Unity Catalog manages both paths
+- The files of the managed volume stay; the files in retail-photos are deleted
+! Igual que con las tablas: en lo managed, Databricks es dueño de los archivos y los borra (pasado un plazo); en lo external solo desaparece el nombre, y la tienda web sigue funcionando.
 @ 2027-01-06
 
-? Which statement correctly removes SELECT on the schema retail.gold from the group temps?
-= REVOKE SELECT ON SCHEMA retail.gold FROM `temps`
-- REVOKE SELECT ON SCHEMA retail.gold TO `temps`
-- DENY SELECT ON SCHEMA retail.gold TO `temps`
-- GRANT NO SELECT ON SCHEMA retail.gold TO `temps`
-! GRANT … TO y REVOKE … FROM. DENY no existe en Unity Catalog.
+? The table orders has the column cust_ref, and customers has the column id. Both contain the same numbers. The result must contain all the orders, also those without a customer. The call orders.join(customers, "cust_ref", "left") fails, because cust_ref does not exist in customers. Which call is right?
+= orders.join(customers, orders.cust_ref == customers.id, "left")
+- orders.join(customers, orders.cust_ref == customers.id, "inner")
+- orders.join(customers, ["cust_ref", "id"], "left")
+- customers.join(orders, orders.cust_ref == customers.id, "left")
+! Con nombres distintos se escribe la condición. La última opción conservaría todos los clientes, no todos los pedidos.
+@ 2026-11-16
+
+? The column coupon has the values 'A', 'B', 'A', NULL and NULL. A dashboard shows three numbers: the lines, the lines with a coupon and the different coupons. Which set of results is right for count(*), count(coupon) and count(DISTINCT coupon), in this order?
+= 5, 3 and 2
+- 5, 3 and 3
+- 5, 5 and 2
+- 3, 3 and 2
+! count(*) cuenta filas; count(columna), las que no son NULL; y con DISTINCT, los valores distintos, también sin contar NULL.
+@ 2026-11-25
+
+? The task prices sets the task value n only if it finds new prices. The task report reads it with dbutils.jobs.taskValues.get(taskKey="prices", key="n"). On days without new prices, report fails, although in this case it should continue with 0. What is the right change in report?
+= Add default=0 to the call of get
+- Add debugValue=0 to the call of get
+- Add max_retries: 1 to the task report
+- Add n=0 to the widgets of the task prices
+! default se usa cuando la clave no existe en la ejecución. debugValue sirve al ejecutar el notebook a mano, fuera de un job.
+@ 2026-12-09
+
+? An engineer deleted several cells of a notebook yesterday and noticed it today. The notebook is in the personal folder, not in a Git folder, and no export exists. The cluster was restarted during the night. What is the best way to get the cells back?
+= Open the version history of the notebook, and restore the version of yesterday
+- Open the Spark UI of the cluster, and copy the cells from the SQL tab
+- Run RESTORE TABLE with the path of the notebook and the time of yesterday
+- Attach the notebook to the old cluster, which still has the cells in memory
+! Databricks guarda versiones de cada notebook, esté o no en Git. RESTORE es para tablas Delta.
+@ s2
+
+? An engineer has found that version 12 of retail.silver.orders was correct, and version 13 contains wrong prices. The engineer wants to compare both versions in PySpark, without changing the table for the other users. Which code reads the correct version?
+= spark.read.option("versionAsOf", 12).table("retail.silver.orders")
+- spark.read.option("startingVersion", 12).table("retail.silver.orders")
+- spark.sql("RESTORE TABLE retail.silver.orders TO VERSION AS OF 12")
+- spark.read.table("retail.silver.orders").filter("version = 12")
+! versionAsOf lee una versión antigua sin cambiar nada. RESTORE cambiaría la tabla para todos, y startingVersion es para streams.
+@ 2026-10-12
+
+? The code df.select("sku", F.round(F.col("price") * 1.21, 2)) creates a column with the name round((price * 1.21), 2). The next step uses the name gross and fails. The number of columns must not change. Which correction is the most direct?
+= Add .alias("gross") to the expression with round
+- Add .withColumn("gross", F.round(...)) after the select
+- Add .toDF("gross") after the select
+- Add .describe("gross") to the expression with round
+! alias da nombre al resultado de la expresión. withColumn después añadiría una tercera columna, y toDF necesita un nombre para cada columna.
+@ 2026-11-19
+
+? An analyst uses df.collect() in order to look at a few rows of a table with 300 million rows, and the driver stops with an out-of-memory error. The analyst only wants to see how the data looks, in a table inside the notebook. Which call is the best?
+= display(df.limit(100))
+- print(df.collect()[:100])
+- df.toPandas().head(100)
+- df.cache().collect()
+! Con limit solo viajan 100 filas al driver. Las demás traen primero la tabla entera y cortan después.
+@ 2027-01-05
+
+? The group temps received SELECT on the schema retail.gold for a project, which ends today. Its members are also in the group staff, which has SELECT on one table in this schema. An admin runs REVOKE SELECT ON SCHEMA retail.gold FROM temps. What can the members of temps read now?
+= Only the table that they can read through the group staff
+- All the tables of the schema, because staff has SELECT on one of them
+- Nothing in the schema, because REVOKE also blocks the other groups
+- All the tables that existed before the REVOKE, but no new tables
+! REVOKE quita lo que se dio a ese grupo y nada más. Lo que llega por otro grupo sigue, porque los permisos se suman.
 @ 2027-01-07
 
-? The group staff has SELECT on the whole catalog retail, but must not read the schema retail.hr. In Unity Catalog there is no DENY. What is the right approach?
-= Revoke it at catalog level and grant it per allowed schema
-- Run DENY SELECT ON SCHEMA retail.hr TO `staff`
-- Convert retail.hr to external tables
-- Drop and recreate the group staff without the members of HR
-! En Unity Catalog se quita el permiso donde se dio y se concede más abajo, solo en lo que sí deben ver (o se usa una política ABAC).
+? After a job has loaded the stock table, it should run a saved SQL query on a SQL warehouse, and then check a Databricks SQL alert that warns about products without stock. The team does not want to write Python for these two steps. Which task type offers both of them?
+= SQL task
+- Pipeline task
+- Python script task
+- dbt task
+! La tarea SQL puede ejecutar consultas, archivos, paneles y alertas sobre un SQL warehouse.
+@ 2026-12-03
+
+? A bundle defines the variable store_catalog with the default retail_dev. In the YAML of a job, a parameter of the notebook must receive its value. An engineer writes {{store_catalog}}, and the notebook receives this text with the braces. What is the correct way to write it?
+= ${var.store_catalog}
+- ${bundle.store_catalog}
+- {{var.store_catalog}}
+- ${variables.store_catalog}
+! Las variables del bundle se escriben ${var.nombre} y se rellenan al desplegar. Las dobles llaves son valores que el job rellena al ejecutarse.
+@ 2026-12-21
+
+? An engineer writes df.withColumn("j", from_json(col("raw"))) and gets an error about a missing argument. The raw text has the fields sku and qty, and both are always present. In the next step, qty will be added up, so it must be a number. Which correction is right?
+= from_json(col("raw"), "sku STRING, qty INT")
+- from_json(col("raw"), "sku, qty")
+- from_json("sku STRING, qty INT", col("raw"))
+- from_json(col("raw").cast("sku STRING, qty INT"))
+! El segundo argumento es el esquema, con nombre y tipo de cada campo. Así qty ya sale como número.
+@ 2026-11-07
+
+? A job has the Quartz expression 0 30 7 ? * MON-FRI and the time zone UTC. In July, the store managers in Madrid complain that the report, which needs ten minutes, arrives at 9:40. They want it at 7:40, in summer and in winter. What should be changed?
+= The time zone, to Europe/Madrid
+- The hour, from 7 to 5
+- The hour, from 7 to 6
+- The days, from MON-FRI to an asterisk
+! Las 7:30 UTC son las 9:30 en Madrid en verano y las 8:30 en invierno. Cambiar la hora acertaría solo media parte del año.
+@ 2026-12-14
+
+? A notebook creates events = spark.readStream.table("bronze.orders") and then runs events.write.mode("append").saveAsTable("silver.orders"). The second line fails with a message that write cannot be called on a streaming DataFrame. The team wants to keep the stream. Which line is correct?
+= events.writeStream.option("checkpointLocation", c).toTable("silver.orders")
+- events.writeStream.option("checkpointLocation", c).saveAsTable("silver.orders")
+- events.write.option("checkpointLocation", c).toTable("silver.orders")
+- events.collect().writeStream.toTable("silver.orders")
+! Lo que se lee con readStream se escribe con writeStream, y a una tabla se llega con toTable. saveAsTable es de la escritura por lotes.
+@ 2026-10-20
+
+? The group staff has SELECT on the catalog retail, which has six schemas. From now on, it must not read retail.hr. An admin runs REVOKE SELECT ON SCHEMA retail.hr FROM staff. The command ends without an error, but the members can still read the tables. What is the reason, and the solution?
+= The privilege comes from the catalog; revoke it there, and grant it on the other five schemas
+- The privilege comes from the tables; revoke it on each table of the schema retail.hr
+- The privilege comes from the owner; change the owner of the schema retail.hr to staff
+- The privilege comes from the cache; restart all the clusters and the SQL warehouses
+! No se puede quitar en el esquema lo que se dio en el catálogo, y Unity Catalog no tiene DENY. Hay que darlo más abajo, solo donde toca.
 @ 2027-01-08
 
-? A column mask on card_number must show the full value to the group payments and only the last 4 digits to everyone else. What else is true about this mask?
-= It returns the column type and runs as the querying user
-- The function must return BOOLEAN
-- The mask only applies to queries run from notebooks, not from dashboards
-- Only the metastore admin can attach it
-! La función de una máscara devuelve el tipo de la columna y se evalúa por usuario en cada consulta. La puede poner el owner de la tabla o quien tenga MANAGE.
-@ 2027-01-11
+? The coupon column of the order lines is NULL for many lines. An analyst wants a list of the coupons per order, and repeated coupons should appear as often as they were used. An engineer worries about NULL entries in the list. What does F.collect_list("coupon") return after groupBy("order_id")?
+= All the coupons with their repetitions, and no NULL entries
+- All the coupons with their repetitions, and one NULL per empty line
+- The different coupons without repetitions, and no NULL entries
+- NULL for each order in which at least one line has no coupon
+! collect_list se salta los NULL y conserva repetidos. Sin repeticiones sería collect_set.
+@ 2026-11-23
 
-? The row filter on retail.silver.orders is no longer needed. Which statement removes it?
+? Store managers ask the data team the same kind of questions every day, for example "Which products sold less than last week in Madrid?". They do not know SQL. The answers must come from three gold tables, and each manager may see only what Unity Catalog allows. Which feature should be prepared for them?
+= A Genie space with the three tables, instructions and example questions
+- A Git folder with the three tables, a notebook and a branch per manager
+- A Delta Share with the three tables, and a recipient for each manager
+- A job with the three tables, which sends all the rows by email each day
+! Genie traduce la pregunta a SQL sobre las tablas que se le dan y respeta los permisos de quien pregunta.
+@ s1
+
+? A weekly report must be sent every Monday at 8:00 in the time of Madrid. The source tables are updated all the time. Last month, somebody used a table update trigger, and the report was sent 300 times in one day. Which configuration is right?
+= A schedule with the expression 0 0 8 ? * MON and the time zone Europe/Madrid
+- A schedule with the expression 0 8 0 ? * MON and the time zone Europe/Madrid
+- A table update trigger with a minimum time of one week between two runs
+- A periodic trigger every 7 days, which starts when the job is saved
+! Día y hora fijos piden un horario: segundos 0, minutos 0, hora 8, lunes. La segunda expresión sería a las 0:08.
+@ 2026-12-16
+
+? The catalog retail has 900 managed tables. Nobody has time to plan OPTIMIZE, VACUUM and ANALYZE for each of them, and some jobs for this work have failed without being noticed. The team wants Databricks to decide when each table needs maintenance. Which action is right?
+= Enable predictive optimization for the catalog retail
+- Enable auto-termination for the SQL warehouses of the catalog
+- Create one job with a For each task over the 900 tables
+- Convert the 900 tables into external tables with a location
+! Predictive optimization se encarga de las tablas managed. Con tablas external no funciona, así que convertirlas sería ir en la dirección contraria.
+@ 2026-12-31
+
+? A retailer has two pipelines. The first one prepares the orders for a report every hour, and it may not cost anything between two updates. The second one feeds a fraud check, where a delay of more than some seconds is not acceptable. Which pipeline modes should be chosen?
+= Triggered for the first one, and continuous for the second one
+- Continuous for the first one, and triggered for the second one
+- Triggered for both, with a schedule every second for the second one
+- Continuous for both, with a pause of one hour for the first one
+! Triggered procesa lo que hay y apaga el cómputo. Continuous se queda en marcha para dar datos en segundos, y se paga todo el tiempo.
+@ 2026-12-01
+
+? A join between sales and products is skewed, because one product has 30 % of the sales. An engineer wants to add salting by hand. A colleague looks at the plan first and sees that one large partition was divided into several parts during the run, and that the longest task is only twice as long as the median. What explains this?
+= AQE has already handled the skew, so salting is probably not necessary
+- Photon has already removed the product, so the result must be checked
+- The cache has already stored the product, so the next run will be skewed again
+- Liquid Clustering has already moved the product, so the table must be copied
+! AQE parte las particiones desiguales en los joins mientras ejecuta. Salting se deja para cuando eso no alcanza.
+@ 2026-12-29
+
+? At the moment, engineers read a bucket with access keys that are written in their notebooks. Nobody knows who reads which files. The security team wants one place to grant and remove access to the bucket, and a record of each access. Which solution fulfils this in Unity Catalog?
+= Register the bucket as an external location, and grant READ FILES to groups
+- Register the keys in a table, and grant SELECT on it to groups
+- Register the bucket as a Git folder, and grant CAN READ to groups
+- Register the keys as widgets, and grant USE CATALOG to groups
+! Con la external location, Unity Catalog entra en el bucket con su credencial, decide quién puede y lo deja registrado. Las claves desaparecen de los notebooks.
+@ 2027-01-06
+
+? The task list_stores saves a list of stores with dbutils.jobs.taskValues.set(key="stores", value=stores). The list changes every day. A For each task has to run one iteration per store. At the moment, its field Inputs contains ["S1", "S2"], which was written by hand. What should be written there?
+= {{tasks.list_stores.values.stores}}
+- {{job.parameters.stores}}
+- {{tasks.list_stores.stores}}
+- {{input.stores}}
+! La referencia es tarea, values y la clave. {{input}} es el elemento de cada iteración, y se usa dentro de la tarea repetida.
+@ 2026-12-11
+
+? A report must show a row for each store and day, also when a store sold nothing. There are 52 stores and 365 days, and sales has rows only for days with sales. The first version starts with sales and loses the empty days. Which construction gives exactly 18,980 rows?
+= stores.crossJoin(days), and then a left join with the sales per store and day
+- stores.join(sales, "store_id"), and then a left join with the days
+- sales.crossJoin(days), and then a left join with the stores
+- stores.unionByName(days), and then a left join with the sales per store and day
+! crossJoin da todas las parejas, 52 × 365, y el left join añade las ventas donde las hay. Las ventas tienen que ir ya sumadas por tienda y día para no repetir filas.
+@ 2026-11-18
+
+? A job in a bundle uses ${var.warehouse_id}. The variable is declared without a default, and no target gives it a value. The CI pipeline finds the problem only when it deploys to test, after ten minutes of other steps. The team wants to find such errors at the beginning. Which command should be the first step?
+= databricks bundle validate -t test
+- databricks bundle run -t test
+- databricks bundle summary -t test
+- databricks auth describe -t test
+! validate comprueba la configuración, también las variables sin valor, sin desplegar nada.
+@ 2026-12-24
+
+? The engineers luis and eva deploy the same bundle to the target dev, which has mode: development. In the workspace, there are two jobs, [dev luis] weekly_report and [dev eva] weekly_report. The schedule of both is paused. A colleague thinks that this is an error of the bundle. What is correct?
+= It is the normal behaviour of this mode: own copies with a prefix, and paused schedules
+- It is the normal behaviour of every mode: one job for each person who deploys
+- It is an error, because two people cannot deploy a bundle with the same name
+- It is an error, because the schedule must be paused by hand in the YAML file
+! mode: development hace que cada persona trabaje con su copia y que nada se lance solo. Con mode: production no hay prefijo.
+@ 2026-12-23
+
+? An engineer wants to measure a query twice, once with a broadcast join and once without one. The small table has 4 MB, and Spark always chooses the broadcast. There is no hint in the query. Which setting prevents the automatic broadcast during the second test?
+= spark.conf.set("spark.sql.autoBroadcastJoinThreshold", -1)
+- spark.conf.set("spark.sql.shuffle.partitions", -1)
+- spark.conf.set("spark.sql.adaptive.enabled", "broadcast")
+- spark.conf.set("spark.sql.files.maxPartitionBytes", 0)
+! El valor -1 apaga la elección automática. Un broadcast() escrito a mano seguiría funcionando. Conviene apagar también el límite de AQE, que tiene su propio ajuste y puede elegir un broadcast durante la ejecución.
+@ 2026-11-27
+
+? A row filter was set on retail.silver.orders for an audit. The audit is finished, and all users with SELECT should see all the rows again. Other tables use the same filter function, and they must stay protected. Which statement should be used?
 = ALTER TABLE retail.silver.orders DROP ROW FILTER
-- ALTER TABLE retail.silver.orders ALTER COLUMN region DROP MASK
-- DROP VIEW retail.silver.orders
-- REVOKE ROW FILTER ON retail.silver.orders FROM `account users`
-! El filtro de filas se quita con ALTER TABLE … DROP ROW FILTER. DROP MASK es para máscaras de columna.
+- DROP FUNCTION retail.sec.region_filter
+- REVOKE EXECUTE ON FUNCTION retail.sec.region_filter FROM `account users`
+- ALTER TABLE retail.silver.orders SET ROW FILTER NULL
+! DROP ROW FILTER lo quita solo de esa tabla. Borrar la función dejaría sin poder leerse las demás tablas que la usan.
 @ 2027-01-12
 
-? An ABAC row filter policy on the schema retail.silver must apply only to tables tagged sensitivity = high. Which clause selects those tables?
+? An Auto Loader stream starts with spark.readStream.format("cloudFiles").option("cloudFiles.schemaLocation", s).load(path) and fails at once. The folder contains CSV files with a header. An engineer thinks that Auto Loader detects the type of the files by itself. What must be added as a minimum?
+= .option("cloudFiles.format", "csv")
+- .option("cloudFiles.inferColumnTypes", "true")
+- .option("cloudFiles.maxFilesPerTrigger", "1")
+- .option("checkpointLocation", path)
+! cloudFiles.format es obligatorio: Auto Loader no adivina el formato. Para usar la cabecera hará falta además header, pero el error viene de aquí.
+@ 2026-10-24
+
+? The Delta table bronze.orders receives new rows all day. A downstream step must process each new row once and write it to silver.orders. At the moment, the step reads the whole table every hour and removes the rows that it already knows, which becomes slower each week. What is the better way to read the table?
+= spark.readStream.table("bronze.orders"), with a checkpoint in the write
+- spark.read.table("bronze.orders"), with a checkpoint in the write
+- spark.readStream.format("cloudFiles").load("bronze.orders"), without a checkpoint
+- spark.read.option("versionAsOf", 0).table("bronze.orders"), with a checkpoint
+! Una tabla Delta también sirve de origen de un stream: lee lo nuevo y el checkpoint recuerda hasta dónde llegó. Auto Loader es para archivos en una carpeta.
+@ 2026-12-01
+
+? Payment files arrive in a volume as JSON. In each file, the whole content is one array, which is formatted over many lines. An engineer reads the folder with spark.read.json(path), and the DataFrame has only the column _corrupt_record. The files open without problems in an editor. Which change is necessary?
+= Add .option("multiLine", "true") to the read
+- Add .option("mode", "FAILFAST") to the read
+- Add .option("recursiveFileLookup", "true") to the read
+- Add .option("lineSep", "[") to the read
+! Spark espera un objeto JSON por línea. Si uno ocupa varias, hay que decírselo con multiLine; si no, cada línea suelta le parece rota.
+@ 2026-11-05
+
+? The sales team uses Slack and wants a message in its channel when the nightly job orders fails. A message after each successful run is not wanted. The admin has already created the Slack channel as a notification destination. What remains to be done?
+= Add a job notification with this destination, only for the event Failure
+- Add a job notification with this destination, only for the event Start
+- Add a task at the end of the job that calls the Slack API, with All succeeded
+- Add a SQL alert that reads the table orders every minute during the night
+! El job puede avisar a ese destino cuando falla. Una tarea final con All succeeded correría justo cuando no hay fallo.
+@ 2026-12-28
+
+? A file export adds empty lines, so the bronze table has rows in which all the columns are NULL. Many good rows have NULL in one or two columns, and they must stay. The call df.dropna() removed 40 % of the table. Which call removes only the empty rows?
+= df.dropna(how="all")
+- df.dropna(how="any")
+- df.dropna(thresh=0)
+- df.fillna("").dropna()
+! Con all se quita la fila solo si todo es NULL. Sin nada, dropna usa any: basta un NULL para perder la fila.
+@ 2026-11-11
+
+? Twelve analysts of a retailer share two all-purpose clusters. At weekends, nobody works, but the bill shows 48 hours of use each Saturday and Sunday. The analysts need the clusters from Monday to Friday, and a restart of some minutes is acceptable. Which change solves the problem with the least effort?
+= Set auto-termination to 30 minutes of inactivity on both clusters
+- Set autoscaling with a minimum of one worker on both clusters
+- Ask one analyst to stop both clusters by hand every Friday evening
+- Replace both clusters with a job cluster that the analysts share
+! Auto-termination apaga el clúster cuando nadie lo usa. El autoscaling baja trabajadores, pero el clúster sigue encendido y se sigue pagando.
+@ 2026-10-15
+
+? A view joins orders with payments, and payments has a column mask on card_number, which shows the full value only to the group finance. The owner of the view is in finance. An analyst who is not in finance reads the view. What does this analyst see in card_number, and why?
+= The masked value, because the mask checks the person who runs the query
+- The full value, because the mask checks the owner of the view
+- The full value, because masks do not work when a table is read by a view
+- An error, because the analyst has no privileges on the table payments
+! is_account_group_member mira a quien consulta, también a través de una vista. Para leer la vista no hace falta permiso sobre la tabla de debajo.
+@ 2027-01-11
+
+? The table order_lines contains some lines twice, with the same order_id and line_no but with a different updated_at. The business says that the newest line is the correct one. An engineer suggests df.dropDuplicates(["order_id", "line_no"]). What is the problem with this suggestion?
+= It keeps any one of the lines, so a window ordered by updated_at is needed
+- It keeps both lines, because updated_at is different in the two rows
+- It removes both lines, because neither of them is unique in the table
+- It works only if updated_at is added to the list of columns in the call
+! dropDuplicates no promete cuál se queda. Para la más nueva: row_number sobre una ventana por la clave, ordenada por updated_at descendente, y quedarse con el 1.
+@ 2026-11-24
+
+? A retailer receives files from 4,000 stores all day, and in two years there will be several hundred million files in the folder. New fields appear some times per year. The team compares COPY INTO with Auto Loader. Which argument is decisive for this case?
+= Auto Loader finds new files efficiently at this scale and can follow changes in the schema
+- Auto Loader is the only one of the two that remembers which files were loaded before
+- COPY INTO finds new files without listing the folder, but it cannot read JSON files
+- COPY INTO is the only one of the two that can write into tables of Unity Catalog
+! Los dos recuerdan lo cargado. La diferencia está en la escala: con millones de archivos y esquemas que cambian, Auto Loader. COPY INTO va bien con miles.
+@ 2026-10-23
+
+? A task with max_retries: 3 failed twice and then succeeded. The next task depends on it with the default condition. The manager receives the history of the job and sees a green run, but the run needed 40 minutes more than usual. How should this be explained?
+= The third attempt succeeded, so the run is successful, and the two failed attempts cost time
+- The third attempt succeeded, but the next task was skipped, because there were failures before
+- The fourth attempt must still run, so the time of the run is not complete yet
+- The two failed attempts were repaired by hand, because retries never change the status
+! Cuenta el último intento: si sale bien, la tarea está bien y lo siguiente corre. Conviene mirar por qué falla al principio, aunque todo salga en verde.
+@ 2026-12-10
+
+? An engineer who works alone on a notebook commits directly to main, and the production job takes its code from main. On Tuesday, a commit with unfinished code was pushed at 18:00, and the night run failed. What should the engineer change in the way of working?
+= Work in a branch, and merge it into main only when the code is ready and reviewed
+- Work in main, and push only in the morning, after the night run has ended
+- Work in main, and write "unfinished" in the message of each commit
+- Work in a branch, and change the job so that it reads from this branch
+! La rama separa lo que está a medias de lo que usa producción. Esperar a la mañana solo retrasa el fallo una noche.
+@ 2026-12-17
+
+? The schema retail.silver has 80 tables, and 12 of them have the governed tag sensitivity with the value high. An ABAC policy of the type row filter on the schema should protect only these 12 tables, and also new ones with this tag. Which part of the policy does this?
 = FOR TABLES WHEN has_tag_value('sensitivity', 'high')
-- MATCH COLUMNS has_tag('sensitivity') AS c
-- TO `account users` EXCEPT `high`
-- USING COLUMNS (sensitivity)
-! En la política, WHEN elige las tablas por etiqueta y MATCH COLUMNS elige columnas. TO y EXCEPT dicen a quién se aplica.
+- TO `account users` EXCEPT `sensitivity_high`
+- MATCH COLUMNS has_tag('high') AS sensitivity
+- ON TABLE, with the names of the 12 tables in a list
+! WHEN elige las tablas por sus etiquetas. TO y EXCEPT eligen personas, y MATCH COLUMNS, columnas.
 @ 2027-01-13
 
-? A retailer drops a managed volume and an external volume in Unity Catalog. What happens to their files?
-= The managed volume's files are deleted; the external volume's files stay in cloud storage
-- Both keep their files in cloud storage
-- Both delete their files immediately
-- The external volume's files are deleted; the managed volume's files stay
-! Con los volúmenes pasa como con las tablas: en el managed manda Unity Catalog y borra los ficheros; en el external solo se borra el registro.
-@ 2027-01-25
+? A team works only with SQL. Each night, silver.customers must be calculated again from bronze.customers, with trimmed names and without duplicates. The privileges on the table and its history must be kept, and readers should never find a missing table. Which statement should the job run?
+= CREATE OR REPLACE TABLE silver.customers AS SELECT DISTINCT ... FROM bronze.customers
+- DROP TABLE silver.customers, and then CREATE TABLE silver.customers AS SELECT DISTINCT ...
+- CREATE TABLE IF NOT EXISTS silver.customers AS SELECT DISTINCT ... FROM bronze.customers
+- INSERT INTO silver.customers SELECT DISTINCT ... FROM bronze.customers
+! Sustituye el contenido en una sola operación y conserva historial y permisos. IF NOT EXISTS no haría nada desde la segunda noche, e INSERT INTO sumaría filas.
+@ 2026-11-12
+
+? The sales files of the stores arrive between 2:00 and 5:30, each day at a different time. The job has a schedule at 3:00, and on many days it reads an incomplete folder. The team has decided on a fixed file, done.json, which is written in its own folder when everything is there. Which trigger should replace the schedule?
+= A file arrival trigger on the folder of done.json
+- A file arrival trigger on the folder of the sales files
+- A continuous trigger with the largest possible cluster
+- A schedule at 5:30 with three retries
+! Un horario corre aunque falten datos. Vigilando solo la señal, el job empieza una vez y con todo dentro. Vigilar las ventas lo lanzaría con el primer archivo.
+@ 2026-12-15
+
+? Each order has an array promos. The report needs one row per promotion, with its position in the array, which starts at 0. Orders with an empty array or with NULL must also appear, with NULL in the position and the promotion. Which function gives this result in one step?
+= posexplode_outer(promos)
+- posexplode(promos)
+- explode_outer(promos)
+- array_position(promos, 0)
+! pos da la posición, y outer conserva los pedidos sin promociones. explode_outer los conserva, pero sin la posición.
+@ 2026-11-06
+
+? A supplier says that the files of today are in the volume /Volumes/retail/raw/pos/. Before the load, an engineer wants to see in a Python notebook the names and the sizes of the files, and to work with this list in the code. Which call is suitable?
+= dbutils.fs.ls("/Volumes/retail/raw/pos/")
+- dbutils.fs.head("/Volumes/retail/raw/pos/")
+- dbutils.fs.cp("/Volumes/retail/raw/pos/")
+- spark.read.table("/Volumes/retail/raw/pos/")
+! ls devuelve una lista con ruta, nombre y tamaño. head enseña el principio de un archivo, y cp copia.
+@ 2026-10-14
+
+? A company has one Databricks workspace for development and another one for production. The same bundle should be deployed to both of them, and the command should contain only the name of the target. Where should the addresses of the two workspaces be written?
+= Under targets, in workspace.host of each target
+- Under resources, in the definition of each job
+- Under bundle, as a list with the two addresses
+- Under variables, as the default value of the variable host
+! Cada target lleva su workspace.host, y bundle deploy -t prod ya sabe adónde ir.
+@ 2026-12-22

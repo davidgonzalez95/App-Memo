@@ -1,373 +1,351 @@
-? An all-purpose cluster used for daytime development keeps running all night with nobody attached, and the bill grows. What should be configured?
-= Auto termination after a number of idle minutes
-- A larger driver with fewer workers
-- A file arrival trigger on the cluster
-- Photon, so that idle time costs less
-! La auto terminación apaga el cluster interactivo cuando lleva un rato sin uso. Los job clusters ya se apagan solos al acabar el job.
-@ 2026-10-16
-
-? A daily job writes main.silver.sales with df.write.mode("overwrite").saveAsTable(...). Today's run loaded wrong data. Can the team still read yesterday's content?
-= Yes, overwrite creates a new version, and the previous one can be read with VERSION AS OF
-- No, overwrite removes every earlier version of the table from the history
-- Only if the table was created with CLUSTER BY
-- Only if the job used append instead of overwrite
-! En Delta, overwrite guarda una versión nueva y el historial sigue: se puede leer o restaurar la anterior mientras VACUUM no borre sus ficheros.
-@ 2026-10-12
-
-? Team A rebuilds a table each day with DROP TABLE followed by CREATE TABLE … AS SELECT. Team B uses CREATE OR REPLACE TABLE … AS SELECT. Which team can still use DESCRIBE HISTORY and time travel on earlier days?
-= Only team B
-- Only team A
-- Both teams
-- Neither team
-! CREATE OR REPLACE guarda una versión nueva y conserva el historial. Borrar y crear la tabla empieza una historia nueva.
-@ 2026-10-12
-
-? items is ['a', 'b', 'c']. Which two expressions return the same element?
-= items[0] and element_at(items, 1)
-- items[1] and element_at(items, 1)
-- items[0] and element_at(items, 0)
-- items[2] and element_at(items, 2)
-! Con corchetes los arrays empiezan en 0; element_at empieza en 1. Los dos dan 'a'.
-@ 2026-11-06
-
-? Which completes this query so that it returns one row per item with its sku?
-? SELECT o.id, it.sku
-? FROM orders o
-? ________ explode(o.items) t AS it
-= LATERAL VIEW
-- CROSS JOIN
-- UNION ALL
-- WINDOW
-! LATERAL VIEW explota la lista y pega cada elemento junto a su fila original; con OUTER conserva los arrays vacíos.
-@ 2026-11-06
-
-? raw is a JSON STRING column. Which expression returns the same value as raw:customer.city?
-= get_json_object(raw, '$.customer.city')
-- get_json_object(raw, 'customer.city')
-- from_json(raw, 'customer.city')
-- raw['customer']['city']
-! get_json_object lee una ruta JSON que empieza por $. El operador : es la forma corta en Databricks.
-@ 2026-11-07
-
-? The column attrs is MAP<STRING, STRING> with values such as {"color": "red", "size": "M"}. Which expression returns the color?
-= attrs['color']
-- attrs.color[0]
-- attrs:color
-- explode(attrs).color
-! Un mapa se lee por clave con corchetes (o element_at). El operador : es para JSON en texto o VARIANT.
-@ 2026-11-05
-
-? An Auto Loader stream must upsert each micro-batch into silver.customers with MERGE INTO. How is this usually done?
-= With foreachBatch, running MERGE for each micro-batch
-- With writeStream.outputMode("merge")
-- With .option("mergeSchema", "true") on the writeStream
-- With trigger(availableNow=True), which merges automatically
-! foreachBatch da cada micro-batch como un DataFrame normal, y dentro se puede hacer un MERGE. mergeSchema solo cambia el esquema.
-@ s2
-
-? A stream reads the Delta table bronze.events with spark.readStream.table. After a GDPR job deletes rows in bronze.events, the stream fails. The team only needs new appended rows and accepts ignoring those changes. Which option fits?
-= .option("skipChangeCommits", "true") on the readStream
-- .option("mergeSchema", "true") on the writeStream
-- .option("cloudFiles.includeExistingFiles", "false")
-- .trigger(availableNow=True) on the writeStream
-! Leer una tabla Delta en streaming falla si se cambian o borran filas. skipChangeCommits salta esas transacciones y sigue con lo añadido.
-@ s2
-
-? A notebook cell runs %sh wget https://example.com/data.csv -O /tmp/data.csv, and a later spark.read.csv("file:/tmp/data.csv") fails on the workers. Why?
-= %sh runs only on the driver, so only the driver has the file
-- %sh cannot download files from the internet
-- spark.read.csv does not accept the file: prefix
-- The file must be in JSON format to be read by Spark
-! %sh se ejecuta en el driver; los executors no ven su disco local. Mejor copiar el fichero a un volumen (/Volumes/…) y leerlo desde ahí.
-@ s2
-
-? Schema inference on a 500 GB CSV folder is slow, and the types are already known. Which read avoids inference?
-= spark.read.schema("id INT, amount DOUBLE, day DATE").option("header", "true").csv(path)
-- spark.read.option("inferSchema", "true").option("header", "true").csv(path)
-- spark.read.option("samplingRatio", "1.0").csv(path)
-- spark.read.format("cloudFiles").csv(path)
-! Dar el esquema (aquí como texto DDL) evita que Spark lea los datos para adivinar los tipos.
-@ 2026-10-21
-
-? spark.read.option("header", "true").csv(path) returns the column amount as STRING, although it holds numbers. Why?
-= Without inferSchema or a schema, every CSV column is read as STRING
-- header = true turns every column into STRING
-- CSV files cannot hold numbers, only text
-- amount has a NULL value in the first row, so Spark falls back to STRING
-! El lector de CSV no adivina tipos por defecto: todo es texto. Hace falta inferSchema = true o un esquema.
-@ 2026-10-21
-
-? A query keeps only rows without a country:
-? SELECT * FROM customers WHERE country = NULL
-? It returns no rows, although many countries are NULL. What is the fix?
-= WHERE country IS NULL
-- WHERE country == NULL
-- WHERE country = 'NULL'
-- WHERE NOT country != NULL
-! Comparar con NULL usando = nunca es verdadero. Para buscar nulos se usa IS NULL (isNull() en PySpark).
-@ 2026-11-11
-
-? df = df.withColumn("band", F.when(F.col("total") > 100, "high")) runs on totals 150 and 40. What does band contain?
-= 'high' and NULL
-- 'high' and 'low'
-- 'high' and ''
-- 'high' and 'high'
-! when sin otherwise deja NULL en las filas que no cumplen la condición.
-@ 2026-11-11
-
-? After orders.join(customers, "customer_id", "left"), the column name is NULL for order 103. What does that tell the data engineer?
-= customers has no row with order 103's customer_id
-- The customer exists but the name field is empty in the source
-- The left join failed and must be rerun as inner
-- Order 103 is duplicated in customers
-! Un NULL tras un left join significa «no encontré pareja», no que el dato esté vacío en origen.
-@ 2026-11-13
-
-? p and c both have a column id. This code must return a single id column:
-? p.join(c, p.id == c.id)
-? Which addition does that while keeping the expression join?
-= .drop(c.id)
-- .distinct()
-- .select("id")
-- .dropDuplicates(["id"])
-! Con una expresión salen dos columnas id. .drop(c.id) quita la de c; select("id") daría error de referencia ambigua.
-@ 2026-11-16
-
-? net_expr, vat_expr and gross_expr are column expressions. Which call adds the three columns net, vat and gross in one step?
-= df.withColumns({"net": net_expr, "vat": vat_expr, "gross": gross_expr})
-- df.withColumn(["net", "vat", "gross"], [net_expr, vat_expr, gross_expr])
-- df.select("net", "vat", "gross")
-- df.withColumnRenamed({"p": "net", "q": "vat"})
-! withColumns recibe un diccionario nombre → expresión y añade varias columnas a la vez.
-@ 2026-11-19
-
-? A report needs the three biggest orders. A data engineer writes df.limit(3) on a table with millions of rows. What does it return?
-= Any 3 rows, not necessarily the biggest orders
-- The 3 biggest orders, because limit sorts by the first column
-- The first 3 rows in the order they were inserted
-- An error, because limit requires orderBy
-! limit sin orderBy da n filas cualesquiera. Para las mayores: orderBy(F.col("total").desc()).limit(3).
+? A report should show the three largest orders. An engineer wrote df.limit(3), and the result changes from day to day and never contains the order with the highest amount. In one case, two orders have the same amount, and the older one should come first. Which code is right?
+= df.orderBy(F.col("amount").desc(), F.col("order_date").asc()).limit(3)
+- df.limit(3).orderBy(F.col("amount").desc(), F.col("order_date").asc())
+- df.orderBy(F.col("amount").asc(), F.col("order_date").asc()).limit(3)
+- df.sortWithinPartitions(F.col("amount").desc()).limit(3)
+! limit toma filas cualesquiera, así que primero se ordena y después se corta. Al revés, se ordenarían tres filas al azar.
 @ 2026-11-20
 
-? items is ["bread", "milk", "bread"]. What does this return?
-? F.array_distinct("items")
-= ["bread", "milk"]
-- 2
-- ["bread", "milk", "bread"]
-- ["milk"]
-! array_distinct quita los repetidos dentro de la lista y la deja como array. size() daría el número.
-@ 2026-11-23
-
-? clients has two rows for a@x: ('a@x', 'Ana', '01/11') and ('a@x', 'Ana G.', '05/11'). What does dropDuplicates(["email"]) keep for a@x?
-= One of the two rows, with no guarantee of which one
-- Always the row with the latest date
-- Always the first row that was inserted
-- Both rows, because the names are different
-! dropDuplicates por clave deja una fila cualquiera. Para elegir la más reciente hace falta row_number con una ventana ordenada.
-@ 2026-11-24
-
-? A Delta table of about 2 GB, stored in large files, is read with the default settings. About how many partitions does the DataFrame have?
-= About 16
-- About 200
-- 1
-- About 2,000
-! Al leer ficheros, cada partición es de unos 128 MB (spark.sql.files.maxPartitionBytes): 2 GB / 128 MB ≈ 16. Las 200 son tras un shuffle.
+? A Delta table of 2 GB is stored in 16 files of 128 MB. It is read with default settings on a cluster with 64 cores. After the read, there is a heavy calculation for each row, and no shuffle. The stage has 16 tasks and is slow, and 48 cores have nothing to do. Which action uses the cluster better?
+= df.repartition(64) before the calculation
+- df.coalesce(64) before the calculation
+- spark.sql.shuffle.partitions set to 64 before the read
+- df.cache() before the calculation
+! Una tarea por partición: con 16 solo trabajan 16 núcleos. repartition reparte en 64; coalesce no puede aumentar, y shuffle.partitions no se usa si no hay shuffle.
 @ 2026-11-26
 
-? A pipeline table defines CONSTRAINT d_ok EXPECT (order_date IS NOT NULL) ON VIOLATION FAIL UPDATE. A batch of 5,000 rows contains one row with a NULL order_date. What happens?
-= The update fails and none of the 5,000 rows are written by it
-- 4,999 rows are written and the bad row is dropped
-- 5,000 rows are written and the violation is only counted
-- Only the bad row is written to a quarantine table
-! FAIL UPDATE detiene la actualización entera al primer fallo: no entra nada de ese lote.
-@ 2026-12-02
-
-? A job must evaluate a saved SQL alert after the nightly load, as one of its steps. Which task should be used?
-= A SQL task that runs the alert on a SQL warehouse
-- A notebook task on an all-purpose cluster
-- A Pipeline task with the alert ID
-- A Run Job task with the alert ID
-! La tarea SQL ejecuta consultas, ficheros .sql, dashboards o alertas, siempre en un SQL warehouse.
-@ 2026-12-03
-
-? Which line makes the task report run only after the task clean has finished?
-? - task_key: report
-?   ________
-?   notebook_task: {notebook_path: /etl/report}
-= depends_on: [{task_key: clean}]
-- run_if: clean
-- after: clean
-- parameters: [{name: clean}]
-! depends_on define las flechas del DAG: report espera a clean.
-@ 2026-12-09
-
-? A task notify has Run if set to At least one failed. In tonight's run, all upstream tasks succeeded. What happens to notify?
-= It does not run
-- It runs and sends a success message
-- It fails with status Upstream failed
-- It waits until one of the tasks fails
-! At least one failed solo corre si alguna anterior falló. Si todas salen bien, notify no se ejecuta.
-@ 2026-12-09
-
-? A job parameter is defined as {name: day, default: "{{job.start_time.iso_date}}"}. A run starts at 2026-12-16 23:10. What does dbutils.widgets.get("day") return?
-= '2026-12-16'
-- '{{job.start_time.iso_date}}'
-- '2026-12-16 23:10'
-- '2026-12-17'
-! Las referencias {{…}} se rellenan al arrancar la ejecución: iso_date es la fecha de inicio en formato aaaa-mm-dd.
-@ 2026-12-16
-
-? A nightly production job runs on an all-purpose cluster that stays on all day for this purpose. What is the cheaper recommended compute for it?
-= A job cluster created for the run, or serverless compute for jobs
-- A bigger all-purpose cluster with Photon
-- A SQL warehouse for the notebook tasks
-- The same all-purpose cluster with auto termination off
-! Un job cluster se crea para el job y se borra al acabar; es más barato que un all-purpose. Serverless tampoco deja nada encendido.
-@ 2026-12-03
-
-? A job has a parameter mode. The task full_load must run only when mode is "full". Which condition task does this?
-= condition_task: {op: EQUAL_TO, left: "{{job.parameters.mode}}", right: "full"}
-- condition_task: {op: GREATER_THAN, left: "full", right: "{{job.parameters.mode}}"}
-- for_each_task: {inputs: "{{job.parameters.mode}}"}
-- run_if: "{{job.parameters.mode}} == full"
-! El If/else compara dos valores (aquí el parámetro y el texto full); full_load depende de su outcome "true".
-@ 2026-12-11
-
-? A For each task runs a notebook for 20 stores. The iteration for store 14 fails and has no retries. The task publish depends on the For each task with the default Run if. What happens?
-= The For each task ends as failed and publish does not run
-- The For each task succeeds because 19 of 20 iterations worked
-- publish runs with the 19 stores that succeeded
-- Store 14 is skipped and the job ends as Succeeded
-! Si falla una iteración, la tarea For each acaba en fallo, y las tareas que dependen de ella (All succeeded) no corren.
-@ 2026-12-11
-
-? A bundle task needs the ID of the SQL warehouse called "Shared SQL", which is different in each workspace. Which variable definition finds it by name?
-? variables:
-?   warehouse_id:
-?     ________
-= lookup: {warehouse: "Shared SQL"}
-- default: "Shared SQL"
-- value: ${warehouse.Shared SQL}
-- env: BUNDLE_WAREHOUSE
-! lookup busca el ID de un objeto por su nombre en el workspace del target, así no hay que copiar IDs distintos en cada entorno.
-@ 2026-12-21
-
-? The dev target has workspace.host: https://dev.cloud.databricks.com and the prod target has https://prod.cloud.databricks.com. An engineer runs databricks bundle deploy -t prod. Where is the job created or updated?
-= In the prod workspace
-- In the dev workspace, because dev is the default target
-- In both workspaces at once
-- In the workspace of the last Git commit
-! Cada target lleva su workspace; -t prod despliega en el host de prod.
-@ 2026-12-22
-
-? After a deploy, an engineer wants to list the resources that the bundle deployed in the dev target, with their links in the workspace. Which command shows this?
+? After a deployment to dev, an engineer wants to see the names of the deployed jobs and pipelines, with the links to open them in the workspace. Nothing should be deployed or started again. Which command of the CLI is right for this?
 = databricks bundle summary -t dev
-- databricks bundle validate --deploy -t dev
-- databricks bundle run --list -t dev
-- databricks bundle destroy --dry-run -t dev
-! bundle summary enseña lo que el bundle tiene desplegado en ese target y sus enlaces.
+- databricks bundle validate -t dev
+- databricks bundle run -t dev
+- databricks bundle sync -t dev
+! summary enseña lo desplegado con sus enlaces. validate revisa la configuración y run ejecuta.
 @ 2026-12-24
 
-? Ana commits and pushes to the branch feature/cleanup from her Git folder. Is the main branch of the remote repository updated?
-= No; main changes only when a pull request is merged
-- Yes; every push from a Git folder goes to main
-- Yes, but only for notebooks, not for .py files
-- No; pushes from Git folders are kept only in Databricks
-! El push sube los commits a la rama feature/cleanup. Para que entren en main hace falta una pull request aprobada y el merge.
-@ 2026-12-18
+? The task notify has the Run if condition At least one failed and depends on all the tasks of a job. Tonight, every task succeeded, and notify was not executed. The run is green. A manager wants a message also after good runs, for example "all data loaded". What is the easiest way?
+= Add a second task with All succeeded, or a job notification for success
+- Change the condition of notify to None failed, which covers both cases
+- Add three retries to notify, so that it runs after good runs as well
+- Remove the dependencies of notify, so that it runs at the end of the job
+! Para los dos avisos hacen falta dos condiciones, o la notificación del job por éxito. Sin dependencias, notify correría al principio.
+@ 2026-12-09
 
-? The dev target has mode: development. Ana (ana@acme.com) and Luis (luis@acme.com) both run databricks bundle deploy -t dev in the same workspace for the job carga_diaria. Which jobs exist afterwards?
-= [dev ana] carga_diaria and [dev luis] carga_diaria
-- One carga_diaria job, overwritten by whoever deployed last
-- carga_diaria_1 and carga_diaria_2
-- None, because development mode only validates
-! El modo development pone el prefijo [dev usuario] a los recursos, así cada uno tiene su copia sin pisarse.
-@ 2026-12-23
+? An Auto Loader stream reads changed customer records. Each micro-batch must update existing rows in silver.customers and insert the new ones. writeStream has no MERGE. An engineer wants to keep the stream and its checkpoint. Which pattern is usual?
+= foreachBatch with a function that runs MERGE INTO for the rows of each batch
+- outputMode("complete") with a target table that has a primary key
+- toTable with the option mergeSchema, which also merges the rows by their key
+- trigger(availableNow=True) with a second job that deletes the old rows first
+! foreachBatch entrega cada lote como un DataFrame normal, y ahí sí cabe un MERGE. mergeSchema junta columnas, no filas.
+@ s2
 
-? A job must email the on-call list whenever a run fails. Which part of the job definition does this?
-= email_notifications: {on_failure: [oncall@acme.com]}
-- health: {rules: [{metric: RUN_DURATION_SECONDS}]}
-- trigger: {on_failure: oncall@acme.com}
-- max_retries: oncall@acme.com
-! Las notificaciones avisan al empezar, al acabar bien, al fallar o al pasar el umbral de duración; on_failure es el aviso al fallar.
-@ 2026-12-28
+? A nightly job for production runs on an all-purpose cluster. The cluster is used by nobody else and is active from 1:00 to 3:00. The finance team asks why the price per DBU is higher than in other teams that run similar jobs. The code must not change. Which answer is right?
+= The job should use a job cluster or serverless jobs, which have a lower price for this work
+- The job should use a SQL warehouse, which has the lowest price for Python notebooks
+- The job should use the same cluster for 24 hours, which makes each hour cheaper
+- The job should use an all-purpose cluster with one worker, which has no price per DBU
+! Un clúster interactivo cuesta más por DBU. Para trabajo programado, el cómputo de jobs hace lo mismo y se apaga al acabar.
+@ 2026-12-03
 
-? A job run shows the status Queued for several minutes before it starts. What does this mean?
-= The run is waiting for resources or for its turn
-- The run failed and is waiting for a repair
-- A task it depends on failed upstream
-- The run exceeded its timeout and was canceled
-! Pending o Queued significa que espera recursos o su turno (por ejemplo, otra ejecución del mismo job en marcha). No es un error.
-@ 2026-12-28
+? A daily job writes main.silver.sales with df.write.mode("overwrite").saveAsTable("main.silver.sales"). Today's source was empty, and now the table has no rows. An engineer says that the data of yesterday is lost, because overwrite deletes the files. The job runs again in 20 hours. What is correct?
+= The data of yesterday is still a version of the table and can be restored
+- The data of yesterday is lost, because overwrite starts a new history
+- The data of yesterday is in the table _delta_log and must be copied by hand
+- The data of yesterday is lost, unless the option mergeSchema was used
+! overwrite crea una versión nueva; los archivos anteriores siguen hasta que VACUUM los quite. RESTORE o VERSION AS OF los recuperan.
+@ 2026-10-12
 
-? A Spark job reads a table that splits into 16 partitions and then filters it, with no shuffle. How many tasks does that stage have?
-= 16
-- 1
-- 200
-- One per worker of the cluster
-! Hay una task por partición. Sin shuffle, el stage de lectura y filtro tiene tantas tasks como particiones leídas.
-@ 2026-12-29
-
-? A groupBy on a wide table with 120 columns spills to disk in most tasks. The report needs only 4 of those columns. Which change reduces the data shuffled and spilled?
-= Select only the needed columns, and filter rows, before the groupBy
-- Add cache() after the groupBy
-- Use coalesce(1) before the groupBy so there is a single task
-- Increase max_retries on the task
-! Cuantos menos datos lleguen al shuffle, menos se mueve y menos se derrama a disco. Se filtra y se eligen columnas antes.
-@ 2026-12-30
-
-? A user has SELECT on the catalog main and USE CATALOG on main, but SELECT * FROM main.sales.orders fails with a permission error. What is missing?
-= USE SCHEMA on main.sales (or on the catalog)
-- MODIFY on the table main.sales.orders
-- Ownership of the catalog main
-- A row filter that allows the user's rows
-! Para leer hacen falta las tres llaves: USE CATALOG, USE SCHEMA y SELECT. El SELECT del catálogo se hereda, pero falta USE SCHEMA.
-@ 2027-01-07
-
-? The finance team wants the managed tables of the new schema main.finance stored in their own bucket. Which statement does this?
-= CREATE SCHEMA main.finance MANAGED LOCATION 's3://acme-finance/managed'
-- CREATE SCHEMA main.finance LOCATION 's3://acme-finance/managed' EXTERNAL
-- CREATE EXTERNAL SCHEMA main.finance ON 's3://acme-finance/managed'
-- CREATE SCHEMA main.finance; then every table with LOCATION
-! MANAGED LOCATION dice dónde guarda Unity Catalog las tablas managed de ese esquema. Las tablas siguen siendo managed; con LOCATION en cada tabla serían external.
-@ 2027-01-06
-
-? A row filter must decide using both the region and the country of each row. The function sec.by_area(region STRING, country STRING) returns BOOLEAN. How is it attached?
-= ALTER TABLE sales.orders SET ROW FILTER sec.by_area ON (region, country)
-- ALTER TABLE sales.orders SET ROW FILTER sec.by_area ON (region) AND (country)
-- ALTER TABLE sales.orders ALTER COLUMN region SET ROW FILTER sec.by_area
-- ALTER TABLE sales.orders SET ROW FILTER sec.by_area
-! ON (…) lista las columnas de la tabla que se pasan a la función, en el mismo orden que sus parámetros.
+? sec.by_area(region STRING, country STRING) returns a BOOLEAN. The table sales.orders has the columns country_code and region_name. An engineer runs SET ROW FILTER sec.by_area ON (country_code, region_name), and afterwards nobody sees any row. The function works in tests. What is wrong?
+= The columns are in the wrong order; it must be ON (region_name, country_code)
+- The columns have the wrong names; they must be called region and country
+- The function has too many parameters; a row filter accepts only one column
+- The function needs the table name; it must be ON (sales.orders)
+! Las columnas se pasan por orden, no por nombre. Al estar cambiadas, el país se compara con regiones y nada coincide.
 @ 2027-01-12
 
-? An ABAC policy on the catalog crm masks every column tagged pii = email. Next week, a new table crm.silver.leads is created with an email column tagged pii = email. What happens?
-= The column is masked automatically by the existing policy
-- Nothing until someone runs ALTER COLUMN … SET MASK on it
-- The new table cannot be created while the policy exists
-- The policy must be dropped and created again to include it
-! La política está en el catálogo y busca columnas por etiqueta: cubre también las tablas nuevas que lleven esa etiqueta.
+? The JSON text column raw contains an object customer with the field "home city", which has a space in its name. An analyst writes raw:customer.home city and gets a syntax error. The name in the source cannot be changed. Which expression returns the value?
+= raw:customer['home city']
+- raw:customer.home_city
+- raw.customer['home city']
+- raw:customer.(home city)
+! Con corchetes y comillas se puede usar cualquier nombre de campo. El guion bajo buscaría otro campo, que no existe, y daría NULL.
+@ 2026-11-07
+
+? p and c both have a column id. The code r = p.join(c, p.id == c.id) works, but r.select("id") fails with an ambiguous reference. The team must keep the join with an expression, because a second condition will be added. Which addition solves the problem?
+= .drop(c.id) after the join
+- .distinct() after the join
+- .alias("id") after the join
+- .dropna("id") after the join
+! Con una expresión quedan las dos columnas id. Se quita la de c señalándola por su DataFrame; drop("id") a secas quitaría las dos.
+@ 2026-11-16
+
+? A For each task runs a notebook for 20 stores, without retries. The iteration of the store 14 failed, because its file was missing. publish depends on the For each task and should run if most of the stores were loaded. The team accepts a missing store, but wants to see the failure. What should be changed?
+= The Run if condition of publish, to All done
+- The concurrency of the For each task, to 1
+- The dependency of publish, to the iteration of store 14
+- The Run if condition of publish, to None failed
+! El For each acaba como fallido aunque falle una sola. Con All done, publish corre igual, y el fallo sigue a la vista.
+@ 2026-12-11
+
+? items is ["bread", "milk", "bread"] for one order, and another order has NULL. An engineer uses F.array_distinct("items") and then F.array_contains(..., "milk"). A colleague proposes explode, distinct and collect_list for the same result. What does array_distinct return for the two orders, and why is it better here?
+= ["bread", "milk"] and NULL; it works inside each row, without a shuffle
+- ["bread", "milk"] and []; it works inside each row, without a shuffle
+- ["milk"] and NULL; it keeps only the values that appear once in the array
+- 2 and 0; it counts the different values of each array, without a shuffle
+! Quita repetidos dentro del array y no mueve datos. Explotar y volver a juntar obliga a un groupBy.
+@ 2026-11-23
+
+? A cell runs %sh wget https://example.com/data.csv -O /tmp/data.csv, and the next one runs spark.read.csv("file:/tmp/data.csv"). On a classic cluster with four workers, the read fails on some executors, because the file does not exist. Small tests on a cluster without workers were successful. What should be changed?
+= Save the file in a volume, which the driver and all the workers can read
+- Run the %sh cell four times, so that each worker receives a copy of the file
+- Use %fs in place of %sh, because it runs the command on all the workers
+- Use spark.read.csv("/tmp/data.csv"), because this path belongs to all the nodes
+! %sh corre solo en el driver, y /tmp es su disco. Un volumen es almacenamiento común.
+@ s2
+
+? spark.read.option("header", "true").csv(path) returns the column amount with the type STRING. Sorting by amount gives 100, 20, 3. The file contains only numbers in this column. An engineer wants the type DOUBLE only for this column, without a second pass over the files. Which solution is right?
+= Cast the column with col("amount").cast("double") after the read
+- Add .option("inferSchema", "true") to the read of the files
+- Add .option("mergeSchema", "true") to the read of the files
+- Change the order with orderBy(col("amount").desc()) after the read
+! Sin esquema, en CSV todo es texto. inferSchema también daría el número, pero con otra lectura de los archivos, que es lo que se quiere evitar.
+@ 2026-10-21
+
+? The INT column salary must show its value to the group hr and NULL to all others. An engineer writes a function with the parameter s INT that returns STRING and gives '***' to the others. SET MASK fails, or the queries stop with a cast error. How should the function be written?
+= RETURNS INT, with the body CASE WHEN is_account_group_member('hr') THEN s ELSE NULL END
+- RETURNS BOOLEAN, with the body CASE WHEN is_account_group_member('hr') THEN s ELSE NULL END
+- RETURNS STRING, with the body CASE WHEN is_account_group_member('hr') THEN s ELSE NULL END
+- RETURNS INT, with the body CASE WHEN is_account_group_member('hr') THEN s ELSE 'NULL' END
+! La máscara tiene que devolver el mismo tipo que la columna. NULL vale para cualquier tipo; un texto no cabe en INT.
+@ 2027-01-11
+
+? attrs is a column of the type MAP<STRING, STRING>, for example {"color": "red", "size": "M"}. Some products have no color, and ANSI mode is on. An analyst needs one row per product with the color, and NULL if there is none, without any error. Which expression is the safest?
+= try_element_at(attrs, 'color')
+- explode(attrs) AS color
+- attrs[0]
+- map_values(attrs).color
+! En un mapa se busca por clave. try_element_at da NULL si la clave no está, sea cual sea la configuración. Con [0] se buscaría la clave 0, que no existe.
+@ 2026-11-06
+
+? clients has two rows for the email a@x: ('a@x', 'Ana', '2026-11-01') and ('a@x', 'Ana G.', '2026-11-05'). An engineer runs df.orderBy(F.col("d").desc()).dropDuplicates(["email"]), and in tests the newest row was kept. In production, sometimes the old row stays. What is the explanation?
+= dropDuplicates gives no guarantee about the row, so a window with row_number is needed
+- orderBy works only for numbers, so the date must be converted into a number first
+- dropDuplicates keeps the first row of the source table, so bronze must be sorted
+- orderBy is ignored for large tables, so the cluster needs a driver with more memory
+! El orden previo no se conserva al repartir las filas entre máquinas. Que funcione en una prueba pequeña es casualidad.
+@ 2026-11-24
+
+? The column band is created with F.when(F.col("total") > 100, "high"). For the totals 150, 40 and NULL, the next step counts the rows with groupBy("band").count(). The team expects two groups, high and low. Which result does the query give, and what is missing?
+= high 1 and NULL 2; otherwise("low") is missing
+- high 1 and low 2; nothing is missing in the code
+- high 1 and NULL 1; the row with NULL is lost in the groupBy
+- high 2 and NULL 1; a condition for 40 is missing
+! Sin otherwise, 40 y NULL quedan en NULL, y groupBy los junta en un grupo. Con otherwise("low") el total vacío también sería low; quizá haya que tratarlo aparte.
+@ 2026-11-11
+
+? After the nightly load, a job must evaluate a saved Databricks SQL alert, which sends an email if the stock is below a limit. At the moment, the alert has its own schedule at 5:00, and on some days the load ends at 5:20. What is the best solution?
+= Add a SQL task of the type alert after the load task in the same job
+- Move the schedule of the alert to 6:00, and keep the two things apart
+- Add a notebook task that waits 20 minutes before it reads the stock table
+- Replace the alert with a notification of the job for the event Success
+! Como tarea del job, la alerta se evalúa justo cuando la carga ha terminado, sea la hora que sea. Cambiar la hora solo da más margen.
+@ 2026-12-03
+
+? A user has USE CATALOG and SELECT on the catalog main. SELECT * FROM main.sales.orders fails with a permission error, and the message mentions the schema. The user should be able to read the schema sales, but should not be able to enter the schema hr. Which grant is right?
+= GRANT USE SCHEMA ON SCHEMA main.sales TO the user
+- GRANT USE SCHEMA ON CATALOG main TO the user
+- GRANT SELECT ON SCHEMA main.sales TO the user
+- GRANT USE CATALOG ON SCHEMA main.sales TO the user
+! SELECT ya baja desde el catálogo; falta el permiso para entrar en el esquema. Dado en el catálogo, abriría también hr.
+@ 2027-01-07
+
+? databricks.yml has the targets dev, with default: true and one host, and prod, with another host. An engineer wants to deploy to production, runs databricks bundle deploy without any option, and receives no error. In the production workspace, nothing has changed. Where is the result?
+= In the workspace of dev, because it is the default target
+- In the workspace of prod, but the job is paused there
+- In both workspaces, but prod needs a second confirmation
+- Nowhere, because a deployment without a target is only a test
+! Sin -t se usa el target marcado como default. Para producción: databricks bundle deploy -t prod.
+@ 2026-12-22
+
+? An engineer wants an email to oncall@acme.com whenever a run of a job fails, and no email if a single attempt fails and a retry then succeeds. The job is defined in a bundle. Which entry of the definition is suitable?
+= email_notifications: {on_failure: [oncall@acme.com]} at the level of the job
+- email_notifications: {on_start: [oncall@acme.com]} at the level of the job
+- email_notifications: {on_failure: [oncall@acme.com]} for each attempt of a task
+- health: {rules: [oncall@acme.com]} at the level of the job
+! En el job, el aviso sale cuando la ejecución entera acaba mal. Si un reintento arregla la tarea, la ejecución acaba bien y no hay correo.
+@ 2026-12-28
+
+? A bundle has a task for a SQL warehouse called "Shared SQL". The name is the same in all the workspaces, but the ID is different. At the moment, the engineers write the ID by hand in each target, and a new workspace was forgotten last week. Which definition of the variable avoids this?
+= lookup: {warehouse: "Shared SQL"}
+- default: "Shared SQL"
+- default: ${workspace.host}/Shared SQL
+- type: complex, with the name as value
+! lookup busca el ID por el nombre al desplegar. Con default, la tarea recibiría el nombre en lugar del ID.
+@ 2026-12-21
+
+? A groupBy on customer_id reads a table with 120 columns. The report needs four of them, and only the last month. Most of the tasks show Spill (Disk), and the input of the stage is 2 TB. In the code, the filter on the month comes after the aggregation, in a HAVING clause. What should be done first?
+= Select the four columns and filter the month before the groupBy
+- Add more memory to the driver, and keep the filter in HAVING
+- Use collect_list for the 120 columns, and filter in Python
+- Add a broadcast hint to the table, and keep the filter in HAVING
+! Lo que no se lee no se mueve. Con Delta, el filtro y las columnas elegidas se aplican ya al leer los archivos, y el spill suele desaparecer.
+@ 2026-12-30
+
+? A silver stream reads the Delta table bronze.events with spark.readStream.table. After a privacy job deleted 200 rows from bronze.events, the stream fails with a message about a data change in the source. The deleted rows do not need to be removed by this stream, because another job does it. Which option should be added?
+= skipChangeCommits set to true on the read
+- startingVersion set to latest on each start
+- mergeSchema set to true on the write
+- failOnDataLoss set to false on the write
+! Un stream espera que la tabla solo crezca. skipChangeCommits salta las versiones con borrados o cambios. startingVersion no cuenta cuando ya hay checkpoint.
+@ s2
+
+? The read of a CSV folder of 500 GB needs 25 minutes before the first transformation starts. The code contains header set to true and inferSchema set to true. The types of the twelve columns are known and never change. What is the reason for the long time, and how can it be avoided?
+= Spark reads the files once more to find the types; give the schema with .schema()
+- Spark sorts the files before the read; give the order with .orderBy()
+- Spark converts the files to Delta first; give the format with .format("delta")
+- Spark checks the privileges of each file; give the path of each file in a list
+! inferSchema obliga a recorrer los datos para adivinar tipos. Con el esquema escrito se ahorra esa pasada, y además los tipos no cambian de un día a otro.
+@ 2026-10-21
+
+? Team A rebuilds a table each night with DROP TABLE and CREATE TABLE AS SELECT. Team B uses CREATE OR REPLACE TABLE AS SELECT. During the rebuild, which takes ten minutes, dashboards read both tables. Each Monday, team A must also give the privileges again. Which explanation is right?
+= Team B replaces the table in one commit, so readers and privileges are not affected
+- Team B writes into a hidden copy, so readers see an empty table for ten minutes
+- Team A deletes the schema too, so the dashboards must be created again each time
+- Team A uses an older syntax, so the privileges are lost only for external tables
+! Con OR REPLACE, quien lee ve la versión vieja hasta que la nueva está entera, y la tabla es la misma, con sus permisos e historial.
+@ 2026-10-12
+
+? A job parameter is defined as {name: day, default: "{{job.start_time.iso_date}}"}. The schedule is at 23:50, and the notebook should process the day on which the run started. The third task starts at 0:20. An engineer is afraid that this task works with the next day. What does dbutils.widgets.get("day") return in the third task?
+= The date on which the run started, as a text such as 2026-12-16
+- The date on which the third task started, as a text such as 2026-12-17
+- The time at which the job was created, as a number in milliseconds
+- The text {{job.start_time.iso_date}}, which the notebook must convert
+! Se rellena con el inicio de la ejecución del job, el mismo para todas las tareas. Ojo: la hora va en UTC, así que cerca de medianoche hay que comprobar qué día sale.
+@ 2026-12-16
+
+? A production job runs as the service principal etl-sp. It reads main.silver.kpis without problems and fails when it runs INSERT INTO main.gold.kpis. The engineer who wrote the code can insert rows by hand. The principal has USE CATALOG and USE SCHEMA for both schemas. Which grant is needed?
+= MODIFY on main.gold.kpis for etl-sp
+- MODIFY on main.gold.kpis for the engineer
+- SELECT on main.gold.kpis for etl-sp
+- CAN MANAGE RUN on the job for etl-sp
+! Cuentan los permisos de quien ejecuta el job, no los de quien escribió el código. Insertar necesita MODIFY.
+@ 2027-01-07
+
+? The finance team wants the files of its managed tables in its own bucket. The other schemas of the catalog main should stay in the default storage. The bucket is already registered as an external location. The team does not want to write a LOCATION for each table. Which statement is right?
+= CREATE SCHEMA main.finance MANAGED LOCATION 's3://acme-finance/managed'
+- CREATE SCHEMA main.finance, and then an external table for each data set
+- CREATE EXTERNAL VOLUME main.finance LOCATION 's3://acme-finance/managed'
+- ALTER CATALOG main SET MANAGED LOCATION 's3://acme-finance/managed'
+! Con MANAGED LOCATION en el esquema, sus tablas managed van a ese bucket y siguen siendo managed, con todas sus ventajas.
+@ 2027-01-06
+
+? A job has the parameter mode with the default incremental. Two tasks exist, full_load and incr_load, and only one of them may run, depending on the value. An If/else task compares {{job.parameters.mode}} with full, using EQUAL_TO. On Sunday, an operator starts the job with mode = "FULL". Which task will run, and why?
+= incr_load, because the comparison of texts distinguishes upper and lower case
+- full_load, because the comparison of texts ignores upper and lower case
+- Both tasks, because the value is neither full nor incremental
+- No task, because a parameter cannot be used in an If/else task
+! "FULL" y "full" no son el mismo texto, así que la condición es falsa y va por la otra rama. Conviene decir en la descripción del parámetro qué valores valen.
+@ 2026-12-11
+
+? Ana commits and pushes three times to the branch feature/cleanup. The production job uses the Git repository with the branch main. On the next day, the job still runs the old code. Ana sees her commits in GitHub. What is missing before production uses the change?
+= A pull request from feature/cleanup to main, which is reviewed and merged
+- A pull in the Git folder of Ana, which copies the commits to main
+- A restart of the job cluster, which reads the newest branch of the repository
+- A fourth push with the option to update main and the production job
+! Un push solo mueve su rama. main cambia cuando se fusiona la pull request, y el job lee main en la siguiente ejecución.
+@ 2026-12-18
+
+? A job has three tasks in the YAML file. report should run after clean has finished, and after prices. An engineer writes depends_on: [{task_key: clean}] in report, and later adds a second line depends_on: [{task_key: prices}] below it. report then starts sometimes before one of the two has ended. What is the correct form?
+= One depends_on with a list of the two task keys
+- Two depends_on lines, with the task prices in the first one
+- One depends_on with clean, and a depends_on with report in prices
+- One depends_on with the text "clean, prices" as the task key
+! depends_on es una lista con un elemento por tarea. Una clave repetida en YAML no se suma: o da error o se queda solo una.
+@ 2026-12-09
+
+? A Spark job reads a table that is split into 16 partitions, filters it, groups it by country and writes the result. AQE is off, and the number of shuffle partitions has been set to 8. The engineer looks at the two stages in the Spark UI. How many tasks do they have?
+= 16 in the first stage, and 8 in the second one
+- 8 in the first stage, and 16 in the second one
+- 16 in the first stage, and 200 in the second one
+- 24 in the first stage, and 1 in the second one
+! Cada stage tiene una tarea por partición: 16 al leer y 8 después del shuffle que provoca el groupBy.
+@ 2026-12-29
+
+? orders.join(customers, "customer_id", "left") gives NULL in the column name for the order 103. In the table customers, there is a row with the same customer_id, but it was written with a space at the end, "c9 ". The team wants to find such cases and correct them in silver. Which step helps?
+= Apply trim to customer_id in both tables before the join
+- Change the join type from left to full before the query
+- Apply dropDuplicates to customer_id in both tables before the join
+- Use broadcast for customers, so that the keys are compared again
+! "c9" y "c9 " son textos distintos y no emparejan. Limpiar la clave en silver lo arregla para todos los que usen la tabla.
+@ 2026-11-13
+
+? A run has the status Queued for eight minutes before it starts. The maximum number of concurrent runs of this job is 5, and only this run is active. Many other jobs of the company start at the same minute, 0:00. What is the most probable reason, and what can be done?
+= A limit of the workspace for parallel work was reached; move some jobs to other times
+- The code of the job has an error; correct it, so that the run leaves the queue
+- The notebook is open in another window; close it, so that the run can begin
+- The schedule uses another time zone; correct it, so that the run is not too early
+! Queued significa que espera turno, no que haya fallado. Si todo empieza a la misma hora, se llega al límite; basta con repartirlo.
+@ 2026-12-28
+
+? An ABAC policy on the catalog crm masks every column with the tag pii = email. Next week, crm.silver.leads will be created with the column mail, tagged in the same way, and the table crm.silver.partners with the column email, without a tag. Which of the two columns will be masked?
+= Only mail in leads, because the policy looks at the tag
+- Only email in partners, because the policy looks at the name
+- Both, because the policy covers the whole catalog
+- Neither, because both tables are newer than the policy
+! La política busca la etiqueta, no el nombre de la columna, y vale también para tablas nuevas. A partners hay que ponerle la etiqueta.
 @ 2027-01-13
 
-? The group sandbox_team has USE CATALOG on dev and receives GRANT ALL PRIVILEGES ON SCHEMA dev.sandbox. Can they create tables in dev.sandbox?
-= Yes; ALL PRIVILEGES on the schema includes USE SCHEMA and CREATE TABLE
-- No; ALL PRIVILEGES on a schema only covers SELECT and MODIFY
-- No; they also need ownership of the schema
-- Yes, but only views, not tables
-! ALL PRIVILEGES da todos los privilegios de ese objeto (USE SCHEMA, CREATE TABLE, SELECT, MODIFY…), aunque no lo convierte en owner.
+? net_expr, vat_expr and gross_expr are column expressions, and gross_expr uses only columns of the original table. An engineer runs df.select(net_expr, vat_expr, gross_expr), and all the other columns disappear. The next step needs the original columns together with the three new ones, called net, vat and gross. Which call is right?
+= df.withColumns({"net": net_expr, "vat": vat_expr, "gross": gross_expr})
+- df.withColumnRenamed({"net": net_expr, "vat": vat_expr, "gross": gross_expr})
+- df.select("net", "vat", "gross", "*")
+- df.toDF("net", "vat", "gross")
+! withColumns añade sin quitar nada. Con select haría falta poner también "*" junto a las expresiones con su alias.
+@ 2026-11-19
+
+? The group sandbox_team has USE CATALOG on dev and receives GRANT ALL PRIVILEGES ON SCHEMA dev.sandbox. Its members can create and change tables in this schema. Now they want to give another group access to the schema, and the statement fails. What is the reason?
+= ALL PRIVILEGES does not contain MANAGE, which is necessary to give grants
+- ALL PRIVILEGES does not contain SELECT, which must be given separately
+- ALL PRIVILEGES is valid only for tables that exist at the time of the grant
+- ALL PRIVILEGES must be given on the catalog, because schemas inherit grants
+! ALL PRIVILEGES incluye casi todo, pero no MANAGE: gestionar permisos se da aparte o lo hace el dueño.
 @ 2027-01-07
 
-? A production job runs as the service principal etl-sp and fails with a permission error when writing to main.gold.kpis. Which grant is needed, besides USE CATALOG and USE SCHEMA?
-= GRANT MODIFY ON TABLE main.gold.kpis to the service principal
-- GRANT MODIFY ON TABLE main.gold.kpis to the engineer who deployed the job
-- GRANT SELECT ON TABLE main.gold.kpis to the service principal
-- Make the job run as the workspace admin instead
-! El job usa los permisos de su identidad de ejecución (run_as). Para escribir filas necesita MODIFY; SELECT solo deja leer.
-@ 2027-01-07
+? items is an array with the value ['a', 'b', 'c']. An analyst uses items[1] in SQL, and a colleague uses element_at(items, 1). They get different results and do not understand why. The report needs the first element. Which statement is correct?
+= items[1] returns b, because it starts at 0; element_at(items, 1) returns a, the first one
+- items[1] returns a, because it starts at 1; element_at(items, 1) returns b, the second one
+- items[1] returns b, and element_at(items, 1) returns c, because it counts from the end
+- items[1] returns an array with one element, and element_at(items, 1) returns the text a
+! Los corchetes cuentan desde 0 y element_at, desde 1. Con element_at(items, -1) se obtiene el último.
+@ 2026-11-06
 
-? The INT column salary must show the real value only to the group hr, and NULL to everyone else. Which mask function is valid?
-= RETURNS INT RETURN CASE WHEN is_account_group_member('hr') THEN salary ELSE NULL END
-- RETURNS BOOLEAN RETURN is_account_group_member('hr')
-- RETURNS STRING RETURN CASE WHEN is_account_group_member('hr') THEN 'salary' END
-- RETURNS INT RETURN is_account_group_member('hr')
-! La función de una máscara devuelve el mismo tipo que la columna (aquí INT) y elige el valor según el grupo de quien consulta.
-@ 2027-01-11
+? A pipeline table has the rule CONSTRAINT d_ok EXPECT (order_date IS NOT NULL) ON VIOLATION FAIL UPDATE. In an update with 5,000 rows, one row has no order_date. The night shift calls and asks whether 4,999 rows are in the table and what should be done. Which answer is right?
+= No row of this update is in the table; correct the row or the rule, and start the update again
+- 4,999 rows are in the table; correct the one row by hand, and insert it into the table
+- All the rows are in the table; the metrics of the pipeline show one violation as a warning
+- No row of this update is in the table; the pipeline deletes the table and creates it again
+! FAIL UPDATE para la actualización y no deja nada a medias. Para quitar solo la fila mala está DROP ROW.
+@ 2026-12-02
+
+? A small team develops on one all-purpose cluster with eight workers. Nobody uses it between 18:00 and 8:00, but it is often still running in the morning. A scheduled query of a colleague runs on it at 20:00 and needs five minutes. The cluster should cost as little as possible. What should be changed?
+= Auto-termination after 20 minutes, and a job with its own compute for the query
+- Auto-termination after 20 minutes, and a second all-purpose cluster for the query
+- A minimum of zero workers, and a notebook that stops the cluster at 21:00
+- A larger cluster, so that the query at 20:00 ends in less than one minute
+! El apagado automático evita las noches vacías, y la consulta programada va a un job con cómputo propio, que es más barato que uno interactivo.
+@ 2026-10-16
+
+? An analyst wants the customers from countries other than Spain and writes WHERE country <> 'ES'. The number of these customers plus the number with country = 'ES' is lower than the total. 340 customers have NULL in country, and the report should include them in the group "other". Which condition is right?
+= WHERE country <> 'ES' OR country IS NULL
+- WHERE country <> 'ES' OR country = NULL
+- WHERE NOT (country = 'ES')
+- WHERE country NOT IN ('ES', NULL)
+! Comparar NULL con algo no da ni verdadero ni falso, así que esas filas se caen de las dos consultas. NOT tampoco las recupera, y NOT IN con NULL no devuelve nada.
+@ 2026-11-11
+
+? An old SQL query contains SELECT o.id, it.sku FROM orders o LATERAL VIEW explode(o.items) t AS it. Orders with an empty array are missing in the result, and the business wants to see them with NULL. The rest of the query must stay as it is. Which change is right?
+= LATERAL VIEW OUTER explode(o.items) t AS it
+- LEFT JOIN explode(o.items) t AS it
+- LATERAL VIEW explode(DISTINCT o.items) t AS it
+- CROSS JOIN LATERAL explode(o.items) t AS it
+! OUTER conserva las filas cuyo array está vacío o es NULL. Un CROSS JOIN LATERAL las perdería igual.
+@ 2026-11-06
