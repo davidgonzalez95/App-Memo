@@ -318,13 +318,13 @@
 ! Run Job ejecuta otro job entero como un paso, y job A espera a que acabe. Las seis tareas siguen definidas en un solo sitio.
 @ 2026-12-03
 
-? All the tables of the schema main.silver that contain sensitive data have the governed tag sensitivity = high and a column region. Analysts must not see the rows of the EU in these tables. Every month, new tables are added and tagged by other teams. The security team wants to define the rule once. What should it create?
-= An ABAC row filter policy on the schema, with a condition on the tag
-- An ABAC column mask policy on the schema, with a condition on the tag
-- A row filter on each table, set by the team that creates the table
-- A view on each table, without the rows of the EU, for the analysts
-! La política se pone una vez en el esquema y llega a las tablas con esa etiqueta, también a las nuevas. Una máscara taparía valores, pero no quitaría filas.
-@ 2027-01-13
+? A table with Liquid Clustering receives 30 million rows per day. After two months, the queries that filter by the clustering keys have become slower. The engineer finds that the table is an external table, that nobody has scheduled any maintenance, and that predictive optimization is enabled for the catalog. What explains the problem, and what is the quickest correction?
+= OPTIMIZE has never run on the table; it must be scheduled, because it is external
+- VACUUM has never run on the table; it must be scheduled, because it sorts the rows
+- The clustering keys expire after 30 days; they must be set again with ALTER TABLE
+- The statistics are kept only for managed tables; they must be replaced by ZORDER
+! Las filas nuevas se colocan bien cuando pasa OPTIMIZE. Predictive optimization lo lanza solo en tablas managed, así que en una external hay que programarlo. VACUUM solo borra archivos viejos.
+@ 2026-12-31
 
 ? An engineer creates a table with CREATE TABLE main.sales.returns (id INT, amount DOUBLE), without any other clause. A colleague asks where the files will be stored, and what will happen to them if somebody drops the table. Which answer is correct?
 = In the managed storage of Unity Catalog; they are deleted some days after the drop
@@ -341,6 +341,14 @@
 - sum(discount) / count(discount), which returns 25 %
 ! avg no cuenta los NULL: 10 % es la media de 40 pedidos. Con 0 en los otros 60, la suma es la misma, pero se reparte entre 100: 4 %.
 @ 2026-11-25
+
+? All the tables of the schema main.silver that contain sensitive data have the governed tag sensitivity = high and a column region. Analysts must not see the rows of the EU in these tables. Every month, new tables are added and tagged by other teams. The security team wants to define the rule once. What should it create?
+= An ABAC row filter policy on the schema, with a condition on the tag
+- An ABAC column mask policy on the schema, with a condition on the tag
+- A row filter on each table, set by the team that creates the table
+- A view on each table, without the rows of the EU, for the analysts
+! La política se pone una vez en el esquema y llega a las tablas con esa etiqueta, también a las nuevas. Una máscara taparía valores, pero no quitaría filas.
+@ 2027-01-13
 
 ? An engineer joins payments (p) and customers (c) on two conditions, with p.join(c, (p.cid == c.id) and (p.country == c.country)). Python raises an error that says that a column cannot be converted to a boolean. Each of the two conditions works if it is used alone. How should the condition be written?
 = (p.cid == c.id) & (p.country == c.country)

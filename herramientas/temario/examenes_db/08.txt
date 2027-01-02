@@ -1,359 +1,359 @@
-? A bank appends a daily DataFrame to the Delta table transactions. Today the DataFrame has an extra column channel that the table does not have, and the write fails with a schema mismatch error. What is the simplest way to add the new column during this write?
-= Add .option("mergeSchema", "true") to the write
-- Add .mode("overwrite") to the write
-- Run VACUUM on the table before writing
-- Cast the DataFrame to the table schema with try_cast
-! Delta aplica schema enforcement: rechaza columnas que la tabla no tiene. Con mergeSchema la columna nueva se añade al esquema. overwrite sustituiría todos los datos.
-@ s1
-
-? The risk team needs a full, independent copy of the table accounts in a test schema, with its own data files, so that tests can modify it without touching production. Which command fits?
-= CREATE TABLE test.accounts DEEP CLONE prod.accounts
-- CREATE TABLE test.accounts SHALLOW CLONE prod.accounts
-- CREATE VIEW test.accounts AS SELECT * FROM prod.accounts
-- CREATE TEMP VIEW accounts AS SELECT * FROM prod.accounts
-! DEEP CLONE copia los ficheros de datos: la copia es independiente. SHALLOW CLONE solo copia metadatos y sigue apuntando a los ficheros del original; una vista no copia nada.
-@ s1
-
-? Auditors ask who ran the last MERGE on the Delta table loans and when. Which command shows the user, the time and the operation of each table version?
-= DESCRIBE HISTORY loans
-- DESCRIBE DETAIL loans
-- SHOW GRANTS ON TABLE loans
-- SHOW TBLPROPERTIES loans
-! DESCRIBE HISTORY lista las versiones con fecha, usuario y operación (WRITE, MERGE, DELETE…). DESCRIBE DETAIL da tamaño, ubicación y número de ficheros.
-@ 2026-10-12
-
-? A SQL team loads card-payment CSV files with COPY INTO. A new column merchant_country appears in this week's files and must be added to the target table automatically. Which option should be used?
-= COPY_OPTIONS ('mergeSchema' = 'true')
-- COPY_OPTIONS ('force' = 'true')
-- FORMAT_OPTIONS ('header' = 'false')
-- PATTERN = '*merchant_country*'
-! mergeSchema en COPY_OPTIONS deja que COPY INTO añada columnas nuevas a la tabla. force vuelve a cargar ficheros ya cargados, que no es lo que se pide.
-@ 2026-10-22
-
-? A batch read of transfer CSV files must stop immediately at the first malformed record, so that no partial data is loaded. Which reader mode should be set?
-= mode FAILFAST
-- mode PERMISSIVE
-- mode DROPMALFORMED
-- multiLine true
-! FAILFAST lanza error al primer registro mal formado. PERMISSIVE (el defecto) mete lo malo en una columna de registros corruptos y DROPMALFORMED lo descarta en silencio.
-@ 2026-11-05
-
-? To "clean up", an engineer deleted the checkpoint folder of an Auto Loader stream that writes to bronze.transfers, then restarted the stream with the same code. What happens?
-= It reads every file again, so bronze gets duplicate rows
-- The stream rebuilds the checkpoint from the bronze table and continues
-- The stream fails forever until the original checkpoint is restored
-- Only the files that arrived while the stream was stopped are processed, as usual
-! El checkpoint es el marcapáginas: guarda qué ficheros ya se leyeron. Si se borra, Auto Loader empieza de cero y vuelve a cargar todo.
-@ 2026-10-20
-
-? A main notebook must run the notebook monthly_fees with a parameter month=2026-11, wait for it, and receive a status string it returns. Which approach fits?
-= dbutils.notebook.run("monthly_fees", 600, {"month": "2026-11"}) and dbutils.notebook.exit in the child
-- %run ./monthly_fees month=2026-11
-- import monthly_fees as a Python module and call main()
-- dbutils.widgets.get("monthly_fees")
-! dbutils.notebook.run lanza otro notebook aparte, con parámetros y un tiempo máximo, y recoge lo que devuelva con dbutils.notebook.exit. %run solo incluye el código del otro notebook en la sesión actual.
-@ s2
-
-? A bank wants analysts to query a PostgreSQL core-banking table from Databricks through Unity Catalog, without copying the data. In which order are the objects created?
-= First a connection with the database credentials, then a foreign catalog that uses it
-- First a foreign catalog, then an external location for the database
-- First a storage credential, then a volume pointing to the database
-- First a Lakeflow Connect pipeline, then a view on its target table
-! Lakehouse Federation usa una conexión (dónde y con qué credenciales) y un foreign catalog que refleja las tablas de esa base de datos en Unity Catalog, sin copiarlas.
-@ s2
-
-? A stream reads card events from Kafka with spark.readStream.format("kafka"). The value column shows unreadable bytes. What should the engineer do first to work with the JSON inside it?
-= Cast the value column to STRING, then parse the JSON
-- Set the option multiLine to true
-- Use explode on the value column
-- Read the stream with format("json") instead
-! En la fuente de Kafka key y value llegan como binario. Primero CAST(value AS STRING) y después se parsea el JSON (from_json, :, VARIANT).
-@ s2
-
-? A table has a MAP<STRING, STRING> column limits, such as {"atm": "500", "online": "2000"}. The report needs one row per entry with the key and the value in two columns. What does explode(limits) return?
-= Two columns, key and value, with one row per map entry
-- One column with the whole map repeated per row
-- One row per account with the keys only
-- An error, because explode only works on arrays
-! explode también funciona con mapas: saca una fila por pareja, con columnas key y value.
-@ s2
-
-? A silver step runs df = bronze.withColumn("j", from_json(col("raw"), "client STRUCT<iban STRING>, amount DOUBLE")). How is the IBAN selected afterwards?
-= df.select("j.client.iban")
-- df.select("raw:client.iban")
-- df.select(F.col("j")["iban"])
-- df.select("client.iban")
-! from_json convierte el texto en un struct de verdad, y dentro de un struct se entra con punto: j.client.iban. El operador : es para JSON guardado como texto.
-@ 2026-11-07
-
-? A risk team runs a stream that must process new card authorizations in micro-batches every 10 minutes, all day long. Which trigger should be set on writeStream?
-= trigger(processingTime="10 minutes")
-- trigger(availableNow=True)
-- trigger(once=True)
-- trigger(continuous="10 minutes")
-! processingTime lanza un micro-lote cada intervalo y sigue en marcha. availableNow procesa lo pendiente y se para.
-@ 2026-10-20
-
-? This code flags large transfers: df.withColumn("flag", F.when(F.col("amount") > 10000, "HIGH")). What is flag for a transfer of 500?
-= NULL
-- "LOW"
-- "HIGH"
-- An error, because otherwise is required
-! when sin otherwise deja NULL en las filas que no cumplen. Para otro valor hay que añadir .otherwise("LOW").
-@ 2026-11-11
-
-? A daily job reads the whole bronze.accounts table and writes it to silver with .mode("append"). After a week, every account appears seven times. What is the fix?
-= Use .mode("overwrite"), because each run reloads all of bronze
-- Use .mode("ignore"), so existing rows are skipped
-- Add .option("mergeSchema", "true")
-- Run OPTIMIZE after each write
-! append añade todo otra vez cada día y duplica. Si cada ejecución relee todo bronze, hay que sustituir con overwrite. ignore no escribiría nada si la tabla ya existe.
-@ 2026-11-12
-
-? A query joins a large transactions table with branches, filtered to one country. Before running, the estimated size of branches is above the broadcast threshold, but after the filter it is only 2 MB. What can switch the join to broadcast at runtime?
-= Adaptive Query Execution
-- Column mapping
-- Predictive optimization
-- Delta time travel
-! AQE mira los datos reales después de cada shuffle y puede cambiar a broadcast si una tabla ha quedado pequeña tras filtrar. Viene activado por defecto.
-@ 2026-11-17
-
-? An engineer writes accounts.join(cards) with no join condition between two tables of 1 million rows each. Why does the job run for hours?
-= It behaves as a cross join and produces 1 million times 1 million rows
-- Joins without condition are always broadcast
-- Spark joins on every column with the same name and creates duplicates
-- The driver collects both tables before joining
-! Sin condición cada fila casa con todas las de la otra: n × m filas. Casi siempre es un error salvo con tablas pequeñas.
-@ 2026-11-18
-
-? A notebook must compute fee = amount * 0.015 and keep only the columns iban and fee, writing the calculation as SQL text. Which call does this in one step?
-= df.selectExpr("iban", "amount * 0.015 AS fee")
-- df.withColumn("iban", "amount * 0.015 AS fee")
-- df.select("iban", "amount * 0.015 AS fee")
-- df.filter("amount * 0.015 AS fee")
-! selectExpr acepta expresiones SQL como texto. select con ese texto buscaría una columna con ese nombre y fallaría.
-@ 2026-11-19
-
-? ALTER TABLE silver.accounts ADD COLUMNS (risk_score INT) runs on a table with 50 million rows. What happens to the existing rows?
-= They keep their data and risk_score is NULL for them, without rewriting files
-- The table is rewritten with risk_score set to 0
-- The command fails until column mapping is enabled
-- The existing rows are moved to a new table version without the column
-! ADD COLUMNS no reescribe datos: las filas viejas tienen NULL en la columna nueva. Column mapping solo hace falta para renombrar o borrar columnas.
-@ 2026-11-20
-
-? Each customer has an array column merchants with repeated values, such as ["A", "B", "A"]. The report needs how many different merchants each customer used, without exploding. Which expression gives 2 for that example?
+? Each customer has an array column merchants with repeated values, for example ["A", "B", "A"]. The report needs one row per customer with the number of different merchants, which is 2 in this example. The engineer wants to avoid an explode and a second aggregation, because the table is very large. Which expression should be used?
 = F.size(F.array_distinct("merchants"))
-- F.size("merchants")
-- F.array_contains("merchants", "A")
-- F.collect_set("merchants")
-! array_distinct quita repetidos dentro de la lista y size cuenta los elementos. size a secas daría 3.
+- F.size(F.col("merchants"))
+- F.countDistinct("merchants")
+- F.size(F.collect_set("merchants"))
+! array_distinct quita los repetidos dentro del array, y size cuenta. countDistinct y collect_set trabajan sobre filas, no dentro de un array.
 @ 2026-11-23
 
-? A load was run twice and every transaction row now appears twice, identical in all columns. An engineer writes df.dropDuplicates(). What does it do?
-= The same as distinct(): it removes rows that are identical in every column
-- It removes every row that has any duplicate value in any column
-- It fails because a list of columns is required
-- It keeps one row per transaction_id chosen at random, ignoring other columns
-! dropDuplicates() sin columnas compara la fila entera, igual que distinct(). Con una lista de columnas se queda con una fila cualquiera por clave.
-@ 2026-11-24
+? A query joins transactions, 900 GB, with branches, 200 MB, filtered to one country. Spark first plans a sort-merge join, because 200 MB is above the threshold for broadcast joins. During the run, the filter leaves 2 MB, and the final plan shows a broadcast join. The engineer wants to rely on this behaviour in other workspaces. Which setting must be active?
+= spark.sql.adaptive.enabled
+- spark.sql.ansi.enabled
+- spark.databricks.delta.schema.autoMerge.enabled
+- spark.sql.sources.partitionOverwriteMode
+! Es AQE: mira los tamaños reales mientras ejecuta y cambia el plan. Viene activado, pero alguien puede haberlo apagado en otro sitio.
+@ 2026-11-17
 
-? A job reads loan-application Parquet files and the team wants smaller read partitions, without touching the 200 partitions used after shuffles. Which setting controls the maximum size of each partition when reading files?
-= spark.sql.files.maxPartitionBytes, 128 MB by default
-- spark.sql.shuffle.partitions, 200 by default
-- spark.sql.autoBroadcastJoinThreshold, 10 MB by default
-- spark.sql.adaptive.enabled, true by default
-! Al leer ficheros manda spark.sql.files.maxPartitionBytes (128 MB). shuffle.partitions decide las particiones después de un shuffle (join, groupBy).
-@ 2026-11-26
-
-? A table with 3 rows that have a negative balance needs the constraint ALTER TABLE silver.accounts ADD CONSTRAINT pos CHECK (balance >= 0). What happens?
-= The command fails because existing rows violate the constraint
-- The constraint is added and the 3 rows are deleted
-- The constraint is added and only checks future rows
-- The 3 rows are set to 0 automatically
-! ADD CONSTRAINT revisa los datos que ya hay y falla si alguno la incumple. Primero hay que arreglar o quitar esas filas.
-@ 2026-12-02
-
-? A bank runs a monthly statements job. It should use compute that is created for each run and removed when the run ends, which is cheaper than keeping an interactive cluster. What should the tasks use?
-= A job cluster (or serverless compute for jobs)
-- An all-purpose cluster shared with analysts
-- A SQL warehouse for the Python tasks
-- The driver of the analysts' interactive cluster
-! El job cluster nace con el job y se borra al acabar, y cuesta menos que un all-purpose. Para producción, job cluster o serverless.
-@ 2026-12-03
-
-? Task report depends on tasks fx_rates and balances, and has Run if = At least one succeeded. fx_rates succeeds and balances fails. What happens to report?
-= It runs, because one of its dependencies succeeded
-- It is skipped as Upstream failed
-- It waits for balances to be retried manually
-- It runs only after a repair run
-! At least one succeeded corre si alguna dependencia acabó bien. Con el valor por defecto, All succeeded, no correría.
-@ 2026-12-09
-
-? A task fails every night with a NameError caused by a typo in the notebook. It has max_retries: 3. What is the right action?
-= Fix the code and use repair run; retries cannot fix a code error
-- Raise max_retries to 10 so it eventually succeeds
-- Add a longer retry interval
-- Set retry_on_timeout to true
-! Un error de código falla igual en cada intento. Los reintentos son para fallos pasajeros; aquí se arregla el código y se repara el run.
-@ 2026-12-10
-
-? A For each task has 6 inputs (one per branch region) and concurrency: 3. How do the iterations run?
-= At most 3 run at once; the next starts when one ends
-- All 6 run at the same time, and 3 is only the retry limit for each iteration
-- They run in 3 separate jobs
-- Only the first 3 inputs are processed
-! concurrency limita cuántas iteraciones corren a la vez. Al acabar una, entra la siguiente, hasta procesar todas.
-@ 2026-12-11
-
-? A fraud job uses a continuous trigger. Which statement describes its behaviour?
-= A new run starts as soon as the previous run ends
-- It turns every task into a Structured Streaming query
-- It starts one run for each new file that lands in the volume
-- It runs every minute according to a cron
-! Continuo no es streaming: lanza ejecuciones una tras otra, siempre hay una en marcha.
-@ 2026-12-14
-
-? A branch-performance report must be ready for the board meeting at 9:00 every weekday. The source data is always complete by 6:00. Which trigger fits best?
-= A schedule with a cron and timezone_id, for example at 7:00
-- A file arrival trigger on the source folder
-- A continuous trigger
-- A table update trigger on every source table
-! Cuando el negocio pide una hora fija y los datos llegan siempre antes, el horario es lo más simple.
-@ 2026-12-15
-
-? An engineer uses Run now with different parameters to rerun the interest job with date = 2026-12-01. What happens to the job's default parameter values?
-= Nothing: the new value applies only to that run
-- The defaults are permanently replaced by 2026-12-01
-- The job is copied into a new job with the new defaults
-- Future scheduled runs keep using the last value given by hand
-! Run now with different parameters cambia los valores solo para esa ejecución, sin tocar la definición del job.
-@ 2026-12-16
-
-? An engineer edited a notebook inside their Git folder. A colleague looks at the branch on GitHub and does not see the changes. What is the most likely reason?
-= The changes were never committed and pushed
-- GitHub hides notebook changes until a pull request is merged
-- Git folders sync with the remote repository only once per day, at night
-- The colleague must run databricks bundle deploy first
-! Guardar el notebook no lo sube a Git. Hay que marcar los ficheros en el diálogo Git y hacer Commit & Push.
-@ 2026-12-17
-
-? A production job must always run the notebooks from the main branch of the company repository, without anyone editing a Git folder in production. How should the job get its code?
-= With git_source pointing to the repository and git_branch main, and notebook tasks with source GIT
-- From a Git folder that an engineer pulls by hand every morning
-- From notebooks exported as DBC files to the production workspace
-- From the personal folder of the engineer who wrote them
-! Con git_source el job lee el código directamente de Git (de main o de una etiqueta) en cada ejecución. En producción no se edita una Git folder a mano.
-@ 2026-12-18
-
-? A job in databricks.yml must write to a schema named after the deployment target, such as dev_cards or prod_cards. Which substitution gives the target name?
-= ${bundle.target}
-- ${var.target}
-- {{job.parameters.target}}
-- ${workspace.target}
-! ${bundle.target} se sustituye por el nombre del target al desplegar (dev, prod…). ${var.x} solo existe si defines esa variable.
-@ 2026-12-21
-
-? The top-level job in databricks.yml sets timeout_seconds: 3600 and max_retries: 1. The prod target overrides only max_retries: 3. What does the prod job get?
-= timeout_seconds 3600 and max_retries 3
-- timeout_seconds unset and max_retries 3
-- timeout_seconds 3600 and max_retries 1
-- The deploy fails because the target must repeat every setting
-! Al desplegar se fusionan lo común y el target: lo que define el target gana y el resto se hereda.
-@ 2026-12-22
-
-? A CI pipeline runs databricks bundle deploy -t prod on every merge to main. The job already exists in prod from yesterday's deploy. What happens?
-= The existing job is updated; no second copy is created
-- A second job with a numeric suffix is created
-- The deploy fails because the job already exists
-- The old job is deleted and its run history is lost
-! deploy es repetible: si el recurso ya existe, lo actualiza. Para borrar lo desplegado está bundle destroy.
-@ 2026-12-24
-
-? In the Runs tab, several runs of the statements job show the status Queued while one run is still active. What is the most likely reason?
-= The job limits concurrent runs, so new runs wait for their turn
-- The new runs failed and are waiting for a repair
-- The runs were skipped by an If/else task
-- Each queued run exceeded its timeout
-! Pending/Queued significa que el run espera recursos o su turno, por ejemplo porque el job solo permite una ejecución a la vez.
+? The job statements starts every ten minutes, and a run normally needs six minutes. Today, a run has been active for 50 minutes, and the list of runs shows four others with the status Queued. The maximum number of concurrent runs is 1. What is the correct reading of this situation?
+= The new runs wait for the active one; the slow run must be examined first
+- The new runs have failed; the cluster has no space for more than four runs
+- The new runs wait for an approval; the owner of the job must confirm them
+- The new runs are finished; the list shows them as queued until the log is saved
+! Con una sola ejecución a la vez, las demás hacen cola. El problema de verdad es por qué la activa tarda ocho veces más.
 @ 2026-12-28
 
-? A join between payments and merchants is skewed: 40 % of payments have merchant_id NULL, and those rows will never match anyway. What is a simple fix?
-= Filter out NULL merchant_id rows before the join
-- Add more workers to the cluster
-- Increase the broadcast threshold to 10 GB
-- Cache the payments table and repartition it by merchant_id before the join
-! Si la clave gigante son los NULL, que no casan con nada, se quitan antes del join y el sesgo desaparece. Más workers no parten la task lenta.
-@ 2026-12-29
+? Analysts should query a PostgreSQL database of the bank in Databricks without a copy of the data. An admin has the host, the port, a user and a password. Permissions must be given in Unity Catalog, and the analysts must not see the password. Which objects should be created, in this order?
+= A connection with the access data, and then a foreign catalog that uses it
+- A foreign catalog with the access data, and then a connection that uses it
+- A storage credential with the access data, and then an external location that uses it
+- A secret scope with the access data, and then a managed catalog that uses it
+! La conexión guarda el acceso; el catálogo externo muestra las tablas de esa base de datos, y sobre él se dan los permisos. Las external locations son para archivos.
+@ s2
 
-? A data engineer wants Databricks to choose and adjust the clustering keys of the table card_events based on how it is queried. Which statement does this?
+? A SQL team loads card payments with COPY INTO from CSV files with a header. This week, the files contain the new column merchant_country. The engineer adds FORMAT_OPTIONS ('mergeSchema' = 'true'), and the load still fails, because the table does not have this column. What is missing in the statement?
+= COPY_OPTIONS ('mergeSchema' = 'true'), which allows the table to change
+- COPY_OPTIONS ('force' = 'true'), which loads the new column by force
+- FORMAT_OPTIONS ('inferSchema' = 'true'), which adds the column to the table
+- FORMAT_OPTIONS ('header' = 'false'), which reads the columns by position
+! Son dos cosas: la opción de formato junta los esquemas de los archivos, y la de COPY_OPTIONS deja que cambie la tabla de destino.
+@ 2026-10-22
+
+? A For each task has six inputs, one for each region, and a concurrency of 3. Each iteration needs about ten minutes. The manager wants the result in ten minutes in place of twenty. The target system accepts at most four connections at the same time, and each iteration uses one. What is the correct answer to the manager?
+= With concurrency 6 it would take about ten minutes, but this exceeds the four connections
+- With concurrency 4 it would take about ten minutes, and this respects the four connections
+- With concurrency 3 it already takes about ten minutes, because the inputs are divided
+- With concurrency 1 it would take about ten minutes, because nothing has to wait
+! Con 3 hay dos tandas: 20 minutos. Con 4 siguen siendo dos tandas, 4 y 2. Solo con 6 habría una, y el sistema de destino no lo admite.
+@ 2026-12-11
+
+? The table card_events is read by many teams, and their filters change every few months. The engineers do not want to study the queries again and again in order to choose clustering keys. The table is a managed table in Unity Catalog, and predictive optimization is enabled. Which statement gives this work to Databricks?
 = ALTER TABLE card_events CLUSTER BY AUTO
-- OPTIMIZE card_events ZORDER BY AUTO
+- ALTER TABLE card_events CLUSTER BY NONE
 - ALTER TABLE card_events PARTITIONED BY AUTO
-- ALTER CATALOG cards ENABLE PREDICTIVE OPTIMIZATION
-! CLUSTER BY AUTO deja que Databricks elija las claves de Liquid Clustering según las consultas. Predictive optimization decide cuándo hacer OPTIMIZE, no las claves.
+- OPTIMIZE card_events ZORDER BY AUTO
+! CLUSTER BY AUTO deja que Databricks elija las claves según las consultas y las cambie con el tiempo. Necesita tabla managed y predictive optimization. CLUSTER BY NONE lo quita.
 @ 2026-12-31
 
-? A notebook defines variables in cells 1 to 5 and then runs %pip install scikit-learn==1.5.0 in cell 6. Cell 7 fails because a variable from cell 2 is not defined. Why?
-= %pip restarts Python, so earlier variables are lost
-- %pip uninstalls the libraries used in cell 2
-- Notebook-scoped libraries clear the variables of every user attached to the cluster
-- Variables are only kept for 5 cells
-! %pip reinicia Python y se pierde lo definido antes. Por eso los %pip van en la primera celda.
-@ 2027-01-04
+? The risk team needs the table prod.accounts in a test schema for two weeks. The tests will update and delete millions of rows, and prod must not be affected in any way. The copy is also used while prod runs VACUUM each night, and it must not lose any file because of this. Storage cost is not important. What should be created?
+= A deep clone of the table in the test schema
+- A shallow clone of the table in the test schema
+- A view on the table in the test schema
+- A share of the table for the test schema
+! El clon profundo lleva sus propios archivos, así que nada de prod le afecta. El superficial depende de los archivos del original, y una vista o un share no se pueden modificar.
+@ s1
 
-? A bank must keep its archived statements as CSV files in its own bucket, and register them in Unity Catalog. Which table type supports this?
-= An external table with a LOCATION
-- A managed table in CSV format
-- A managed table with predictive optimization enabled on its catalog
-- A materialized view over the bucket
-! Las tablas managed son Delta (o Iceberg). Una tabla external con LOCATION admite Delta, Parquet, CSV, JSON…
-@ 2027-01-06
+? An engineer finished a correction in a notebook of a Git folder in the morning. A colleague opens the same branch in GitHub and does not see the correction. The engineer sees it in the workspace, and the notebook runs without errors. Both look at the branch fix/interest. What is the most probable reason?
+= The change was not committed and pushed from the Git folder yet
+- The change is visible in GitHub only after a merge into the branch main
+- The change was made in a notebook, and GitHub shows only files with SQL
+- The change needs a pull in the Git folder, which sends it to GitHub
+! Editar en el Git folder solo cambia la copia del workspace. Hasta hacer commit y push, GitHub no se entera. Pull trae cambios, no los manda.
+@ 2026-12-17
 
-? Before an audit, the security team wants to see which principals hold privileges on cards.gold.limits. Which command shows them?
+? A production job uses notebooks in a Git folder that several people can edit. Last month, somebody tried something in this folder, and the job calculated wrong interest for one day. The company accepts that the newest version of the branch main runs in production. Nobody should have to update a folder. What should be changed in the job?
+= The tasks should take the notebooks from the Git repository, with the branch main
+- The tasks should take the notebooks from a Git folder that is pulled every night
+- The tasks should take the notebooks from the personal folder of the team leader
+- The tasks should take the notebooks from the last run that ended with success
+! Con el repositorio como origen, cada ejecución descarga main tal como está y nadie puede tocar una copia intermedia.
+@ 2026-12-18
+
+? Before an audit, the security team must print the list of users, groups and service principals that have privileges on cards.gold.limits. An engineer sends the result of DESCRIBE TABLE EXTENDED, but it contains only the columns and the owner. Which statement gives the correct list?
 = SHOW GRANTS ON TABLE cards.gold.limits
+- SHOW TABLES IN cards.gold LIKE 'limits'
 - DESCRIBE HISTORY cards.gold.limits
-- DESCRIBE DETAIL cards.gold.limits
-- SHOW TABLES IN cards.gold
-! SHOW GRANTS lista principal, privilegio y objeto. DESCRIBE HISTORY muestra versiones de los datos, no permisos.
+- SELECT current_user() FROM cards.gold.limits
+! SHOW GRANTS enseña cada identidad con sus permisos. DESCRIBE HISTORY dice quién escribió, que no es lo mismo que quién puede.
 @ 2027-01-07
 
-? An analyst creates the table risk.sandbox.scores with CTAS. Nobody granted them any privilege on the new table. Can they read it and grant SELECT to a colleague?
-= Yes, because as owner they have all privileges on it
-- No, they need SELECT granted by a metastore admin first
-- They can read it, but only a metastore admin can grant SELECT to other users
-- Only if the table is external
-! Quien crea un objeto es su owner, y el owner tiene todos los privilegios sobre él, también darlos a otros.
+? An analyst creates risk.sandbox.scores with CREATE TABLE AS SELECT from a table that is protected by a column mask. The analyst sees masked values in the source. A colleague with fewer privileges asks for access to the new table. Which statement is correct?
+= The analyst owns the new table and can grant SELECT, and the table contains masked values
+- The analyst owns the new table and can grant SELECT, and the table contains the real values
+- The analyst can read the new table, but only an admin can grant SELECT on it to the colleague
+- The analyst cannot read the new table, because the mask of the source blocks each CTAS
+! Quien crea la tabla es su dueño y puede dar permisos. Y el CTAS guarda lo que esa persona podía ver: los valores ya tapados.
 @ 2027-01-08
 
-? The compliance team decides that the column iban of cards.silver.customers no longer needs a mask. Which statement removes it?
-= ALTER TABLE cards.silver.customers ALTER COLUMN iban DROP MASK
-- DROP FUNCTION on the mask function while it is still attached
-- REVOKE MASK ON COLUMN iban FROM `account users`
-- ALTER TABLE cards.silver.customers DROP ROW FILTER
-! La máscara se quita con ALTER COLUMN … DROP MASK. DROP ROW FILTER quita un filtro de filas, no una máscara.
+? A table of bank cards has a column limits of the type MAP<STRING, STRING>, with values such as {"atm": "500", "online": "2000"}. The keys are not the same for all cards. The report needs one row per card and limit, with the name of the limit in one column and the amount in another one. Which expression should be used?
+= explode(limits) AS (limit_name, amount)
+- posexplode(limits) AS (limit_name, amount)
+- limits.limit_name, limits.amount
+- map_keys(limits) AS limit_name, map_values(limits) AS amount
+! explode sobre un mapa devuelve dos columnas, clave y valor, con una fila por entrada. map_keys y map_values devuelven arrays, sin separar las filas.
+@ s2
+
+? A CI pipeline runs databricks bundle deploy -t prod after every merge to main. Yesterday, an operator changed the schedule of the job in the UI, because of a holiday. Today, another merge was deployed. The bundle defines the schedule too. What is the state of the job after the deployment?
+= It is the same job, with the schedule that is written in the bundle
+- It is the same job, with the schedule that the operator set in the UI
+- It is a second job with the schedule of the bundle, and the first one is paused
+- It is a second job with the schedule of the operator, and the first one is deleted
+! El despliegue actualiza el job que ya existe y lo deja como dice el YAML. Lo cambiado a mano se pierde, así que los cambios deben ir en Git.
+@ 2026-12-24
+
+? A left join between payments and merchants is slow. In the Spark UI, one task reads 60 GB, and the others read about 100 MB. The engineer finds that 40 % of the payments have NULL in merchant_id. These rows can never have a match, but they must stay in the result, with NULL for the merchant. Which solution keeps the result correct?
+= Join only the rows with a merchant_id, and add the rows with NULL afterwards with unionByName
+- Remove the rows with NULL before the join, because a left join would remove them in any case
+- Replace NULL with 0 before the join, so that the rows are distributed over more partitions
+- Change the join to an inner join, so that the rows with NULL are processed by the driver
+! Todas las filas con NULL caen en la misma partición y no van a encontrar pareja. Se apartan y se añaden después. Poner 0 las dejaría igual de juntas.
+@ 2026-12-29
+
+? A notebook defines paths and functions in the cells 1 to 5, and cell 6 contains %pip install scikit-learn==1.5.0. When the notebook runs from the start to the end, cell 7 fails with a NameError for a variable of cell 2. Run by hand, cell 7 works if cell 2 is executed once more. What should be changed in the notebook?
+= Move the %pip command to the first cell, because it restarts Python
+- Move the %pip command to the last cell, because it deletes the variables
+- Replace %pip with %sh pip, because it installs the library in all the notebooks
+- Replace the variables of cell 2 with widgets, because %pip keeps only functions
+! Instalar con %pip puede reiniciar Python, y se pierde lo definido antes. Por eso va al principio. %sh instala solo en el driver.
+@ 2027-01-04
+
+? The column iban of cards.silver.customers has a mask. The compliance team decides that the mask must be replaced by another function, hide_iban_v2, which shows the last four characters. There should be no moment in which the real value is visible to everybody. Which action is the best?
+= Run ALTER COLUMN iban SET MASK with the new function, without dropping the old mask first
+- Run ALTER COLUMN iban DROP MASK, test the new function, and set it on the next day
+- Run DROP FUNCTION on the old function, and give its name to the new function later
+- Run ALTER TABLE RENAME COLUMN for iban, and create a new column with the new mask
+! SET MASK cambia una función por otra directamente. Quitar primero la máscara dejaría el IBAN a la vista mientras tanto.
 @ 2027-01-11
 
-? A function cards.sec.by_country(country STRING) RETURNS BOOLEAN must be attached as a row filter to cards.silver.loans, using the column country. Which statement does this?
-= ALTER TABLE cards.silver.loans SET ROW FILTER cards.sec.by_country ON (country)
-- ALTER TABLE cards.silver.loans ALTER COLUMN country SET MASK cards.sec.by_country
-- GRANT SELECT ON TABLE cards.silver.loans WHERE cards.sec.by_country(country)
-- CREATE VIEW loans_filtered AS SELECT * FROM cards.silver.loans
-! El filtro de filas se engancha a la tabla con SET ROW FILTER … ON (columna). SET MASK es para máscaras de columna, que no devuelven BOOLEAN.
-@ 2027-01-12
+? Three tasks of a job failed last night. Task 1 failed with "connection reset by peer", task 2 with "AnalysisException: column amout cannot be resolved", and task 3 with "HTTP 503 Service Unavailable". An engineer wants to solve all of them by setting max_retries to 3. For which tasks can retries help?
+= Tasks 1 and 3, because their errors can disappear after some minutes
+- Tasks 1 and 2, because their errors were caused by the cluster
+- Only task 2, because its error is found before the data is read
+- All three, because each retry starts with a new copy of the code
+! Un corte de red y un 503 suelen ser pasajeros. Una columna mal escrita falla siempre igual hasta que alguien corrige el código.
+@ 2026-12-10
 
-? The bank is starting with ABAC. Before writing any policy, what must be done to the columns that hold personal data?
-= Tag them with a governed tag such as pii
-- Move them to a separate external table
-- Add a CHECK constraint on each column that holds personal data
-- Rename them with the prefix pii_
-! ABAC funciona por etiquetas: primero se etiquetan las columnas con governed tags y luego la política elige las columnas por esa etiqueta.
+? The job interest has the parameter date, with a default that is the current date. An operator starts it with "Run now with different parameters" and sets date = 2026-12-01, in order to correct one day. The next morning, the finance team asks whether the nightly run also used 1 December. Which answer is correct?
+= No, because the other value was used only for that run
+- No, because parameters are deleted after each run that fails
+- Yes, because the last value becomes the new default of the job
+- Yes, until somebody runs the job with the current date again
+! El valor puesto al lanzar a mano vale solo para esa ejecución. El valor por defecto cambia únicamente si se edita el job.
+@ 2026-12-16
+
+? A bank wants to start with ABAC. It has written a masking function and a policy for the catalog cards, with the condition has_tag('pii'). The policy was created without errors, but all users still see the real values in every table. The tables have comments such as "personal data". What is missing?
+= The columns with personal data must get the governed tag pii
+- The tables must be created again after the policy was created
+- The function must be set on each column with ALTER TABLE ... SET MASK
+- The users must log in again, because policies are read only at the login
+! La política busca columnas con esa etiqueta y no encuentra ninguna. Los comentarios no cuentan como etiquetas.
 @ 2027-01-13
 
-? A banking regulator must read a set of Delta tables, but the regulator does not use Databricks. Which approach shares live data without copying it into files by hand?
-= Delta Sharing with open sharing to a recipient outside Databricks
-- Grant SELECT to the regulator's email in Unity Catalog
-- Export the tables to CSV every night and email them
-- Lakehouse Federation from the regulator's database
-! Delta Sharing es un protocolo abierto: se puede compartir con destinatarios que no usan Databricks (open sharing). Los GRANT solo valen para principales de tu cuenta.
+? An engineer writes accounts.join(cards) and forgets the condition. Each of the tables has one million rows. The job runs for hours and writes temporary files of several terabytes before it is cancelled. What did Spark calculate, and how should the code be corrected?
+= Every combination of the rows of both tables; add on="account_id" to the join
+- Every row of accounts twice; add .distinct() after the join of both tables
+- Every row of both tables one below the other; replace join with unionByName
+- Every row of cards in the driver; add broadcast() to the table accounts
+! Sin condición, cada fila se une con todas las de la otra tabla: un billón de filas. Con la clave, solo con las suyas.
+@ 2026-11-18
+
+? In databricks.yml, a job has timeout_seconds: 3600 and max_retries: 1 for its task. The target prod overrides max_retries with 3 and adds a schedule. An engineer deploys with -t prod and looks at the job in the workspace. Later, a colleague deploys with -t dev. Which values will they see?
+= prod: 3600, 3 retries and a schedule; dev: 3600, 1 retry and no schedule
+- prod: no timeout, 3 retries and a schedule; dev: 3600, 1 retry and no schedule
+- prod: 3600, 3 retries and a schedule; dev: 3600, 3 retries and a schedule
+- prod: 3600, 1 retry and no schedule; dev: 3600, 1 retry and no schedule
+! El target cambia solo lo que nombra y añade lo nuevo; el resto se hereda. Lo que se pone en prod no llega a dev.
+@ 2026-12-22
+
+? A report on the branches must be ready at 9:00 on working days. The source data is complete at 6:00 every day, and the job needs 40 minutes. The servers are in Ireland, the managers are in Madrid, and the clocks change twice per year. Which configuration is the best?
+= A schedule at 7:00 from Monday to Friday, with the time zone Europe/Madrid
+- A schedule at 7:00 from Monday to Friday, with the time zone of the servers
+- A table update trigger on the branch tables, with the time zone Europe/Madrid
+- A schedule at 8:50 from Monday to Friday, with the time zone Europe/Madrid
+! Los datos tienen hora fija y el informe también: un horario. Con la zona de Madrid, el cambio de hora no lo mueve. A las 8:50 no daría tiempo.
+@ 2026-12-15
+
+? The code df.withColumn("flag", F.when(F.col("amount") > 10000, "HIGH")) marks large transfers. The next step keeps the normal transfers with df.filter(F.col("flag") != "HIGH") and returns no rows, although 99 % of the transfers are small. What is the reason, and what is the best correction?
+= flag is NULL for small amounts; add .otherwise("NORMAL") to the expression
+- flag is an empty text for small amounts; compare it with "" in the filter
+- flag is FALSE for small amounts; compare it with a boolean in the filter
+- flag is "HIGH" for all the rows; change the condition to a smaller amount
+! Sin otherwise, lo que no cumple queda en NULL, y NULL != 'HIGH' no es verdadero, así que el filtro quita esas filas. Con otherwise, todas tienen un valor.
+@ 2026-11-11
+
+? A bundle has the targets dev and prod. The same job must write to the schema dev_cards in dev and to prod_cards in prod. The engineer does not want to define a new variable, because the prefix is always the same as the name of the target. How can the name of the schema be written in the job?
+= ${bundle.target}_cards
+- ${bundle.name}_cards
+- ${workspace.host}_cards
+- ${var.target}_cards
+! bundle.target vale dev o prod según el despliegue. bundle.name es siempre el mismo, y var.target no existe si no se define.
+@ 2026-12-21
+
+? A bank reads a CSV file with transfers once per day in batch. If even one line is damaged, nothing may be loaded, because the sum of the file must match a control number. At the moment, damaged lines appear as rows with NULL values, and the problem is discovered only days later. Which read mode should be used?
+= FAILFAST
+- PERMISSIVE
+- DROPMALFORMED
+- IGNORE
+! FAILFAST para en la primera línea mala. PERMISSIVE, el normal, pone NULL y sigue, y DROPMALFORMED tira la línea sin avisar. IGNORE no es un modo de lectura.
+@ 2026-11-05
+
+? The table silver.accounts has a CHECK constraint balance >= 0. A nightly INSERT writes 100,000 rows, and two of them have a negative balance. The engineer expects that 99,998 rows are in the table in the morning. What is the real result, and which tool gives the result that the engineer expects?
+= No row was written; an expectation with DROP ROW in a pipeline drops only the two rows
+- All the rows were written; an expectation with DROP ROW in a pipeline drops the two rows
+- No row was written; a second CHECK constraint on the same column drops the two rows
+- All the rows were written; VACUUM removes the two rows that break the constraint
+! Un CHECK hace fallar la escritura entera, porque en Delta entra todo o nada. Para separar solo las filas malas hace falta una expectation o un filtro antes.
+@ 2026-12-02
+
+? A silver step runs df = bronze.withColumn("j", from_json(col("raw"), "client STRUCT<iban STRING>, amount DOUBLE")). The next step needs a flat table with the columns iban and amount. All the rows have valid JSON. Which code gives this result?
+= df.select("j.client.iban", "j.amount")
+- df.select("j:client.iban", "j:amount")
+- df.select("raw.client.iban", "raw.amount")
+- df.select(explode("j.client"), "j.amount")
+! Después de from_json, j es un struct y se entra con puntos. Los dos puntos son para textos JSON o VARIANT, y raw sigue siendo un texto.
+@ 2026-11-07
+
+? An engineer wants to save storage and deletes the checkpoint folder of an Auto Loader stream that writes to bronze.transfers. The source folder still contains all the files of the last two years. The stream is restarted with the same code and the same target table. What will happen?
+= All the files are read again, and the table gets every old row a second time
+- Only new files are read, because the table remembers the names of the old ones
+- The stream fails, because Auto Loader cannot create a new checkpoint folder
+- All the files are read again, but Delta removes the rows that already exist
+! Sin checkpoint, el stream es nuevo y empieza desde cero. Delta no compara filas al añadir, así que todo queda duplicado. El checkpoint no es basura: es la memoria del stream.
+@ 2026-10-20
+
+? The task report depends on fx_rates and balances. Its Run if condition is At least one succeeded. Last night, balances failed after 5 minutes, and fx_rates needed 40 minutes and succeeded. The team found a report with empty balances. They want the report only if both tasks succeed, and a message if one of them fails. Which configuration is right?
+= report with All succeeded, and a separate task for the message with At least one failed
+- report with At least one succeeded, and a separate task for the message with All failed
+- report with All done, and a separate task for the message with All succeeded
+- report with None failed, and a separate task for the message with All done
+! El informe necesita que todo vaya bien, que además es el valor normal. El mensaje, que falle al menos una. All failed solo avisaría si fallaran las dos.
+@ 2026-12-09
+
+? A daily job reads the whole table bronze.accounts and writes it to silver with .mode("append"). The reports now show each account several times. An engineer proposes to keep append and to run dropDuplicates on silver once per week. Balances change every day. Why is overwrite better than this proposal?
+= Old balances are not exact duplicates, so dropDuplicates would keep several rows per account
+- dropDuplicates works only on streaming tables, so it would fail on a table like silver
+- dropDuplicates removes all the rows that appear twice, so the accounts would disappear
+- Old balances are removed by append, so dropDuplicates would have nothing to do
+! Si el saldo cambia, la fila de ayer y la de hoy son distintas y las dos se quedan. Cada noche se carga todo, así que lo correcto es sustituir la tabla.
+@ 2026-11-12
+
+? An internal auditor asks who changed the Delta table loans last Thursday between 14:00 and 15:00, which operation was used, and how many rows were updated. The auditor has access to the table, but not to the job pages. Nobody has run special logging code. Where can this information be found?
+= In the output of DESCRIBE HISTORY loans
+- In the output of DESCRIBE DETAIL loans
+- In the output of SHOW GRANTS ON TABLE loans
+- In the output of SELECT * FROM loans VERSION AS OF 0
+! El historial guarda por versión el usuario, la hora, la operación y métricas como las filas cambiadas. DESCRIBE DETAIL enseña solo el estado actual.
+@ 2026-10-12
+
+? A stream reads card events from a Kafka topic with spark.readStream.format("kafka"). When the engineer displays the DataFrame, the column value contains unreadable content, although the producer sends JSON text. The goal is a table with the fields card, amount and time. What are the next steps?
+= Cast value to STRING, and then use from_json with a schema
+- Cast value to DOUBLE, and then use to_json with a schema
+- Use explode on value, and then cast each element to STRING
+- Use the option multiLine, and then read value as a JSON file
+! Kafka entrega clave y valor como bytes. Primero se pasan a texto y después se convierte el JSON en columnas.
+@ s2
+
+? The function cards.sec.by_country(country STRING) returns a BOOLEAN. An engineer wants to use it for the table cards.silver.loans, in which the country is stored in the column client_country. After that, the same function should protect the table cards.silver.cards, where the column is called issue_country. What is necessary?
+= One SET ROW FILTER statement per table, each with its own column after ON
+- One SET ROW FILTER statement for both tables, with the schema after ON
+- One function per table, because the parameter must have the name of the column
+- One view per table, because a function can be used as a filter only once
+! La misma función sirve para muchas tablas; en cada una, ON dice qué columna recibe. El nombre del parámetro da igual.
+@ 2027-01-12
+
+? The table silver.accounts has 50 million rows. The team needs a new column risk_score, and all the existing rows must contain the value 0, not NULL. An engineer runs ALTER TABLE silver.accounts ADD COLUMNS (risk_score INT). The command ends after one second. What is the state of the table, and what is still missing?
+= risk_score is NULL in the old rows; an UPDATE must set it to 0
+- risk_score is 0 in the old rows, because INT columns start with 0; nothing is missing
+- risk_score exists only for new rows; the old files must be loaded again from bronze
+- risk_score is NULL in the old rows; OPTIMIZE must run to fill it with 0
+! ADD COLUMNS solo cambia los metadatos: las filas viejas dan NULL. El 0 hay que escribirlo con UPDATE, y eso sí reescribe archivos.
+@ 2026-11-20
+
+? A job reads Parquet files of 30 GB with loan applications, which can be split. The Spark UI shows 240 tasks in the read stage, each with 128 MB, and the calculation on each row needs a lot of memory. The team wants smaller partitions in the read, but the number of partitions after shuffles should not change. Which setting should be lowered?
+= spark.sql.files.maxPartitionBytes
+- spark.sql.shuffle.partitions
+- spark.sql.autoBroadcastJoinThreshold
+- spark.executor.memory
+! Ese ajuste dice cuántos bytes entran como mucho en cada partición al leer, 128 MB de normal. shuffle.partitions manda después de un shuffle.
+@ 2026-11-26
+
+? A regulator must read six Delta tables of the bank every day. The regulator uses its own tools and has no Databricks account. The bank must be able to see each access and to stop it at any time, and it does not want to copy the data to a server of the regulator. Which solution should be used?
+= Delta Sharing, with a recipient that authenticates with a token or with OIDC
+- Delta Sharing, with a recipient of the type Databricks-to-Databricks
+- A deep clone of the six tables in the storage account of the regulator
+- A service principal for the regulator, with the password sent by email
+! En el modo abierto, quien recibe no necesita Databricks: entra con un token o con OIDC, lee los datos vivos y el acceso queda registrado. El modo Databricks-to-Databricks pide que los dos lo tengan.
 @ s7
+
+? A bank must keep its account statements as CSV files in its own bucket for ten years, for a system outside Databricks. Analysts want to query them with SQL, and the access must be controlled in Unity Catalog. An engineer tries to create a managed table with USING CSV, and it does not work. What is the reason, and what should be created?
+= Managed tables do not use the CSV format; an external table with the location is needed
+- Managed tables are limited to one year; an external table with the location is needed
+- Managed tables do not accept SQL users; a managed volume with the location is needed
+- Managed tables need a header in the CSV; the option header must be added to the table
+! Las managed usan formatos como Delta o Iceberg. Una external puede registrar CSV donde está, sin mover los archivos.
+@ 2027-01-06
+
+? A bank creates account statements once per month. The job needs 20 workers for three hours and a special library. During the rest of the month, nobody uses this configuration. At the moment, the job runs on a large all-purpose cluster that also serves the analysts, and it slows down their queries. Which compute should the job use?
+= A job cluster with 20 workers and the library, created for each run
+- An all-purpose cluster with 20 workers and the library, only for this job
+- A SQL warehouse with 20 workers and the library, shared with the analysts
+- A pool with 20 machines that are always idle during the month
+! El job cluster existe solo esas tres horas, con su configuración, y no molesta a nadie. Un pool con 20 máquinas paradas se paga todo el mes.
+@ 2026-12-03
+
+? A risk team needs new card authorizations in the table every ten minutes, all day. Each micro-batch needs about two minutes. In tests with trigger(availableNow=True), the stream stopped after the first batch, and an operator had to start it again. The team does not want a job schedule for this stream. Which trigger should be used?
+= trigger(processingTime="10 minutes")
+- trigger(availableNow="10 minutes")
+- trigger(once=True)
+- trigger(continuous="10 minutes")
+! processingTime mantiene el stream en marcha y lanza un lote cada diez minutos. availableNow y once procesan lo que hay y se paran. continuous es otro modo, y ese valor sería solo cada cuánto guarda el progreso.
+@ 2026-10-20
+
+? A fraud detection query runs as a Structured Streaming task in a job with a continuous trigger. At 3:00, the query fails because of a network error. Nobody is in the office. The engineer on call asks whether the job must be started by hand, and whether events of the minutes without a run are lost. The source keeps events for seven days. What is correct?
+= A new run starts automatically, and the checkpoint lets it continue where it stopped
+- A new run starts automatically, but the events since the failure must be loaded by hand
+- The job must be started by hand, and the checkpoint lets it continue where it stopped
+- The job must be started by hand, and the events since the failure are lost
+! El trigger continuo lanza otra ejecución en cuanto acaba la anterior, también si falló. Con el checkpoint, el stream retoma por donde iba, porque la fuente aún tiene los datos.
+@ 2026-12-14
+
+? A notebook for SQL users should calculate fee = amount * 0.015 and keep only the columns iban and fee. The formula is stored as text in a configuration table and changes each quarter. The engineer wants to pass this text directly to one DataFrame method, without F.col expressions. Which call is correct?
+= df.selectExpr("iban", "amount * 0.015 AS fee")
+- df.select("iban", "amount * 0.015 AS fee")
+- df.withColumn("fee", "amount * 0.015").select("iban", "fee")
+- df.withColumnRenamed("amount * 0.015", "fee").select("iban", "fee")
+! selectExpr entiende cada texto como una expresión SQL. select buscaría una columna que se llamase literalmente así, y withColumn pide una expresión de columna, no un texto.
+@ 2026-11-19
+
+? After a load was run twice, the team uses df.dropDuplicates() to clean a table. Most of the duplicates disappear, but for some transactions two rows remain. The two rows have the same transaction_id, amount and date, but a different load_time. Which call removes these duplicates too?
+= df.dropDuplicates(["transaction_id"])
+- df.distinct()
+- df.dropDuplicates(["transaction_id", "load_time"])
+- df.dropna(subset=["load_time"])
+! Sin columnas, dropDuplicates hace lo mismo que distinct: compara la fila entera, y load_time es distinto. Con la clave, queda una fila por transacción.
+@ 2026-11-24
+
+? A bank appends a daily DataFrame to the Delta table transactions. Today, the DataFrame has a new column channel, and the write fails with a schema mismatch. The data owner has confirmed that the column is wanted from today on. Old rows should show NULL. The job must not replace the content of the table. Which change to the write is correct?
+= Add .option("mergeSchema", "true") and keep the mode append
+- Add .option("overwriteSchema", "true") and change the mode to overwrite
+- Add .option("ignoreChanges", "true") and keep the mode append
+- Add .option("mergeSchema", "true") and change the mode to ignore
+! mergeSchema añade la columna a la tabla al escribir. overwriteSchema va con overwrite, que sustituiría todo lo que hay, e ignore no escribiría nada.
+@ s1
+
+? The notebook main must run the notebook monthly_fees for November and wait for its end. It must pass the month, stop after ten minutes if there is no answer, and then read a short result text, for example "ok". monthly_fees must not change the variables of main. Which call in main meets these requirements?
+= dbutils.notebook.run("monthly_fees", 600, {"month": "2026-11"})
+- dbutils.notebook.exit("monthly_fees", 600, {"month": "2026-11"})
+- %run ./monthly_fees $month="2026-11" $timeout="600"
+- dbutils.jobs.taskValues.get("monthly_fees", "month", 600)
+! run recibe el notebook, los segundos de límite y los parámetros, y devuelve lo que el otro pase a exit. %run lo ejecutaría dentro de main, con las mismas variables y sin límite.
+@ s2

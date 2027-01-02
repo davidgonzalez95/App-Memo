@@ -1,359 +1,359 @@
-? A hospital needs to store scanned consent forms (PDF) and X-ray images next to its Delta tables, with access governed by Unity Catalog. Which object should hold these files?
-= A Unity Catalog volume
-- A managed Delta table with a BINARY column for each file
-- The driver's local disk of a shared cluster
-- A temporary view over the storage path
-! Los volúmenes guardan ficheros que no son tablas (PDF, imágenes, CSV) con los permisos de Unity Catalog. Se leen con rutas /Volumes/...
-@ 2026-10-14
-
-? A clinical analyst wants to run Python notebooks without choosing instance types, sizes or Spark versions, and without waiting for a cluster to start. Which compute fits?
-= Serverless compute for notebooks
-- An all-purpose cluster with autoscaling
-- A job cluster defined in a Lakeflow Job
-- A classic SQL warehouse
-! Con serverless Databricks gestiona las máquinas: no eliges tamaños y arranca en segundos. Un SQL warehouse ejecuta SQL, no notebooks de Python.
-@ 2026-10-15
-
-? A streaming ingestion has written thousands of tiny files into the Delta table lab_results, and queries have become slow. Which command compacts the small files into larger ones?
-= OPTIMIZE lab_results
-- VACUUM lab_results
-- REFRESH TABLE lab_results
-- ANALYZE TABLE lab_results COMPUTE STATISTICS
-! OPTIMIZE junta ficheros pequeños en otros más grandes. VACUUM borra ficheros viejos que ya no se usan, pero no compacta.
-@ s1
-
-? This code fails: spark.read.format("cloudFiles").option("cloudFiles.format", "json").load("/Volumes/health/raw/labs/"). What should be changed?
-= Use spark.readStream, because Auto Loader is a streaming source
-- Replace cloudFiles with json in format()
-- Add .option("multiLine", "true")
-- Add .trigger(availableNow=True) to the reader
-! Auto Loader solo funciona con readStream. Para que se comporte como un lote, se escribe con trigger(availableNow=True) en writeStream.
-@ 2026-10-24
-
-? A hospital reads HL7-derived JSON files in batch. Malformed records must not stop the load, and must be kept in a separate column so someone can review them. Which reader setting fits?
-= mode PERMISSIVE, with the bad records in the corrupt record column
-- mode FAILFAST
-- mode DROPMALFORMED
-- multiLine false
-! PERMISSIVE (el modo por defecto) no se para: lo que no se puede leer queda en la columna de registros corruptos. DROPMALFORMED lo tiraría sin dejar rastro.
-@ 2026-11-05
-
-? An admissions table has an array of structs diagnoses with fields code and severity. After diagnoses_df = adm.select("adm_id", explode("diagnoses").alias("d")), how are the two fields selected?
-= diagnoses_df.select("adm_id", "d.code", "d.severity")
-- diagnoses_df.select("adm_id", "diagnoses.code", "diagnoses.severity")
-- diagnoses_df.select("adm_id", "d:code", "d:severity")
-- diagnoses_df.select("adm_id", "d[code]", "d[severity]")
-! Tras explotar, cada elemento es un struct con el alias d, y sus campos se abren con punto: d.code. El operador : es para JSON guardado como texto.
-@ 2026-11-06
-
-? A bronze column msg stores JSON text. A data engineer must extract the patient id with get_json_object in SQL. Which path syntax is correct?
-= get_json_object(msg, '$.patient.id')
-- get_json_object(msg, 'patient.id')
-- get_json_object(msg, 'msg:patient.id')
-- get_json_object(msg, '[patient][id]')
-! get_json_object usa rutas que empiezan por $. Con el operador : la ruta va sin $: msg:patient.id.
-@ 2026-11-07
-
-? A team must create a bronze table once from CSV files already in a volume, using only SQL, with the schema inferred from the files. Which statement fits?
-= CREATE TABLE bronze.visits AS SELECT * FROM read_files('/Volumes/health/raw/visits/', format => 'csv', header => true)
-- CREATE TABLE bronze.visits LOCATION '/Volumes/health/raw/visits/'
-- CREATE VIEW bronze.visits AS SELECT * FROM '/Volumes/health/raw/visits/'
-- COPY TABLE bronze.visits FROM '/Volumes/health/raw/visits/'
-! read_files lee ficheros desde SQL e infiere el esquema; con CTAS se crea la tabla de una vez. Para cargas repetidas sin duplicar, COPY INTO o Auto Loader.
-@ 2026-10-21
-
-? In a Python notebook, one cell must run a SQL query against a Unity Catalog table without wrapping it in spark.sql(). What should the cell start with?
-= %sql
-- %run
-- %pip
-- %sh
-! Las magias cambian el lenguaje de una celda: %sql ejecuta SQL. %run incluye otro notebook, %pip instala librerías y %sh ejecuta comandos de shell.
-@ s2
-
-? A SQL team loads lab CSV files with COPY INTO. The files have a header row, and the first data row ends up as column names like _c0. Which part of the statement must be fixed?
-= FORMAT_OPTIONS ('header' = 'true')
-- COPY_OPTIONS ('force' = 'true')
-- COPY_OPTIONS ('mergeSchema' = 'true')
-- PATTERN = 'header*.csv'
-! FORMAT_OPTIONS dice cómo leer los ficheros (cabecera, separador…). COPY_OPTIONS controla la carga, como force o mergeSchema.
-@ 2026-10-22
-
-? An engineer moves an Auto Loader ingestion into a Lakeflow Spark Declarative Pipeline. Which settings no longer need to be managed by hand?
-= The checkpoint and schema locations, which the pipeline manages itself
-- The source path of the files
-- The file format of the source
-- The name of the target table
-! En un pipeline declarativo el motor gestiona checkpoints y la ubicación del esquema. La ruta, el formato y la tabla destino los sigues declarando tú.
-@ 2026-12-01
-
-? Several notebooks in the same Git folder repeat a function that cleans patient names. The team wants one shared copy, versioned in Git. What is the simplest approach?
-= Put the function in a .py file in the Git folder and import it from the notebooks
-- Copy the function into every notebook and keep them in sync by hand
-- Store the function in a widget
-- Save the function as a row in a Delta table
-! Los ficheros .py del workspace o de una Git folder se pueden importar como módulos. Así hay una sola copia, versionada con el resto del código.
-@ s2
-
-? A bug in yesterday's cleaning logic wrote wrong ages to silver.patients. The bronze table was kept as received. What is the recommended fix?
-= Fix the logic and regenerate silver from bronze
-- Fix the values in bronze and then copy them to silver
-- Delete bronze, because it contains the original wrong ages
-- Restore bronze to an older version
-! Bronze guarda lo que llegó, sin tocar: si la limpieza falla, se vuelve a generar silver desde bronze. Por eso bronze no se limpia ni se borra.
-@ 2026-11-10
-
-? A notebook runs df.filter(F.col("discharge_date") == None) to find patients still in hospital, and it returns no rows although many have no discharge date. What is the correct filter?
-= df.filter(F.col("discharge_date").isNull())
-- df.filter(F.col("discharge_date") == "NULL")
-- df.filter(F.col("discharge_date") != None)
-- df.filter(F.col("discharge_date") == F.lit(0))
-! Comparar con None no funciona: NULL comparado con algo nunca es verdadero. Para buscar nulos se usa isNull() (IS NULL en SQL).
-@ 2026-11-11
-
-? The silver table appointments is rebuilt every night. One team drops and recreates it; another uses CREATE OR REPLACE TABLE ... AS SELECT. What does the second approach keep that the first loses?
-= The table history, so earlier versions can still be read with time travel
-- The ability to add new columns later
-- The permission to write to the table
-- The ability to read the table from a SQL warehouse
-! CREATE OR REPLACE (y overwrite) guardan una versión nueva y el historial sigue. Borrar y crear la tabla lo pierde.
-@ 2026-11-12
-
-? A report joins visits with doctors using visits.join(doctors, "doctor_id"). Visits whose doctor_id is missing from doctors disappear from the report. Why?
-= join without a type is an inner join, which keeps only matching rows
-- join without a type is a left join that drops NULL keys
-- The doctors table must be broadcast to keep all visits
-- Spark removes rows with duplicated doctor_id automatically
-! El join por defecto es inner: las visitas sin médico en la tabla desaparecen. Para conservarlas, left con visits a la izquierda.
-@ 2026-11-13
-
-? In SQL, SELECT * FROM visits v JOIN wards w ON v.ward_id = w.ward_id returns two ward_id columns. Which form returns a single ward_id column?
-= SELECT * FROM visits v JOIN wards w USING (ward_id)
-- SELECT * FROM visits v JOIN wards w ON v.ward_id == w.ward_id
-- SELECT * FROM visits v CROSS JOIN wards w
-- SELECT DISTINCT * FROM visits v JOIN wards w ON v.ward_id = w.ward_id
-! USING (columna) deja una sola copia de la clave, como pasar el nombre en PySpark. ON con expresión deja las dos.
-@ 2026-11-16
-
-? An engineer wraps a 30 GB table of medical claims in broadcast() to speed up a join with another large table. Executors start failing with memory errors. Why?
-= The broadcast copy must fit in the memory of every executor, and 30 GB does not
-- broadcast() only works with tables under 200 rows
-- broadcast() triggers a full shuffle of both tables
-- Broadcasting disables Adaptive Query Execution
-! Broadcast copia la tabla entera a cada executor (pasando por el driver). Solo vale para tablas pequeñas; con una grande hay errores de memoria.
-@ 2026-11-17
-
-? A notebook must add three columns at once: bmi, age_group and is_adult, each with its own expression. Which method takes a dictionary of new columns?
-= df.withColumns({"bmi": ..., "age_group": ..., "is_adult": ...})
-- df.withColumnRenamed({"bmi": ..., "age_group": ..., "is_adult": ...})
-- df.select({"bmi": ..., "age_group": ..., "is_adult": ...})
-- df.drop({"bmi": ..., "age_group": ..., "is_adult": ...})
-! withColumns añade (o sustituye) varias columnas a la vez con un diccionario nombre → expresión.
-@ 2026-11-19
-
-? The column copay has the values 20, NULL, NULL and 40. For the business, a NULL copay means 0. The report shows an average of 30 but should show 15. What is the fix?
-= Fill NULL with 0 before averaging, for example fillna({"copay": 0})
-- Use count("copay") instead of avg
-- Use approx_count_distinct("copay")
-- Use avg("copay") with a HAVING clause
-! avg ignora los NULL: (20 + 40) / 2 = 30. Si deben contar como 0, se rellenan antes: (20 + 0 + 0 + 40) / 4 = 15.
-@ 2026-11-25
-
-? A gold standard view (CREATE VIEW) shows bed occupancy per ward. What is true about it?
-= It always shows current data, but every query recalculates the result
-- It shows the data of its last refresh
-- It exists only in the session that created it
-- It stores its result as a Delta table
-! Una vista guarda la consulta, no los datos: siempre está al día pero cada consulta paga el cálculo. La vista materializada guarda el resultado del último refresco.
-@ 2026-11-30
-
-? In a Python pipeline (from pyspark import pipelines as dp), silver_visits must process only new rows from bronze_visits, and gold_daily must be a full aggregate. Which decorators fit?
-= @dp.table for silver_visits with spark.readStream, and @dp.materialized_view for gold_daily
-- @dp.materialized_view for both
-- @dp.table for both, reading with spark.read
-- @dp.view for silver_visits and @dp.table for gold_daily with readStream
-! Una tabla que lee en streaming procesa solo lo nuevo (streaming table); el agregado completo es una vista materializada. En el código antiguo, import dlt.
-@ 2026-12-01
-
-? The patient-matching logic is packaged as a Python wheel (.whl) built by the CI pipeline. Which task type runs it in a Lakeflow Job?
-= Python wheel task
-- SQL task
-- dbt task
-- Pipeline task
-! Hay tareas de Python script o wheel para código empaquetado. SQL y dbt corren en un SQL warehouse y Pipeline lanza un pipeline declarativo.
-@ 2026-12-03
-
-? A task produces a 2 GB DataFrame of cleaned visits that the next task needs. An engineer suggests passing it with dbutils.jobs.taskValues.set. What is the right approach?
-= Write the DataFrame to a table and read it in the next task; task values are for small values
-- Use taskValues.set with the DataFrame converted to JSON
-- Use a Python global variable shared across tasks
-- Use spark.conf.set with the DataFrame
-! Los task values son para datos pequeños (contadores, fechas, rutas). Para pasar datos de verdad se escribe una tabla.
-@ 2026-12-09
-
-? A job has tasks A then B, and an independent task C. All have default Run if. B fails after its retries. What happens to C and to the job run?
-= C runs normally, and the job run ends as Failed
-- C is cancelled immediately, and the job run ends as Canceled
-- C is marked Upstream failed, and the job run ends as Succeeded
-- C waits for a repair, and the job run stays Running
-! C no depende de B, así que sigue y termina. Pero como B falló, la ejecución del job acaba en Failed.
-@ 2026-12-10
-
-? An If/else task must take the "true" branch only when the task value bed_alerts from task check is greater than 5. How is the condition configured?
-= left {{tasks.check.values.bed_alerts}}, operator greater than, right 5
-- left 5, operator equal to, right {{job.parameters.check}}
-- A For each task with inputs bed_alerts > 5
-- A Run if condition set to At least one failed
-! If/else compara dos valores (normalmente task values o parámetros) con un operador; las tareas siguientes eligen rama con outcome true o false.
-@ 2026-12-11
-
-? A job has the Quartz schedule 0 0 */2 * * ? with timezone_id Europe/Madrid. When does it run?
-= Every 2 hours, at minute 0
-- Every 2 minutes
-- At 00:02 every day
-- Every 2 days at midnight
-! El cron Quartz empieza por los segundos: segundo 0, minuto 0, hora */2 (cada 2 horas).
-@ 2026-12-14
-
-? An ICU monitoring job must keep latency low at every moment of the day, and the hospital accepts paying for compute that is always on. Which trigger fits?
-= Continuous
-- Scheduled every night at 02:00
-- File arrival
-- Manual
-! Continuo solo cuando se pide baja latencia todo el tiempo y se acepta pagar cómputo siempre encendido.
-@ 2026-12-15
-
-? A job parameter env has default dev. A notebook task has the base parameter table: "health.{{job.parameters.env}}.visits". A run is started with Run now with different parameters, env = prod. What does dbutils.widgets.get("table") return?
-= health.prod.visits
-- health.dev.visits
-- health.{{job.parameters.env}}.visits
-- prod
-! Los {{…}} se rellenan al arrancar con los valores de esa ejecución; aquí env = prod.
+? A job has the parameter env with the default dev. Its notebook task has the parameter table with the value health.{{job.parameters.env}}.visits. An operator starts the job with "Run now with different parameters" and sets env to prod. Which table does the notebook receive, and which one will it receive in the next scheduled run?
+= health.prod.visits now, and health.dev.visits in the next scheduled run
+- health.prod.visits now, and health.prod.visits in the next scheduled run
+- health.dev.visits now, because parameters of tasks do not see the change
+- The text with the two braces, because dynamic values work only in SQL tasks
+! El parámetro de la tarea se rellena con el valor de env en cada ejecución. El cambio vale solo para la que se lanzó a mano.
 @ 2026-12-16
 
-? An engineer has cloned the team repository in their own Git folder and wants to start a new change without touching main. What should they do first in the Git folder?
-= Create a new branch from main with the branch button, for example feature/triage
-- Commit directly to main and push
-- Run Reset to clear main
-- Open a pull request before making any change
-! Una rama es un borrador que no toca main hasta que se aprueba. Se crea desde la Git folder y luego se hace commit y push en ella.
-@ 2026-12-17
+? A job has the task A, the task B, which depends on A, and the independent task C. All have default settings, and only B has two retries. B fails three times. C needs one hour and has just started. The operator wants to know whether C should be stopped and repeated. Which answer is correct?
+= No, C continues and its result is valid, although the run will end as failed
+- No, C was not started, because a failure of B blocks all the other tasks
+- Yes, C continues, but its result is deleted when the run ends as failed
+- Yes, C must be repeated, because each Repair run starts all the tasks again
+! C no depende de B, así que sigue a lo suyo. Una reparación después repetirá B, no C.
+@ 2026-12-10
 
-? Which order matches the usual flow to get a change from a Databricks Git folder into main?
-= Commit & push in the Git folder, open a pull request in the Git provider, review and merge there, then everyone pulls
-- Open a pull request in Databricks, merge in the Git folder, then push
-- Merge in the Git folder, then commit and push to main directly
-- Push to main, then open a pull request to review it afterwards
-! La PR se abre, se revisa y se junta en el proveedor Git (GitHub, Azure DevOps…), no en Databricks. Después todos hacen Pull.
-@ 2026-12-18
-
-? Several engineers deploy the same bundle to a shared dev workspace. The files of each one should go to a folder under their own user. Which substitution gives the user name in databricks.yml?
-= ${workspace.current_user.userName}
-- ${bundle.target}
-- {{job.run_id}}
-- ${var.userName}, which exists by default
-! ${workspace.current_user.userName} se sustituye por el usuario que despliega (por ejemplo ana@hospital.org). ${var.x} solo existe si defines la variable.
-@ 2026-12-21
-
-? A hospital's CI/CD flow uses the targets dev, test and prod. When should the pipeline deploy to test and run the tests?
-= When a pull request is opened or approved, before the merge to main
-- Only after the code is already running in prod
-- Every time an engineer saves a notebook
-- Never: test is only deployed by hand
-! Flujo típico: cada uno prueba en dev desde su rama; con la PR, CI despliega en test y lanza los tests; tras el merge a main, CI despliega en prod.
-@ 2026-12-23
-
-? A new team wants to start a bundle with a standard folder layout and a databricks.yml from a template. Which command creates it?
+? A new team wants to start its first bundle. It would like to have a folder structure, an example of a job and a databricks.yml, which it can then change. The team has the Databricks CLI, but no example from other teams. Which command should it use first?
 = databricks bundle init
 - databricks bundle deploy
-- databricks bundle validate
-- databricks bundle run
-! bundle init crea un bundle nuevo desde una plantilla. validate revisa, deploy despliega y run lanza un recurso.
+- databricks bundle generate
+- databricks configure
+! init crea un proyecto desde una plantilla. generate escribe el YAML de un job que ya existe en el workspace, y configure guarda el acceso del CLI.
 @ 2026-12-24
 
-? Yesterday the discharge job took 21 minutes instead of its usual 20. A colleague wants to open an incident. What is the right way to judge it?
-= Compare with the baseline of many recent runs; one slightly slower run is not a problem by itself
-- Open an incident, because any run slower than the previous one is a regression
-- Look only at the driver logs of yesterday's run
-- Increase the job timeout to 20 minutes
-! La baseline es lo normal, calculado con varias ejecuciones. Un día raro no es la norma; un aumento grande o continuo sí lo es.
-@ 2026-12-25
+? The table admissions has an array column diagnoses, and its elements are structs with the fields code and severity. A doctor needs one row per admission and diagnosis, only for the severity "high", with the columns adm_id and code. Admissions without such a diagnosis are not needed. Which code is correct?
+= Explode diagnoses as d, filter d.severity = 'high', and select adm_id and d.code
+- Filter diagnoses.severity = 'high', and select adm_id and diagnoses.code
+- Explode diagnoses as d, filter d = 'high', and select adm_id and d
+- Select adm_id and diagnoses[0].code, and filter diagnoses[0].severity = 'high'
+! Con explode, cada diagnóstico pasa a ser una fila con un struct, y se filtra por su campo. Mirar solo el elemento 0 dejaría fuera los demás.
+@ 2026-11-06
 
-? A stage that joins claims with policies shows Spill (Disk) in most tasks. The query reads all 80 columns of claims, but only 5 are used. Which change reduces the spill?
-= Select only the needed columns and filter rows before the join
-- Add more columns to the join key
-- Run the job with a smaller instance type
-- Call collect() before the join
-! Menos datos antes del shuffle = trozos más pequeños por task. Seleccionar columnas y filtrar pronto reduce shuffle y spill.
-@ 2026-12-30
+? An engineer has a notebook with Python as its default language. In one cell, a SQL query must read a Unity Catalog table, and in the next Python cell, the engineer wants to continue with the result of this query as a DataFrame, without running it again in spark.sql(). What is the way to do this?
+= Start the cell with %sql, and use the variable _sqldf in the next Python cell
+- Start the cell with %sql, and use the variable spark.result in the next Python cell
+- Start the cell with %run, and use the variable _sqldf in the next Python cell
+- Start the cell with %python, and write the SQL query directly in the cell
+! %sql cambia el idioma de la celda, y el resultado de la última queda en _sqldf, un DataFrame de PySpark.
+@ s2
 
-? A table is clustered with OPTIMIZE ... ZORDER BY (patient_id). The team compares it with Liquid Clustering. What is a key difference?
-= ZORDER must be repeated and rewrites the data each time; Liquid Clustering is incremental and its keys can change with ALTER TABLE
-- ZORDER keys can be changed without rewriting; Liquid Clustering cannot change keys
-- Liquid Clustering requires the table to be partitioned
-- ZORDER is declared once in CREATE TABLE and runs by itself
-! Z-order reordena todo en cada OPTIMIZE; Liquid Clustering agrupa solo lo que falta y sus claves se cambian con ALTER TABLE … CLUSTER BY.
-@ 2026-12-31
+? A hospital has the bundle targets dev, test and prod. The tests must run on the changed code before it reaches main, and prod must always be equal to main. Engineers try things in dev from their laptops. At which moments should the CI/CD pipeline deploy to test and to prod?
+= To test when a pull request is opened, and to prod after the merge to main
+- To test after the merge to main, and to prod when a pull request is opened
+- To test after each commit in dev, and to prod when a tester asks for it by chat
+- To test and prod at the same time, when a pull request is opened
+! Se prueba lo propuesto antes de aceptarlo, y producción se despliega desde main, cuando el cambio ya está revisado y probado.
+@ 2026-12-23
 
-? An analyst needs a quick pandas DataFrame with 20 example rows of a 900-million-row table. Which code avoids a driver out-of-memory error?
-= df.limit(20).toPandas()
-- df.toPandas().head(20)
-- df.collect()[:20]
-- pd.DataFrame(df.collect()).head(20)
-! toPandas() y collect() traen todo al driver. Con limit primero solo viajan 20 filas.
-@ 2027-01-05
+? A clinical analyst writes Python notebooks a few times per week. The analyst does not know which machine type, how many workers or which Spark version to choose, and often waits several minutes for a cluster. The notebooks use only standard libraries. IT does not want to maintain a cluster for this person. Which compute should be offered?
+= Serverless compute for notebooks
+- A shared all-purpose cluster without auto-termination
+- A job cluster that the analyst creates for each cell
+- A serverless SQL warehouse, selected for the Python cells
+! Con serverless no se elige nada, arranca en segundos y Databricks lo mantiene. Un SQL warehouse ejecuta SQL, no celdas de Python.
+@ 2026-10-15
 
-? A hospital asks when an external table is a better choice than a managed table in Unity Catalog. Which answer fits?
-= When the files already exist or other systems outside Databricks must read them in place
-- Always, because external tables are faster
-- When the team wants DROP TABLE to delete the data
-- When the table needs predictive optimization
-! Por defecto, managed. External cuando los ficheros ya existen o los leen otros sistemas; al hacer DROP los ficheros se quedan.
-@ 2027-01-06
+? An engineer moves an Auto Loader stream from a notebook into Lakeflow Spark Declarative Pipelines. The old notebook contains the format, the schema location, the checkpoint location, a trigger and the call of writeStream. Which parts must still be written in the definition of the new streaming table?
+= The format and the path of the files; the pipeline manages the other parts
+- The checkpoint and the schema location; the pipeline finds the files itself
+- The trigger and the call of writeStream; the pipeline manages the other parts
+- All the parts, because the pipeline only changes the place where the code runs
+! En un pipeline se declara qué leer y cómo limpiarlo. El checkpoint, la ubicación del esquema y la escritura los lleva él.
+@ 2026-12-01
 
-? The group data_eng must create new tables in health.silver. They already have USE CATALOG on health. Which additional grants are needed on the schema?
-= USE SCHEMA and CREATE TABLE on health.silver
-- SELECT and MODIFY on health.silver
-- ALL PRIVILEGES on the catalog health
-- CREATE TABLE only, because USE SCHEMA is implied
-! Para crear tablas en un esquema hace falta poder entrar (USE CATALOG, USE SCHEMA) y el privilegio CREATE TABLE en ese esquema.
-@ 2027-01-07
+? A team must create the table bronze.visits once from CSV files that are already in a volume. It wants to use only SQL, the types should be detected, and the first line contains the names. After that, a colleague will add an incremental load for new files. Which statement should be used for the first step?
+= CREATE TABLE bronze.visits AS SELECT * FROM read_files(path, format => 'csv', header => true)
+- CREATE TABLE bronze.visits USING CSV LOCATION path OPTIONS (header = 'true')
+- CREATE TABLE bronze.visits AS COPY INTO path FILEFORMAT = CSV WITH (header = 'true')
+- CREATE VIEW bronze.visits AS SELECT * FROM csv.path WITH (header = 'true')
+! Un CTAS con read_files deja una tabla Delta con tipos detectados. La segunda opción registraría los CSV tal cual, como tabla external, sin pasarlos a Delta.
+@ 2026-10-21
 
-? A legacy table in hive_metastore must be blocked for the group interns, even if other grants would allow it. Which statement works there?
-= DENY SELECT ON TABLE hive_metastore.hr.salaries TO `interns`
-- The same DENY on a Unity Catalog table, which also works
-- REVOKE ALL ON METASTORE FROM `interns`
-- ALTER TABLE hive_metastore.hr.salaries SET ROW FILTER deny_all
-! DENY existe solo en el Hive metastore antiguo y gana sobre cualquier GRANT. En Unity Catalog no hay DENY: se revoca o se concede más abajo.
-@ 2027-01-08
-
-? A team protects the column diagnosis with a view that uses CASE to hide it from non-doctors. Why is a column mask on the base table better?
-= The mask always applies to the table itself, so there is no second object to maintain and no unprotected base table
-- A mask copies the data into a safe table every night
-- Views cannot use is_account_group_member
-- A mask also encrypts the files in cloud storage
-! La máscara va en la propia tabla y se aplica en cualquier consulta. Con la vista hay dos objetos y la tabla base sigue sin proteger.
-@ 2027-01-11
-
-? A row filter must let the group admins see all rows of health.silver.visits, and the group north see only rows where region = 'N'. Which function body fits?
+? A row filter on health.silver.visits must allow the group admins to see all the rows, and the group north to see only the rows with region = 'N'. All other users must see nothing. Region can be NULL in some rows, and only admins should see these. Which function body is correct?
 = RETURN is_account_group_member('admins') OR (region = 'N' AND is_account_group_member('north'))
-- RETURN CASE WHEN is_account_group_member('north') THEN region ELSE NULL END
-- RETURN region = 'N'
-- RETURN is_account_group_member('admins') AND region = 'N'
-! El filtro devuelve BOOLEAN: true = la fila se ve. Con OR los admins ven todo y north solo sus filas. La versión con CASE devuelve un valor, como una máscara.
+- RETURN is_account_group_member('admins') AND (region = 'N' OR is_account_group_member('north'))
+- RETURN is_account_group_member('admins') OR region = 'N' OR is_account_group_member('north')
+- RETURN CASE WHEN is_account_group_member('north') THEN region ELSE 'N' END
+! Los admins pasan siempre; los de north, solo si la fila es de su región. Con OR en las tres partes, cualquiera vería las filas de N.
 @ 2027-01-12
 
-? A hospital has an ABAC policy on the catalog health that masks columns tagged phi. Next week a team creates a new table whose column note is tagged phi. What happens?
-= The column is masked automatically, because the policy covers new tables with that tag
-- Nothing, until someone runs ALTER COLUMN ... SET MASK on the new table
-- The new table cannot be created while the policy exists
-- The policy must be dropped and recreated to include it
-! La política ABAC del catálogo o esquema se aplica a todas las tablas con esa etiqueta, también a las que se creen después.
+? A job has the Quartz expression 0 0 */2 * * ? and the time zone Europe/Madrid. The team wants a run every two hours, but only between 8:00 and 20:00, from Monday to Friday. At the moment, the job also runs at night and at weekends. Which expression should be used?
+= 0 0 8-20/2 ? * MON-FRI
+- 0 8-20/2 0 ? * MON-FRI
+- 0 0 */2 ? * MON-FRI
+- 0 0 8,20 ? * MON-FRI
+! El orden es segundos, minutos, horas, día del mes, mes y día de la semana. 8-20/2 son las 8, 10, 12… 20. Con 8,20 solo correría dos veces.
+@ 2026-12-14
+
+? A SQL statement contains SELECT * FROM visits v JOIN wards w ON v.ward_id = w.ward_id. An engineer wants to create a table from it, and the statement fails, because ward_id appears twice. In another statement, the key has the names ward_id and id, so USING is not possible there. Which solution works in both cases?
+= List the columns, or use w.* EXCEPT for the key, in place of a simple SELECT *
+- Use SELECT DISTINCT *, which keeps only one of the columns with the same values
+- Use a LEFT JOIN, which takes the key only from the table on the left side
+- Use NATURAL JOIN, which finds the key even if the two names are different
+! Elegir las columnas, por ejemplo v.*, w.* EXCEPT (ward_id), funciona siempre. DISTINCT quita filas, no columnas, y NATURAL JOIN necesita nombres iguales.
+@ 2026-11-16
+
+? A stage that joins claims with policies shows a large value for Spill (Disk) in almost all the tasks. The query reads all the 80 columns of claims, and the report uses five of them, for the year 2026 only. The filter on the year is in the last line of the query, after a window function. What should be changed first?
+= Select the five columns and filter the year before the join
+- Double the memory of the driver, and keep the query as it is
+- Add salting to the join key, and keep the 80 columns
+- Cache the table claims, and keep the filter in the last line
+! Menos columnas y menos filas antes del shuffle significan particiones más pequeñas, que ya caben en memoria. Si el spill sigue, toca más particiones o más memoria en los executors.
+@ 2026-12-30
+
+? An engineer has cloned the team repository in a personal Git folder, which shows the branch main. A new task begins today, and the rule of the team is that nobody commits to main. The engineer has not changed any file yet. What should be the first step in Databricks?
+= Create a new branch from main in the Git dialog, and work on it
+- Edit the notebooks on main, and create the branch after the first push
+- Clone the repository a second time, and rename the new folder as the branch
+- Ask the Git provider for a pull request, which creates the branch
+! Primero la rama y luego los cambios: así main no se toca. La pull request viene al final, cuando ya hay commits que revisar.
+@ 2026-12-17
+
+? A laboratory application uploads result files to the volume health.raw.labs with a service principal. It already has USE CATALOG and USE SCHEMA. It must create new files and also read a control file in the same volume. It must not get access to other volumes of the schema. Which privileges on the volume does it need?
+= READ VOLUME and WRITE VOLUME
+- SELECT and MODIFY
+- READ FILES and WRITE FILES
+- CREATE VOLUME and READ VOLUME
+! Son los permisos propios de un volumen: leer y escribir. SELECT y MODIFY son de tablas, READ FILES y WRITE FILES de external locations, y CREATE VOLUME crea volúmenes nuevos.
+@ s7
+
+? The logic that finds duplicate patients is a Python package with unit tests. The CI pipeline builds a .whl file and stores it in a volume. The package has an entry point called match_patients. The team wants to run it in a Lakeflow Job and to see its parameters in the configuration of the task. Which task type should be used?
+= Python wheel task
+- Notebook task with %pip
+- Pipeline task
+- Run Job task
+! La tarea Python wheel llama al punto de entrada del paquete con sus parámetros, sin notebook de por medio.
+@ 2026-12-03
+
+? A ward wants the list of patients who are still in the hospital. They have no discharge_date. The notebook uses df.filter(F.col("discharge_date") == None) and shows no patient. The SQL dashboard with WHERE discharge_date = NULL shows no patient either. Which pair of corrections is right?
+= .isNull() in PySpark, and IS NULL in SQL
+- .isNull() in PySpark, and = '' in SQL
+- == F.lit(None) in PySpark, and IS NULL in SQL
+- == "NULL" in PySpark, and = 'NULL' in SQL
+! En los dos idiomas, comparar con NULL no da verdadero. Hay que preguntar si es nulo, con isNull() o IS NULL.
+@ 2026-11-11
+
+? The task clean_visits creates a DataFrame of 2 GB, which the task match_patients needs. The tasks run on different job clusters. An engineer tries dbutils.jobs.taskValues.set with the DataFrame, and it fails. Another engineer proposes a temporary view. What is the correct way to pass the data?
+= Write the DataFrame to a table in Unity Catalog, and read it in the second task
+- Write the DataFrame to a global temporary view, and read it in the second task
+- Convert the DataFrame to JSON text, and pass it as a task value in several parts
+- Use cache() on the DataFrame, and read it from the memory in the second task
+! Los task values son para valores pequeños. Las vistas temporales y la caché no salen de su clúster. Entre tareas, los datos van por una tabla o un volumen.
+@ 2026-12-09
+
+? A team protects the column diagnosis with a view that contains CASE WHEN is_account_group_member('doctors'). Some analysts have SELECT on the base table from an old project and read the real values there. New tables with the same column are also added from time to time. Why is a column mask on the table a better protection than the view?
+= The mask belongs to the table, so nobody can go around it by reading the table directly
+- The mask encrypts the files, so nobody can read them without the password of the doctors
+- The mask removes the old privileges, so the analysts of the old project lose their access
+- The mask is copied to all the new tables, so no further work is necessary for them
+! La vista solo protege a quien pasa por ella. La máscara actúa en la propia tabla. Pero no se copia sola a las tablas nuevas: para eso están las políticas ABAC.
+@ 2027-01-11
+
+? A SQL team loads lab files with COPY INTO. The files have a header line, but after the load, the table has the columns _c0, _c1 and _c2, and the first row contains the names. The team wants to correct the statement, empty the table and load the same files again. Which changes are necessary?
+= FORMAT_OPTIONS ('header' = 'true'), and COPY_OPTIONS ('force' = 'true') for this load
+- FORMAT_OPTIONS ('header' = 'true') only, because an empty table forgets its files
+- COPY_OPTIONS ('header' = 'true'), and FORMAT_OPTIONS ('force' = 'true') for this load
+- COPY_OPTIONS ('mergeSchema' = 'true') only, because the names are in the files
+! header es del formato del archivo, y force, de la copia. Hace falta force, porque COPY INTO recuerda esos archivos aunque la tabla esté vacía.
+@ 2026-10-22
+
+? An engineer puts broadcast() around a table of medical claims with 30 GB, to speed up a join with a table of 2 TB. The query fails. The engineer then uses machines with 64 GB of memory, and it fails again, with a message about the maximum size of a broadcast table. What should the engineer do?
+= Remove the hint, because a table of this size needs a join with a shuffle
+- Keep the hint, and use machines with at least 256 GB for all the executors
+- Keep the hint, and raise spark.sql.autoBroadcastJoinThreshold to 30 GB
+- Move the hint to the table of 2 TB, because the larger side must be sent
+! La tabla difundida se copia entera en cada executor, y además Spark pone un tope de 8 GB. Con 30 GB toca el join normal, con shuffle.
+@ 2026-11-17
+
+? A stream has written lab results in very small batches for one year. The table now has 900,000 files. The data engineer runs OPTIMIZE, and the queries become ten times faster, but the finance team sees that the storage cost has not gone down, it has even grown a little. What explains this?
+= The old small files are kept for time travel until VACUUM removes them
+- The new large files contain each row twice, once for each copy of the table
+- OPTIMIZE writes the new files without compression in order to read them faster
+- OPTIMIZE keeps the small files for ever, because the stream still needs them
+! OPTIMIZE escribe archivos grandes y deja de usar los pequeños, pero no los borra: siguen ahí para versiones antiguas hasta que pasa VACUUM.
+@ s1
+
+? The group data_eng must create new tables in the schema health.silver. It already has USE CATALOG on health. The group must not change or delete the tables of other teams in this schema, and it must not create new schemas. Which privileges are still missing?
+= USE SCHEMA and CREATE TABLE on health.silver
+- USE SCHEMA and MODIFY on health.silver
+- CREATE SCHEMA and CREATE TABLE on health
+- ALL PRIVILEGES on health.silver
+! Con CREATE TABLE crean las suyas, y de esas son dueños. MODIFY en el esquema dejaría cambiar las filas de las tablas de todos.
+@ 2027-01-07
+
+? A hospital wants to store scanned consent forms as PDF and X-ray images next to its Delta tables. Doctors open them by path from notebooks, and the access must be controlled with GRANT in Unity Catalog, like the access to tables. An engineer proposes to save each file in a BINARY column of a table. Which object is made for this purpose?
+= A volume in a schema of Unity Catalog
+- A mount point in the root of the workspace
+- A streaming table with one row per file
+- A Git folder with one branch per patient
+! Los volúmenes gobiernan archivos de cualquier tipo, con rutas /Volumes/... y permisos como READ VOLUME. Los mounts quedan fuera del control de Unity Catalog.
+@ 2026-10-14
+
+? In a pipeline written in Python, silver_visits must process each new row of bronze_visits exactly once. gold_daily must contain the correct number of visits per day, also if old rows in silver are corrected later. An engineer must choose the type of each of the two datasets. Which choice is right?
+= silver_visits as a streaming table, and gold_daily as a materialized view
+- silver_visits as a materialized view, and gold_daily as a streaming table
+- Both as streaming tables, because each of them reads only new rows
+- Both as temporary views, because the pipeline saves the result itself
+! La streaming table procesa lo nuevo una sola vez. La vista materializada da siempre el resultado correcto de su consulta, aunque cambien datos antiguos.
+@ 2026-12-01
+
+? A monitoring system in an intensive care unit must show the values of the patients a few seconds after they are measured. A small budget for a cluster that is always on has been approved. In the same hospital, the accounting department wants its numbers once per day at 6:00. Which triggers should the two jobs use?
+= A continuous trigger for the monitoring, and a schedule for the accounting
+- A schedule for the monitoring, and a continuous trigger for the accounting
+- A file arrival trigger for both, because both depend on new data
+- A continuous trigger for both, because the cluster is already paid
+! Segundos de retraso piden un job siempre en marcha; una hora fija pide un horario. Un clúster encendido todo el día para contabilidad sería tirar el dinero.
+@ 2026-12-15
+
+? A gold view shows the occupied beds of each ward. It was created with CREATE VIEW and reads a silver table with 2 billion rows. Ten screens in the hospital refresh it every minute, and the SQL warehouse is always at its limit. The numbers may be five minutes old. What is the reason for the load, and what should be changed?
+= The view calculates its query at each access; a materialized view stores the result
+- The view stores a copy for each screen; a temporary view stores only one copy
+- The view is refreshed by each screen; a streaming table is refreshed by none of them
+- The view locks the silver table; a shallow clone of silver removes this lock
+! Una vista normal no guarda datos: diez pantallas por minuto son diez cálculos sobre 2.000 millones de filas. La materializada se calcula una vez cada cinco minutos y las demás solo leen.
+@ 2026-11-30
+
+? A notebook must add the three columns bmi, age_group and is_adult to a DataFrame. Each one has its own expression, and is_adult uses the original column age. The engineer has read that many withColumn calls one after the other make the plan larger, and wants one call that receives all the new columns. Which method fits?
+= df.withColumns({"bmi": ..., "age_group": ..., "is_adult": ...})
+- df.withColumnsRenamed({"bmi": ..., "age_group": ..., "is_adult": ...})
+- df.fillna({"bmi": ..., "age_group": ..., "is_adult": ...})
+- df.agg({"bmi": ..., "age_group": ..., "is_adult": ...})
+! withColumns recibe un diccionario de nombre y expresión y añade todas de una vez. withColumnsRenamed solo cambia nombres.
+@ 2026-11-19
+
+? The job discharge normally takes 20 minutes. Yesterday, it took 21. A colleague wants to open an incident. In the last 60 days, the duration was between 18 and 23 minutes, with no clear direction. In contrast, the job billing grew from 30 to 44 minutes in the same period, a little every week. Which job needs attention?
+= billing, because it shows a steady growth over many runs
+- discharge, because its last run was slower than the normal value
+- Both, because each of them had at least one run above its average
+- Neither, because no run of the two jobs ended with an error
+! Una ejecución un poco más lenta dentro de lo habitual no dice nada. Una subida constante semana a semana, sí, aunque nada falle todavía.
+@ 2026-12-25
+
+? A workspace still has an old table in hive_metastore. The group interns gets SELECT through the group all_staff, and this cannot be changed this month. The interns must not read hive_metastore.hr.salaries. An engineer knows that Unity Catalog has no DENY, and believes that nothing can be done. What is correct?
+= In the Hive metastore, DENY SELECT on the table for interns works and wins over the GRANT
+- In the Hive metastore, REVOKE SELECT on the table from interns removes the right of all_staff
+- In the Hive metastore, a column mask on the table hides all the rows from interns
+- In the Hive metastore, there are no privileges, so the table must be deleted this month
+! DENY existe en el control de acceso antiguo de Hive y gana a cualquier GRANT. Un REVOKE solo quita lo que se dio directamente a ese grupo.
+@ 2027-01-08
+
+? A hospital reads JSON files in batch. Damaged records must not stop the load. They must not be lost either: an employee should see the original text of each of them, together with the correct records. The schema is given by hand. Which configuration of the read meets these requirements?
+= mode PERMISSIVE, with a column for corrupt records in the schema
+- mode DROPMALFORMED, with a column for corrupt records in the schema
+- mode FAILFAST, with a column for corrupt records in the schema
+- mode PERMISSIVE, with the option multiLine set to true
+! PERMISSIVE sigue adelante y, si el esquema tiene la columna _corrupt_record, guarda ahí el texto original. DROPMALFORMED los tira, y FAILFAST para.
+@ 2026-11-05
+
+? Yesterday, a mistake in the cleaning step wrote wrong ages for 12,000 patients to silver.patients. Since then, three gold tables have been calculated from silver. The bronze table contains the data as it was received. The cleaning step has been corrected. In which order should the team repair the data?
+= Build silver again from bronze, and then build the gold tables again from silver
+- Build the gold tables again from bronze, and then build silver again from gold
+- Correct the ages in the gold tables, and then copy them back to silver by hand
+- Load the source files again into bronze, and then wait for the next nightly run
+! Bronze está bien, así que no hay que tocarlo. Se rehace lo que viene después, en el orden en que corren los datos.
+@ 2026-11-10
+
+? The table silver.appointments is rebuilt every night. Team A uses DROP TABLE and CREATE TABLE. Team B uses CREATE OR REPLACE TABLE ... AS SELECT. An error is found in the new content at 7:00, and both teams want to see the version of the day before. Which team can do this easily, and why?
+= Team B, because the table keeps its history and VERSION AS OF can read it
+- Team A, because DROP TABLE saves a copy of the table for the next day
+- Both teams, because the history belongs to the name and not to the table
+- Neither team, because a rebuilt table always starts again with version 0
+! CREATE OR REPLACE añade una versión a la misma tabla. Con DROP y CREATE nace otra tabla, y su historial empieza de cero.
+@ 2026-11-12
+
+? The task check sets the task value bed_alerts. An If/else task must open the true branch only if this number is greater than 5. In the first version, the left side contains the text bed_alerts, and the condition has always the same result. How should the comparison be configured?
+= Left {{tasks.check.values.bed_alerts}}, operator greater than, right 5
+- Left {{job.parameters.bed_alerts}}, operator greater than, right 5
+- Left {{tasks.check.values.bed_alerts}}, operator equal to, right > 5
+- Left dbutils.jobs.taskValues.get("bed_alerts"), operator greater than, right 5
+! Hay que poner la referencia dinámica al valor; el nombre a secas se compara como texto. En ese campo no se ejecuta Python.
+@ 2026-12-11
+
+? A hospital lists its data sets. A: Delta tables that are used only in Databricks, and the team wants automatic maintenance. B: Parquet files that a machine from another company writes and reads by path. C: PDF files with reports. The architect must choose a type of object in Unity Catalog for each of them. Which choice is right?
+= A managed table, B external table, C volume
+- A external table, B managed table, C volume
+- A managed table, B managed table, C external table
+- A volume, B external table, C managed table
+! Managed para lo que solo vive en Databricks, external cuando otro sistema usa los archivos por su ruta, y volumen para archivos que no son tablas.
+@ 2027-01-06
+
+? A report uses visits.join(doctors, "doctor_id"). The number of visits in the report is lower than in the source. The team wants to know which visits are missing, and it suspects that their doctor_id does not exist in the table doctors. Which query lists exactly these visits?
+= visits.join(doctors, "doctor_id", "left_anti")
+- visits.join(doctors, "doctor_id", "left_semi")
+- visits.join(doctors, "doctor_id", "inner")
+- doctors.join(visits, "doctor_id", "left_anti")
+! left_anti devuelve las filas de la izquierda sin pareja. left_semi, las que sí la tienen. Al revés, saldrían los médicos sin visitas.
+@ 2026-11-13
+
+? An ABAC policy on the catalog health masks all the columns with the tag phi. Next week, another team creates a schema with a new table, and its column note contains medical data. The team forgets to set the tag. Two weeks later, the tag is set. Which statement describes the protection of the column?
+= It is not masked until the tag is set, and from that moment it is masked
+- It is masked from the first day, because the policy covers the whole catalog
+- It is not masked at all, because the schema is newer than the policy
+- It is masked only for the queries of the team that created the table
+! La política alcanza también a tablas nuevas, pero busca la etiqueta. Mientras falte, la columna se ve. Por eso importa etiquetar al crear la tabla.
 @ 2027-01-13
 
-? A lab application must upload result files into the volume health.raw.labs. It already has USE CATALOG and USE SCHEMA. Which privilege on the volume allows writing files?
-= WRITE VOLUME
-- MODIFY
-- READ VOLUME
-- CREATE TABLE
-! En los volúmenes, READ VOLUME permite leer ficheros y WRITE VOLUME subirlos o borrarlos. MODIFY es para filas de tablas.
-@ s7
+? Seven notebooks in one Git folder contain the same function, which cleans the names of patients. Last week, a mistake was corrected in only five of them. The team wants one version, with tests and a history in Git, and it does not want to build and install a package. What is the simplest solution?
+= Write the function in a .py file of the Git folder, and import it in the notebooks
+- Write the function in a widget, and read it in the notebooks with dbutils.widgets.get
+- Write the function in a cluster init script, and restart the cluster after each change
+- Write the function in a task value, and read it in the notebooks with taskValues.get
+! Un archivo .py junto a los notebooks se importa como cualquier módulo, se prueba y se versiona en Git. Un widget o un task value guardan valores, no código.
+@ s2
+
+? An analyst wants to look at 20 example rows of a table with 900 million rows as a pandas DataFrame. The cell df.toPandas().head(20) stops the driver with an out-of-memory error. The analyst asks for a driver with more memory. What is the better answer?
+= Use df.limit(20).toPandas(), so that only 20 rows are sent to the driver
+- Use df.collect()[:20], so that only 20 rows are sent to the driver
+- Use df.toPandas().sample(20), so that only 20 rows are sent to the driver
+- Use df.cache().toPandas().head(20), so that the driver reads from the memory
+! El límite tiene que ir antes de llevar los datos al driver. En las otras tres viajan los 900 millones de filas y se cortan después.
+@ 2027-01-05
+
+? Six engineers deploy the same bundle to a shared dev workspace. Each one writes test files to /Workspace/Shared/tests, and they delete each other's files. The bundle should use the folder of the person who deploys, without any change in the YAML file for each person. Which path should be written?
+= /Workspace/Users/${workspace.current_user.userName}/tests
+- /Workspace/Users/${bundle.target}/tests
+- /Workspace/Users/${var.userName}/tests, with a default value in the bundle
+- /Workspace/Users/${bundle.git.branch}/tests
+! Se rellena con el usuario que despliega. Una variable con valor por defecto daría la misma carpeta a todos.
+@ 2026-12-21
+
+? A change in a notebook should go from a Databricks Git folder to the branch main, with a review by a colleague. A new engineer writes down five steps: merge, push, create a branch, commit, open the pull request. What is the correct order, and where does the review take place?
+= Create a branch, commit, push, open the pull request, merge; the review is in the Git provider
+- Create a branch, open the pull request, commit, push, merge; the review is in the Git folder
+- Commit, create a branch, merge, push, open the pull request; the review is in the Git provider
+- Open the pull request, create a branch, commit, merge, push; the review is in the Git folder
+! La pull request necesita una rama ya subida, y el merge es lo último, cuando alguien la ha aprobado en GitHub o donde esté el repositorio.
+@ 2026-12-18
+
+? The column msg of a bronze table contains JSON text with the structure {"patient": {"id": "P7", "ward": "B"}}. The team uses a tool that accepts only classic SQL functions, so the colon syntax is not possible. The query needs the id of the patient as text. Which expression should be used?
+= get_json_object(msg, '$.patient.id')
+- get_json_object(msg, 'patient:id')
+- from_json(msg, '$.patient.id')
+- json_tuple(msg, '$.patient', '$.id')
+! get_json_object recibe una ruta que empieza en $ y baja con puntos. from_json pide un esquema, y json_tuple, nombres de campos del primer nivel.
+@ 2026-11-07
+
+? The column copay contains the values 20, NULL, NULL and 40. For the business, NULL means that the patient paid nothing. The report shows an average of 30, but the controller calculates 15. The engineer must correct the report, and the original column in silver must not change. Which expression should the report use?
+= avg(coalesce(copay, 0))
+- avg(copay) / 2
+- sum(copay) / count(copay)
+- coalesce(avg(copay), 0)
+! avg se salta los NULL: 60 entre 2. Con coalesce dentro, son 60 entre 4. Con coalesce fuera, la media ya está calculada sin ellos.
+@ 2026-11-25
+
+? A table is maintained every night with OPTIMIZE ... ZORDER BY (patient_id). The job needs four hours, although only 1 % of the data is new each day. The team compares this with Liquid Clustering on the same column. Which advantage is relevant for this problem?
+= Liquid Clustering works incrementally, so OPTIMIZE does not rewrite data that is already clustered
+- Liquid Clustering works without OPTIMIZE, so the rows are never moved after the first write
+- Liquid Clustering works in the driver, so the four hours do not use any of the workers
+- Liquid Clustering works only for new tables, so the nightly job can be deleted at once
+! Con Z-order, cada pasada vuelve a reorganizar mucho de lo que ya estaba. Liquid Clustering trabaja por partes, sobre lo que falta. Aun así, necesita OPTIMIZE o predictive optimization.
+@ 2026-12-31
+
+? The code spark.read.format("cloudFiles").option("cloudFiles.format", "json").load("/Volumes/health/raw/labs/") fails. The engineer wants to load new lab files once per hour and then stop the cluster, and believes that Auto Loader cannot be used, because it is a streaming tool. What is the correct solution?
+= Use readStream with cloudFiles, and write with the trigger availableNow
+- Use readStream with cloudFiles, and write with the trigger processingTime
+- Use read with cloudFiles, and write with a checkpoint and the mode append
+- Use read with json, and write with the trigger availableNow once per hour
+! Auto Loader solo funciona con readStream, pero con availableNow procesa lo nuevo y se para, como un job por lotes.
+@ 2026-10-24
