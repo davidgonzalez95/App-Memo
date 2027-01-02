@@ -1,3 +1,4 @@
+// ANTIGUO: desde la 4.66 los dibujos salen de iconos/iconos.js, todos con el mismo trazo. Este borraría los nuevos.
 // Genera res/drawable/dib_<código>.png para cada dibujo de examen (escenas.js).
 // Uso (desde esta carpeta): npm i react@18.3.1 react-dom@18.3.1 react-peeps@0.1.10 playwright  &&  node render.js
 // Escenas y objetos dibujados aquí, sin personas (para que el género no dé pistas). lib.js aún carga react-peeps, pero no se usa.

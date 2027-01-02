@@ -79,11 +79,11 @@
 @ 2026-12-23
 
 ? A notebook task calls a partner API and normally finishes in 6 minutes. About once a week the API stops answering, and the task hangs for hours until somebody cancels it by hand. When the task is started again, it always works. The engineer wants the job to recover without human help. Which configuration should be set on the task?
-= A timeout of about 15 minutes and at least one retry
+= A timeout of 15 minutes, one retry, and retry on timeout
 - A retry policy of 5 attempts and no timeout
 - A duration warning of 15 minutes and an email to the team
 - A timeout of 15 minutes and a Run if of All done
-! Mientras la tarea está colgada no ha fallado, así que los reintentos solos no saltan. El timeout la corta y el reintento la vuelve a lanzar. El aviso de duración solo informa.
+! Mientras la tarea está colgada no ha fallado, así que los reintentos solos no saltan. El timeout la corta y, con «retry on timeout» activado, el reintento la vuelve a lanzar. El aviso de duración solo informa.
 @ 2026-12-10
 
 ? A nightly job failed after two hours. Its first task, which takes 100 minutes, succeeded, and the second one failed because of a missing permission. Three more tasks depend on the second one and were not run. The permission has now been granted. The team wants to finish the night's run as quickly as possible, without loading the same data again. What should they do?
