@@ -1120,8 +1120,8 @@ public class TemarioActivity extends Activity {
         UI.margen(f, this, 0, 14, 0, 10);
         for (int k = 0; k < q.o.length; k++) {
             final int op = k;
-            String et = (ver && k == q.c ? "✓ " : ver && k == r ? "✗ " : "") + (char) ('A' + k) + ") " + q.o[k];
-            TextView o = UI.texto(this, et, g(16), UI.TINTA);
+            TextView o = UI.texto(this, "", g(16), UI.TINTA);
+            FormatoExamen.colgado(o, (ver && k == q.c ? "✓ " : ver && k == r ? "✗ " : "") + (char) ('A' + k) + ")  ", q.o[k]);
             o.setPadding(UI.dp(this, 16), UI.dp(this, 13), UI.dp(this, 16), UI.dp(this, 13));
             int g = UI.dp(this, 2);
             if (ver && k == q.c) { o.setBackground(borde(UI.VERDE_SUAVE, UI.VERDE, g)); o.setTextColor(UI.VERDE); }

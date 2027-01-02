@@ -1590,7 +1590,7 @@ public class MainActivity extends Activity {
     View filtrosExamen(final Examen.Tipo tipo, final String nivel) {
         LinearLayout filtros = UI.fila(this);
         final boolean db = tipo == null && col.aj.texto("exExamen", "").equals("databricks");
-        TextView fe = desplegable(db ? "Databricks" : tipo == null ? "Examen" : tipo.nombre, new View.OnClickListener() {
+        TextView fe = desplegable(db ? "Databricks" : tipo == null ? "Examen" : Plataforma.ancho(this) ? tipo.nombre : ExamenActivity.corto(tipo.nombre), new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Hoja h = new Hoja(MainActivity.this, "Examen");
                 for (final Examen.Tipo t : Examen.tipos)
@@ -3282,7 +3282,7 @@ public class MainActivity extends Activity {
             }
         }).setTextColor(UI.ROJO);
         } else {
-            boton(t, UI.APP, "versión 4.63", new Runnable() { @Override public void run() { } });
+            boton(t, UI.APP, "versión 4.64", new Runnable() { @Override public void run() { } });
             boton(t, "Créditos", "Dibujos: hechos para Memo · Voces: Piper, Thorsten-Voice, MLS · Fotos: Wikimedia Commons", new Runnable() { @Override public void run() { } });
         }
         return sv;

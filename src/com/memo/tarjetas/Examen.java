@@ -45,6 +45,16 @@ public class Examen {
         public int teil;
         public List<Teil> teile = new ArrayList<>();
         public int numItems() { int n = 0; for (Teil t : teile) n += t.items.size(); return n; }
+        /** Número de la primera tarea. Una práctica de un solo Teil sigue la numeración del examen, la que dicen su consigna y su texto («Aufgaben 11 bis 15», «(10) ___»). */
+        public int primera() {
+            if (!practica || teile.isEmpty() || teile.get(0).items.isEmpty()) return 1;
+            Teil t = teile.get(0);
+            java.util.regex.Matcher h = java.util.regex.Pattern.compile("\\((\\d+)\\)|Lücke (\\d+)").matcher(t.items.get(0).p);
+            if (h.matches()) return Integer.parseInt(h.group(1) != null ? h.group(1) : h.group(2));
+            java.util.regex.Matcher c = java.util.regex.Pattern.compile("(\\d+)(?: bis |[–-])(\\d+)").matcher(t.consigna);
+            while (c.find()) if (Integer.parseInt(c.group(2)) - Integer.parseInt(c.group(1)) + 1 == numItems()) return Integer.parseInt(c.group(1));
+            return 1;
+        }
         public boolean escribir() { for (Teil t : teile) if (t.escribir != null) return true; return false; }
     }
 

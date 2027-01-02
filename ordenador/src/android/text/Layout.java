@@ -4,7 +4,7 @@ import android.graphics.*; import android.text.style.*; import escritorio.Fuente
 /** Reparto del texto en líneas, con estilos (como StaticLayout). */
 public class Layout {
     static final class Tramo { int a, b; Fuentes.Cara cara; float px; int color, fondo; boolean sub, tach; }
-    static final class Linea { int a, b, vis; float ancho, x; int top, base, bottom; boolean puntos; }
+    static final class Linea { int a, b, vis; float ancho, x; int top, base, bottom; boolean puntos; int sangra; }
     final CharSequence t; final List<Tramo> tr = new ArrayList<>(); final List<Linea> li = new ArrayList<>(); final float[] w; final float esp;
     float maxAncho; final TextPaint p; final Fuentes.Cara cb;
     /** al: 0 izquierda, 1 centro, 2 derecha. */
@@ -25,11 +25,14 @@ public class Layout {
             }
             a = b;
         }
-        int i = 0; float lim = ancho < 0 ? Float.MAX_VALUE : ancho + .02f;
+        int i = 0;
         while (true) {
             int j = i; float x = 0, xv = 0; int corte = -1; float xc = 0; Linea l = new Linea(); l.a = i;
+            for (Object o : os) if (o instanceof LeadingMarginSpan && s.getSpanStart(o) <= i && s.getSpanEnd(o) > i) l.sangra += ((LeadingMarginSpan) o).getLeadingMargin(i == 0 || t.charAt(i - 1) == '\n');
+            float lim = ancho < 0 ? Float.MAX_VALUE : ancho - l.sangra + .02f;
             while (j < n && t.charAt(j) != '\n') {
                 char ch = t.charAt(j); boolean blanco = ch == ' ' || ch == '\t';
+                if (ch == '\t') for (Object o : os) if (o instanceof TabStopSpan && s.getSpanStart(o) <= j && s.getSpanEnd(o) > j && ((TabStopSpan) o).getTabStop() > x + l.sangra) w[j] = ((TabStopSpan) o).getTabStop() - x - l.sangra;
                 if (!blanco && x + w[j] > lim && j > i) { if (corte > i) { j = corte; xv = xc; } else xv = x; break; }
                 x += w[j]; if (!blanco) xv = x;
                 j++;
@@ -54,9 +57,9 @@ public class Layout {
             int A = Math.round(as), D = Math.round(de);
             if (pad && k == 0) A = (int) Math.ceil(as * 1.05615234f / .9277344f); boolean ult = k == li.size() - 1; if (pad && ult) D = (int) Math.ceil(de * .27099609f / .24414062f);
             int extra = ult ? 0 : Math.round((A + D) * (mult - 1) + mas);
-            l.top = y; l.base = y + A; l.bottom = y = l.base + D + extra; maxAncho = Math.max(maxAncho, l.ancho);
+            l.top = y; l.base = y + A; l.bottom = y = l.base + D + extra; maxAncho = Math.max(maxAncho, l.ancho + l.sangra);
         }
-        for (Linea l : li) l.x = al == 0 || ancho < 0 ? 0 : al == 1 ? (ancho - l.ancho) / 2 : ancho - l.ancho;
+        for (Linea l : li) l.x = al == 0 || ancho < 0 ? l.sangra : al == 1 ? (ancho - l.ancho) / 2 : ancho - l.ancho;
     }
     public float anchoMax() { return maxAncho; } public int getHeight() { return li.get(li.size() - 1).bottom; } public int getLineCount() { return li.size(); }
     public int altoDe(int n) { return li.get(Math.min(n, li.size()) - 1).bottom; }
